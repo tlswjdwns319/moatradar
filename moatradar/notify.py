@@ -10,14 +10,14 @@ KST = timezone(timedelta(hours=9))
 NOTIFY_WINDOW_DAYS = 10  # 이보다 오래된 공시는 백필로 보고 알림 안 보냄
 
 
-def send(text):
+def send(text, silent=False):
     token = os.environ.get("MOATRADAR_TG_TOKEN", "").strip()
     chat = os.environ.get("MOATRADAR_TG_CHAT_ID", "").strip()
     if not token or not chat:
         raise RuntimeError("MOATRADAR_TG_TOKEN / MOATRADAR_TG_CHAT_ID 가 없음")
     req = urllib.request.Request(
         f"https://api.telegram.org/bot{token}/sendMessage",
-        data=json.dumps({"chat_id": chat, "text": text}).encode("utf-8"),
+        data=json.dumps({"chat_id": chat, "text": text, "disable_notification": bool(silent)}).encode("utf-8"),
         headers={"Content-Type": "application/json"},
     )
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -35,34 +35,94 @@ def is_recent(rec, today):
     return (today - d).days <= NOTIFY_WINDOW_DAYS
 
 
-def format_new_filing(rec, events):
+def bar(pct, up_mark="\U0001F7E9", down_mark="\U0001F7E5", empty="\u2B1C", width=10):
+    """v5 스타일 막대. 변화율 절대값 100퍼센트에서 가득 참. 늘면 초록, 줄면 빨강."""
+    n = min(width, int(round(abs(pct) * width)))
+    return (up_mark if pct >= 0 else down_mark) * n + empty * (width - n)
+
+
+def _label(e, mine):
+    same = [x for x in mine if x["name"] == e["name"] and x["action"] != "UNCHANGED"]
+    return e["name"] + (f" (코드 끝 {e['cusip'][-3:]})" if len(same) > 1 else "")
+
+
+def _verdict(e):
+    p = e["pct_change"]
+    if e["action"] == "NEW":
+        return "새로 담음. 이유는 공시에 안 나옴"
+    if e["action"] == "EXITED":
+        return "전량 정리"
+    if p >= 0.5:
+        return "대폭 증가"
+    if p > 0:
+        return "소폭 증가"
+    if p <= -0.5:
+        return "대폭 감소"
+    return "소폭 감소"
+
+
+def _usd_m(v):
+    return f"${v / 1_000_000:,.0f}M"
+
+
+def format_new_filing(rec, events, now=None):
+    now = now or datetime.now(KST)
     mine = [e for e in events if e["observable_at"] == rec["acceptance"]]
     kind = "원공시" if rec["form"] == "13F-HR" else f"수정공시({rec['amendment_type']})"
-    lines = [f"[MoatRadar] 버크셔 13F {kind}", f"기준분기 {rec['period']} | 접수 {_kst(rec['acceptance'])} KST"]
+    lines = [f"\U0001F440\U0001F514 \U0001F4C5 13F 요약 {now.strftime('%Y-%m-%d')}", ""]
+    lines += ["\U0001F514 새 알림", f"- 버크셔 13F {kind} | 기준분기 {rec['period']} | 접수 {_kst(rec['acceptance'])} KST", ""]
     if not mine:
-        lines.append("변화 이벤트 없음(보유 종목 {}개)".format(len(rec["positions"])))
+        lines.append(f"변화 이벤트 없음(보유 종목 {len(rec['positions'])}개)")
         return "\n".join(lines)
     counts = {}
     for e in mine:
         counts[e["action"]] = counts.get(e["action"], 0) + 1
-    lines.append(
-        "신규 {NEW} / 증가 {INCREASED} / 감소 {DECREASED} / 청산 {EXITED}".format(
-            **{k: counts.get(k, 0) for k in ("NEW", "INCREASED", "DECREASED", "EXITED")}
-        )
-    )
-    for act, label in (("NEW", "신규"), ("EXITED", "청산")):
-        for e in [x for x in mine if x["action"] == act][:8]:
-            flag = " (검증 필요)" if e["flags"] else ""
-            lines.append(f"{label}: {e['name']}{flag}")
-    for e in top_moves(mine):
-        lines.append(f"{gauge(e['pct_change'])} {e['pct_change'] * 100:+.1f}% {e['name']}")
-    flagged = sum(1 for e in mine if e["flags"])
+    lines.append("\U0001F4CB 변화 요약")
+    lines.append("\U0001F195 신규 {NEW} | \U0001F53A 증가 {INCREASED} | \U0001F53B 감소 {DECREASED} | \U0001F6AA 청산 {EXITED}".format(
+        **{k: counts.get(k, 0) for k in ("NEW", "INCREASED", "DECREASED", "EXITED")}))
+    lines.append("")
+    clean = [e for e in mine if not e["flags"]]
+    for act, icon, label in (("NEW", "\U0001F195", "신규"), ("EXITED", "\U0001F6AA", "청산")):
+        for e in [x for x in clean if x["action"] == act][:8]:
+            val = e["value_usd_after"] if act == "NEW" else e["value_usd_before"]
+            lines.append(f"{icon} {_label(e, mine)} {label} {_usd_m(val)}")
+    if any(e["action"] in ("NEW", "EXITED") for e in clean):
+        lines.append("")
+    moves = top_moves(mine)
+    if moves:
+        lines.append("\U0001F4DD 종목별 상세 (변화 큰 순)")
+        for e in moves:
+            icon = "\U0001F53A" if e["pct_change"] > 0 else "\U0001F53B"
+            lines.append(f"{icon} {_label(e, mine)} {e['pct_change'] * 100:+.1f}%")
+            lines.append(f"{bar(e['pct_change'])} {abs(e['pct_change']) * 100:.0f}%")
+            lines.append(f"{e['shares_before']:,}주 -> {e['shares_after']:,}주 | {_usd_m(e['value_usd_after'])}")
+            lines.append(f"\u2192 {_verdict(e)}")
+            lines.append("")
+    flagged = len(mine) - len(clean)
     if flagged:
-        lines.append(f"주의: 분할 또는 CUSIP 변경 의심 {flagged}건은 신호에서 제외")
+        lines.append(f"\U0001F6A8 주의: 분할 또는 코드 변경 의심 {flagged}건은 신호에서 제외")
     note = ai.comment(facts_text(rec, mine))
     if note:
-        lines.append(note)
+        lines.append("")
+        lines.append(f"\U0001F4AC {note}")
+    lines.append("")
+    lines.append("13F는 최대 45일 늦은 정보라 가치 판단 전 참고용. 주문은 직접.")
     return "\n".join(lines)
+
+
+def format_heartbeat(filings, events, now=None):
+    """매일 무음으로 가는 점검 메시지. 이게 안 오는 날이 고장 신호."""
+    now = now or datetime.now(KST)
+    last = max(filings, key=lambda f: f["acceptance"])
+    unclean = sum(1 for e in events if e["flags"])
+    return "\n".join([
+        f"\U0001F4C5 13F 점검 {now.strftime('%Y-%m-%d')} (무음)",
+        "",
+        "\u2705 수집 정상 | 새 공시 없음",
+        f"저장 공시 {len(filings)}건 | 이벤트 {len(events)}건",
+        f"마지막 접수 {_kst(last['acceptance'])} KST (기준분기 {last['period']})",
+        f"\U0001F6A8 의심 이벤트 {unclean}건은 신호에서 제외(누적)",
+    ])
 
 
 def gauge(pct, width=10):

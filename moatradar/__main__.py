@@ -32,7 +32,8 @@ def main(argv=None):
             raise RuntimeError("저장된 공시가 없음")
         events, _ = build(args.data_dir)
         rec = filings[-1]
-        notify.send("[MoatRadar 테스트] 아래는 가장 최근 공시 알림을 다시 보낸 것\n" + notify.format_new_filing(rec, events))
+        notify.send("[MoatRadar 테스트] 가장 최근 공시 알림을 다시 보낸 것(소리 울림)\n\n" + notify.format_new_filing(rec, events))
+        notify.send("[MoatRadar 테스트] 매일 오는 점검 메시지(무음)\n\n" + notify.format_heartbeat(filings, events), silent=True)
         return 0
 
     if args.cmd == "notify-failure":
@@ -47,9 +48,14 @@ def main(argv=None):
         print("경고:", w)
     if args.notify:
         today = date.today()
+        alerted = 0
         for rec in new:
             if notify.is_recent(rec, today):
                 notify.send(notify.format_new_filing(rec, events))
+                alerted += 1
+        if not alerted:
+            from .collect import load_filings
+            notify.send(notify.format_heartbeat(load_filings(args.data_dir), events), silent=True)
     return 0
 
 
