@@ -1,0 +1,279 @@
+"""모든 픽스처는 테스트용 가짜 데이터(SYNTHETIC)다. 실제 버크셔 수치가 아니다."""
+import json
+
+import pytest
+
+from moatradar import edgar
+from moatradar.collect import collect, parse_filing
+from moatradar.holdings import (
+    HoldingsError, aggregate, build_events, diff_holdings, pos_key, visible_holdings,
+)
+from moatradar.parse import ParseError, parse_cover, parse_infotable
+from moatradar.report import build
+
+NS = "http://www.sec.gov/edgar/document/thirteenf/informationtable"
+
+
+def info_xml(rows):
+    body = ""
+    for name, cusip, value, shares, typ, pc, other in rows:
+        body += (
+            f"<infoTable><nameOfIssuer>{name}</nameOfIssuer><titleOfClass>COM</titleOfClass>"
+            f"<cusip>{cusip}</cusip><value>{value}</value>"
+            f"<shrsOrPrnAmt><sshPrnamt>{shares}</sshPrnamt><sshPrnamtType>{typ}</sshPrnamtType></shrsOrPrnAmt>"
+            + (f"<putCall>{pc}</putCall>" if pc else "")
+            + f"<investmentDiscretion>DFND</investmentDiscretion>"
+            + (f"<otherManager>{other}</otherManager>" if other else "")
+            + "</infoTable>"
+        )
+    return f'<informationTable xmlns="{NS}">{body}</informationTable>'
+
+
+def cover_xml(period_mdy, amend=None, entry=None, value=None):
+    a = f"<amendmentInfo><amendmentType>{amend}</amendmentType></amendmentInfo>" if amend else ""
+    s = ""
+    if entry is not None:
+        s += f"<tableEntryTotal>{entry}</tableEntryTotal>"
+    if value is not None:
+        s += f"<tableValueTotal>{value}</tableValueTotal>"
+    return (
+        "<edgarSubmission xmlns='http://www.sec.gov/edgar/thirteenffiler'><formData>"
+        f"<coverPage><reportCalendarOrQuarter>{period_mdy}</reportCalendarOrQuarter>"
+        f"<periodOfReport>{period_mdy}</periodOfReport>{a}</coverPage>"
+        f"<summaryPage>{s}</summaryPage></formData></edgarSubmission>"
+    )
+
+
+def pos(cusip, name, shares, value, pc=None, typ="SH"):
+    return {"cusip": cusip, "put_call": pc, "share_type": typ, "name": name, "title": "COM",
+            "shares": shares, "value_usd": value}
+
+
+def filing(acc, period, t, positions, form="13F-HR", amend=None):
+    return {"accession": acc, "form": form, "filing_date": t[:10], "acceptance": t, "period": period,
+            "amendment_type": amend, "positions": positions}
+
+
+# ---------- 파싱 ----------
+
+def test_parse_infotable_and_aggregate_other_managers():
+    xml = info_xml([
+        ("ALPHA INC", "111111111", 1000, 10, "SH", None, "4"),
+        ("ALPHA INC", "111111111", 500, 5, "SH", None, "7"),
+        ("BETA CORP", "222222222", 300, 3, "SH", "Put", None),
+    ])
+    rows = parse_infotable(xml)
+    assert len(rows) == 3
+    agg = aggregate(rows, "2024-02-14")
+    a = next(p for p in agg if p["cusip"] == "111111111")
+    assert a["shares"] == 15 and a["value_usd"] == 1500
+    b = next(p for p in agg if p["cusip"] == "222222222")
+    assert b["put_call"] == "Put"  # 풋은 현물과 키가 분리됨
+
+
+def test_parse_infotable_missing_field_raises():
+    bad = f'<informationTable xmlns="{NS}"><infoTable><nameOfIssuer>X</nameOfIssuer><cusip>1</cusip></infoTable></informationTable>'
+    with pytest.raises(ParseError):
+        parse_infotable(bad)
+
+
+def test_parse_cover():
+    c = parse_cover(cover_xml("09-30-2024", amend="NEW HOLDINGS", entry=2, value=99))
+    assert c["period"] == "2024-09-30" and c["amendment_type"] == "NEW_HOLDINGS"
+    assert c["table_entry_total"] == 2 and c["table_value_total"] == 99
+    assert parse_cover(cover_xml("09-30-2024", amend="RESTATEMENT"))["amendment_type"] == "RESTATEMENT"
+
+
+def test_value_unit_cutoff():
+    rows = parse_infotable(info_xml([("A", "1", 7, 1, "SH", None, None)]))
+    assert aggregate(rows, "2022-11-14")[0]["value_usd"] == 7000   # 천 달러 단위 시절
+    assert aggregate(rows, "2023-02-14")[0]["value_usd"] == 7      # 달러 단위
+
+
+def test_totals_mismatch_raises():
+    meta = {"accession": "0000000000-24-000001", "form": "13F-HR", "filing_date": "2024-02-14",
+            "acceptance": "2024-02-14T21:00:00Z", "report_date": "2023-12-31"}
+    tbl = {"infotable.xml": info_xml([("A", "1", 10, 1, "SH", None, None)])}
+    with pytest.raises(ParseError):
+        parse_filing(meta, cover_xml("12-31-2023", entry=2, value=10), tbl)  # 줄수 불일치
+    with pytest.raises(ParseError):
+        parse_filing(meta, cover_xml("12-31-2023", entry=1, value=11), tbl)  # 평가액 불일치
+    ok = parse_filing(meta, cover_xml("12-31-2023", entry=1, value=10), tbl)
+    assert ok["checks"] == {"entry_total_ok": True, "value_total_ok": True}
+
+
+def test_amendment_without_type_raises():
+    meta = {"accession": "x", "form": "13F-HR/A", "filing_date": "2024-05-15",
+            "acceptance": "2024-05-15T20:00:00Z", "report_date": "2023-12-31"}
+    with pytest.raises(ParseError):
+        parse_filing(meta, cover_xml("12-31-2023"), {"i.xml": info_xml([("A", "1", 1, 1, "SH", None, None)])})
+
+
+# ---------- 변화 계산 ----------
+
+def test_diff_actions():
+    prev = {pos_key(p): {**p, "first_public_at": "t0"} for p in [
+        pos("A", "ALPHA", 100, 1000), pos("B", "BETA", 100, 1000), pos("C", "GAMMA", 100, 1000),
+        pos("D", "DELTA", 100, 1000)]}
+    cur = {pos_key(p): {**p, "first_public_at": "t1"} for p in [
+        pos("A", "ALPHA", 150, 1500), pos("B", "BETA", 60, 600), pos("C", "GAMMA", 100, 1000),
+        pos("E", "EPSILON", 10, 100)]}
+    got = {r["cusip"]: r for r in diff_holdings(prev, cur)}
+    assert got["A"]["action"] == "INCREASED" and got["A"]["pct_change"] == pytest.approx(0.5)
+    assert got["B"]["action"] == "DECREASED"
+    assert got["C"]["action"] == "UNCHANGED"
+    assert got["D"]["action"] == "EXITED" and got["D"]["shares_after"] == 0
+    assert got["E"]["action"] == "NEW" and got["E"]["pct_change"] is None
+    assert all(not r["flags"] for r in got.values())
+
+
+def test_split_suspect_flagged():
+    prev = {pos_key(p): {**p, "first_public_at": "t0"} for p in [pos("A", "ALPHA", 100, 10000)]}
+    cur = {pos_key(p): {**p, "first_public_at": "t1"} for p in [pos("A", "ALPHA", 400, 10400)]}  # 4대1 분할 모양
+    assert "SPLIT_SUSPECT" in diff_holdings(prev, cur)[0]["flags"]
+
+
+def test_real_buy_not_flagged_as_split():
+    prev = {pos_key(p): {**p, "first_public_at": "t0"} for p in [pos("A", "ALPHA", 100, 10000)]}
+    cur = {pos_key(p): {**p, "first_public_at": "t1"} for p in [pos("A", "ALPHA", 200, 20000)]}  # 주가 그대로 두 배 매수
+    assert diff_holdings(prev, cur)[0]["flags"] == []
+
+
+def test_cusip_change_flagged():
+    prev = {pos_key(p): {**p, "first_public_at": "t0"} for p in [pos("OLD", "ZETA HOLDINGS INC", 100, 1000)]}
+    cur = {pos_key(p): {**p, "first_public_at": "t1"} for p in [pos("NEW", "Zeta Holdings, Inc.", 100, 1000)]}
+    rows = diff_holdings(prev, cur)
+    assert {r["action"] for r in rows} == {"NEW", "EXITED"}
+    assert all("CUSIP_CHANGE_SUSPECT" in r["flags"] for r in rows)
+
+
+# ---------- 공시 시점(룩어헤드 차단) ----------
+
+def q3_q4_with_late_disclosure():
+    q3 = filing("q3", "2023-09-30", "2023-11-14T21:00:00Z", [pos("A", "ALPHA", 100, 1000)])
+    q4 = filing("q4", "2023-12-31", "2024-02-14T21:00:00Z", [pos("A", "ALPHA", 100, 1100)])
+    q4a = filing("q4a", "2023-12-31", "2024-05-15T20:00:00Z", [pos("C", "CHUBBISH", 50, 5000)],
+                 form="13F-HR/A", amend="NEW_HOLDINGS")
+    return q3, q4, q4a
+
+
+def test_late_disclosed_position_invisible_before_amendment():
+    q3, q4, q4a = q3_q4_with_late_disclosure()
+    assert "C|" + "|SH" not in visible_holdings([q4, q4a], "2024-05-15T19:59:59Z")
+    assert pos_key(q4a["positions"][0]) in visible_holdings([q4, q4a], "2024-05-15T20:00:00Z")
+
+
+def test_events_use_amendment_time_not_original_time():
+    q3, q4, q4a = q3_q4_with_late_disclosure()
+    events, warnings = build_events([q3, q4, q4a])
+    c = [e for e in events if e["cusip"] == "C"]
+    assert len(c) == 1 and c[0]["action"] == "NEW"
+    assert c[0]["observable_at"] == "2024-05-15T20:00:00Z"  # 원공시 시각(2월)이 아님
+    assert not any(e["cusip"] == "A" for e in events)  # 변화 없는 종목은 이벤트 아님
+    assert warnings == []
+
+
+def test_event_revised_later_when_prev_quarter_late_disclosure():
+    # 직전 분기에 비밀 처리돼 있던 종목이 이번 분기엔 공개 -> 그 시점엔 신규처럼 보임, 나중에 실제론 기존 보유로 확인
+    q3 = filing("q3", "2023-09-30", "2023-11-14T21:00:00Z", [pos("A", "ALPHA", 100, 1000)])
+    q4 = filing("q4", "2023-12-31", "2024-02-14T21:00:00Z", [pos("A", "ALPHA", 100, 1000), pos("C", "CHUBBISH", 50, 5000)])
+    q3a = filing("q3a", "2023-09-30", "2024-03-01T20:00:00Z", [pos("C", "CHUBBISH", 50, 4000)],
+                 form="13F-HR/A", amend="NEW_HOLDINGS")
+    events, _ = build_events([q3, q4, q3a])
+    c = [e for e in events if e["cusip"] == "C"]
+    assert len(c) == 1 and c[0]["action"] == "NEW" and c[0]["revised_later"] is True
+
+
+def test_restatement_replaces_everything():
+    q4 = filing("q4", "2023-12-31", "2024-02-14T21:00:00Z", [pos("A", "ALPHA", 100, 1000), pos("B", "BETA", 5, 50)])
+    r = filing("r", "2023-12-31", "2024-03-01T20:00:00Z", [pos("A", "ALPHA", 90, 900)], form="13F-HR/A", amend="RESTATEMENT")
+    st = visible_holdings([q4, r], "2024-03-01T20:00:00Z")
+    assert set(st) == {pos_key(r["positions"][0])} and st[pos_key(r["positions"][0])]["shares"] == 90
+
+
+def test_new_holdings_overlap_raises():
+    q4 = filing("q4", "2023-12-31", "2024-02-14T21:00:00Z", [pos("A", "ALPHA", 100, 1000)])
+    a = filing("a", "2023-12-31", "2024-03-01T20:00:00Z", [pos("A", "ALPHA", 1, 10)], form="13F-HR/A", amend="NEW_HOLDINGS")
+    with pytest.raises(HoldingsError):
+        visible_holdings([q4, a], "2024-03-01T20:00:00Z")
+
+
+def test_gap_quarter_skipped_with_warning():
+    q1 = filing("q1", "2023-03-31", "2023-05-15T21:00:00Z", [pos("A", "ALPHA", 100, 1000)])
+    q3 = filing("q3", "2023-09-30", "2023-11-14T21:00:00Z", [pos("A", "ALPHA", 200, 2000)])
+    events, warnings = build_events([q1, q3])
+    assert events == [] and any("간격" in w for w in warnings)
+
+
+# ---------- 수집 전체 흐름(가짜 EDGAR) ----------
+
+def fake_edgar(listing, docs):
+    sub = {"filings": {"recent": {
+        "accessionNumber": [f["acc"] for f in listing], "form": [f["form"] for f in listing],
+        "filingDate": [f["date"] for f in listing], "acceptanceDateTime": [f["acc_dt"] for f in listing],
+        "reportDate": [f["period"] for f in listing]}, "files": []}}
+    store = {"https://data.sec.gov/submissions/CIK0001067983.json": json.dumps(sub).encode()}
+    for f in listing:
+        base = f"https://www.sec.gov/Archives/edgar/data/1067983/{f['acc'].replace('-', '')}/"
+        store[base + "index.json"] = json.dumps({"directory": {"item": [
+            {"name": "primary_doc.xml"}, {"name": "infotable.xml"}, {"name": "xslForm13F_X02"}]}}).encode()
+        store[base + "primary_doc.xml"] = docs[f["acc"]][0].encode()
+        store[base + "infotable.xml"] = docs[f["acc"]][1].encode()
+
+    def getter(url):
+        if url not in store:
+            raise edgar.FetchError(f"없는 URL {url}")
+        return store[url]
+    return getter
+
+
+def test_collect_end_to_end_and_idempotent(tmp_path):
+    listing = [
+        {"acc": "0000000000-23-000001", "form": "13F-HR", "date": "2023-11-14", "acc_dt": "2023-11-14T21:05:11.000Z", "period": "2023-09-30"},
+        {"acc": "0000000000-24-000002", "form": "13F-HR", "date": "2024-02-14", "acc_dt": "2024-02-14T21:07:42.000Z", "period": "2023-12-31"},
+        {"acc": "0000000000-13-000003", "form": "13F-HR", "date": "2013-05-15", "acc_dt": "2013-05-15T20:00:00.000Z", "period": "2013-03-31"},
+    ]
+    docs = {
+        "0000000000-23-000001": (cover_xml("09-30-2023", entry=2, value=3000),
+                                 info_xml([("ALPHA", "A", 1000, 100, "SH", None, None), ("BETA", "B", 2000, 200, "SH", None, None)])),
+        "0000000000-24-000002": (cover_xml("12-31-2023", entry=2, value=2600),
+                                 info_xml([("ALPHA", "A", 1000, 150, "SH", None, None), ("GAMMA", "G", 1600, 40, "SH", None, None)])),
+        "0000000000-13-000003": ("", ""),  # 2013-06-30 이전 기준분기는 아예 내려받지 않음
+    }
+    getter = fake_edgar(listing, docs)
+    new = collect(tmp_path, getter=getter)
+    assert [r["accession"] for r in new] == ["0000000000-23-000001", "0000000000-24-000002"]
+    assert collect(tmp_path, getter=getter) == []  # 두 번째 실행은 새 공시 없음
+
+    events, warnings = build(tmp_path)
+    acts = {e["name"]: e["action"] for e in events}
+    assert acts == {"ALPHA": "INCREASED", "BETA": "EXITED", "GAMMA": "NEW"}
+    assert (tmp_path / "out" / "events.csv").exists() and (tmp_path / "out" / "positions.csv").exists()
+    assert all(e["observable_at"] == "2024-02-14T21:07:42Z" for e in events)
+
+
+def test_collect_fails_loudly_when_edgar_unreachable(tmp_path):
+    def dead(url):
+        raise edgar.FetchError("blocked")
+    with pytest.raises(edgar.FetchError):
+        collect(tmp_path, getter=dead)
+    assert list(tmp_path.glob("filings/*.json")) == []  # 실패 시 아무것도 저장 안 함
+
+
+def test_build_with_no_data_fails(tmp_path):
+    with pytest.raises(RuntimeError):
+        build(tmp_path)
+
+
+def test_user_agent_required(monkeypatch):
+    monkeypatch.delenv("SEC_USER_AGENT", raising=False)
+    with pytest.raises(edgar.FetchError):
+        edgar.http_get("https://data.sec.gov/x")
+
+
+def test_normalize_acceptance():
+    assert edgar.normalize_acceptance("2024-05-15T16:13:37.000Z") == "2024-05-15T16:13:37Z"
+    with pytest.raises(edgar.FetchError):
+        edgar.normalize_acceptance("")
+    with pytest.raises(edgar.FetchError):
+        edgar.normalize_acceptance("2024-05-15 16:13:37")
