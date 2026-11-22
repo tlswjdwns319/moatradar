@@ -1,0 +1,46 @@
+import argparse
+import os
+import sys
+from datetime import date
+
+from . import notify
+from .collect import collect
+from .report import build
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="moatradar")
+    ap.add_argument("--data-dir", default="data")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    run = sub.add_parser("run", help="수집 + 빌드 (+ 새 공시 알림)")
+    run.add_argument("--notify", action="store_true")
+    sub.add_parser("build", help="저장된 공시로 events.csv, positions.csv 재생성(오프라인)")
+    nf = sub.add_parser("notify-failure", help="실패 알림 전송")
+    nf.add_argument("--detail", default="")
+    args = ap.parse_args(argv)
+
+    if args.cmd == "build":
+        events, warnings = build(args.data_dir)
+        print(f"이벤트 {len(events)}건, 경고 {len(warnings)}건")
+        return 0
+
+    if args.cmd == "notify-failure":
+        url = os.environ.get("GITHUB_RUN_URL", "")
+        notify.send(notify.format_failure((args.detail + " " + url).strip()))
+        return 0
+
+    new = collect(args.data_dir)
+    events, warnings = build(args.data_dir)
+    print(f"새 공시 {len(new)}건, 이벤트 {len(events)}건, 경고 {len(warnings)}건")
+    for w in warnings:
+        print("경고:", w)
+    if args.notify:
+        today = date.today()
+        for rec in new:
+            if notify.is_recent(rec, today):
+                notify.send(notify.format_new_filing(rec, events))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
