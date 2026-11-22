@@ -422,3 +422,9 @@ def test_ai_failed_model_is_dropped_for_rest_of_run(monkeypatch):
     assert ai.comment("ALPHA", opener) == "ALPHA ok"
     assert sum("/bad:" in u for u in seen) == 1  # 두 번째 호출부터는 bad를 건너뜀
     ai._state["order"] = None
+
+
+def test_ai_number_check_ignores_leading_zero_and_commas():
+    from moatradar import ai
+    assert ai._nums("2026-09-30 1,000주") >= {"9", "30", "1000"}
+    assert ai._nums("9월") <= ai._nums("기준분기 2026-09-30")
