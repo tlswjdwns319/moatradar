@@ -50,7 +50,7 @@ def visible_holdings(filings, as_of):
 
     13F-HR            : 기본 상태
     13F-HR/A 전면수정  : 전체 교체
-    13F-HR/A 신규추가  : 비밀 처리 해제분 등을 추가(기존과 겹치면 중단)
+    13F-HR/A 신규추가  : 비밀 처리 해제분 등을 추가(겹치면 합산, 완전히 같은 줄이면 중단)
     """
     state = {}
     for f in sorted((f for f in filings if f["acceptance"] <= as_of), key=lambda f: f["acceptance"]):
@@ -65,8 +65,17 @@ def visible_holdings(filings, as_of):
             for p in f["positions"]:
                 k = pos_key(p)
                 if k in new_state:
-                    raise HoldingsError(f"{f['accession']}: 신규추가 공시가 기존 종목과 겹침 {k}")
-                new_state[k] = {**p, "first_public_at": f["acceptance"]}
+                    cur = new_state[k]
+                    # 신규추가 공시는 "이전에 안 낸 보유분"이다. 같은 종목이 겹치면 비밀 처리됐던 부분이
+                    # 기존 줄에 더해지는 것이므로 합산한다(실제 확인: 2025-03-31 분기 롯 LEN B, 주당 가격 동일).
+                    # 주식수와 평가액이 기존과 완전히 같으면 같은 줄의 중복 제출일 수 있어 판단을 보류하고 중단한다.
+                    if p["shares"] == cur["shares"] and p["value_usd"] == cur["value_usd"]:
+                        raise HoldingsError(f"{f['accession']}: 신규추가 공시가 기존 줄과 완전히 같음(중복 의심) {k}")
+                    new_state[k] = {**cur, "shares": cur["shares"] + p["shares"],
+                                    "value_usd": cur["value_usd"] + p["value_usd"],
+                                    "merged_from_amendment": True}
+                else:
+                    new_state[k] = {**p, "first_public_at": f["acceptance"]}
         else:
             raise HoldingsError(f"{f['accession']}: 수정공시 유형을 알 수 없음")
         state = new_state
