@@ -14,6 +14,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     run = sub.add_parser("run", help="수집 + 빌드 (+ 새 공시 알림)")
     run.add_argument("--notify", action="store_true")
+    sub.add_parser("notify-latest", help="저장된 가장 최근 공시 알림을 다시 보냄(텔레그램 테스트)")
     sub.add_parser("build", help="저장된 공시로 events.csv, positions.csv 재생성(오프라인)")
     nf = sub.add_parser("notify-failure", help="실패 알림 전송")
     nf.add_argument("--detail", default="")
@@ -22,6 +23,16 @@ def main(argv=None):
     if args.cmd == "build":
         events, warnings = build(args.data_dir)
         print(f"이벤트 {len(events)}건, 경고 {len(warnings)}건")
+        return 0
+
+    if args.cmd == "notify-latest":
+        from .collect import load_filings
+        filings = sorted(load_filings(args.data_dir), key=lambda f: f["acceptance"])
+        if not filings:
+            raise RuntimeError("저장된 공시가 없음")
+        events, _ = build(args.data_dir)
+        rec = filings[-1]
+        notify.send("[MoatRadar 테스트] 아래는 가장 최근 공시 알림을 다시 보낸 것\n" + notify.format_new_filing(rec, events))
         return 0
 
     if args.cmd == "notify-failure":
