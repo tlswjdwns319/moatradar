@@ -287,3 +287,40 @@ def test_normalize_acceptance():
         edgar.normalize_acceptance("")
     with pytest.raises(edgar.FetchError):
         edgar.normalize_acceptance("2024-05-15 16:13:37")
+
+
+# ---------- AI 해설과 게이지 ----------
+
+def test_gauge_shape():
+    from moatradar.notify import gauge
+    assert gauge(0.0) == "[-----" + "-----]"
+    assert gauge(1.0) == "[-----#####]"
+    assert gauge(-1.0) == "[#####-----]"
+    assert gauge(5.0) == "[-----#####]"  # 100퍼센트 넘으면 가득 찬 채로 고정
+
+
+def test_ai_rejects_invented_numbers(monkeypatch):
+    from moatradar import ai
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+
+    def opener_factory(text):
+        class R:
+            def __enter__(s): return s
+            def __exit__(s, *a): return False
+            def read(s): return json.dumps({"candidates": [{"content": {"parts": [{"text": text}]}}]}).encode()
+        return lambda req, timeout=0: R()
+
+    facts = "ALPHA INCREASED +12.0%"
+    assert ai.comment(facts, opener_factory("12.0 퍼센트 늘렸네 게이야")) is not None
+    assert ai.comment(facts, opener_factory("99 퍼센트 늘렸네")) is None  # 입력에 없는 숫자
+
+
+def test_ai_fail_soft_without_key_or_on_error(monkeypatch):
+    from moatradar import ai
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    assert ai.comment("ALPHA NEW") is None
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+
+    def boom(req, timeout=0):
+        raise OSError("down")
+    assert ai.comment("ALPHA NEW", boom) is None
