@@ -324,3 +324,9 @@ def test_ai_fail_soft_without_key_or_on_error(monkeypatch):
     def boom(req, timeout=0):
         raise OSError("down")
     assert ai.comment("ALPHA NEW", boom) is None
+
+
+def test_notify_latest_cli_registered():
+    import moatradar.__main__ as m
+    import inspect
+    assert "notify-latest" in inspect.getsource(m)
