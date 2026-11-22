@@ -191,9 +191,19 @@ def test_restatement_replaces_everything():
     assert set(st) == {pos_key(r["positions"][0])} and st[pos_key(r["positions"][0])]["shares"] == 90
 
 
-def test_new_holdings_overlap_raises():
+def test_new_holdings_overlap_is_summed():
     q4 = filing("q4", "2023-12-31", "2024-02-14T21:00:00Z", [pos("A", "ALPHA", 100, 1000)])
-    a = filing("a", "2023-12-31", "2024-03-01T20:00:00Z", [pos("A", "ALPHA", 1, 10)], form="13F-HR/A", amend="NEW_HOLDINGS")
+    a = filing("a", "2023-12-31", "2024-03-01T20:00:00Z", [pos("A", "ALPHA", 2, 20)], form="13F-HR/A", amend="NEW_HOLDINGS")
+    st = visible_holdings([q4, a], "2024-03-01T20:00:00Z")
+    row = st[pos_key(q4["positions"][0])]
+    assert row["shares"] == 102 and row["value_usd"] == 1020
+    before = visible_holdings([q4, a], "2024-02-28T00:00:00Z")
+    assert before[pos_key(q4["positions"][0])]["shares"] == 100  # 정정공시 전에는 합산분이 안 보임
+
+
+def test_new_holdings_identical_line_raises():
+    q4 = filing("q4", "2023-12-31", "2024-02-14T21:00:00Z", [pos("A", "ALPHA", 100, 1000)])
+    a = filing("a", "2023-12-31", "2024-03-01T20:00:00Z", [pos("A", "ALPHA", 100, 1000)], form="13F-HR/A", amend="NEW_HOLDINGS")
     with pytest.raises(HoldingsError):
         visible_holdings([q4, a], "2024-03-01T20:00:00Z")
 
