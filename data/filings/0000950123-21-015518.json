@@ -1,0 +1,410 @@
+{
+ "acceptance": "2021-11-15T21:06:24Z",
+ "accession": "0000950123-21-015518",
+ "amendment_type": null,
+ "checks": {
+  "entry_total_ok": true,
+  "value_total_ok": true
+ },
+ "cover": {
+  "amendment_type": null,
+  "is_confidential_omitted": "false",
+  "period": "2021-09-30",
+  "report_type": "13F COMBINATION REPORT",
+  "table_entry_total": 130,
+  "table_value_total": 293447417
+ },
+ "filing_date": "2021-11-15",
+ "form": "13F-HR",
+ "period": "2021-09-30",
+ "positions": [
+  {
+   "cusip": "00287Y109",
+   "name": "ABBVIE INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 14398488,
+   "title": "COM",
+   "value_usd": 1553165000
+  },
+  {
+   "cusip": "023135106",
+   "name": "AMAZON COM INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 533300,
+   "title": "COM",
+   "value_usd": 1751912000
+  },
+  {
+   "cusip": "025816109",
+   "name": "AMERICAN EXPRESS CO",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 151610700,
+   "title": "COM",
+   "value_usd": 25399340000
+  },
+  {
+   "cusip": "037833100",
+   "name": "APPLE INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 887135554,
+   "title": "COM",
+   "value_usd": 125529681000
+  },
+  {
+   "cusip": "060505104",
+   "name": "BANK AMER CORP",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 1010100606,
+   "title": "COM",
+   "value_usd": 42878771000
+  },
+  {
+   "cusip": "064058100",
+   "name": "BANK OF NEW YORK MELLON CORP",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 72357453,
+   "title": "COM",
+   "value_usd": 3751012000
+  },
+  {
+   "cusip": "110122108",
+   "name": "BRISTOL-MYERS SQUIBB CO",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 22046936,
+   "title": "COM",
+   "value_usd": 1304517000
+  },
+  {
+   "cusip": "16119P108",
+   "name": "CHARTER COMMUNICATIONS INC N",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 4200626,
+   "title": "CL A",
+   "value_usd": 3056207000
+  },
+  {
+   "cusip": "166764100",
+   "name": "CHEVRON CORP NEW",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 28703519,
+   "title": "COM",
+   "value_usd": 2911972000
+  },
+  {
+   "cusip": "191216100",
+   "name": "COCA COLA CO",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 400000000,
+   "title": "COM",
+   "value_usd": 20988000000
+  },
+  {
+   "cusip": "23918K108",
+   "name": "DAVITA INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 36095570,
+   "title": "COM",
+   "value_usd": 4196471000
+  },
+  {
+   "cusip": "339750101",
+   "name": "FLOOR & DECOR HLDGS INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 816863,
+   "title": "CL A",
+   "value_usd": 98669000
+  },
+  {
+   "cusip": "37045V100",
+   "name": "GENERAL MTRS CO",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 60000000,
+   "title": "COM",
+   "value_usd": 3162600000
+  },
+  {
+   "cusip": "37959E102",
+   "name": "GLOBE LIFE INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 6353727,
+   "title": "COM",
+   "value_usd": 565672000
+  },
+  {
+   "cusip": "478160104",
+   "name": "JOHNSON & JOHNSON",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 327100,
+   "title": "COM",
+   "value_usd": 52827000
+  },
+  {
+   "cusip": "500754106",
+   "name": "KRAFT HEINZ CO",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 325634818,
+   "title": "COM",
+   "value_usd": 11989874000
+  },
+  {
+   "cusip": "501044101",
+   "name": "KROGER CO",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 61787910,
+   "title": "COM",
+   "value_usd": 2498086000
+  },
+  {
+   "cusip": "531229409",
+   "name": "LIBERTY MEDIA CORP DELAWARE",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 14860360,
+   "title": "COM A SIRIUSXM",
+   "value_usd": 700963000
+  },
+  {
+   "cusip": "531229607",
+   "name": "LIBERTY MEDIA CORP DELAWARE",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 43208291,
+   "title": "COM C SIRIUSXM",
+   "value_usd": 2051097000
+  },
+  {
+   "cusip": "571748102",
+   "name": "MARSH & MCLENNAN COS INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 2741755,
+   "title": "COM",
+   "value_usd": 415184000
+  },
+  {
+   "cusip": "57636Q104",
+   "name": "MASTERCARD INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 4288648,
+   "title": "CL A",
+   "value_usd": 1491077000
+  },
+  {
+   "cusip": "609207105",
+   "name": "MONDELEZ INTL INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 578000,
+   "title": "CL A",
+   "value_usd": 33628000
+  },
+  {
+   "cusip": "615369105",
+   "name": "MOODYS CORP",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 24669778,
+   "title": "COM",
+   "value_usd": 8760485000
+  },
+  {
+   "cusip": "742718109",
+   "name": "PROCTER & GAMBLE CO",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 315400,
+   "title": "COM",
+   "value_usd": 44093000
+  },
+  {
+   "cusip": "74967X103",
+   "name": "RH",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 1791967,
+   "title": "COM",
+   "value_usd": 1195081000
+  },
+  {
+   "cusip": "78462F103",
+   "name": "SPDR S&P 500 ETF TR",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 39400,
+   "title": "TR UNIT",
+   "value_usd": 16908000
+  },
+  {
+   "cusip": "82968B103",
+   "name": "SIRIUS XM HLDGS INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 43658800,
+   "title": "COM",
+   "value_usd": 266319000
+  },
+  {
+   "cusip": "833445109",
+   "name": "SNOWFLAKE INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 6125376,
+   "title": "CL A",
+   "value_usd": 1852497000
+  },
+  {
+   "cusip": "862121100",
+   "name": "STORE CAP CORP",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 24415168,
+   "title": "COM",
+   "value_usd": 782018000
+  },
+  {
+   "cusip": "872590104",
+   "name": "T-MOBILE US INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 5242000,
+   "title": "COM",
+   "value_usd": 669718000
+  },
+  {
+   "cusip": "881624209",
+   "name": "TEVA PHARMACEUTICAL INDS LTD",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 42789295,
+   "title": "SPONSORED ADR",
+   "value_usd": 416768000
+  },
+  {
+   "cusip": "902973304",
+   "name": "US BANCORP DEL",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 126417887,
+   "title": "COM NEW",
+   "value_usd": 7514279000
+  },
+  {
+   "cusip": "911312106",
+   "name": "UNITED PARCEL SERVICE INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 59400,
+   "title": "CL B",
+   "value_usd": 10817000
+  },
+  {
+   "cusip": "922908363",
+   "name": "VANGUARD INDEX FDS",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 43000,
+   "title": "S&P 500 ETF SHS",
+   "value_usd": 16959000
+  },
+  {
+   "cusip": "92343E102",
+   "name": "VERISIGN INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 12815613,
+   "title": "COM",
+   "value_usd": 2627329000
+  },
+  {
+   "cusip": "92343V104",
+   "name": "VERIZON COMMUNICATIONS INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 158824575,
+   "title": "COM",
+   "value_usd": 8578115000
+  },
+  {
+   "cusip": "92826C839",
+   "name": "VISA INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 9562460,
+   "title": "COM CL A",
+   "value_usd": 2130038000
+  },
+  {
+   "cusip": "949746101",
+   "name": "WELLS FARGO & CO NEW",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 675054,
+   "title": "COM",
+   "value_usd": 31329000
+  },
+  {
+   "cusip": "G0403H108",
+   "name": "AON PLC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 4396000,
+   "title": "SHS CL A",
+   "value_usd": 1256244000
+  },
+  {
+   "cusip": "G7709Q104",
+   "name": "ROYALTY PHARMA PLC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 13145902,
+   "title": "SHS CLASS A",
+   "value_usd": 475093000
+  },
+  {
+   "cusip": "G85158106",
+   "name": "STONECO LTD",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 10695448,
+   "title": "COM CL A",
+   "value_usd": 371346000
+  },
+  {
+   "cusip": "G9001E102",
+   "name": "LIBERTY LATIN AMERICA LTD",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 2630792,
+   "title": "COM CL A",
+   "value_usd": 34410000
+  },
+  {
+   "cusip": "G9001E128",
+   "name": "LIBERTY LATIN AMERICA LTD",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 1284020,
+   "title": "COM CL C",
+   "value_usd": 16846000
+  }
+ ],
+ "unit_as_filed": "thousands"
+}

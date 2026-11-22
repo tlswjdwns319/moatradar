@@ -1,0 +1,32 @@
+{
+ "acceptance": "2013-11-14T22:04:02Z",
+ "accession": "0000950123-13-009874",
+ "amendment_type": "NEW_HOLDINGS",
+ "checks": {
+  "entry_total_ok": true,
+  "value_total_ok": true
+ },
+ "cover": {
+  "amendment_type": "NEW_HOLDINGS",
+  "is_confidential_omitted": "false",
+  "period": "2013-06-30",
+  "report_type": "13F COMBINATION REPORT",
+  "table_entry_total": 3,
+  "table_value_total": 2822906
+ },
+ "filing_date": "2013-11-14",
+ "form": "13F-HR/A",
+ "period": "2013-06-30",
+ "positions": [
+  {
+   "cusip": "30231G102",
+   "name": "EXXON MOBIL CORP",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 31244110,
+   "title": "COM",
+   "value_usd": 2822906000
+  }
+ ],
+ "unit_as_filed": "thousands"
+}

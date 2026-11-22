@@ -1,0 +1,293 @@
+{
+ "acceptance": "2026-11-16T21:00:04Z",
+ "accession": "0001193125-26-463399",
+ "amendment_type": null,
+ "checks": {
+  "entry_total_ok": true,
+  "value_total_ok": true
+ },
+ "cover": {
+  "amendment_type": null,
+  "is_confidential_omitted": "false",
+  "period": "2026-09-30",
+  "report_type": "13F HOLDINGS REPORT",
+  "table_entry_total": 89,
+  "table_value_total": 304196581325
+ },
+ "filing_date": "2026-11-16",
+ "form": "13F-HR",
+ "period": "2026-09-30",
+ "positions": [
+  {
+   "cusip": "02005N100",
+   "name": "ALLY FINL INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 27000000,
+   "title": "COM",
+   "value_usd": 1015740001
+  },
+  {
+   "cusip": "02079K107",
+   "name": "ALPHABET INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 27188433,
+   "title": "CAP STK CL C",
+   "value_usd": 9264186660
+  },
+  {
+   "cusip": "02079K305",
+   "name": "ALPHABET INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 78791167,
+   "title": "CAP STK CL A",
+   "value_usd": 27110464741
+  },
+  {
+   "cusip": "025816109",
+   "name": "AMERICAN EXPRESS CO",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 151610700,
+   "title": "COM",
+   "value_usd": 46104813870
+  },
+  {
+   "cusip": "037833100",
+   "name": "APPLE INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 227917808,
+   "title": "COM",
+   "value_usd": 75901188420
+  },
+  {
+   "cusip": "060505104",
+   "name": "BANK OF AMER CORP",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 455860908,
+   "title": "COM",
+   "value_usd": 24812509222
+  },
+  {
+   "cusip": "14040H105",
+   "name": "CAPITAL ONE FINL CORP",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 1150000,
+   "title": "COM",
+   "value_usd": 222030500
+  },
+  {
+   "cusip": "166764100",
+   "name": "CHEVRON CORPORATION",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 84375856,
+   "title": "COM",
+   "value_usd": 17230393553
+  },
+  {
+   "cusip": "191216100",
+   "name": "COCA COLA CO",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 400000000,
+   "title": "COM",
+   "value_usd": 34432000000
+  },
+  {
+   "cusip": "23331A109",
+   "name": "D R HORTON INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 3564,
+   "title": "COM",
+   "value_usd": 487021
+  },
+  {
+   "cusip": "23918K108",
+   "name": "DAVITA INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 28697229,
+   "title": "COM",
+   "value_usd": 5019719296
+  },
+  {
+   "cusip": "247361702",
+   "name": "DELTA AIR LINES INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 64450000,
+   "title": "COM NEW",
+   "value_usd": 5378997000
+  },
+  {
+   "cusip": "47233W109",
+   "name": "JEFFERIES FINANCIAL GROUP IN",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 433558,
+   "title": "COM",
+   "value_usd": 19826607
+  },
+  {
+   "cusip": "500754106",
+   "name": "KRAFT HEINZ CO",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 325634818,
+   "title": "COM",
+   "value_usd": 7398423065
+  },
+  {
+   "cusip": "501044101",
+   "name": "KROGER CO",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 35000000,
+   "title": "COM",
+   "value_usd": 2051700000
+  },
+  {
+   "cusip": "526057104",
+   "name": "LENNAR CORP",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 26034436,
+   "title": "CL A",
+   "value_usd": 2124149633
+  },
+  {
+   "cusip": "526057302",
+   "name": "LENNAR CORP",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 553000,
+   "title": "CL B",
+   "value_usd": 44234470
+  },
+  {
+   "cusip": "530909100",
+   "name": "LIBERTY LIVE HOLDINGS INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 4986588,
+   "title": "COM SER A",
+   "value_usd": 471930689
+  },
+  {
+   "cusip": "530909308",
+   "name": "LIBERTY LIVE HOLDINGS INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 10587143,
+   "title": "COM SHS SER C",
+   "value_usd": 1029599657
+  },
+  {
+   "cusip": "546347105",
+   "name": "LOUISIANA PAC CORP",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 5664793,
+   "title": "COM",
+   "value_usd": 365662388
+  },
+  {
+   "cusip": "55616P104",
+   "name": "MACYS INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 7538800,
+   "title": "COM",
+   "value_usd": 171658476
+  },
+  {
+   "cusip": "615369105",
+   "name": "MOODYS CORP",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 24669778,
+   "title": "COM",
+   "value_usd": 11203286284
+  },
+  {
+   "cusip": "62944T105",
+   "name": "NVR INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 11112,
+   "title": "COM",
+   "value_usd": 68387582
+  },
+  {
+   "cusip": "650111107",
+   "name": "NEW YORK TIMES CO MTN BE",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 15700000,
+   "title": "CL A",
+   "value_usd": 1000090000
+  },
+  {
+   "cusip": "670346105",
+   "name": "NUCOR CORP",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 1580776,
+   "title": "COM",
+   "value_usd": 369506390
+  },
+  {
+   "cusip": "674599105",
+   "name": "OCCIDENTAL PETE CORP",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 264941431,
+   "title": "COM",
+   "value_usd": 14656559963
+  },
+  {
+   "cusip": "829933100",
+   "name": "SIRIUSXM HOLDINGS INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 124807117,
+   "title": "COMMON STOCK",
+   "value_usd": 3230008188
+  },
+  {
+   "cusip": "92343E102",
+   "name": "VERISIGN INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 5922136,
+   "title": "COM",
+   "value_usd": 1670101573
+  },
+  {
+   "cusip": "H1467J104",
+   "name": "CHUBB LIMITED",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 34249183,
+   "title": "COM",
+   "value_usd": 11139546771
+  },
+  {
+   "cusip": "T19377109",
+   "name": "BENDING SPOONS SPA",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 20689655,
+   "title": "COM SHS",
+   "value_usd": 689379305
+  }
+ ],
+ "unit_as_filed": "usd"
+}

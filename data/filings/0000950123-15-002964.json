@@ -1,0 +1,32 @@
+{
+ "acceptance": "2015-02-17T21:30:19Z",
+ "accession": "0000950123-15-002964",
+ "amendment_type": "NEW_HOLDINGS",
+ "checks": {
+  "entry_total_ok": true,
+  "value_total_ok": true
+ },
+ "cover": {
+  "amendment_type": "NEW_HOLDINGS",
+  "is_confidential_omitted": "false",
+  "period": "2014-09-30",
+  "report_type": "13F COMBINATION REPORT",
+  "table_entry_total": 3,
+  "table_value_total": 620451
+ },
+ "filing_date": "2015-02-17",
+ "form": "13F-HR/A",
+ "period": "2014-09-30",
+ "positions": [
+  {
+   "cusip": "244199105",
+   "name": "DEERE & CO",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 7567397,
+   "title": "COM",
+   "value_usd": 620451000
+  }
+ ],
+ "unit_as_filed": "thousands"
+}

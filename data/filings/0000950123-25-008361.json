@@ -1,0 +1,59 @@
+{
+ "acceptance": "2025-08-14T20:10:02Z",
+ "accession": "0000950123-25-008361",
+ "amendment_type": "NEW_HOLDINGS",
+ "checks": {
+  "entry_total_ok": true,
+  "value_total_ok": true
+ },
+ "cover": {
+  "amendment_type": "NEW_HOLDINGS",
+  "is_confidential_omitted": "false",
+  "period": "2025-03-31",
+  "report_type": "13F HOLDINGS REPORT",
+  "table_entry_total": 4,
+  "table_value_total": 1106550356
+ },
+ "filing_date": "2025-08-14",
+ "form": "13F-HR/A",
+ "period": "2025-03-31",
+ "positions": [
+  {
+   "cusip": "23331A109",
+   "name": "D R HORTON INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 1512371,
+   "title": "COM",
+   "value_usd": 192267725
+  },
+  {
+   "cusip": "526057104",
+   "name": "LENNAR CORP",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 1929972,
+   "title": "CL A",
+   "value_usd": 221522186
+  },
+  {
+   "cusip": "526057302",
+   "name": "LENNAR CORP",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 202,
+   "title": "CL B",
+   "value_usd": 22032
+  },
+  {
+   "cusip": "670346105",
+   "name": "NUCOR CORP",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 5756510,
+   "title": "COM",
+   "value_usd": 692738413
+  }
+ ],
+ "unit_as_filed": "usd"
+}

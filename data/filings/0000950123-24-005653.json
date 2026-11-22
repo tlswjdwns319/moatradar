@@ -1,0 +1,32 @@
+{
+ "acceptance": "2024-05-15T20:11:06Z",
+ "accession": "0000950123-24-005653",
+ "amendment_type": "NEW_HOLDINGS",
+ "checks": {
+  "entry_total_ok": true,
+  "value_total_ok": true
+ },
+ "cover": {
+  "amendment_type": "NEW_HOLDINGS",
+  "is_confidential_omitted": "false",
+  "period": "2023-09-30",
+  "report_type": "13F HOLDINGS REPORT",
+  "table_entry_total": 1,
+  "table_value_total": 1695320075
+ },
+ "filing_date": "2024-05-15",
+ "form": "13F-HR/A",
+ "period": "2023-09-30",
+ "positions": [
+  {
+   "cusip": "H1467J104",
+   "name": "CHUBB LIMITED",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 8143530,
+   "title": "COM",
+   "value_usd": 1695320075
+  }
+ ],
+ "unit_as_filed": "usd"
+}

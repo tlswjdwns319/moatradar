@@ -1,0 +1,32 @@
+{
+ "acceptance": "2015-09-04T20:01:15Z",
+ "accession": "0000950123-15-009742",
+ "amendment_type": "NEW_HOLDINGS",
+ "checks": {
+  "entry_total_ok": true,
+  "value_total_ok": true
+ },
+ "cover": {
+  "amendment_type": "NEW_HOLDINGS",
+  "is_confidential_omitted": "false",
+  "period": "2015-06-30",
+  "report_type": "13F COMBINATION REPORT",
+  "table_entry_total": 2,
+  "table_value_total": 2392467
+ },
+ "filing_date": "2015-09-04",
+ "form": "13F-HR/A",
+ "period": "2015-06-30",
+ "positions": [
+  {
+   "cusip": "718546104",
+   "name": "PHILLIPS 66",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 29697948,
+   "title": "COM",
+   "value_usd": 2392467000
+  }
+ ],
+ "unit_as_filed": "thousands"
+}

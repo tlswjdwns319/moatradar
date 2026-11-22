@@ -1,0 +1,50 @@
+{
+ "acceptance": "2021-02-16T21:05:50Z",
+ "accession": "0000950123-21-002781",
+ "amendment_type": "NEW_HOLDINGS",
+ "checks": {
+  "entry_total_ok": true,
+  "value_total_ok": true
+ },
+ "cover": {
+  "amendment_type": "NEW_HOLDINGS",
+  "is_confidential_omitted": "false",
+  "period": "2020-09-30",
+  "report_type": "13F COMBINATION REPORT",
+  "table_entry_total": 3,
+  "table_value_total": 7044886
+ },
+ "filing_date": "2021-02-16",
+ "form": "13F-HR/A",
+ "period": "2020-09-30",
+ "positions": [
+  {
+   "cusip": "166764100",
+   "name": "CHEVRON CORP NEW",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 44272770,
+   "title": "COM",
+   "value_usd": 3187639000
+  },
+  {
+   "cusip": "571748102",
+   "name": "MARSH & MCLENNAN COS INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 3366507,
+   "title": "COM",
+   "value_usd": 386138000
+  },
+  {
+   "cusip": "92343V104",
+   "name": "VERIZON COMMUNICATIONS INC",
+   "put_call": null,
+   "share_type": "SH",
+   "shares": 58347767,
+   "title": "COM",
+   "value_usd": 3471109000
+  }
+ ],
+ "unit_as_filed": "thousands"
+}
