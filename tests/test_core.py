@@ -399,3 +399,26 @@ def test_ai_model_order_uses_available_list(monkeypatch):
     assert any("gemini-flash-latest:generateContent" in c for c in calls)
     assert not any("gemini-3.1-pro-preview" in c for c in calls)  # 목록에 없는 모델은 안 부름
     ai._state["order"] = None
+
+
+def test_ai_failed_model_is_dropped_for_rest_of_run(monkeypatch):
+    import urllib.error
+    from moatradar import ai
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    ai._state["order"] = ["bad", "good"]
+    seen = []
+
+    class R:
+        def __enter__(s): return s
+        def __exit__(s, *a): return False
+        def read(s): return json.dumps({"candidates": [{"content": {"parts": [{"text": "ALPHA ok"}]}}]}).encode()
+
+    def opener(req, timeout=0):
+        seen.append(req.full_url)
+        if "/bad:" in req.full_url:
+            raise urllib.error.HTTPError(req.full_url, 429, "quota", {}, None)
+        return R()
+    assert ai.comment("ALPHA", opener) == "ALPHA ok"
+    assert ai.comment("ALPHA", opener) == "ALPHA ok"
+    assert sum("/bad:" in u for u in seen) == 1  # 두 번째 호출부터는 bad를 건너뜀
+    ai._state["order"] = None
