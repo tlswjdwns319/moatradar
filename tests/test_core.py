@@ -305,6 +305,7 @@ def test_gauge_shape():
 def test_ai_rejects_invented_numbers(monkeypatch):
     from moatradar import ai
     monkeypatch.setenv("GEMINI_API_KEY", "x")
+    ai._state["order"] = ["m1"]
 
     def opener_factory(text):
         class R:
@@ -323,6 +324,7 @@ def test_ai_fail_soft_without_key_or_on_error(monkeypatch):
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     assert ai.comment("ALPHA NEW") is None
     monkeypatch.setenv("GEMINI_API_KEY", "x")
+    ai._state["order"] = ["m1"]
 
     def boom(req, timeout=0):
         raise OSError("down")
@@ -373,3 +375,27 @@ def test_format_heartbeat_and_silent_flag(monkeypatch):
     monkeypatch.setattr(notify.urllib.request, "urlopen", lambda req, timeout=0: (sent.update(body=json.loads(req.data)), R())[1])
     notify.send("x", silent=True)
     assert sent["body"]["disable_notification"] is True
+
+
+def test_ai_model_order_uses_available_list(monkeypatch):
+    from moatradar import ai
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    ai._state["order"] = None
+    calls = []
+
+    class R:
+        def __init__(s, body): s.body = body
+        def __enter__(s): return s
+        def __exit__(s, *a): return False
+        def read(s): return json.dumps(s.body).encode()
+
+    def opener(req, timeout=0):
+        calls.append(req.full_url)
+        if req.full_url.endswith("pageSize=200"):
+            return R({"models": [{"name": "models/gemini-flash-latest", "supportedGenerationMethods": ["generateContent"]},
+                                 {"name": "models/other", "supportedGenerationMethods": ["embedContent"]}]})
+        return R({"candidates": [{"content": {"parts": [{"text": "ALPHA 늘렸네"}]}}]})
+    assert ai.comment("ALPHA NEW", opener) == "ALPHA 늘렸네"
+    assert any("gemini-flash-latest:generateContent" in c for c in calls)
+    assert not any("gemini-3.1-pro-preview" in c for c in calls)  # 목록에 없는 모델은 안 부름
+    ai._state["order"] = None
