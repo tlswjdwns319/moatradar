@@ -1,5 +1,8 @@
 """모든 픽스처는 테스트용 가짜 데이터(SYNTHETIC)다. 실제 버크셔 수치가 아니다."""
 import json
+from datetime import datetime
+
+from moatradar.notify import KST
 
 import pytest
 
@@ -330,3 +333,43 @@ def test_notify_latest_cli_registered():
     import moatradar.__main__ as m
     import inspect
     assert "notify-latest" in inspect.getsource(m)
+
+
+# ---------- 알림 포맷(SYNTHETIC 데이터) ----------
+
+def _ev(name, action, before, after, pct, flags=(), cusip="000000000"):
+    return {"observable_at": "2026-11-16T21:00:04Z", "name": name, "action": action, "cusip": cusip,
+            "shares_before": before, "shares_after": after, "pct_change": pct,
+            "value_usd_before": before * 100, "value_usd_after": after * 100, "flags": list(flags)}
+
+
+def test_format_new_filing_v5_style_and_flags_excluded():
+    from moatradar.notify import format_new_filing, bar
+    rec = {"acceptance": "2026-11-16T21:00:04Z", "form": "13F-HR", "amendment_type": None,
+           "period": "2026-09-30", "positions": [1, 2, 3]}
+    evs = [_ev("ALPHA", "INCREASED", 100, 150, 0.5), _ev("BETA", "DECREASED", 100, 10, -0.9),
+           _ev("GAMMA", "NEW", 0, 5, None), _ev("DELTA", "INCREASED", 10, 40, 3.0, flags=["SPLIT_SUSPECT"])]
+    out = format_new_filing(rec, evs, now=datetime(2026, 11, 23, 8, 0, tzinfo=KST))
+    assert "13F 요약 2026-11-23" in out and "ALPHA +50.0%" in out and "BETA -90.0%" in out
+    assert "DELTA" not in out.split("주의")[0]  # 의심 건은 상세에 안 나옴
+    assert "의심 1건" in out
+    assert bar(0.5).count("\U0001F7E9") == 5 and bar(-0.9).count("\U0001F7E5") == 9
+
+
+def test_format_heartbeat_and_silent_flag(monkeypatch):
+    from moatradar import notify
+    f = {"acceptance": "2026-11-16T21:00:04Z", "period": "2026-09-30"}
+    out = notify.format_heartbeat([f], [_ev("A", "NEW", 0, 1, None, flags=["SPLIT_SUSPECT"])],
+                                  now=datetime(2026, 11, 23, 8, 0, tzinfo=KST))
+    assert "무음" in out and "의심 이벤트 1건" in out
+    sent = {}
+
+    class R:
+        status = 200
+        def __enter__(s): return s
+        def __exit__(s, *a): return False
+    monkeypatch.setenv("MOATRADAR_TG_TOKEN", "t")
+    monkeypatch.setenv("MOATRADAR_TG_CHAT_ID", "1")
+    monkeypatch.setattr(notify.urllib.request, "urlopen", lambda req, timeout=0: (sent.update(body=json.loads(req.data)), R())[1])
+    notify.send("x", silent=True)
+    assert sent["body"]["disable_notification"] is True
