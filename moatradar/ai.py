@@ -10,7 +10,10 @@ import urllib.error
 import urllib.request
 
 # 앞 모델이 안 되면(프리뷰 미지원, 한도 등) 다음 모델로 넘어간다. 키는 로그에 절대 안 찍는다.
-MODELS = [m.strip() for m in os.environ.get("GEMINI_MODELS", "gemini-2.5-flash,gemini-2.0-flash,gemini-2.5-flash-lite").split(",") if m.strip()]
+# v5 엔진과 같은 순서(센 모델부터). 계정이 실제로 쓸 수 있는 모델 목록과 교집합만 시도한다.
+PREFERRED = ["gemini-3.1-pro-preview", "gemini-pro-latest", "gemini-flash-latest", "gemini-2.5-flash", "gemini-3.5-flash"]
+BASE = "https://generativelanguage.googleapis.com/v1beta"
+_state = {"order": None}
 _NUM = re.compile(r"\d[\d,]*\.?\d*")
 
 PROMPT = (
@@ -29,6 +32,32 @@ def _log(msg):
     print(f"[ai] {msg}", file=sys.stderr)
 
 
+def _available(key, opener):
+    req = urllib.request.Request(f"{BASE}/models?pageSize=200", headers={"x-goog-api-key": key})
+    with opener(req, timeout=30) as r:
+        items = json.loads(r.read().decode("utf-8")).get("models", [])
+    return {i["name"].split("/")[-1] for i in items if "generateContent" in i.get("supportedGenerationMethods", [])}
+
+
+def _order(key, opener):
+    if _state["order"] is None:
+        try:
+            names = _available(key, opener)
+            order = [m for m in PREFERRED if m in names]
+            if not order:  # 선호 목록이 하나도 없으면 flash 계열 아무거나
+                order = sorted(n for n in names if "flash" in n and "image" not in n and "tts" not in n)[:3]
+            _log(f"사용 가능 모델 {len(names)}개, 시도 순서 {order}")
+        except Exception as e:
+            _log(f"모델 목록 조회 실패 {type(e).__name__}, 기본 목록 사용")
+            order = list(PREFERRED)
+        _state["order"] = order
+    return _state["order"]
+
+
+def _log(msg):
+    print(f"[ai] {msg}", file=sys.stderr)
+
+
 def comment(facts, opener=urllib.request.urlopen):
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
@@ -37,18 +66,20 @@ def comment(facts, opener=urllib.request.urlopen):
     if not facts:
         return None
     body = json.dumps({"contents": [{"parts": [{"text": PROMPT.format(facts=facts)}]}]}).encode("utf-8")
-    for model in MODELS:
+    for model in list(_order(key, opener)):
         req = urllib.request.Request(
-            f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+            f"{BASE}/models/{model}:generateContent",
             data=body,
             headers={"Content-Type": "application/json", "x-goog-api-key": key},
         )
         try:
-            with opener(req, timeout=30) as r:
+            with opener(req, timeout=40) as r:
                 data = json.loads(r.read().decode("utf-8"))
             text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
         except urllib.error.HTTPError as e:
             _log(f"{model} HTTP {e.code}")
+            if e.code in (404, 400, 403):  # 이 키로는 못 쓰는 모델이니 이후 호출에서 뺀다
+                _state["order"] = [m for m in _state["order"] if m != model]
             continue
         except Exception as e:
             _log(f"{model} 실패 {type(e).__name__}")
