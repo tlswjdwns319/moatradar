@@ -86,7 +86,7 @@ def comment(facts, opener=urllib.request.urlopen):
             headers={"Content-Type": "application/json", "x-goog-api-key": key},
         )
         try:
-            with opener(req, timeout=25) as r:
+            with opener(req, timeout=60) as r:
                 data = json.loads(r.read().decode("utf-8"))
             text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
         except urllib.error.HTTPError as e:

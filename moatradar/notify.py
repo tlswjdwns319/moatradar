@@ -91,7 +91,7 @@ def format_new_filing(rec, events, now=None):
     moves = top_moves(mine)
     if moves:
         lines.append("\U0001F4DD 종목별 상세 (변화 큰 순)")
-        for e in moves:
+        for rank, e in enumerate(moves):
             icon = "\U0001F53A" if e["pct_change"] > 0 else "\U0001F53B"
             big = abs(e["pct_change"]) >= 0.5
             lines.append(f"{icon} {_label(e, mine)} {e['pct_change'] * 100:+.1f}%")
@@ -102,7 +102,7 @@ def format_new_filing(rec, events, now=None):
                 lines.append("\U0001F7E1 판단: 직접 검토 (13F 큰 변화 + 검증 통과, 가치 필터는 아직 없음)")
             else:
                 lines.append("\U0001F7E0 판단: 관망 (변화 크기 작음, 가치 필터는 아직 없음)")
-            note = ai.comment(f"{e['name']} {e['action']} {e['pct_change'] * 100:+.1f}% "
+            note = rank < 3 and ai.comment(f"{e['name']} {e['action']} {e['pct_change'] * 100:+.1f}% "
                               f"{e['shares_before']:,}주에서 {e['shares_after']:,}주로 변함 (기준분기 {rec['period']})")
             if note:
                 lines.append(f"\U0001F4AC {note}")
