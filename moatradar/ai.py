@@ -28,6 +28,10 @@ def _nums(text):
     return {n.replace(",", "").rstrip(".") for n in _NUM.findall(text)}
 
 
+def _drop(model):
+    _state["order"] = [m for m in (_state["order"] or []) if m != model]
+
+
 def _log(msg):
     print(f"[ai] {msg}", file=sys.stderr)
 
@@ -54,6 +58,10 @@ def _order(key, opener):
     return _state["order"]
 
 
+def _drop(model):
+    _state["order"] = [m for m in (_state["order"] or []) if m != model]
+
+
 def _log(msg):
     print(f"[ai] {msg}", file=sys.stderr)
 
@@ -73,16 +81,16 @@ def comment(facts, opener=urllib.request.urlopen):
             headers={"Content-Type": "application/json", "x-goog-api-key": key},
         )
         try:
-            with opener(req, timeout=40) as r:
+            with opener(req, timeout=25) as r:
                 data = json.loads(r.read().decode("utf-8"))
             text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
         except urllib.error.HTTPError as e:
             _log(f"{model} HTTP {e.code}")
-            if e.code in (404, 400, 403):  # 이 키로는 못 쓰는 모델이니 이후 호출에서 뺀다
-                _state["order"] = [m for m in _state["order"] if m != model]
+            _drop(model)  # 한도(429), 미지원(404) 등은 이번 실행 동안 다시 안 부른다
             continue
         except Exception as e:
             _log(f"{model} 실패 {type(e).__name__}")
+            _drop(model)
             continue
         extra = _nums(text) - _nums(facts)
         if not text or extra:
