@@ -10,8 +10,13 @@ from pathlib import Path
 
 START_CASH = 100_000.0
 N_MAX = 20            # 목표 비중 = 총자산 / N_MAX (5%)
-TRANCHES = 3          # 분할매수 횟수
-GAP_DAYS = 28         # 분할매수 간격
+FIRST_FRAC = 1 / 3    # 첫 매수는 목표 금액의 3분의 1
+GAP_DAYS = 14         # 추가매수 최소 간격
+DIP = 0.05            # 평단보다 5% 이상 내리면 추가매수 후보(눌림목)
+RISE = 0.05           # 평단보다 5% 이상 오르면 추가매수 후보(상승 확인)
+ADD_FRAC = 0.5        # 추가매수는 남은 목표의 절반, 단 최소 첫 매수 크기
+STOP_ADD_DD = 0.20    # 평단보다 20% 넘게 빠지면 더 안 산다(물타기 중단)
+MAX_BUYS = 6          # 한 종목 최대 매수 횟수(안전장치)
 DROP_SELL = 2         # 연속으로 선정에서 빠지면 매도
 COST = 0.001          # 슬리피지 + 수수료 한쪽
 BENCH = "VOO"
@@ -54,14 +59,31 @@ def step(ledger, picks, prices, today, strategy="S2"):
             ledger["plans"].pop(t, None)
             ledger["dropped"].pop(t, None)
     eq = equity(ledger, prices)
+    target = eq / N_MAX
     for t in picks:
         plan = ledger["plans"].setdefault(t, {"done": 0, "last": None})
-        if plan["done"] >= TRANCHES or (plan["last"] and _days(plan["last"], today) < GAP_DAYS):
-            continue
-        spend = min(eq / N_MAX / TRANCHES, ledger["cash"])
+        pos = ledger["positions"].get(t)
+        px_now = prices[t]
+        if pos is None:
+            spend, why = target * FIRST_FRAC, f"첫 매수 (목표의 {FIRST_FRAC * 100:.0f}%)"
+        else:
+            if plan["done"] >= MAX_BUYS or (plan["last"] and _days(plan["last"], today) < GAP_DAYS):
+                continue
+            chg = px_now / pos["avg_cost"] - 1
+            remaining = target - pos["qty"] * pos["avg_cost"]
+            if chg <= -STOP_ADD_DD or remaining < target * 0.05:
+                continue
+            if chg <= -DIP:
+                why = f"하락 추가매수 (평단 대비 {chg * 100:+.1f}%)"
+            elif chg >= RISE:
+                why = f"상승 확인 추가매수 (평단 대비 {chg * 100:+.1f}%)"
+            else:
+                continue
+            spend = min(max(target * FIRST_FRAC, remaining * ADD_FRAC), remaining)
+        spend = min(spend, ledger["cash"])
         if spend < 1:
             continue
-        px = prices[t] * (1 + COST)
+        px = px_now * (1 + COST)
         qty = spend / px
         pos = ledger["positions"].setdefault(t, {"qty": 0.0, "avg_cost": 0.0, "opened": today})
         pos["avg_cost"] = (pos["qty"] * pos["avg_cost"] + qty * px) / (pos["qty"] + qty)
@@ -70,7 +92,7 @@ def step(ledger, picks, prices, today, strategy="S2"):
         plan["done"] += 1
         plan["last"] = today
         ledger["trades"].append({"date": today, "ticker": t, "side": "BUY", "qty": qty, "price": px,
-                                 "reason": f"분할매수 {plan['done']}/{TRANCHES}", "strategy": strategy})
+                                 "reason": f"{plan['done']}회차, {why}", "strategy": strategy})
     return ledger
 
 
@@ -83,7 +105,8 @@ def summary(ledger, prices, today):
         cost = p["qty"] * p["avg_cost"]
         pos.append({"ticker": t, "qty": p["qty"], "avg_cost": p["avg_cost"], "price": prices[t], "value": val,
                     "pnl_usd": val - cost, "pnl_pct": val / cost - 1 if cost else None,
-                    "tranches": f"{ledger['plans'].get(t, {}).get('done', 0)}/{TRANCHES}"})
+                    "tranches": f"{ledger['plans'].get(t, {}).get('done', 0)}회",
+                    "fill_pct": cost / (equity(ledger, prices) / N_MAX)})
     eq = equity(ledger, prices)
     bench_eq = ledger["bench_qty"] * prices[BENCH]
     closed = ledger["closed"]
