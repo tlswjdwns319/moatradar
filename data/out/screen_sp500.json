@@ -1,0 +1,5803 @@
+{
+ "summary": [
+  {
+   "rule": "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20",
+   "vs": "SPY 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 36,
+    "mean": 0.007499636901566829,
+    "t": 1.2456732370953236,
+    "hit": 0.5555555555555556
+   },
+   "test": {
+    "periods": 15,
+    "mean": -0.021518462805184286,
+    "t": -1.3708659432785273,
+    "hit": 0.4
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20",
+   "vs": "SPY 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 9,
+    "mean": 0.02483779765093276,
+    "t": 1.7326551616032126,
+    "hit": 0.5555555555555556
+   },
+   "test": {
+    "periods": 3,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20",
+   "vs": "SPY 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 3,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 1,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20",
+   "vs": "유니버스 평균 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 36,
+    "mean": -0.004151268263782041,
+    "t": -0.783588041776664,
+    "hit": 0.4722222222222222
+   },
+   "test": {
+    "periods": 15,
+    "mean": -0.017454686275348096,
+    "t": -1.2081876983747648,
+    "hit": 0.26666666666666666
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20",
+   "vs": "유니버스 평균 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 9,
+    "mean": -0.020929158080127803,
+    "t": -2.289260036053814,
+    "hit": 0.2222222222222222
+   },
+   "test": {
+    "periods": 3,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20",
+   "vs": "유니버스 평균 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 3,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 1,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20",
+   "vs": "SPY 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 36,
+    "mean": 0.006089268712951577,
+    "t": 1.1755341119957268,
+    "hit": 0.5
+   },
+   "test": {
+    "periods": 15,
+    "mean": -0.0020990261005663664,
+    "t": -0.2374370812911151,
+    "hit": 0.5333333333333333
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20",
+   "vs": "SPY 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 9,
+    "mean": 0.022925143337860665,
+    "t": 1.1185952572787006,
+    "hit": 0.7777777777777778
+   },
+   "test": {
+    "periods": 3,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20",
+   "vs": "SPY 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 3,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 1,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20",
+   "vs": "유니버스 평균 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 36,
+    "mean": -0.0055616364523972915,
+    "t": -1.1045348117745017,
+    "hit": 0.3611111111111111
+   },
+   "test": {
+    "periods": 15,
+    "mean": 0.0019647504292698236,
+    "t": 0.23840796080532242,
+    "hit": 0.6
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20",
+   "vs": "유니버스 평균 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 9,
+    "mean": -0.022841812393199896,
+    "t": -1.0610986465607435,
+    "hit": 0.1111111111111111
+   },
+   "test": {
+    "periods": 3,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20",
+   "vs": "유니버스 평균 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 3,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 1,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부",
+   "vs": "SPY 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 36,
+    "mean": 0.007014924211649735,
+    "t": 1.1191405153086964,
+    "hit": 0.5
+   },
+   "test": {
+    "periods": 15,
+    "mean": -0.019702741772504927,
+    "t": -1.12523220148757,
+    "hit": 0.5333333333333333
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부",
+   "vs": "SPY 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 9,
+    "mean": 0.023224697948282684,
+    "t": 1.3624818452175311,
+    "hit": 0.6666666666666666
+   },
+   "test": {
+    "periods": 3,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부",
+   "vs": "SPY 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 3,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 1,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부",
+   "vs": "유니버스 평균 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 36,
+    "mean": -0.004635980953699135,
+    "t": -0.7997065402747173,
+    "hit": 0.4722222222222222
+   },
+   "test": {
+    "periods": 15,
+    "mean": -0.015638965242668737,
+    "t": -0.9194970649325787,
+    "hit": 0.3333333333333333
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부",
+   "vs": "유니버스 평균 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 9,
+    "mean": -0.022542257782777877,
+    "t": -1.7481560654227175,
+    "hit": 0.3333333333333333
+   },
+   "test": {
+    "periods": 3,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부",
+   "vs": "유니버스 평균 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 3,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 1,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "S4 버핏 점수표 통과 중 FCF 수익률 상위 20",
+   "vs": "SPY 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 32,
+    "mean": -0.013153066579194697,
+    "t": -1.6602045193821686,
+    "hit": 0.46875
+   },
+   "test": {
+    "periods": 15,
+    "mean": -0.012118587841462032,
+    "t": -0.7477092871884744,
+    "hit": 0.5333333333333333
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "S4 버핏 점수표 통과 중 FCF 수익률 상위 20",
+   "vs": "SPY 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 8,
+    "mean": -0.05484913290966857,
+    "t": -1.2955517479110603,
+    "hit": 0.375
+   },
+   "test": {
+    "periods": 3,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "S4 버핏 점수표 통과 중 FCF 수익률 상위 20",
+   "vs": "SPY 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 2,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 1,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "S4 버핏 점수표 통과 중 FCF 수익률 상위 20",
+   "vs": "유니버스 평균 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 32,
+    "mean": -0.02467439581882465,
+    "t": -3.046327507945493,
+    "hit": 0.34375
+   },
+   "test": {
+    "periods": 15,
+    "mean": -0.008054811311625842,
+    "t": -0.5185710148273911,
+    "hit": 0.4666666666666667
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "S4 버핏 점수표 통과 중 FCF 수익률 상위 20",
+   "vs": "유니버스 평균 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 8,
+    "mean": -0.09946409165940483,
+    "t": -2.5938852492132374,
+    "hit": 0.25
+   },
+   "test": {
+    "periods": 3,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "S4 버핏 점수표 통과 중 FCF 수익률 상위 20",
+   "vs": "유니버스 평균 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 2,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 1,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "S5 버핏 점수표 통과 + 버크셔 보유 종목",
+   "vs": "SPY 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 7,
+    "mean": -0.09011739398066643,
+    "t": -1.4270726544566195,
+    "hit": 0.2857142857142857
+   },
+   "test": {
+    "periods": 3,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "S5 버핏 점수표 통과 + 버크셔 보유 종목",
+   "vs": "SPY 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "S5 버핏 점수표 통과 + 버크셔 보유 종목",
+   "vs": "SPY 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "S5 버핏 점수표 통과 + 버크셔 보유 종목",
+   "vs": "유니버스 평균 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 7,
+    "mean": -0.11573223059221315,
+    "t": -1.684315843248681,
+    "hit": 0.2857142857142857
+   },
+   "test": {
+    "periods": 3,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "S5 버핏 점수표 통과 + 버크셔 보유 종목",
+   "vs": "유니버스 평균 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "S5 버핏 점수표 통과 + 버크셔 보유 종목",
+   "vs": "유니버스 평균 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  }
+ ],
+ "periods": [
+  {
+   "date": "2014-01-01",
+   "bench": 0.03368070156533487,
+   "universe": 0.061670094740688366,
+   "scored": 452,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.01400958030218607,
+     "picks": [
+      "GPC",
+      "DGX",
+      "MPC",
+      "CSCO",
+      "HUM",
+      "MSFT",
+      "NTAP",
+      "GEN",
+      "TPR",
+      "GIS",
+      "TEL",
+      "MCK",
+      "BEN",
+      "SYK",
+      "TT",
+      "WMT",
+      "PH",
+      "PPG",
+      "FICO",
+      "NDSN"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.028287345866455274,
+     "picks": [
+      "DPZ",
+      "PM",
+      "MAR",
+      "TPR",
+      "SPGI",
+      "BEN",
+      "CF",
+      "MPC",
+      "MO",
+      "CMI",
+      "BF-B",
+      "VRSK",
+      "GPC",
+      "PPG",
+      "PH",
+      "MMM",
+      "MSFT",
+      "GEN",
+      "KO",
+      "BIIB"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 14,
+     "ret": 0.0346814528013509,
+     "picks": [
+      "GPC",
+      "DGX",
+      "MPC",
+      "CSCO",
+      "HUM",
+      "MSFT",
+      "NTAP",
+      "GEN",
+      "TPR",
+      "GIS",
+      "TEL",
+      "MCK",
+      "BEN",
+      "SYK"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2014-04-01",
+   "bench": 0.051654856226707624,
+   "universe": 0.04851477300332048,
+   "scored": 452,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.061846448920655966,
+     "picks": [
+      "GL",
+      "CSCO",
+      "CNC",
+      "GEN",
+      "NTAP",
+      "TPR",
+      "HUM",
+      "MSFT",
+      "GD",
+      "GPC",
+      "GIS",
+      "BBY",
+      "BEN",
+      "TEL",
+      "MCK",
+      "FICO",
+      "ALB",
+      "PH",
+      "NDSN",
+      "DGX"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.047386740790189674,
+     "picks": [
+      "PM",
+      "MAR",
+      "DPZ",
+      "TPR",
+      "BEN",
+      "MO",
+      "CL",
+      "CF",
+      "BF-B",
+      "VRSK",
+      "PH",
+      "CMI",
+      "MMM",
+      "PPG",
+      "CNC",
+      "SPGI",
+      "MSFT",
+      "GEN",
+      "BIIB",
+      "GILD"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 18,
+     "ret": 0.061863973124197,
+     "picks": [
+      "GL",
+      "CSCO",
+      "CNC",
+      "GEN",
+      "NTAP",
+      "TPR",
+      "HUM",
+      "MSFT",
+      "GD",
+      "GPC",
+      "GIS",
+      "BBY",
+      "BEN",
+      "TEL",
+      "MCK",
+      "FICO",
+      "ALB",
+      "PH"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2014-07-01",
+   "bench": -0.008991075484281685,
+   "universe": -0.018091496114347624,
+   "scored": 454,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": -0.020913360408313826,
+     "picks": [
+      "GL",
+      "TPR",
+      "NTAP",
+      "CSCO",
+      "CNC",
+      "MSFT",
+      "GPC",
+      "GIS",
+      "GD",
+      "GEN",
+      "HUM",
+      "TEL",
+      "BEN",
+      "BBY",
+      "PH",
+      "ALB",
+      "DGX",
+      "FICO",
+      "MA",
+      "NDSN"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.012927338078627094,
+     "picks": [
+      "PM",
+      "MAR",
+      "DPZ",
+      "TPR",
+      "BEN",
+      "MO",
+      "CL",
+      "BF-B",
+      "CF",
+      "VRSK",
+      "PH",
+      "CMI",
+      "MMM",
+      "PPG",
+      "CNC",
+      "SPGI",
+      "MSFT",
+      "NTAP",
+      "BIIB",
+      "GILD"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 14,
+     "ret": 0.009130605377934135,
+     "picks": [
+      "GL",
+      "TPR",
+      "NTAP",
+      "CSCO",
+      "CNC",
+      "MSFT",
+      "GPC",
+      "GIS",
+      "GD",
+      "GEN",
+      "HUM",
+      "TEL",
+      "BEN",
+      "BBY"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2014-10-01",
+   "bench": 0.06284475857737637,
+   "universe": 0.09784591953987679,
+   "scored": 456,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.12795727097491558,
+     "picks": [
+      "GL",
+      "CAH",
+      "NTAP",
+      "TPR",
+      "GPC",
+      "PH",
+      "CNC",
+      "GEN",
+      "TEL",
+      "HUM",
+      "MSFT",
+      "GD",
+      "ALB",
+      "BEN",
+      "FICO",
+      "BBY",
+      "RMD",
+      "DGX",
+      "NDSN",
+      "PPG"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.088175084733309,
+     "picks": [
+      "PM",
+      "MAR",
+      "DPZ",
+      "TPR",
+      "BEN",
+      "MO",
+      "CL",
+      "BF-B",
+      "CF",
+      "VRSK",
+      "RMD",
+      "CMI",
+      "MMM",
+      "CAH",
+      "PPG",
+      "CNC",
+      "SPGI",
+      "NTAP",
+      "BIIB",
+      "GILD"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 15,
+     "ret": 0.1205056722845607,
+     "picks": [
+      "GL",
+      "CAH",
+      "NTAP",
+      "TPR",
+      "GPC",
+      "PH",
+      "CNC",
+      "GEN",
+      "TEL",
+      "HUM",
+      "MSFT",
+      "GD",
+      "ALB",
+      "BEN",
+      "FICO"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2015-01-01",
+   "bench": 0.005784036553113436,
+   "universe": 0.034576528320109705,
+   "scored": 457,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.030677263637654446,
+     "picks": [
+      "GL",
+      "NTAP",
+      "CAH",
+      "TPR",
+      "BEN",
+      "PH",
+      "MSFT",
+      "GEN",
+      "ALB",
+      "GPC",
+      "HUM",
+      "GD",
+      "CNC",
+      "TEL",
+      "AMAT",
+      "FICO",
+      "NDSN",
+      "KO",
+      "DGX",
+      "RMD"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.05911521306004704,
+     "picks": [
+      "PM",
+      "MAR",
+      "DPZ",
+      "BEN",
+      "TPR",
+      "MO",
+      "CL",
+      "BF-B",
+      "CF",
+      "VRSK",
+      "RMD",
+      "CMI",
+      "MMM",
+      "CAH",
+      "PPG",
+      "CNC",
+      "SPGI",
+      "NTAP",
+      "BIIB",
+      "GILD"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 15,
+     "ret": 0.003856618186452097,
+     "picks": [
+      "GL",
+      "NTAP",
+      "CAH",
+      "TPR",
+      "BEN",
+      "PH",
+      "MSFT",
+      "GEN",
+      "ALB",
+      "GPC",
+      "HUM",
+      "GD",
+      "CNC",
+      "TEL",
+      "AMAT"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 1,
+     "ret": -0.07373686139827362,
+     "picks": [
+      "BEN"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2015-04-01",
+   "bench": 0.013657180454628604,
+   "universe": 0.010252251422360314,
+   "scored": 458,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.015071589220126228,
+     "picks": [
+      "CNC",
+      "BBY",
+      "NTAP",
+      "GILD",
+      "CAH",
+      "GD",
+      "MSFT",
+      "SWK",
+      "GPC",
+      "TPR",
+      "PH",
+      "BEN",
+      "GEN",
+      "IVZ",
+      "EBAY",
+      "TDY",
+      "AMAT",
+      "UNH",
+      "UHS",
+      "TEL"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.01787512393689382,
+     "picks": [
+      "PM",
+      "TJX",
+      "DPZ",
+      "GILD",
+      "HSY",
+      "BEN",
+      "MA",
+      "TPR",
+      "CL",
+      "MO",
+      "CNC",
+      "MMM",
+      "VRSK",
+      "ANET",
+      "BIIB",
+      "BF-B",
+      "RMD",
+      "GD",
+      "CMI",
+      "BKNG"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 19,
+     "ret": 0.02072437340474178,
+     "picks": [
+      "CNC",
+      "BBY",
+      "NTAP",
+      "GILD",
+      "CAH",
+      "GD",
+      "MSFT",
+      "SWK",
+      "GPC",
+      "TPR",
+      "PH",
+      "BEN",
+      "GEN",
+      "IVZ",
+      "EBAY",
+      "TDY",
+      "AMAT",
+      "UNH",
+      "UHS"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 5,
+     "ret": -0.04899797373380057,
+     "picks": [
+      "BEN",
+      "WMT",
+      "MMM",
+      "BIIB",
+      "CMI"
+     ]
+    },
+    "S5 버핏 점수표 통과 + 버크셔 보유 종목": {
+     "n": 1,
+     "ret": -0.10578362947791764,
+     "picks": [
+      "WMT"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2015-07-01",
+   "bench": -0.06925850454540716,
+   "universe": -0.06397509961459023,
+   "scored": 460,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": -0.12505052555965684,
+     "picks": [
+      "NTAP",
+      "BBY",
+      "CNC",
+      "TPR",
+      "CAH",
+      "WMT",
+      "GPC",
+      "BEN",
+      "PH",
+      "GD",
+      "AMAT",
+      "GILD",
+      "IVZ",
+      "MSFT",
+      "TDY",
+      "SWK",
+      "EBAY",
+      "PPG",
+      "GEN",
+      "UNH"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": -0.09355104793187048,
+     "picks": [
+      "PM",
+      "TJX",
+      "DPZ",
+      "GILD",
+      "HSY",
+      "BEN",
+      "MA",
+      "TPR",
+      "CL",
+      "MO",
+      "WSM",
+      "CNC",
+      "MMM",
+      "VRSK",
+      "BF-B",
+      "ANET",
+      "BIIB",
+      "RMD",
+      "GD",
+      "CMI"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 21,
+     "ret": -0.12253909563142056,
+     "picks": [
+      "NTAP",
+      "BBY",
+      "CNC",
+      "TPR",
+      "CAH",
+      "WMT",
+      "GPC",
+      "BEN",
+      "PH",
+      "GD",
+      "AMAT",
+      "GILD",
+      "IVZ",
+      "MSFT",
+      "TDY",
+      "SWK",
+      "EBAY",
+      "PPG",
+      "GEN",
+      "UNH",
+      "TEL"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 5,
+     "ret": -0.1850623679360701,
+     "picks": [
+      "WMT",
+      "BEN",
+      "MMM",
+      "BIIB",
+      "CMI"
+     ]
+    },
+    "S5 버핏 점수표 통과 + 버크셔 보유 종목": {
+     "n": 1,
+     "ret": -0.10176563550583051,
+     "picks": [
+      "WMT"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2015-10-01",
+   "bench": 0.05249778461098842,
+   "universe": 0.04466268200657685,
+   "scored": 462,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.055854794341341815,
+     "picks": [
+      "CNC",
+      "EBAY",
+      "NTAP",
+      "BBY",
+      "TPR",
+      "BEN",
+      "CAH",
+      "AMAT",
+      "IVZ",
+      "GILD",
+      "WMT",
+      "PH",
+      "PPG",
+      "GPC",
+      "TDY",
+      "GD",
+      "GEN",
+      "SWK",
+      "MSFT",
+      "UNH"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.024960333027388412,
+     "picks": [
+      "PM",
+      "TJX",
+      "DPZ",
+      "GILD",
+      "HSY",
+      "BEN",
+      "MA",
+      "CL",
+      "MO",
+      "CAH",
+      "WSM",
+      "CNC",
+      "MMM",
+      "VRSK",
+      "BF-B",
+      "ANET",
+      "BIIB",
+      "RMD",
+      "GD",
+      "CMI"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 24,
+     "ret": 0.05117387127512427,
+     "picks": [
+      "CNC",
+      "EBAY",
+      "NTAP",
+      "BBY",
+      "TPR",
+      "BEN",
+      "CAH",
+      "AMAT",
+      "IVZ",
+      "GILD",
+      "WMT",
+      "PH",
+      "PPG",
+      "GPC",
+      "TDY",
+      "GD",
+      "GEN",
+      "SWK",
+      "MSFT",
+      "UNH",
+      "TEL",
+      "NDSN",
+      "TT",
+      "UHS"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 6,
+     "ret": 0.0025545030768457768,
+     "picks": [
+      "BEN",
+      "CAH",
+      "WMT",
+      "MMM",
+      "BIIB",
+      "CMI"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2016-01-01",
+   "bench": 0.03465896992854667,
+   "universe": 0.05667470670799336,
+   "scored": 464,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.05333792557827244,
+     "picks": [
+      "NTAP",
+      "CNC",
+      "EBAY",
+      "BBY",
+      "BEN",
+      "WMT",
+      "TPR",
+      "PH",
+      "GILD",
+      "GPN",
+      "CAH",
+      "IVZ",
+      "TDY",
+      "GPC",
+      "AAPL",
+      "GD",
+      "PPG",
+      "GEN",
+      "SWK",
+      "UNH"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.03720950162438358,
+     "picks": [
+      "PM",
+      "TJX",
+      "DPZ",
+      "GILD",
+      "HSY",
+      "BEN",
+      "MA",
+      "CL",
+      "AAPL",
+      "MO",
+      "CAH",
+      "WSM",
+      "CNC",
+      "MMM",
+      "VRSK",
+      "BF-B",
+      "ANET",
+      "BIIB",
+      "RMD",
+      "GD"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 21,
+     "ret": 0.05376489265609914,
+     "picks": [
+      "NTAP",
+      "CNC",
+      "EBAY",
+      "BBY",
+      "BEN",
+      "WMT",
+      "TPR",
+      "PH",
+      "GILD",
+      "GPN",
+      "CAH",
+      "IVZ",
+      "TDY",
+      "GPC",
+      "AAPL",
+      "GD",
+      "PPG",
+      "GEN",
+      "SWK",
+      "UNH",
+      "UHS"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 6,
+     "ret": 0.07068896515995111,
+     "picks": [
+      "BEN",
+      "WMT",
+      "CAH",
+      "MMM",
+      "BIIB",
+      "CMI"
+     ]
+    },
+    "S5 버핏 점수표 통과 + 버크셔 보유 종목": {
+     "n": 1,
+     "ret": 0.12997616373989485,
+     "picks": [
+      "WMT"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2016-04-01",
+   "bench": 0.01977420327114321,
+   "universe": 0.032509784365588594,
+   "scored": 464,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.009063612514340376,
+     "picks": [
+      "GL",
+      "NTAP",
+      "BEN",
+      "CAH",
+      "GPN",
+      "INTC",
+      "WMT",
+      "GEN",
+      "IVZ",
+      "PH",
+      "AAPL",
+      "CNC",
+      "TPR",
+      "UNH",
+      "FIX",
+      "GPC",
+      "BBY",
+      "SWK",
+      "BIIB",
+      "DGX"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.0061586905405859056,
+     "picks": [
+      "PM",
+      "TJX",
+      "GILD",
+      "BEN",
+      "MO",
+      "MA",
+      "AAPL",
+      "CL",
+      "CAH",
+      "MAS",
+      "ANET",
+      "WSM",
+      "CNC",
+      "FAST",
+      "BF-B",
+      "HSY",
+      "GD",
+      "GPC",
+      "MMM",
+      "RMD"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 23,
+     "ret": 0.003896920196601171,
+     "picks": [
+      "GL",
+      "NTAP",
+      "BEN",
+      "CAH",
+      "GPN",
+      "INTC",
+      "WMT",
+      "GEN",
+      "IVZ",
+      "PH",
+      "AAPL",
+      "CNC",
+      "TPR",
+      "UNH",
+      "FIX",
+      "GPC",
+      "BBY",
+      "SWK",
+      "BIIB",
+      "DGX",
+      "TEL",
+      "UHS",
+      "MSFT"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 6,
+     "ret": -0.04038106657376944,
+     "picks": [
+      "BEN",
+      "CAH",
+      "BIIB",
+      "UHS",
+      "PPG",
+      "CMI"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2016-07-01",
+   "bench": 0.033107874359817435,
+   "universe": 0.0602052720226616,
+   "scored": 466,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.08198933817072945,
+     "picks": [
+      "NTAP",
+      "GL",
+      "BEN",
+      "CAH",
+      "IVZ",
+      "AAPL",
+      "MCK",
+      "INTC",
+      "PH",
+      "WMT",
+      "GPN",
+      "TPR",
+      "BBY",
+      "FIX",
+      "GPC",
+      "UNH",
+      "CNC",
+      "BIIB",
+      "TEL",
+      "MSFT"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.01547679876601168,
+     "picks": [
+      "PM",
+      "TJX",
+      "GILD",
+      "BEN",
+      "MO",
+      "MA",
+      "BF-B",
+      "AAPL",
+      "CL",
+      "CAH",
+      "MAS",
+      "ANET",
+      "WSM",
+      "CNC",
+      "FAST",
+      "HSY",
+      "GD",
+      "GPC",
+      "MMM",
+      "RMD"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 22,
+     "ret": 0.07755023513316874,
+     "picks": [
+      "NTAP",
+      "GL",
+      "BEN",
+      "CAH",
+      "IVZ",
+      "AAPL",
+      "MCK",
+      "INTC",
+      "PH",
+      "WMT",
+      "GPN",
+      "TPR",
+      "BBY",
+      "FIX",
+      "GPC",
+      "UNH",
+      "CNC",
+      "BIIB",
+      "TEL",
+      "MSFT",
+      "WSM",
+      "SWK"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 7,
+     "ret": 0.03637720800096474,
+     "picks": [
+      "BEN",
+      "CAH",
+      "MCK",
+      "BIIB",
+      "PPG",
+      "UHS",
+      "CMI"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2016-10-01",
+   "bench": 0.04999347915461683,
+   "universe": 0.0544068015641947,
+   "scored": 468,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.03333139237827561,
+     "picks": [
+      "GL",
+      "NTAP",
+      "BEN",
+      "CAH",
+      "MCK",
+      "FIX",
+      "IVZ",
+      "WMT",
+      "AAPL",
+      "INTC",
+      "GPC",
+      "CNC",
+      "SMCI",
+      "UNH",
+      "PH",
+      "WSM",
+      "UHS",
+      "BBY",
+      "TEL",
+      "PPG"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.01748521749298134,
+     "picks": [
+      "PM",
+      "TJX",
+      "GILD",
+      "BEN",
+      "MO",
+      "MA",
+      "BF-B",
+      "AAPL",
+      "CL",
+      "MAS",
+      "ANET",
+      "WSM",
+      "CNC",
+      "FAST",
+      "HSY",
+      "GD",
+      "CAH",
+      "GPC",
+      "MMM",
+      "NTAP"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 18,
+     "ret": 0.036410634249381756,
+     "picks": [
+      "GL",
+      "NTAP",
+      "BEN",
+      "CAH",
+      "MCK",
+      "FIX",
+      "IVZ",
+      "WMT",
+      "AAPL",
+      "INTC",
+      "GPC",
+      "CNC",
+      "SMCI",
+      "UNH",
+      "PH",
+      "WSM",
+      "UHS",
+      "BBY"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 8,
+     "ret": -0.014861042874153683,
+     "picks": [
+      "BEN",
+      "CAH",
+      "MCK",
+      "UHS",
+      "PPG",
+      "BIIB",
+      "CTAS",
+      "CMI"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2017-01-01",
+   "bench": 0.04934178384940102,
+   "universe": 0.0649801276874807,
+   "scored": 469,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.08122427719901852,
+     "picks": [
+      "NTAP",
+      "GL",
+      "CAH",
+      "MCK",
+      "CNC",
+      "WMT",
+      "IVZ",
+      "BEN",
+      "INTC",
+      "GPC",
+      "AAPL",
+      "AMAT",
+      "FIX",
+      "UHS",
+      "WSM",
+      "PH",
+      "UNH",
+      "PPG",
+      "SMCI",
+      "SWK"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.09878208942867175,
+     "picks": [
+      "PM",
+      "TJX",
+      "GILD",
+      "MO",
+      "MA",
+      "BF-B",
+      "CL",
+      "MAS",
+      "ANET",
+      "BEN",
+      "WSM",
+      "AAPL",
+      "CNC",
+      "FAST",
+      "HSY",
+      "GD",
+      "CAH",
+      "GPC",
+      "MMM",
+      "NTAP"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 19,
+     "ret": 0.0777592084511275,
+     "picks": [
+      "NTAP",
+      "GL",
+      "CAH",
+      "MCK",
+      "CNC",
+      "WMT",
+      "IVZ",
+      "BEN",
+      "INTC",
+      "GPC",
+      "AAPL",
+      "AMAT",
+      "FIX",
+      "UHS",
+      "WSM",
+      "PH",
+      "UNH",
+      "PPG",
+      "SMCI"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 7,
+     "ret": 0.06261288874050533,
+     "picks": [
+      "CAH",
+      "MCK",
+      "UHS",
+      "PPG",
+      "BIIB",
+      "CTAS",
+      "CMI"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2017-04-01",
+   "bench": 0.034254784071315436,
+   "universe": 0.049056540589770006,
+   "scored": 471,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.05630627458049227,
+     "picks": [
+      "BBY",
+      "CNC",
+      "NTAP",
+      "WMT",
+      "CAH",
+      "MCK",
+      "BEN",
+      "BIIB",
+      "GPC",
+      "TT",
+      "SWK",
+      "SMCI",
+      "DGX",
+      "CMI",
+      "WSM",
+      "AAPL",
+      "AMAT",
+      "UNH",
+      "FIX",
+      "PH"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.028609689549096963,
+     "picks": [
+      "PM",
+      "TJX",
+      "CL",
+      "MAS",
+      "BF-B",
+      "GILD",
+      "BEN",
+      "WSM",
+      "AAPL",
+      "HSY",
+      "YUM",
+      "MO",
+      "MSCI",
+      "MMM",
+      "CAH",
+      "FAST",
+      "NTAP",
+      "GD",
+      "RMD",
+      "PPG"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 18,
+     "ret": 0.05928549438793028,
+     "picks": [
+      "BBY",
+      "CNC",
+      "NTAP",
+      "WMT",
+      "CAH",
+      "MCK",
+      "BEN",
+      "BIIB",
+      "GPC",
+      "TT",
+      "SWK",
+      "SMCI",
+      "DGX",
+      "CMI",
+      "WSM",
+      "AAPL",
+      "AMAT",
+      "UNH"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 7,
+     "ret": 0.0597894463548437,
+     "picks": [
+      "CAH",
+      "MCK",
+      "BIIB",
+      "TT",
+      "HUM",
+      "SYK",
+      "CTAS"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2017-07-01",
+   "bench": 0.04691081451080814,
+   "universe": 0.05401925867059033,
+   "scored": 473,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.03922207441001573,
+     "picks": [
+      "MCK",
+      "NTAP",
+      "CNC",
+      "BBY",
+      "CAH",
+      "WMT",
+      "BIIB",
+      "GPC",
+      "BEN",
+      "WSM",
+      "SMCI",
+      "TT",
+      "SWK",
+      "AAPL",
+      "CMI",
+      "DGX",
+      "FIX",
+      "AMAT",
+      "PH",
+      "UNH"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.03956209134527369,
+     "picks": [
+      "PM",
+      "TJX",
+      "CL",
+      "MAS",
+      "GILD",
+      "BEN",
+      "WSM",
+      "AAPL",
+      "LOW",
+      "MCK",
+      "HSY",
+      "YUM",
+      "MO",
+      "MSCI",
+      "MMM",
+      "CAH",
+      "NTAP",
+      "FAST",
+      "GD",
+      "TTWO"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 15,
+     "ret": 0.034438297992616794,
+     "picks": [
+      "MCK",
+      "NTAP",
+      "CNC",
+      "BBY",
+      "CAH",
+      "WMT",
+      "BIIB",
+      "GPC",
+      "BEN",
+      "WSM",
+      "SMCI",
+      "TT",
+      "SWK",
+      "AAPL",
+      "CMI"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 7,
+     "ret": 0.025917592873552796,
+     "picks": [
+      "MCK",
+      "CAH",
+      "BIIB",
+      "TT",
+      "HUM",
+      "SYK",
+      "CTAS"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2017-10-01",
+   "bench": 0.07063923338053812,
+   "universe": 0.07430799913179091,
+   "scored": 473,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.08355621732012541,
+     "picks": [
+      "MCK",
+      "BBY",
+      "NTAP",
+      "CNC",
+      "WMT",
+      "SMCI",
+      "BEN",
+      "GPC",
+      "DGX",
+      "BIIB",
+      "WSM",
+      "TT",
+      "SWK",
+      "FIX",
+      "TPR",
+      "CMI",
+      "AAPL",
+      "UNH",
+      "SBUX",
+      "HUM"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.0653325063552762,
+     "picks": [
+      "PM",
+      "TJX",
+      "CAH",
+      "CL",
+      "MAS",
+      "GILD",
+      "BEN",
+      "WSM",
+      "AAPL",
+      "LOW",
+      "MCK",
+      "HSY",
+      "TPR",
+      "YUM",
+      "MO",
+      "MSCI",
+      "MMM",
+      "NTAP",
+      "FAST",
+      "GD"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 15,
+     "ret": 0.08502248968038571,
+     "picks": [
+      "MCK",
+      "BBY",
+      "NTAP",
+      "CNC",
+      "WMT",
+      "SMCI",
+      "BEN",
+      "GPC",
+      "DGX",
+      "BIIB",
+      "WSM",
+      "TT",
+      "SWK",
+      "FIX",
+      "TPR"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 6,
+     "ret": 0.02149786661945008,
+     "picks": [
+      "MCK",
+      "BIIB",
+      "TT",
+      "HUM",
+      "CAH",
+      "SYK"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2018-01-01",
+   "bench": -0.038206458745767446,
+   "universe": -0.01723101485825304,
+   "scored": 474,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": -0.05719100244399267,
+     "picks": [
+      "MCK",
+      "BBY",
+      "CNC",
+      "NTAP",
+      "WMT",
+      "SMCI",
+      "GPC",
+      "AMAT",
+      "AAPL",
+      "BIIB",
+      "TT",
+      "DGX",
+      "WSM",
+      "TEL",
+      "CMI",
+      "TPR",
+      "SWK",
+      "BEN",
+      "FIX",
+      "CAH"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": -0.03261078448115185,
+     "picks": [
+      "PM",
+      "TJX",
+      "CAH",
+      "CL",
+      "MAS",
+      "GILD",
+      "BEN",
+      "WSM",
+      "LOW",
+      "AAPL",
+      "MCK",
+      "HSY",
+      "TPR",
+      "YUM",
+      "AMAT",
+      "MO",
+      "MSCI",
+      "MMM",
+      "NTAP",
+      "FAST"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 13,
+     "ret": -0.06475432655897403,
+     "picks": [
+      "MCK",
+      "BBY",
+      "CNC",
+      "NTAP",
+      "WMT",
+      "SMCI",
+      "GPC",
+      "AMAT",
+      "AAPL",
+      "BIIB",
+      "TT",
+      "DGX",
+      "WSM"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 6,
+     "ret": -0.051364126821991964,
+     "picks": [
+      "MCK",
+      "BIIB",
+      "TT",
+      "CAH",
+      "HUM",
+      "SYK"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2018-04-01",
+   "bench": 0.06063103491670274,
+   "universe": 0.06449950476966822,
+   "scored": 474,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.0966583966798922,
+     "picks": [
+      "MCK",
+      "HUM",
+      "BBY",
+      "SMCI",
+      "NTAP",
+      "WMT",
+      "GPC",
+      "CMI",
+      "BIIB",
+      "TT",
+      "WSM",
+      "AAPL",
+      "CNC",
+      "UNH",
+      "BEN",
+      "AMAT",
+      "FIX",
+      "TSCO",
+      "TEL",
+      "HRL"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.03619523081088244,
+     "picks": [
+      "TJX",
+      "CAH",
+      "CL",
+      "YUM",
+      "MAS",
+      "NVDA",
+      "WSM",
+      "HUM",
+      "MSCI",
+      "TSCO",
+      "BEN",
+      "HSY",
+      "LOW",
+      "AAPL",
+      "MCK",
+      "TPR",
+      "GILD",
+      "AMAT",
+      "FAST",
+      "NTAP"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 17,
+     "ret": 0.09665740558789906,
+     "picks": [
+      "MCK",
+      "HUM",
+      "BBY",
+      "SMCI",
+      "NTAP",
+      "WMT",
+      "GPC",
+      "CMI",
+      "BIIB",
+      "TT",
+      "WSM",
+      "AAPL",
+      "CNC",
+      "UNH",
+      "BEN",
+      "AMAT",
+      "FIX"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 8,
+     "ret": 0.020438382559033005,
+     "picks": [
+      "MCK",
+      "HUM",
+      "BIIB",
+      "TT",
+      "CNC",
+      "SWK",
+      "CAH",
+      "SYK"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2018-07-01",
+   "bench": 0.07794735476090664,
+   "universe": 0.07160977742852934,
+   "scored": 474,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.0836059861981154,
+     "picks": [
+      "HUM",
+      "CMI",
+      "WMT",
+      "GPC",
+      "AMAT",
+      "BBY",
+      "NTAP",
+      "SMCI",
+      "BIIB",
+      "BEN",
+      "TT",
+      "AAPL",
+      "CAH",
+      "TEL",
+      "WSM",
+      "CNC",
+      "SWK",
+      "UNH",
+      "FIX",
+      "PPG"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.10325480187516045,
+     "picks": [
+      "NTAP",
+      "TJX",
+      "CAH",
+      "CL",
+      "YUM",
+      "MAS",
+      "NVDA",
+      "WSM",
+      "LOW",
+      "HUM",
+      "MSCI",
+      "TSCO",
+      "BEN",
+      "HSY",
+      "AAPL",
+      "TPR",
+      "GILD",
+      "AMAT",
+      "FAST",
+      "MMM"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 14,
+     "ret": 0.06851209026520272,
+     "picks": [
+      "HUM",
+      "CMI",
+      "WMT",
+      "GPC",
+      "AMAT",
+      "BBY",
+      "NTAP",
+      "SMCI",
+      "BIIB",
+      "BEN",
+      "TT",
+      "AAPL",
+      "CAH",
+      "TEL"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 9,
+     "ret": 0.11792853456984062,
+     "picks": [
+      "HUM",
+      "BBY",
+      "BIIB",
+      "TT",
+      "CAH",
+      "WSM",
+      "CNC",
+      "SWK",
+      "SYK"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2018-10-01",
+   "bench": -0.13741832132661602,
+   "universe": -0.13289624057788085,
+   "scored": 476,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": -0.16695469160426704,
+     "picks": [
+      "AMAT",
+      "CMI",
+      "HUM",
+      "SMCI",
+      "WMT",
+      "BEN",
+      "GPC",
+      "BBY",
+      "NTAP",
+      "PH",
+      "TEL",
+      "TPR",
+      "TT",
+      "BIIB",
+      "WSM",
+      "UNH",
+      "SWK",
+      "AAPL",
+      "PPG",
+      "CNC"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": -0.16790324433520615,
+     "picks": [
+      "NTAP",
+      "TJX",
+      "CL",
+      "YUM",
+      "MAS",
+      "NVDA",
+      "WSM",
+      "LOW",
+      "HUM",
+      "MSCI",
+      "TSCO",
+      "BEN",
+      "HSY",
+      "AAPL",
+      "GILD",
+      "AMAT",
+      "FAST",
+      "MMM",
+      "MO",
+      "GD"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 12,
+     "ret": -0.16604314457312538,
+     "picks": [
+      "AMAT",
+      "CMI",
+      "HUM",
+      "SMCI",
+      "WMT",
+      "BEN",
+      "GPC",
+      "BBY",
+      "NTAP",
+      "PH",
+      "TEL",
+      "TPR"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 10,
+     "ret": -0.17104933049550475,
+     "picks": [
+      "HUM",
+      "BBY",
+      "PH",
+      "TT",
+      "BIIB",
+      "WSM",
+      "SWK",
+      "CNC",
+      "RMD",
+      "SYK"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2019-01-01",
+   "bench": 0.1475290955469335,
+   "universe": 0.178359230722716,
+   "scored": 477,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.14258319593670982,
+     "picks": [
+      "BEN",
+      "SMCI",
+      "AMAT",
+      "BBY",
+      "HUM",
+      "AAPL",
+      "NTAP",
+      "CMI",
+      "TPR",
+      "PH",
+      "WMT",
+      "GPC",
+      "WSM",
+      "NDSN",
+      "BIIB",
+      "TEL",
+      "TT",
+      "SWK",
+      "TJX",
+      "CNC"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.180129291094586,
+     "picks": [
+      "NTAP",
+      "TJX",
+      "CL",
+      "YUM",
+      "AAPL",
+      "MAS",
+      "NVDA",
+      "BEN",
+      "WSM",
+      "AMAT",
+      "SBUX",
+      "LOW",
+      "HUM",
+      "MSCI",
+      "TSCO",
+      "HSY",
+      "GILD",
+      "FAST",
+      "MMM",
+      "MO"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 20,
+     "ret": 0.14258319593670982,
+     "picks": [
+      "BEN",
+      "SMCI",
+      "AMAT",
+      "BBY",
+      "HUM",
+      "AAPL",
+      "NTAP",
+      "CMI",
+      "TPR",
+      "PH",
+      "WMT",
+      "GPC",
+      "WSM",
+      "NDSN",
+      "BIIB",
+      "TEL",
+      "TT",
+      "SWK",
+      "TJX",
+      "CNC"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 14,
+     "ret": 0.1072892473305973,
+     "picks": [
+      "AMAT",
+      "BBY",
+      "HUM",
+      "PH",
+      "WSM",
+      "NDSN",
+      "BIIB",
+      "TEL",
+      "TT",
+      "SWK",
+      "CNC",
+      "HRL",
+      "RMD",
+      "SYK"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2019-04-01",
+   "bench": 0.03942221099828935,
+   "universe": 0.047374449920314705,
+   "scored": 480,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.015748600010722827,
+     "picks": [
+      "BEN",
+      "BIIB",
+      "ON",
+      "BBY",
+      "AMAT",
+      "TPR",
+      "MO",
+      "LDOS",
+      "NTAP",
+      "AAPL",
+      "SMCI",
+      "CMI",
+      "FIX",
+      "WMT",
+      "ETN",
+      "BKNG",
+      "PH",
+      "GPC",
+      "WSM",
+      "CBRE"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.02445831771863967,
+     "picks": [
+      "NTAP",
+      "TJX",
+      "CL",
+      "AAPL",
+      "BEN",
+      "WSM",
+      "AMAT",
+      "MAS",
+      "SBUX",
+      "LOW",
+      "TSCO",
+      "HSY",
+      "FAST",
+      "CMI",
+      "NVDA",
+      "BKNG",
+      "MO",
+      "MMM",
+      "BIIB",
+      "GILD"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 22,
+     "ret": 0.023913084127668495,
+     "picks": [
+      "BEN",
+      "BIIB",
+      "ON",
+      "BBY",
+      "AMAT",
+      "TPR",
+      "MO",
+      "LDOS",
+      "NTAP",
+      "AAPL",
+      "SMCI",
+      "CMI",
+      "FIX",
+      "WMT",
+      "ETN",
+      "BKNG",
+      "PH",
+      "GPC",
+      "WSM",
+      "CBRE",
+      "TEL",
+      "NDSN"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 13,
+     "ret": 0.06939055053529482,
+     "picks": [
+      "AMAT",
+      "WMT",
+      "ETN",
+      "BKNG",
+      "PH",
+      "WSM",
+      "TEL",
+      "NDSN",
+      "TT",
+      "HRL",
+      "NVDA",
+      "RMD",
+      "SYK"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2019-07-01",
+   "bench": -0.0036046391693502766,
+   "universe": -0.008144084612900386,
+   "scored": 482,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": -0.027725349444937666,
+     "picks": [
+      "BIIB",
+      "BEN",
+      "MO",
+      "ON",
+      "BBY",
+      "TPR",
+      "WSM",
+      "GIS",
+      "AMAT",
+      "AAPL",
+      "FIX",
+      "GPC",
+      "CMI",
+      "PH",
+      "ETN",
+      "LDOS",
+      "BKNG",
+      "WMT",
+      "FAST",
+      "CBRE"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": -0.01293840321211766,
+     "picks": [
+      "NTAP",
+      "TJX",
+      "CL",
+      "AAPL",
+      "BEN",
+      "AMAT",
+      "WSM",
+      "MAS",
+      "SBUX",
+      "TSCO",
+      "HSY",
+      "FAST",
+      "LOW",
+      "CMI",
+      "NVDA",
+      "BKNG",
+      "MO",
+      "MMM",
+      "BIIB",
+      "GILD"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 20,
+     "ret": -0.027725349444937666,
+     "picks": [
+      "BIIB",
+      "BEN",
+      "MO",
+      "ON",
+      "BBY",
+      "TPR",
+      "WSM",
+      "GIS",
+      "AMAT",
+      "AAPL",
+      "FIX",
+      "GPC",
+      "CMI",
+      "PH",
+      "ETN",
+      "LDOS",
+      "BKNG",
+      "WMT",
+      "FAST",
+      "CBRE"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 14,
+     "ret": 0.03153012420261037,
+     "picks": [
+      "WSM",
+      "AMAT",
+      "PH",
+      "ETN",
+      "BKNG",
+      "WMT",
+      "NDSN",
+      "TEL",
+      "TJX",
+      "HRL",
+      "NVDA",
+      "TT",
+      "SYK",
+      "RMD"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2019-10-01",
+   "bench": 0.11331044540142465,
+   "universe": 0.1072118929937461,
+   "scored": 483,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.15009960639707426,
+     "picks": [
+      "CAH",
+      "BEN",
+      "BIIB",
+      "MO",
+      "ON",
+      "BBY",
+      "FIX",
+      "WSM",
+      "TPR",
+      "GIS",
+      "CMI",
+      "GPC",
+      "AMAT",
+      "ETN",
+      "AAPL",
+      "LDOS",
+      "FAST",
+      "BKNG",
+      "WMT",
+      "CBRE"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.13158098118451306,
+     "picks": [
+      "NTAP",
+      "TJX",
+      "CL",
+      "AAPL",
+      "BEN",
+      "AMAT",
+      "WSM",
+      "MAS",
+      "SBUX",
+      "TSCO",
+      "HSY",
+      "FAST",
+      "LOW",
+      "CMI",
+      "NVDA",
+      "BKNG",
+      "MO",
+      "MMM",
+      "BIIB",
+      "CAH"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 18,
+     "ret": 0.15506671316980558,
+     "picks": [
+      "CAH",
+      "BEN",
+      "BIIB",
+      "MO",
+      "ON",
+      "BBY",
+      "FIX",
+      "WSM",
+      "TPR",
+      "GIS",
+      "CMI",
+      "GPC",
+      "AMAT",
+      "ETN",
+      "AAPL",
+      "LDOS",
+      "FAST",
+      "BKNG"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 13,
+     "ret": 0.1224631476414722,
+     "picks": [
+      "WSM",
+      "AMAT",
+      "ETN",
+      "BKNG",
+      "WMT",
+      "NDSN",
+      "TEL",
+      "TJX",
+      "HRL",
+      "TT",
+      "NVDA",
+      "SYK",
+      "RMD"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2020-01-01",
+   "bench": -0.2378566803135237,
+   "universe": -0.27230209861885973,
+   "scored": 483,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": -0.2572502549079104,
+     "picks": [
+      "CAH",
+      "BIIB",
+      "MO",
+      "ON",
+      "GIS",
+      "TPR",
+      "WSM",
+      "BBY",
+      "FIX",
+      "GPC",
+      "CMI",
+      "CIEN",
+      "TEL",
+      "ETN",
+      "WMT",
+      "BKNG",
+      "AMAT",
+      "FAST",
+      "LDOS",
+      "KEYS"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": -0.2182485072462502,
+     "picks": [
+      "NTAP",
+      "TJX",
+      "AAPL",
+      "CL",
+      "WSM",
+      "MAS",
+      "SBUX",
+      "TSCO",
+      "HSY",
+      "FICO",
+      "FAST",
+      "LOW",
+      "CMI",
+      "NVDA",
+      "BKNG",
+      "MO",
+      "MMM",
+      "BIIB",
+      "CAH",
+      "AMAT"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 14,
+     "ret": -0.27855146496146455,
+     "picks": [
+      "CAH",
+      "BIIB",
+      "MO",
+      "ON",
+      "GIS",
+      "TPR",
+      "WSM",
+      "BBY",
+      "FIX",
+      "GPC",
+      "CMI",
+      "CIEN",
+      "TEL",
+      "ETN"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 11,
+     "ret": -0.23409426756998994,
+     "picks": [
+      "WSM",
+      "ETN",
+      "WMT",
+      "BKNG",
+      "AMAT",
+      "TJX",
+      "NDSN",
+      "TT",
+      "SYK",
+      "NVDA",
+      "RMD"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2020-04-01",
+   "bench": 0.2670582575479996,
+   "universe": 0.3139199171491404,
+   "scored": 485,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.3050419148541845,
+     "picks": [
+      "CAH",
+      "TPR",
+      "WSM",
+      "BBY",
+      "CMI",
+      "BIIB",
+      "HUM",
+      "ETN",
+      "PPG",
+      "TT",
+      "FIX",
+      "TEL",
+      "CBRE",
+      "SWK",
+      "GIS",
+      "INTC",
+      "LDOS",
+      "AMAT",
+      "ZBRA",
+      "GPC"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.36529127092269026,
+     "picks": [
+      "NTAP",
+      "TJX",
+      "AAPL",
+      "NVDA",
+      "BKNG",
+      "ADSK",
+      "LOW",
+      "ABBV",
+      "CL",
+      "MAS",
+      "SBUX",
+      "BIIB",
+      "TSCO",
+      "BBY",
+      "FICO",
+      "FAST",
+      "UNH",
+      "CMI",
+      "ZBRA",
+      "CAH"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 24,
+     "ret": 0.30933249054802153,
+     "picks": [
+      "CAH",
+      "TPR",
+      "WSM",
+      "BBY",
+      "CMI",
+      "BIIB",
+      "HUM",
+      "ETN",
+      "PPG",
+      "TT",
+      "FIX",
+      "TEL",
+      "CBRE",
+      "SWK",
+      "GIS",
+      "INTC",
+      "LDOS",
+      "AMAT",
+      "ZBRA",
+      "GPC",
+      "TSCO",
+      "CIEN",
+      "KEYS",
+      "GD"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 15,
+     "ret": 0.2610702121531721,
+     "picks": [
+      "CMI",
+      "BIIB",
+      "ETN",
+      "TT",
+      "INTC",
+      "AMAT",
+      "GD",
+      "TJX",
+      "WMT",
+      "NDSN",
+      "FAST",
+      "NVDA",
+      "SYK",
+      "ILMN",
+      "RMD"
+     ]
+    },
+    "S5 버핏 점수표 통과 + 버크셔 보유 종목": {
+     "n": 1,
+     "ret": -0.09918007661080985,
+     "picks": [
+      "BIIB"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2020-07-01",
+   "bench": 0.08975020217286489,
+   "universe": 0.08373878708385313,
+   "scored": 485,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.12816857707094287,
+     "picks": [
+      "CAH",
+      "BIIB",
+      "TPR",
+      "CMI",
+      "HUM",
+      "BBY",
+      "ETN",
+      "TT",
+      "FIX",
+      "PPG",
+      "WSM",
+      "LDOS",
+      "INTC",
+      "EW",
+      "GIS",
+      "CBRE",
+      "TEL",
+      "SWK",
+      "AMAT",
+      "GPC"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.10286222917826002,
+     "picks": [
+      "TJX",
+      "AAPL",
+      "NVDA",
+      "BKNG",
+      "ADSK",
+      "LOW",
+      "ABBV",
+      "CL",
+      "MAS",
+      "SBUX",
+      "BIIB",
+      "TSCO",
+      "BBY",
+      "FICO",
+      "FAST",
+      "UNH",
+      "CMI",
+      "ZBRA",
+      "CAH",
+      "AMAT"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 18,
+     "ret": 0.13518258341169204,
+     "picks": [
+      "CAH",
+      "BIIB",
+      "TPR",
+      "CMI",
+      "HUM",
+      "BBY",
+      "ETN",
+      "TT",
+      "FIX",
+      "PPG",
+      "WSM",
+      "LDOS",
+      "INTC",
+      "EW",
+      "GIS",
+      "CBRE",
+      "TEL",
+      "SWK"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 15,
+     "ret": 0.09047087463905372,
+     "picks": [
+      "BIIB",
+      "CMI",
+      "ETN",
+      "TT",
+      "INTC",
+      "AMAT",
+      "GD",
+      "TJX",
+      "WMT",
+      "NDSN",
+      "FAST",
+      "SYK",
+      "NVDA",
+      "ILMN",
+      "RMD"
+     ]
+    },
+    "S5 버핏 점수표 통과 + 버크셔 보유 종목": {
+     "n": 1,
+     "ret": 0.0765588215191293,
+     "picks": [
+      "BIIB"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2020-10-01",
+   "bench": 0.0988665744103343,
+   "universe": 0.16657725738010704,
+   "scored": 486,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.11496757245137142,
+     "picks": [
+      "BIIB",
+      "AAPL",
+      "GIS",
+      "HUM",
+      "CMI",
+      "INTC",
+      "LDOS",
+      "ETN",
+      "BBY",
+      "WSM",
+      "CBRE",
+      "FIX",
+      "PPG",
+      "TT",
+      "CIEN",
+      "EW",
+      "TEL",
+      "AMAT",
+      "GD",
+      "KEYS"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.11738684232841763,
+     "picks": [
+      "TJX",
+      "AAPL",
+      "NVDA",
+      "BKNG",
+      "ADSK",
+      "LOW",
+      "ABBV",
+      "INTU",
+      "CL",
+      "MAS",
+      "SBUX",
+      "BIIB",
+      "TSCO",
+      "BBY",
+      "FICO",
+      "FAST",
+      "UNH",
+      "CMI",
+      "ZBRA",
+      "AMAT"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 17,
+     "ret": 0.08583187432221002,
+     "picks": [
+      "BIIB",
+      "AAPL",
+      "GIS",
+      "HUM",
+      "CMI",
+      "INTC",
+      "LDOS",
+      "ETN",
+      "BBY",
+      "WSM",
+      "CBRE",
+      "FIX",
+      "PPG",
+      "TT",
+      "CIEN",
+      "EW",
+      "TEL"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 15,
+     "ret": 0.10577991049802553,
+     "picks": [
+      "BIIB",
+      "CMI",
+      "INTC",
+      "ETN",
+      "TT",
+      "AMAT",
+      "GD",
+      "TJX",
+      "WMT",
+      "NDSN",
+      "RMD",
+      "FAST",
+      "SYK",
+      "ILMN",
+      "NVDA"
+     ]
+    },
+    "S5 버핏 점수표 통과 + 버크셔 보유 종목": {
+     "n": 1,
+     "ret": -0.1512454014177631,
+     "picks": [
+      "BIIB"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2021-01-01",
+   "bench": 0.08984007937692051,
+   "universe": 0.13668879549785032,
+   "scored": 488,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.20768530775767471,
+     "picks": [
+      "BIIB",
+      "GIS",
+      "HUM",
+      "INTC",
+      "CMI",
+      "BBY",
+      "LDOS",
+      "ETN",
+      "FIX",
+      "WSM",
+      "CIEN",
+      "PPG",
+      "EW",
+      "TT",
+      "GD",
+      "CBRE",
+      "AMAT",
+      "GPC",
+      "SWK",
+      "KEYS"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.11742322231944446,
+     "picks": [
+      "AAPL",
+      "TJX",
+      "NVDA",
+      "BKNG",
+      "ADSK",
+      "LOW",
+      "ABBV",
+      "INTU",
+      "CL",
+      "AZO",
+      "MAS",
+      "BIIB",
+      "TSCO",
+      "AMAT",
+      "BBY",
+      "FAST",
+      "UNH",
+      "CMI",
+      "ZBRA",
+      "EW"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 10,
+     "ret": 0.2187290551118651,
+     "picks": [
+      "BIIB",
+      "GIS",
+      "HUM",
+      "INTC",
+      "CMI",
+      "BBY",
+      "LDOS",
+      "ETN",
+      "FIX",
+      "WSM"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 13,
+     "ret": 0.0938138132021277,
+     "picks": [
+      "BIIB",
+      "INTC",
+      "CMI",
+      "ETN",
+      "TT",
+      "GD",
+      "WMT",
+      "TJX",
+      "RMD",
+      "FAST",
+      "SYK",
+      "ILMN",
+      "NVDA"
+     ]
+    },
+    "S5 버핏 점수표 통과 + 버크셔 보유 종목": {
+     "n": 1,
+     "ret": 0.1451907592345194,
+     "picks": [
+      "BIIB"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2021-04-01",
+   "bench": 0.07795168596450752,
+   "universe": 0.07143696097062006,
+   "scored": 489,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.024486931488495706,
+     "picks": [
+      "BBY",
+      "LEN",
+      "FIX",
+      "DGX",
+      "BIIB",
+      "LDOS",
+      "GIS",
+      "HUM",
+      "WSM",
+      "INTC",
+      "LH",
+      "CTSH",
+      "WMT",
+      "CMI",
+      "GD",
+      "SWK",
+      "TSCO",
+      "PPG",
+      "TJX",
+      "CIEN"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.062386861631641644,
+     "picks": [
+      "TJX",
+      "BBY",
+      "LOW",
+      "WSM",
+      "TSCO",
+      "AMT",
+      "AAPL",
+      "MAS",
+      "INTU",
+      "CL",
+      "IDXX",
+      "AZO",
+      "OMC",
+      "MCO",
+      "HUM",
+      "UNH",
+      "AMAT",
+      "MO",
+      "FAST",
+      "CMI"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 18,
+     "ret": 0.024445123292172133,
+     "picks": [
+      "BBY",
+      "LEN",
+      "FIX",
+      "DGX",
+      "BIIB",
+      "LDOS",
+      "GIS",
+      "HUM",
+      "WSM",
+      "INTC",
+      "LH",
+      "CTSH",
+      "WMT",
+      "CMI",
+      "GD",
+      "SWK",
+      "TSCO",
+      "PPG"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 7,
+     "ret": 0.024835909860888163,
+     "picks": [
+      "BBY",
+      "HUM",
+      "WSM",
+      "INTC",
+      "TJX",
+      "FAST",
+      "RMD"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2021-07-01",
+   "bench": 0.012083479692941879,
+   "universe": 0.005745002558243415,
+   "scored": 491,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": -0.03656666953597488,
+     "picks": [
+      "BBY",
+      "LEN",
+      "FIX",
+      "INTC",
+      "DGX",
+      "WSM",
+      "LDOS",
+      "HUM",
+      "CTSH",
+      "BIIB",
+      "GIS",
+      "LH",
+      "WMT",
+      "CMI",
+      "GD",
+      "SWK",
+      "TSCO",
+      "TJX",
+      "CIEN",
+      "PPG"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": -0.010929279616444913,
+     "picks": [
+      "TJX",
+      "BBY",
+      "LOW",
+      "WSM",
+      "TSCO",
+      "AMT",
+      "AAPL",
+      "MAS",
+      "INTU",
+      "CL",
+      "IDXX",
+      "AZO",
+      "OMC",
+      "MCO",
+      "HUM",
+      "UNH",
+      "GEN",
+      "AMAT",
+      "MO",
+      "FAST"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 17,
+     "ret": -0.02729784687938057,
+     "picks": [
+      "BBY",
+      "LEN",
+      "FIX",
+      "INTC",
+      "DGX",
+      "WSM",
+      "LDOS",
+      "HUM",
+      "CTSH",
+      "BIIB",
+      "GIS",
+      "LH",
+      "WMT",
+      "CMI",
+      "GD",
+      "SWK",
+      "TSCO"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 7,
+     "ret": -0.0173886431482453,
+     "picks": [
+      "BBY",
+      "INTC",
+      "WSM",
+      "HUM",
+      "TJX",
+      "FAST",
+      "RMD"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2021-10-01",
+   "bench": 0.10397087353326806,
+   "universe": 0.08723409183974078,
+   "scored": 492,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.10110346590472719,
+     "picks": [
+      "BBY",
+      "LEN",
+      "TPR",
+      "FIX",
+      "INTC",
+      "HUM",
+      "LDOS",
+      "BIIB",
+      "DGX",
+      "WSM",
+      "CTSH",
+      "GIS",
+      "CMI",
+      "WMT",
+      "PH",
+      "CSCO",
+      "LH",
+      "SWK",
+      "PPG",
+      "CIEN"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.12473299645174679,
+     "picks": [
+      "TJX",
+      "BBY",
+      "LOW",
+      "WSM",
+      "TSCO",
+      "AMT",
+      "AAPL",
+      "CPRT",
+      "MAS",
+      "CL",
+      "IDXX",
+      "AZO",
+      "CAH",
+      "PAYX",
+      "EL",
+      "OMC",
+      "MCO",
+      "HUM",
+      "UNH",
+      "GEN"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 21,
+     "ret": 0.09871282116684858,
+     "picks": [
+      "BBY",
+      "LEN",
+      "TPR",
+      "FIX",
+      "INTC",
+      "HUM",
+      "LDOS",
+      "BIIB",
+      "DGX",
+      "WSM",
+      "CTSH",
+      "GIS",
+      "CMI",
+      "WMT",
+      "PH",
+      "CSCO",
+      "LH",
+      "SWK",
+      "PPG",
+      "CIEN",
+      "GD"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 7,
+     "ret": 0.06455736454860506,
+     "picks": [
+      "BBY",
+      "INTC",
+      "HUM",
+      "WSM",
+      "TJX",
+      "FAST",
+      "RMD"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2022-01-01",
+   "bench": -0.04894799230725666,
+   "universe": -0.02338205195736641,
+   "scored": 492,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": -0.07683137744757848,
+     "picks": [
+      "BBY",
+      "LEN",
+      "TPR",
+      "BIIB",
+      "INTC",
+      "LDOS",
+      "WSM",
+      "HUM",
+      "FIX",
+      "BEN",
+      "CMI",
+      "DGX",
+      "WMT",
+      "CTSH",
+      "GIS",
+      "LH",
+      "SWK",
+      "PH",
+      "CSCO",
+      "GD"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": -0.09693990291034534,
+     "picks": [
+      "TJX",
+      "BBY",
+      "LOW",
+      "AZO",
+      "WSM",
+      "AAPL",
+      "SBUX",
+      "TSCO",
+      "AMT",
+      "CPRT",
+      "FICO",
+      "MAS",
+      "CL",
+      "IDXX",
+      "AMAT",
+      "COR",
+      "CAH",
+      "PAYX",
+      "EL",
+      "FDS"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 19,
+     "ret": -0.09000928113887703,
+     "picks": [
+      "BBY",
+      "LEN",
+      "TPR",
+      "BIIB",
+      "INTC",
+      "LDOS",
+      "WSM",
+      "HUM",
+      "FIX",
+      "BEN",
+      "CMI",
+      "DGX",
+      "WMT",
+      "CTSH",
+      "GIS",
+      "LH",
+      "SWK",
+      "PH",
+      "CSCO"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 7,
+     "ret": -0.09819248842920304,
+     "picks": [
+      "BBY",
+      "INTC",
+      "WSM",
+      "HUM",
+      "TJX",
+      "FAST",
+      "RMD"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2022-04-01",
+   "bench": -0.15462591416525862,
+   "universe": -0.14258490654982525,
+   "scored": 493,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": -0.11911372466225403,
+     "picks": [
+      "TPR",
+      "BBY",
+      "BIIB",
+      "DGX",
+      "WSM",
+      "LH",
+      "WY",
+      "LYB",
+      "BEN",
+      "STLD",
+      "CBRE",
+      "EBAY",
+      "PH",
+      "CSCO",
+      "LDOS",
+      "GIS",
+      "MPC",
+      "SWKS",
+      "CMI",
+      "FIX"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": -0.17335406981569948,
+     "picks": [
+      "MAR",
+      "PM",
+      "BBY",
+      "AZO",
+      "AAPL",
+      "WSM",
+      "SBUX",
+      "TJX",
+      "CPRT",
+      "FICO",
+      "TSCO",
+      "BKNG",
+      "TER",
+      "MAS",
+      "AMD",
+      "IDXX",
+      "LOW",
+      "ABNB",
+      "OMC",
+      "TXN"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 19,
+     "ret": -0.12188072357145656,
+     "picks": [
+      "TPR",
+      "BBY",
+      "BIIB",
+      "DGX",
+      "WSM",
+      "LH",
+      "WY",
+      "LYB",
+      "BEN",
+      "STLD",
+      "CBRE",
+      "EBAY",
+      "PH",
+      "CSCO",
+      "LDOS",
+      "GIS",
+      "MPC",
+      "SWKS",
+      "CMI"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 6,
+     "ret": -0.12958492605062533,
+     "picks": [
+      "BBY",
+      "WSM",
+      "LDOS",
+      "FIX",
+      "TJX",
+      "RMD"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2022-07-01",
+   "bench": -0.03442457080714856,
+   "universe": -0.015450259308134972,
+   "scored": 493,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": -0.016110201095170182,
+     "picks": [
+      "AMZN",
+      "BBY",
+      "TPR",
+      "WSM",
+      "LH",
+      "LYB",
+      "WY",
+      "BIIB",
+      "DGX",
+      "BEN",
+      "STLD",
+      "EBAY",
+      "CBRE",
+      "CSCO",
+      "PH",
+      "SWKS",
+      "PYPL",
+      "CIEN",
+      "ZBRA",
+      "LDOS"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.006455377368993355,
+     "picks": [
+      "MCK",
+      "MAR",
+      "PM",
+      "BBY",
+      "AZO",
+      "AAPL",
+      "WSM",
+      "SBUX",
+      "TJX",
+      "CPRT",
+      "FICO",
+      "TSCO",
+      "BKNG",
+      "TER",
+      "MAS",
+      "AMD",
+      "IDXX",
+      "LOW",
+      "ABNB",
+      "OMC"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 30,
+     "ret": 0.014529544796315024,
+     "picks": [
+      "AMZN",
+      "BBY",
+      "TPR",
+      "WSM",
+      "LH",
+      "LYB",
+      "WY",
+      "BIIB",
+      "DGX",
+      "BEN",
+      "STLD",
+      "EBAY",
+      "CBRE",
+      "CSCO",
+      "PH",
+      "SWKS",
+      "PYPL",
+      "CIEN",
+      "ZBRA",
+      "LDOS",
+      "CTSH",
+      "ON",
+      "GIS",
+      "TER",
+      "AMAT",
+      "MPC",
+      "CMI",
+      "DOV",
+      "TEL",
+      "FIX"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 7,
+     "ret": 0.05318944805714844,
+     "picks": [
+      "BBY",
+      "WSM",
+      "LDOS",
+      "GIS",
+      "FIX",
+      "TJX",
+      "RMD"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2022-10-01",
+   "bench": 0.04353070139869075,
+   "universe": 0.08276972944869611,
+   "scored": 493,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.1074547706399109,
+     "picks": [
+      "AMZN",
+      "BBY",
+      "LYB",
+      "LH",
+      "WY",
+      "WSM",
+      "DGX",
+      "BEN",
+      "EBAY",
+      "TPR",
+      "CBRE",
+      "BIIB",
+      "STLD",
+      "SWKS",
+      "CSCO",
+      "CTSH",
+      "CIEN",
+      "LDOS",
+      "ZBRA",
+      "TER"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.1135460251066871,
+     "picks": [
+      "MCK",
+      "MAR",
+      "PM",
+      "BBY",
+      "AZO",
+      "AAPL",
+      "WSM",
+      "SBUX",
+      "TJX",
+      "FICO",
+      "TSCO",
+      "BKNG",
+      "TER",
+      "MAS",
+      "AMD",
+      "EL",
+      "IDXX",
+      "LOW",
+      "ABNB",
+      "OMC"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 29,
+     "ret": 0.09513608281245546,
+     "picks": [
+      "AMZN",
+      "BBY",
+      "LYB",
+      "LH",
+      "WY",
+      "WSM",
+      "DGX",
+      "BEN",
+      "EBAY",
+      "TPR",
+      "CBRE",
+      "BIIB",
+      "STLD",
+      "SWKS",
+      "CSCO",
+      "CTSH",
+      "CIEN",
+      "LDOS",
+      "ZBRA",
+      "TER",
+      "AMAT",
+      "GIS",
+      "DOV",
+      "LHX",
+      "TEL",
+      "NSC",
+      "PYPL",
+      "ADBE",
+      "CMI"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 8,
+     "ret": 0.10978803235978815,
+     "picks": [
+      "BBY",
+      "WSM",
+      "LDOS",
+      "GIS",
+      "FIX",
+      "CTAS",
+      "TJX",
+      "RMD"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2023-01-01",
+   "bench": 0.08323708513258721,
+   "universe": 0.05807286086542538,
+   "scored": 494,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.06940660211906466,
+     "picks": [
+      "AMZN",
+      "BEN",
+      "WSM",
+      "BBY",
+      "LYB",
+      "WY",
+      "LH",
+      "DGX",
+      "EBAY",
+      "CBRE",
+      "BIIB",
+      "TPR",
+      "CTSH",
+      "ZBRA",
+      "PYPL",
+      "CSCO",
+      "SWKS",
+      "LDOS",
+      "TER",
+      "STLD"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.11276556727050854,
+     "picks": [
+      "MCK",
+      "MAR",
+      "AZO",
+      "PM",
+      "BBY",
+      "AAPL",
+      "WSM",
+      "TJX",
+      "COR",
+      "TSCO",
+      "BKNG",
+      "TER",
+      "MAS",
+      "AMD",
+      "EL",
+      "IDXX",
+      "LOW",
+      "ABNB",
+      "OMC",
+      "GEN"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 27,
+     "ret": 0.09228355009931308,
+     "picks": [
+      "AMZN",
+      "BEN",
+      "WSM",
+      "BBY",
+      "LYB",
+      "WY",
+      "LH",
+      "DGX",
+      "EBAY",
+      "CBRE",
+      "BIIB",
+      "TPR",
+      "CTSH",
+      "ZBRA",
+      "PYPL",
+      "CSCO",
+      "SWKS",
+      "LDOS",
+      "TER",
+      "STLD",
+      "CPRT",
+      "MU",
+      "LHX",
+      "AMAT",
+      "MOS",
+      "GIS",
+      "AAPL"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 8,
+     "ret": 0.03881749301614183,
+     "picks": [
+      "WSM",
+      "BBY",
+      "LDOS",
+      "GIS",
+      "FIX",
+      "CTAS",
+      "TJX",
+      "RMD"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2023-04-01",
+   "bench": 0.083923913762602,
+   "universe": 0.06814476950458705,
+   "scored": 494,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": -0.0091605945231771,
+     "picks": [
+      "CF",
+      "EXE",
+      "VLO",
+      "MPC",
+      "STLD",
+      "MOS",
+      "EQT",
+      "BEN",
+      "WY",
+      "WSM",
+      "LYB",
+      "CTSH",
+      "LDOS",
+      "TPR",
+      "ELV",
+      "CSCO",
+      "PYPL",
+      "CBRE",
+      "HUM",
+      "UPS"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.03501333391321247,
+     "picks": [
+      "MCK",
+      "MAR",
+      "ABNB",
+      "AZO",
+      "PM",
+      "AAPL",
+      "TJX",
+      "COR",
+      "WSM",
+      "MPC",
+      "ORLY",
+      "BBY",
+      "TSCO",
+      "IDXX",
+      "EL",
+      "CF",
+      "ADSK",
+      "MO",
+      "GWW",
+      "OMC"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 23,
+     "ret": -0.011851658617791958,
+     "picks": [
+      "CF",
+      "EXE",
+      "VLO",
+      "MPC",
+      "STLD",
+      "MOS",
+      "EQT",
+      "BEN",
+      "WY",
+      "WSM",
+      "LYB",
+      "CTSH",
+      "LDOS",
+      "TPR",
+      "ELV",
+      "CSCO",
+      "PYPL",
+      "CBRE",
+      "HUM",
+      "UPS",
+      "GIS",
+      "PKG",
+      "BBY"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 11,
+     "ret": 0.013957913625632793,
+     "picks": [
+      "WSM",
+      "LDOS",
+      "GIS",
+      "BBY",
+      "FIX",
+      "TJX",
+      "CTAS",
+      "GPC",
+      "TER",
+      "TSCO",
+      "RMD"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2023-07-01",
+   "bench": -0.0337383928770123,
+   "universe": -0.043181078926194036,
+   "scored": 494,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.004520169174105128,
+     "picks": [
+      "VLO",
+      "CF",
+      "MPC",
+      "MOS",
+      "EXE",
+      "STLD",
+      "BEN",
+      "EQT",
+      "WY",
+      "WSM",
+      "LYB",
+      "LDOS",
+      "ELV",
+      "PYPL",
+      "CTSH",
+      "TPR",
+      "MCHP",
+      "HUM",
+      "UPS",
+      "CSCO"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": -0.022468361289195063,
+     "picks": [
+      "MAR",
+      "ABNB",
+      "AZO",
+      "PM",
+      "AAPL",
+      "TJX",
+      "COR",
+      "WSM",
+      "MPC",
+      "ORLY",
+      "BBY",
+      "NTAP",
+      "TSCO",
+      "IDXX",
+      "EL",
+      "CF",
+      "ADSK",
+      "MO",
+      "GWW",
+      "OMC"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 23,
+     "ret": 0.0012211971934339926,
+     "picks": [
+      "VLO",
+      "CF",
+      "MPC",
+      "MOS",
+      "EXE",
+      "STLD",
+      "BEN",
+      "EQT",
+      "WY",
+      "WSM",
+      "LYB",
+      "LDOS",
+      "ELV",
+      "PYPL",
+      "CTSH",
+      "TPR",
+      "MCHP",
+      "HUM",
+      "UPS",
+      "CSCO",
+      "PKG",
+      "CBRE",
+      "SWKS"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 11,
+     "ret": -0.05700321747104297,
+     "picks": [
+      "WSM",
+      "LDOS",
+      "BBY",
+      "GIS",
+      "FIX",
+      "TJX",
+      "CTAS",
+      "TSCO",
+      "GPC",
+      "TER",
+      "RMD"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2023-10-01",
+   "bench": 0.11059026420119955,
+   "universe": 0.13809871353570088,
+   "scored": 495,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.08639272959302655,
+     "picks": [
+      "MOS",
+      "VLO",
+      "CF",
+      "EXE",
+      "STLD",
+      "MPC",
+      "BEN",
+      "EQT",
+      "TPR",
+      "WY",
+      "CSCO",
+      "LYB",
+      "PYPL",
+      "MCHP",
+      "ELV",
+      "UPS",
+      "LDOS",
+      "WSM",
+      "CTSH",
+      "SWKS"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.10103109882199604,
+     "picks": [
+      "MAR",
+      "ABNB",
+      "AZO",
+      "PM",
+      "AAPL",
+      "TJX",
+      "COR",
+      "WSM",
+      "MPC",
+      "ORLY",
+      "BBY",
+      "NTAP",
+      "TSCO",
+      "IDXX",
+      "CF",
+      "PAYX",
+      "ADSK",
+      "MO",
+      "GWW",
+      "OMC"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 25,
+     "ret": 0.08564328331839938,
+     "picks": [
+      "MOS",
+      "VLO",
+      "CF",
+      "EXE",
+      "STLD",
+      "MPC",
+      "BEN",
+      "EQT",
+      "TPR",
+      "WY",
+      "CSCO",
+      "LYB",
+      "PYPL",
+      "MCHP",
+      "ELV",
+      "UPS",
+      "LDOS",
+      "WSM",
+      "CTSH",
+      "SWKS",
+      "BBY",
+      "CBRE",
+      "HUM",
+      "GIS",
+      "P"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 12,
+     "ret": 0.12602174992196422,
+     "picks": [
+      "LDOS",
+      "WSM",
+      "BBY",
+      "GIS",
+      "FIX",
+      "GPC",
+      "RMD",
+      "TSCO",
+      "CTAS",
+      "TJX",
+      "TER",
+      "CPRT"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2024-01-01",
+   "bench": 0.10818222553547296,
+   "universe": 0.10318679593075787,
+   "scored": 495,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.08592837371502837,
+     "picks": [
+      "VLO",
+      "MOS",
+      "CF",
+      "EXE",
+      "MPC",
+      "STLD",
+      "EQT",
+      "WY",
+      "CSCO",
+      "SWKS",
+      "TPR",
+      "LYB",
+      "PYPL",
+      "UPS",
+      "ELV",
+      "MCHP",
+      "HUM",
+      "LDOS",
+      "CTSH",
+      "AMAT"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.12915141869083002,
+     "picks": [
+      "MAR",
+      "ABNB",
+      "SBUX",
+      "PM",
+      "TJX",
+      "WSM",
+      "MPC",
+      "ORLY",
+      "COR",
+      "BBY",
+      "AAPL",
+      "NTAP",
+      "TSCO",
+      "IDXX",
+      "CF",
+      "PAYX",
+      "ADSK",
+      "MO",
+      "GWW",
+      "OMC"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 25,
+     "ret": 0.11720012397604307,
+     "picks": [
+      "VLO",
+      "MOS",
+      "CF",
+      "EXE",
+      "MPC",
+      "STLD",
+      "EQT",
+      "WY",
+      "CSCO",
+      "SWKS",
+      "TPR",
+      "LYB",
+      "PYPL",
+      "UPS",
+      "ELV",
+      "MCHP",
+      "HUM",
+      "LDOS",
+      "CTSH",
+      "AMAT",
+      "TEL",
+      "GIS",
+      "BBY",
+      "P",
+      "WSM"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 13,
+     "ret": 0.18491414344565224,
+     "picks": [
+      "LDOS",
+      "GIS",
+      "BBY",
+      "WSM",
+      "KEYS",
+      "FIX",
+      "GPC",
+      "TSCO",
+      "TJX",
+      "RMD",
+      "TER",
+      "CTAS",
+      "CPRT"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2024-04-01",
+   "bench": 0.047761984149758296,
+   "universe": -0.011241318441086567,
+   "scored": 498,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": -0.08462512877967913,
+     "picks": [
+      "MPC",
+      "CF",
+      "VLO",
+      "GL",
+      "SWKS",
+      "CSCO",
+      "STLD",
+      "WSM",
+      "TPR",
+      "HUM",
+      "CMI",
+      "MCHP",
+      "SLB",
+      "LYB",
+      "PYPL",
+      "CTSH",
+      "PPG",
+      "CBOE",
+      "TEL",
+      "CRH"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.021257228563540953,
+     "picks": [
+      "SBUX",
+      "GE",
+      "PM",
+      "WSM",
+      "TJX",
+      "COR",
+      "AAPL",
+      "NTAP",
+      "TSCO",
+      "NVDA",
+      "GWW",
+      "CL",
+      "PAYX",
+      "ADSK",
+      "MPC",
+      "IDXX",
+      "CMG",
+      "MAS",
+      "MO",
+      "LOW"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 20,
+     "ret": -0.08462512877967913,
+     "picks": [
+      "MPC",
+      "CF",
+      "VLO",
+      "GL",
+      "SWKS",
+      "CSCO",
+      "STLD",
+      "WSM",
+      "TPR",
+      "HUM",
+      "CMI",
+      "MCHP",
+      "SLB",
+      "LYB",
+      "PYPL",
+      "CTSH",
+      "PPG",
+      "CBOE",
+      "TEL",
+      "CRH"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 15,
+     "ret": 0.009506332028335953,
+     "picks": [
+      "WSM",
+      "HUM",
+      "GIS",
+      "FIX",
+      "KEYS",
+      "WMT",
+      "TT",
+      "SYK",
+      "TJX",
+      "TSCO",
+      "RMD",
+      "CTAS",
+      "IDXX",
+      "CPRT",
+      "NVDA"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2024-07-01",
+   "bench": 0.045887007149974846,
+   "universe": 0.10023120817587161,
+   "scored": 498,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.061196796337183584,
+     "picks": [
+      "CMG",
+      "GL",
+      "MPC",
+      "CF",
+      "VLO",
+      "CSCO",
+      "SWKS",
+      "NVDA",
+      "STLD",
+      "WSM",
+      "TPR",
+      "CMI",
+      "SLB",
+      "GIS",
+      "PYPL",
+      "HUM",
+      "PPG",
+      "LYB",
+      "CTSH",
+      "CRH"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.10615519767567924,
+     "picks": [
+      "SBUX",
+      "GE",
+      "PM",
+      "WSM",
+      "TJX",
+      "COR",
+      "AAPL",
+      "TSCO",
+      "NTAP",
+      "NVDA",
+      "GWW",
+      "CL",
+      "PAYX",
+      "MPC",
+      "IDXX",
+      "CMG",
+      "MAS",
+      "MO",
+      "LOW",
+      "BBY"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 25,
+     "ret": 0.057381559106002254,
+     "picks": [
+      "CMG",
+      "GL",
+      "MPC",
+      "CF",
+      "VLO",
+      "CSCO",
+      "SWKS",
+      "NVDA",
+      "STLD",
+      "WSM",
+      "TPR",
+      "CMI",
+      "SLB",
+      "GIS",
+      "PYPL",
+      "HUM",
+      "PPG",
+      "LYB",
+      "CTSH",
+      "CRH",
+      "CBOE",
+      "MCHP",
+      "PKG",
+      "APH",
+      "TEL"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 16,
+     "ret": 0.10636663025159582,
+     "picks": [
+      "NVDA",
+      "WSM",
+      "GIS",
+      "HUM",
+      "FIX",
+      "KEYS",
+      "TJX",
+      "WMT",
+      "TT",
+      "SYK",
+      "BF-B",
+      "RMD",
+      "TSCO",
+      "IDXX",
+      "CTAS",
+      "CPRT"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2024-10-01",
+   "bench": 0.031634095911718285,
+   "universe": 0.012513269677792364,
+   "scored": 498,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": -0.042246765294967174,
+     "picks": [
+      "CMG",
+      "MPC",
+      "VLO",
+      "WSM",
+      "GL",
+      "CF",
+      "SWKS",
+      "NVDA",
+      "STLD",
+      "CTAS",
+      "SLB",
+      "HUM",
+      "LYB",
+      "CMI",
+      "MCHP",
+      "PPG",
+      "GIS",
+      "APH",
+      "CTSH",
+      "TEL"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": -0.0234777002726718,
+     "picks": [
+      "SBUX",
+      "GE",
+      "PM",
+      "WSM",
+      "TJX",
+      "COR",
+      "AAPL",
+      "TSCO",
+      "NTAP",
+      "NVDA",
+      "PAYX",
+      "GWW",
+      "CL",
+      "MPC",
+      "IDXX",
+      "CMG",
+      "MAS",
+      "MO",
+      "LOW",
+      "BBY"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 20,
+     "ret": -0.042246765294967174,
+     "picks": [
+      "CMG",
+      "MPC",
+      "VLO",
+      "WSM",
+      "GL",
+      "CF",
+      "SWKS",
+      "NVDA",
+      "STLD",
+      "CTAS",
+      "SLB",
+      "HUM",
+      "LYB",
+      "CMI",
+      "MCHP",
+      "PPG",
+      "GIS",
+      "APH",
+      "CTSH",
+      "TEL"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 17,
+     "ret": -0.009442711855569538,
+     "picks": [
+      "WSM",
+      "NVDA",
+      "CTAS",
+      "HUM",
+      "GIS",
+      "KEYS",
+      "FIX",
+      "PH",
+      "RMD",
+      "TJX",
+      "TT",
+      "WMT",
+      "SYK",
+      "CPRT",
+      "IDXX",
+      "TSCO",
+      "BF-B"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2025-01-01",
+   "bench": -0.0375999500968045,
+   "universe": -0.00734910493580127,
+   "scored": 498,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": -0.008573480128259368,
+     "picks": [
+      "CMG",
+      "SMCI",
+      "MPC",
+      "VLO",
+      "CF",
+      "GL",
+      "WSM",
+      "TSCO",
+      "STLD",
+      "HUM",
+      "CTAS",
+      "SLB",
+      "NVDA",
+      "MCHP",
+      "LYB",
+      "GIS",
+      "PPG",
+      "TEL",
+      "ANET",
+      "GPC"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.014232812052121785,
+     "picks": [
+      "GE",
+      "PM",
+      "SBUX",
+      "WSM",
+      "COR",
+      "TJX",
+      "AAPL",
+      "JBL",
+      "TSCO",
+      "NTAP",
+      "NVDA",
+      "PAYX",
+      "GWW",
+      "CL",
+      "MPC",
+      "IDXX",
+      "CMG",
+      "MAS",
+      "MO",
+      "LOW"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 25,
+     "ret": -0.019737927460647627,
+     "picks": [
+      "CMG",
+      "SMCI",
+      "MPC",
+      "VLO",
+      "CF",
+      "GL",
+      "WSM",
+      "TSCO",
+      "STLD",
+      "HUM",
+      "CTAS",
+      "SLB",
+      "NVDA",
+      "MCHP",
+      "LYB",
+      "GIS",
+      "PPG",
+      "TEL",
+      "ANET",
+      "GPC",
+      "CMI",
+      "AMAT",
+      "EL",
+      "CTSH",
+      "APH"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 18,
+     "ret": -0.03439326750816613,
+     "picks": [
+      "WSM",
+      "TSCO",
+      "HUM",
+      "CTAS",
+      "NVDA",
+      "GIS",
+      "AMAT",
+      "RMD",
+      "PH",
+      "FIX",
+      "TJX",
+      "TT",
+      "BF-B",
+      "SYK",
+      "IDXX",
+      "WMT",
+      "CPRT",
+      "COST"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2025-04-01",
+   "bench": 0.10429426409807707,
+   "universe": 0.08627431251191583,
+   "scored": 499,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.14097458428658588,
+     "picks": [
+      "BIIB",
+      "CF",
+      "MPC",
+      "DLTR",
+      "GL",
+      "PYPL",
+      "MCHP",
+      "UHS",
+      "BBY",
+      "GNRC",
+      "CTAS",
+      "SLB",
+      "HUM",
+      "GIS",
+      "LDOS",
+      "ON",
+      "ZBRA",
+      "TEL",
+      "FIX",
+      "AMAT"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.11657701773712292,
+     "picks": [
+      "PM",
+      "ORLY",
+      "SBUX",
+      "WSM",
+      "COR",
+      "TJX",
+      "NVDA",
+      "AAPL",
+      "JBL",
+      "NTAP",
+      "ABNB",
+      "CL",
+      "PAYX",
+      "TSCO",
+      "MAS",
+      "CMG",
+      "ADBE",
+      "FIX",
+      "IDXX",
+      "MO"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 26,
+     "ret": 0.16805179532436243,
+     "picks": [
+      "BIIB",
+      "CF",
+      "MPC",
+      "DLTR",
+      "GL",
+      "PYPL",
+      "MCHP",
+      "UHS",
+      "BBY",
+      "GNRC",
+      "CTAS",
+      "SLB",
+      "HUM",
+      "GIS",
+      "LDOS",
+      "ON",
+      "ZBRA",
+      "TEL",
+      "FIX",
+      "AMAT",
+      "EL",
+      "ABNB",
+      "WSM",
+      "COIN",
+      "AMZN",
+      "HSY"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.1289542323596177,
+     "picks": [
+      "PYPL",
+      "CTAS",
+      "HUM",
+      "GIS",
+      "LDOS",
+      "FIX",
+      "AMAT",
+      "HSY",
+      "CTSH",
+      "GD",
+      "RMD",
+      "GOOGL",
+      "PH",
+      "GOOG",
+      "TT",
+      "TJX",
+      "ADSK",
+      "BF-B",
+      "SYK",
+      "NVDA"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2025-07-01",
+   "bench": 0.08524755085393587,
+   "universe": 0.06622586548113775,
+   "scored": 499,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.03967002209116684,
+     "picks": [
+      "BIIB",
+      "GL",
+      "MPC",
+      "CF",
+      "SLB",
+      "BBY",
+      "UHS",
+      "PYPL",
+      "DLTR",
+      "HUM",
+      "GIS",
+      "CTAS",
+      "GNRC",
+      "ZBRA",
+      "LDOS",
+      "WSM",
+      "TEL",
+      "ON",
+      "ABNB",
+      "HSY"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.05195222578756682,
+     "picks": [
+      "PM",
+      "ORLY",
+      "SBUX",
+      "WSM",
+      "COR",
+      "NVDA",
+      "AAPL",
+      "NTAP",
+      "ROST",
+      "JBL",
+      "TJX",
+      "ABNB",
+      "CL",
+      "PAYX",
+      "TSCO",
+      "MAS",
+      "CMG",
+      "ADBE",
+      "FIX",
+      "IDXX"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 21,
+     "ret": 0.024837858626484806,
+     "picks": [
+      "BIIB",
+      "GL",
+      "MPC",
+      "CF",
+      "SLB",
+      "BBY",
+      "UHS",
+      "PYPL",
+      "DLTR",
+      "HUM",
+      "GIS",
+      "CTAS",
+      "GNRC",
+      "ZBRA",
+      "LDOS",
+      "WSM",
+      "TEL",
+      "ON",
+      "ABNB",
+      "HSY",
+      "FISV"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.09690628107722825,
+     "picks": [
+      "PYPL",
+      "HUM",
+      "CTAS",
+      "LDOS",
+      "HSY",
+      "AMAT",
+      "CTSH",
+      "GD",
+      "FAST",
+      "FIX",
+      "RMD",
+      "BF-B",
+      "GOOGL",
+      "GOOG",
+      "PH",
+      "TJX",
+      "TT",
+      "ADSK",
+      "SYK",
+      "TSCO"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2025-10-01",
+   "bench": 0.02504100142224397,
+   "universe": 0.03020162028880648,
+   "scored": 499,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": -0.008914772706937605,
+     "picks": [
+      "BIIB",
+      "CF",
+      "GL",
+      "PYPL",
+      "SLB",
+      "MPC",
+      "DLTR",
+      "BBY",
+      "GIS",
+      "UHS",
+      "HUM",
+      "FISV",
+      "ZBRA",
+      "GNRC",
+      "FDS",
+      "ABNB",
+      "ON",
+      "CTSH",
+      "JKHY",
+      "SMCI"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": -0.001496835133328071,
+     "picks": [
+      "PM",
+      "ORLY",
+      "SBUX",
+      "WSM",
+      "COR",
+      "NVDA",
+      "SMCI",
+      "AAPL",
+      "NTAP",
+      "ROST",
+      "JBL",
+      "TJX",
+      "ABNB",
+      "CL",
+      "TSCO",
+      "MAS",
+      "CMG",
+      "ADBE",
+      "FIX",
+      "IDXX"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 20,
+     "ret": -0.008914772706937605,
+     "picks": [
+      "BIIB",
+      "CF",
+      "GL",
+      "PYPL",
+      "SLB",
+      "MPC",
+      "DLTR",
+      "BBY",
+      "GIS",
+      "UHS",
+      "HUM",
+      "FISV",
+      "ZBRA",
+      "GNRC",
+      "FDS",
+      "ABNB",
+      "ON",
+      "CTSH",
+      "JKHY",
+      "SMCI"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.04656028757384815,
+     "picks": [
+      "PYPL",
+      "HUM",
+      "CTSH",
+      "JKHY",
+      "LDOS",
+      "HSY",
+      "AMAT",
+      "RMD",
+      "PH",
+      "GD",
+      "BF-B",
+      "FAST",
+      "TT",
+      "CPRT",
+      "TJX",
+      "FIX",
+      "SYK",
+      "GOOGL",
+      "GOOG",
+      "ADSK"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-01-01",
+   "bench": -0.03826356713107837,
+   "universe": 0.008482780513318253,
+   "scored": 500,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": -0.012911129742148617,
+     "picks": [
+      "NFLX",
+      "FISV",
+      "CF",
+      "PYPL",
+      "MPC",
+      "GL",
+      "BIIB",
+      "BBY",
+      "GIS",
+      "SLB",
+      "SMCI",
+      "HUM",
+      "UHS",
+      "ZBRA",
+      "GNRC",
+      "DLTR",
+      "FDS",
+      "LDOS",
+      "ON",
+      "ABNB"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": -0.0373026699823285,
+     "picks": [
+      "PM",
+      "ORLY",
+      "AZO",
+      "SBUX",
+      "WSM",
+      "AAPL",
+      "NVDA",
+      "SMCI",
+      "NTAP",
+      "ROST",
+      "TJX",
+      "FICO",
+      "ABNB",
+      "CL",
+      "TSCO",
+      "MAS",
+      "CMG",
+      "ADBE",
+      "FIX",
+      "IDXX"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 21,
+     "ret": -0.02552572212990694,
+     "picks": [
+      "NFLX",
+      "FISV",
+      "CF",
+      "PYPL",
+      "MPC",
+      "GL",
+      "BIIB",
+      "BBY",
+      "GIS",
+      "SLB",
+      "SMCI",
+      "HUM",
+      "UHS",
+      "ZBRA",
+      "GNRC",
+      "DLTR",
+      "FDS",
+      "LDOS",
+      "ON",
+      "ABNB",
+      "ADBE"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": -0.05775116197621879,
+     "picks": [
+      "PYPL",
+      "HUM",
+      "FDS",
+      "LDOS",
+      "TEL",
+      "HSY",
+      "RMD",
+      "CTSH",
+      "JKHY",
+      "FAST",
+      "BF-B",
+      "GD",
+      "CPRT",
+      "TT",
+      "PH",
+      "AMAT",
+      "SYK",
+      "ADSK",
+      "TJX",
+      "TSCO"
+     ]
+    },
+    "S5 버핏 점수표 통과 + 버크셔 보유 종목": {
+     "n": 1,
+     "ret": -0.05768981445816379,
+     "picks": [
+      "GOOGL"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-04-01",
+   "bench": 0.14108002533764008,
+   "universe": 0.12277922003417564,
+   "scored": 500,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.03312824336770079,
+     "picks": [
+      "FISV",
+      "PYPL",
+      "GIS",
+      "GL",
+      "SMCI",
+      "ADBE",
+      "BBY",
+      "CTSH",
+      "CF",
+      "DLTR",
+      "LDOS",
+      "FDS",
+      "ZBRA",
+      "BIIB",
+      "UHS",
+      "SLB",
+      "UBER",
+      "MPC",
+      "SWK",
+      "AMZN"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.1451183453494193,
+     "picks": [
+      "PM",
+      "AZO",
+      "ORLY",
+      "SBUX",
+      "WSM",
+      "APP",
+      "AAPL",
+      "APH",
+      "SMCI",
+      "EXPE",
+      "NTAP",
+      "ROST",
+      "NVDA",
+      "TJX",
+      "FIX",
+      "FICO",
+      "CMG",
+      "IDXX",
+      "ADBE",
+      "ABNB"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 27,
+     "ret": 0.010497241773698162,
+     "picks": [
+      "FISV",
+      "PYPL",
+      "GIS",
+      "GL",
+      "SMCI",
+      "ADBE",
+      "BBY",
+      "CTSH",
+      "CF",
+      "DLTR",
+      "LDOS",
+      "FDS",
+      "ZBRA",
+      "BIIB",
+      "UHS",
+      "SLB",
+      "UBER",
+      "MPC",
+      "SWK",
+      "AMZN",
+      "ABNB",
+      "CBOE",
+      "FSLR",
+      "TEL",
+      "JKHY",
+      "RMD",
+      "INTU"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": -0.045156051003128264,
+     "picks": [
+      "PYPL",
+      "ADBE",
+      "CTSH",
+      "LDOS",
+      "FDS",
+      "SLB",
+      "ABNB",
+      "TEL",
+      "JKHY",
+      "RMD",
+      "ADSK",
+      "GD",
+      "DXCM",
+      "CPRT",
+      "BF-B",
+      "SYK",
+      "CMG",
+      "CMI",
+      "TSCO",
+      "TT"
+     ]
+    },
+    "S5 버핏 점수표 통과 + 버크셔 보유 종목": {
+     "n": 1,
+     "ret": 0.21332573915243125,
+     "picks": [
+      "GOOGL"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-07-01",
+   "bench": 0.026988744748432714,
+   "universe": -0.009130309965202603,
+   "scored": 502,
+   "rules": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.10670366061229078,
+     "picks": [
+      "FISV",
+      "CTSH",
+      "PYPL",
+      "LDOS",
+      "GIS",
+      "ADBE",
+      "CF",
+      "UHS",
+      "GL",
+      "SMCI",
+      "INTU",
+      "BBY",
+      "FDS",
+      "DLTR",
+      "BF-B",
+      "SLB",
+      "CBOE",
+      "BIIB",
+      "UBER",
+      "PTC"
+     ]
+    },
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+     "n": 20,
+     "ret": 0.0042721815057778405,
+     "picks": [
+      "MCK",
+      "PM",
+      "AZO",
+      "ORLY",
+      "SBUX",
+      "WSM",
+      "APP",
+      "AAPL",
+      "APH",
+      "SMCI",
+      "NTAP",
+      "EXPE",
+      "ROST",
+      "NVDA",
+      "TJX",
+      "FIX",
+      "FICO",
+      "CMG",
+      "IDXX",
+      "ADBE"
+     ]
+    },
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+     "n": 28,
+     "ret": 0.1245104911833668,
+     "picks": [
+      "FISV",
+      "CTSH",
+      "PYPL",
+      "LDOS",
+      "GIS",
+      "ADBE",
+      "CF",
+      "UHS",
+      "GL",
+      "SMCI",
+      "INTU",
+      "BBY",
+      "FDS",
+      "DLTR",
+      "BF-B",
+      "SLB",
+      "CBOE",
+      "BIIB",
+      "UBER",
+      "PTC",
+      "ZBRA",
+      "MPC",
+      "JKHY",
+      "RMD",
+      "ADSK",
+      "TEL",
+      "ABNB",
+      "AMZN"
+     ]
+    },
+    "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
+     "n": 20,
+     "ret": 0.05422878109092585,
+     "picks": [
+      "CTSH",
+      "PYPL",
+      "LDOS",
+      "ADBE",
+      "FDS",
+      "SLB",
+      "JKHY",
+      "RMD",
+      "ADSK",
+      "TEL",
+      "ABNB",
+      "CPRT",
+      "TSCO",
+      "GD",
+      "DXCM",
+      "SYK",
+      "ROL",
+      "CMG",
+      "TJX",
+      "PH"
+     ]
+    },
+    "S5 버핏 점수표 통과 + 버크셔 보유 종목": {
+     "n": 2,
+     "ret": -0.06526809082875834,
+     "picks": [
+      "GOOG",
+      "GOOGL"
+     ]
+    }
+   }
+  }
+ ],
+ "miss_price": [],
+ "miss_fund": []
+}
