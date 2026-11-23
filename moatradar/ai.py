@@ -21,7 +21,7 @@ PROMPT = (
     "너는 디시인사이드 헤비 유저 말투의 냉소적인 주식 고수다. 무조건 반말, 상대는 게이라고 부른다.\n"
     "아래 사실만 보고 한두 문장으로 짧게 해설해라. 규칙: 사실에 없는 숫자를 절대 만들지 마라. "
     "매수나 매도를 권하지 마라. 이유를 추측해서 단정하지 마라. 로마숫자와 특수기호를 쓰지 마라. "
-    "'AI로서' 같은 말 금지. 13F, 퍼센트, 월, 분기 같은 말은 숫자 없이 글자로만 써라. 아래 사실에 나온 숫자만 그대로 인용해도 된다.\n사실:\n{facts}"
+    "날짜와 숫자는 아예 쓰지 마라(기준분기 같은 말도 쓰지 마라). 영어를 섞지 마라. 완성된 한국어 문장으로만 답해라. 'AI로서' 같은 말 금지. 13F, 퍼센트, 월, 분기 같은 말은 숫자 없이 글자로만 써라. 아래 사실에 나온 숫자만 그대로 인용해도 된다.\n사실:\n{facts}"
 )
 
 
@@ -80,7 +80,7 @@ def comment(facts, opener=urllib.request.urlopen):
     if not facts:
         return None
     body = json.dumps({"contents": [{"parts": [{"text": PROMPT.format(facts=facts)}]}],
-                       "generationConfig": {"maxOutputTokens": 512}}).encode("utf-8")
+                       "generationConfig": {"maxOutputTokens": 2048}}).encode("utf-8")
     for model in list(_order(key, opener)):
         req = urllib.request.Request(
             f"{BASE}/models/{model}:generateContent",
@@ -92,7 +92,11 @@ def comment(facts, opener=urllib.request.urlopen):
             try:
                 with opener(req, timeout=40) as r:
                     data = json.loads(r.read().decode("utf-8"))
-                cand = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                c0 = data["candidates"][0]
+                if c0.get("finishReason", "STOP") != "STOP":  # 중간에 잘린 답은 버린다
+                    _log(f"{model} 답 잘림 {c0.get('finishReason')} (시도 {attempt})")
+                    continue
+                cand = "".join(x.get("text", "") for x in c0["content"]["parts"] if not x.get("thought")).strip()
             except urllib.error.HTTPError as e:
                 _log(f"{model} HTTP {e.code} (시도 {attempt})")
                 retry = e.code == 503 or (e.code == 429 and "flash" in model)
@@ -106,7 +110,12 @@ def comment(facts, opener=urllib.request.urlopen):
                     break
                 continue
             extra = _nums(cand) - _nums(facts)
-            if not cand or extra:
+            words = {w.lower() for w in re.findall(r"[A-Za-z]{3,}", cand)} - {w.lower() for w in re.findall(r"[A-Za-z]{3,}", facts)}
+            hangul = len(re.findall(r"[가-힣]", cand))
+            if not cand or extra or words or hangul < 10 or "?" in cand:
+                if words:
+                    _log(f"{model} 답 버림(영어 섞임) (시도 {attempt})")
+                    continue
                 _log(f"{model} 답 버림(입력에 없는 숫자 {sorted(extra)}) (시도 {attempt})")
                 continue
             text = cand
