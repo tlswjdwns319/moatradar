@@ -1306,3 +1306,32 @@ def test_hedgetest_needs_enough_history_and_never_passes_without_proof(tmp_path)
     assert H.passed_set(tmp_path) == {"GLD"}
     (tmp_path / "out" / "hedge_test.json").write_text("깨진 파일")
     assert H.passed_set(tmp_path) == set()
+
+
+def _report_inputs():
+    s = {"equity": 10010.0, "return_pct": 0.001, "bench_return_pct": 0.0, "cash": 9000.0, "fx_krw": 1343.0, "waiting": [],
+         "excess_gross_pct": 0.012}
+    q = [{"side": "BUY", "ticker": "A", "qty": 1.5, "price": 100.0, "reason": "1회차, 첫 매수, ROIC 20.0%"},
+         {"side": "SELL", "ticker": "C", "qty": 2.0, "price": 55.0, "reason": "2회 연속 탈락", "pnl_usd": 10.0, "pnl_pct": 0.1}]
+    return s, q
+
+
+def test_paper_morning_text_has_gauges_and_ai_line_only_from_facts():
+    from moatradar import paper
+    s, q = _report_inputs()
+    seen = []
+    t = paper.morning_text("버핏", "2026-11-24", s, q, [], comment=lambda facts: seen.append(facts) or "해설 한 줄이다 게이야")
+    assert "VOO 대비(수수료 제외) +1.20%p" in t and "\U0001F7E5" in t   # 오르면 빨강
+    assert "목표 채움" in t and "손익" in t and t.count("\U0001F4AC 해설 한 줄이다 게이야") == 3   # 계좌 1줄 + 거래 2건
+    assert any("ROIC 20.0%" in f for f in seen)   # 해설에 넘기는 건 장부 사실뿐(사유 숫자 포함)
+    assert "왜: 1회차, 첫 매수, ROIC 20.0%" in t   # 매수 이유 문장 자체는 숫자와 규칙만, AI가 안 건드림
+
+
+def test_paper_morning_text_without_comment_or_when_ai_fails_has_no_ai_line_and_never_crashes():
+    from moatradar import paper
+    s, q = _report_inputs()
+    plain = paper.morning_text("버핏", "d", s, q, [])
+    assert "\U0001F4AC" not in plain
+    boom = paper.morning_text("버핏", "d", s, q, [], comment=lambda f: (_ for _ in ()).throw(RuntimeError("x")))
+    none = paper.morning_text("버핏", "d", s, q, [], comment=lambda f: None)
+    assert "\U0001F4AC" not in boom and "\U0001F4AC" not in none and "목표 채움" in boom

@@ -563,7 +563,22 @@ def load_or_new(lp, prices, today, fx=None):
     return new_ledger(today, prices, fx)
 
 
-def morning_text(label, today, s, queue, extras):
+def _bar(pct, up="\U0001F7E5", down="\U0001F7E6", width=10):
+    """게이지 막대. 변화율 절대값 100퍼센트에서 가득 참(notify.bar와 같은 모양, 색만 한국식)."""
+    n = min(width, int(round(abs(pct) * width)))
+    return (up if pct >= 0 else down) * n + "\u2B1C" * (width - n)
+
+
+def _safe_comment(comment, facts):
+    """AI 한 줄 해설. 이미 계산된 사실만 풀어주고, 실패하거나 예외가 나면 해설 없이 간다. 매수 이유 자체에는 안 쓴다."""
+    try:
+        return comment(facts)
+    except Exception as ex:
+        print(f"[paper] 해설 실패 {type(ex).__name__} (해설 없이 보냄)")
+        return None
+
+
+def morning_text(label, today, s, queue, extras, comment=None):
     """아침 보고. 밤사이 거래마다 왜 샀고 왜 팔았는지, 금액, 예수금을 장부 숫자로만 쓴다. 원화는 거래한 날 환율로 계산된 값이다."""
     k = s.get("equity_krw")
     if k:
@@ -573,16 +588,38 @@ def morning_text(label, today, s, queue, extras):
     else:
         lines = [f"[모의투자 아침 보고 {today}] {label} 계좌 (가상, 진짜 주문 아님)",
                  f"총자산 ${s['equity']:,.2f} ({s['return_pct'] * 100:+.2f}%), VOO {s['bench_return_pct'] * 100:+.2f}%, 예수금 ${s['cash']:,.2f}"]
+    gap = s.get("excess_krw_gross_pct", s.get("excess_gross_pct"))
+    if gap is not None:   # VOO 대비 격차 게이지(수수료 제외). 가득 차면 10%p. 오르면 빨강, 내리면 파랑(한국식)
+        lines.append(f"VOO 대비(수수료 제외) {gap * 100:+.2f}%p\n{_bar(gap * 10, '\U0001F7E5', '\U0001F7E6')}")
+    if comment:
+        note = _safe_comment(comment, f"총자산 {s.get('equity_krw') or s['equity']:,.0f} 수익률 {s.get('return_krw_pct', s['return_pct']) * 100:+.2f}퍼센트 "
+                                      f"VOO {s.get('bench_return_krw_pct', s['bench_return_pct']) * 100:+.2f}퍼센트 밤사이 거래 {len(queue)}건")
+        if note:
+            lines.append(f"\U0001F4AC {note}")
     if queue:
         lines.append(f"\n밤사이 거래 {len(queue)}건")
-        for t in queue:
+        tgt = (s["equity"] / N_MAX) if s.get("equity") else None
+        for i, t in enumerate(queue):
             amt = t["qty"] * t["price"]
             won = f" (약 {t['krw']:,.0f}원, 환율 {t['fx']:,.2f})" if t.get("krw") else ""
             if t["side"] == "BUY":
-                lines.append(f"매수 {t['ticker']} {t['qty']:.4f}주 @ ${t['price']:,.2f} = ${amt:,.2f}{won}\n  왜: {t['reason']}")
+                lines.append("-" * 22)
+                lines.append(f"매수 {t['ticker']} {t['qty']:.4f}주 @ ${t['price']:,.2f} = ${amt:,.2f}{won}")
+                if tgt:
+                    lines.append(f"목표 채움 {_bar(amt / tgt, '\U0001F7E8', '\U0001F7E8')} {amt / tgt * 100:.0f}%")
+                lines.append(f"  왜: {t['reason']}")
             else:
                 pk = f", 원화 손익 {t['pnl_krw']:+,.0f}원" if t.get("pnl_krw") is not None else ""
-                lines.append(f"매도 {t['ticker']} {t['qty']:.4f}주 @ ${t['price']:,.2f} = ${amt:,.2f}{won}, 손익 ${t.get('pnl_usd', 0):+,.2f} ({t.get('pnl_pct', 0) * 100:+.1f}%){pk}\n  왜: {t['reason']}\n  예수금으로 들어온 돈 ${amt:,.2f}")
+                pp = t.get("pnl_pct", 0)
+                lines.append("-" * 22)
+                lines.append(f"매도 {t['ticker']} {t['qty']:.4f}주 @ ${t['price']:,.2f} = ${amt:,.2f}{won}, 손익 ${t.get('pnl_usd', 0):+,.2f} ({pp * 100:+.1f}%){pk}")
+                lines.append(f"손익 {_bar(pp * 2, '\U0001F7E5', '\U0001F7E6')} (가득 차면 50%)")
+                lines.append(f"  왜: {t['reason']}\n  예수금으로 들어온 돈 ${amt:,.2f}")
+            if comment and i < 3:   # AI 한 줄은 앞 3건까지만(호출 수 제한)
+                note = _safe_comment(comment, f"{t['ticker']} {t['qty']:.2f}주 {'매수' if t['side'] == 'BUY' else '매도'} 체결가 {t['price']:.2f}달러 "
+                                              f"금액 {amt:.2f}달러 사유 {t['reason']}")
+                if note:
+                    lines.append(f"\U0001F4AC {note}")
     else:
         lines.append("\n밤사이 거래 없음")
     if s.get("waiting"):
@@ -634,7 +671,7 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
     if not missing and now.hour >= TRADE_TO_UTC and ledger.get("reported") != today:   # 아침 보고는 하루 한 번
         try:
             from . import notify
-            notify.send(morning_text(label, today, s, ledger["report_queue"], ledger["report_extra"]))
+            notify.send(morning_text(label, today, s, ledger["report_queue"], ledger["report_extra"], comment=notify.ai.comment))
             ledger["report_queue"], ledger["report_extra"], ledger["reported"] = [], [], today
         except Exception as ex:
             print(f"[paper] 아침 보고 전송 실패 {type(ex).__name__}: {ex}")
