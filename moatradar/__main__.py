@@ -17,6 +17,7 @@ def main(argv=None):
     sub.add_parser("notify-latest", help="저장된 가장 최근 공시 알림을 다시 보냄(텔레그램 테스트)")
     sub.add_parser("build", help="저장된 공시로 events.csv, positions.csv 재생성(오프라인)")
     sub.add_parser("backtest", help="공시일 기준 백테스트(OpenFIGI, Yahoo 필요)")
+    sub.add_parser("strategies", help="미리 정한 규칙을 탐색/검증 구간으로 나눠 평가")
     nf = sub.add_parser("notify-failure", help="실패 알림 전송")
     nf.add_argument("--detail", default="")
     args = ap.parse_args(argv)
@@ -43,6 +44,11 @@ def main(argv=None):
         for r in summ:
             print(f"{r['action']:9} {r['horizon']:4}일 n={r['n']:3} 평균초과 {r['mean_excess'] * 100:+.1f}% 승률 {r['hit_rate'] * 100:.0f}%")
         print("제외:", skipped)
+        return 0
+
+    if args.cmd == "strategies":
+        from . import strategies
+        print("\n".join(strategies.main(args.data_dir)))
         return 0
 
     if args.cmd == "notify-failure":

@@ -54,6 +54,17 @@ def forward_return(series, acceptance_iso, horizon):
     return "OK", p1 / p0 - 1, dates[i]
 
 
+def drawdown_252(series, acceptance_iso):
+    """진입일 직전 252거래일 최고가 대비 낙폭(0 이하). 진입일 이후 가격은 쓰지 않는다. 데이터가 부족하면 빈 값."""
+    dates = [d for d, _ in series]
+    i = entry_index(dates, acceptance_iso)
+    if i is None or i < 60:
+        return ""
+    window = [p for _, p in series[max(0, i - 252):i]]  # 진입일 전날까지만
+    top = max(window)
+    return series[i - 1][1] / top - 1
+
+
 def parse_yahoo(payload):
     res = payload["chart"]["result"][0]
     off = res["meta"].get("gmtoffset", 0)
@@ -125,6 +136,8 @@ def run_backtest(events, tickers, prices):
                 skipped["NOT_YET"] += 1
                 continue
             rows.append({"observable_at": e["observable_at"], "entry_date": entry, "ticker": tk, "name": e["name"],
+                         "cusip": e["cusip"], "period": e.get("period", ""), "pct_change": e.get("pct_change", ""),
+                         "value_usd_after": e.get("value_usd_after", ""), "dd252": drawdown_252(s, e["observable_at"]),
                          "action": e["action"], "horizon": h, "ret": r, "bench": rb, "excess": r - rb})
     return rows, skipped
 
@@ -172,7 +185,7 @@ def main(data_dir, opener=urllib.request.urlopen):
     rows, skipped = run_backtest(events, figi, prices)
     out = data / "out"
     with open(out / "backtest.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["observable_at", "entry_date", "ticker", "name", "action", "horizon", "ret", "bench", "excess"])
+        w = csv.DictWriter(f, fieldnames=["observable_at", "entry_date", "ticker", "name", "cusip", "period", "pct_change", "value_usd_after", "dd252", "action", "horizon", "ret", "bench", "excess"])
         w.writeheader()
         w.writerows(rows)
     summ = summarize(rows)
