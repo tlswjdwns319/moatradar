@@ -715,19 +715,26 @@ def test_screen_run_variants_and_walkforward_actually_populate():
 
 
 # ---- 모의투자 ----
-def test_paper_tranches_spaced_and_sized():
+def test_paper_flexible_tranches_dip_rise_and_limits():
     from moatradar import paper
     px = {"VOO": 500.0, "A": 100.0}
     L = paper.new_ledger("2026-01-01", px)
-    paper.step(L, ["A"], px, "2026-01-01")
-    paper.step(L, ["A"], px, "2026-01-10")   # 간격 미달: 안 산다
-    paper.step(L, ["A"], px, "2026-02-01")
-    paper.step(L, ["A"], px, "2026-03-01")
-    paper.step(L, ["A"], px, "2026-04-01")   # 3번 다 샀으면 더 안 산다
-    buys = [t for t in L["trades"] if t["side"] == "BUY"]
-    assert len(buys) == 3
-    # 목표 5%를 3번에 나눠 사니 한 번에 총자산의 약 1.67%
-    assert abs(buys[0]["qty"] * px["A"] * (1 + paper.COST) / 100_000 - 0.05 / 3) < 1e-3
+    paper.step(L, ["A"], px, "2026-01-01")                       # 첫 매수: 목표의 3분의 1
+    buys = [x for x in L["trades"] if x["side"] == "BUY"]
+    assert len(buys) == 1 and abs(buys[0]["qty"] * px["A"] * (1 + paper.COST) / 100_000 - 0.05 / 3) < 1e-3
+    paper.step(L, ["A"], px, "2026-01-05")                       # 간격 미달
+    paper.step(L, ["A"], px, "2026-01-20")                       # 평단 근처라 안 산다(횡보)
+    assert len([x for x in L["trades"] if x["side"] == "BUY"]) == 1
+    dip = {"VOO": 500.0, "A": 90.0}
+    paper.step(L, ["A"], dip, "2026-02-01")                      # 눌림목: 추가매수
+    assert len([x for x in L["trades"] if x["side"] == "BUY"]) == 2 and "하락" in L["trades"][-1]["reason"]
+    crash = {"VOO": 500.0, "A": 60.0}
+    paper.step(L, ["A"], crash, "2026-03-01")                    # 평단 대비 20% 넘게 빠지면 중단
+    assert len([x for x in L["trades"] if x["side"] == "BUY"]) == 2
+    up = {"VOO": 500.0, "A": 140.0}
+    paper.step(L, ["A"], up, "2026-04-01")                       # 상승 확인: 남은 목표 안에서만
+    cost = L["positions"]["A"]["qty"] * L["positions"]["A"]["avg_cost"]
+    assert cost <= paper.equity(L, up) / paper.N_MAX * 1.001     # 그날 총자산 기준 목표 금액을 넘기지 않는다
 
 
 def test_paper_sell_after_two_drops_and_stats_from_ledger():
