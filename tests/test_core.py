@@ -1720,3 +1720,20 @@ def test_paper_default_does_not_blindly_park_voo_and_releases_old_parking(monkey
     n = len(led["trades"])
     P.step(led, [], prices, "2026-11-26", fx=1000.0, park="voo")
     assert not any(t["ticker"] == "VOO" and t["side"] == "BUY" and "파킹" in t["reason"] for t in led["trades"][n:])
+
+
+def test_screen_combo_rank_sum_prefers_balanced_quality_and_price_and_rejects_inflated_roic():
+    from moatradar import screen
+    base = {"fcf": 1.0, "de": 0.5, "roic5min": 0.2}
+    scored = {
+        "CHEAP_OK": {**base, "roic": 0.30, "fcfy": 0.09},   # 품질과 가격 둘 다 상위
+        "PRICEY": {**base, "roic": 0.80, "fcfy": 0.01},     # 품질만 최상, 비쌈
+        "JUNKCHEAP": {**base, "roic": 0.13, "fcfy": 0.12},  # 싸지만 품질 낮음
+        "INFLATED": {**base, "roic": 12.9, "fcfy": 0.06},   # 부풀려진 ROIC는 제외
+        "NODEBT": {"fcf": 1.0, "de": None, "roic5min": 0.2, "roic": 0.4, "fcfy": 0.05},  # 부채비율 못 구하면 제외
+    }
+    rule = next(r for n, r in screen.RULES.items() if n.startswith("M1"))
+    picks = screen.select(rule, scored)
+    assert "INFLATED" not in picks and "NODEBT" not in picks
+    assert picks[0] == "CHEAP_OK"
+    assert any(n.startswith("M2") for n in screen.RULES) and screen.TRIALS == len(screen.RULES)

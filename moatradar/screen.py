@@ -43,6 +43,17 @@ RULES = {
         "filter": lambda m: m["roic"] is not None and m["fcf"] is not None and m["de"] is not None
         and m["roic"] >= 0.12 and m["fcf"] > 0 and m["de"] <= 1.0 and m["fcfy"] is not None and m["fcfy"] >= 0.05,
         "rank": lambda m: m["fcfy"], "n": 10**6},
+    # 사전등록(2026-11-24, 결과를 보기 전): 품질과 가격을 같이 보는 규칙 2개만 추가한다. 근거: 그린블랫 마법공식(ROIC+이익수익률 합산 순위),
+    # Novy-Marx(수익성은 가치의 다른 면, 품질과 가격 신호를 합치면 성과가 좋아진다), Asness 외 QMJ와 Frazzini 외 Buffett's Alpha(싸고 안전한 우량주).
+    # 기준 값은 기존 규칙과 같은 12%, 1배, 10%를 그대로 쓰고 새로 튜닝하지 않는다. ROIC 100% 초과는 투하자본이 작아 부풀려진 값이라 믿지 않는다.
+    "M1 품질+가격 합산순위(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능 중 ROIC순위+FCF수익률순위 상위 20)": {
+        "filter": lambda m: m["roic"] is not None and m["fcf"] is not None and m["de"] is not None and m["fcfy"] is not None
+        and 0.12 <= m["roic"] <= 1.0 and m["fcf"] > 0,
+        "combo": ("roic", "fcfy"), "n": 20},
+    "M2 M1에 안전 조건 추가(부채비율 1배 이하, 5년 최저 ROIC 10%+)": {
+        "filter": lambda m: m["roic"] is not None and m["fcf"] is not None and m["de"] is not None and m["fcfy"] is not None
+        and m["roic5min"] is not None and 0.12 <= m["roic"] <= 1.0 and m["fcf"] > 0 and m["de"] <= 1.0 and m["roic5min"] >= 0.10,
+        "combo": ("roic", "fcfy"), "n": 20},
 }
 
 
@@ -344,6 +355,13 @@ def walk_forward(series, bench):
 
 def select(rule, scored):
     ok = [(t, m) for t, m in scored.items() if rule["filter"](m)]
+    if rule.get("combo"):   # 합산 순위: 항목별로 큰 순서대로 등수를 매겨 더하고, 합이 작은 순서로 뽑는다
+        score = {t: 0 for t, _ in ok}
+        for k in rule["combo"]:
+            for i, (t, _) in enumerate(sorted(ok, key=lambda x: -x[1][k])):
+                score[t] += i
+        ok.sort(key=lambda x: score[x[0]])
+        return [t for t, _ in ok[:rule["n"]]]
     ok.sort(key=lambda x: -rule["rank"](x[1]))
     return [t for t, _ in ok[:rule["n"]]]
 
