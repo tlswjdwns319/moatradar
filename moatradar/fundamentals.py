@@ -20,7 +20,9 @@ TAGS = {
     "cash": ["CashAndCashEquivalentsAtCarryingValue"],
     "cfo": ["NetCashProvidedByUsedInOperatingActivities"],
     "capex": ["PaymentsToAcquirePropertyPlantAndEquipment"],
+    "shares": ["WeightedAverageNumberOfDilutedSharesOutstanding"],
 }
+UNIT = {"shares": "shares"}
 
 
 def load_cik_map():
@@ -34,7 +36,7 @@ def extract_annual(facts_json):
     out = {}
     for key, tags in TAGS.items():
         for tag in tags:
-            items = usg.get(tag, {}).get("units", {}).get("USD", [])
+            items = usg.get(tag, {}).get("units", {}).get(UNIT.get(key, "USD"), [])
             rows = [{"end": i["end"], "filed": i["filed"], "val": i["val"]}
                     for i in items if i.get("form") == "10-K" and i.get("fp") == "FY"]
             if rows:

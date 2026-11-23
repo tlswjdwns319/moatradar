@@ -19,6 +19,8 @@ def main(argv=None):
     sub.add_parser("backtest", help="공시일 기준 백테스트(OpenFIGI, Yahoo 필요)")
     sub.add_parser("fundamentals", help="SEC XBRL로 품질 지표(ROIC, FCF, 부채비율) 생성")
     sub.add_parser("strategies", help="미리 정한 규칙을 탐색/검증 구간으로 나눠 평가")
+    sc = sub.add_parser("screen", help="버크셔식 스크리너 백테스트(위키 유니버스, SEC, Yahoo 필요)")
+    sc.add_argument("--universe", default="sp500", choices=["sp500", "sp1000"])
     nf = sub.add_parser("notify-failure", help="실패 알림 전송")
     nf.add_argument("--detail", default="")
     args = ap.parse_args(argv)
@@ -55,6 +57,11 @@ def main(argv=None):
     if args.cmd == "strategies":
         from . import strategies
         print("\n".join(strategies.main(args.data_dir)))
+        return 0
+
+    if args.cmd == "screen":
+        from . import screen
+        print("\n".join(screen.main(args.data_dir, args.universe)))
         return 0
 
     if args.cmd == "notify-failure":

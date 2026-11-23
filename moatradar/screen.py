@@ -1,0 +1,284 @@
+"""버크셔식 스크리너: 13F를 따라 사지 않고 '좋은 회사를 싸게' 기준을 직접 돌려 종목을 뽑는다.
+규칙은 아래 RULES에 미리 고정하고 결과를 보고 바꾸지 않는다. 시도 횟수(TRIALS)를 같이 보고한다.
+
+한계(보고서에도 그대로 적는다)
+- 유니버스는 위키의 현재 구성 종목이라 과거 시점 편입 여부를 모른다. 생존편향이 있어 결과가 실제보다 좋게 나온다.
+- 재무가 비는 종목(주로 금융)은 점수를 못 매겨서 빠진다. 빠진 수를 센다.
+- 분기마다 전량 교체한다고 보고 왕복 비용 0.2%를 뺀다.
+"""
+import html.parser
+import json
+import math
+import time
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from . import edgar, fundamentals
+from .backtest import UA
+
+SPLIT = "2023-01-01"
+MIN_PERIODS = 6
+COST = 0.002
+START = "2013-06-01"
+WIKI = {
+    "sp500": ["https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"],
+    "sp1000": ["https://en.wikipedia.org/wiki/List_of_S%26P_400_companies",
+               "https://en.wikipedia.org/wiki/List_of_S%26P_600_companies"],
+}
+MIN_UNIVERSE = {"sp500": 400, "sp1000": 500}
+
+# 점수는 전부 공시일 이전 재무 + 직전 종가 시총만 쓴다.
+RULES = {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
+        "filter": lambda m: m["roic"] is not None and m["fcf"] is not None and m["de"] is not None
+        and m["roic"] >= 0.12 and m["fcf"] > 0 and m["de"] <= 1.0 and m["fcfy"] is not None,
+        "rank": lambda m: m["fcfy"], "n": 20},
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
+        "filter": lambda m: m["roic"] is not None and m["fcf"] is not None and m["roic"] >= 0.12 and m["fcf"] > 0,
+        "rank": lambda m: m["roic"], "n": 20},
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
+        "filter": lambda m: m["roic"] is not None and m["fcf"] is not None and m["de"] is not None
+        and m["roic"] >= 0.12 and m["fcf"] > 0 and m["de"] <= 1.0 and m["fcfy"] is not None and m["fcfy"] >= 0.05,
+        "rank": lambda m: m["fcfy"], "n": 10**6},
+}
+TRIALS = len(RULES)
+
+
+class _Table(html.parser.HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.tables, self._t, self._row, self._cell, self._in = [], None, None, None, False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "table":
+            self._t = []
+        elif tag == "tr" and self._t is not None:
+            self._row = []
+        elif tag in ("td", "th") and self._row is not None:
+            self._cell, self._in = [], True
+
+    def handle_endtag(self, tag):
+        if tag in ("td", "th") and self._in:
+            self._row.append("".join(self._cell).strip())
+            self._in = False
+        elif tag == "tr" and self._row is not None and self._t is not None:
+            self._t.append(self._row)
+            self._row = None
+        elif tag == "table" and self._t is not None:
+            self.tables.append(self._t)
+            self._t = None
+
+    def handle_data(self, data):
+        if self._in:
+            self._cell.append(data)
+
+
+def parse_constituents(page):
+    """위키 구성 종목 표에서 티커만 뽑는다. 첫 칸 제목이 Symbol/Ticker인 첫 표를 쓴다."""
+    p = _Table()
+    p.feed(page)
+    for t in p.tables:
+        if t and t[0] and any(k in t[0][0] for k in ("Symbol", "Ticker")):
+            return sorted({r[0].strip().upper().replace(".", "-") for r in t[1:] if r and r[0].strip()})
+    raise RuntimeError("위키에서 구성 종목 표를 못 찾음")
+
+
+def load_universe(name, opener=urllib.request.urlopen):
+    out = set()
+    for url in WIKI[name]:
+        with opener(urllib.request.Request(url, headers=UA), timeout=30) as r:
+            out |= set(parse_constituents(r.read().decode("utf-8")))
+    if len(out) < MIN_UNIVERSE[name]:
+        raise RuntimeError(f"유니버스가 너무 작음({len(out)}개). 위키 표 구조가 바뀐 듯")
+    return sorted(out)
+
+
+def parse_prices(payload):
+    """Yahoo 일봉. 반환: (rows[(date, adj, close_splitadj)], splits[(date, ratio)])."""
+    res = payload["chart"]["result"][0]
+    off = res["meta"].get("gmtoffset", 0)
+    ind = res["indicators"]
+    adj, cl = ind["adjclose"][0]["adjclose"], ind["quote"][0]["close"]
+    rows = []
+    for t, a, c in zip(res["timestamp"], adj, cl):
+        if a is None or c is None:
+            continue
+        rows.append((datetime.fromtimestamp(t + off, tz=timezone.utc).date().isoformat(), float(a), float(c)))
+    rows.sort()
+    splits = []
+    for s in (res.get("events", {}).get("splits", {}) or {}).values():
+        d = datetime.fromtimestamp(s["date"] + off, tz=timezone.utc).date().isoformat()
+        splits.append((d, s["numerator"] / s["denominator"]))
+    return rows, sorted(splits)
+
+
+def fetch(ticker, opener=urllib.request.urlopen):
+    p1 = int(datetime.strptime(START, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp())
+    url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?period1={p1}"
+           f"&period2={int(time.time()) + 86400}&interval=1d&events=div%7Csplit")
+    with opener(urllib.request.Request(url, headers=UA), timeout=30) as r:
+        return parse_prices(json.loads(r.read().decode("utf-8")))
+
+
+def rebalance_dates(first, last):
+    """매 분기 첫날(1, 4, 7, 10월 1일). first~last 사이."""
+    out = []
+    for y in range(int(first[:4]), int(last[:4]) + 1):
+        for m in (1, 4, 7, 10):
+            d = f"{y}-{m:02d}-01"
+            if first <= d <= last:
+                out.append(d)
+    return out
+
+
+def price_before(rows, d):
+    """d 이전(엄격히) 마지막 행. 없으면 None."""
+    last = None
+    for r in rows:
+        if r[0] >= d:
+            break
+        last = r
+    return last
+
+
+def entry(rows, d):
+    """d 당일 또는 이후 첫 거래일 행. 5거래일 넘게 비면 None."""
+    for i, r in enumerate(rows):
+        if r[0] >= d:
+            return r if r[0] <= _plus(d, 7) else None
+    return None
+
+
+def _plus(d, days):
+    return (datetime.strptime(d, "%Y-%m-%d") + timedelta(days=days)).date().isoformat()
+
+
+def metrics(annual, rows, splits, d):
+    """d 시점에 알 수 있는 값으로 품질, 가치 지표를 만든다. 못 구하면 None(추정 안 함)."""
+    f = fundamentals.features(annual, d)
+    sh = fundamentals.pick(annual.get("shares"), d)
+    pb = price_before(rows, d)
+    fcfy = None
+    if sh and sh > 0 and pb and f["fcf"] is not None:
+        factor = 1.0
+        for sd, ratio in splits:
+            if sd >= d:  # d 이후 분할은 공시 당시 주식수에 곱해 지금 기준으로 맞춘다
+                factor *= ratio
+        # pb[2]는 오늘 기준 분할 반영 종가. 공시 주식수는 당시 기준이라 factor를 곱한다.
+        mcap = pb[2] * sh * factor
+        if mcap > 0:
+            fcfy = f["fcf"] / mcap
+    return {**f, "fcfy": fcfy}
+
+
+def hold_return(rows, d0, d1):
+    a, b = entry(rows, d0), entry(rows, d1)
+    if not a or not b or a[0] == b[0] or a[1] <= 0:
+        return None
+    return b[1] / a[1] - 1
+
+
+def select(rule, scored):
+    ok = [(t, m) for t, m in scored.items() if rule["filter"](m)]
+    ok.sort(key=lambda x: -rule["rank"](x[1]))
+    return [t for t, _ in ok[:rule["n"]]]
+
+
+def run(universe, annuals, prices, bench):
+    """annuals: {티커: 연간 재무}, prices: {티커: (rows, splits)}, bench: SPY rows."""
+    dates = rebalance_dates("2014-01-01", bench[-1][0])
+    periods = []
+    for d0, d1 in zip(dates, dates[1:]):
+        br = hold_return(bench, d0, d1)
+        if br is None:
+            continue
+        scored, allr = {}, []
+        for t in universe:
+            if t not in prices:
+                continue
+            rows, spl = prices[t]
+            r = hold_return(rows, d0, d1)
+            if r is not None:
+                allr.append(r)
+            if t in annuals and r is not None:
+                scored[t] = {**metrics(annuals[t], rows, spl, d0), "ret": r}
+        row = {"date": d0, "bench": br, "universe": sum(allr) / len(allr) if allr else None,
+               "scored": len(scored), "rules": {}}
+        for name, rule in RULES.items():
+            picks = select(rule, scored)
+            if picks:
+                rets = [scored[t]["ret"] for t in picks]
+                row["rules"][name] = {"n": len(picks), "ret": sum(rets) / len(rets) - COST, "picks": picks[:30]}
+        periods.append(row)
+    return periods
+
+
+def stats(xs):
+    n = len(xs)
+    if n < MIN_PERIODS:
+        return {"periods": n, "mean": None, "t": None, "hit": None}
+    m = sum(xs) / n
+    sd = math.sqrt(sum((x - m) ** 2 for x in xs) / (n - 1))
+    return {"periods": n, "mean": m, "t": (m / (sd / math.sqrt(n))) if sd > 0 else None,
+            "hit": sum(1 for x in xs if x > 0) / n}
+
+
+def evaluate(periods):
+    out = []
+    for name in RULES:
+        for label, key in (("SPY 대비", "bench"), ("유니버스 평균 대비", "universe")):
+            tr, te = [], []
+            for p in periods:
+                r = p["rules"].get(name)
+                base = p[key]
+                if r is None or base is None:
+                    continue
+                (tr if p["date"] < SPLIT else te).append(r["ret"] - base)
+            a, b = stats(tr), stats(te)
+            ok = b["mean"] is not None and b["t"] is not None and b["mean"] > 0 and b["t"] >= 2
+            out.append({"rule": name, "vs": label, "train": a, "test": b,
+                        "verdict": "PASS" if ok else ("판정불가" if b["mean"] is None else "FAIL")})
+    return out
+
+
+def fmt(x, pct=True):
+    return "-" if x is None else (f"{x * 100:+.1f}%" if pct else f"{x:.2f}")
+
+
+def main(data_dir, universe_name="sp500"):
+    uni = load_universe(universe_name)
+    ciks = fundamentals.load_cik_map()
+    annuals, prices, miss_f, miss_p = {}, {}, [], []
+    for t in uni + ["SPY"]:
+        try:
+            prices[t] = fetch(t)
+        except Exception as ex:
+            miss_p.append(t)
+            continue
+        time.sleep(0.15)
+    if "SPY" not in prices:
+        raise RuntimeError("SPY 가격을 못 받음")
+    for t in uni:
+        cik = ciks.get(t)
+        if cik is None:
+            miss_f.append(t)
+            continue
+        try:
+            raw = edgar.http_get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json")
+            annuals[t] = fundamentals.extract_annual(json.loads(raw.decode("utf-8")))
+        except Exception:
+            miss_f.append(t)
+    periods = run(uni, annuals, prices, prices["SPY"][0])
+    res = evaluate(periods)
+    lines = [f"유니버스 {universe_name} {len(uni)}개, 가격 못 받음 {len(miss_p)}개, 재무 못 받음 {len(miss_f)}개",
+             f"시도한 규칙 {TRIALS}개, 접수 {SPLIT} 이전은 탐색, 이후는 검증, 분기 교체, 왕복비용 {COST * 100:.1f}%. "
+             "유니버스는 현재 구성 종목이라 생존편향이 있어 결과가 부풀려진다."]
+    for r in res:
+        a, b = r["train"], r["test"]
+        lines.append(f"{r['verdict']:6} {r['rule']} | {r['vs']} | 탐색 {fmt(a['mean'])}(분기 {a['periods']}) | 검증 {fmt(b['mean'])} t={fmt(b['t'], False)}(분기 {b['periods']})")
+    out = Path(data_dir) / "out"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"screen_{universe_name}.json").write_text(json.dumps(
+        {"summary": res, "periods": periods, "miss_price": miss_p, "miss_fund": miss_f}, ensure_ascii=False, indent=1), encoding="utf-8")
+    return lines
