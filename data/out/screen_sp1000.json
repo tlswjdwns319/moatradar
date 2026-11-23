@@ -653,13 +653,31 @@
    "vs": "SPY 대비",
    "horizon": "분기",
    "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 47,
+    "mean": 0.0072996689035775214,
+    "t": 0.7604847775585128,
+    "hit": 0.48936170212765956
    },
    "test": {
-    "periods": 0,
+    "periods": 15,
+    "mean": -0.025082477425452627,
+    "t": -2.2049635746822447,
+    "hit": 0.26666666666666666
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "V ROIC 상위 10, 1분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 11,
+    "mean": 0.04499187226401036,
+    "t": 1.0373858763972081,
+    "hit": 0.6363636363636364
+   },
+   "test": {
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
@@ -669,33 +687,15 @@
   {
    "rule": "V ROIC 상위 10, 1분기마다 교체",
    "vs": "SPY 대비",
-   "horizon": "1년",
-   "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
-   },
-   "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
-   },
-   "verdict": "판정불가"
-  },
-  {
-   "rule": "V ROIC 상위 10, 1분기마다 교체",
-   "vs": "SPY 대비",
    "horizon": "3년",
    "train": {
-    "periods": 0,
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
    },
    "test": {
-    "periods": 0,
+    "periods": 1,
     "mean": null,
     "t": null,
     "hit": null
@@ -707,13 +707,31 @@
    "vs": "유니버스 평균 대비",
    "horizon": "분기",
    "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 47,
+    "mean": -0.009269857355874685,
+    "t": -0.9521928765801085,
+    "hit": 0.5106382978723404
    },
    "test": {
-    "periods": 0,
+    "periods": 15,
+    "mean": -0.015530454061822452,
+    "t": -1.2498121124186867,
+    "hit": 0.4666666666666667
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "V ROIC 상위 10, 1분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 11,
+    "mean": -0.017581195394939145,
+    "t": -0.4623954766129766,
+    "hit": 0.5454545454545454
+   },
+   "test": {
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
@@ -723,33 +741,15 @@
   {
    "rule": "V ROIC 상위 10, 1분기마다 교체",
    "vs": "유니버스 평균 대비",
-   "horizon": "1년",
-   "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
-   },
-   "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
-   },
-   "verdict": "판정불가"
-  },
-  {
-   "rule": "V ROIC 상위 10, 1분기마다 교체",
-   "vs": "유니버스 평균 대비",
    "horizon": "3년",
    "train": {
-    "periods": 0,
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
    },
    "test": {
-    "periods": 0,
+    "periods": 1,
     "mean": null,
     "t": null,
     "hit": null
@@ -761,13 +761,31 @@
    "vs": "SPY 대비",
    "horizon": "분기",
    "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 47,
+    "mean": 0.0029303465284920005,
+    "t": 0.3149510085701366,
+    "hit": 0.5319148936170213
    },
    "test": {
-    "periods": 0,
+    "periods": 15,
+    "mean": -0.02492019427940968,
+    "t": -2.5908251956264294,
+    "hit": 0.2
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "V ROIC 상위 20, 1분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 11,
+    "mean": 0.014248011263990536,
+    "t": 0.3660398468511022,
+    "hit": 0.36363636363636365
+   },
+   "test": {
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
@@ -777,33 +795,15 @@
   {
    "rule": "V ROIC 상위 20, 1분기마다 교체",
    "vs": "SPY 대비",
-   "horizon": "1년",
-   "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
-   },
-   "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
-   },
-   "verdict": "판정불가"
-  },
-  {
-   "rule": "V ROIC 상위 20, 1분기마다 교체",
-   "vs": "SPY 대비",
    "horizon": "3년",
    "train": {
-    "periods": 0,
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
    },
    "test": {
-    "periods": 0,
+    "periods": 1,
     "mean": null,
     "t": null,
     "hit": null
@@ -815,13 +815,31 @@
    "vs": "유니버스 평균 대비",
    "horizon": "분기",
    "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 47,
+    "mean": -0.013639179730960207,
+    "t": -1.5891919242637242,
+    "hit": 0.40425531914893614
    },
    "test": {
-    "periods": 0,
+    "periods": 15,
+    "mean": -0.015368170915779503,
+    "t": -1.239023070763147,
+    "hit": 0.4666666666666667
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "V ROIC 상위 20, 1분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 11,
+    "mean": -0.048325056394958966,
+    "t": -1.7736996349531662,
+    "hit": 0.36363636363636365
+   },
+   "test": {
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
@@ -831,33 +849,15 @@
   {
    "rule": "V ROIC 상위 20, 1분기마다 교체",
    "vs": "유니버스 평균 대비",
-   "horizon": "1년",
-   "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
-   },
-   "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
-   },
-   "verdict": "판정불가"
-  },
-  {
-   "rule": "V ROIC 상위 20, 1분기마다 교체",
-   "vs": "유니버스 평균 대비",
    "horizon": "3년",
    "train": {
-    "periods": 0,
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
    },
    "test": {
-    "periods": 0,
+    "periods": 1,
     "mean": null,
     "t": null,
     "hit": null
@@ -869,13 +869,31 @@
    "vs": "SPY 대비",
    "horizon": "분기",
    "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 47,
+    "mean": 0.003945975543736338,
+    "t": 0.49635276286235813,
+    "hit": 0.5319148936170213
    },
    "test": {
-    "periods": 0,
+    "periods": 15,
+    "mean": -0.01564323276382343,
+    "t": -1.5400900681037384,
+    "hit": 0.3333333333333333
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "V ROIC 상위 30, 1분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 11,
+    "mean": 0.014687722149519683,
+    "t": 0.5874160509936505,
+    "hit": 0.36363636363636365
+   },
+   "test": {
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
@@ -885,33 +903,15 @@
   {
    "rule": "V ROIC 상위 30, 1분기마다 교체",
    "vs": "SPY 대비",
-   "horizon": "1년",
-   "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
-   },
-   "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
-   },
-   "verdict": "판정불가"
-  },
-  {
-   "rule": "V ROIC 상위 30, 1분기마다 교체",
-   "vs": "SPY 대비",
    "horizon": "3년",
    "train": {
-    "periods": 0,
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
    },
    "test": {
-    "periods": 0,
+    "periods": 1,
     "mean": null,
     "t": null,
     "hit": null
@@ -923,13 +923,31 @@
    "vs": "유니버스 평균 대비",
    "horizon": "분기",
    "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 47,
+    "mean": -0.012623550715715868,
+    "t": -1.746137450475217,
+    "hit": 0.44680851063829785
    },
    "test": {
-    "periods": 0,
+    "periods": 15,
+    "mean": -0.006091209400193254,
+    "t": -0.6116506625580258,
+    "hit": 0.4
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "V ROIC 상위 30, 1분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 11,
+    "mean": -0.04788534550942982,
+    "t": -2.435481138722681,
+    "hit": 0.2727272727272727
+   },
+   "test": {
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
@@ -939,33 +957,15 @@
   {
    "rule": "V ROIC 상위 30, 1분기마다 교체",
    "vs": "유니버스 평균 대비",
-   "horizon": "1년",
-   "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
-   },
-   "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
-   },
-   "verdict": "판정불가"
-  },
-  {
-   "rule": "V ROIC 상위 30, 1분기마다 교체",
-   "vs": "유니버스 평균 대비",
    "horizon": "3년",
    "train": {
-    "periods": 0,
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
    },
    "test": {
-    "periods": 0,
+    "periods": 1,
     "mean": null,
     "t": null,
     "hit": null
@@ -977,13 +977,31 @@
    "vs": "SPY 대비",
    "horizon": "분기",
    "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 47,
+    "mean": 0.0009210694396653196,
+    "t": 0.11034839355305424,
+    "hit": 0.46808510638297873
    },
    "test": {
-    "periods": 0,
+    "periods": 15,
+    "mean": -0.02030387878216177,
+    "t": -2.1008211361068683,
+    "hit": 0.26666666666666666
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "V ROIC 상위 50, 1분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 11,
+    "mean": -0.0002858883021845065,
+    "t": -0.01090408740048436,
+    "hit": 0.45454545454545453
+   },
+   "test": {
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
@@ -993,33 +1011,15 @@
   {
    "rule": "V ROIC 상위 50, 1분기마다 교체",
    "vs": "SPY 대비",
-   "horizon": "1년",
-   "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
-   },
-   "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
-   },
-   "verdict": "판정불가"
-  },
-  {
-   "rule": "V ROIC 상위 50, 1분기마다 교체",
-   "vs": "SPY 대비",
    "horizon": "3년",
    "train": {
-    "periods": 0,
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
    },
    "test": {
-    "periods": 0,
+    "periods": 1,
     "mean": null,
     "t": null,
     "hit": null
@@ -1031,13 +1031,31 @@
    "vs": "유니버스 평균 대비",
    "horizon": "분기",
    "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 47,
+    "mean": -0.015648456819786886,
+    "t": -2.1283424090222534,
+    "hit": 0.3829787234042553
    },
    "test": {
-    "periods": 0,
+    "periods": 15,
+    "mean": -0.010751855418531594,
+    "t": -1.7119513648410756,
+    "hit": 0.3333333333333333
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "V ROIC 상위 50, 1분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 11,
+    "mean": -0.06285895596113401,
+    "t": -3.522425192977402,
+    "hit": 0.09090909090909091
+   },
+   "test": {
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
@@ -1047,33 +1065,15 @@
   {
    "rule": "V ROIC 상위 50, 1분기마다 교체",
    "vs": "유니버스 평균 대비",
-   "horizon": "1년",
-   "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
-   },
-   "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
-   },
-   "verdict": "판정불가"
-  },
-  {
-   "rule": "V ROIC 상위 50, 1분기마다 교체",
-   "vs": "유니버스 평균 대비",
    "horizon": "3년",
    "train": {
-    "periods": 0,
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
    },
    "test": {
-    "periods": 0,
+    "periods": 1,
     "mean": null,
     "t": null,
     "hit": null
@@ -1085,13 +1085,31 @@
    "vs": "SPY 대비",
    "horizon": "분기",
    "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 44,
+    "mean": 0.007048735694493602,
+    "t": 0.8243492241346805,
+    "hit": 0.5227272727272727
    },
    "test": {
-    "periods": 0,
+    "periods": 15,
+    "mean": -0.006729330415332168,
+    "t": -0.23252340088238393,
+    "hit": 0.3333333333333333
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "V ROIC 상위 10, 4분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 11,
+    "mean": 0.02166703222518853,
+    "t": 0.7863882389820632,
+    "hit": 0.6363636363636364
+   },
+   "test": {
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
@@ -1101,33 +1119,15 @@
   {
    "rule": "V ROIC 상위 10, 4분기마다 교체",
    "vs": "SPY 대비",
-   "horizon": "1년",
-   "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
-   },
-   "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
-   },
-   "verdict": "판정불가"
-  },
-  {
-   "rule": "V ROIC 상위 10, 4분기마다 교체",
-   "vs": "SPY 대비",
    "horizon": "3년",
    "train": {
-    "periods": 0,
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
    },
    "test": {
-    "periods": 0,
+    "periods": 1,
     "mean": null,
     "t": null,
     "hit": null
@@ -1139,13 +1139,31 @@
    "vs": "유니버스 평균 대비",
    "horizon": "분기",
    "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 44,
+    "mean": -0.010719142230102119,
+    "t": -0.9851286966058382,
+    "hit": 0.4772727272727273
    },
    "test": {
-    "periods": 0,
+    "periods": 15,
+    "mean": 0.0028226929482980073,
+    "t": 0.12295845770140768,
+    "hit": 0.4
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "V ROIC 상위 10, 4분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 11,
+    "mean": -0.04090603543376097,
+    "t": -1.2576554334807686,
+    "hit": 0.2727272727272727
+   },
+   "test": {
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
@@ -1155,33 +1173,15 @@
   {
    "rule": "V ROIC 상위 10, 4분기마다 교체",
    "vs": "유니버스 평균 대비",
-   "horizon": "1년",
-   "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
-   },
-   "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
-   },
-   "verdict": "판정불가"
-  },
-  {
-   "rule": "V ROIC 상위 10, 4분기마다 교체",
-   "vs": "유니버스 평균 대비",
    "horizon": "3년",
    "train": {
-    "periods": 0,
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
    },
    "test": {
-    "periods": 0,
+    "periods": 1,
     "mean": null,
     "t": null,
     "hit": null
@@ -1193,13 +1193,31 @@
    "vs": "SPY 대비",
    "horizon": "분기",
    "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 44,
+    "mean": 0.005666481741818371,
+    "t": 0.6022596973860697,
+    "hit": 0.4318181818181818
    },
    "test": {
-    "periods": 0,
+    "periods": 15,
+    "mean": -0.013020714482510291,
+    "t": -0.8551630350798501,
+    "hit": 0.3333333333333333
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "V ROIC 상위 20, 4분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 11,
+    "mean": 0.01116798520085548,
+    "t": 0.39546268371595944,
+    "hit": 0.45454545454545453
+   },
+   "test": {
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
@@ -1209,33 +1227,15 @@
   {
    "rule": "V ROIC 상위 20, 4분기마다 교체",
    "vs": "SPY 대비",
-   "horizon": "1년",
-   "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
-   },
-   "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
-   },
-   "verdict": "판정불가"
-  },
-  {
-   "rule": "V ROIC 상위 20, 4분기마다 교체",
-   "vs": "SPY 대비",
    "horizon": "3년",
    "train": {
-    "periods": 0,
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
    },
    "test": {
-    "periods": 0,
+    "periods": 1,
     "mean": null,
     "t": null,
     "hit": null
@@ -1247,13 +1247,31 @@
    "vs": "유니버스 평균 대비",
    "horizon": "분기",
    "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 44,
+    "mean": -0.012101396182777351,
+    "t": -1.247504157277683,
+    "hit": 0.45454545454545453
    },
    "test": {
-    "periods": 0,
+    "periods": 15,
+    "mean": -0.003468691118880115,
+    "t": -0.30404331267486484,
+    "hit": 0.5333333333333333
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "V ROIC 상위 20, 4분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 11,
+    "mean": -0.051405082458094026,
+    "t": -2.7659197350072073,
+    "hit": 0.18181818181818182
+   },
+   "test": {
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
@@ -1263,33 +1281,15 @@
   {
    "rule": "V ROIC 상위 20, 4분기마다 교체",
    "vs": "유니버스 평균 대비",
-   "horizon": "1년",
-   "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
-   },
-   "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
-   },
-   "verdict": "판정불가"
-  },
-  {
-   "rule": "V ROIC 상위 20, 4분기마다 교체",
-   "vs": "유니버스 평균 대비",
    "horizon": "3년",
    "train": {
-    "periods": 0,
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
    },
    "test": {
-    "periods": 0,
+    "periods": 1,
     "mean": null,
     "t": null,
     "hit": null
@@ -1301,31 +1301,31 @@
    "vs": "SPY 대비",
    "horizon": "분기",
    "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 44,
+    "mean": 0.006254524367571348,
+    "t": 0.7159850617399631,
+    "hit": 0.5454545454545454
    },
    "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 15,
+    "mean": -0.005935725504115422,
+    "t": -0.5305109070341655,
+    "hit": 0.4666666666666667
    },
-   "verdict": "판정불가"
+   "verdict": "FAIL"
   },
   {
    "rule": "V ROIC 상위 30, 4분기마다 교체",
    "vs": "SPY 대비",
    "horizon": "1년",
    "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 11,
+    "mean": 0.011393612801061022,
+    "t": 0.5066892416192957,
+    "hit": 0.6363636363636364
    },
    "test": {
-    "periods": 0,
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
@@ -1337,13 +1337,13 @@
    "vs": "SPY 대비",
    "horizon": "3년",
    "train": {
-    "periods": 0,
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
    },
    "test": {
-    "periods": 0,
+    "periods": 1,
     "mean": null,
     "t": null,
     "hit": null
@@ -1355,13 +1355,31 @@
    "vs": "유니버스 평균 대비",
    "horizon": "분기",
    "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 44,
+    "mean": -0.011513353557024373,
+    "t": -1.463211436177207,
+    "hit": 0.45454545454545453
    },
    "test": {
-    "periods": 0,
+    "periods": 15,
+    "mean": 0.0036162978595147537,
+    "t": 0.36747603854002436,
+    "hit": 0.6
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "V ROIC 상위 30, 4분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 11,
+    "mean": -0.05117945485788848,
+    "t": -2.9187825260767113,
+    "hit": 0.18181818181818182
+   },
+   "test": {
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
@@ -1371,33 +1389,15 @@
   {
    "rule": "V ROIC 상위 30, 4분기마다 교체",
    "vs": "유니버스 평균 대비",
-   "horizon": "1년",
-   "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
-   },
-   "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
-   },
-   "verdict": "판정불가"
-  },
-  {
-   "rule": "V ROIC 상위 30, 4분기마다 교체",
-   "vs": "유니버스 평균 대비",
    "horizon": "3년",
    "train": {
-    "periods": 0,
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
    },
    "test": {
-    "periods": 0,
+    "periods": 1,
     "mean": null,
     "t": null,
     "hit": null
@@ -1409,31 +1409,31 @@
    "vs": "SPY 대비",
    "horizon": "분기",
    "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 44,
+    "mean": 0.006054646732197338,
+    "t": 0.6791045525672287,
+    "hit": 0.4318181818181818
    },
    "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 15,
+    "mean": -0.009240642178160164,
+    "t": -0.8133463940683824,
+    "hit": 0.3333333333333333
    },
-   "verdict": "판정불가"
+   "verdict": "FAIL"
   },
   {
    "rule": "V ROIC 상위 50, 4분기마다 교체",
    "vs": "SPY 대비",
    "horizon": "1년",
    "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 11,
+    "mean": 0.011770303062755706,
+    "t": 0.5481046756351127,
+    "hit": 0.5454545454545454
    },
    "test": {
-    "periods": 0,
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
@@ -1445,13 +1445,13 @@
    "vs": "SPY 대비",
    "horizon": "3년",
    "train": {
-    "periods": 0,
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
    },
    "test": {
-    "periods": 0,
+    "periods": 1,
     "mean": null,
     "t": null,
     "hit": null
@@ -1463,31 +1463,31 @@
    "vs": "유니버스 평균 대비",
    "horizon": "분기",
    "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 44,
+    "mean": -0.011713231192398383,
+    "t": -1.5127937548977402,
+    "hit": 0.45454545454545453
    },
    "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 15,
+    "mean": 0.0003113811854700129,
+    "t": 0.05576676878860534,
+    "hit": 0.5333333333333333
    },
-   "verdict": "판정불가"
+   "verdict": "FAIL"
   },
   {
    "rule": "V ROIC 상위 50, 4분기마다 교체",
    "vs": "유니버스 평균 대비",
    "horizon": "1년",
    "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 11,
+    "mean": -0.050802764596193796,
+    "t": -3.441633214942891,
+    "hit": 0.18181818181818182
    },
    "test": {
-    "periods": 0,
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
@@ -1499,13 +1499,13 @@
    "vs": "유니버스 평균 대비",
    "horizon": "3년",
    "train": {
-    "periods": 0,
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
    },
    "test": {
-    "periods": 0,
+    "periods": 1,
     "mean": null,
     "t": null,
     "hit": null
@@ -1517,31 +1517,31 @@
    "vs": "SPY 대비",
    "horizon": "분기",
    "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 32,
+    "mean": 0.00023639757915874457,
+    "t": 0.018164445650507562,
+    "hit": 0.4375
    },
    "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 15,
+    "mean": -0.015622864623065842,
+    "t": -0.7886964528028287,
+    "hit": 0.3333333333333333
    },
-   "verdict": "판정불가"
+   "verdict": "FAIL"
   },
   {
    "rule": "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)",
    "vs": "SPY 대비",
    "horizon": "1년",
    "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 8,
+    "mean": -0.004992788342344845,
+    "t": -0.0841490752607567,
+    "hit": 0.25
    },
    "test": {
-    "periods": 0,
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
@@ -1553,13 +1553,13 @@
    "vs": "SPY 대비",
    "horizon": "3년",
    "train": {
-    "periods": 0,
+    "periods": 2,
     "mean": null,
     "t": null,
     "hit": null
    },
    "test": {
-    "periods": 0,
+    "periods": 1,
     "mean": null,
     "t": null,
     "hit": null
@@ -1571,31 +1571,31 @@
    "vs": "유니버스 평균 대비",
    "horizon": "분기",
    "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 32,
+    "mean": -0.019644014830800947,
+    "t": -1.5381669903139583,
+    "hit": 0.25
    },
    "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 15,
+    "mean": -0.006070841259435666,
+    "t": -0.393280457513106,
+    "hit": 0.4666666666666667
    },
-   "verdict": "판정불가"
+   "verdict": "FAIL"
   },
   {
    "rule": "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)",
    "vs": "유니버스 평균 대비",
    "horizon": "1년",
    "train": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 8,
+    "mean": -0.07039998269368458,
+    "t": -1.928360162926869,
+    "hit": 0.25
    },
    "test": {
-    "periods": 0,
+    "periods": 3,
     "mean": null,
     "t": null,
     "hit": null
@@ -1607,13 +1607,13 @@
    "vs": "유니버스 평균 대비",
    "horizon": "3년",
    "train": {
-    "periods": 0,
+    "periods": 2,
     "mean": null,
     "t": null,
     "hit": null
    },
    "test": {
-    "periods": 0,
+    "periods": 1,
     "mean": null,
     "t": null,
     "hit": null
@@ -1847,12 +1847,12 @@
     "hit": null
    },
    "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 11,
+    "mean": 0.007897860741352307,
+    "t": 0.4940817691968526,
+    "hit": 0.5454545454545454
    },
-   "verdict": "판정불가"
+   "verdict": "FAIL"
   },
   {
    "rule": "V ROIC 상위 10, 1분기마다 교체",
@@ -1865,12 +1865,12 @@
     "hit": null
    },
    "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 11,
+    "mean": -0.007458322961281599,
+    "t": -0.5342003443942948,
+    "hit": 0.6363636363636364
    },
-   "verdict": "판정불가"
+   "verdict": "FAIL"
   },
   {
    "rule": "V ROIC 상위 20, 1분기마다 교체",
@@ -1883,12 +1883,12 @@
     "hit": null
    },
    "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 11,
+    "mean": 0.009470301645418762,
+    "t": 0.7608039846201861,
+    "hit": 0.6363636363636364
    },
-   "verdict": "판정불가"
+   "verdict": "FAIL"
   },
   {
    "rule": "V ROIC 상위 20, 1분기마다 교체",
@@ -1901,12 +1901,12 @@
     "hit": null
    },
    "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 11,
+    "mean": -0.005885882057215144,
+    "t": -0.551656020008412,
+    "hit": 0.45454545454545453
    },
-   "verdict": "판정불가"
+   "verdict": "FAIL"
   },
   {
    "rule": "V ROIC 상위 30, 1분기마다 교체",
@@ -1919,12 +1919,12 @@
     "hit": null
    },
    "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 11,
+    "mean": 0.008149780984741976,
+    "t": 0.6759602483346454,
+    "hit": 0.7272727272727273
    },
-   "verdict": "판정불가"
+   "verdict": "FAIL"
   },
   {
    "rule": "V ROIC 상위 30, 1분기마다 교체",
@@ -1937,12 +1937,12 @@
     "hit": null
    },
    "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 11,
+    "mean": -0.007206402717891932,
+    "t": -0.8184696173496474,
+    "hit": 0.45454545454545453
    },
-   "verdict": "판정불가"
+   "verdict": "FAIL"
   },
   {
    "rule": "V ROIC 상위 50, 1분기마다 교체",
@@ -1955,12 +1955,12 @@
     "hit": null
    },
    "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 11,
+    "mean": 0.008708815528453932,
+    "t": 0.7461657864181371,
+    "hit": 0.7272727272727273
    },
-   "verdict": "판정불가"
+   "verdict": "FAIL"
   },
   {
    "rule": "V ROIC 상위 50, 1분기마다 교체",
@@ -1973,12 +1973,12 @@
     "hit": null
    },
    "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 11,
+    "mean": -0.006647368174179974,
+    "t": -0.7931206398014755,
+    "hit": 0.36363636363636365
    },
-   "verdict": "판정불가"
+   "verdict": "FAIL"
   },
   {
    "rule": "V ROIC 상위 10, 4분기마다 교체",
@@ -1991,12 +1991,12 @@
     "hit": null
    },
    "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 8,
+    "mean": 0.01133213809553519,
+    "t": 0.7062234626544837,
+    "hit": 0.5
    },
-   "verdict": "판정불가"
+   "verdict": "FAIL"
   },
   {
    "rule": "V ROIC 상위 10, 4분기마다 교체",
@@ -2009,12 +2009,12 @@
     "hit": null
    },
    "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 8,
+    "mean": -0.010159976306581185,
+    "t": -0.7750640941781182,
+    "hit": 0.375
    },
-   "verdict": "판정불가"
+   "verdict": "FAIL"
   },
   {
    "rule": "V ROIC 상위 20, 4분기마다 교체",
@@ -2027,12 +2027,12 @@
     "hit": null
    },
    "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 8,
+    "mean": 0.012612691574764101,
+    "t": 0.7329317034823916,
+    "hit": 0.625
    },
-   "verdict": "판정불가"
+   "verdict": "FAIL"
   },
   {
    "rule": "V ROIC 상위 20, 4분기마다 교체",
@@ -2045,12 +2045,12 @@
     "hit": null
    },
    "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 8,
+    "mean": -0.008879422827352275,
+    "t": -0.70082999546526,
+    "hit": 0.5
    },
-   "verdict": "판정불가"
+   "verdict": "FAIL"
   },
   {
    "rule": "V ROIC 상위 30, 4분기마다 교체",
@@ -2063,12 +2063,12 @@
     "hit": null
    },
    "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 8,
+    "mean": 0.011050807170879712,
+    "t": 0.6279608815235986,
+    "hit": 0.75
    },
-   "verdict": "판정불가"
+   "verdict": "FAIL"
   },
   {
    "rule": "V ROIC 상위 30, 4분기마다 교체",
@@ -2081,12 +2081,12 @@
     "hit": null
    },
    "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 8,
+    "mean": -0.010441307231236666,
+    "t": -0.9080558331225156,
+    "hit": 0.5
    },
-   "verdict": "판정불가"
+   "verdict": "FAIL"
   },
   {
    "rule": "V ROIC 상위 50, 4분기마다 교체",
@@ -2099,12 +2099,12 @@
     "hit": null
    },
    "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 8,
+    "mean": 0.011781446037846047,
+    "t": 0.6557192393282494,
+    "hit": 0.625
    },
-   "verdict": "판정불가"
+   "verdict": "FAIL"
   },
   {
    "rule": "V ROIC 상위 50, 4분기마다 교체",
@@ -2117,12 +2117,12 @@
     "hit": null
    },
    "test": {
-    "periods": 0,
-    "mean": null,
-    "t": null,
-    "hit": null
+    "periods": 8,
+    "mean": -0.009710668364270328,
+    "t": -0.8359549820638027,
+    "hit": 0.5
    },
-   "verdict": "판정불가"
+   "verdict": "FAIL"
   },
   {
    "rule": "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)",
@@ -2223,6 +2223,26 @@
       "WHR",
       "MAT"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.02509902842422767,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.02509902842422767,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.02509902842422767,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.02509902842422767,
+     "picks": []
     }
    }
   },
@@ -2276,6 +2296,26 @@
       "HRB",
       "WHR"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.2691210880424256,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.2533989448506582,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.2533989448506582,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.2533989448506582,
+     "picks": []
     }
    }
   },
@@ -2337,6 +2377,26 @@
       "NOV",
       "MAT"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.1464017883631702,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.17458963336037117,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.17458963336037117,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.17458963336037117,
+     "picks": []
     }
    }
   },
@@ -2411,6 +2471,46 @@
       "AYI",
       "ANF"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.17222650972221665,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.17422355047168428,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.17565184329875821,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.17565184329875821,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.17082650972221664,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.17282355047168427,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.1743185099654249,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.1743185099654249,
+     "picks": []
     }
    }
   },
@@ -2496,6 +2596,46 @@
       "BIO",
       "AYI"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.041050267384134594,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.01552251233476823,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.04098175234355899,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.051252582066322244,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.06863432086974328,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.10821734130759689,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.11779167620559636,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.11779167620559636,
+     "picks": []
     }
    }
   },
@@ -2583,6 +2723,46 @@
       "BIO",
       "MAT"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.08003255621462191,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.04475677774125665,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.06948330237400496,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.06513415909944877,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.06169654034906792,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.08076127797994277,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.07792237370454473,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.07792237370454473,
+     "picks": []
     }
    }
   },
@@ -2668,6 +2848,46 @@
       "BIO",
       "AYI"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.08444230313560831,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.06075435419493902,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.06464670963415445,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.0651396640919148,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.07433751260439557,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.08583676758835593,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.0994976952810553,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.0994976952810553,
+     "picks": []
     }
    }
   },
@@ -2752,6 +2972,46 @@
       "BIO",
       "HRB"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.14879897229774885,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.13534076256842495,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.09613793264898081,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.09809650726484737,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.14739897229774887,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.13424076256842496,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.09513793264898081,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.09700126916960927,
+     "picks": []
     }
    }
   },
@@ -2840,6 +3100,46 @@
       "TTC",
       "ALK"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 9.156340250864362e-05,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.03624947917550745,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.06441978655648904,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.05870634939206405,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.001341715601840321,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.03511527469747905,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.043922770279697494,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.03288304190003024,
+     "picks": []
     }
    }
   },
@@ -2933,6 +3233,46 @@
       "RHI",
       "HRB"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.11108515745583802,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.08940470716000339,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.09497434970552084,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.0988723428081078,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.06923551910884021,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.05728697015876309,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.06936405369193431,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.08526731185782123,
+     "picks": []
     }
    }
   },
@@ -3025,6 +3365,46 @@
       "ALK",
       "FLO"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.052064124845658775,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.05587066246878168,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.04221988230403521,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.062353150270397305,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.05726842215041742,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.06318460543788114,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.06616513299781802,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.06528337762670058,
+     "picks": []
     }
    }
   },
@@ -3115,6 +3495,46 @@
       "AAP",
       "FLO"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.07169269700348063,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.03717412527177169,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.05714671188747436,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.061108071006211295,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.07109269700348064,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.036574125271771694,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.05648004522080769,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.060428071006211295,
+     "picks": []
     }
    }
   },
@@ -3207,6 +3627,46 @@
       "ECPG",
       "AN"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.004680938720165429,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.043679451041874734,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.0323050959870042,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.021672931816524875,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.036697437007279884,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.01899796456184901,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.028410518745246725,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.0240875039831998,
+     "picks": []
     }
    }
   },
@@ -3298,6 +3758,46 @@
       "FN",
       "ECPG"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.01645587354289818,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.05304117312472112,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.05486558598534931,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.07932273369000424,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.04050353798370569,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.04509360140247805,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.04956458292824119,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.07884916674707719,
+     "picks": []
     }
    }
   },
@@ -3391,6 +3891,46 @@
       "SEIC",
       "ALV"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.11662466306470834,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.08803638644603573,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.10358696927803236,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.11283001728540641,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.15622895096827888,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.11488849071976408,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.11961091635349848,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.12060649764723629,
+     "picks": []
     }
    }
   },
@@ -3478,6 +4018,53 @@
       "ECPG",
       "GAP",
       "CHE"
+     ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.025385492323816452,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.0028063866546644166,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.028472755713912196,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.0548713586454166,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.02498549232381645,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.0033063866546644166,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.028072755713912195,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.054431358645416594,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.025385492323816452,
+     "picks": [
+      "V ROIC 상위 10, 1분기마다 교체"
      ]
     }
    }
@@ -3576,6 +4163,53 @@
       "SEIC",
       "AN",
       "WSO"
+     ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.01489417301341731,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.023625931082318107,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.020052732391518453,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.010512965087586987,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.002708835105461815,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.025811778963738645,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.01472279919643363,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.010230272050492706,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": -0.01489417301341731,
+     "picks": [
+      "V ROIC 상위 10, 1분기마다 교체"
      ]
     }
    }
@@ -3679,6 +4313,53 @@
       "AN",
       "WSO"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.08170383727973617,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.1091238984501254,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.07816328875385462,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.08072695893382215,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.02654377614761868,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.09292488506374222,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.06276849813440306,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.07360756626842715,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": -0.08170383727973617,
+     "picks": [
+      "V ROIC 상위 10, 1분기마다 교체"
+     ]
     }
    }
   },
@@ -3781,6 +4462,53 @@
       "SEIC",
       "AN",
       "WSO"
+     ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.03158226741652763,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.01305535098612146,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.016244242080413168,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.0008106127346021828,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.03448186691779681,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.01573352882376844,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.029728929227793043,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.025581521583478293,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": -0.03158226741652763,
+     "picks": [
+      "V ROIC 상위 10, 1분기마다 교체"
      ]
     }
    }
@@ -3888,6 +4616,53 @@
       "PLXS",
       "WSO",
       "TTC"
+     ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.005092766720568676,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.020727661004763986,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.05131028659265374,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.04057992343004987,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.004292766720568676,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.020027661004763987,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.050776953259320405,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.040099923430049866,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.004292766720568676,
+     "picks": [
+      "V ROIC 상위 10, 4분기마다 교체"
      ]
     }
    }
@@ -3998,6 +4773,53 @@
       "TTC",
       "INGR"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.03628864743396639,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.03204186943004945,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.043968633624076485,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.018729043097835796,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.034171588028468716,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.021000375138963252,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.021566805653049213,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.009140683361588041,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": -0.034171588028468716,
+     "picks": [
+      "V ROIC 상위 10, 4분기마다 교체"
+     ]
     }
    }
   },
@@ -4104,6 +4926,53 @@
       "WSO",
       "TTC",
       "INGR"
+     ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.0019973276012605788,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.01817510146857046,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.020698209515871736,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.016487889916057128,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.04853744193947126,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.008064383269368086,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.03303876083889994,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.020130660296295098,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.04853744193947126,
+     "picks": [
+      "V ROIC 상위 10, 4분기마다 교체"
      ]
     }
    }
@@ -4212,6 +5081,53 @@
       "CBRL",
       "INGR"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.0950541350947906,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.10542005748816824,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.09711224255355216,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.10477749325338531,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.10869820818326552,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.12151589572888241,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.12625650208940037,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.12058491691611226,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.10869820818326552,
+     "picks": [
+      "V ROIC 상위 10, 4분기마다 교체"
+     ]
     }
    }
   },
@@ -4316,6 +5232,53 @@
       "CBRL",
       "PSMT",
       "INGR"
+     ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.025010891749959286,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.00896147616338009,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.0025799316752338004,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.018201602060445538,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.024810891749959284,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.00836147616338009,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.0021132650085671336,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.01860160206044554,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.0021132650085671336,
+     "picks": [
+      "V ROIC 상위 30, 4분기마다 교체"
      ]
     }
    }
@@ -4436,6 +5399,53 @@
       "INGR",
       "PSMT"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.06726998590618419,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.041628870284262876,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.036073095841289496,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.029085518333003036,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.06132780686512605,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.05435441681916536,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.044755400335908094,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.03908780055911399,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.044755400335908094,
+     "picks": [
+      "V ROIC 상위 30, 4분기마다 교체"
+     ]
     }
    }
   },
@@ -4553,6 +5563,53 @@
       "CBRL",
       "PSMT",
       "INGR"
+     ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.09858413682635062,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.038711560136900386,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.02580676822975925,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.04841961031730495,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.09343507811741776,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.039809279324249734,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.04762210852566479,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.04371678190750078,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.04762210852566479,
+     "picks": [
+      "V ROIC 상위 30, 4분기마다 교체"
      ]
     }
    }
@@ -4672,6 +5729,53 @@
       "INGR",
       "PSMT"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.0847645056381591,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.10237271170256662,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.11277655367944203,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.08224113037914814,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.10483501451463659,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.11257539760901776,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.09695644616638202,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.08974677254578432,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.09695644616638202,
+     "picks": [
+      "V ROIC 상위 30, 4분기마다 교체"
+     ]
     }
    }
   },
@@ -4789,6 +5893,53 @@
       "WSO",
       "TTC",
       "INGR"
+     ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.055553756324253564,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.056110897003366925,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.05405051134772677,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.050952809587224576,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.05615375632425357,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.05671089700336693,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.05451717801439344,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.05127280958722458,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": -0.05451717801439344,
+     "picks": [
+      "V ROIC 상위 30, 4분기마다 교체"
      ]
     }
    }
@@ -4913,6 +6064,53 @@
       "WSO",
       "TTC",
       "TREX"
+     ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.024174081780178547,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.01648549331941511,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.02664858524511273,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.028614075614929957,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.024070673535305342,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.016691786382550682,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.031171895307935394,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.03418783294653095,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.031171895307935394,
+     "picks": [
+      "V ROIC 상위 30, 4분기마다 교체"
      ]
     }
    }
@@ -5041,6 +6239,53 @@
       "WSO",
       "TTC"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.024798507501336896,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.018284159890260537,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.010716018994815717,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.008149890615174668,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.051624359558125124,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.008931743729673708,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.03502776531319596,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.025448844049030885,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.03502776531319596,
+     "picks": [
+      "V ROIC 상위 30, 4분기마다 교체"
+     ]
     }
    }
   },
@@ -5165,6 +6410,53 @@
       "WSO",
       "TTC",
       "TREX"
+     ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.15278065583100636,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.1290858528051468,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.1346757643160634,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.15104812092603248,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.1720894046413963,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.12387178753072295,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.16159312657265604,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.14540830895129622,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": -0.16159312657265604,
+     "picks": [
+      "V ROIC 상위 30, 4분기마다 교체"
      ]
     }
    }
@@ -5291,6 +6583,53 @@
       "TREX",
       "TTC"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.16174456678888566,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.12161076629964701,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.11561073399146879,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.1189559702607149,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.16114456678888567,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.12081076629964702,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.1148107339914688,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.1183959702607149,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.16114456678888567,
+     "picks": [
+      "V ROIC 상위 10, 4분기마다 교체"
+     ]
     }
    }
   },
@@ -5412,6 +6751,53 @@
       "WSO",
       "TREX",
       "TTC"
+     ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.038630316298121026,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.05153317270656421,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.024303456135648934,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.01121002659165423,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.0018639913328837188,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.026633395112768167,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.011696260235266275,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.0271660465834593,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": -0.0018639913328837188,
+     "picks": [
+      "V ROIC 상위 10, 4분기마다 교체"
      ]
     }
    }
@@ -5535,6 +6921,53 @@
       "TREX",
       "TTC"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.05848302082813929,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.05585994685828813,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.03520453788637963,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.007514998215034332,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.08256809972698595,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.006274133626568623,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.005542016540373928,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.0025629172685474955,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": -0.08256809972698595,
+     "picks": [
+      "V ROIC 상위 10, 4분기마다 교체"
+     ]
     }
    }
   },
@@ -5657,6 +7090,53 @@
       "WSO",
       "TREX",
       "TTC"
+     ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.1218758901273536,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.12450182544394875,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.11222113019415697,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.09852858884111947,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.10196735141208646,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.10889845280055817,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.11525794401494523,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.11028422697622334,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.10196735141208646,
+     "picks": [
+      "V ROIC 상위 10, 4분기마다 교체"
      ]
     }
    }
@@ -5782,6 +7262,53 @@
       "MOG-A",
       "TREX"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.3051892728479661,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.35871407926580456,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.3643319059330197,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.36547391544162233,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.3061892728479661,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.35921407926580456,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.3649985725996863,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.36611391544162236,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": -0.3051892728479661,
+     "picks": [
+      "V ROIC 상위 10, 1분기마다 교체"
+     ]
     }
    }
   },
@@ -5901,6 +7428,53 @@
       "SEIC",
       "MOG-A",
       "TREX"
+     ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.546144091359345,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.4999925723760131,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.436004138301853,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.4529175483156529,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.47523513446839394,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.5021074925549741,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.48124487852644243,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.459741081143931,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.546144091359345,
+     "picks": [
+      "V ROIC 상위 10, 1분기마다 교체"
      ]
     }
    }
@@ -6022,6 +7596,53 @@
       "MOG-A",
       "TREX"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.17379520208314833,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.20258176102838502,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.16352916462029787,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.16269195967197278,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.11714682577212363,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.1957430973055509,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.1250161122673882,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.15231015528050998,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.17379520208314833,
+     "picks": [
+      "V ROIC 상위 10, 1분기마다 교체"
+     ]
     }
    }
   },
@@ -6140,6 +7761,53 @@
       "MOG-A",
       "TREX"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.2154742171593504,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.2756460922534595,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.27993035418296286,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.23978965145063208,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.12761513337790004,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.22913162756398536,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.25756459248875013,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.2467489539022473,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.2154742171593504,
+     "picks": [
+      "V ROIC 상위 10, 1분기마다 교체"
+     ]
     }
    }
   },
@@ -6256,6 +7924,53 @@
       "SEIC",
       "LSTR",
       "TREX"
+     ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.171765690358116,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.09344627045666971,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.1227468691347914,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.1803056672465613,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.170765690358116,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.09264627045666972,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.12188020246812473,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.1794256672465613,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.171765690358116,
+     "picks": [
+      "V ROIC 상위 10, 1분기마다 교체"
      ]
     }
    }
@@ -6375,6 +8090,53 @@
       "SEIC",
       "LSTR"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.09738652001215135,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.09577280945362045,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.08520923692128712,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.0653880838109692,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.12251791987375586,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.07863314531053052,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.0547093596657775,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.059684992160276874,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.09738652001215135,
+     "picks": [
+      "V ROIC 상위 10, 1분기마다 교체"
+     ]
     }
    }
   },
@@ -6492,6 +8254,53 @@
       "AAP",
       "SEIC",
       "LSTR"
+     ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.07196178323328657,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.016196626259502533,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.01007518696631086,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.003863976768633717,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.022278807098915398,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.0033395560496404853,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.024736752927296945,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.014577880148136924,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.07196178323328657,
+     "picks": [
+      "V ROIC 상위 10, 1분기마다 교체"
      ]
     }
    }
@@ -6611,6 +8420,53 @@
       "AAP",
       "LSTR"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.004803908399523015,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.026116539399090317,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.06645437861328236,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.06805386105452353,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.05735012868592685,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.10253270648758259,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.09293399818586133,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.08508048485225647,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": -0.004803908399523015,
+     "picks": [
+      "V ROIC 상위 10, 1분기마다 교체"
+     ]
     }
    }
   },
@@ -6729,6 +8585,53 @@
       "UFPI",
       "AAP",
       "LSTR"
+     ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.15055560422623537,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.15488855578900118,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.12100470388069444,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.14865376665425117,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.15155560422623537,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.15618855578900118,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.12193803721402777,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.14941376665425116,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": -0.15055560422623537,
+     "picks": [
+      "V ROIC 상위 10, 1분기마다 교체"
      ]
     }
    }
@@ -6853,6 +8756,53 @@
       "IPAR",
       "CHE",
       "POOL"
+     ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.17965781103857204,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.12207090024229353,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.12834077867877328,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.16741897950182105,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.12488305849929442,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.17733377515616872,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.1503357676378748,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.15606377997364207,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": -0.17965781103857204,
+     "picks": [
+      "V ROIC 상위 10, 1분기마다 교체"
      ]
     }
    }
@@ -6980,6 +8930,53 @@
       "OLLI",
       "LZB"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.03514702027709449,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.019845671532650655,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.001599132227334051,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.0032950583094613402,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.04680988482555176,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.05728088420387291,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.036265333464988725,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.022362049356203943,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": -0.03514702027709449,
+     "picks": [
+      "V ROIC 상위 10, 1분기마다 교체"
+     ]
     }
    }
   },
@@ -7105,6 +9102,53 @@
       "POOL",
       "OLLI",
       "LZB"
+     ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.06978205984630499,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.049283109946017194,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.06825941306235715,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.08937726906277542,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.08167216109436917,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.11760485303382846,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.09558751129430045,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.09727356720233493,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.06978205984630499,
+     "picks": [
+      "V ROIC 상위 10, 1분기마다 교체"
      ]
     }
    }
@@ -7233,6 +9277,53 @@
       "LZB",
       "PSMT"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.040689404154053956,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.08236341722019778,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.09897079433681841,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.06877785254759253,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.03928940415405396,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.08116341722019779,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.09797079433681842,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.06789785254759252,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.03928940415405396,
+     "picks": [
+      "V ROIC 상위 10, 4분기마다 교체"
+     ]
     }
    }
   },
@@ -7358,6 +9449,53 @@
       "FSS",
       "LZB",
       "PSMT"
+     ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.0479100427344401,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.060930021686191826,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.08054713633159895,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.06040862342726979,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.09604270181257704,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.09484115410775062,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.09157455505732506,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.060675228777266985,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.09604270181257704,
+     "picks": [
+      "V ROIC 상위 10, 4분기마다 교체"
      ]
     }
    }
@@ -7485,6 +9623,53 @@
       "FSS",
       "PSMT"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.055428119946172694,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.0008162892318101743,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.008960973694000299,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.010051927468197424,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.05141524227692752,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.0011200035668818332,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.006692080318606393,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.019882524090869873,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.05141524227692752,
+     "picks": [
+      "V ROIC 상위 10, 4분기마다 교체"
+     ]
     }
    }
   },
@@ -7611,6 +9796,53 @@
       "NOVT",
       "FSS",
       "PSMT"
+     ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.09083742689821867,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.11679048945146095,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.140380908644024,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.1431623956538381,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.2170397086313029,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.18854410554707837,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.14672746747162557,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.18992693084185208,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.2170397086313029,
+     "picks": [
+      "V ROIC 상위 10, 4분기마다 교체"
      ]
     }
    }
@@ -7740,6 +9972,53 @@
       "NOVT",
       "FSS"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.10866967917924764,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.08707955686411996,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.09756748800761955,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.07988836793106566,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.10726967917924764,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.08607955686411996,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.09663415467428622,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.07920836793106566,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.10726967917924764,
+     "picks": [
+      "V ROIC 상위 10, 4분기마다 교체"
+     ]
     }
    }
   },
@@ -7867,6 +10146,53 @@
       "NOVT",
       "NSSC",
       "SANM"
+     ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.0755445796424244,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.05282361589180491,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.03069382300382602,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.052588508098750104,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.09027440185836576,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.062166304232203685,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.05354261513715253,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.055617215067245505,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": -0.09027440185836576,
+     "picks": [
+      "V ROIC 상위 10, 4분기마다 교체"
      ]
     }
    }
@@ -7998,6 +10324,53 @@
       "NSSC",
       "SANM"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.004078711203843732,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.00221525319469153,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.08972469368982884,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.0742125455344201,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.15614130286348962,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.055149141964134576,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.09977046362449586,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.10187807283370551,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.15614130286348962,
+     "picks": [
+      "V ROIC 상위 10, 4분기마다 교체"
+     ]
     }
    }
   },
@@ -8128,6 +10501,53 @@
       "XPEL",
       "NOVT",
       "SANM"
+     ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.027273356121242723,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.008687962955816897,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.002127582768466766,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.007595736723281907,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.05803182916785571,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.0015690424817702887,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.000854148838614958,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.011390606458799109,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": -0.05803182916785571,
+     "picks": [
+      "V ROIC 상위 10, 4분기마다 교체"
      ]
     }
    }
@@ -8271,6 +10691,53 @@
      "picks": [
       "POOL"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.11775597367601989,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.09675563546941014,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.10159129118698015,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.08959737318316364,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.11895597367601989,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.09785563546941015,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.10225795785364682,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.09015737318316365,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": -0.11895597367601989,
+     "picks": [
+      "V ROIC 상위 10, 4분기마다 교체"
+     ]
     }
    }
   },
@@ -8407,6 +10874,53 @@
       "WSO",
       "USLM"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.12154748592851679,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.1409858221629879,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.11534440370686701,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.07563062670244554,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.033356098527127086,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.09613581311727208,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.11922603147379048,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.09847460811145904,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.033356098527127086,
+     "picks": [
+      "V ROIC 상위 10, 4분기마다 교체"
+     ]
     }
    }
   },
@@ -8541,6 +11055,53 @@
       "IESC",
       "USLM",
       "FN"
+     ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.08323659863616904,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.08210566780159875,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.08133868686871035,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.04590299265915865,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.008140120449484933,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.010356883561889746,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.0726356008169889,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.06741670446991123,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": -0.008140120449484933,
+     "picks": [
+      "V ROIC 상위 10, 4분기마다 교체"
      ]
     }
    }
@@ -8678,6 +11239,53 @@
       "WMS",
       "NSSC"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.03365855088091048,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.0006035910354025289,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.007463898947263103,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.015154794647529718,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.015930944181281048,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.01915668925307768,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.02348928027399751,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.016720503631719116,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.015930944181281048,
+     "picks": [
+      "V ROIC 상위 10, 4분기마다 교체"
+     ]
     }
    }
   },
@@ -8813,6 +11421,53 @@
       "WMS",
       "EXLS",
       "DCI"
+     ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.06406299652017014,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.06802948917589824,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.07213365998023016,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.00889086846732442,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.06486299652017014,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.06852948917589824,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.0726669933135635,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.00961086846732442,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": -0.0726669933135635,
+     "picks": [
+      "V ROIC 상위 30, 4분기마다 교체"
      ]
     }
    }
@@ -8950,6 +11605,53 @@
       "LOPE",
       "MEDP"
      ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.20362452023556596,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.09550097228071573,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.11578494260141103,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": 0.11897363142411145,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.4177514562458803,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.25075697436474065,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.19480472129911347,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": 0.14540963893764314,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": 0.19480472129911347,
+     "picks": [
+      "V ROIC 상위 30, 4분기마다 교체"
+     ]
     }
    }
   },
@@ -9085,6 +11787,53 @@
       "YETI",
       "ENSG",
       "AYI"
+     ]
+    },
+    "V ROIC 상위 10, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.03254741659784438,
+     "picks": []
+    },
+    "V ROIC 상위 20, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.0483742105117259,
+     "picks": []
+    },
+    "V ROIC 상위 30, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.06199768539430949,
+     "picks": []
+    },
+    "V ROIC 상위 50, 1분기마다 교체": {
+     "n": 0,
+     "ret": -0.03367916975546106,
+     "picks": []
+    },
+    "V ROIC 상위 10, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.1106447438662939,
+     "picks": []
+    },
+    "V ROIC 상위 20, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.06198754974807219,
+     "picks": []
+    },
+    "V ROIC 상위 30, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.01329702524213889,
+     "picks": []
+    },
+    "V ROIC 상위 50, 4분기마다 교체": {
+     "n": 0,
+     "ret": -0.01807373784113385,
+     "picks": []
+    },
+    "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)": {
+     "n": 0,
+     "ret": -0.01329702524213889,
+     "picks": [
+      "V ROIC 상위 30, 4분기마다 교체"
      ]
     }
    }
