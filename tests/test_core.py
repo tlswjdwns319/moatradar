@@ -1215,3 +1215,61 @@ def test_paper_park_needs_price_and_fx_and_never_sells_unparked_voo():
     led["positions"]["VOO"] = {"qty": 10.0, "avg_cost": 500.0, "opened": "2026-11-23", "kind": "etf", "cost_krw": 6_700_000.0}
     P.park_sell(led, 1000.0, prices, "2026-11-24", fx, "buffett")
     assert led["positions"]["VOO"]["qty"] == 10.0   # 파킹분(park_qty)이 없으면 팔지 않는다
+
+
+def _held_world(last_price=None):
+    """GPT 재현(댓글 7093476122) 그대로: TEST 100주, 평단 $100, 원화 원가 1,000만원, 환율 1,000원, VOO $100. 전부 SYNTHETIC."""
+    from moatradar import paper as P
+    prices = {"VOO": 100.0, "TEST": 100.0}
+    led = P.new_ledger("2026-11-23", prices, 1000.0)
+    led["cash_krw"], led["cash"], led["last_fx"] = 0.0, 0.0, 1000.0
+    led["positions"]["TEST"] = {"qty": 100.0, "avg_cost": 100.0, "opened": "2026-11-23", "cost_krw": 10_000_000.0}
+    if last_price:
+        led["positions"]["TEST"]["last_price"] = last_price
+    return P, led
+
+
+def test_paper_missing_price_is_never_valued_as_zero_regression():
+    """회귀: 보유 종목 시세를 못 받으면 총자산 0원, 수익률 -100%로 찍혔다. 이제는 평가 불완전으로 드러낸다."""
+    P, led = _held_world()
+    ok = P.summary(led, {"VOO": 100.0, "TEST": 100.0}, "2026-11-23", 1000.0)
+    assert ok["equity_krw"] == pytest.approx(10_000_000) and ok["valuation_complete"] is True
+    bad = P.summary(led, {"VOO": 100.0}, "2026-11-24", 1000.0)
+    assert bad["valuation_complete"] is False and bad["unpriced"] == ["TEST"]   # 마지막 검증가도 없으니 불완전이라고 명시
+    assert P.unpriced(led, {"VOO": 100.0}) == ["TEST"]
+
+
+def test_paper_missing_price_uses_last_verified_price_and_marks_stale():
+    P, led = _held_world()
+    P.stamp_prices(led, {"VOO": 100.0, "TEST": 110.0}, "2026-11-23")
+    s = P.summary(led, {"VOO": 100.0}, "2026-11-24", 1000.0)
+    assert s["valuation_complete"] is True and s["stale_prices"] == ["TEST"]
+    row = s["positions"][0]
+    assert row["price"] == 110.0 and row["stale"] is True and row["price_date"] == "2026-11-23"
+    assert s["equity_krw"] == pytest.approx(11_000_000)   # 마지막으로 실제 받은 시세로 유지, 0원이 아니다
+
+
+def test_paper_run_account_skips_history_trading_and_alerts_when_unpriced(tmp_path):
+    import json
+    from datetime import datetime, timezone
+    P, led = _held_world()
+    lp = tmp_path / "paper" / "l.json"
+    lp.parent.mkdir(parents=True)
+    led["history"] = []
+    lp.write_text(json.dumps(led), encoding="utf-8")
+    now = datetime(2026, 11, 24, 16, 0, tzinfo=timezone.utc)
+    P._run_account(tmp_path, "t", "l.json", "s.json", "base", ["AAA"], {"VOO": 100.0, "AAA": 50.0}, {"AAA": (True, "ok")},
+                   "2026-11-24", now, 1000.0, None, None, False, True)
+    after = json.loads(lp.read_text(encoding="utf-8"))
+    s = json.loads((tmp_path / "paper" / "s.json").read_text(encoding="utf-8"))
+    assert after["history"] == [] and len(after["trades"]) == len(led["trades"])   # 가짜 낙폭 기록 없음, 매매 없음
+    assert s["valuation_complete"] is False and s["unpriced"] == ["TEST"]
+
+
+def test_paper_summary_exports_park_qty_only_when_parked():
+    P, fx, prices, led = _cost_probe()
+    led = P.step(led, [], prices, "2026-11-23", "buffett", None, "", fx, park=True)
+    row = next(r for r in P.summary(led, prices, "2026-11-23", fx)["positions"] if r["ticker"] == "VOO")
+    assert row["park_qty"] == pytest.approx(led["positions"]["VOO"]["park_qty"])
+    led2 = P.step(P.new_ledger("2026-11-23", prices, fx), ["AAA"], {**prices}, "2026-11-23", "buffett", None, "", fx)
+    assert all("park_qty" not in r for r in P.summary(led2, prices, "2026-11-23", fx)["positions"])
