@@ -50,6 +50,31 @@ def _label(e, mine):
     return ko_name(e["name"]) + (f" (코드 끝 {e['cusip'][-3:]})" if len(same) > 1 else "")
 
 
+_FALLBACK = {
+    "big_up": ["{n} 대놓고 쓸어담았네 게이야. 이유는 공시에 안 나오니까 지레짐작은 접어라",
+               "{n} 물량 확 늘렸다. 노인네가 작정하고 담은 거 맞는데 왜 담았는지는 우리도 모른다 게이야",
+               "{n} 비중 미친듯이 키웠네. 근데 공시는 한참 늦은 성적표라 그냥 참고만 해라"],
+    "small_up": ["{n} 조금 더 담았다. 이 정도는 소음이니까 호들갑 떨지 마라 게이야",
+                 "{n} 살짝 늘렸네. 별일 아니다"],
+    "big_down": ["{n} 크게 던졌네 게이야. 왜 팔았는지는 공시에 없으니까 소설 쓰지 마라",
+                 "{n} 절반 가까이 덜어냈다. 이유는 모르니까 단정은 하지 마라 게이야",
+                 "{n} 대놓고 비중 줄였네. 그래도 공시는 늦은 정보라 지금 상황은 다를 수 있다"],
+    "small_down": ["{n} 조금 덜어냈다. 이 정도는 정리 수준이니까 쫄지 마라 게이야",
+                   "{n} 살짝 줄였네. 별 의미 없다"],
+    "new": ["{n} 새로 들어왔다 게이야. 왜 샀는지는 모르니까 일단 직접 파봐라"],
+    "exited": ["{n} 싹 정리했네. 이유는 공시에 없다 게이야"],
+}
+
+
+def fallback_comment(e, rank=0):
+    """AI가 실패해도 말풍선은 항상 붙게 코드가 쓰는 기본 해설. 숫자는 안 쓴다."""
+    a, p = e["action"], e["pct_change"] or 0
+    key = ("new" if a == "NEW" else "exited" if a == "EXITED" else
+           ("big_up" if p >= 0.5 else "small_up") if p > 0 else ("big_down" if p <= -0.5 else "small_down"))
+    opts = _FALLBACK[key]
+    return opts[rank % len(opts)].format(n=ko_name(e["name"]))
+
+
 def _verdict(e):
     p = e["pct_change"]
     if e["action"] == "NEW":
@@ -107,8 +132,7 @@ def format_new_filing(rec, events, now=None):
             lines.append("\U0001F7E1 판단: 직접 검토" if big else "\U0001F7E0 판단: 관망")
             note = rank < 3 and ai.comment(f"{ko_name(e['name'])} {_ACT.get(e['action'], '변화')} {e['pct_change'] * 100:+.1f}% "
                               f"{e['shares_before']:,}주에서 {e['shares_after']:,}주로 변함 (기준분기 {rec['period']})")
-            if note:
-                lines.append(f"\U0001F4AC {note}")
+            lines.append(f"\U0001F4AC {note or fallback_comment(e, rank)}")
     flagged = len(mine) - len(clean)
     if flagged:
         lines.append("")
