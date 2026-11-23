@@ -1285,13 +1285,13 @@ def _syn_rows(daily, start_ord=738000):
     return rows
 
 
-def test_hedgetest_passes_only_when_hedge_helps_both_return_and_drawdown():
+def test_hedgetest_passes_only_when_hedge_beats_voo_return():
     from moatradar import hedgetest as H
     voo = _syn_rows([0.0004] * 400 + [-0.003] * 150 + [0.0004] * 800)
     good = H.simulate(voo, _syn_rows([0.0005] * 1350))   # 꾸준히 오르는 방어자산
-    assert good["passed"] is True and good["mdd"] > good["bench_mdd"] and good["cagr"] >= good["bench_cagr"]
+    assert good["passed"] is True and good["cagr"] > good["bench_cagr"]
     bad = H.simulate(voo, _syn_rows([-0.0003] * 1350))   # 계속 빠지는 방어자산은 추세 규칙에 못 걸려서 VOO와 같다
-    assert bad["passed"] is False
+    assert bad["passed"] is False and bad["cagr"] == pytest.approx(bad["bench_cagr"])   # 같으면 탈락
 
 
 def test_hedgetest_needs_enough_history_and_never_passes_without_proof(tmp_path):

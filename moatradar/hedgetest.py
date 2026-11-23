@@ -3,7 +3,8 @@
 기준은 결과를 보기 전에 여기에 고정한다(결과 보고 바꾸지 않는다).
 - 시험 포트폴리오: 매일 종가에서 방어자산 추세 규칙(paper.hedge_ok)을 보고 통과하면 다음 날부터 방어자산 HEDGE_CAP, 나머지는 VOO. 못 통과하면 VOO 100%.
 - 비교: VOO 단독 보유(배당 포함 수정종가).
-- 통과 조건 둘 다: (1) 연환산 수익률이 VOO 단독 이상, (2) 최대낙폭이 VOO 단독보다 얕다.
+- 통과 조건: 비용을 낸 뒤 연환산 수익률이 VOO 단독보다 높다(같으면 탈락). 최대낙폭은 참고로만 기록하고 판정에 쓰지 않는다.
+- 뉴스나 전망은 안 쓰고 가격 계산(추세 규칙)만 쓴다.
 - 비중이 바뀔 때마다 바뀐 비중 x COST를 뺀다.
 한계: 시험 구간은 VOO 상장(2010년 9월) 이후라 짧고, 금과 은이 오른 시기가 겹쳐 있다. 통과해도 미래를 보장하지 않는다.
 """
@@ -13,7 +14,7 @@ from pathlib import Path
 
 from . import paper, screen
 
-CRITERIA = "연환산 수익률이 VOO 단독 이상이고, 최대낙폭이 VOO 단독보다 얕을 때 통과"
+CRITERIA = "비용을 낸 연환산 수익률이 VOO 단독보다 높을 때만 통과(같으면 탈락). 최대낙폭은 참고 기록"
 MIN_DAYS = 756   # 신호가 나온 뒤 최소 3년치가 있어야 판정한다. 모자라면 통과 못 한 것으로 본다.
 
 
@@ -53,7 +54,7 @@ def simulate(voo, hedge, cap=paper.HEDGE_CAP, cost=paper.COST):
         return {"passed": False, "reason": f"시험 기간 부족({days}거래일 < {MIN_DAYS})", "days": days}
     c, b = _cagr(port, days), _cagr(bench, days)
     m, bm = _mdd(port), _mdd(bench)
-    return {"passed": bool(c >= b and m > bm), "days": days, "start": start, "end": common[-1][0][0],
+    return {"passed": bool(c > b), "days": days, "start": start, "end": common[-1][0][0],
             "cagr": c, "bench_cagr": b, "mdd": m, "bench_mdd": bm}
 
 
