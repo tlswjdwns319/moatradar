@@ -315,8 +315,8 @@ def test_ai_rejects_invented_numbers(monkeypatch):
         return lambda req, timeout=0: R()
 
     facts = "ALPHA INCREASED +12.0%"
-    assert ai.comment(facts, opener_factory("12.0 퍼센트 늘렸네 게이야")) is not None
-    assert ai.comment(facts, opener_factory("99 퍼센트 늘렸네")) is None  # 입력에 없는 숫자
+    assert ai.comment(facts, opener_factory("ALPHA 12.0 퍼센트나 늘렸네 게이야 이거 좀 볼만하다")) is not None
+    assert ai.comment(facts, opener_factory("ALPHA 99 퍼센트나 늘렸네 게이야 이거 좀 볼만하다")) is None  # 입력에 없는 숫자
 
 
 def test_ai_fail_soft_without_key_or_on_error(monkeypatch):
@@ -394,8 +394,8 @@ def test_ai_model_order_uses_available_list(monkeypatch):
         if req.full_url.endswith("pageSize=200"):
             return R({"models": [{"name": "models/gemini-flash-latest", "supportedGenerationMethods": ["generateContent"]},
                                  {"name": "models/other", "supportedGenerationMethods": ["embedContent"]}]})
-        return R({"candidates": [{"content": {"parts": [{"text": "ALPHA 늘렸네"}]}}]})
-    assert ai.comment("ALPHA NEW", opener) == "ALPHA 늘렸네"
+        return R({"candidates": [{"content": {"parts": [{"text": "ALPHA 이거 꽤 많이 샀네 게이야 한번 봐라"}]}}]})
+    assert ai.comment("ALPHA NEW", opener) == "ALPHA 이거 꽤 많이 샀네 게이야 한번 봐라"
     assert any("gemini-flash-latest:generateContent" in c for c in calls)
     assert not any("gemini-3.1-pro-preview" in c for c in calls)  # 목록에 없는 모델은 안 부름
     ai._state["order"] = None
@@ -411,15 +411,15 @@ def test_ai_failed_model_is_dropped_for_rest_of_run(monkeypatch):
     class R:
         def __enter__(s): return s
         def __exit__(s, *a): return False
-        def read(s): return json.dumps({"candidates": [{"content": {"parts": [{"text": "ALPHA ok"}]}}]}).encode()
+        def read(s): return json.dumps({"candidates": [{"content": {"parts": [{"text": "ALPHA 이건 꽤 괜찮아 보이네 게이야"}]}}]}).encode()
 
     def opener(req, timeout=0):
         seen.append(req.full_url)
         if "/bad:" in req.full_url:
             raise urllib.error.HTTPError(req.full_url, 429, "quota", {}, None)
         return R()
-    assert ai.comment("ALPHA", opener) == "ALPHA ok"
-    assert ai.comment("ALPHA", opener) == "ALPHA ok"
+    assert ai.comment("ALPHA", opener) == "ALPHA 이건 꽤 괜찮아 보이네 게이야"
+    assert ai.comment("ALPHA", opener) == "ALPHA 이건 꽤 괜찮아 보이네 게이야"
     assert sum("/bad:" in u for u in seen) == 1  # 두 번째 호출부터는 bad를 건너뜀
     ai._state["order"] = None
 
@@ -428,3 +428,27 @@ def test_ai_number_check_ignores_leading_zero_and_commas():
     from moatradar import ai
     assert ai._nums("2026-09-30 1,000주") >= {"9", "30", "1000"}
     assert ai._nums("9월") <= ai._nums("기준분기 2026-09-30")
+
+
+def test_ai_rejects_english_leak_truncation_and_thought_parts(monkeypatch):
+    from moatradar import ai
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    ai._state["order"] = ["m1"]
+
+    def op(body):
+        class R:
+            def __enter__(s): return s
+            def __exit__(s, *a): return False
+            def read(s): return json.dumps(body).encode()
+        return lambda req, timeout=0: R()
+
+    good = "ALPHA 이거 꽤 많이 샀네 게이야 한번 봐라"
+    leak = {"candidates": [{"content": {"parts": [{"text": "야 게이야 이거 좀 많이 샀네 Let's stick strictly"}]}}]}
+    cut = {"candidates": [{"finishReason": "MAX_TOKENS", "content": {"parts": [{"text": good}]}}]}
+    thought = {"candidates": [{"content": {"parts": [{"text": "thinking in english here", "thought": True}, {"text": good}]}}]}
+    assert ai.comment("ALPHA NEW", op(leak)) is None
+    ai._state["order"] = ["m1"]
+    assert ai.comment("ALPHA NEW", op(cut)) is None
+    ai._state["order"] = ["m1"]
+    assert ai.comment("ALPHA NEW", op(thought)) == good
+    ai._state["order"] = None
