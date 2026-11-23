@@ -83,6 +83,52 @@ def bench_qty(ledger):
     return ledger["bench_qty"]
 
 
+def bench_value(ledger, prices):
+    """VOO 비교 평가액 = 수량 x 시세 + 받은 배당(재투자 없이 현금). 계좌 배당도 재투자 없이 현금이라 같은 기준이다."""
+    return bench_qty(ledger) * prices[BENCH] + ledger.get("bench_div", 0.0)
+
+
+def qty_before(ledger, t, d):
+    """배당락일 d 전날 장 마감 때 들고 있던 수량(체결 기록에서 다시 센다)."""
+    q = 0.0
+    for tr in ledger["trades"]:
+        if tr["ticker"] == t and tr["date"] < d:
+            q += tr["qty"] if tr["side"] == "BUY" else -tr["qty"]
+    return max(q, 0.0)
+
+
+def apply_dividends(ledger, divs, fx=None):
+    """Yahoo 시세 응답에 실제로 찍힌 배당만 반영한다(추정 없음). 시작일 이후 배당락, 같은 배당은 한 번만.
+    세금은 안 뗀다(VOO 비교도 같은 기준). 원화 장부는 환율이 없으면 다음으로 미룬다.
+    반환: 이번에 받은 건수."""
+    done = ledger.setdefault("div_done", [])
+    started, n = ledger["started"], 0
+    krw_mode = ledger.get("cash_krw") is not None
+    for d, amt in divs.get(BENCH, []):   # VOO 비교용: 시작일에 산 수량 기준
+        key = f"BENCH|{d}"
+        if d > started and key not in done:
+            ledger["bench_div"] = ledger.get("bench_div", 0.0) + bench_qty(ledger) * amt
+            done.append(key)
+    for t, items in divs.items():
+        for d, amt in items:
+            key = f"{t}|{d}"
+            if d <= started or key in done:
+                continue
+            q = qty_before(ledger, t, d)
+            if q <= 0:
+                continue   # 그날 안 들고 있었으면 아무 일 없다(나중에 사도 이 배당은 안 받는다)
+            if krw_mode and not fx:
+                continue
+            total = q * amt
+            ledger["cash"] += total
+            if krw_mode:
+                ledger["cash_basis_krw"] = ledger.get("cash_basis_krw", 0.0) + total * fx   # 받은 날 환율로 원화 기준 고정
+            ledger.setdefault("dividends", []).append({"date": d, "ticker": t, "qty": q, "per_share": amt, "total": total})
+            done.append(key)
+            n += 1
+    return n
+
+
 def new_ledger(today, prices, fx=None):
     """fx가 있으면 시드는 1,000만원을 원화 예수금(cash_krw)으로 그대로 둔다. 환전은 매수/매도하는 날 그날 환율로만 한다.
     VOO 비교용만 시작일에 한 번 샀다고 치고 시작일 환율을 쓴다. fx가 없으면(테스트) 달러 시드."""
@@ -251,7 +297,7 @@ def summary(ledger, prices, today, fx_now=None):
             pos[-1].update({"value_krw": vk, "cost_krw": p["cost_krw"], "pnl_krw": vk - p["cost_krw"],
                             "pnl_pct_krw": vk / p["cost_krw"] - 1 if p["cost_krw"] else None})
     eq = equity(ledger, prices, fxe)
-    bench_eq = bench_qty(ledger) * prices[BENCH]
+    bench_eq = bench_value(ledger, prices)
     closed = ledger["closed"]
     wins = [c for c in closed if c.get("pnl_krw", c["pnl_usd"]) > 0]
     out = {"date": today, "start_cash": ledger["start_cash"], "cash": cash_usd(ledger, fxe), "equity": eq,
@@ -408,11 +454,13 @@ def morning_text(label, today, s, queue, extras):
     return "\n".join(lines)
 
 
-def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, now, fx, fx_ref, site, pin, market_open_today, etf=None, notes=None):
+def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, now, fx, fx_ref, site, pin, market_open_today, etf=None, notes=None, divs=None):
     lp = base / "paper" / lname
     ledger = load_or_new(lp, prices, today, fx)
     if ledger is None:
         return f"모의투자 {label}: 환율을 못 받아 새 장부 생성을 보류했다(다음 실행에서 다시 시도)"
+    if divs:
+        apply_dividends(ledger, divs, fx)
     n0 = len(ledger["trades"])
     # 매매는 미국 장중(한국 밤)에 하루 한 번. 휴장일(오늘 봉 없음)이면 안 한다
     can_fx = fx is not None or ledger.get("start_krw") is None   # 원화 장부는 환율이 있어야 거래한다(그날 환율로 원가를 잡기 때문)
@@ -427,7 +475,7 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
         ledger["last_step"] = today
     ledger.setdefault("report_queue", []).extend(ledger["trades"][n0:])
     now_iso = now.strftime("%Y-%m-%dT%H:%MZ")
-    eqv, bv = equity(ledger, prices, fx), bench_qty(ledger) * prices[BENCH]
+    eqv, bv = equity(ledger, prices, fx), bench_value(ledger, prices)
     s = summary(ledger, prices, today, fx if ledger.get("start_krw") else None)
     k = (s["equity_krw"], s["bench_equity_krw"]) if "equity_krw" in s else (None, None)   # 그래프도 같은 총자산(원화+달러+주식) 기준
     ledger["history"] = add_history(ledger.get("history", []), now_iso, eqv, bv, *k)
@@ -522,10 +570,11 @@ def main(data_dir, today=None):
         lp = base / "paper" / lname
         if lp.exists():
             held |= set(json.loads(lp.read_text(encoding="utf-8")).get("positions", {}).keys())
-    prices, closes, bench_date = {}, {}, None
+    prices, closes, bench_date, divs = {}, {}, None, {}
     for t in set(picks) | set(bpicks) | set(ETFS) | set(HEDGES) | held | {BENCH}:
         try:
-            rows, _ = screen.fetch(t)
+            rows, _, dv = screen.fetch_full(t)
+            divs[t] = dv
             prices[t] = rows[-1][2]
             closes[t] = [r[2] for r in rows]
             if t == BENCH:
@@ -544,5 +593,5 @@ def main(data_dir, today=None):
     for label, lname, sname, mode in ACCOUNTS:
         b = mode == "buffett"
         out.append(_run_account(base, label, lname, sname, mode, bpicks if b else picks, prices, timing, today, now, fx, fx_ref,
-                                site, b, open_today, etf if b else None, bnotes if b else snotes))
+                                site, b, open_today, etf if b else None, bnotes if b else snotes, divs))
     return out
