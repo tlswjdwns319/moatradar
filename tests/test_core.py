@@ -532,3 +532,26 @@ def test_backtest_parse_yahoo_skips_null_adjclose():
                "indicators": {"adjclose": [{"adjclose": [10.0, None, 12.0]}]}}]}}
     out = parse_yahoo(payload)
     assert len(out) == 2 and out[0][1] == 10.0
+
+
+def test_strategies_cluster_stats_and_verdict():
+    from moatradar.strategies import cluster_stats, evaluate
+    # 같은 접수일 이벤트는 한 표본으로 묶인다
+    rows = [{"observable_at": f"2024-0{m}-10T21:00:00Z", "excess": 0.05 + 0.01 * k} for m in range(1, 9) for k in range(3)]
+    st = cluster_stats(rows)
+    assert st["clusters"] == 8 and st["events"] == 24 and st["mean"] > 0
+    assert cluster_stats(rows[:6])["mean"] is None  # 묶음이 모자라면 판정불가
+    ev = [{"observable_at": r["observable_at"], "action": "NEW", "horizon": 21, "excess": r["excess"],
+           "pct_change": None, "dd252": None, "weight": 0.02} for r in rows]
+    res = {x["rule"][:2]: x for x in evaluate(ev)}
+    assert res["R3"]["verdict"] in ("PASS", "FAIL")
+
+
+def test_backtest_drawdown_uses_only_past_prices():
+    from moatradar.backtest import drawdown_252
+    s = _series(n=200, p0=100.0, step=1.0)
+    d = drawdown_252(s, "2026-06-01T21:00:00Z")
+    assert d == 0.0  # 계속 오르는 시계열이면 낙폭 0
+    s2 = [(dt, p) for dt, p in s]
+    s2[-1] = (s2[-1][0], 1.0)  # 맨 끝 급락은 진입일 이후라서 영향 없어야 함
+    assert drawdown_252(s2, "2026-06-01T21:00:00Z") == d
