@@ -39,7 +39,8 @@ button{cursor:pointer;font:inherit}button:focus-visible,[role=button]:focus-visi
 .btn{width:100%;border:0;background:#3a3a45;color:#fff;border-radius:14px;padding:15px;font-size:15px;font-weight:700;margin-top:16px}
 #toast{display:none;position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#fff;color:#000;border-radius:12px;padding:12px 16px;font-size:14px;z-index:20}
 .chart-card{padding:18px 12px 14px}.chart-readout{min-height:92px;padding:0 6px 8px}.chart-value{font-size:25px;font-weight:700;margin:5px 0}.chart-meta{font-size:12px;color:var(--sub);line-height:1.6}
-.chart-plot{touch-action:pan-y;cursor:crosshair;outline-offset:2px}.chart-plot:focus-visible{outline:2px solid #6ea8fe}.chart-plot svg{display:block;width:100%;height:auto;user-select:none}
+.chart-plot{position:relative;touch-action:pan-y;cursor:crosshair;outline-offset:2px}.chart-plot:focus-visible{outline:2px solid #6ea8fe}.chart-plot svg{display:block;width:100%;height:auto;user-select:none}
+.chart-tip{position:absolute;top:0;width:200px;max-width:calc(100% - 8px);box-sizing:border-box;transform:translateX(-50%);text-align:center;pointer-events:none;padding:4px 6px;background:var(--card);border-radius:8px;line-height:1.4}.chart-tip[hidden]{display:none}.chart-tip time{display:block;color:var(--sub);font-size:11px}.chart-tip strong{display:block;font-size:21px}.chart-tip small{display:block;color:var(--sub);font-size:11px}
 .chart-ranges{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:12px 0}.chart-ranges button{border:0;background:none;color:var(--sub);font-size:13px;padding:9px 0;border-radius:10px;white-space:nowrap}.chart-ranges button.on{background:#3a3a45;color:#fff;font-weight:700}
 .month-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 4px 0;border-top:1px solid var(--line)}.month-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 4px 4px;font-size:13px}.month-form input{width:78px;background:var(--bg);color:var(--tx);border:1px solid #51515c;border-radius:9px;padding:10px;font:inherit}.month-form button{border:0;border-radius:9px;padding:10px;background:#3a3a45;color:#fff}.month-error{width:100%;color:#ffb86b;font-size:12px}
 </style></head><body>
@@ -89,7 +90,7 @@ function chart(){const h=pts(),krw=cur==="KRW",ke=krw?"equity_krw":"equity",kb=k
  const W=480,H=260,first=chartStamp(h[0]),last=chartStamp(h[h.length-1]);
  const values=h.flatMap(x=>[x[ke],...(finite(x[kb])?[x[kb]]:[])]),low=Math.min(...values),high=Math.max(...values),pad=Math.max((high-low)*.15,Math.abs(high)*.0001,0.01);
  const X=i=>h.length===1?W/2:18+(last===first?i/(h.length-1):(chartStamp(h[i])-first)/(last-first))*(W-36);
- const Y=v=>H-25-(v-(low-pad))/(high-low+2*pad)*(H-50);
+ const Y=v=>H-25-(v-(low-pad))/(high-low+2*pad)*(H-125);
  const delta=h[h.length-1][ke]-h[0][ke],color=delta>0?'#f04452':delta<0?'#3182f6':'#8b95a1';
  chartState={h,ke,kb,krw,X,Y,W,H};
  const path=k=>h.map((x,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(x[k]).toFixed(1)).join(' ');
@@ -99,7 +100,7 @@ function chart(){const h=pts(),krw=cur==="KRW",ke=krw?"equity_krw":"equity",kb=k
  <div id="chart-plot" class="chart-plot" role="slider" tabindex="0" aria-label="계좌 평가액 기록 탐색" aria-valuemin="1" aria-valuemax="${h.length}" aria-valuenow="${h.length}">
  <svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${bench}<path d="${path(ke)}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
  <circle cx="${lastX}" cy="${lastY}" r="10" fill="${color}" opacity=".12"/><circle cx="${lastX}" cy="${lastY}" r="4" fill="${color}"/>
- <g id="chart-crosshair" style="display:none"><line id="chart-cursor" y1="8" y2="${H-8}" stroke="#aab1bd" stroke-width="1"/><circle id="chart-dot" r="5" fill="${color}" stroke="var(--card)" stroke-width="2"/></g></svg></div>`}
+ <g id="chart-crosshair" style="display:none"><line id="chart-cursor" y1="80" y2="${H-8}" stroke="#aab1bd" stroke-width="1"/><circle id="chart-dot" r="5" fill="${color}" stroke="var(--card)" stroke-width="2"/></g></svg><div id="chart-tip" class="chart-tip" aria-hidden="true" hidden></div></div>`}
 function chartPanel(){return `<div class="cardx chart-card">${chart()}
  <div class="chart-ranges" aria-label="차트 조회 기간">${RANGES.map(([k,n])=>`<button aria-pressed="${range===k}" class="${range===k?'on':''}" onclick="setRange('${k}')">${n}</button>`).join('')}</div>
  <div class="month-tools"><span class="chart-meta">${range==='custom'?customMonths+'개월 직접 설정':'누르거나 좌우로 움직여 확인'}</span><button class="chip" aria-expanded="${monthPicker}" onclick="monthPicker=!monthPicker;draw()">기간 설정</button></div>
@@ -113,11 +114,12 @@ function showChartPoint(index,selected=true){const s=chartState;if(!s)return;ind
  box.innerHTML='<div class="chart-meta">'+(selected?'선택한 시점':'마지막 기록')+' '+esc(dateText)+'</div><div class="chart-value">'+esc(chartMoney(value))+'</div><div class="chart-meta '+cl(diff)+'">기간 첫 기록 대비 '+esc(signed)+(base>0?' ('+pc(diff/base)+')':'')+'</div><div class="chart-meta">VOO '+(finite(p[s.kb])?esc(chartMoney(p[s.kb])):'데이터 없음')+'</div>';
  const g=document.getElementById('chart-crosshair');g.style.display=selected?'':'none';
  const x=s.X(index),y=s.Y(value),line=document.getElementById('chart-cursor'),dot=document.getElementById('chart-dot');line.setAttribute('x1',x);line.setAttribute('x2',x);dot.setAttribute('cx',x);dot.setAttribute('cy',y);
+ const tip=document.getElementById('chart-tip');tip.hidden=!selected;tip.style.left='clamp(min(104px, 50%), '+(x/s.W*100)+'%, max(calc(100% - 104px), 50%))';tip.innerHTML='<time>'+esc(dateText)+'</time><strong>'+esc(chartMoney(value))+'</strong><small>VOO '+(finite(p[s.kb])?esc(chartMoney(p[s.kb])):'데이터 없음')+'</small>';
  plot.setAttribute('aria-valuenow',index+1);plot.setAttribute('aria-valuetext',dateText+' '+chartMoney(value));plot.dataset.index=index;
  if(selected)chartSelection=chartStamp(p)}
 function bindChart(){const plot=document.getElementById('chart-plot'),s=chartState;if(!plot||!s)return;
  let drag=false;const pick=e=>{const rect=plot.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width*s.W;let index=0,dist=Infinity;for(let i=0;i<s.h.length;i++){const d=Math.abs(s.X(i)-x);if(d<dist){index=i;dist=d}}showChartPoint(index)};
- plot.onpointerdown=e=>{if(e.button!==0)return;drag=true;plot.setPointerCapture(e.pointerId);pick(e)};
+ plot.onpointerdown=e=>{if(e.pointerType==='mouse'&&e.button!==0)return;drag=true;plot.setPointerCapture(e.pointerId);pick(e)};
  plot.onpointermove=e=>{if(drag)pick(e)};plot.onpointerup=e=>{if(drag)pick(e);drag=false};plot.onpointercancel=()=>{drag=false};plot.onlostpointercapture=()=>{drag=false};
  plot.onkeydown=e=>{let i=Number(plot.dataset.index)||0;if(e.key==='ArrowLeft')i--;else if(e.key==='ArrowRight')i++;else if(e.key==='Home')i=0;else if(e.key==='End')i=s.h.length-1;else return;e.preventDefault();showChartPoint(i)};
  const selected=s.h.findIndex(p=>chartStamp(p)===chartSelection);showChartPoint(selected<0?s.h.length-1:selected,selected>=0)}
@@ -176,3 +178,4 @@ async function live(){const id=++requestId,a=acct;if(controller)controller.abort
 function wait(){document.getElementById('app').innerHTML='<div class="hd"><b>MoatRadar 모의투자</b><span class="tg">'+TB()+'</span></div>'+status();document.getElementById('tabs').innerHTML=''}
 live();setInterval(()=>{if(!loading&&!document.hidden)live()},60000);
 </script></body></html>
+
