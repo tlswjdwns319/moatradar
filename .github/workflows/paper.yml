@@ -39,7 +39,7 @@ jobs:
           git config user.name "moatradar-bot"
           git config user.email "moatradar-bot@users.noreply.github.com"
           git add data/paper
-          if git diff --cached --quiet; then echo "변경 없음"; else git commit -m "data: paper trading"; git push; fi
+          if git diff --cached --quiet; then echo "변경 없음"; else git commit -m "data: paper trading"; for i in 1 2 3 4; do git pull --rebase -q origin main && git push && break; sleep $((i * 5)); done; fi
       - name: Notify failure
         if: failure()
         env:
