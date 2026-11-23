@@ -1563,3 +1563,17 @@ def test_paper_etf_family_dedupe_keeps_one_buy_candidate_and_never_blocks_held()
     assert set(out) == {"QQQM", "SCHG", "VOO", "SCHD"}   # 묶음마다 앞쪽 하나만
     held = P.dedupe_etf(etf, {"QQQ", "VOO"})
     assert "QQQ" in held and "QQQM" not in held and "VTI" not in held   # 이미 가진 쪽이 우선, 추가매수는 계속 가능
+
+
+def test_paper_trade_reasons_carry_real_timing_numbers_and_why_today():
+    from moatradar import paper as P
+    up = [100 + i * 0.1 for i in range(260)]
+    ok, msg = P.timing_ok(up)
+    assert ok and "200일선 대비" in msg and "50일선 대비" in msg and "최근 5일" in msg and "%" in msg
+    timing = {"AAA": (True, msg), "BBB": (False, "대기: 200일선 아래 (-3.0%)")}
+    notes = {"AAA": "엔진 S2 선정: ROIC 50%", "BBB": "엔진 S2 선정: ROIC 40%"}
+    assert msg in P.timing_notes(notes, timing)["AAA"]                       # 타이밍 계좌: 오늘 산 근거 수치
+    b = P.base_notes(notes, timing)
+    assert "시점 판단 없이" in b["AAA"] and "매수엔 안 씀" in b["BBB"] and "200일선 아래" in b["BBB"]   # 기본 계좌: 왜 바로 샀는지와 참고 수치
+    bf = P.buffett_notes({"AAA": "S6 선정: ROIC 30% + 타이밍 통과"}, timing)
+    assert msg in bf["AAA"]

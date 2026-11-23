@@ -55,7 +55,7 @@ def timing_ok(closes):
         return False, f"대기: 과열 (50일선 대비 {(last / ma50 - 1) * 100:+.1f}%)"
     if r5 <= CRASH5:
         return False, f"대기: 5일 급락 ({r5 * 100:+.1f}%)"
-    return True, "타이밍 통과"
+    return True, f"타이밍 통과(종가가 200일선 대비 {(last / ma200 - 1) * 100:+.1f}%, 50일선 대비 {(last / ma50 - 1) * 100:+.1f}%, 최근 5일 {r5 * 100:+.1f}%)"
 
 
 def etf_ok(closes):
@@ -727,12 +727,12 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
     if market_open_today and can_fx and not missing and TRADE_FROM_UTC <= now.hour < TRADE_TO_UTC and ledger.get("last_step") != today:
         rebase_bench(ledger, prices, today)   # 첫 거래일에만(거래 0건, 매매 단계 미실행 장부)
         if mode == "base":
-            ledger = step(ledger, picks, prices, today, fx=fx, notes=notes, etf=etf, park="voo")
+            ledger = step(ledger, picks, prices, today, fx=fx, notes=base_notes(notes, timing), etf=etf, park="voo")
         elif mode == "timing":
-            ledger = step(ledger, picks, prices, today, allow=timing, note=TIMING_NOTE, fx=fx, max_new=MAX_NEW, notes=timing_notes(notes), etf=etf, park="voo")
+            ledger = step(ledger, picks, prices, today, allow=timing, note=TIMING_NOTE, fx=fx, max_new=MAX_NEW, notes=timing_notes(notes, timing), etf=etf, park="voo")
         else:
             ledger = step(ledger, picks, prices, today, strategy="BUFFETT", allow=timing, note=BUFFETT_NOTE, fx=fx,
-                          etf=etf, max_new=MAX_NEW, notes=notes, park=True)
+                          etf=etf, max_new=MAX_NEW, notes=buffett_notes(notes, timing), park=True)
         ledger["last_step"] = today
     ledger.setdefault("report_queue", []).extend(ledger["trades"][n0:])
     now_iso = now.strftime("%Y-%m-%dT%H:%MZ")
@@ -781,9 +781,22 @@ def numbers_note(d):
     return ", ".join(parts)
 
 
-def timing_notes(notes):
-    """타이밍 계좌는 종목별 이유가 기본 문구를 덮어쓰므로 타이밍 통과 사실을 붙여준다."""
-    return {t: f"{n} + 타이밍 통과(200일선 위, 과열 아님, 5일 급락 아님)" for t, n in (notes or {}).items()}
+def timing_notes(notes, timing=None):
+    """타이밍 계좌는 종목별 이유가 기본 문구를 덮어쓰므로 오늘 산 근거(타이밍 통과와 실제 수치)를 붙여준다."""
+    t0 = timing or {}
+    return {t: f"{n} + {t0[t][1] if t in t0 and t0[t][0] else '타이밍 통과(200일선 위, 과열 아님, 5일 급락 아님)'}" for t, n in (notes or {}).items()}
+
+
+def buffett_notes(notes, timing=None):
+    """버핏 계좌 사유의 '타이밍 통과'에 실제 수치를 붙인다."""
+    t0 = timing or {}
+    return {t: (n.replace("타이밍 통과", t0[t][1], 1) if t in t0 and t0[t][0] and "타이밍 통과" in n else n) for t, n in (notes or {}).items()}
+
+
+def base_notes(notes, timing=None):
+    """기본 계좌는 가격 시점을 안 보는 비교 기준이라, 왜 오늘 샀는지(첫 거래일에 선정 종목을 바로 담음)와 참고용 타이밍 수치를 같이 적는다."""
+    t0 = timing or {}
+    return {t: f"{n} / 기본 계좌는 시점 판단 없이 선정되면 바로 담는 비교 기준" + (f" (참고, 매수엔 안 씀: {t0[t][1]})" if t in t0 else "") for t, n in (notes or {}).items()}
 
 
 def s2_notes(last, name):
