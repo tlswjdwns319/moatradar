@@ -599,6 +599,25 @@ def _safe_comment(comment, facts):
         return None
 
 
+def _fallback_total(gap, n):
+    """재미나이가 실패해도 한 줄은 나간다. 이미 계산된 부호와 건수로만 말하고 새 숫자는 안 만든다."""
+    if gap is None:
+        return "게이야 격차 계산이 아직 안 된다, 숫자 나올 때까지 조용히 해라"
+    if gap > 0:
+        return "VOO 앞서고 있다 근데 아직 초반이다, 벌써 좋아하면 능지가 처참한 거다"
+    if gap < 0:
+        return "VOO한테 밀리는 중이다 게이야, 변명하지 말고 규칙이 맞는지 숫자부터 봐라"
+    return "VOO랑 똑같다, 이긴 것도 진 것도 아니니까 호들갑 떨지 마라"
+
+
+def _fallback_trade(side, pnl_pct=None):
+    if side == "BUY":
+        return "규칙이 시킨 매수다 게이야, 기분으로 산 거 아니니까 떨지 마라"
+    if pnl_pct is not None and pnl_pct > 0:
+        return "먹고 나왔다, 근데 운일 수도 있으니까 어깨에 힘 빼라 게이야"
+    return "손해 보고 팔았다 게이야, 규칙대로 잘랐으니 미련 갖지 마라"
+
+
 def morning_text(label, today, s, queue, extras, comment=None):
     """아침 보고. 밤사이 거래마다 왜 샀고 왜 팔았는지, 금액, 예수금을 장부 숫자로만 쓴다. 원화는 거래한 날 환율로 계산된 값이다."""
     k = s.get("equity_krw")
@@ -612,11 +631,10 @@ def morning_text(label, today, s, queue, extras, comment=None):
     gap = s.get("excess_krw_gross_pct", s.get("excess_gross_pct"))
     if gap is not None:   # VOO 대비 격차 게이지(수수료 제외). 가득 차면 10%p. 오르면 빨강, 내리면 파랑(한국식)
         lines.append(f"VOO 대비(수수료 제외) {gap * 100:+.2f}%p\n{_bar(gap * 10, '\U0001F7E5', '\U0001F7E6')}")
-    if comment:
-        note = _safe_comment(comment, f"총자산 {s.get('equity_krw') or s['equity']:,.0f} 수익률 {s.get('return_krw_pct', s['return_pct']) * 100:+.2f}퍼센트 "
+    if True:
+        note = comment and _safe_comment(comment, f"총자산 {s.get('equity_krw') or s['equity']:,.0f} 수익률 {s.get('return_krw_pct', s['return_pct']) * 100:+.2f}퍼센트 "
                                       f"VOO {s.get('bench_return_krw_pct', s['bench_return_pct']) * 100:+.2f}퍼센트 밤사이 거래 {len(queue)}건")
-        if note:
-            lines.append(f"\U0001F4AC {note}")
+        lines.append(f"\U0001F4AC {note or _fallback_total(gap, len(queue))}")
     if queue:
         lines.append(f"\n밤사이 거래 {len(queue)}건")
         tgt = (s["equity"] / N_MAX) if s.get("equity") else None
@@ -639,11 +657,10 @@ def morning_text(label, today, s, queue, extras, comment=None):
                 lines.append(f"손익 ${t.get('pnl_usd', 0):+,.2f} ({pp * 100:+.1f}%)" + (f", {t['pnl_krw']:+,.0f}원" if t.get("pnl_krw") is not None else ""))
                 lines.append(f"손익 {_bar(pp * 2, '\U0001F7E5', '\U0001F7E6')} (가득 차면 50%)")
                 lines.append(f"  왜: {t['reason']}\n  예수금으로 들어온 돈 ${amt:,.2f}")
-            if comment and i < 3:   # AI 한 줄은 앞 3건까지만(호출 수 제한)
-                note = _safe_comment(comment, f"{t['ticker']} {t['qty']:.2f}주 {'매수' if t['side'] == 'BUY' else '매도'} 체결가 {t['price']:.2f}달러 "
+            if i < 3:   # 한 줄은 앞 3건까지만(AI 호출 수 제한). AI가 안 되면 정해진 말투 문장이 나간다
+                note = comment and _safe_comment(comment, f"{t['ticker']} {t['qty']:.2f}주 {'매수' if t['side'] == 'BUY' else '매도'} 체결가 {t['price']:.2f}달러 "
                                               f"금액 {amt:.2f}달러 사유 {t['reason']}")
-                if note:
-                    lines.append(f"\U0001F4AC {note}")
+                lines.append(f"\U0001F4AC {note or _fallback_trade(t['side'], t.get('pnl_pct'))}")
     else:
         lines.append("\n밤사이 거래 없음")
     if s.get("waiting"):
