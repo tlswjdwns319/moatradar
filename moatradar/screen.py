@@ -20,7 +20,9 @@ from .backtest import UA
 SPLIT = "2023-01-01"
 MIN_PERIODS = 6
 COST = 0.002
-START = "2013-06-01"
+START = "2008-06-01"
+FIRST = "2011-01-01"  # SEC 재무가 사실상 전 종목에 갖춰지는 시점
+HOLDOUT_END = "2014-01-01"  # 규칙을 고르기 전에 보지 않았던 구간(2011~2013)
 WIKI = {
     "sp500": ["https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"],
     "sp1000": ["https://en.wikipedia.org/wiki/List_of_S%26P_400_companies",
@@ -250,7 +252,7 @@ def select(rule, scored):
 
 def run(universe, annuals, prices, bench, berk=()):
     """annuals: {티커: 연간 재무}, prices: {티커: (rows, splits)}, bench: SPY rows."""
-    dates = rebalance_dates("2014-01-01", bench[-1][0])
+    dates = rebalance_dates(FIRST, bench[-1][0])
     periods = []
     for d0, d1 in zip(dates, dates[1:]):
         br = hold_return(bench, d0, d1)
@@ -313,6 +315,14 @@ def evaluate(periods):
                 ok = b["mean"] is not None and b["t"] is not None and b["mean"] > 0 and b["t"] >= 2
                 out.append({"rule": name, "vs": label, "horizon": hz, "train": a, "test": b,
                             "verdict": "PASS" if ok else ("판정불가" if b["mean"] is None else "FAIL")})
+    for name in RULES:
+        for label, key in (("SPY 대비", "bench"), ("유니버스 평균 대비", "universe")):
+            xs = [p["rules"][name]["ret"] - p[key] for p in periods
+                  if p["date"] < HOLDOUT_END and p["rules"].get(name) and p[key] is not None]
+            st = stats(xs)
+            ok = st["mean"] is not None and st["t"] is not None and st["mean"] > 0 and st["t"] >= 2
+            out.append({"rule": name, "vs": label, "horizon": "홀드아웃2011-13", "train": {"periods": 0, "mean": None, "t": None, "hit": None},
+                        "test": st, "verdict": "PASS" if ok else ("판정불가" if st["mean"] is None else "FAIL")})
     return out
 
 
