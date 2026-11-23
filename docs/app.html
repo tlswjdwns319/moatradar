@@ -87,18 +87,18 @@ function pts(history=D.history){const h=[...(history||[])].filter(x=>Number.isFi
  const day=cutoff.getUTCDate();cutoff.setUTCDate(1);cutoff.setUTCMonth(cutoff.getUTCMonth()-months);
  const end=new Date(Date.UTC(cutoff.getUTCFullYear(),cutoff.getUTCMonth()+1,0)).getUTCDate();cutoff.setUTCDate(Math.min(day,end));}
  return h.filter(x=>chartStamp(x)>=cutoff.getTime()&&chartStamp(x)<=last)}
-function chart(){const h=pts(),krw=cur==="KRW",ke=krw?"equity_krw":"equity",kb=krw?"bench_equity_krw":"bench_equity";
+function chart(){const timeline=pts(),h=timeline.filter(x=>!x.benchmark_only),krw=cur==="KRW",ke=krw?"equity_krw":"equity",kb=krw?"bench_equity_krw":"bench_equity";
  chartState=null;
  if(!h.length)return '<div class="empty">아직 평가 기록이 없어. 첫 기록이 쌓이면 그래프를 볼 수 있어.</div>';
  if(!h.every(x=>finite(x[ke])))return '<div class="empty">이 기간의 '+(krw?'원화':'달러')+' 평가 기록이 부족해. 다른 통화나 기간을 선택해줘.</div>';
- const W=480,H=260,first=chartStamp(h[0]),last=chartStamp(h[h.length-1]);
- const values=h.flatMap(x=>[x[ke],...(finite(x[kb])?[x[kb]]:[])]),low=Math.min(...values),high=Math.max(...values),pad=Math.max((high-low)*.15,Math.abs(high)*.0001,0.01);
- const X=i=>h.length===1?W/2:18+(last===first?i/(h.length-1):(chartStamp(h[i])-first)/(last-first))*(W-36);
+ const W=480,H=260,first=chartStamp(timeline[0]),last=chartStamp(timeline[timeline.length-1]);
+ const values=[...h.map(x=>x[ke]),...timeline.filter(x=>finite(x[kb])).map(x=>x[kb])],low=Math.min(...values),high=Math.max(...values),pad=Math.max((high-low)*.15,Math.abs(high)*.0001,0.01);
+ const pointX=p=>last===first?W/2:18+(chartStamp(p)-first)/(last-first)*(W-36),X=i=>pointX(h[i]);
  const Y=v=>H-25-(v-(low-pad))/(high-low+2*pad)*(H-125);
  const delta=h[h.length-1][ke]-h[0][ke],color=delta>0?'#f04452':delta<0?'#3182f6':'#8b95a1';
  chartState={h,ke,kb,krw,X,Y,W,H};
- const path=k=>{let pen=false;return h.map((x,i)=>{if(!finite(x[k])){pen=false;return ''}const cmd=pen?'L':'M';pen=true;return cmd+X(i).toFixed(1)+' '+Y(x[k]).toFixed(1)}).join(' ')};
- const bench=!D.reference_account&&h.some(x=>finite(x[kb]))?'<path d="'+path(kb)+'" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 5"/>':'';
+ const path=(k,series=h)=>{let pen=false;return series.map(x=>{if(!finite(x[k])){pen=false;return ''}const cmd=pen?'L':'M';pen=true;return cmd+pointX(x).toFixed(1)+' '+Y(x[k]).toFixed(1)}).join(' ')};
+ const bench=!D.reference_account&&timeline.some(x=>finite(x[kb]))?'<path d="'+path(kb,timeline)+'" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 5"/>':'';
  const lastX=X(h.length-1),lastY=Y(h[h.length-1][ke]);
  return `<div id="chart-readout" class="chart-readout" aria-live="polite"></div>
  <div id="chart-plot" class="chart-plot" role="slider" tabindex="0" aria-label="계좌 평가액 기록 탐색" aria-valuemin="1" aria-valuemax="${h.length}" aria-valuenow="${h.length}">
@@ -109,7 +109,7 @@ function chartPanel(){return `<div class="cardx chart-card">${chart()}
  <div class="chart-ranges" aria-label="차트 조회 기간">${RANGES.map(([k,n])=>`<button aria-pressed="${range===k}" class="${range===k?'on':''}" onclick="setRange('${k}')">${n}</button>`).join('')}</div>
  <div class="month-tools"><span class="chart-meta">${range==='custom'?customMonths+'개월 직접 설정':'누르거나 좌우로 움직여 확인'}</span><button class="chip" aria-expanded="${monthPicker}" onclick="monthPicker=!monthPicker;draw()">기간 설정</button></div>
  ${monthPicker?`<form class="month-form" onsubmit="event.preventDefault();applyMonths()"><label for="chart-months">최근</label><input id="chart-months" type="number" inputmode="numeric" min="1" max="120" step="1" value="${customMonths}" required><span>개월</span><button type="submit">적용</button><div class="month-error" id="month-error" role="status"></div></form>`:''}
- <div class="chart-meta" style="padding:10px 4px 0">${D.reference_account?'실선 VOO 1천만 원 계좌. '+cur+' 기준, 배당과 거래 비용 제외.':D.common_benchmark?'실선 내 계좌(비용 포함), 점선 공통 VOO(배당/비용 제외). '+cur+' 기준.':'실선 내 계좌, 점선 VOO. '+cur+' 기준, 비용 포함.'}<br>선택한 기간 안에 저장된 기록만 표시해. 기록이 하나면 점으로 보여.${D.common_benchmark?'<br>VOO 시작: 11월 24일 00:09, $662.4199, 원금 1천만 원.':""}${D.common_benchmark_missing?'<br>같은 시각의 VOO 기록이 없는 구간은 점선을 비워둬.':""}</div></div>`}
+ <div class="chart-meta" style="padding:10px 4px 0">${D.reference_account?'실선 VOO 1천만 원 계좌. '+cur+' 기준, 배당과 거래 비용 제외.':D.common_benchmark?'실선 내 계좌(비용 포함), 점선 공통 VOO(배당/비용 제외). '+cur+' 기준.':'실선 내 계좌, 점선 VOO. '+cur+' 기준, 비용 포함.'}<br>선택한 기간 안에 저장된 기록만 표시해. 기록이 하나면 점으로 보여.${D.common_benchmark?'<br>VOO 시작: 11월 24일 00:09, $662.4199, 원금 1천만 원. 계좌 실선은 첫 저장 기록부터 표시해.':""}${D.common_benchmark_missing?'<br>같은 시각의 VOO 기록이 없는 구간은 점선을 비워둬.':""}</div></div>`}
 function chartMoney(n){return chartState.krw?won(n):'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function showChartPoint(index,selected=true){const s=chartState;if(!s)return;index=Math.max(0,Math.min(s.h.length-1,index));const p=s.h[index],value=p[s.ke],base=s.h[0][s.ke],diff=value-base;
  const box=document.getElementById('chart-readout'),plot=document.getElementById('chart-plot');if(!box||!plot)return;
@@ -175,7 +175,8 @@ function commonVooValue(q){const b=VOO_REFERENCE,krw=b.capital*q.price/b.price;r
 function withCommonBenchmark(source){const rows=stockRows({ticker:'VOO'},source),byTime=new Map(rows.map(q=>[Date.parse(q.ts),q])),current=byTime.get(Date.parse(source.updated)),v=current?commonVooValue(current):null;
  const d={...source,common_benchmark:true,common_benchmark_ready:!!v,bench_equity:v?.usd??null,bench_equity_krw:v?.krw??null,bench_return_pct:v?.ret??null,bench_return_krw_pct:v?.ret??null,bench_return_gross_pct:v?.ret??null,bench_return_krw_gross_pct:v?.ret??null};
  for(const [out,field] of [['excess_pct','return_pct'],['excess_krw_pct','return_krw_pct'],['excess_gross_pct','return_gross_pct'],['excess_krw_gross_pct','return_krw_gross_pct']])d[out]=v&&finite(source[field])?source[field]-v.ret:null;
- d.history=(source.history||[]).filter(h=>chartStamp(h)>=Date.parse(VOO_REFERENCE.ts)).map(h=>{const q=byTime.get(chartStamp(h)),p=q?commonVooValue(q):null;return {...h,bench_equity:p?.usd??null,bench_equity_krw:p?.krw??null}});d.common_benchmark_missing=d.history.filter(h=>!finite(h.bench_equity)).length;return d}
+ d.history=(source.history||[]).filter(h=>chartStamp(h)>=Date.parse(VOO_REFERENCE.ts)).map(h=>{const q=byTime.get(chartStamp(h)),p=q?commonVooValue(q):null;return {...h,bench_equity:p?.usd??null,bench_equity_krw:p?.krw??null}});d.common_benchmark_missing=d.history.filter(h=>!finite(h.bench_equity)).length;
+ const known=new Set(d.history.map(chartStamp));for(const q of rows){if(Date.parse(q.ts)>Date.parse(source.updated)||known.has(Date.parse(q.ts)))continue;const v=commonVooValue(q);d.history.push({ts:q.ts,date:q.ts.slice(0,10),benchmark_only:true,equity:null,equity_krw:null,bench_equity:v.usd,bench_equity_krw:v.krw})}d.history.sort((a,b)=>chartStamp(a)-chartStamp(b));return d}
 function vooReference(source){const b=VOO_REFERENCE,rows=stockRows({ticker:'VOO'},source).filter(q=>chartStamp(q)>=Date.parse(b.ts));if(!rows.length)throw Error('VOO 평가 기록 없음');const latest=rows[rows.length-1],cash=b.capital/b.fx,qty=cash/b.price,eq=qty*latest.price,eqKrw=eq*b.fx,pnl=eq-cash,pnlKrw=eqKrw-b.capital;
  const p={ticker:'VOO',qty,avg_cost:b.price,price:latest.price,value:eq,value_krw:eqKrw,cost_krw:b.capital,pnl_usd:pnl,pnl_krw:pnlKrw,pnl_pct:pnl/cash,pnl_pct_krw:pnlKrw/b.capital,tranches:'1회',fill_pct:1};
  return {reference_account:true,account:'VOO 1천만',date:latest.ts.slice(0,10),updated:latest.ts,valuation_complete:true,unpriced:[],stale_prices:[],start_cash:cash,start_krw:b.capital,fx_now:b.fx,fx_krw:b.fx,cash:0,cash_krw:0,equity:eq,equity_krw:eqKrw,pnl_usd:pnl,pnl_krw:pnlKrw,return_pct:pnl/cash,return_krw_pct:pnlKrw/b.capital,bench:'VOO',bench_equity:eq,bench_equity_krw:eqKrw,positions:[p],closed_trades:0,win_rate:null,realized_pnl_usd:0,realized_pnl_krw:0,recent_trades:[{ts:b.ts,date:'2026-11-24',ticker:'VOO',side:'BUY',qty,price:b.price,krw:b.capital,reason:'VOO 1천만 원 가격 비교 계좌의 기준 매수 가정. 배당과 거래 비용 제외.'}],position_history:{VOO:rows},history:rows.map(q=>({ts:q.ts,equity:qty*q.price,equity_krw:qty*q.price*b.fx,bench_equity:qty*q.price,bench_equity_krw:qty*q.price*b.fx}))}}
