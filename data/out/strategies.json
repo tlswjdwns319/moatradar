@@ -1,0 +1,287 @@
+[
+ {
+  "rule": "R1 큰비중 신규 또는 증가(비중 1% 이상)",
+  "horizon": 21,
+  "train": {
+   "clusters": 34,
+   "events": 107,
+   "mean": -0.0002510360906398481,
+   "t": -0.01656226565824032,
+   "hit": 0.38235294117647056
+  },
+  "test": {
+   "clusters": 13,
+   "events": 25,
+   "mean": 0.00893331347155816,
+   "t": 0.5089193659976172,
+   "hit": 0.6923076923076923
+  },
+  "verdict": "FAIL"
+ },
+ {
+  "rule": "R1 큰비중 신규 또는 증가(비중 1% 이상)",
+  "horizon": 63,
+  "train": {
+   "clusters": 34,
+   "events": 107,
+   "mean": -0.009892951961998226,
+   "t": -0.581498951530725,
+   "hit": 0.2647058823529412
+  },
+  "test": {
+   "clusters": 13,
+   "events": 25,
+   "mean": -0.03392594443470604,
+   "t": -1.6241542429177815,
+   "hit": 0.38461538461538464
+  },
+  "verdict": "FAIL"
+ },
+ {
+  "rule": "R1 큰비중 신규 또는 증가(비중 1% 이상)",
+  "horizon": 126,
+  "train": {
+   "clusters": 34,
+   "events": 107,
+   "mean": -0.031278396046611166,
+   "t": -1.3949393592797914,
+   "hit": 0.23529411764705882
+  },
+  "test": {
+   "clusters": 12,
+   "events": 22,
+   "mean": -0.07126143178523754,
+   "t": -1.5279897763191763,
+   "hit": 0.3333333333333333
+  },
+  "verdict": "FAIL"
+ },
+ {
+  "rule": "R2 급증(50% 이상)이면서 비중 1% 이상",
+  "horizon": 21,
+  "train": {
+   "clusters": 9,
+   "events": 12,
+   "mean": -0.03167094679164612,
+   "t": -2.4049602144141087,
+   "hit": 0.3333333333333333
+  },
+  "test": {
+   "clusters": 2,
+   "events": 2,
+   "mean": null,
+   "t": null,
+   "hit": null
+  },
+  "verdict": "판정불가"
+ },
+ {
+  "rule": "R2 급증(50% 이상)이면서 비중 1% 이상",
+  "horizon": 63,
+  "train": {
+   "clusters": 9,
+   "events": 12,
+   "mean": -0.030219398210476763,
+   "t": -1.9786737681458828,
+   "hit": 0.3333333333333333
+  },
+  "test": {
+   "clusters": 2,
+   "events": 2,
+   "mean": null,
+   "t": null,
+   "hit": null
+  },
+  "verdict": "판정불가"
+ },
+ {
+  "rule": "R2 급증(50% 이상)이면서 비중 1% 이상",
+  "horizon": 126,
+  "train": {
+   "clusters": 9,
+   "events": 12,
+   "mean": 0.003966723871011931,
+   "t": 0.12177536340454949,
+   "hit": 0.5555555555555556
+  },
+  "test": {
+   "clusters": 1,
+   "events": 1,
+   "mean": null,
+   "t": null,
+   "hit": null
+  },
+  "verdict": "판정불가"
+ },
+ {
+  "rule": "R3 신규 편입(비중 0.5% 이상)",
+  "horizon": 21,
+  "train": {
+   "clusters": 12,
+   "events": 21,
+   "mean": -0.012895251793329792,
+   "t": -0.8202052773119963,
+   "hit": 0.5
+  },
+  "test": {
+   "clusters": 3,
+   "events": 3,
+   "mean": null,
+   "t": null,
+   "hit": null
+  },
+  "verdict": "판정불가"
+ },
+ {
+  "rule": "R3 신규 편입(비중 0.5% 이상)",
+  "horizon": 63,
+  "train": {
+   "clusters": 12,
+   "events": 21,
+   "mean": -0.0383217534320972,
+   "t": -2.2556214819132894,
+   "hit": 0.3333333333333333
+  },
+  "test": {
+   "clusters": 3,
+   "events": 3,
+   "mean": null,
+   "t": null,
+   "hit": null
+  },
+  "verdict": "판정불가"
+ },
+ {
+  "rule": "R3 신규 편입(비중 0.5% 이상)",
+  "horizon": 126,
+  "train": {
+   "clusters": 12,
+   "events": 21,
+   "mean": -0.1082283674876065,
+   "t": -3.782366077389312,
+   "hit": 0.08333333333333333
+  },
+  "test": {
+   "clusters": 3,
+   "events": 3,
+   "mean": null,
+   "t": null,
+   "hit": null
+  },
+  "verdict": "판정불가"
+ },
+ {
+  "rule": "R4 큰비중 신규 또는 증가 + 52주 고점 대비 20% 이상 하락",
+  "horizon": 21,
+  "train": {
+   "clusters": 3,
+   "events": 3,
+   "mean": null,
+   "t": null,
+   "hit": null
+  },
+  "test": {
+   "clusters": 4,
+   "events": 8,
+   "mean": null,
+   "t": null,
+   "hit": null
+  },
+  "verdict": "판정불가"
+ },
+ {
+  "rule": "R4 큰비중 신규 또는 증가 + 52주 고점 대비 20% 이상 하락",
+  "horizon": 63,
+  "train": {
+   "clusters": 3,
+   "events": 3,
+   "mean": null,
+   "t": null,
+   "hit": null
+  },
+  "test": {
+   "clusters": 4,
+   "events": 8,
+   "mean": null,
+   "t": null,
+   "hit": null
+  },
+  "verdict": "판정불가"
+ },
+ {
+  "rule": "R4 큰비중 신규 또는 증가 + 52주 고점 대비 20% 이상 하락",
+  "horizon": 126,
+  "train": {
+   "clusters": 3,
+   "events": 3,
+   "mean": null,
+   "t": null,
+   "hit": null
+  },
+  "test": {
+   "clusters": 4,
+   "events": 8,
+   "mean": null,
+   "t": null,
+   "hit": null
+  },
+  "verdict": "판정불가"
+ },
+ {
+  "rule": "R5 비교용 전체 신규 또는 증가",
+  "horizon": 21,
+  "train": {
+   "clusters": 38,
+   "events": 203,
+   "mean": -0.009637737836865938,
+   "t": -0.880028520260799,
+   "hit": 0.34210526315789475
+  },
+  "test": {
+   "clusters": 15,
+   "events": 69,
+   "mean": -0.00319645192391019,
+   "t": -0.29283805724819173,
+   "hit": 0.4666666666666667
+  },
+  "verdict": "FAIL"
+ },
+ {
+  "rule": "R5 비교용 전체 신규 또는 증가",
+  "horizon": 63,
+  "train": {
+   "clusters": 38,
+   "events": 203,
+   "mean": -0.0217530742470152,
+   "t": -2.3268747238131513,
+   "hit": 0.2631578947368421
+  },
+  "test": {
+   "clusters": 15,
+   "events": 69,
+   "mean": -0.038592945657119924,
+   "t": -2.4923576219297705,
+   "hit": 0.3333333333333333
+  },
+  "verdict": "FAIL"
+ },
+ {
+  "rule": "R5 비교용 전체 신규 또는 증가",
+  "horizon": 126,
+  "train": {
+   "clusters": 38,
+   "events": 203,
+   "mean": -0.030952567185982143,
+   "t": -2.117804607755979,
+   "hit": 0.2631578947368421
+  },
+  "test": {
+   "clusters": 14,
+   "events": 62,
+   "mean": -0.09763018408091426,
+   "t": -3.65901653546431,
+   "hit": 0.07142857142857142
+  },
+  "verdict": "FAIL"
+ }
+]

@@ -4,87 +4,87 @@
    "action": "NEW",
    "horizon": 21,
    "n": 72,
-   "mean_excess": 0.011820854077041547,
-   "median_excess": -0.00961255745763867,
+   "mean_excess": 0.011820781143451253,
+   "median_excess": -0.00961291373186457,
    "hit_rate": 0.4861111111111111
   },
   {
    "action": "NEW",
    "horizon": 63,
    "n": 72,
-   "mean_excess": -0.03129769267778015,
-   "median_excess": -0.037165727833142204,
+   "mean_excess": -0.03129775551094725,
+   "median_excess": -0.037165978263576704,
    "hit_rate": 0.4027777777777778
   },
   {
    "action": "NEW",
    "horizon": 126,
    "n": 71,
-   "mean_excess": -0.06105165911423905,
-   "median_excess": -0.06195409312892719,
+   "mean_excess": -0.0610516337267205,
+   "median_excess": -0.0619538932583078,
    "hit_rate": 0.323943661971831
   },
   {
    "action": "INCREASED",
    "horizon": 21,
    "n": 200,
-   "mean_excess": -0.014093852932382469,
-   "median_excess": 0.00011428065855345615,
+   "mean_excess": -0.014094016015672159,
+   "median_excess": 0.00011373981438178582,
    "hit_rate": 0.505
   },
   {
    "action": "INCREASED",
    "horizon": 63,
    "n": 200,
-   "mean_excess": -0.023051397480526287,
-   "median_excess": -0.033979911496011095,
+   "mean_excess": -0.02305143389493893,
+   "median_excess": -0.03397973404660937,
    "hit_rate": 0.37
   },
   {
    "action": "INCREASED",
    "horizon": 126,
    "n": 194,
-   "mean_excess": -0.03472471919687901,
-   "median_excess": -0.05018396324256069,
+   "mean_excess": -0.03472465559047634,
+   "median_excess": -0.05018346982898314,
    "hit_rate": 0.38144329896907214
   },
   {
    "action": "DECREASED",
    "horizon": 21,
    "n": 228,
-   "mean_excess": 0.00017667455140211934,
-   "median_excess": 0.002589438774265984,
+   "mean_excess": 0.000176593064922085,
+   "median_excess": 0.002589370718915518,
    "hit_rate": 0.5263157894736842
   },
   {
    "action": "DECREASED",
    "horizon": 63,
    "n": 228,
-   "mean_excess": -0.00932030875556047,
-   "median_excess": -0.023421460537555894,
+   "mean_excess": -0.009320336366204966,
+   "median_excess": -0.023421912716014126,
    "hit_rate": 0.43859649122807015
   },
   {
    "action": "DECREASED",
    "horizon": 126,
    "n": 222,
-   "mean_excess": -0.003928795399651081,
-   "median_excess": -0.011964252552044696,
+   "mean_excess": -0.003928788971479482,
+   "median_excess": -0.011964525048100527,
    "hit_rate": 0.46846846846846846
   },
   {
    "action": "EXITED",
    "horizon": 21,
    "n": 69,
-   "mean_excess": 0.007769252357030773,
-   "median_excess": 0.002491035304603706,
+   "mean_excess": 0.007769277932521447,
+   "median_excess": 0.0024910980847483444,
    "hit_rate": 0.5217391304347826
   },
   {
    "action": "EXITED",
    "horizon": 63,
    "n": 69,
-   "mean_excess": 0.002611971695658832,
+   "mean_excess": 0.0026119831512780856,
    "median_excess": -0.001199373923727487,
    "hit_rate": 0.4927536231884058
   },
@@ -92,8 +92,8 @@
    "action": "EXITED",
    "horizon": 126,
    "n": 68,
-   "mean_excess": 0.05114844439971397,
-   "median_excess": 0.0239946811059073,
+   "mean_excess": 0.051148518875446865,
+   "median_excess": 0.023994405846754496,
    "hit_rate": 0.5147058823529411
   }
  ],
