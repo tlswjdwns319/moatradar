@@ -1362,14 +1362,21 @@ def test_paper_morning_text_has_gauges_and_ai_line_only_from_facts():
     assert "왜: 1회차, 첫 매수, ROIC 20.0%" in t   # 매수 이유 문장 자체는 숫자와 규칙만, AI가 안 건드림
 
 
-def test_paper_morning_text_without_comment_or_when_ai_fails_has_no_ai_line_and_never_crashes():
+def test_paper_morning_text_always_has_dc_style_line_even_when_ai_is_missing_or_fails():
+    import re
     from moatradar import paper
     s, q = _report_inputs()
     plain = paper.morning_text("버핏", "d", s, q, [])
-    assert "\U0001F4AC" not in plain
     boom = paper.morning_text("버핏", "d", s, q, [], comment=lambda f: (_ for _ in ()).throw(RuntimeError("x")))
     none = paper.morning_text("버핏", "d", s, q, [], comment=lambda f: None)
-    assert "\U0001F4AC" not in boom and "\U0001F4AC" not in none and "목표 채움" in boom
+    for txt in (plain, boom, none):
+        assert "\U0001F4AC" in txt and "목표 채움" in txt
+    ai = paper.morning_text("버핏", "d", s, q, [], comment=lambda f: "게이야 이건 AI가 쓴 문장이다 알겠냐")
+    assert "이건 AI가 쓴 문장" in ai
+    # 정해진 문장에는 숫자가 없다(새 숫자를 만들 수 없다)
+    for fn in (paper._fallback_total(0.01, 1), paper._fallback_total(-0.01, 1), paper._fallback_total(0, 0), paper._fallback_total(None, 0),
+               paper._fallback_trade("BUY"), paper._fallback_trade("SELL", 0.1), paper._fallback_trade("SELL", -0.1)):
+        assert not re.search(r"\d", fn)
 
 
 def test_paper_gold_only_user_override_marks_failed_test_in_reason_and_silver_is_out():
