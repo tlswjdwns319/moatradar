@@ -16,6 +16,9 @@ RULES = {
     "R2 급증(50% 이상)이면서 비중 1% 이상": lambda r: r["action"] == "INCREASED" and r["pct_change"] is not None and r["pct_change"] >= 0.5 and r["weight"] >= 0.01,
     "R3 신규 편입(비중 0.5% 이상)": lambda r: r["action"] == "NEW" and r["weight"] >= 0.005,
     "R4 큰비중 신규 또는 증가 + 52주 고점 대비 20% 이상 하락": lambda r: r["action"] in ("NEW", "INCREASED") and r["weight"] >= 0.01 and r["dd252"] is not None and r["dd252"] <= -0.20,
+    "Q1 신규 또는 증가 + ROIC 12% 이상 + 잉여현금흐름 흑자": lambda r: r["action"] in ("NEW", "INCREASED") and r.get("roic") is not None and r.get("fcf") is not None and r["roic"] >= 0.12 and r["fcf"] > 0,
+    "Q2 Q1 + 부채비율 1배 이하": lambda r: r["action"] in ("NEW", "INCREASED") and r.get("roic") is not None and r.get("fcf") is not None and r.get("de") is not None and r["roic"] >= 0.12 and r["fcf"] > 0 and r["de"] <= 1.0,
+    "Q3 신규 또는 증가 + 잉여현금흐름 흑자 + 부채비율 0.5배 이하": lambda r: r["action"] in ("NEW", "INCREASED") and r.get("fcf") is not None and r.get("de") is not None and r["fcf"] > 0 and r["de"] <= 0.5,
     "R5 비교용 전체 신규 또는 증가": lambda r: r["action"] in ("NEW", "INCREASED"),
 }
 TRIALS = len(RULES)
@@ -23,6 +26,16 @@ TRIALS = len(RULES)
 
 def _f(x):
     return None if x in ("", None) else float(x)
+
+
+def _fund(data_dir):
+    path = Path(data_dir) / "out" / "fundamentals.csv"
+    out = {}
+    if path.exists():
+        with open(path, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                out[(r["ticker"], r["observable_at"])] = {k: _f(r[k]) for k in ("roic", "fcf", "de")}
+    return out
 
 
 def load(data_dir):
@@ -33,13 +46,15 @@ def load(data_dir):
             if p["put_call"]:
                 continue
             tot[p["period"]] = tot.get(p["period"], 0.0) + float(p["value_usd"] or 0)
+    fund = _fund(data_dir)
     rows = []
     with open(d / "backtest.csv", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             v, t = _f(r["value_usd_after"]), tot.get(r["period"])
             rows.append({"observable_at": r["observable_at"], "action": r["action"], "horizon": int(r["horizon"]),
                          "excess": float(r["excess"]), "pct_change": _f(r["pct_change"]), "dd252": _f(r["dd252"]),
-                         "weight": (v / t) if (v is not None and t) else 0.0})
+                         "weight": (v / t) if (v is not None and t) else 0.0,
+                         **fund.get((r["ticker"], r["observable_at"]), {"roic": None, "fcf": None, "de": None})})
     return rows
 
 
