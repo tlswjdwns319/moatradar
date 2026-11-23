@@ -244,6 +244,20 @@ def new_ledger(today, prices, fx=None):
             "bench_start_price": prices[BENCH]}
 
 
+def rebase_bench(ledger, prices, today):
+    """VOO 비교의 시작가를 계좌가 실제로 처음 거래할 수 있는 날의 가격으로 다시 잡는다.
+    장부는 개장 전에 만들어져 전 거래일 종가로 시작가가 잡혔는데, 첫 거래일에 가격이 크게 움직이면 계좌는 시작부터 몇 퍼센트 앞서거나 뒤처진 채 출발한다(같은 시점에 못 사는 것을 비교하는 불공정).
+    거래가 한 번도 없고 한 번도 매매 단계를 안 돈 장부만 다시 잡는다. 기록(history)은 비우고 이유를 남긴다."""
+    if ledger["trades"] or ledger.get("last_step") is not None or ledger.get("bench_rebased") or BENCH not in prices:
+        return False
+    ledger["bench_start_price_created"] = ledger["bench_start_price"]
+    ledger["bench_start_price"] = prices[BENCH]
+    ledger["bench_qty"] = ledger["start_cash"] / (prices[BENCH] * (1 + COST))
+    ledger["history"] = []
+    ledger["bench_rebased"] = today
+    return True
+
+
 def _days(a, b):
     return (date.fromisoformat(b) - date.fromisoformat(a)).days
 
@@ -696,6 +710,7 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
     # 매매는 미국 장중(한국 밤)에 하루 한 번. 휴장일(오늘 봉 없음)이면 안 한다
     can_fx = fx is not None or ledger.get("start_krw") is None   # 원화 장부는 환율이 있어야 거래한다(그날 환율로 원가를 잡기 때문)
     if market_open_today and can_fx and not missing and TRADE_FROM_UTC <= now.hour < TRADE_TO_UTC and ledger.get("last_step") != today:
+        rebase_bench(ledger, prices, today)   # 첫 거래일에만(거래 0건, 매매 단계 미실행 장부)
         if mode == "base":
             ledger = step(ledger, picks, prices, today, fx=fx, notes=notes, etf=etf, park="voo")
         elif mode == "timing":

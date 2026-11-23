@@ -1540,3 +1540,16 @@ def test_paper_voo_only_parking_for_base_and_timing_has_no_tbill_reserve():
     assert "SGOV" not in a["positions"] and a["positions"]["VOO"]["park_qty"] > 0   # VOO 바닥선만, 비상금은 버핏 계좌만
     eq = P.equity(a, prices, fx)
     assert P.cash_usd(a, fx) == pytest.approx(eq * P.PARK_RESERVE, rel=5e-3)
+
+
+def test_paper_bench_rebases_once_on_first_trading_day_only_when_no_trades():
+    P, fx, prices, led = _cost_probe()
+    p0 = led["bench_start_price"]
+    moved = dict(prices, VOO=prices["VOO"] * 1.04)   # 개장 전 종가로 시작했는데 첫 거래일에 4퍼센트 올랐다
+    assert P.rebase_bench(led, moved, "2026-11-23") is True
+    assert led["bench_start_price"] == moved["VOO"] and led["bench_start_price_created"] == p0 and led["history"] == []
+    assert led["bench_qty"] == pytest.approx(led["start_cash"] / (moved["VOO"] * (1 + P.COST)))
+    assert P.rebase_bench(led, dict(moved, VOO=moved["VOO"] * 1.1), "2026-11-24") is False   # 한 번만
+    led2 = P.step(P.new_ledger("2026-11-23", prices, fx), [], prices, "2026-11-23", "buffett", None, "", fx, park=True)
+    led2["last_step"] = "2026-11-23"
+    assert P.rebase_bench(led2, moved, "2026-11-24") is False   # 이미 거래한 장부는 안 건드린다
