@@ -1357,3 +1357,20 @@ def test_paper_morning_text_shows_korean_name_usd_and_krw_separately_without_inv
     assert "매수 엔비디아(NVDA) 1.5000주 @ $100.00" in t and "금액 $150.00" in t and "원화 약 201,450원 (거래일 환율 1,343.00)" in t
     assert "매도 C 2.0000주" in t and "원화 기록 없음" in t   # 한글명이 없으면 티커 그대로, 원화 기록이 없으면 없다고 쓴다(환산 안 함)
     assert paper.tlabel("ZZZZ") == "ZZZZ"
+
+
+def test_cashtest_passes_only_when_riskoff_switch_beats_voo_after_costs():
+    from moatradar import cashtest as C
+    voo = _syn_rows([0.0004] * 300 + [-0.004] * 80 + [0.0004] * 1200)   # 오르다가 크게 빠졌다가 다시 오름(SYNTHETIC)
+    cash = _syn_rows([0.0001] * 1580)                                      # 거의 안 변하는 현금성
+    res = C.simulate(voo, cash)
+    assert res["passed"] is True and res["cagr"] > res["bench_cagr"] and res["switches"] >= 1
+    calm = C.simulate(_syn_rows([0.0004] * 1580), cash)   # 한 번도 안 빠지면 갈아탈 일이 없어 VOO와 같다 -> 탈락(같으면 탈락)
+    assert calm["passed"] is False and calm["switches"] == 0
+
+
+def test_cashtest_short_history_never_passes_and_no_look_ahead():
+    from moatradar import cashtest as C
+    short = C.simulate(_syn_rows([0.0004] * 600), _syn_rows([0.0001] * 600))
+    assert short["passed"] is False and "부족" in short["reason"]
+    assert C.simulate(_syn_rows([0.001] * 100), _syn_rows([0.0001] * 100)) is None   # 200일 이력이 없으면 신호 자체가 없다

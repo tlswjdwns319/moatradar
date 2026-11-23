@@ -29,6 +29,12 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           cat hedge.log >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Cash asset test (EXPERIMENTAL)
+        run: |
+          python -m moatradar cashtest | tee cash.log
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat cash.log >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
       - name: Commit result
         run: |
           git config user.name "moatradar-bot"
