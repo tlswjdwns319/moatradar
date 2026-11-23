@@ -241,8 +241,35 @@ def cash_usd(ledger, fx=None):
     return ledger["cash"] + (ledger["cash_krw"] / f if f else 0.0)   # 판 돈(달러) + 원화 예수금을 지금 환율로 본 값
 
 
+def held_price(ledger, t, prices):
+    """보유 종목 평가가: 이번에 받은 시세, 없으면 장부에 남아 있는 마지막으로 실제 받은 시세(last_price). 둘 다 없으면 None.
+    가격이 없다고 0원으로 치지 않는다."""
+    if t in prices:
+        return prices[t], False
+    lp = ledger["positions"][t].get("last_price")
+    return (lp, True) if lp else (None, False)
+
+
+def unpriced(ledger, prices):
+    """이번 시세도 마지막 검증가도 없어서 평가할 수 없는 보유 종목."""
+    return sorted(t for t in ledger["positions"] if held_price(ledger, t, prices)[0] is None)
+
+
+def stamp_prices(ledger, prices, today):
+    """이번에 실제로 받은 보유 종목 시세를 장부에 남긴다(다음에 시세를 못 받아도 가짜 0원이 되지 않게)."""
+    for t, p in ledger["positions"].items():
+        if t in prices:
+            p["last_price"], p["last_price_date"] = prices[t], today
+
+
 def equity(ledger, prices, fx=None):
-    return cash_usd(ledger, fx) + sum(p["qty"] * prices[t] for t, p in ledger["positions"].items() if t in prices)
+    """총자산. 평가할 수 없는 보유 종목은 합계에서 빠지니, 쓰기 전에 unpriced()가 비었는지 확인해야 한다."""
+    tot = cash_usd(ledger, fx)
+    for t, p in ledger["positions"].items():
+        px = held_price(ledger, t, prices)[0]
+        if px is not None:
+            tot += p["qty"] * px
+    return tot
 
 
 def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=None, etf=None, max_new=None, notes=None, park=False):
@@ -376,12 +403,17 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
 def summary(ledger, prices, today, fx_now=None):
     fxe = fx_now or ledger.get("last_fx")
     pos = []
+    stale, missing = [], unpriced(ledger, prices)
     for t, p in sorted(ledger["positions"].items()):
-        if t not in prices:
-            continue
-        val = p["qty"] * prices[t]
+        px, is_stale = held_price(ledger, t, prices)
+        if px is None:
+            continue   # 평가가가 전혀 없으면 목록에서 빼되 아래 valuation_complete=False와 unpriced로 드러낸다
+        if is_stale:
+            stale.append(t)
+        val = p["qty"] * px
         cost = p["qty"] * p["avg_cost"]
-        pos.append({"ticker": t, "qty": p["qty"], "avg_cost": p["avg_cost"], "price": prices[t], "value": val,
+        pos.append({"ticker": t, "qty": p["qty"], "avg_cost": p["avg_cost"], "price": px, "value": val,
+                    **({"stale": True, "price_date": p.get("last_price_date")} if is_stale else {}),
                     "pnl_usd": val - cost, "pnl_pct": val / cost - 1 if cost else None,
                     "tranches": f"{ledger['plans'].get(t, {}).get('done', 0)}회",
                     "fill_pct": cost / (equity(ledger, prices, fxe) / N_MAX)})
@@ -393,7 +425,8 @@ def summary(ledger, prices, today, fx_now=None):
     bench_eq = bench_value(ledger, prices)
     closed = ledger["closed"]
     wins = [c for c in closed if c.get("pnl_krw", c["pnl_usd"]) > 0]
-    out = {"date": today, "start_cash": ledger["start_cash"], "cash": cash_usd(ledger, fxe), "equity": eq,
+    out = {"date": today, "valuation_complete": not missing, "unpriced": missing, "stale_prices": stale,
+            "start_cash": ledger["start_cash"], "cash": cash_usd(ledger, fxe), "equity": eq,
             "pnl_usd": eq - ledger["start_cash"], "return_pct": eq / ledger["start_cash"] - 1,
             "bench": BENCH, "bench_equity": bench_eq, "bench_return_pct": bench_eq / ledger["start_cash"] - 1,
             "excess_pct": eq / ledger["start_cash"] - bench_eq / ledger["start_cash"],
@@ -564,10 +597,12 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
         return f"모의투자 {label}: 환율을 못 받아 새 장부 생성을 보류했다(다음 실행에서 다시 시도)"
     if divs:
         apply_dividends(ledger, divs, fx)
+    stamp_prices(ledger, prices, today)
+    missing = unpriced(ledger, prices)   # 시세도 마지막 검증가도 없는 보유 종목이 있으면 총자산을 못 구하니 매매와 기록을 멈춘다
     n0 = len(ledger["trades"])
     # 매매는 미국 장중(한국 밤)에 하루 한 번. 휴장일(오늘 봉 없음)이면 안 한다
     can_fx = fx is not None or ledger.get("start_krw") is None   # 원화 장부는 환율이 있어야 거래한다(그날 환율로 원가를 잡기 때문)
-    if market_open_today and can_fx and TRADE_FROM_UTC <= now.hour < TRADE_TO_UTC and ledger.get("last_step") != today:
+    if market_open_today and can_fx and not missing and TRADE_FROM_UTC <= now.hour < TRADE_TO_UTC and ledger.get("last_step") != today:
         if mode == "base":
             ledger = step(ledger, picks, prices, today, fx=fx, notes=notes)
         elif mode == "timing":
@@ -581,17 +616,21 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
     eqv, bv = equity(ledger, prices, fx), bench_value(ledger, prices)
     s = summary(ledger, prices, today, fx if ledger.get("start_krw") else None)
     k = (s["equity_krw"], s["bench_equity_krw"]) if "equity_krw" in s else (None, None)   # 그래프도 같은 총자산(원화+달러+주식) 기준
-    ledger["history"] = add_history(ledger.get("history", []), now_iso, eqv, bv, *k)
-    s["history"] = ledger["history"]
+    if not missing:   # 불완전한 평가는 성과 기록, 알림, 고정 메시지에 남기지 않는다(가짜 낙폭 방지)
+        ledger["history"] = add_history(ledger.get("history", []), now_iso, eqv, bv, *k)
+    s["history"] = ledger.get("history", [])
     s["updated"], s["fx_krw"], s["fx_ref_time"], s["account"] = now_iso, fx, fx_ref, label
-    ledger.setdefault("report_extra", []).extend(alert_texts(ledger, [], s))
-    if pin and os.environ.get("MOATRADAR_TG_TOKEN") and os.environ.get("MOATRADAR_TG_CHAT_ID"):
+    if missing:
+        print(f"[paper] {label}: 시세 없는 보유 종목 {missing}, 평가 불완전이라 매매/기록/알림을 건너뜀")
+    else:
+        ledger.setdefault("report_extra", []).extend(alert_texts(ledger, [], s))
+    if not missing and pin and os.environ.get("MOATRADAR_TG_TOKEN") and os.environ.get("MOATRADAR_TG_CHAT_ID"):
         try:
             from . import notify
             ledger["pin_id"] = notify.upsert_pinned(pin_text(s, site, label), ledger.get("pin_id"), site)
         except Exception as ex:
             print(f"[paper] 고정 메시지 실패 {type(ex).__name__}: {ex}")
-    if now.hour >= TRADE_TO_UTC and ledger.get("reported") != today:   # 아침 보고는 하루 한 번
+    if not missing and now.hour >= TRADE_TO_UTC and ledger.get("reported") != today:   # 아침 보고는 하루 한 번
         try:
             from . import notify
             notify.send(morning_text(label, today, s, ledger["report_queue"], ledger["report_extra"]))
