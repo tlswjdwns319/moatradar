@@ -714,7 +714,14 @@ def morning_text(label, today, s, queue, extras, comment=None):
                 lines.append(f"매수 {tlabel(t['ticker'])} {t['qty']:.4f}주 @ ${t['price']:,.2f}")
                 lines.append(f"금액 ${amt:,.2f}")
                 lines.append(kline)
-                if tgt:
+                rs = str(t.get("reason", ""))
+                if s.get("equity") and rs.startswith("비상금"):   # 비상금은 총자산의 DRY_POWDER가 목표(종목 목표 5%와 다르다)
+                    f = amt / (s["equity"] * DRY_POWDER)
+                    lines.append(f"비상금 채움 {_bar(f, '\U0001F7E8', '\U0001F7E8')} {f * 100:.0f}% (총자산 {DRY_POWDER * 100:.0f}%까지)")
+                elif s.get("equity") and rs.startswith("현금 파킹"):   # 파킹은 하루 한도(총자산의 PARK_DAILY)가 기준
+                    f = amt / (s["equity"] * PARK_DAILY)
+                    lines.append(f"오늘 파킹 한도 {_bar(f, '\U0001F7E8', '\U0001F7E8')} {f * 100:.0f}% (하루 {PARK_DAILY * 100:.0f}%씩)")
+                elif tgt:
                     lines.append(f"목표 채움 {_bar(amt / tgt, '\U0001F7E8', '\U0001F7E8')} {amt / tgt * 100:.0f}%")
                 lines.append(f"  왜: {t['reason']}")
             else:

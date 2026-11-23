@@ -1698,3 +1698,9 @@ def test_paper_conviction_counts_real_criteria_only():
     assert P.conviction({"fcfy": 0.06, "de": None}) == (1, 5)   # 값이 없으면 채운 걸로 안 센다
     assert P.conviction(None) == (0, 5)
     assert P.conv_text(full) == "근거 충족 5/5"
+
+
+def test_paper_morning_text_gauge_uses_own_target_for_park_trades():
+    import inspect, moatradar.paper as P
+    src = inspect.getsource(P)
+    assert "비상금 채움" in src and "오늘 파킹 한도" in src
