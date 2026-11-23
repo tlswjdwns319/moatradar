@@ -127,7 +127,8 @@ KEEP_INTRADAY_DAYS = 7
 
 def add_history(hist, now_iso, eq, bench_eq):
     """시각(ts)별 점을 쌓는다. 7일 지난 날은 그날 마지막 점 하나만 남긴다."""
-    hist = [h for h in hist if h.get("ts") != now_iso]
+    hist = [dict(h, ts=h.get("ts") or h["date"] + "T00:00Z") for h in hist]   # 예전 기록(ts 없음) 호환
+    hist = [h for h in hist if h["ts"] != now_iso]
     hist.append({"ts": now_iso, "date": now_iso[:10], "equity": eq, "bench_equity": bench_eq})
     cut = (date.fromisoformat(now_iso[:10]).toordinal() - KEEP_INTRADAY_DAYS)
     last_of = {}
