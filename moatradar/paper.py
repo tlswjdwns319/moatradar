@@ -29,6 +29,8 @@ MAX_NEW = 2           # 타이밍/버핏 계좌는 하루에 새로 사는 건 �
 ETFS = ("VOO", "QQQ", "SCHD", "BRK-B")   # 개별주 말고 담을 수 있는 것. 버크셔 자체 주식도 포함
 ETF_DIP = 0.10        # ETF는 최근 1년 고점보다 10% 이상 싸졌을 때만 첫 매수(미리 정한 규칙, 검증 안 됨)
 ETF_BARS = 252
+HEDGES = ("GLD", "SLV")   # 방어자산(금, 은). 배당이 없어서 가격만으로 평가가 맞는 것만 넣는다. 배당/이자가 나오는 채권, 현금성은 배당 장부 반영 뒤에 넣는다
+HEDGE_CAP = 0.15        # 방어자산 합계는 원가 기준 총자산의 15%까지(미리 정한 값, 검증 안 됨)
 SAME_CO = {"GOOGL": "GOOG", "BRK-A": "BRK-B"}   # 같은 회사 다른 주식 클래스는 한 종목으로 센다
 
 
@@ -63,6 +65,13 @@ def etf_ok(closes):
     if r5 <= CRASH5:
         return False, f"대기: 5일 급락 ({r5 * 100:+.1f}%)"
     return True, f"ETF 눌림 (1년 고점 대비 {dd * 100:+.1f}%)"
+
+
+def hedge_ok(closes):
+    """방어자산(금, 은) 매수 규칙(미리 정한 규칙, 결과 보고 고치지 않는다): 타이밍 규칙과 같은 추세 기준을 그대로 쓴다.
+    200일선 위, 50일선 대비 과열 아님, 5거래일 급락 아님. 새 임계값을 만들지 않는다. 반환 (통과 여부, 사유)."""
+    ok, why = timing_ok(closes)
+    return ok, ("방어자산 추세 통과" if ok else why)
 
 
 def bench_qty(ledger):
@@ -184,6 +193,13 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
                 continue
             spend = min(max(target * FIRST_FRAC, remaining * ADD_FRAC), remaining)
         spend = min(spend, cash_usd(ledger, fx))
+        if t in HEDGES:   # 방어자산은 합계 한도(원가 기준)를 넘기지 않는다
+            used = sum(q["qty"] * q["avg_cost"] for k, q in ledger["positions"].items() if k in HEDGES)
+            room = eq * HEDGE_CAP - used
+            if room < 1:
+                waiting[t] = f"대기: 방어자산 한도 (총자산의 {HEDGE_CAP * 100:.0f}%)"
+                continue
+            spend = min(spend, room)
         if spend < 1:
             continue
         px = px_now * (1 + COST)
@@ -469,7 +485,7 @@ def main(data_dir, today=None):
         if lp.exists():
             held |= set(json.loads(lp.read_text(encoding="utf-8")).get("positions", {}).keys())
     prices, closes, bench_date = {}, {}, None
-    for t in set(picks) | set(bpicks) | set(ETFS) | held | {BENCH}:
+    for t in set(picks) | set(bpicks) | set(ETFS) | set(HEDGES) | held | {BENCH}:
         try:
             rows, _ = screen.fetch(t)
             prices[t] = rows[-1][2]
@@ -482,6 +498,7 @@ def main(data_dir, today=None):
         raise RuntimeError("VOO 가격을 못 받음")
     timing = {t: timing_ok(closes[t]) for t in closes if t != BENCH}
     etf = {t: etf_ok(closes[t]) for t in ETFS if t in closes}
+    etf.update({t: hedge_ok(closes[t]) for t in HEDGES if t in closes})   # 방어자산은 추세 규칙, 매매 방식은 ETF와 같다
     fx, fx_ref = fx_krw()
     site = os.environ.get("MOATRADAR_SITE_URL", "").strip() or None
     open_today = bench_date == today
