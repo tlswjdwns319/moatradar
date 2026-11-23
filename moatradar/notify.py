@@ -4,6 +4,7 @@ import os
 import urllib.request
 
 from . import ai
+from .names import ko_name
 from datetime import datetime, timedelta, timezone
 
 KST = timezone(timedelta(hours=9))
@@ -41,9 +42,12 @@ def bar(pct, up_mark="\U0001F7E9", down_mark="\U0001F7E5", empty="\u2B1C", width
     return (up_mark if pct >= 0 else down_mark) * n + empty * (width - n)
 
 
+_ACT = {"NEW": "신규 편입", "EXITED": "전량 정리", "INCREASED": "비중 증가", "DECREASED": "비중 감소", "INCREASE": "비중 증가", "DECREASE": "비중 감소"}
+
+
 def _label(e, mine):
     same = [x for x in mine if x["name"] == e["name"] and x["action"] != "UNCHANGED"]
-    return e["name"] + (f" (코드 끝 {e['cusip'][-3:]})" if len(same) > 1 else "")
+    return ko_name(e["name"]) + (f" (코드 끝 {e['cusip'][-3:]})" if len(same) > 1 else "")
 
 
 def _verdict(e):
@@ -102,7 +106,7 @@ def format_new_filing(rec, events, now=None):
                 lines.append("\U0001F7E1 판단: 직접 검토 (13F 큰 변화 + 검증 통과, 가치 필터는 아직 없음)")
             else:
                 lines.append("\U0001F7E0 판단: 관망 (변화 크기 작음, 가치 필터는 아직 없음)")
-            note = rank < 3 and ai.comment(f"{e['name']} {e['action']} {e['pct_change'] * 100:+.1f}% "
+            note = rank < 3 and ai.comment(f"{ko_name(e['name'])} {_ACT.get(e['action'], '변화')} {e['pct_change'] * 100:+.1f}% "
                               f"{e['shares_before']:,}주에서 {e['shares_after']:,}주로 변함 (기준분기 {rec['period']})")
             if note:
                 lines.append(f"\U0001F4AC {note}")
