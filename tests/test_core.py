@@ -7,6 +7,14 @@ from moatradar.notify import KST
 import pytest
 
 from moatradar import edgar
+from moatradar import paper as _paper
+
+_REAL_DROP_SELL = _paper.DROP_SELL   # 실제 운영 값(거래일 수). 기존 매도 로직 테스트는 짧게 줄여서 돌린다
+
+
+@pytest.fixture(autouse=True)
+def _short_drop_sell(monkeypatch):
+    monkeypatch.setattr(_paper, "DROP_SELL", 2)
 from moatradar.collect import collect, parse_filing
 from moatradar.holdings import (
     HoldingsError, aggregate, build_events, diff_holdings, pos_key, visible_holdings,
@@ -302,6 +310,33 @@ def test_gauge_shape():
     assert gauge(5.0) == "[-----#####]"  # 100퍼센트 넘으면 가득 찬 채로 고정
 
 
+@pytest.fixture(autouse=True)
+def _reset_ai_dead_flag():
+    from moatradar import ai
+    ai._state["dead"] = False   # AI 전부 실패 차단 상태가 테스트끼리 새지 않게
+    yield
+    ai._state["dead"] = False
+
+
+def test_ai_stops_calling_after_all_models_fail_in_one_run(monkeypatch):
+    """비용 보호: 모든 모델이 실패하면 같은 실행의 남은 해설 호출은 네트워크를 안 탄다."""
+    from moatradar import ai
+    import urllib.error
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    monkeypatch.setattr(ai.time, "sleep", lambda s: None)
+    ai._state["order"] = ["gemini-flash-latest"]
+    calls = []
+
+    def boom(req, timeout=0):
+        calls.append(1)
+        raise urllib.error.HTTPError("u", 503, "x", {}, None)
+    assert ai.comment("누코 비중 줄임 14.9퍼센트", opener=boom) is None
+    n = len(calls)
+    assert n >= 1 and ai._state["dead"] is True
+    assert ai.comment("엔비디아 매수", opener=boom) is None and len(calls) == n   # 두 번째는 호출 0번
+    ai._state["order"] = None
+
+
 def test_ai_rejects_invented_numbers(monkeypatch):
     from moatradar import ai
     monkeypatch.setenv("GEMINI_API_KEY", "x")
@@ -447,9 +482,9 @@ def test_ai_rejects_english_leak_truncation_and_thought_parts(monkeypatch):
     cut = {"candidates": [{"finishReason": "MAX_TOKENS", "content": {"parts": [{"text": good}]}}]}
     thought = {"candidates": [{"content": {"parts": [{"text": "thinking in english here", "thought": True}, {"text": good}]}}]}
     assert ai.comment("ALPHA NEW", op(leak)) is None
-    ai._state["order"] = ["m1"]
+    ai._state["order"], ai._state["dead"] = ["m1"], False   # 실패 차단 상태는 케이스마다 되돌린다
     assert ai.comment("ALPHA NEW", op(cut)) is None
-    ai._state["order"] = ["m1"]
+    ai._state["order"], ai._state["dead"] = ["m1"], False
     assert ai.comment("ALPHA NEW", op(thought)) == good
     ai._state["order"] = None
 
@@ -1374,3 +1409,21 @@ def test_cashtest_short_history_never_passes_and_no_look_ahead():
     short = C.simulate(_syn_rows([0.0004] * 600), _syn_rows([0.0001] * 600))
     assert short["passed"] is False and "부족" in short["reason"]
     assert C.simulate(_syn_rows([0.001] * 100), _syn_rows([0.0001] * 100)) is None   # 200일 이력이 없으면 신호 자체가 없다
+
+
+def test_paper_long_hold_does_not_sell_on_short_drop_and_sells_after_a_quarter(monkeypatch):
+    """장기 보유가 기본: 선정에서 빠져도 한 분기(60거래일) 이어지기 전에는 안 팔고, 다시 선정되면 카운트가 0으로 돌아간다."""
+    from datetime import date, timedelta
+    P, fx, prices, led = _cost_probe()
+    monkeypatch.setattr(P, "DROP_SELL", _REAL_DROP_SELL)
+    assert P.DROP_SELL == 60
+    led = P.step(led, ["AAA"], prices, "2026-11-23", "buffett", None, "", fx)
+    d0 = date(2026, 11, 24)
+    for i in range(59):   # 59거래일 빠져 있어도 안 판다
+        led = P.step(led, [], prices, (d0 + timedelta(days=i)).isoformat(), "buffett", None, "", fx)
+    assert "AAA" in led["positions"] and led["closed"] == []
+    led = P.step(led, ["AAA"], prices, "2027-02-01", "buffett", None, "", fx)   # 다시 선정되면 카운트 리셋
+    assert led["dropped"]["AAA"] == 0
+    for i in range(60):   # 60거래일 연속이면 판다
+        led = P.step(led, [], prices, (date(2027, 2, 2) + timedelta(days=i)).isoformat(), "buffett", None, "", fx)
+    assert "AAA" not in led["positions"] and "60거래일 연속 탈락" in led["trades"][-1]["reason"]
