@@ -630,3 +630,28 @@ def test_screen_hold_return_and_rebalance_dates():
 def test_screen_stats_needs_min_periods():
     from moatradar import screen
     assert screen.stats([0.01] * 3)["mean"] is None
+
+
+def test_screen_scorecard_missing_value_fails_and_blocks_compound():
+    from moatradar import screen
+    ok = {"roic": 0.2, "roic5min": 0.15, "fcf5min": 1.0, "de": 0.5, "revcagr3": 0.05, "opm_chg3": 0.0, "fcfy": 0.06}
+    assert screen._scorecard_ok(ok)
+    assert not screen._scorecard_ok({**ok, "revcagr3": None})
+    assert not screen._scorecard_ok({**ok, "revcagr3": -0.01})
+    assert not screen._scorecard_ok({**ok, "roic5min": 0.09})
+    name = "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20"
+    ps = [{"date": f"2020-0{m}-01", "bench": 0.1, "universe": 0.0, "rules": {name: {"ret": 0.2}}} for m in (1, 2)]
+    (d, x), = screen.blocks(ps, name, "bench", 2)
+    assert abs(x - (1.2 * 1.2 - 1.1 * 1.1)) < 1e-9
+
+
+def test_screen_history_uses_only_filed_data():
+    from moatradar import screen
+    def row(end, filed, v):
+        return {"end": end, "filed": filed, "val": v}
+    ann = {"rev": [row("2017-12-31", "2018-02-01", 100), row("2020-12-31", "2021-02-01", 133.1)],
+           "op": [row("2017-12-31", "2018-02-01", 10), row("2020-12-31", "2021-02-01", 20)]}
+    h = screen.history(ann, "2021-04-01")
+    assert abs(h["revcagr3"] - 0.1) < 1e-9
+    assert abs(h["opm_chg3"] - (20 / 133.1 - 10 / 100)) < 1e-9
+    assert screen.history(ann, "2021-01-01")["revcagr3"] is None  # 2021-02 공시는 아직 모름
