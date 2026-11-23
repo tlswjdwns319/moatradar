@@ -468,3 +468,67 @@ def test_fallback_comment_always_present_and_numberless():
         for r in range(3):
             t = fallback_comment(_ev("LENNAR CORP", act, 10, 20, pct), r)
             assert "레나" in t and not any(ch.isdigit() for ch in t)
+
+
+# ---------- 백테스트(SYNTHETIC 데이터) ----------
+
+def _series(start_day=1, n=300, p0=100.0, step=1.0):
+    from datetime import date, timedelta
+    d, out, i = date(2026, 1, start_day), [], 0
+    while len(out) < n:
+        if d.weekday() < 5:
+            out.append((d.isoformat(), p0 + step * len(out)))
+        d += timedelta(days=1)
+    return out
+
+
+def test_backtest_entry_is_strictly_after_acceptance_day():
+    from moatradar.backtest import entry_index, et_date
+    dates = [d for d, _ in _series()]
+    # 2026-01-08(목) 21:00Z 접수 -> 접수일 포함 금지, 다음 거래일(01-09)부터
+    i = entry_index(dates, "2026-01-08T21:00:04Z")
+    assert dates[i] == "2026-01-09"
+    # 금요일 저녁 접수면 월요일 진입
+    i = entry_index(dates, "2026-01-09T21:00:04Z")
+    assert dates[i] == "2026-01-12"
+    # UTC 새벽 접수는 미국 전날 저녁이라 전날로 본다
+    assert et_date("2026-01-09T01:30:00Z").isoformat() == "2026-01-08"
+
+
+def test_backtest_forward_return_and_not_yet():
+    from moatradar.backtest import forward_return
+    s = _series(n=40)
+    st, r, entry = forward_return(s, "2026-01-08T21:00:04Z", 21)
+    assert st == "OK" and entry == "2026-01-09"
+    i = [d for d, _ in s].index(entry)
+    assert abs(r - (s[i + 21][1] / s[i][1] - 1)) < 1e-12
+    st, r, _ = forward_return(s, "2026-01-08T21:00:04Z", 126)
+    assert st == "NOT_YET" and r is None  # 아직 안 지난 구간은 추정하지 않음
+
+
+def test_backtest_run_counts_skips_and_excess():
+    from moatradar.backtest import run_backtest, summarize
+    ev = lambda cusip, act, flags="": {"observable_at": "2026-01-08T21:00:04Z", "cusip": cusip, "name": "X", "action": act, "flags": flags, "put_call": ""}
+    events = [ev("A", "INCREASED"), ev("B", "INCREASED"), ev("C", "DECREASED", "SPLIT_SUSPECT"), ev("D", "NEW")]
+    tickers = {"A": "AAA", "B": None, "D": "DDD"}
+    prices = {"SPY": _series(step=0.5), "AAA": _series(step=1.0)}  # DDD 가격 없음
+    rows, skipped = run_backtest(events, tickers, prices)
+    assert skipped["NO_TICKER"] == 1 and skipped["FLAGGED"] == 1 and skipped["NO_PRICE"] == 1
+    assert {r["horizon"] for r in rows} == {21, 63, 126}
+    assert all(abs(r["excess"] - (r["ret"] - r["bench"])) < 1e-12 for r in rows)
+    assert summarize(rows)[0]["n"] == 1
+
+
+def test_backtest_fails_closed_without_benchmark():
+    import pytest
+    from moatradar.backtest import run_backtest, BacktestError
+    with pytest.raises(BacktestError):
+        run_backtest([], {}, {})
+
+
+def test_backtest_parse_yahoo_skips_null_adjclose():
+    from moatradar.backtest import parse_yahoo
+    payload = {"chart": {"result": [{"meta": {"gmtoffset": -18000}, "timestamp": [1767969000, 1768055400, 1768141800],
+               "indicators": {"adjclose": [{"adjclose": [10.0, None, 12.0]}]}}]}}
+    out = parse_yahoo(payload)
+    assert len(out) == 2 and out[0][1] == 10.0
