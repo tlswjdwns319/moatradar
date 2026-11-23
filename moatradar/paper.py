@@ -8,7 +8,8 @@ import os
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-START_CASH = 100_000.0
+START_KRW = 10_000_000   # 가상 시드는 1,000만원. 원화 그대로 들고 있다가 사고팔 때만 그날 환율로 바꾼다
+START_CASH = 10_000.0     # 환율을 못 쓰는 테스트용 달러 시드
 N_MAX = 20            # 목표 비중 = 총자산 / N_MAX (5%)
 FIRST_FRAC = 1 / 3    # 첫 매수는 목표 금액의 3분의 1
 GAP_DAYS = 14         # 추가매수 최소 간격
@@ -20,25 +21,66 @@ MAX_BUYS = 6          # 한 종목 최대 매수 횟수(안전장치)
 DROP_SELL = 2         # 연속으로 선정에서 빠지면 매도
 COST = 0.001          # 슬리피지 + 수수료 한쪽
 BENCH = "VOO"
+TRADE_FROM_UTC, TRADE_TO_UTC = 15, 21   # 미국 장중에만 매매(15시 UTC = 한국 0시). 보고는 21시 UTC 이후 아침 실행
+MIN_BARS = 201        # 200일선을 계산할 최소 일봉 수
+EXTENDED = 0.15       # 50일선보다 15% 넘게 위면 과열로 보고 대기
+CRASH5 = -0.07        # 최근 5거래일 -7% 이하면 급락 중으로 보고 대기
 
 
-def new_ledger(today, prices):
-    q = START_CASH * (1 - COST) / prices[BENCH]
-    return {"start_cash": START_CASH, "cash": START_CASH, "started": today, "trades": [], "closed": [],
-            "positions": {}, "plans": {}, "dropped": {}, "bench_qty": q, "bench_start_price": prices[BENCH]}
+def timing_ok(closes):
+    """타이밍 규칙 3개를 전부 통과해야 매수(미리 정한 규칙, 결과 보고 고치지 않는다).
+    1) 종가가 200일 평균 이상(추세 위), 2) 50일 평균 대비 과열 아님, 3) 최근 5거래일 급락 아님.
+    반환 (통과 여부, 사유). 일봉이 모자라면 대기."""
+    if len(closes) < MIN_BARS:
+        return False, "대기: 시세 이력 부족"
+    last = closes[-1]
+    ma200 = sum(closes[-200:]) / 200
+    ma50 = sum(closes[-50:]) / 50
+    r5 = last / closes[-6] - 1
+    if last < ma200:
+        return False, f"대기: 200일선 아래 ({(last / ma200 - 1) * 100:+.1f}%)"
+    if last > ma50 * (1 + EXTENDED):
+        return False, f"대기: 과열 (50일선 대비 {(last / ma50 - 1) * 100:+.1f}%)"
+    if r5 <= CRASH5:
+        return False, f"대기: 5일 급락 ({r5 * 100:+.1f}%)"
+    return True, "타이밍 통과"
+
+
+def new_ledger(today, prices, fx=None):
+    """fx가 있으면 시드는 1,000만원을 원화 예수금(cash_krw)으로 그대로 둔다. 환전은 매수/매도하는 날 그날 환율로만 한다.
+    VOO 비교용만 시작일에 한 번 샀다고 치고 시작일 환율을 쓴다. fx가 없으면(테스트) 달러 시드."""
+    cash = START_KRW / fx if fx else START_CASH
+    q = cash * (1 - COST) / prices[BENCH]
+    return {"start_cash": cash, "start_krw": START_KRW if fx else None, "start_fx": fx, "cash": 0.0 if fx else cash,
+            "cash_krw": float(START_KRW) if fx else None, "last_fx": fx, "started": today,
+            "trades": [], "closed": [], "positions": {}, "plans": {}, "dropped": {}, "bench_qty": q,
+            "bench_start_price": prices[BENCH]}
 
 
 def _days(a, b):
     return (date.fromisoformat(b) - date.fromisoformat(a)).days
 
 
-def equity(ledger, prices):
-    return ledger["cash"] + sum(p["qty"] * prices[t] for t, p in ledger["positions"].items() if t in prices)
+def cash_usd(ledger, fx=None):
+    """달러로 본 예수금. 원화 장부는 원화 예수금을 지금 환율로 본 값(환율을 모르면 마지막으로 실제 받은 환율)."""
+    if ledger.get("cash_krw") is None:
+        return ledger["cash"]
+    f = fx or ledger.get("last_fx")
+    return ledger["cash"] + (ledger["cash_krw"] / f if f else 0.0)   # 판 돈(달러) + 원화 예수금을 지금 환율로 본 값
 
 
-def step(ledger, picks, prices, today, strategy="S2"):
+def equity(ledger, prices, fx=None):
+    return cash_usd(ledger, fx) + sum(p["qty"] * prices[t] for t, p in ledger["positions"].items() if t in prices)
+
+
+def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=None):
     """하루치 판단. prices에 없는 종목은 건드리지 않는다(가격을 모르면 사지도 팔지도 않는다)."""
     picks = [t for t in picks if t in prices]
+    krw_mode = ledger.get("cash_krw") is not None
+    if krw_mode and not fx:
+        return ledger   # 환율을 모르면 환전을 못 하니 매매 안 한다
+    if fx:
+        ledger["last_fx"] = fx
     for t in list(ledger["positions"]):
         if t not in prices:
             continue
@@ -50,17 +92,35 @@ def step(ledger, picks, prices, today, strategy="S2"):
             pos = ledger["positions"].pop(t)
             px = prices[t] * (1 - COST)
             proceeds = pos["qty"] * px
-            ledger["cash"] += proceeds
+            if krw_mode:
+                ledger["cash"] += proceeds   # 판 돈은 환전 안 하고 달러 예수금으로 둔다
+                cu = pos["qty"] * pos["avg_cost"]
+                ledger["cash_basis_krw"] = ledger.get("cash_basis_krw", 0.0) + (pos["cost_krw"] * proceeds / cu if pos.get("cost_krw") is not None and cu else proceeds * fx)   # 산 날 환율 기준 원화가치
+            else:
+                ledger["cash"] += proceeds
             pnl = proceeds - pos["qty"] * pos["avg_cost"]
+            krw = {}
+            if fx and pos.get("cost_krw") is not None:
+                bk = pos["cost_krw"] * proceeds / (pos["qty"] * pos["avg_cost"])   # 산 날 환율 기준이라 환율 손익은 안 잡힌다
+                krw = {"fx": fx, "krw": bk, "pnl_krw": bk - pos["cost_krw"]}
             ledger["closed"].append({"ticker": t, "pnl_usd": pnl, "pnl_pct": px / pos["avg_cost"] - 1,
-                                     "days": _days(pos["opened"], today), "closed": today})
+                                     "days": _days(pos["opened"], today), "closed": today,
+                                     **({"pnl_krw": krw["pnl_krw"]} if krw else {})})
             ledger["trades"].append({"date": today, "ticker": t, "side": "SELL", "qty": pos["qty"], "price": px,
-                                     "reason": f"선정 탈락 {DROP_SELL}회 연속", "strategy": strategy})
+                                     "reason": f"엔진 선정에서 {DROP_SELL}회 연속 탈락해서 매도", "strategy": strategy,
+                                     "pnl_usd": pnl, "pnl_pct": px / pos["avg_cost"] - 1, **krw})
             ledger["plans"].pop(t, None)
             ledger["dropped"].pop(t, None)
-    eq = equity(ledger, prices)
+    eq = equity(ledger, prices, fx)
     target = eq / N_MAX
+    waiting = ledger.setdefault("waiting", {})
     for t in picks:
+        if allow is not None:   # 타이밍 계좌: 확실한 타이밍일 때만 매수
+            ok, wmsg = allow.get(t, (False, "대기: 시세 이력 부족"))
+            if not ok:
+                waiting[t] = wmsg
+                continue
+            waiting.pop(t, None)
         plan = ledger["plans"].setdefault(t, {"done": 0, "last": None})
         pos = ledger["positions"].get(t)
         px_now = prices[t]
@@ -80,7 +140,7 @@ def step(ledger, picks, prices, today, strategy="S2"):
             else:
                 continue
             spend = min(max(target * FIRST_FRAC, remaining * ADD_FRAC), remaining)
-        spend = min(spend, ledger["cash"])
+        spend = min(spend, cash_usd(ledger, fx))
         if spend < 1:
             continue
         px = px_now * (1 + COST)
@@ -88,15 +148,31 @@ def step(ledger, picks, prices, today, strategy="S2"):
         pos = ledger["positions"].setdefault(t, {"qty": 0.0, "avg_cost": 0.0, "opened": today})
         pos["avg_cost"] = (pos["qty"] * pos["avg_cost"] + qty * px) / (pos["qty"] + qty)
         pos["qty"] += qty
-        ledger["cash"] -= spend
+        krw_cost = spend * fx if fx else 0.0
+        if krw_mode:
+            u = min(spend, ledger["cash"])   # 달러 예수금부터 쓰고, 모자라면 원화를 그날 환율로 환전
+            if u > 0:
+                b = ledger.get("cash_basis_krw", 0.0) * (u / ledger["cash"])
+                ledger["cash_basis_krw"] = ledger.get("cash_basis_krw", 0.0) - b
+                ledger["cash"] -= u
+            else:
+                b = 0.0
+            ledger["cash_krw"] -= (spend - u) * fx
+            krw_cost = b + (spend - u) * fx
+        else:
+            ledger["cash"] -= spend
+        if fx:
+            pos["cost_krw"] = pos.get("cost_krw", 0.0) + krw_cost
         plan["done"] += 1
         plan["last"] = today
         ledger["trades"].append({"date": today, "ticker": t, "side": "BUY", "qty": qty, "price": px,
-                                 "reason": f"{plan['done']}회차, {why}", "strategy": strategy})
+                                 "reason": f"{plan['done']}회차, {why}" + (f", {note}" if note else ""), "strategy": strategy,
+                                 **({"fx": fx, "krw": krw_cost} if fx else {})})
     return ledger
 
 
-def summary(ledger, prices, today):
+def summary(ledger, prices, today, fx_now=None):
+    fxe = fx_now or ledger.get("last_fx")
     pos = []
     for t, p in sorted(ledger["positions"].items()):
         if t not in prices:
@@ -106,19 +182,38 @@ def summary(ledger, prices, today):
         pos.append({"ticker": t, "qty": p["qty"], "avg_cost": p["avg_cost"], "price": prices[t], "value": val,
                     "pnl_usd": val - cost, "pnl_pct": val / cost - 1 if cost else None,
                     "tranches": f"{ledger['plans'].get(t, {}).get('done', 0)}회",
-                    "fill_pct": cost / (equity(ledger, prices) / N_MAX)})
-    eq = equity(ledger, prices)
+                    "fill_pct": cost / (equity(ledger, prices, fxe) / N_MAX)})
+        if fx_now and p.get("cost_krw") is not None and cost:   # 산 날 환율 기준: 원화 원가에 주가 등락률만 곱한다
+            vk = p["cost_krw"] * val / cost
+            pos[-1].update({"value_krw": vk, "cost_krw": p["cost_krw"], "pnl_krw": vk - p["cost_krw"],
+                            "pnl_pct_krw": vk / p["cost_krw"] - 1 if p["cost_krw"] else None})
+    eq = equity(ledger, prices, fxe)
     bench_eq = ledger["bench_qty"] * prices[BENCH]
     closed = ledger["closed"]
-    wins = [c for c in closed if c["pnl_usd"] > 0]
-    return {"date": today, "start_cash": ledger["start_cash"], "cash": ledger["cash"], "equity": eq,
+    wins = [c for c in closed if c.get("pnl_krw", c["pnl_usd"]) > 0]
+    out = {"date": today, "start_cash": ledger["start_cash"], "cash": cash_usd(ledger, fxe), "equity": eq,
             "pnl_usd": eq - ledger["start_cash"], "return_pct": eq / ledger["start_cash"] - 1,
             "bench": BENCH, "bench_equity": bench_eq, "bench_return_pct": bench_eq / ledger["start_cash"] - 1,
             "excess_pct": eq / ledger["start_cash"] - bench_eq / ledger["start_cash"],
             "positions": pos, "closed_trades": len(closed),
             "win_rate": (len(wins) / len(closed)) if closed else None,
             "realized_pnl_usd": sum(c["pnl_usd"] for c in closed),
-            "recent_trades": ledger["trades"][-20:], "history": ledger.get("history", [])}
+            "recent_trades": ledger["trades"][-20:], "history": ledger.get("history", []),
+            "waiting": [{"ticker": k, "reason": v} for k, v in sorted(ledger.get("waiting", {}).items())]}
+    sk = ledger.get("start_krw")
+    if fx_now and sk:   # 원화 기준: 시드는 1,000만원. 보유 주식은 지금 환율, 판 돈(달러 예수금)은 판 날 환율로 고정해서 센다
+        stocks_krw = sum(p.get("value_krw", p["value"] * fx_now) for p in pos)
+        bench_krw = bench_eq * (ledger.get("start_fx") or fx_now)   # VOO도 시작일 환율로 고정
+        usd_krw = ledger.get("cash_basis_krw", 0.0)
+        cash_k = ledger.get("cash_krw") or 0.0
+        tot = cash_k + usd_krw + stocks_krw
+        out.update({"start_krw": sk, "fx_now": fx_now, "equity_krw": tot, "cash_krw": cash_k + usd_krw,
+                    "cash_krw_only": ledger.get("cash_krw"), "cash_usd_only": ledger["cash"], "cash_usd_krw": usd_krw,
+                    "total_assets_krw": tot, "pnl_krw": tot - sk, "return_krw_pct": tot / sk - 1,
+                    "bench_equity_krw": bench_krw, "bench_return_krw_pct": bench_krw / sk - 1,
+                    "excess_krw_pct": (tot - bench_krw) / sk,
+                    "realized_pnl_krw": sum(c.get("pnl_krw", 0.0) for c in closed)})
+    return out
 
 
 MILESTONE_STEP = 0.05   # 수익률이 5% 단위 새 구간에 처음 들어가면 알림
@@ -131,10 +226,11 @@ def alert_texts(ledger, new_trades, s):
     for t in new_trades:
         side = "매수" if t["side"] == "BUY" else "매도"
         out.append(f"[모의투자 {side}] {t['ticker']} {t['qty']:.3f}주 @ ${t['price']:,.2f}\n사유: {t['reason']}\n(가상 거래, 진짜 주문 아님)")
-    step_no = int(s["return_pct"] // MILESTONE_STEP)
+    ret = s.get("return_krw_pct", s["return_pct"])
+    step_no = int(ret // MILESTONE_STEP)
     if step_no > ledger.get("milestone", 0):
         ledger["milestone"] = step_no
-        out.append(f"[모의투자 체급 상승] 누적 {s['return_pct'] * 100:+.2f}% (VOO {s['bench_return_pct'] * 100:+.2f}%), 총자산 ${s['equity']:,.0f}")
+        out.append(f"[모의투자 체급 상승] 누적 {ret * 100:+.2f}% (VOO {s.get('bench_return_krw_pct', s['bench_return_pct']) * 100:+.2f}%), 총자산 ${s['equity']:,.0f}")
     days = _days(ledger["started"], s["date"])
     done = ledger.setdefault("day_marks", [])
     for m in DAY_MARKS:
@@ -148,11 +244,14 @@ def alert_texts(ledger, new_trades, s):
 KEEP_INTRADAY_DAYS = 7
 
 
-def add_history(hist, now_iso, eq, bench_eq):
+def add_history(hist, now_iso, eq, bench_eq, eq_krw=None, bench_krw=None):
     """시각(ts)별 점을 쌓는다. 7일 지난 날은 그날 마지막 점 하나만 남긴다."""
     hist = [dict(h, ts=h.get("ts") or h["date"] + "T00:00Z") for h in hist]   # 예전 기록(ts 없음) 호환
     hist = [h for h in hist if h["ts"] != now_iso]
-    hist.append({"ts": now_iso, "date": now_iso[:10], "equity": eq, "bench_equity": bench_eq})
+    pt = {"ts": now_iso, "date": now_iso[:10], "equity": eq, "bench_equity": bench_eq}
+    if eq_krw is not None:
+        pt["equity_krw"], pt["bench_equity_krw"] = eq_krw, bench_krw
+    hist.append(pt)
     cut = (date.fromisoformat(now_iso[:10]).toordinal() - KEEP_INTRADAY_DAYS)
     last_of = {}
     for h in hist:
@@ -188,66 +287,132 @@ def fx_krw(opener=None, now=None):
         return None, None
 
 
-def pin_text(s, url=None):
-    arrow = "상승" if s["pnl_usd"] > 0 else "하락" if s["pnl_usd"] < 0 else "보합"
-    fx = s.get("fx_krw")
-    won = f"\n원화 약 {s['equity'] * fx:,.0f}원 (환율 {fx:,.2f})" if fx else ""
-    return (f"MoatRadar 모의투자 (가상, 진짜 주문 아님)\n총자산 ${s['equity']:,.2f} {arrow} {s['return_pct'] * 100:+.2f}%{won}\n"
-            f"손익 ${s['pnl_usd']:+,.2f}, VOO {s['bench_return_pct'] * 100:+.2f}%, 보유 {len(s['positions'])}종목\n"
-            f"갱신 {s.get('updated', s['date'])}")
+def pin_text(s, url=None, label=None):
+    k = s.get("equity_krw")
+    ret = s.get("return_krw_pct", s["return_pct"])
+    arrow = "상승" if ret > 0 else "하락" if ret < 0 else "보합"
+    head = f"MoatRadar 모의투자{' / ' + label + ' 계좌' if label else ''} (가상, 진짜 주문 아님)"
+    if k:
+        return (f"{head}\n총자산 {k:,.0f}원 {arrow} {ret * 100:+.2f}%\n손익 {s['pnl_krw']:+,.0f}원, VOO {s['bench_return_krw_pct'] * 100:+.2f}%, 보유 {len(s['positions'])}종목\n"
+                f"예수금 {s['cash_krw']:,.0f}원 (환율 {s['fx_now']:,.2f})\n갱신 {s.get('updated', s['date'])}")
+    return (f"{head}\n총자산 ${s['equity']:,.2f} {arrow} {s['return_pct'] * 100:+.2f}%\n"
+            f"손익 ${s['pnl_usd']:+,.2f}, VOO {s['bench_return_pct'] * 100:+.2f}%, 보유 {len(s['positions'])}종목\n갱신 {s.get('updated', s['date'])}")
+
+
+ACCOUNTS = [("기본", "ledger.json", "summary.json", False), ("타이밍", "ledger_timing.json", "summary_timing.json", True)]
+TIMING_NOTE = "엔진 S2 선정 + 타이밍 통과(200일선 위, 과열 아님, 5일 급락 아님)"
+
+
+def load_or_new(lp, prices, today, fx=None):
+    """장부를 읽는다. 시드 기준(1,000만원)이 다르면 옛 장부는 보관 파일로 옮기고 새로 시작한다. 환율이 없으면 새 장부는 만들지 않는다(None)."""
+    if lp.exists():
+        old = json.loads(lp.read_text(encoding="utf-8"))
+        if (old.get("start_krw") == START_KRW) if fx else abs(old.get("start_cash", 0) - START_CASH) < 1e-6:
+            return old
+        lp.with_name(f"{lp.stem}_archive_{today}.json").write_text(json.dumps(old, ensure_ascii=False, indent=1), encoding="utf-8")
+    if fx is None and not os.environ.get("PAPER_ALLOW_USD_SEED"):
+        return None
+    return new_ledger(today, prices, fx)
+
+
+def morning_text(label, today, s, queue, extras):
+    """아침 보고. 밤사이 거래마다 왜 샀고 왜 팔았는지, 금액, 예수금을 장부 숫자로만 쓴다. 원화는 거래한 날 환율로 계산된 값이다."""
+    k = s.get("equity_krw")
+    if k:
+        lines = [f"[모의투자 아침 보고 {today}] {label} 계좌 (가상, 진짜 주문 아님)",
+                 f"총자산 {k:,.0f}원 ({s['return_krw_pct'] * 100:+.2f}%), VOO {s['bench_return_krw_pct'] * 100:+.2f}%, 예수금 {s['cash_krw']:,.0f}원",
+                 f"(달러 ${s['equity']:,.2f}, 예수금 ${s['cash']:,.2f}, 오전 9시 기준 환율 {s['fx_now']:,.2f})"]
+    else:
+        lines = [f"[모의투자 아침 보고 {today}] {label} 계좌 (가상, 진짜 주문 아님)",
+                 f"총자산 ${s['equity']:,.2f} ({s['return_pct'] * 100:+.2f}%), VOO {s['bench_return_pct'] * 100:+.2f}%, 예수금 ${s['cash']:,.2f}"]
+    if queue:
+        lines.append(f"\n밤사이 거래 {len(queue)}건")
+        for t in queue:
+            amt = t["qty"] * t["price"]
+            won = f" (약 {t['krw']:,.0f}원, 환율 {t['fx']:,.2f})" if t.get("krw") else ""
+            if t["side"] == "BUY":
+                lines.append(f"매수 {t['ticker']} {t['qty']:.4f}주 @ ${t['price']:,.2f} = ${amt:,.2f}{won}\n  왜: {t['reason']}")
+            else:
+                pk = f", 원화 손익 {t['pnl_krw']:+,.0f}원" if t.get("pnl_krw") is not None else ""
+                lines.append(f"매도 {t['ticker']} {t['qty']:.4f}주 @ ${t['price']:,.2f} = ${amt:,.2f}{won}, 손익 ${t.get('pnl_usd', 0):+,.2f} ({t.get('pnl_pct', 0) * 100:+.1f}%){pk}\n  왜: {t['reason']}\n  예수금으로 들어온 돈 ${amt:,.2f}")
+    else:
+        lines.append("\n밤사이 거래 없음")
+    if s.get("waiting"):
+        lines.append("\n타이밍 대기 " + ", ".join(f"{w['ticker']}({w['reason'].replace('대기: ', '')})" for w in s["waiting"][:8]))
+    lines += extras
+    return "\n".join(lines)
+
+
+def _run_account(base, label, lname, sname, use_timing, picks, prices, timing, today, now, fx, fx_ref, site, pin, market_open_today):
+    lp = base / "paper" / lname
+    ledger = load_or_new(lp, prices, today, fx)
+    if ledger is None:
+        return f"모의투자 {label}: 환율을 못 받아 새 장부 생성을 보류했다(다음 실행에서 다시 시도)"
+    n0 = len(ledger["trades"])
+    # 매매는 미국 장중(한국 밤)에 하루 한 번. 휴장일(오늘 봉 없음)이면 안 한다
+    can_fx = fx is not None or ledger.get("start_krw") is None   # 원화 장부는 환율이 있어야 거래한다(그날 환율로 원가를 잡기 때문)
+    if market_open_today and can_fx and TRADE_FROM_UTC <= now.hour < TRADE_TO_UTC and ledger.get("last_step") != today:
+        ledger = step(ledger, picks, prices, today, allow=timing if use_timing else None, note=TIMING_NOTE if use_timing else "", fx=fx)
+        ledger["last_step"] = today
+    ledger.setdefault("report_queue", []).extend(ledger["trades"][n0:])
+    now_iso = now.strftime("%Y-%m-%dT%H:%MZ")
+    eqv, bv = equity(ledger, prices, fx), ledger["bench_qty"] * prices[BENCH]
+    s = summary(ledger, prices, today, fx if ledger.get("start_krw") else None)
+    k = (s["equity_krw"], s["bench_equity_krw"]) if "equity_krw" in s else (None, None)   # 그래프도 같은 총자산(원화+달러+주식) 기준
+    ledger["history"] = add_history(ledger.get("history", []), now_iso, eqv, bv, *k)
+    s["history"] = ledger["history"]
+    s["updated"], s["fx_krw"], s["fx_ref_time"], s["account"] = now_iso, fx, fx_ref, label
+    ledger.setdefault("report_extra", []).extend(alert_texts(ledger, [], s))
+    if pin and os.environ.get("MOATRADAR_TG_TOKEN") and os.environ.get("MOATRADAR_TG_CHAT_ID"):
+        try:
+            from . import notify
+            ledger["pin_id"] = notify.upsert_pinned(pin_text(s, site, label), ledger.get("pin_id"), site)
+        except Exception as ex:
+            print(f"[paper] 고정 메시지 실패 {type(ex).__name__}: {ex}")
+    if now.hour >= TRADE_TO_UTC and ledger.get("reported") != today:   # 아침 보고는 하루 한 번
+        try:
+            from . import notify
+            notify.send(morning_text(label, today, s, ledger["report_queue"], ledger["report_extra"]))
+            ledger["report_queue"], ledger["report_extra"], ledger["reported"] = [], [], today
+        except Exception as ex:
+            print(f"[paper] 아침 보고 전송 실패 {type(ex).__name__}: {ex}")
+    lp.parent.mkdir(parents=True, exist_ok=True)
+    lp.write_text(json.dumps(ledger, ensure_ascii=False, indent=1), encoding="utf-8")
+    (lp.parent / sname).write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
+    return (f"모의투자 {label} {today}: 총자산 ${s['equity']:,.0f} ({s['return_pct'] * 100:+.2f}%), {BENCH} {s['bench_return_pct'] * 100:+.2f}%, "
+            f"보유 {len(s['positions'])}종목, 대기 {len(s['waiting'])}종목, 청산 {s['closed_trades']}건")
 
 
 def main(data_dir, today=None):
-    """엔진 선정 종목(스크리너 결과의 최신 분기 S2)으로 하루치 모의투자를 돌린다."""
+    """엔진 선정 종목(스크리너 결과의 최신 분기 S2)으로 모의투자 두 계좌(기본, 타이밍)를 돌린다."""
     from . import screen
     base = Path(data_dir)
-    today = today or date.today().isoformat()
+    now = datetime.now(timezone.utc)
+    today = today or now.date().isoformat()
     scr = json.loads((base / "out" / "screen_sp500.json").read_text(encoding="utf-8"))
     last = scr["periods"][-1]
     name = next(n for n in last["rules"] if n.startswith("S2"))
     picks = last["rules"][name]["picks"]
-    ledger_path = base / "paper" / "ledger.json"
-    held = json.loads(ledger_path.read_text(encoding="utf-8"))["positions"].keys() if ledger_path.exists() else []
-    prices = {}
-    for t in set(picks) | set(held) | {BENCH}:
+    held = set()
+    for _, lname, _, _ in ACCOUNTS:
+        lp = base / "paper" / lname
+        if lp.exists():
+            held |= set(json.loads(lp.read_text(encoding="utf-8")).get("positions", {}).keys())
+    prices, closes, bench_date = {}, {}, None
+    for t in set(picks) | held | {BENCH}:
         try:
             rows, _ = screen.fetch(t)
             prices[t] = rows[-1][2]
+            closes[t] = [r[2] for r in rows]
+            if t == BENCH:
+                bench_date = rows[-1][0]
         except Exception as ex:
             print(f"[paper] {t} 가격 실패 {type(ex).__name__} (건드리지 않음)")
     if BENCH not in prices:
         raise RuntimeError("VOO 가격을 못 받음")
-    ledger = json.loads(ledger_path.read_text(encoding="utf-8")) if ledger_path.exists() else new_ledger(today, prices)
-    n0 = len(ledger["trades"])
-    now = datetime.now(timezone.utc)
-    # 매매 판단은 하루 한 번, 미국 장 마감 후(21시 UTC 이후)에만. 장중 실행은 시세만 반영한다
-    if ledger.get("last_step") != today and now.hour >= 21:
-        ledger = step(ledger, picks, prices, today)
-        ledger["last_step"] = today
-    new_trades = ledger["trades"][n0:]
-    now_iso = now.strftime("%Y-%m-%dT%H:%MZ")
-    ledger["history"] = add_history(ledger.get("history", []), now_iso, equity(ledger, prices), ledger["bench_qty"] * prices[BENCH])
-    ledger_path.parent.mkdir(parents=True, exist_ok=True)
-    ledger_path.write_text(json.dumps(ledger, ensure_ascii=False, indent=1), encoding="utf-8")
-    s = summary(ledger, prices, today)
-    s["updated"] = now_iso
-    s["fx_krw"], s["fx_ref_time"] = fx_krw()
+    timing = {t: timing_ok(closes[t]) for t in closes if t != BENCH}
+    fx, fx_ref = fx_krw()
     site = os.environ.get("MOATRADAR_SITE_URL", "").strip() or None
-    if os.environ.get("MOATRADAR_TG_TOKEN") and os.environ.get("MOATRADAR_TG_CHAT_ID"):
-        try:
-            from . import notify
-            ledger["pin_id"] = notify.upsert_pinned(pin_text(s, site), ledger.get("pin_id"), site)
-        except Exception as ex:
-            print(f"[paper] 고정 메시지 실패 {type(ex).__name__}: {ex}")
-    alerts = alert_texts(ledger, new_trades, s)
-    if alerts:
-        try:
-            from . import notify
-            for a in alerts:
-                notify.send(a)
-        except Exception as ex:
-            print(f"[paper] 알림 전송 실패 {type(ex).__name__}: {ex}")
-    ledger_path.write_text(json.dumps(ledger, ensure_ascii=False, indent=1), encoding="utf-8")
-    (ledger_path.parent / "summary.json").write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
-    return [f"모의투자 {today}: 총자산 ${s['equity']:,.0f} ({s['return_pct'] * 100:+.2f}%), {BENCH} {s['bench_return_pct'] * 100:+.2f}%, "
-            f"보유 {len(s['positions'])}종목, 청산 {s['closed_trades']}건"]
+    open_today = bench_date == today
+    return [_run_account(base, label, lname, sname, ut, picks, prices, timing, today, now, fx, fx_ref, site, ut, open_today)
+            for label, lname, sname, ut in ACCOUNTS]
