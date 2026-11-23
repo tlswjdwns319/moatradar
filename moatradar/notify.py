@@ -98,24 +98,24 @@ def format_new_filing(rec, events, now=None):
         for rank, e in enumerate(moves):
             icon = "\U0001F53A" if e["pct_change"] > 0 else "\U0001F53B"
             big = abs(e["pct_change"]) >= 0.5
+            lines.append("-" * 22)
             lines.append(f"{icon} {_label(e, mine)} {e['pct_change'] * 100:+.1f}%")
             lines.append(f"{bar(e['pct_change'])} {abs(e['pct_change']) * 100:.0f}%")
-            lines.append(f"{e['shares_before']:,}주 -> {e['shares_after']:,}주 | {_usd_m(e['value_usd_after'])}")
-            lines.append(f"변화 50% 이상 {'\u2705' if big else '\u274C'} | 데이터 검증 \u2705 통과")
-            if big:
-                lines.append("\U0001F7E1 판단: 직접 검토 (13F 큰 변화 + 검증 통과, 가치 필터는 아직 없음)")
-            else:
-                lines.append("\U0001F7E0 판단: 관망 (변화 크기 작음, 가치 필터는 아직 없음)")
+            lines.append(f"주식 {e['shares_before']:,} -> {e['shares_after']:,}")
+            lines.append(f"평가액 {_usd_m(e['value_usd_after'])}")
+            lines.append(f"{'\u2705' if big else '\u274C'} 변화 50% 이상   \u2705 데이터 검증")
+            lines.append("\U0001F7E1 판단: 직접 검토" if big else "\U0001F7E0 판단: 관망")
             note = rank < 3 and ai.comment(f"{ko_name(e['name'])} {_ACT.get(e['action'], '변화')} {e['pct_change'] * 100:+.1f}% "
                               f"{e['shares_before']:,}주에서 {e['shares_after']:,}주로 변함 (기준분기 {rec['period']})")
             if note:
                 lines.append(f"\U0001F4AC {note}")
-            lines.append("")
     flagged = len(mine) - len(clean)
     if flagged:
+        lines.append("")
         lines.append(f"\U0001F6A8 주의: 분할 또는 코드 변경 의심 {flagged}건은 신호에서 제외")
-    lines.append("")
-    lines.append("13F는 최대 45일 늦은 정보라 가치 판단 전 참고용. 주문은 직접.")
+    lines.append("-" * 22)
+    lines.append("판단은 변화 크기만 본 거고 가치 필터는 아직 없다.")
+    lines.append("13F는 최대 45일 늦은 정보라 참고용. 주문은 직접.")
     return "\n".join(lines)
 
 
