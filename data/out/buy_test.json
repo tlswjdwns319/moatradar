@@ -1,27 +1,27 @@
 {
- "generated": "2026-11-23T14:07Z",
+ "generated": "2026-11-23T14:50Z",
  "criteria": "눌림 때만 사는 규칙의 1년 뒤 평가액 중앙값이 바로 사는 것보다 높고, 이긴 비율이 50퍼센트 초과이고, 시작일 표본이 100개 이상일 때만 통과",
  "status": "EXPERIMENTAL",
  "results": {
   "VOO": {
    "passed": false,
    "samples": 171,
-   "median_buy_now": 1.1631275562443604,
-   "median_dip_rule": 1.0210790069469258,
+   "median_buy_now": 1.1631270490890206,
+   "median_dip_rule": 1.021079326245046,
    "dip_win_rate": 0.3567251461988304,
    "never_bought_rate": 0.38011695906432746,
    "start": "2011-09-09",
-   "end": "2026-11-20"
+   "end": "2026-11-23"
   },
   "QQQ": {
    "passed": false,
    "samples": 198,
-   "median_buy_now": 1.2161652367965128,
-   "median_dip_rule": 1.1578516715958398,
+   "median_buy_now": 1.216165294873813,
+   "median_dip_rule": 1.1578515706036259,
    "dip_win_rate": 0.41414141414141414,
    "never_bought_rate": 0.16666666666666666,
    "start": "2009-06-03",
-   "end": "2026-11-20"
+   "end": "2026-11-23"
   }
  }
 }
