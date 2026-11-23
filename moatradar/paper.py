@@ -801,6 +801,26 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
             f"보유 {len(s['positions'])}종목, 대기 {len(s['waiting'])}종목, 청산 {s['closed_trades']}건")
 
 
+CONV_CHECKS = (   # 근거 충족도: 실제 수치가 기준을 넘는 항목 수(기준 값은 내가 정했고 백테스트 전). 값이 없으면 못 채운 것으로 센다
+    ("FCF 수익률 5%+", lambda d: d.get("fcfy") is not None and d["fcfy"] >= 0.05),
+    ("부채비율 1배 이하", lambda d: d.get("de") is not None and d["de"] <= 1.0),
+    ("3년 매출 연평균 +5%+", lambda d: d.get("revcagr3") is not None and d["revcagr3"] >= 0.05),
+    ("영업이익률 안 줄어듦", lambda d: d.get("opm_chg3") is not None and d["opm_chg3"] >= 0),
+    ("5년 최저 ROIC 10%+", lambda d: d.get("roic5min") is not None and d["roic5min"] >= 0.10),
+)
+
+
+def conviction(d):
+    """(충족 수, 전체 수). 확률이 아니라 규칙 항목을 몇 개 채웠는지 센 값이다."""
+    d = d or {}
+    return sum(1 for _, f in CONV_CHECKS if f(d)), len(CONV_CHECKS)
+
+
+def conv_text(d):
+    n, tot = conviction(d)
+    return f"근거 충족 {n}/{tot}"
+
+
 def numbers_note(d):
     """선정 근거를 숫자로만 적는다. 값이 없는 항목은 적지 않는다(추정 안 함). 형용사나 전망 같은 말은 쓰지 않는다."""
     parts = []
@@ -844,7 +864,7 @@ def s2_notes(last, name):
     """기본/타이밍 계좌의 매수 이유. detail이 있으면 선정 규칙 이름에 실제 수치를 붙인다. 없으면 빈 dict(예전 파일과 호환)."""
     det = last["rules"][name].get("detail", {})
     label = name.split(" ")[0]
-    return {t: f"엔진 {label} 선정: {n}" for t, d in det.items() if (n := numbers_note(d))}
+    return {t: f"엔진 {label} 선정: {n}, {conv_text(d)}" for t, d in det.items() if (n := numbers_note(d))}
 
 
 def buffett_picks(last):
@@ -854,7 +874,9 @@ def buffett_picks(last):
     r6 = next(n for n in last["rules"] if n.startswith("S6"))
     held = [SAME_CO.get(t, t) for t in last["rules"][r5]["picks"]]
     out, seen = [], set()
-    for t in held + [SAME_CO.get(t, t) for t in last["rules"][r6]["picks"]]:
+    det6o = {SAME_CO.get(t, t): d for t, d in last["rules"][r6].get("detail", {}).items()}
+    s6 = sorted((SAME_CO.get(t, t) for t in last["rules"][r6]["picks"]), key=lambda t: -conviction(det6o.get(t))[0])   # 근거 충족이 많은 종목부터(같으면 원래 순서)
+    for t in held + s6:
         if t not in seen:
             seen.add(t)
             out.append(t)
@@ -865,10 +887,11 @@ def buffett_picks(last):
         n = numbers_note(det5.get(t) or det6.get(t) or {})
         if not n:
             continue
+        cv = conv_text(det5.get(t) or det6.get(t) or {})
         if t in notes:
-            notes[t] += f", {n}"
+            notes[t] += f", {n}, {cv}"
         else:
-            notes[t] = f"S6 선정(점수표 통과 + FCF 수익률 6% 이상): {n} + 타이밍 통과"
+            notes[t] = f"S6 선정(점수표 통과 + FCF 수익률 6% 이상): {n}, {cv} + 타이밍 통과"
     return out, notes
 
 
@@ -890,7 +913,7 @@ def main(data_dir, today=None):
     ok_picks = [t for t in picks if roic_trusted(sdet.get(t))]
     if len(ok_picks) < len(picks):
         print(f"[paper] S2 후보 중 ROIC 신뢰 불가로 제외: {[t for t in picks if t not in ok_picks]}")
-    picks = ok_picks
+    picks = sorted(ok_picks, key=lambda t: -conviction(sdet.get(t))[0])   # 근거 충족이 많은 종목부터 산다(같으면 원래 순서)
     snotes = s2_notes(last, name)
     held = set()
     for _, lname, _, _ in ACCOUNTS:
