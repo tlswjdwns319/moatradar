@@ -585,3 +585,48 @@ def test_fundamentals_extract_annual_filters_form_and_period():
         {"end": "2024-09-30", "filed": "2024-11-01", "val": 3, "form": "10-Q", "fp": "Q3"}]}}}}}
     out = extract_annual(j)
     assert len(out["op"]) == 1 and out["op"][0]["val"] == 5
+
+
+# ---- 스크리너 ----
+def test_screen_parse_constituents_and_dot_ticker():
+    from moatradar import screen
+    page = ("<table><tr><th>Symbol</th><th>Security</th></tr>"
+            "<tr><td><a>BRK.B</a>\n</td><td>Berkshire</td></tr><tr><td>KO</td><td>Coca</td></tr></table>")
+    assert screen.parse_constituents(page) == ["BRK-B", "KO"]
+
+
+def test_screen_market_cap_uses_splits_after_date():
+    from moatradar import screen
+    annual = {"op": [{"end": "2019-12-31", "filed": "2020-02-01", "val": 100}],
+              "equity": [{"end": "2019-12-31", "filed": "2020-02-01", "val": 500}],
+              "debt": [{"end": "2019-12-31", "filed": "2020-02-01", "val": 100}],
+              "cash": [{"end": "2019-12-31", "filed": "2020-02-01", "val": 0}],
+              "cfo": [{"end": "2019-12-31", "filed": "2020-02-01", "val": 60}],
+              "capex": [{"end": "2019-12-31", "filed": "2020-02-01", "val": 10}],
+              "shares": [{"end": "2019-12-31", "filed": "2020-02-01", "val": 10}]}
+    rows = [("2020-03-30", 25.0, 25.0), ("2020-04-01", 25.0, 25.0)]
+    # 2020-04-01 이후 4대1 분할: 공시 당시 주식 10주 -> 지금 기준 40주, 종가 25 -> 시총 1000, FCF 50 -> 5%
+    m = screen.metrics(annual, rows, [("2021-01-01", 4.0)], "2020-04-01")
+    assert abs(m["fcfy"] - 0.05) < 1e-9
+
+
+def test_screen_no_lookahead_on_filing_and_missing_is_none():
+    from moatradar import screen
+    annual = {"cfo": [{"end": "2019-12-31", "filed": "2020-05-01", "val": 60}],
+              "capex": [{"end": "2019-12-31", "filed": "2020-05-01", "val": 10}],
+              "shares": [{"end": "2019-12-31", "filed": "2020-05-01", "val": 10}]}
+    m = screen.metrics(annual, [("2020-03-30", 25.0, 25.0)], [], "2020-04-01")
+    assert m["fcfy"] is None and m["roic"] is None
+
+
+def test_screen_hold_return_and_rebalance_dates():
+    from moatradar import screen
+    rows = [("2020-01-02", 10.0, 10.0), ("2020-04-01", 12.0, 12.0)]
+    assert abs(screen.hold_return(rows, "2020-01-01", "2020-04-01") - 0.2) < 1e-9
+    assert screen.hold_return(rows, "2020-01-01", "2020-07-01") is None
+    assert screen.rebalance_dates("2020-01-01", "2020-12-31") == ["2020-01-01", "2020-04-01", "2020-07-01", "2020-10-01"]
+
+
+def test_screen_stats_needs_min_periods():
+    from moatradar import screen
+    assert screen.stats([0.01] * 3)["mean"] is None
