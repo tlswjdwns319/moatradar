@@ -1438,3 +1438,11 @@ def test_paper_long_hold_does_not_sell_on_short_drop_and_sells_after_a_quarter(m
     for i in range(60):   # 60거래일 연속이면 판다
         led = P.step(led, [], prices, (date(2027, 2, 2) + timedelta(days=i)).isoformat(), "buffett", None, "", fx)
     assert "AAA" not in led["positions"] and "60거래일 연속 탈락" in led["trades"][-1]["reason"]
+
+
+def test_paper_etf_universe_is_plain_broad_us_equity_only():
+    from moatradar import paper as P
+    assert {"VOO", "QQQ", "QQQM"} <= set(P.ETFS)
+    bad = ("TQQQ", "SQQQ", "UPRO", "SPXU", "SOXL", "TLT", "BND", "USO", "UVXY", "ARKK")   # 레버리지, 인버스, 채권, 원자재, 테마는 사지 않는다
+    assert not set(bad) & set(P.ETFS)
+    assert len(set(P.ETFS)) == len(P.ETFS) and all(t in P.TICKER_KO for t in P.ETFS)
