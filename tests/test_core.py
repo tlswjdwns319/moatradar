@@ -7,6 +7,14 @@ from moatradar.notify import KST
 import pytest
 
 from moatradar import edgar
+from moatradar import paper as _paper
+
+_REAL_DROP_SELL = _paper.DROP_SELL   # 실제 운영 값(거래일 수). 기존 매도 로직 테스트는 짧게 줄여서 돌린다
+
+
+@pytest.fixture(autouse=True)
+def _short_drop_sell(monkeypatch):
+    monkeypatch.setattr(_paper, "DROP_SELL", 2)
 from moatradar.collect import collect, parse_filing
 from moatradar.holdings import (
     HoldingsError, aggregate, build_events, diff_holdings, pos_key, visible_holdings,
@@ -1357,3 +1365,21 @@ def test_paper_morning_text_shows_korean_name_usd_and_krw_separately_without_inv
     assert "매수 엔비디아(NVDA) 1.5000주 @ $100.00" in t and "금액 $150.00" in t and "원화 약 201,450원 (거래일 환율 1,343.00)" in t
     assert "매도 C 2.0000주" in t and "원화 기록 없음" in t   # 한글명이 없으면 티커 그대로, 원화 기록이 없으면 없다고 쓴다(환산 안 함)
     assert paper.tlabel("ZZZZ") == "ZZZZ"
+
+
+def test_paper_long_hold_does_not_sell_on_short_drop_and_sells_after_a_quarter(monkeypatch):
+    """장기 보유가 기본: 선정에서 빠져도 한 분기(60거래일) 이어지기 전에는 안 팔고, 다시 선정되면 카운트가 0으로 돌아간다."""
+    from datetime import date, timedelta
+    P, fx, prices, led = _cost_probe()
+    monkeypatch.setattr(P, "DROP_SELL", _REAL_DROP_SELL)
+    assert P.DROP_SELL == 60
+    led = P.step(led, ["AAA"], prices, "2026-11-23", "buffett", None, "", fx)
+    d0 = date(2026, 11, 24)
+    for i in range(59):   # 59거래일 빠져 있어도 안 판다
+        led = P.step(led, [], prices, (d0 + timedelta(days=i)).isoformat(), "buffett", None, "", fx)
+    assert "AAA" in led["positions"] and led["closed"] == []
+    led = P.step(led, ["AAA"], prices, "2027-02-01", "buffett", None, "", fx)   # 다시 선정되면 카운트 리셋
+    assert led["dropped"]["AAA"] == 0
+    for i in range(60):   # 60거래일 연속이면 판다
+        led = P.step(led, [], prices, (date(2027, 2, 2) + timedelta(days=i)).isoformat(), "buffett", None, "", fx)
+    assert "AAA" not in led["positions"] and "60거래일 연속 탈락" in led["trades"][-1]["reason"]

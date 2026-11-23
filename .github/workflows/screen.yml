@@ -1,6 +1,8 @@
 name: moatradar-screen
 
 on:
+  schedule:
+    - cron: "17 3 5 1,4,7,10 *"   # 분기마다 5일 03:17 UTC(한국 12:17). 선정 종목을 분기마다 새로 뽑는다(그 전에는 손으로만 갱신됐다)
   workflow_dispatch: {}
 
 permissions:
