@@ -1,0 +1,18 @@
+name: moatradar-probe-data
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Probe price and ticker sources
+        run: |
+          echo "== stooq"
+          curl -s -m 20 -w "\nHTTP %{http_code}\n" "https://stooq.com/q/d/l/?s=aapl.us&i=d&d1=20251101&d2=20251110" | head -8
+          echo "== openfigi"
+          curl -s -m 20 -w "\nHTTP %{http_code}\n" -X POST -H "Content-Type: application/json" -d '[{"idType":"ID_CUSIP","idValue":"037833100"}]' https://api.openfigi.com/v3/mapping | head -c 600
+          echo "== yahoo"
+          curl -s -m 20 -A "Mozilla/5.0" -w "\nHTTP %{http_code}\n" "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?period1=1761955200&period2=1762732800&interval=1d" | head -c 400
