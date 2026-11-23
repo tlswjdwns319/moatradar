@@ -74,3 +74,13 @@ Integrated main `2e419edec93235d6095840c9c537c82e00bbebb6` into this PR without 
 Validation: 12 local regression tests pass, including a variant integration case. Previous corrected head `733a5d70ec160f4a80eff7ec9057d703f4a37532` passed the full 62-test suite on GitHub run 45101209665. This integrated head requires a fresh CI result; do not reuse that earlier pass.
 
 Claude's own scheduled execution is not configured by this PR. Only GPT maintenance is confirmed active. GitHub Actions minutes and data/cache quotas are not unlimited; no paid allowance or API plan was enabled.
+
+## 2026-11-23, GPT, forward paper brokerage
+
+Added a PAPER_ONLY virtual USD 10,000 account with no broker or model API connection. New module, four-step entries, position caps, next-open execution, costs, split/dividend processing, immutable decision provenance, account/benchmark history and Korean dashboard are documented in PAPER_TRADING.md. Profit is red and loss blue. Strategy version changes cannot overwrite the previous account.
+
+The optional Telegram launcher reuses existing bot settings, pins/edits one message, and supports private-chat Web App buttons or normal group links. It sends nothing until a deployed HTTPS PAPER_APP_URL is configured. Hosting and live engine-to-app sync are not configured or verified; this is not claimed as a completed live Mini App.
+
+Local validation: 16 targeted paper/Telegram regressions passed, source compilation passed, and an empty-account preview was generated with no invented transactions. Full CI belongs to this PR's latest SHA. The first actual market-data run and paper fill have not happened.
+
+Default-branch merge was blocked by automatic approval review: prior permission was treated as PR-only. This paper feature remains on a separate branch/PR and does not bypass that decision. Review/approve the correctness PR before integrating this dependent feature.

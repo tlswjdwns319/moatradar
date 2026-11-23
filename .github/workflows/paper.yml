@@ -1,0 +1,63 @@
+name: moatradar-paper
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '35 22 * * 1-5'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: moatradar-collect
+  cancel-in-progress: false
+
+jobs:
+  paper-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore shared observation cache
+        uses: actions/cache@v4
+        with:
+          path: .cache_screen
+          key: screen-cache-paper-${{ github.run_id }}
+          restore-keys: screen-cache-
+      - name: Paper broker offline tests
+        run: python -m unittest discover -s tests -p test_paper.py -v
+      - name: Observe prices and maintain virtual account
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          MOATRADAR_CACHE: .cache_screen
+        run: |
+          set -euo pipefail
+          python -m moatradar.paper | tee paper.log
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          cat paper.log >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Optional pinned Telegram app launcher
+        continue-on-error: true
+        env:
+          MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
+          MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          PAPER_APP_URL: ${{ vars.PAPER_APP_URL }}
+        run: python -m moatradar.paper_telegram
+      - name: Persist paper ledger
+        run: |
+          git config user.name "moatradar-bot"
+          git config user.email "moatradar-bot@users.noreply.github.com"
+          git add data/paper
+          if ! git diff --cached --quiet; then
+            git commit -m "data: forward paper account observations"
+            git push
+          fi
+      - name: Private account dashboard
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper-account-dashboard
+          path: data/paper/
+          retention-days: 7
