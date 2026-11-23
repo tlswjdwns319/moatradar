@@ -22,6 +22,7 @@ def main(argv=None):
     sc = sub.add_parser("screen", help="버크셔식 스크리너 백테스트(위키 유니버스, SEC, Yahoo 필요)")
     sc.add_argument("--universe", default="sp500", choices=["sp500", "sp1000"])
     sub.add_parser("hedgetest", help="금/은을 사도 되는지 과거 시세로 시험(Yahoo 필요)")
+    sub.add_parser("evaluate", help="모의투자 장부로 VOO 초과 증거를 평가(읽기만, 규칙 안 바꿈)")
     sub.add_parser("buytest", help="ETF 눌림 매수 규칙 vs 바로 매수 과거 시험(Yahoo 필요, EXPERIMENTAL)")
     sub.add_parser("cashtest", help="현금성 자산(SGOV) 위험 회피 규칙 과거 시험(Yahoo 필요, EXPERIMENTAL)")
     sub.add_parser("paper", help="모의투자 하루치 실행(가상 거래만, 진짜 주문 없음)")
@@ -71,6 +72,11 @@ def main(argv=None):
     if args.cmd == "hedgetest":
         from . import hedgetest
         print("\n".join(hedgetest.main(args.data_dir)))
+        return 0
+
+    if args.cmd == "evaluate":
+        from . import evaluate
+        print("\n".join(evaluate.main(args.data_dir)))
         return 0
 
     if args.cmd == "buytest":

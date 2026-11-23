@@ -34,6 +34,8 @@ jobs:
           MOATRADAR_SITE_URL: ${{ secrets.MOATRADAR_SITE_URL || 'https://moatradar.pages.dev' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m moatradar paper
+      - name: Evaluate vs VOO (read only)
+        run: python -m moatradar evaluate
       - name: Commit paper ledger
         run: |
           git config user.name "moatradar-bot"

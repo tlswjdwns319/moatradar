@@ -1,0 +1,22 @@
+{
+ "generated": "2026-11-23T14:09Z",
+ "min_days": 126,
+ "t_min": 2.0,
+ "accounts": {
+  "기본": {
+   "verdict": "판정 보류",
+   "reason": "기록이 2일 미만",
+   "days": 0
+  },
+  "타이밍": {
+   "verdict": "판정 보류",
+   "reason": "기록이 2일 미만",
+   "days": 0
+  },
+  "버핏": {
+   "verdict": "판정 보류",
+   "reason": "기록이 2일 미만",
+   "days": 0
+  }
+ }
+}
