@@ -4,7 +4,8 @@
 UI는 summary.json만 읽는다. 오르면 빨강, 내리면 파랑 같은 표시는 UI 몫이다.
 """
 import json
-from datetime import date
+import os
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 START_CASH = 100_000.0
@@ -121,6 +122,45 @@ def alert_texts(ledger, new_trades, s):
     return out
 
 
+KEEP_INTRADAY_DAYS = 7
+
+
+def add_history(hist, now_iso, eq, bench_eq):
+    """시각(ts)별 점을 쌓는다. 7일 지난 날은 그날 마지막 점 하나만 남긴다."""
+    hist = [h for h in hist if h.get("ts") != now_iso]
+    hist.append({"ts": now_iso, "date": now_iso[:10], "equity": eq, "bench_equity": bench_eq})
+    cut = (date.fromisoformat(now_iso[:10]).toordinal() - KEEP_INTRADAY_DAYS)
+    last_of = {}
+    for h in hist:
+        last_of[h["date"]] = h["ts"]
+    return [h for h in hist if date.fromisoformat(h["date"]).toordinal() > cut or last_of[h["date"]] == h["ts"]]
+
+
+def fx_krw(opener=None):
+    """원달러 환율(야후). 못 받으면 None. 추정값은 쓰지 않는다."""
+    import urllib.request
+    op = opener or urllib.request.urlopen
+    try:
+        req = urllib.request.Request("https://query1.finance.yahoo.com/v8/finance/chart/KRW=X?range=1d&interval=1d",
+                                     headers={"User-Agent": "Mozilla/5.0"})
+        with op(req, timeout=30) as r:
+            meta = json.loads(r.read().decode("utf-8"))["chart"]["result"][0]["meta"]
+        v = float(meta["regularMarketPrice"])
+        return v if v > 0 else None
+    except Exception as ex:
+        print(f"[paper] 환율 실패 {type(ex).__name__} (원화 표시 없음)")
+        return None
+
+
+def pin_text(s, url=None):
+    arrow = "상승" if s["pnl_usd"] > 0 else "하락" if s["pnl_usd"] < 0 else "보합"
+    fx = s.get("fx_krw")
+    won = f"\n원화 약 {s['equity'] * fx:,.0f}원 (환율 {fx:,.2f})" if fx else ""
+    return (f"MoatRadar 모의투자 (가상, 진짜 주문 아님)\n총자산 ${s['equity']:,.2f} {arrow} {s['return_pct'] * 100:+.2f}%{won}\n"
+            f"손익 ${s['pnl_usd']:+,.2f}, VOO {s['bench_return_pct'] * 100:+.2f}%, 보유 {len(s['positions'])}종목\n"
+            f"갱신 {s.get('updated', s['date'])}")
+
+
 def main(data_dir, today=None):
     """엔진 선정 종목(스크리너 결과의 최신 분기 S2)으로 하루치 모의투자를 돌린다."""
     from . import screen
@@ -143,15 +183,26 @@ def main(data_dir, today=None):
         raise RuntimeError("VOO 가격을 못 받음")
     ledger = json.loads(ledger_path.read_text(encoding="utf-8")) if ledger_path.exists() else new_ledger(today, prices)
     n0 = len(ledger["trades"])
-    ledger = step(ledger, picks, prices, today)
+    now = datetime.now(timezone.utc)
+    # 매매 판단은 하루 한 번, 미국 장 마감 후(21시 UTC 이후)에만. 장중 실행은 시세만 반영한다
+    if ledger.get("last_step") != today and now.hour >= 21:
+        ledger = step(ledger, picks, prices, today)
+        ledger["last_step"] = today
     new_trades = ledger["trades"][n0:]
-    hist = [h for h in ledger.setdefault("history", []) if h["date"] != today]
-    hist.append({"date": today, "equity": equity(ledger, prices), "bench_equity": ledger["bench_qty"] * prices[BENCH]})
-    ledger["history"] = hist
+    now_iso = now.strftime("%Y-%m-%dT%H:%MZ")
+    ledger["history"] = add_history(ledger.get("history", []), now_iso, equity(ledger, prices), ledger["bench_qty"] * prices[BENCH])
     ledger_path.parent.mkdir(parents=True, exist_ok=True)
     ledger_path.write_text(json.dumps(ledger, ensure_ascii=False, indent=1), encoding="utf-8")
     s = summary(ledger, prices, today)
-    (ledger_path.parent / "summary.json").write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
+    s["updated"] = now_iso
+    s["fx_krw"] = fx_krw()
+    site = os.environ.get("MOATRADAR_SITE_URL", "").strip() or None
+    if os.environ.get("MOATRADAR_TG_TOKEN") and os.environ.get("MOATRADAR_TG_CHAT_ID"):
+        try:
+            from . import notify
+            ledger["pin_id"] = notify.upsert_pinned(pin_text(s, site), ledger.get("pin_id"), site)
+        except Exception as ex:
+            print(f"[paper] 고정 메시지 실패 {type(ex).__name__}: {ex}")
     alerts = alert_texts(ledger, new_trades, s)
     if alerts:
         try:
@@ -160,6 +211,7 @@ def main(data_dir, today=None):
                 notify.send(a)
         except Exception as ex:
             print(f"[paper] 알림 전송 실패 {type(ex).__name__}: {ex}")
-        ledger_path.write_text(json.dumps(ledger, ensure_ascii=False, indent=1), encoding="utf-8")
+    ledger_path.write_text(json.dumps(ledger, ensure_ascii=False, indent=1), encoding="utf-8")
+    (ledger_path.parent / "summary.json").write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
     return [f"모의투자 {today}: 총자산 ${s['equity']:,.0f} ({s['return_pct'] * 100:+.2f}%), {BENCH} {s['bench_return_pct'] * 100:+.2f}%, "
             f"보유 {len(s['positions'])}종목, 청산 {s['closed_trades']}건"]

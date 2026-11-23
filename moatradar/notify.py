@@ -1,6 +1,7 @@
 """텔레그램 알림. 설정이 없으면 조용히 넘어가지 않고 예외를 던진다."""
 import json
 import os
+import urllib.error
 import urllib.request
 
 from . import ai
@@ -24,6 +25,47 @@ def send(text, silent=False):
     with urllib.request.urlopen(req, timeout=30) as r:
         if r.status != 200:
             raise RuntimeError(f"텔레그램 전송 실패 HTTP {r.status}")
+
+
+def _api(method, payload):
+    token = os.environ.get("MOATRADAR_TG_TOKEN", "").strip()
+    if not token:
+        raise RuntimeError("MOATRADAR_TG_TOKEN 가 없음")
+    req = urllib.request.Request(
+        f"https://api.telegram.org/bot{token}/{method}",
+        data=json.dumps(payload).encode("utf-8"), headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def upsert_pinned(text, message_id=None, url=None):
+    """고정 메시지 한 개를 계속 수정한다. 없으면 새로 보내고 고정. 반환: message_id.
+    url이 있으면 '앱 열기' 버튼을 단다. 고정에는 봇의 메시지 고정 권한이 필요하다."""
+    chat = os.environ.get("MOATRADAR_TG_CHAT_ID", "").strip()
+    if not chat:
+        raise RuntimeError("MOATRADAR_TG_CHAT_ID 가 없음")
+    markup = {"inline_keyboard": [[{"text": "앱 열기", "url": url}]]} if url else None
+    if message_id:
+        body = {"chat_id": chat, "message_id": message_id, "text": text}
+        if markup:
+            body["reply_markup"] = markup
+        try:
+            _api("editMessageText", body)
+            return message_id
+        except urllib.error.HTTPError as ex:
+            if ex.code != 400:   # 400은 내용이 같거나 메시지가 사라진 경우: 새로 만든다
+                raise
+            if "not modified" in ex.read().decode("utf-8", "ignore"):
+                return message_id
+    body = {"chat_id": chat, "text": text, "disable_notification": True}
+    if markup:
+        body["reply_markup"] = markup
+    mid = _api("sendMessage", body)["result"]["message_id"]
+    try:
+        _api("pinChatMessage", {"chat_id": chat, "message_id": mid, "disable_notification": True})
+    except Exception as ex:
+        print(f"[notify] 고정 실패(봇 권한 확인): {type(ex).__name__}")
+    return mid
 
 
 def _kst(acceptance):
