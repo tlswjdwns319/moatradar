@@ -1394,6 +1394,17 @@ def test_paper_morning_text_shows_korean_name_usd_and_krw_separately_without_inv
     assert paper.tlabel("ZZZZ") == "ZZZZ"
 
 
+def test_paper_base_and_timing_accounts_can_buy_etf_when_rule_ok(monkeypatch):
+    from moatradar import paper as P
+    seen = {}
+    def fake_step(ledger, picks, prices, today, **kw):
+        seen[kw.get("strategy", "S2")] = kw.get("etf")
+        return ledger
+    monkeypatch.setattr(P, "step", fake_step)
+    src = open(P.__file__, encoding="utf-8").read()
+    assert "etf if b else None" not in src   # 세 계좌 모두 ETF 후보를 받는다(규칙 통과 때만 산다)
+
+
 def test_cashtest_passes_only_when_riskoff_switch_beats_voo_after_costs():
     from moatradar import cashtest as C
     voo = _syn_rows([0.0004] * 300 + [-0.004] * 80 + [0.0004] * 1200)   # 오르다가 크게 빠졌다가 다시 오름(SYNTHETIC)

@@ -666,9 +666,9 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
     can_fx = fx is not None or ledger.get("start_krw") is None   # 원화 장부는 환율이 있어야 거래한다(그날 환율로 원가를 잡기 때문)
     if market_open_today and can_fx and not missing and TRADE_FROM_UTC <= now.hour < TRADE_TO_UTC and ledger.get("last_step") != today:
         if mode == "base":
-            ledger = step(ledger, picks, prices, today, fx=fx, notes=notes)
+            ledger = step(ledger, picks, prices, today, fx=fx, notes=notes, etf=etf)
         elif mode == "timing":
-            ledger = step(ledger, picks, prices, today, allow=timing, note=TIMING_NOTE, fx=fx, max_new=MAX_NEW, notes=timing_notes(notes))
+            ledger = step(ledger, picks, prices, today, allow=timing, note=TIMING_NOTE, fx=fx, max_new=MAX_NEW, notes=timing_notes(notes), etf=etf)
         else:
             ledger = step(ledger, picks, prices, today, strategy="BUFFETT", allow=timing, note=BUFFETT_NOTE, fx=fx,
                           etf=etf, max_new=MAX_NEW, notes=notes, park=True)
@@ -802,5 +802,5 @@ def main(data_dir, today=None):
     for label, lname, sname, mode in ACCOUNTS:
         b = mode == "buffett"
         out.append(_run_account(base, label, lname, sname, mode, bpicks if b else picks, prices, timing, today, now, fx, fx_ref,
-                                site, b, open_today, etf if b else None, bnotes if b else snotes, divs))
+                                site, b, open_today, etf, bnotes if b else snotes, divs))
     return out
