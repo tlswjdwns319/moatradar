@@ -60,7 +60,7 @@ class AccountingRegressions(unittest.TestCase):
                     "rules": {name: {"ret": .1 + i / 1000, "status": "OK"}}} for i in range(8)]
         periods.append({"date": "2025-01-01", "bench": 0., "universe": 0.,
                         "rules": {name: {"ret": None, "status": "MISSING_PRICE"}}})
-        results = [r for r in screen.evaluate(periods) if r["rule"] == name and r["horizon"] == "�б�"]
+        results = [r for r in screen.evaluate(periods) if r["rule"] == name and r["horizon"] == "분기"]
         self.assertTrue(all(r["verdict"] == "INCOMPLETE" for r in results))
 
 
@@ -96,6 +96,14 @@ class AnnualRegressions(unittest.TestCase):
     def test_53_week_year_allowed_and_short_transition_rejected(self):
         self.assertTrue(fundamentals._annual_duration({"start": "2023-12-31", "end": "2025-01-04"}))
         self.assertFalse(fundamentals._annual_duration({"start": "2024-07-01", "end": "2024-12-31"}))
+
+
+class EncodingRegressions(unittest.TestCase):
+    def test_source_upload_keeps_unicode_intact(self):
+        root = Path(__file__).resolve().parents[1]
+        for folder in ("moatradar", "tests"):
+            for file in (root / folder).glob("*.py"):
+                self.assertNotIn("\ufffd", file.read_text(encoding="utf-8"), str(file))
 
 
 class HoldingsRegressions(unittest.TestCase):

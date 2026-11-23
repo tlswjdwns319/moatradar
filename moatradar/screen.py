@@ -1,10 +1,10 @@
-"""��ũ�Ž� ��ũ����: 13F�� ���� ���� �ʰ� '���� ȸ�縦 �ΰ�' ������ ���� ���� ������ �̴´�.
-��Ģ�� �Ʒ� RULES�� �̸� �����ϰ� ����� ���� �ٲ��� �ʴ´�. �õ� Ƚ��(TRIALS)�� ���� �����Ѵ�.
+"""버크셔식 스크리너: 13F를 따라 사지 않고 '좋은 회사를 싸게' 기준을 직접 돌려 종목을 뽑는다.
+규칙은 아래 RULES에 미리 고정하고 결과를 보고 바꾸지 않는다. 시도 횟수(TRIALS)를 같이 보고한다.
 
-�Ѱ�(���������� �״�� ���´�)
-- ���Ϲ����� ��Ű�� ���� ���� �����̶� ���� ���� ���� ���θ� �𸥴�. ���������� �־� ����� �������� ���� ���´�.
-- �繫�� ��� ����(�ַ� ����)�� ������ �� �Űܼ� ������. ���� ���� ����.
-- �б⸶�� ���� ��ü�Ѵٰ� ���� �պ� ��� 0.2%�� ����.
+한계(보고서에도 그대로 적는다)
+- 유니버스는 위키의 현재 구성 종목이라 과거 시점 편입 여부를 모른다. 생존편향이 있어 결과가 실제보다 좋게 나온다.
+- 재무가 비는 종목(주로 금융)은 점수를 못 매겨서 빠진다. 빠진 수를 센다.
+- 분기마다 전량 교체한다고 보고 왕복 비용 0.2%를 뺀다.
 """
 import html.parser
 import json
@@ -21,8 +21,8 @@ SPLIT = "2023-01-01"
 MIN_PERIODS = 6
 COST = 0.002
 START = "2008-06-01"
-FIRST = "2011-01-01"  # SEC �繫�� ��ǻ� �� ���� �������� ����
-HOLDOUT_END = "2014-01-01"  # ��Ģ�� ������ ���� ���� �ʾҴ� ����(2011~2013)
+FIRST = "2011-01-01"  # SEC 재무가 사실상 전 종목에 갖춰지는 시점
+HOLDOUT_END = "2014-01-01"  # 규칙을 고르기 전에 보지 않았던 구간(2011~2013)
 WIKI = {
     "sp500": ["https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"],
     "sp1000": ["https://en.wikipedia.org/wiki/List_of_S%26P_400_companies",
@@ -30,16 +30,16 @@ WIKI = {
 }
 MIN_UNIVERSE = {"sp500": 400, "sp1000": 500}
 
-# ������ ���� ������ ���� �繫 + ���� ���� ���Ѹ� ����.
+# 점수는 전부 공시일 이전 재무 + 직전 종가 시총만 쓴다.
 RULES = {
-    "S1 ǰ��(ROIC 12%+, FCF ����, ��ä���� 1�� ����) �� FCF ���ͷ� ���� 20": {
+    "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
         "filter": lambda m: m["roic"] is not None and m["fcf"] is not None and m["de"] is not None
         and m["roic"] >= 0.12 and m["fcf"] > 0 and m["de"] <= 1.0 and m["fcfy"] is not None,
         "rank": lambda m: m["fcfy"], "n": 20},
-    "S2 ǰ��(ROIC 12%+, FCF ����) �� ROIC ���� 20": {
+    "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
         "filter": lambda m: m["roic"] is not None and m["fcf"] is not None and m["roic"] >= 0.12 and m["fcf"] > 0,
         "rank": lambda m: m["roic"], "n": 20},
-    "S3 ǰ��(ROIC 12%+, FCF ����, ��ä���� 1�� ����) �� FCF ���ͷ� 5% �̻� ����": {
+    "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
         "filter": lambda m: m["roic"] is not None and m["fcf"] is not None and m["de"] is not None
         and m["roic"] >= 0.12 and m["fcf"] > 0 and m["de"] <= 1.0 and m["fcfy"] is not None and m["fcfy"] >= 0.05,
         "rank": lambda m: m["fcfy"], "n": 10**6},
@@ -47,7 +47,7 @@ RULES = {
 
 
 def _scorecard_ok(m):
-    """���� ����ǥ: 5�� ���� ǰ��, �� ����, ���� �ƴ�. �ϳ��� ���� ������ Ż��(���� �� ��)."""
+    """버핏 점수표: 5년 연속 품질, 빚 적음, 도태 아님. 하나라도 값이 없으면 탈락(추정 안 함)."""
     need = ("roic5min", "fcf5min", "de", "revcagr3", "opm_chg3", "roic", "fcfy")
     if any(m.get(k) is None for k in need):
         return False
@@ -55,13 +55,13 @@ def _scorecard_ok(m):
             and m["revcagr3"] >= 0 and m["opm_chg3"] >= -0.03)
 
 
-RULES["S4 ���� ����ǥ ��� �� FCF ���ͷ� ���� 20"] = {"filter": _scorecard_ok, "rank": lambda m: m["fcfy"], "n": 20}
-RULES["S5 ���� ����ǥ ��� + ��ũ�� ���� ����"] = {"filter": lambda m: _scorecard_ok(m) and m.get("held") is True,
+RULES["S4 버핏 점수표 통과 중 FCF 수익률 상위 20"] = {"filter": _scorecard_ok, "rank": lambda m: m["fcfy"], "n": 20}
+RULES["S5 버핏 점수표 통과 + 버크셔 보유 종목"] = {"filter": lambda m: _scorecard_ok(m) and m.get("held") is True,
                                           "rank": lambda m: m["fcfy"], "n": 10**6}
 SLOTS = 8
-BUFFETT = "S6 ���ͽ� ���� 8����, ����ǥ ��� + FCF ���ͷ� 6% �̻�, Ż�� ���� �ŵ�, ��ĭ�� SPY"
+BUFFETT = "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY"
 MIN_FCFY = 0.06
-RULES["S6 ���ͽ� ���� 8����, ����ǥ ��� + FCF ���ͷ� 6% �̻�, Ż�� ���� �ŵ�, ��ĭ�� SPY"] = {"special": True}
+RULES["S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY"] = {"special": True}
 TRIALS = len(RULES)
 
 
@@ -95,13 +95,13 @@ class _Table(html.parser.HTMLParser):
 
 
 def parse_constituents(page):
-    """��Ű ���� ���� ǥ���� ƼĿ�� �̴´�. ù ĭ ������ Symbol/Ticker�� ù ǥ�� ����."""
+    """위키 구성 종목 표에서 티커만 뽑는다. 첫 칸 제목이 Symbol/Ticker인 첫 표를 쓴다."""
     p = _Table()
     p.feed(page)
     for t in p.tables:
         if t and t[0] and any(k in t[0][0] for k in ("Symbol", "Ticker")):
             return sorted({r[0].strip().upper().replace(".", "-") for r in t[1:] if r and r[0].strip()})
-    raise RuntimeError("��Ű���� ���� ���� ǥ�� �� ã��")
+    raise RuntimeError("위키에서 구성 종목 표를 못 찾음")
 
 
 def load_universe(name, opener=urllib.request.urlopen):
@@ -110,12 +110,12 @@ def load_universe(name, opener=urllib.request.urlopen):
         with opener(urllib.request.Request(url, headers=UA), timeout=30) as r:
             out |= set(parse_constituents(r.read().decode("utf-8")))
     if len(out) < MIN_UNIVERSE[name]:
-        raise RuntimeError(f"���Ϲ����� �ʹ� ����({len(out)}��). ��Ű ǥ ������ �ٲ� ��")
+        raise RuntimeError(f"유니버스가 너무 작음({len(out)}개). 위키 표 구조가 바뀐 듯")
     return sorted(out)
 
 
 def parse_prices(payload):
-    """Yahoo �Ϻ�. ��ȯ: (rows[(date, adj, close_splitadj)], splits[(date, ratio)])."""
+    """Yahoo 일봉. 반환: (rows[(date, adj, close_splitadj)], splits[(date, ratio)])."""
     res = payload["chart"]["result"][0]
     off = res["meta"].get("gmtoffset", 0)
     ind = res["indicators"]
@@ -142,7 +142,7 @@ def fetch(ticker, opener=urllib.request.urlopen):
 
 
 def rebalance_dates(first, last):
-    """�� �б� ù��(1, 4, 7, 10�� 1��). first~last ����."""
+    """매 분기 첫날(1, 4, 7, 10월 1일). first~last 사이."""
     out = []
     for y in range(int(first[:4]), int(last[:4]) + 1):
         for m in (1, 4, 7, 10):
@@ -153,7 +153,7 @@ def rebalance_dates(first, last):
 
 
 def price_before(rows, d):
-    """d ����(������) ������ ��. ������ None."""
+    """d 이전(엄격히) 마지막 행. 없으면 None."""
     last = None
     for r in rows:
         if r[0] >= d:
@@ -163,7 +163,7 @@ def price_before(rows, d):
 
 
 def entry(rows, d):
-    """d ���� �Ǵ� ���� ù �ŷ��� ��. 5�ŷ��� �Ѱ� ��� None."""
+    """d 당일 또는 이후 첫 거래일 행. 5거래일 넘게 비면 None."""
     for i, r in enumerate(rows):
         if r[0] >= d:
             return r if r[0] <= _plus(d, 7) else None
@@ -179,7 +179,7 @@ def _shift(d, years):
 
 
 def history(annual, d):
-    """d ������ �� �� �ִ� 5��ġ ǰ�� ��ǥ. �� �������� �׶� ���õ� ���� ����."""
+    """d 시점에 알 수 있던 5년치 품질 지표. 각 시점마다 그때 공시된 값만 쓴다."""
     fs = [fundamentals.features(annual, _shift(d, k)) for k in range(5)]
     roics = [f["roic"] for f in fs]
     fcfs = [f["fcf"] for f in fs]
@@ -196,7 +196,7 @@ def history(annual, d):
 
 
 def metrics(annual, rows, splits, d):
-    """d ������ �� �� �ִ� ������ ǰ��, ��ġ ��ǥ�� �����. �� ���ϸ� None(���� �� ��)."""
+    """d 시점에 알 수 있는 값으로 품질, 가치 지표를 만든다. 못 구하면 None(추정 안 함)."""
     f = fundamentals.features(annual, d)
     sh = fundamentals.pick(annual.get("shares"), d)
     pb = price_before(rows, d)
@@ -204,9 +204,9 @@ def metrics(annual, rows, splits, d):
     if sh and sh > 0 and pb and f["fcf"] is not None:
         factor = 1.0
         for sd, ratio in splits:
-            if sd >= d:  # d ���� ������ ���� ��� �ֽļ��� ���� ���� �������� �����
+            if sd >= d:  # d 이후 분할은 공시 당시 주식수에 곱해 지금 기준으로 맞춘다
                 factor *= ratio
-        # pb[2]�� ���� ���� ���� �ݿ� ����. ���� �ֽļ��� ��� �����̶� factor�� ���Ѵ�.
+        # pb[2]는 오늘 기준 분할 반영 종가. 공시 주식수는 당시 기준이라 factor를 곱한다.
         mcap = pb[2] * sh * factor
         if mcap > 0:
             fcfy = f["fcf"] / mcap
@@ -255,7 +255,7 @@ def hold_return(rows, d0, d1):
 
 
 def buffett_step(hold, scored, br):
-    """S6 �� �б�. ����ǥ�� ��� ����ϴ� ���� ������ ��� ����, �� �ڸ��� �� �췮�ַ� ä���. �� ä��� SPY."""
+    """S6 한 분기. 점수표를 계속 통과하는 보유 종목은 들고 가고, 빈 자리만 싼 우량주로 채운다. 못 채우면 SPY."""
     # Weights drift with returns. None marks an unvalueable portfolio and must
     # propagate rather than silently resetting it to cash in the next quarter.
     if hold is None:
@@ -292,7 +292,7 @@ def select(rule, scored):
 
 
 def run(universe, annuals, prices, bench, berk=()):
-    """annuals: {ƼĿ: ���� �繫}, prices: {ƼĿ: (rows, splits)}, bench: SPY rows."""
+    """annuals: {티커: 연간 재무}, prices: {티커: (rows, splits)}, bench: SPY rows."""
     dates = rebalance_dates(FIRST, bench[-1][0])
     periods, hold = [], {}
     for d0, d1 in zip(dates, dates[1:]):
@@ -347,7 +347,7 @@ def stats(xs):
 
 
 def blocks(periods, name, key, n):
-    """n�б⾿ ��ġ�� �ʰ� ���� ���� �ʰ������� ����. �߰��� ��� �бⰡ ������ �� ������ ������."""
+    """n분기씩 겹치지 않게 묶어 복리 초과수익을 낸다. 중간에 비는 분기가 있으면 그 묶음은 버린다."""
     out = []
     for i in range(0, len(periods) - n + 1, n):
         grp = periods[i:i + n]
@@ -364,30 +364,30 @@ def blocks(periods, name, key, n):
 def evaluate(periods):
     out = []
     for name in RULES:
-        for label, key in (("SPY ���", "bench"), ("���Ϲ��� ��� ���", "universe")):
-            for hz, n in (("�б�", 1), ("1��", 4), ("3��", 12)):
+        for label, key in (("SPY 대비", "bench"), ("유니버스 평균 대비", "universe")):
+            for hz, n in (("분기", 1), ("1년", 4), ("3년", 12)):
                 bl = blocks(periods, name, key, n)
                 a, b = stats([x for d, x in bl if d < SPLIT]), stats([x for d, x in bl if d >= SPLIT])
                 ok = b["mean"] is not None and b["t"] is not None and b["mean"] > 0 and b["t"] >= 2
                 incomplete = any(p["date"] >= SPLIT and p["rules"].get(name, {}).get("status") == "MISSING_PRICE"
                                  for p in periods)
                 out.append({"rule": name, "vs": label, "horizon": hz, "train": a, "test": b,
-                            "verdict": "INCOMPLETE" if incomplete else ("PASS" if ok else ("�����Ұ�" if b["mean"] is None else "FAIL"))})
+                            "verdict": "INCOMPLETE" if incomplete else ("PASS" if ok else ("판정불가" if b["mean"] is None else "FAIL"))})
     for name in RULES:
-        for label, key in (("SPY ���", "bench"), ("���Ϲ��� ��� ���", "universe")):
+        for label, key in (("SPY 대비", "bench"), ("유니버스 평균 대비", "universe")):
             xs = [p["rules"][name]["ret"] - p[key] for p in periods
                   if p["date"] < HOLDOUT_END and p["rules"].get(name, {}).get("ret") is not None and p[key] is not None]
             st = stats(xs)
             ok = st["mean"] is not None and st["t"] is not None and st["mean"] > 0 and st["t"] >= 2
             incomplete = any(p["date"] < HOLDOUT_END and p["rules"].get(name, {}).get("status") == "MISSING_PRICE"
                              for p in periods)
-            out.append({"rule": name, "vs": label, "horizon": "Ȧ��ƿ�2011-13", "train": {"periods": 0, "mean": None, "t": None, "hit": None},
-                        "test": st, "verdict": "INCOMPLETE" if incomplete else ("PASS" if ok else ("�����Ұ�" if st["mean"] is None else "FAIL"))})
+            out.append({"rule": name, "vs": label, "horizon": "홀드아웃2011-13", "train": {"periods": 0, "mean": None, "t": None, "hit": None},
+                        "test": st, "verdict": "INCOMPLETE" if incomplete else ("PASS" if ok else ("판정불가" if st["mean"] is None else "FAIL"))})
     return out
 
 
 def cagr(periods, name, key=None):
-    """��ü �Ⱓ ������. key�� ������ ��Ģ ��ü, ������ �� ����(bench, universe)."""
+    """전체 기간 연복리. key가 없으면 규칙 자체, 있으면 그 기준(bench, universe)."""
     v, n = 1.0, 0
     for p in periods:
         r = p["rules"].get(name, {}).get("ret") if key is None else p[key]
@@ -414,7 +414,7 @@ def main(data_dir, universe_name="sp500"):
             continue
         time.sleep(0.15)
     if "SPY" not in prices:
-        raise RuntimeError("SPY ������ �� ����")
+        raise RuntimeError("SPY 가격을 못 받음")
     for t in uni:
         cik = ciks.get(t)
         if cik is None:
@@ -427,16 +427,16 @@ def main(data_dir, universe_name="sp500"):
             miss_f.append(t)
     periods = run(uni, annuals, prices, prices["SPY"][0], load_berkshire(data_dir))
     res = evaluate(periods)
-    lines = [f"���Ϲ��� {universe_name} {len(uni)}��, ���� �� ���� {len(miss_p)}��, �繫 �� ���� {len(miss_f)}��",
-             f"�õ��� ��Ģ {TRIALS}��, ���� {SPLIT} ������ Ž��, ���Ĵ� ����, �б� ��ü, �պ���� {COST * 100:.1f}%. "
-             "���Ϲ����� ���� ���� �����̶� ���������� �־� ����� ��Ǯ������.",
-             "S6�� ���� ������ �̾�� ���� �ֽ� �ż�/�ŵ��� ���� ����� �����Ѵ�. SPY �ŷ����� ������ �̹ݿ�."]
+    lines = [f"유니버스 {universe_name} {len(uni)}개, 가격 못 받음 {len(miss_p)}개, 재무 못 받음 {len(miss_f)}개",
+             f"시도한 규칙 {TRIALS}개, 접수 {SPLIT} 이전은 탐색, 이후는 검증, 분기 교체, 왕복비용 {COST * 100:.1f}%. "
+             "유니버스는 현재 구성 종목이라 생존편향이 있어 결과가 부풀려진다.",
+             "S6는 보유 비중을 이어가고 실제 주식 매수/매도에 편도 비용을 적용한다. SPY 거래비용과 세금은 미반영."]
     for r in res:
         a, b = r["train"], r["test"]
-        lines.append(f"{r['verdict']:6} {r['rule']} | {r['vs']} | {r['horizon']} | Ž�� {fmt(a['mean'])}(ǥ�� {a['periods']}) | ���� {fmt(b['mean'])} t={fmt(b['t'], False)}(ǥ�� {b['periods']})")
-    lines.append(f"��ü�Ⱓ ������: SPY {fmt(cagr(periods, '', 'bench'))}, ���Ϲ��� ��� {fmt(cagr(periods, '', 'universe'))}")
+        lines.append(f"{r['verdict']:6} {r['rule']} | {r['vs']} | {r['horizon']} | 탐색 {fmt(a['mean'])}(표본 {a['periods']}) | 검증 {fmt(b['mean'])} t={fmt(b['t'], False)}(표본 {b['periods']})")
+    lines.append(f"전체기간 연복리: SPY {fmt(cagr(periods, '', 'bench'))}, 유니버스 평균 {fmt(cagr(periods, '', 'universe'))}")
     for name in RULES:
-        lines.append(f"��ü�Ⱓ ������: {name[:30]} {fmt(cagr(periods, name))}")
+        lines.append(f"전체기간 연복리: {name[:30]} {fmt(cagr(periods, name))}")
     out = Path(data_dir) / "out"
     out.mkdir(parents=True, exist_ok=True)
     (out / f"screen_{universe_name}.json").write_text(json.dumps(

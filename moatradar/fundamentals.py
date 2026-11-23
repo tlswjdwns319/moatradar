@@ -1,10 +1,10 @@
-"""SEC XBRL ���� �繫(10-K)�� ǰ�� ��ǥ�� �����. ������(filed) ���� ���� ���� �� ����(������ ����).
-�� ���ϴ� ���� ��� �ΰ�(���� �� ��) ��Ģ���� ���� �Ǽ��� ����.
+"""SEC XBRL 연간 재무(10-K)로 품질 지표를 만든다. 공시일(filed) 이후 값은 절대 안 쓴다(룩어헤드 차단).
+못 구하는 값은 비워 두고(추정 안 함) 규칙에서 제외 건수로 센다.
 
-��ǥ(���� ������ �ʿ� ���� ��)
-- roic: �������� x (1 - 21%) / (�ں� + ��ä - ����)
-- fcf: ���������帧 - ��������
-- de: ��ä / �ں�
+지표(전부 가격이 필요 없는 것)
+- roic: 영업이익 x (1 - 21%) / (자본 + 부채 - 현금)
+- fcf: 영업현금흐름 - 설비투자
+- de: 부채 / 자본
 """
 import csv
 import json
@@ -24,7 +24,7 @@ TAGS = {
     "shares": ["WeightedAverageNumberOfDilutedSharesOutstanding"],
     "rev": ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet"],
 }
-MERGE = {"rev"}  # ȸ����� �������� �������� �±װ� �ٲ�� �׸��� �±׸� ��ģ��
+MERGE = {"rev"}  # 회계기준 변경으로 연도마다 태그가 바뀌는 항목은 태그를 합친다
 UNIT = {"shares": "shares"}
 FLOW_KEYS = {"op", "cfo", "capex", "shares", "rev"}
 CACHE_SCHEMA = 2
@@ -45,7 +45,7 @@ def load_cik_map():
 
 
 def extract_annual(facts_json):
-    """companyfacts JSON���� ���� 10-K ���� �̾� {Ű: [{end, filed, val}]}��. �뷮�� �ٿ� ĳ���Ѵ�."""
+    """companyfacts JSON에서 연간 10-K 값만 뽑아 {키: [{end, filed, val}]}로. 용량을 줄여 캐시한다."""
     usg = facts_json.get("facts", {}).get("us-gaap", {})
     out = {}
     for key, tags in TAGS.items():
@@ -65,7 +65,7 @@ def extract_annual(facts_json):
 
 
 def pick(rows, event_date):
-    """������(filed)�� event_date���� ������ �ռ� �� �� ���� �ֱ� �Ⱓ �� ��. ������ ������ �� ������ �̹� ���� ������ ��."""
+    """공시일(filed)이 event_date보다 엄격히 앞선 것 중 가장 최근 기간 말 값. 정정이 있으면 그 시점에 이미 나온 마지막 값."""
     ok = [r for r in (rows or []) if r["filed"] < event_date]
     if not ok:
         return None
@@ -114,7 +114,7 @@ def main(data_dir):
             p.write_text(json.dumps({"schema_version": CACHE_SCHEMA, "annual": annual[tk]}))
         except Exception as ex:
             miss.append(tk)
-            print(f"[fundamentals] {tk} ���� {type(ex).__name__}")
+            print(f"[fundamentals] {tk} 실패 {type(ex).__name__}")
     out_rows, seen = [], set()
     for r in rows:
         key = (r["ticker"], r["observable_at"])
@@ -126,6 +126,6 @@ def main(data_dir):
         w = csv.DictWriter(f, fieldnames=["ticker", "observable_at", "roic", "fcf", "de"])
         w.writeheader()
         w.writerows(out_rows)
-    print(f"�繫 Ȯ�� {len(annual)}��, �� ���� ƼĿ {len(miss)}��")
+    print(f"재무 확보 {len(annual)}개, 못 구한 티커 {len(miss)}개")
     return out_rows
 

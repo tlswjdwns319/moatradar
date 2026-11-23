@@ -23,7 +23,7 @@ Work is isolated on a `codex/` branch; Claude's main-branch edits are not overwr
   A `10-K`/`FY` label alone is insufficient because the document may contain
   quarterly facts too. Instant balance-sheet facts remain supported. Legacy
   annual caches are refreshed under schema version 2.
-- `tests/test_regressions.py`: offline synthetic reproductions of these defects.
+- `tests/test_regressions.py`: 11 offline synthetic/encoding regressions.
   Existing synthetic fixtures and S6 expectations are updated to the new model.
 - `.github/workflows/checks.yml`: full offline pytest suite on PRs and codex
   branches, with read-only repository permissions and no application secrets.
@@ -38,6 +38,11 @@ Local command: `python -m unittest discover -s tests -p test_regressions.py -v`.
 The targeted regression suite passes. The local full pytest suite cannot run
 because pytest is absent and package-index DNS is unavailable. The PR workflow
 is the authority for full-suite results; do not infer a pass before it finishes.
+
+The first branch CI run had 9 failures and 52 passes because a Windows output
+encoding conversion corrupted Korean literals during upload. The source was
+re-uploaded through ASCII-escaped JSON with a Unicode round-trip check. A source
+encoding regression now rejects replacement characters. This did not touch main.
 
 ### Limits and next review
 
