@@ -1348,3 +1348,12 @@ def test_paper_gold_only_user_override_marks_failed_test_in_reason_and_silver_is
     assert P.hedge_entry("SLV", up, set()) is None          # 허용도 통과도 아니면 사지 않는다
     down = [200 - i * 0.2 for i in range(260)]
     assert P.hedge_entry("GLD", down, set())[0] is False    # 추세가 아니면 금도 안 산다
+
+def test_paper_morning_text_shows_korean_name_usd_and_krw_separately_without_inventing():
+    from moatradar import paper
+    s, q = _report_inputs()
+    q[0]["ticker"], q[0]["krw"], q[0]["fx"] = "NVDA", 201450.0, 1343.0
+    t = paper.morning_text("버핏", "d", s, q, [])
+    assert "매수 엔비디아(NVDA) 1.5000주 @ $100.00" in t and "금액 $150.00" in t and "원화 약 201,450원 (거래일 환율 1,343.00)" in t
+    assert "매도 C 2.0000주" in t and "원화 기록 없음" in t   # 한글명이 없으면 티커 그대로, 원화 기록이 없으면 없다고 쓴다(환산 안 함)
+    assert paper.tlabel("ZZZZ") == "ZZZZ"
