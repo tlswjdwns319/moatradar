@@ -923,3 +923,43 @@ def test_paper_krw_cash_not_converted_until_trade():
     held = L["cash"]
     paper.step(L, ["A"], up, "2026-01-06", fx=1600.0)   # 다시 사면 달러 예수금부터 쓴다
     assert L["cash"] < held and abs(L["cash_krw"] - before) < 1e-6
+
+
+def test_etf_ok_dip_rule():
+    from moatradar import paper
+    flat = [100.0] * 260
+    assert paper.etf_ok(flat)[0] is False                          # 고점 근처면 안 산다
+    dip = [100.0] * 255 + [97.0, 93.0, 91.0, 90.0, 89.0]
+    ok, msg = paper.etf_ok(dip)
+    assert ok is False and "5일 급락" in msg                        # 10% 넘게 쌌어도 5일 급락 중이면 기다린다
+    slow = [100.0] * 100 + [100.0 - (i * 0.09) for i in range(160)]
+    ok2, msg2 = paper.etf_ok(slow)
+    assert ok2 is True and "ETF 눌림" in msg2
+    assert paper.etf_ok([100.0] * 10)[0] is False                  # 이력 부족이면 대기
+
+
+def test_buffett_account_etf_and_daily_cap():
+    from moatradar import paper
+    px = {"VOO": 500.0, "A": 100.0, "B": 100.0, "C": 100.0, "QQQ": 400.0}
+    L = paper.new_ledger("2026-01-01", px, 1300.0)
+    allow = {t: (True, "타이밍 통과") for t in "ABC"}
+    etf = {"VOO": (False, "대기: 아직 안 쌈"), "QQQ": (True, "ETF 눌림 (1년 고점 대비 -12.0%)")}
+    paper.step(L, ["A", "B", "C"], px, "2026-01-02", allow=allow, fx=1300.0, etf=etf, max_new=2, strategy="BUFFETT",
+               notes={"A": "버크셔 보유 종목"})
+    buys = [t for t in L["trades"] if t["side"] == "BUY"]
+    assert len(buys) == 2 and [b["ticker"] for b in buys] == ["A", "B"]   # 하루 최대 2건, 확신 없으면 더 안 산다
+    assert "버크셔 보유 종목" in buys[0]["reason"] and "QQQ" not in L["positions"]
+    paper.step(L, ["A", "B", "C"], px, "2026-01-03", allow=allow, fx=1300.0, etf=etf, max_new=5, strategy="BUFFETT")
+    assert "C" in L["positions"] and L["positions"]["QQQ"]["kind"] == "etf"   # 눌린 ETF는 산다
+    assert "VOO" not in L["positions"] and L["waiting"]["VOO"].startswith("대기")
+    assert "ETF 눌림" in [t for t in L["trades"] if t["ticker"] == "QQQ"][0]["reason"]
+    for d in ("2026-01-04", "2026-01-05", "2026-01-06"):           # 선정에서 빠져도 ETF는 안 판다
+        paper.step(L, [], px, d, allow={}, fx=1300.0, etf=etf, strategy="BUFFETT")
+    assert "QQQ" in L["positions"] and "A" not in L["positions"]
+
+
+def test_buffett_picks_dedupes_same_company():
+    from moatradar import paper
+    last = {"rules": {"S5 x": {"picks": ["GOOG", "GOOGL"]}, "S6 y": {"picks": ["NVDA", "GOOG", "ADBE"]}}}
+    picks, notes = paper.buffett_picks(last)
+    assert picks == ["GOOG", "NVDA", "ADBE"] and "GOOG" in notes and "NVDA" not in notes
