@@ -1,4 +1,4 @@
-"""모든 픽스처는 테스트용 가짜 데이터(SYNTHETIC)다. 실제 버크셔 수치가 아니다."""
+"""��� �Ƚ�ó�� �׽�Ʈ�� ��¥ ������(SYNTHETIC)��. ���� ��ũ�� ��ġ�� �ƴϴ�."""
 import json
 from datetime import datetime
 
@@ -57,7 +57,7 @@ def filing(acc, period, t, positions, form="13F-HR", amend=None):
             "amendment_type": amend, "positions": positions}
 
 
-# ---------- 파싱 ----------
+# ---------- �Ľ� ----------
 
 def test_parse_infotable_and_aggregate_other_managers():
     xml = info_xml([
@@ -71,7 +71,7 @@ def test_parse_infotable_and_aggregate_other_managers():
     a = next(p for p in agg if p["cusip"] == "111111111")
     assert a["shares"] == 15 and a["value_usd"] == 1500
     b = next(p for p in agg if p["cusip"] == "222222222")
-    assert b["put_call"] == "Put"  # 풋은 현물과 키가 분리됨
+    assert b["put_call"] == "Put"  # ǲ�� ������ Ű�� �и���
 
 
 def test_parse_infotable_missing_field_raises():
@@ -89,8 +89,8 @@ def test_parse_cover():
 
 def test_value_unit_cutoff():
     rows = parse_infotable(info_xml([("A", "1", 7, 1, "SH", None, None)]))
-    assert aggregate(rows, "2022-11-14")[0]["value_usd"] == 7000   # 천 달러 단위 시절
-    assert aggregate(rows, "2023-02-14")[0]["value_usd"] == 7      # 달러 단위
+    assert aggregate(rows, "2022-11-14")[0]["value_usd"] == 7000   # õ �޷� ���� ����
+    assert aggregate(rows, "2023-02-14")[0]["value_usd"] == 7      # �޷� ����
 
 
 def test_totals_mismatch_raises():
@@ -98,9 +98,9 @@ def test_totals_mismatch_raises():
             "acceptance": "2024-02-14T21:00:00Z", "report_date": "2023-12-31"}
     tbl = {"infotable.xml": info_xml([("A", "1", 10, 1, "SH", None, None)])}
     with pytest.raises(ParseError):
-        parse_filing(meta, cover_xml("12-31-2023", entry=2, value=10), tbl)  # 줄수 불일치
+        parse_filing(meta, cover_xml("12-31-2023", entry=2, value=10), tbl)  # �ټ� ����ġ
     with pytest.raises(ParseError):
-        parse_filing(meta, cover_xml("12-31-2023", entry=1, value=11), tbl)  # 평가액 불일치
+        parse_filing(meta, cover_xml("12-31-2023", entry=1, value=11), tbl)  # �򰡾� ����ġ
     ok = parse_filing(meta, cover_xml("12-31-2023", entry=1, value=10), tbl)
     assert ok["checks"] == {"entry_total_ok": True, "value_total_ok": True}
 
@@ -112,7 +112,7 @@ def test_amendment_without_type_raises():
         parse_filing(meta, cover_xml("12-31-2023"), {"i.xml": info_xml([("A", "1", 1, 1, "SH", None, None)])})
 
 
-# ---------- 변화 계산 ----------
+# ---------- ��ȭ ��� ----------
 
 def test_diff_actions():
     prev = {pos_key(p): {**p, "first_public_at": "t0"} for p in [
@@ -132,13 +132,13 @@ def test_diff_actions():
 
 def test_split_suspect_flagged():
     prev = {pos_key(p): {**p, "first_public_at": "t0"} for p in [pos("A", "ALPHA", 100, 10000)]}
-    cur = {pos_key(p): {**p, "first_public_at": "t1"} for p in [pos("A", "ALPHA", 400, 10400)]}  # 4대1 분할 모양
+    cur = {pos_key(p): {**p, "first_public_at": "t1"} for p in [pos("A", "ALPHA", 400, 10400)]}  # 4��1 ���� ���
     assert "SPLIT_SUSPECT" in diff_holdings(prev, cur)[0]["flags"]
 
 
 def test_real_buy_not_flagged_as_split():
     prev = {pos_key(p): {**p, "first_public_at": "t0"} for p in [pos("A", "ALPHA", 100, 10000)]}
-    cur = {pos_key(p): {**p, "first_public_at": "t1"} for p in [pos("A", "ALPHA", 200, 20000)]}  # 주가 그대로 두 배 매수
+    cur = {pos_key(p): {**p, "first_public_at": "t1"} for p in [pos("A", "ALPHA", 200, 20000)]}  # �ְ� �״�� �� �� �ż�
     assert diff_holdings(prev, cur)[0]["flags"] == []
 
 
@@ -150,7 +150,7 @@ def test_cusip_change_flagged():
     assert all("CUSIP_CHANGE_SUSPECT" in r["flags"] for r in rows)
 
 
-# ---------- 공시 시점(룩어헤드 차단) ----------
+# ---------- ���� ����(������ ����) ----------
 
 def q3_q4_with_late_disclosure():
     q3 = filing("q3", "2023-09-30", "2023-11-14T21:00:00Z", [pos("A", "ALPHA", 100, 1000)])
@@ -171,13 +171,13 @@ def test_events_use_amendment_time_not_original_time():
     events, warnings = build_events([q3, q4, q4a])
     c = [e for e in events if e["cusip"] == "C"]
     assert len(c) == 1 and c[0]["action"] == "NEW"
-    assert c[0]["observable_at"] == "2024-05-15T20:00:00Z"  # 원공시 시각(2월)이 아님
-    assert not any(e["cusip"] == "A" for e in events)  # 변화 없는 종목은 이벤트 아님
+    assert c[0]["observable_at"] == "2024-05-15T20:00:00Z"  # ������ �ð�(2��)�� �ƴ�
+    assert not any(e["cusip"] == "A" for e in events)  # ��ȭ ���� ������ �̺�Ʈ �ƴ�
     assert warnings == []
 
 
 def test_event_revised_later_when_prev_quarter_late_disclosure():
-    # 직전 분기에 비밀 처리돼 있던 종목이 이번 분기엔 공개 -> 그 시점엔 신규처럼 보임, 나중에 실제론 기존 보유로 확인
+    # ���� �б⿡ ��� ó���� �ִ� ������ �̹� �б⿣ ���� -> �� ������ �ű�ó�� ����, ���߿� ������ ���� ������ Ȯ��
     q3 = filing("q3", "2023-09-30", "2023-11-14T21:00:00Z", [pos("A", "ALPHA", 100, 1000)])
     q4 = filing("q4", "2023-12-31", "2024-02-14T21:00:00Z", [pos("A", "ALPHA", 100, 1000), pos("C", "CHUBBISH", 50, 5000)])
     q3a = filing("q3a", "2023-09-30", "2024-03-01T20:00:00Z", [pos("C", "CHUBBISH", 50, 4000)],
@@ -201,7 +201,7 @@ def test_new_holdings_overlap_is_summed():
     row = st[pos_key(q4["positions"][0])]
     assert row["shares"] == 102 and row["value_usd"] == 1020
     before = visible_holdings([q4, a], "2024-02-28T00:00:00Z")
-    assert before[pos_key(q4["positions"][0])]["shares"] == 100  # 정정공시 전에는 합산분이 안 보임
+    assert before[pos_key(q4["positions"][0])]["shares"] == 100  # �������� ������ �ջ���� �� ����
 
 
 def test_new_holdings_identical_line_raises():
@@ -215,10 +215,10 @@ def test_gap_quarter_skipped_with_warning():
     q1 = filing("q1", "2023-03-31", "2023-05-15T21:00:00Z", [pos("A", "ALPHA", 100, 1000)])
     q3 = filing("q3", "2023-09-30", "2023-11-14T21:00:00Z", [pos("A", "ALPHA", 200, 2000)])
     events, warnings = build_events([q1, q3])
-    assert events == [] and any("간격" in w for w in warnings)
+    assert events == [] and any("����" in w for w in warnings)
 
 
-# ---------- 수집 전체 흐름(가짜 EDGAR) ----------
+# ---------- ���� ��ü �帧(��¥ EDGAR) ----------
 
 def fake_edgar(listing, docs):
     sub = {"filings": {"recent": {
@@ -235,7 +235,7 @@ def fake_edgar(listing, docs):
 
     def getter(url):
         if url not in store:
-            raise edgar.FetchError(f"없는 URL {url}")
+            raise edgar.FetchError(f"���� URL {url}")
         return store[url]
     return getter
 
@@ -251,12 +251,12 @@ def test_collect_end_to_end_and_idempotent(tmp_path):
                                  info_xml([("ALPHA", "A", 1000, 100, "SH", None, None), ("BETA", "B", 2000, 200, "SH", None, None)])),
         "0000000000-24-000002": (cover_xml("12-31-2023", entry=2, value=2600),
                                  info_xml([("ALPHA", "A", 1000, 150, "SH", None, None), ("GAMMA", "G", 1600, 40, "SH", None, None)])),
-        "0000000000-13-000003": ("", ""),  # 2013-06-30 이전 기준분기는 아예 내려받지 않음
+        "0000000000-13-000003": ("", ""),  # 2013-06-30 ���� ���غб�� �ƿ� �������� ����
     }
     getter = fake_edgar(listing, docs)
     new = collect(tmp_path, getter=getter)
     assert [r["accession"] for r in new] == ["0000000000-23-000001", "0000000000-24-000002"]
-    assert collect(tmp_path, getter=getter) == []  # 두 번째 실행은 새 공시 없음
+    assert collect(tmp_path, getter=getter) == []  # �� ��° ������ �� ���� ����
 
     events, warnings = build(tmp_path)
     acts = {e["name"]: e["action"] for e in events}
@@ -270,7 +270,7 @@ def test_collect_fails_loudly_when_edgar_unreachable(tmp_path):
         raise edgar.FetchError("blocked")
     with pytest.raises(edgar.FetchError):
         collect(tmp_path, getter=dead)
-    assert list(tmp_path.glob("filings/*.json")) == []  # 실패 시 아무것도 저장 안 함
+    assert list(tmp_path.glob("filings/*.json")) == []  # ���� �� �ƹ��͵� ���� �� ��
 
 
 def test_build_with_no_data_fails(tmp_path):
@@ -292,14 +292,14 @@ def test_normalize_acceptance():
         edgar.normalize_acceptance("2024-05-15 16:13:37")
 
 
-# ---------- AI 해설과 게이지 ----------
+# ---------- AI �ؼ��� ������ ----------
 
 def test_gauge_shape():
     from moatradar.notify import gauge
     assert gauge(0.0) == "[-----" + "-----]"
     assert gauge(1.0) == "[-----#####]"
     assert gauge(-1.0) == "[#####-----]"
-    assert gauge(5.0) == "[-----#####]"  # 100퍼센트 넘으면 가득 찬 채로 고정
+    assert gauge(5.0) == "[-----#####]"  # 100�ۼ�Ʈ ������ ���� �� ä�� ����
 
 
 def test_ai_rejects_invented_numbers(monkeypatch):
@@ -315,8 +315,8 @@ def test_ai_rejects_invented_numbers(monkeypatch):
         return lambda req, timeout=0: R()
 
     facts = "ALPHA INCREASED +12.0%"
-    assert ai.comment(facts, opener_factory("ALPHA 12.0 퍼센트나 늘렸네 게이야 이거 좀 볼만하다")) is not None
-    assert ai.comment(facts, opener_factory("ALPHA 99 퍼센트나 늘렸네 게이야 이거 좀 볼만하다")) is None  # 입력에 없는 숫자
+    assert ai.comment(facts, opener_factory("ALPHA 12.0 �ۼ�Ʈ�� �÷ȳ� ���̾� �̰� �� �����ϴ�")) is not None
+    assert ai.comment(facts, opener_factory("ALPHA 99 �ۼ�Ʈ�� �÷ȳ� ���̾� �̰� �� �����ϴ�")) is None  # �Է¿� ���� ����
 
 
 def test_ai_fail_soft_without_key_or_on_error(monkeypatch):
@@ -337,7 +337,7 @@ def test_notify_latest_cli_registered():
     assert "notify-latest" in inspect.getsource(m)
 
 
-# ---------- 알림 포맷(SYNTHETIC 데이터) ----------
+# ---------- �˸� ����(SYNTHETIC ������) ----------
 
 def _ev(name, action, before, after, pct, flags=(), cusip="000000000"):
     return {"observable_at": "2026-11-16T21:00:04Z", "name": name, "action": action, "cusip": cusip,
@@ -352,9 +352,9 @@ def test_format_new_filing_v5_style_and_flags_excluded():
     evs = [_ev("ALPHA", "INCREASED", 100, 150, 0.5), _ev("BETA", "DECREASED", 100, 10, -0.9),
            _ev("GAMMA", "NEW", 0, 5, None), _ev("DELTA", "INCREASED", 10, 40, 3.0, flags=["SPLIT_SUSPECT"])]
     out = format_new_filing(rec, evs, now=datetime(2026, 11, 23, 8, 0, tzinfo=KST))
-    assert "13F 요약 2026-11-23" in out and "ALPHA +50.0%" in out and "BETA -90.0%" in out
-    assert "DELTA" not in out.split("주의")[0]  # 의심 건은 상세에 안 나옴
-    assert "의심 1건" in out
+    assert "13F ��� 2026-11-23" in out and "ALPHA +50.0%" in out and "BETA -90.0%" in out
+    assert "DELTA" not in out.split("����")[0]  # �ǽ� ���� �󼼿� �� ����
+    assert "�ǽ� 1��" in out
     assert bar(0.5).count("\U0001F7E9") == 5 and bar(-0.9).count("\U0001F7E5") == 9
 
 
@@ -363,7 +363,7 @@ def test_format_heartbeat_and_silent_flag(monkeypatch):
     f = {"acceptance": "2026-11-16T21:00:04Z", "period": "2026-09-30"}
     out = notify.format_heartbeat([f], [_ev("A", "NEW", 0, 1, None, flags=["SPLIT_SUSPECT"])],
                                   now=datetime(2026, 11, 23, 8, 0, tzinfo=KST))
-    assert "무음" in out and "의심 이벤트 1건" in out
+    assert "����" in out and "�ǽ� �̺�Ʈ 1��" in out
     sent = {}
 
     class R:
@@ -394,10 +394,10 @@ def test_ai_model_order_uses_available_list(monkeypatch):
         if req.full_url.endswith("pageSize=200"):
             return R({"models": [{"name": "models/gemini-flash-latest", "supportedGenerationMethods": ["generateContent"]},
                                  {"name": "models/other", "supportedGenerationMethods": ["embedContent"]}]})
-        return R({"candidates": [{"content": {"parts": [{"text": "ALPHA 이거 꽤 많이 샀네 게이야 한번 봐라"}]}}]})
-    assert ai.comment("ALPHA NEW", opener) == "ALPHA 이거 꽤 많이 샀네 게이야 한번 봐라"
+        return R({"candidates": [{"content": {"parts": [{"text": "ALPHA �̰� �� ���� ��� ���̾� �ѹ� ����"}]}}]})
+    assert ai.comment("ALPHA NEW", opener) == "ALPHA �̰� �� ���� ��� ���̾� �ѹ� ����"
     assert any("gemini-flash-latest:generateContent" in c for c in calls)
-    assert not any("gemini-3.1-pro-preview" in c for c in calls)  # 목록에 없는 모델은 안 부름
+    assert not any("gemini-3.1-pro-preview" in c for c in calls)  # ��Ͽ� ���� ���� �� �θ�
     ai._state["order"] = None
 
 
@@ -411,23 +411,23 @@ def test_ai_failed_model_is_dropped_for_rest_of_run(monkeypatch):
     class R:
         def __enter__(s): return s
         def __exit__(s, *a): return False
-        def read(s): return json.dumps({"candidates": [{"content": {"parts": [{"text": "ALPHA 이건 꽤 괜찮아 보이네 게이야"}]}}]}).encode()
+        def read(s): return json.dumps({"candidates": [{"content": {"parts": [{"text": "ALPHA �̰� �� ������ ���̳� ���̾�"}]}}]}).encode()
 
     def opener(req, timeout=0):
         seen.append(req.full_url)
         if "/bad:" in req.full_url:
             raise urllib.error.HTTPError(req.full_url, 429, "quota", {}, None)
         return R()
-    assert ai.comment("ALPHA", opener) == "ALPHA 이건 꽤 괜찮아 보이네 게이야"
-    assert ai.comment("ALPHA", opener) == "ALPHA 이건 꽤 괜찮아 보이네 게이야"
-    assert sum("/bad:" in u for u in seen) == 1  # 두 번째 호출부터는 bad를 건너뜀
+    assert ai.comment("ALPHA", opener) == "ALPHA �̰� �� ������ ���̳� ���̾�"
+    assert ai.comment("ALPHA", opener) == "ALPHA �̰� �� ������ ���̳� ���̾�"
+    assert sum("/bad:" in u for u in seen) == 1  # �� ��° ȣ����ʹ� bad�� �ǳʶ�
     ai._state["order"] = None
 
 
 def test_ai_number_check_ignores_leading_zero_and_commas():
     from moatradar import ai
-    assert ai._nums("2026-09-30 1,000주") >= {"9", "30", "1000"}
-    assert ai._nums("9월") <= ai._nums("기준분기 2026-09-30")
+    assert ai._nums("2026-09-30 1,000��") >= {"9", "30", "1000"}
+    assert ai._nums("9��") <= ai._nums("���غб� 2026-09-30")
 
 
 def test_ai_rejects_english_leak_truncation_and_thought_parts(monkeypatch):
@@ -442,8 +442,8 @@ def test_ai_rejects_english_leak_truncation_and_thought_parts(monkeypatch):
             def read(s): return json.dumps(body).encode()
         return lambda req, timeout=0: R()
 
-    good = "ALPHA 이거 꽤 많이 샀네 게이야 한번 봐라"
-    leak = {"candidates": [{"content": {"parts": [{"text": "야 게이야 이거 좀 많이 샀네 Let's stick strictly"}]}}]}
+    good = "ALPHA �̰� �� ���� ��� ���̾� �ѹ� ����"
+    leak = {"candidates": [{"content": {"parts": [{"text": "�� ���̾� �̰� �� ���� ��� Let's stick strictly"}]}}]}
     cut = {"candidates": [{"finishReason": "MAX_TOKENS", "content": {"parts": [{"text": good}]}}]}
     thought = {"candidates": [{"content": {"parts": [{"text": "thinking in english here", "thought": True}, {"text": good}]}}]}
     assert ai.comment("ALPHA NEW", op(leak)) is None
@@ -456,10 +456,10 @@ def test_ai_rejects_english_leak_truncation_and_thought_parts(monkeypatch):
 
 def test_korean_names_and_fallback():
     from moatradar.names import ko_name
-    assert ko_name("LENNAR CORP") == "레나"
-    assert ko_name("CAPITAL ONE FINL CORP") == "캐피탈원 파이낸셜"
-    assert ko_name("BENDING SPOONS SPA") == "벤딩스푼즈"
-    assert ko_name("ZZZ UNKNOWN INC") == "ZZZ UNKNOWN INC"  # 목록에 없으면 원문 유지
+    assert ko_name("LENNAR CORP") == "����"
+    assert ko_name("CAPITAL ONE FINL CORP") == "ĳ��Ż�� ���̳���"
+    assert ko_name("BENDING SPOONS SPA") == "������Ǭ��"
+    assert ko_name("ZZZ UNKNOWN INC") == "ZZZ UNKNOWN INC"  # ��Ͽ� ������ ���� ����
 
 
 def test_fallback_comment_always_present_and_numberless():
@@ -467,10 +467,10 @@ def test_fallback_comment_always_present_and_numberless():
     for act, pct in (("INCREASED", 0.9), ("INCREASED", 0.1), ("DECREASED", -0.7), ("DECREASED", -0.1), ("NEW", None), ("EXITED", None)):
         for r in range(3):
             t = fallback_comment(_ev("LENNAR CORP", act, 10, 20, pct), r)
-            assert "레나" in t and not any(ch.isdigit() for ch in t)
+            assert "����" in t and not any(ch.isdigit() for ch in t)
 
 
-# ---------- 백테스트(SYNTHETIC 데이터) ----------
+# ---------- ���׽�Ʈ(SYNTHETIC ������) ----------
 
 def _series(start_day=1, n=300, p0=100.0, step=1.0):
     from datetime import date, timedelta
@@ -485,13 +485,13 @@ def _series(start_day=1, n=300, p0=100.0, step=1.0):
 def test_backtest_entry_is_strictly_after_acceptance_day():
     from moatradar.backtest import entry_index, et_date
     dates = [d for d, _ in _series()]
-    # 2026-01-08(목) 21:00Z 접수 -> 접수일 포함 금지, 다음 거래일(01-09)부터
+    # 2026-01-08(��) 21:00Z ���� -> ������ ���� ����, ���� �ŷ���(01-09)����
     i = entry_index(dates, "2026-01-08T21:00:04Z")
     assert dates[i] == "2026-01-09"
-    # 금요일 저녁 접수면 월요일 진입
+    # �ݿ��� ���� ������ ������ ����
     i = entry_index(dates, "2026-01-09T21:00:04Z")
     assert dates[i] == "2026-01-12"
-    # UTC 새벽 접수는 미국 전날 저녁이라 전날로 본다
+    # UTC ���� ������ �̱� ���� �����̶� ������ ����
     assert et_date("2026-01-09T01:30:00Z").isoformat() == "2026-01-08"
 
 
@@ -503,7 +503,7 @@ def test_backtest_forward_return_and_not_yet():
     i = [d for d, _ in s].index(entry)
     assert abs(r - (s[i + 21][1] / s[i][1] - 1)) < 1e-12
     st, r, _ = forward_return(s, "2026-01-08T21:00:04Z", 126)
-    assert st == "NOT_YET" and r is None  # 아직 안 지난 구간은 추정하지 않음
+    assert st == "NOT_YET" and r is None  # ���� �� ���� ������ �������� ����
 
 
 def test_backtest_run_counts_skips_and_excess():
@@ -511,7 +511,7 @@ def test_backtest_run_counts_skips_and_excess():
     ev = lambda cusip, act, flags="": {"observable_at": "2026-01-08T21:00:04Z", "cusip": cusip, "name": "X", "action": act, "flags": flags, "put_call": ""}
     events = [ev("A", "INCREASED"), ev("B", "INCREASED"), ev("C", "DECREASED", "SPLIT_SUSPECT"), ev("D", "NEW")]
     tickers = {"A": "AAA", "B": None, "D": "DDD"}
-    prices = {"SPY": _series(step=0.5), "AAA": _series(step=1.0)}  # DDD 가격 없음
+    prices = {"SPY": _series(step=0.5), "AAA": _series(step=1.0)}  # DDD ���� ����
     rows, skipped = run_backtest(events, tickers, prices)
     assert skipped["NO_TICKER"] == 1 and skipped["FLAGGED"] == 1 and skipped["NO_PRICE"] == 1
     assert {r["horizon"] for r in rows} == {21, 63, 126}
@@ -536,11 +536,11 @@ def test_backtest_parse_yahoo_skips_null_adjclose():
 
 def test_strategies_cluster_stats_and_verdict():
     from moatradar.strategies import cluster_stats, evaluate
-    # 같은 접수일 이벤트는 한 표본으로 묶인다
+    # ���� ������ �̺�Ʈ�� �� ǥ������ ���δ�
     rows = [{"observable_at": f"2024-0{m}-10T21:00:00Z", "excess": 0.05 + 0.01 * k} for m in range(1, 9) for k in range(3)]
     st = cluster_stats(rows)
     assert st["clusters"] == 8 and st["events"] == 24 and st["mean"] > 0
-    assert cluster_stats(rows[:6])["mean"] is None  # 묶음이 모자라면 판정불가
+    assert cluster_stats(rows[:6])["mean"] is None  # ������ ���ڶ�� �����Ұ�
     ev = [{"observable_at": r["observable_at"], "action": "NEW", "horizon": 21, "excess": r["excess"],
            "pct_change": None, "dd252": None, "weight": 0.02} for r in rows]
     res = {x["rule"][:2]: x for x in evaluate(ev)}
@@ -551,13 +551,13 @@ def test_backtest_drawdown_uses_only_past_prices():
     from moatradar.backtest import drawdown_252
     s = _series(n=200, p0=100.0, step=1.0)
     d = drawdown_252(s, "2026-06-01T21:00:00Z")
-    assert d == 0.0  # 계속 오르는 시계열이면 낙폭 0
+    assert d == 0.0  # ��� ������ �ð迭�̸� ���� 0
     s2 = [(dt, p) for dt, p in s]
-    s2[-1] = (s2[-1][0], 1.0)  # 맨 끝 급락은 진입일 이후라서 영향 없어야 함
+    s2[-1] = (s2[-1][0], 1.0)  # �� �� �޶��� ������ ���Ķ� ���� ����� ��
     assert drawdown_252(s2, "2026-06-01T21:00:00Z") == d
 
 
-# ---------- 재무 지표(SYNTHETIC 데이터) ----------
+# ---------- �繫 ��ǥ(SYNTHETIC ������) ----------
 
 def test_fundamentals_point_in_time_and_missing_stays_none():
     from moatradar.fundamentals import features, pick
@@ -569,25 +569,25 @@ def test_fundamentals_point_in_time_and_missing_stays_none():
         "cash": [row("2023-12-31", "2024-02-20", 100.0), row("2024-12-31", "2025-02-20", 50.0)],
         "cfo": [row("2023-12-31", "2024-02-20", 150.0)],
     }
-    # 2024-06 시점에는 2024년 결산(2025-02 공시)을 아직 못 본다
+    # 2024-06 �������� 2024�� ���(2025-02 ����)�� ���� �� ����
     f = features(annual, "2024-06-10T21:00:00Z")
     assert abs(f["roic"] - 100 * 0.79 / (400 + 200 - 100)) < 1e-12 and abs(f["de"] - 0.5) < 1e-12
-    assert f["fcf"] is None  # 설비투자 값이 없으면 추정하지 않음
+    assert f["fcf"] is None  # �������� ���� ������ �������� ����
     f2 = features(annual, "2025-06-10T21:00:00Z")
     assert abs(f2["roic"] - 500 * 0.79 / (900 + 100 - 50)) < 1e-12
-    assert pick(annual["op"], "2024-02-20") is None  # 공시 당일은 못 본다(엄격히 이전만)
+    assert pick(annual["op"], "2024-02-20") is None  # ���� ������ �� ����(������ ������)
 
 
 def test_fundamentals_extract_annual_filters_form_and_period():
     from moatradar.fundamentals import extract_annual
     j = {"facts": {"us-gaap": {"OperatingIncomeLoss": {"units": {"USD": [
-        {"end": "2024-12-31", "filed": "2025-02-20", "val": 5, "form": "10-K", "fp": "FY"},
+        {"start": "2024-01-01", "end": "2024-12-31", "filed": "2025-02-20", "val": 5, "form": "10-K", "fp": "FY"},
         {"end": "2024-09-30", "filed": "2024-11-01", "val": 3, "form": "10-Q", "fp": "Q3"}]}}}}}
     out = extract_annual(j)
     assert len(out["op"]) == 1 and out["op"][0]["val"] == 5
 
 
-# ---- 스크리너 ----
+# ---- ��ũ���� ----
 def test_screen_parse_constituents_and_dot_ticker():
     from moatradar import screen
     page = ("<table><tr><th>Symbol</th><th>Security</th></tr>"
@@ -605,7 +605,7 @@ def test_screen_market_cap_uses_splits_after_date():
               "capex": [{"end": "2019-12-31", "filed": "2020-02-01", "val": 10}],
               "shares": [{"end": "2019-12-31", "filed": "2020-02-01", "val": 10}]}
     rows = [("2020-03-30", 25.0, 25.0), ("2020-04-01", 25.0, 25.0)]
-    # 2020-04-01 이후 4대1 분할: 공시 당시 주식 10주 -> 지금 기준 40주, 종가 25 -> 시총 1000, FCF 50 -> 5%
+    # 2020-04-01 ���� 4��1 ����: ���� ��� �ֽ� 10�� -> ���� ���� 40��, ���� 25 -> ���� 1000, FCF 50 -> 5%
     m = screen.metrics(annual, rows, [("2021-01-01", 4.0)], "2020-04-01")
     assert abs(m["fcfy"] - 0.05) < 1e-9
 
@@ -639,7 +639,7 @@ def test_screen_scorecard_missing_value_fails_and_blocks_compound():
     assert not screen._scorecard_ok({**ok, "revcagr3": None})
     assert not screen._scorecard_ok({**ok, "revcagr3": -0.01})
     assert not screen._scorecard_ok({**ok, "roic5min": 0.09})
-    name = "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20"
+    name = "S1 ǰ��(ROIC 12%+, FCF ����, ��ä���� 1�� ����) �� FCF ���ͷ� ���� 20"
     ps = [{"date": f"2020-0{m}-01", "bench": 0.1, "universe": 0.0, "rules": {name: {"ret": 0.2}}} for m in (1, 2)]
     (d, x), = screen.blocks(ps, name, "bench", 2)
     assert abs(x - (1.2 * 1.2 - 1.1 * 1.1)) < 1e-9
@@ -654,19 +654,20 @@ def test_screen_history_uses_only_filed_data():
     h = screen.history(ann, "2021-04-01")
     assert abs(h["revcagr3"] - 0.1) < 1e-9
     assert abs(h["opm_chg3"] - (20 / 133.1 - 10 / 100)) < 1e-9
-    assert screen.history(ann, "2021-01-01")["revcagr3"] is None  # 2021-02 공시는 아직 모름
+    assert screen.history(ann, "2021-01-01")["revcagr3"] is None  # 2021-02 ���ô� ���� ��
 
 
 def test_screen_buffett_holds_until_fail_and_fills_with_bench():
     from moatradar import screen
     good = {"roic": 0.2, "roic5min": 0.15, "fcf5min": 1.0, "de": 0.5, "revcagr3": 0.05, "opm_chg3": 0.0, "fcfy": 0.08}
-    scored = {"A": {**good, "ret": 0.10}, "B": {**good, "fcfy": 0.03, "ret": 0.50}}  # B는 안 싸서 못 산다
+    scored = {"A": {**good, "ret": 0.10}, "B": {**good, "fcfy": 0.03, "ret": 0.50}}  # B�� �� �μ� �� ���
     hold, ret = screen.buffett_step([], scored, 0.02)
-    assert hold == ["A"]
-    expect = (0.10 + 7 * 0.02) / 8 - screen.COST * 1 / 8
+    assert set(hold) == {"A", "__SPY__"}
+    expect = 0.125 * 1.10 + (0.875 - screen.COST / 2 / 8) * 1.02 - 1
     assert abs(ret - expect) < 1e-12
-    # A가 점수표에서 탈락하면 판다. 싸지 않아진 건(0.03) 탈락 사유가 아니라 계속 보유
+    # A�� ����ǥ���� Ż���ϸ� �Ǵ�. ���� �ʾ��� ��(0.03) Ż�� ������ �ƴ϶� ��� ����
     scored2 = {"A": {**good, "fcfy": 0.03, "ret": 0.0}}
-    assert screen.buffett_step(["A"], scored2, 0.0)[0] == ["A"]
+    assert "A" in screen.buffett_step(hold, scored2, 0.0)[0]
     scored3 = {"A": {**good, "roic": 0.05, "ret": 0.0}}
-    assert screen.buffett_step(["A"], scored3, 0.0)[0] == []
+    assert set(screen.buffett_step(hold, scored3, 0.0)[0]) == {"__SPY__"}
+
