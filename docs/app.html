@@ -64,7 +64,7 @@ const timeLabel=t=>{const d=new Date(t);return Number.isNaN(d.getTime())?esc(t):
 function valuationNote(){return D?.valuation_complete===false?'평가 보류: 가격을 확인하지 못한 보유 종목 '+(D.unpriced||[]).join(', '):D?.stale_prices?.length?'이전 확인 가격으로 평가 중: '+D.stale_prices.join(', '):''}
 function recordAge(ts){const age=Math.max(0,Date.now()-Date.parse(ts));return !Number.isFinite(age)?'':age<60000?'1분 이내 기록':age<3600000?Math.floor(age/60000)+'분 전 기록':age<86400000?Math.floor(age/3600000)+'시간 '+Math.floor(age/60000)%60+'분 전 기록':Math.floor(age/86400000)+'일 전 기록'}
 function status(){const note=valuationNote();return `<div class="status ${loadError||note?'error':''}" role="status">${loadError?esc(loadError):loading?'갱신 중':D?'마지막 데이터 '+timeLabel(D.updated||D.date):'데이터를 불러오는 중'}${note?'<br>'+esc(note):''}${loadError?'<button class="chip" onclick="live()">다시 불러오기</button>':''}</div>${D?'<div class="refresh-line"><span>'+esc(recordAge(D.updated||D.date))+'<br>장중 30분 예약 갱신, 실행과 배포가 늦어질 수 있어.</span><button class="chip" onclick="live()" '+(loading?'disabled':'')+'>새로고침</button></div>':''}`}
-const K=()=>cur==="KRW"&&[D.equity_krw,D.pnl_krw,D.return_krw_pct,D.bench_equity_krw,D.cash_krw].every(finite);
+const K=()=>cur==="KRW"&&[D.equity_krw,D.pnl_krw,D.return_krw_pct,D.cash_krw].every(finite);
 const won=(n,sign)=>(n<0?"-":sign&&n>0?"+":"")+Math.round(Math.abs(n)).toLocaleString("ko-KR")+"원";
 const wnum=(n,sign)=>(n<0?"-":sign&&n>0?"+":"")+Math.round(Math.abs(n)).toLocaleString("ko-KR");
 function acc(){return K()?{eq:D.equity_krw,pnl:D.pnl_krw,pct:D.return_krw_pct,bench:D.bench_equity_krw,cash:D.cash_krw}:{eq:D.equity,pnl:D.equity-D.start_cash,pct:(D.equity-D.start_cash)/D.start_cash,bench:D.bench_equity,cash:D.cash}}
@@ -97,8 +97,8 @@ function chart(){const h=pts(),krw=cur==="KRW",ke=krw?"equity_krw":"equity",kb=k
  const Y=v=>H-25-(v-(low-pad))/(high-low+2*pad)*(H-125);
  const delta=h[h.length-1][ke]-h[0][ke],color=delta>0?'#f04452':delta<0?'#3182f6':'#8b95a1';
  chartState={h,ke,kb,krw,X,Y,W,H};
- const path=k=>h.map((x,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(x[k]).toFixed(1)).join(' ');
- const bench=!D.reference_account&&h.every(x=>finite(x[kb]))?'<path d="'+path(kb)+'" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 5"/>':'';
+ const path=k=>{let pen=false;return h.map((x,i)=>{if(!finite(x[k])){pen=false;return ''}const cmd=pen?'L':'M';pen=true;return cmd+X(i).toFixed(1)+' '+Y(x[k]).toFixed(1)}).join(' ')};
+ const bench=!D.reference_account&&h.some(x=>finite(x[kb]))?'<path d="'+path(kb)+'" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 5"/>':'';
  const lastX=X(h.length-1),lastY=Y(h[h.length-1][ke]);
  return `<div id="chart-readout" class="chart-readout" aria-live="polite"></div>
  <div id="chart-plot" class="chart-plot" role="slider" tabindex="0" aria-label="계좌 평가액 기록 탐색" aria-valuemin="1" aria-valuemax="${h.length}" aria-valuenow="${h.length}">
@@ -109,7 +109,7 @@ function chartPanel(){return `<div class="cardx chart-card">${chart()}
  <div class="chart-ranges" aria-label="차트 조회 기간">${RANGES.map(([k,n])=>`<button aria-pressed="${range===k}" class="${range===k?'on':''}" onclick="setRange('${k}')">${n}</button>`).join('')}</div>
  <div class="month-tools"><span class="chart-meta">${range==='custom'?customMonths+'개월 직접 설정':'누르거나 좌우로 움직여 확인'}</span><button class="chip" aria-expanded="${monthPicker}" onclick="monthPicker=!monthPicker;draw()">기간 설정</button></div>
  ${monthPicker?`<form class="month-form" onsubmit="event.preventDefault();applyMonths()"><label for="chart-months">최근</label><input id="chart-months" type="number" inputmode="numeric" min="1" max="120" step="1" value="${customMonths}" required><span>개월</span><button type="submit">적용</button><div class="month-error" id="month-error" role="status"></div></form>`:''}
- <div class="chart-meta" style="padding:10px 4px 0">${D.reference_account?'실선 VOO 1천만 원 계좌. '+cur+' 기준, 배당과 거래 비용 제외.':'실선 내 계좌, 점선 VOO. '+cur+' 기준, 비용 포함.'}<br>선택한 기간 안에 저장된 기록만 표시해. 기록이 하나면 점으로 보여.</div></div>`}
+ <div class="chart-meta" style="padding:10px 4px 0">${D.reference_account?'실선 VOO 1천만 원 계좌. '+cur+' 기준, 배당과 거래 비용 제외.':D.common_benchmark?'실선 내 계좌(비용 포함), 점선 공통 VOO(배당/비용 제외). '+cur+' 기준.':'실선 내 계좌, 점선 VOO. '+cur+' 기준, 비용 포함.'}<br>선택한 기간 안에 저장된 기록만 표시해. 기록이 하나면 점으로 보여.${D.common_benchmark?'<br>VOO 시작: 11월 24일 00:09, $662.4199, 원금 1천만 원.':""}${D.common_benchmark_missing?'<br>같은 시각의 VOO 기록이 없는 구간은 점선을 비워둬.':""}</div></div>`}
 function chartMoney(n){return chartState.krw?won(n):'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function showChartPoint(index,selected=true){const s=chartState;if(!s)return;index=Math.max(0,Math.min(s.h.length-1,index));const p=s.h[index],value=p[s.ke],base=s.h[0][s.ke],diff=value-base;
  const box=document.getElementById('chart-readout'),plot=document.getElementById('chart-plot');if(!box||!plot)return;
@@ -143,10 +143,10 @@ function compareView(){
  const net=K()?D.excess_krw_pct:D.excess_pct;
  const pp=n=>finite(n)?(n>0?"+":"")+(n*100).toFixed(2)+"%p":"데이터 없음";
  const hasGross=finite(gross),detail=tab==="score";
- const A=acc(),gap=A.eq-A.bench,F=K()?won:m;
- return `<div class="hd"><b>VOO 대비 <span class="${hasGross?cl(gross):'z'}">${hasGross?pp(gross):'비교 데이터 준비 중'}</span></b><span class="badge">${hasGross?'수수료 제외':'집계 대기'}</span></div>
+ const A=acc(),gap=finite(A.bench)?A.eq-A.bench:NaN,F=K()?won:m;
+ return `<div class="hd"><b>${D.common_benchmark?'공통 VOO':'VOO'} 대비 <span class="${hasGross?cl(gross):'z'}">${hasGross?pp(gross):'비교 데이터 준비 중'}</span></b><span class="badge">${hasGross?'계좌 수수료 제외':'집계 대기'}</span></div>
  ${detail?`<div class="sm">수수료 포함 ${pp(net)}. 비용 포함 평가액 차이 ${finite(gap)?F(gap,1):'데이터 없음'}</div>`:''}
- <div class="sm">${hasGross?'비용을 다시 더한 참고 비교야.':'수수료 제외 데이터가 아직 없어.'} 잔액과 손익은 비용 포함 기준이며, 비용 포함 비교는 성적 탭에서 확인할 수 있어.</div>`
+ <div class="sm">${D.common_benchmark?'공통 VOO는 11월 24일 00:09, 1천만 원 기준이야. VOO는 배당과 거래 비용 제외, 계좌 잔액은 비용 포함이야.':hasGross?'비용을 다시 더한 참고 비교야.':'수수료 제외 데이터가 아직 없어.'} 비용 포함 격차는 성적 탭에서 확인해.</div>`
 }
 function home(){if(D.valuation_complete===false)return '<div class="big" style="font-size:28px">평가 보류</div><div class="note">가격이 없는 종목을 0원으로 계산하지 않아. 아래 그래프는 마지막으로 저장된 정상 평가 기록이야.</div>'+controls()+chartPanel()+'<div class="sh">가격 확인 필요</div><div class="note">'+esc((D.unpriced||[]).join(', ')||'보유 종목 가격')+'</div>';const A=acc();const ex=A.eq-A.bench;const F=K()?won:m;const pvv=D.positions.reduce((a,p)=>a+pv(p).value,0),cost=D.positions.reduce((a,p)=>{const v=pv(p);return a+(v.value-v.pnl)},0);;
  return `${compareView()}
@@ -170,10 +170,16 @@ let savedStockQuotes={};try{savedStockQuotes=JSON.parse(localStorage.getItem('mo
 function validStockQuote(x){return x&&typeof x.ts==='string'&&/(Z|[+-]\d\d:\d\d)$/.test(x.ts)&&Number.isFinite(Date.parse(x.ts))&&Date.parse(x.ts)>=Date.parse(STOCK_COMPARE_START)&&finite(x.price)&&x.price>0&&finite(x.bench_price)&&x.bench_price>0}
 function stockRows(p,data=D){const raw=data?.position_history?.[p.ticker],cached=savedStockQuotes[p.ticker];const rows=[...(STOCK_SEED[p.ticker]||[]),...(Array.isArray(cached)?cached:[]),...(Array.isArray(raw)?raw:[])].filter(validStockQuote);return [...new Map(rows.map(x=>[Date.parse(x.ts),x])).values()].sort((a,b)=>chartStamp(a)-chartStamp(b))}
 const VOO_REFERENCE={capital:10000000,ts:'2026-11-23T15:09Z',price:662.419921875,fx:1343.02001953125};
+STOCK_SEED.VOO.push(...[{"ts":"2026-11-23T16:29Z","price":665.4500122070312,"bench_price":665.4500122070312,"source":"37ff977f7d693174b30c844dd2a024e2abc94a9d"},{"ts":"2026-11-23T16:26Z","price":665.6199951171875,"bench_price":665.6199951171875,"source":"77cae43f873507b49a8d9118f591298ddefb89cd"}]);
+function commonVooValue(q){const b=VOO_REFERENCE,krw=b.capital*q.price/b.price;return {krw,usd:krw/b.fx,ret:q.price/b.price-1}}
+function withCommonBenchmark(source){const rows=stockRows({ticker:'VOO'},source),byTime=new Map(rows.map(q=>[Date.parse(q.ts),q])),current=byTime.get(Date.parse(source.updated)),v=current?commonVooValue(current):null;
+ const d={...source,common_benchmark:true,common_benchmark_ready:!!v,bench_equity:v?.usd??null,bench_equity_krw:v?.krw??null,bench_return_pct:v?.ret??null,bench_return_krw_pct:v?.ret??null,bench_return_gross_pct:v?.ret??null,bench_return_krw_gross_pct:v?.ret??null};
+ for(const [out,field] of [['excess_pct','return_pct'],['excess_krw_pct','return_krw_pct'],['excess_gross_pct','return_gross_pct'],['excess_krw_gross_pct','return_krw_gross_pct']])d[out]=v&&finite(source[field])?source[field]-v.ret:null;
+ d.history=(source.history||[]).filter(h=>chartStamp(h)>=Date.parse(VOO_REFERENCE.ts)).map(h=>{const q=byTime.get(chartStamp(h)),p=q?commonVooValue(q):null;return {...h,bench_equity:p?.usd??null,bench_equity_krw:p?.krw??null}});d.common_benchmark_missing=d.history.filter(h=>!finite(h.bench_equity)).length;return d}
 function vooReference(source){const b=VOO_REFERENCE,rows=stockRows({ticker:'VOO'},source).filter(q=>chartStamp(q)>=Date.parse(b.ts));if(!rows.length)throw Error('VOO 평가 기록 없음');const latest=rows[rows.length-1],cash=b.capital/b.fx,qty=cash/b.price,eq=qty*latest.price,eqKrw=eq*b.fx,pnl=eq-cash,pnlKrw=eqKrw-b.capital;
  const p={ticker:'VOO',qty,avg_cost:b.price,price:latest.price,value:eq,value_krw:eqKrw,cost_krw:b.capital,pnl_usd:pnl,pnl_krw:pnlKrw,pnl_pct:pnl/cash,pnl_pct_krw:pnlKrw/b.capital,tranches:'1회',fill_pct:1};
  return {reference_account:true,account:'VOO 1천만',date:latest.ts.slice(0,10),updated:latest.ts,valuation_complete:true,unpriced:[],stale_prices:[],start_cash:cash,start_krw:b.capital,fx_now:b.fx,fx_krw:b.fx,cash:0,cash_krw:0,equity:eq,equity_krw:eqKrw,pnl_usd:pnl,pnl_krw:pnlKrw,return_pct:pnl/cash,return_krw_pct:pnlKrw/b.capital,bench:'VOO',bench_equity:eq,bench_equity_krw:eqKrw,positions:[p],closed_trades:0,win_rate:null,realized_pnl_usd:0,realized_pnl_krw:0,recent_trades:[{ts:b.ts,date:'2026-11-24',ticker:'VOO',side:'BUY',qty,price:b.price,krw:b.capital,reason:'VOO 1천만 원 가격 비교 계좌의 기준 매수 가정. 배당과 거래 비용 제외.'}],position_history:{VOO:rows},history:rows.map(q=>({ts:q.ts,equity:qty*q.price,equity_krw:qty*q.price*b.fx,bench_equity:qty*q.price,bench_equity_krw:qty*q.price*b.fx}))}}
-function vooHome(){const A=acc(),F=K()?won:m;return '<span class="badge">VOO 가격 비교 계좌</span><div class="big">'+F(A.eq)+'</div><div class="dlt '+cl(A.pnl)+'">'+F(A.pnl,1)+' ('+pc(A.pct)+')</div><div class="note">2026년 11월 24일 00:09 KST에 1,000만 원을 VOO에 전액 투자한 가격 비교 계좌야. 시작 가격 $662.4199, 기준 환율 1,343.02원으로 고정했어. 배당과 거래 비용은 제외해.</div>'+controls()+chartPanel()+'<div class="sh">보유 종목</div>'+rowP(D.positions[0])+'<div class="kv"><span>시작 원금</span><b>10,000,000원</b></div><div class="kv"><span>보유 수량</span><b>'+D.positions[0].qty.toFixed(4)+'주</b></div><div class="kv"><span>남은 현금</span><b>0원</b></div><div class="note">기존 세 계좌의 시작일과 장부는 유지돼. 이 계좌는 VOO 가격 변화를 따로 확인하는 비교용이며, 비용과 배당을 포함한 계좌 손익과는 계산 범위가 달라. 추가 가격 기록은 이 브라우저에 보관되며 기기마다 범위가 다를 수 있어.</div>'}
+function vooHome(){const A=acc(),F=K()?won:m;return '<span class="badge">VOO 가격 비교 계좌</span><div class="big">'+F(A.eq)+'</div><div class="dlt '+cl(A.pnl)+'">'+F(A.pnl,1)+' ('+pc(A.pct)+')</div><div class="note">2026년 11월 24일 00:09 KST에 1,000만 원을 VOO에 전액 투자한 가격 비교 계좌야. 시작 가격 $662.4199, 기준 환율 1,343.02원으로 고정했어. 배당과 거래 비용은 제외해.</div><div class="stock-summary"><div><span>매수 금액 (USD)</span><b>$'+D.start_cash.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'</b></div><div><span>현재 평가액 (USD)</span><b>$'+D.equity.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'</b></div></div><div class="kv"><span>매수 단가</span><b>$'+VOO_REFERENCE.price.toFixed(4)+'</b></div>'+controls()+chartPanel()+'<div class="sh">보유 종목</div>'+rowP(D.positions[0])+'<div class="kv"><span>시작 원금</span><b>10,000,000원</b></div><div class="kv"><span>보유 수량</span><b>'+D.positions[0].qty.toFixed(4)+'주</b></div><div class="kv"><span>남은 현금</span><b>0원</b></div><div class="note">기존 세 계좌의 시작일과 장부는 유지돼. 이 계좌는 VOO 가격 변화를 따로 확인하는 비교용이며, 비용과 배당을 포함한 계좌 손익과는 계산 범위가 달라. 추가 가격 기록은 이 브라우저에 보관되며 기기마다 범위가 다를 수 있어.</div>'}
 function vooScore(){const A=acc(),F=K()?won:m;return '<div class="hd"><b>VOO 가격 변화</b></div><div class="kv"><span>시작 원금</span><b>10,000,000원</b></div><div class="kv"><span>현재 평가액</span><b>'+F(A.eq)+'</b></div><div class="kv"><span>평가 손익</span><b class="'+cl(A.pnl)+'">'+F(A.pnl,1)+'</b></div><div class="kv"><span>가격 수익률</span><b class="'+cl(A.pct)+'">'+pc(A.pct)+'</b></div><div class="note">기준 시각 '+stockTime(VOO_REFERENCE.ts)+'. 환율 고정, 배당과 거래 비용 제외. 장기 투자 승률과 실제 거래 성과를 계산하는 계좌는 아니야.</div>'}
 async function recordStockQuotes(data,a,signal){if(!data.positions.length)return;let peer=data,voo=data.positions.find(p=>p.ticker==='VOO'&&!p.stale);if(!voo){for(const url of dataUrls('buffett')){try{const r=await fetch(url,{cache:'no-store',signal});if(!r.ok)continue;peer=await r.json();if(peer.updated!==data.updated)continue;voo=peer.positions?.find(p=>p.ticker==='VOO'&&!p.stale);if(voo)break}catch(e){if(signal.aborted)return}}}
  if(!voo||peer.updated!==data.updated||signal.aborted)return;for(const p of data.positions){const q={ts:data.updated,price:p.price,bench_price:voo.price};if(p.stale||!validStockQuote(q))continue;const old=Array.isArray(savedStockQuotes[p.ticker])?savedStockQuotes[p.ticker]:[],merged=[...new Map([...old.filter(validStockQuote),q].map(x=>[x.ts,x])).values()].sort((a,b)=>chartStamp(a)-chartStamp(b));savedStockQuotes[p.ticker]=merged.length>4096?[merged[0],...merged.slice(-4095)]:merged}
@@ -226,13 +232,14 @@ function validate(d){if(!d||!d.date||![d.start_cash,d.cash,d.equity,d.bench_equi
 function dataUrls(a){return [...new Set(['../data/paper/','data/paper/'].map(p=>new URL(p+AF[a],location.href).href))]}
 async function live(){const id=++requestId,a=acct;if(controller)controller.abort();controller=new AbortController();const signal=controller.signal;loading=true;draw();const timeout=setTimeout(()=>controller?.signal===signal&&controller.abort(),12000);
  try{let data;for(const url of dataUrls(a)){try{const r=await fetch(url,{cache:'no-store',signal});if(!r.ok)throw Error('HTTP '+r.status);data=validate(await r.json());break}catch(e){if(signal.aborted)throw e}}
- if(!data)throw Error('데이터를 읽을 수 없음');if(id!==requestId||a!==acct)return;await recordStockQuotes(data,a,signal);if(id!==requestId||a!==acct)return;D=a==='voo'?vooReference(data):data;loadError='';if(cur==='KRW'&&!finite(D.equity_krw)&&!fx())cur='USD';
+ if(!data)throw Error('데이터를 읽을 수 없음');if(id!==requestId||a!==acct)return;await recordStockQuotes(data,a,signal);if(id!==requestId||a!==acct)return;D=a==='voo'?vooReference(data):withCommonBenchmark(data);loadError='';if(cur==='KRW'&&!finite(D.equity_krw)&&!fx())cur='USD';
  }catch(e){if(id!==requestId||a!==acct)return;loadError=D?'갱신 실패. 이전 데이터를 표시 중이야.':'데이터를 불러오지 못했어. 접근 권한과 데이터 주소를 확인해줘.'}
  finally{clearTimeout(timeout);if(id===requestId){loading=false;draw()}}}
 function wait(){document.getElementById('app').innerHTML='<div class="hd"><b>MoatRadar 모의투자</b><span class="tg">'+TB()+'</span></div>'+status();document.getElementById('tabs').innerHTML=''}
 if(document.addEventListener)document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!loading)live()});
 live();setInterval(()=>{if(!loading&&!document.hidden)live()},60000);
 </script></body></html>
+
 
 
 
