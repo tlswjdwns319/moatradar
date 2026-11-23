@@ -38,8 +38,17 @@
    "bench_equity": 7438.459482894959,
    "equity_krw": 10000000.0,
    "bench_equity_krw": 9990000.0
+  },
+  {
+   "ts": "2026-11-23T14:30Z",
+   "date": "2026-11-23",
+   "equity": 7445.905388283242,
+   "bench_equity": 7776.71767357704,
+   "equity_krw": 10000000.0,
+   "bench_equity_krw": 10444287.521856453
   }
  ],
  "report_extra": [],
- "day_marks": []
+ "day_marks": [],
+ "div_done": []
 }
