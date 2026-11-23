@@ -15,6 +15,7 @@ _REAL_DROP_SELL = _paper.DROP_SELL   # 실제 운영 값(거래일 수). 기존 
 @pytest.fixture(autouse=True)
 def _short_drop_sell(monkeypatch):
     monkeypatch.setattr(_paper, "DROP_SELL", 2)
+    monkeypatch.setattr(_paper, "PARK_VOO", True)   # 옛 파킹 테스트는 파킹이 켜진 동작을 본다(기본값 끔은 따로 시험)
     monkeypatch.setattr(_paper, "PARK_DAILY", 1.0)   # 옛 파킹 테스트는 한도 없이 바로 담는 동작을 본다(분할 투입은 따로 시험)
 from moatradar.collect import collect, parse_filing
 from moatradar.holdings import (
@@ -1704,3 +1705,18 @@ def test_paper_morning_text_gauge_uses_own_target_for_park_trades():
     import inspect, moatradar.paper as P
     src = inspect.getsource(P)
     assert "비상금 채움" in src and "오늘 파킹 한도" in src
+
+
+def test_paper_default_does_not_blindly_park_voo_and_releases_old_parking(monkeypatch):
+    import moatradar.paper as P
+    prices = {"VOO": 100.0, "SGOV": 100.0}
+    led = P.new_ledger("2026-11-24", prices, 1000.0)
+    monkeypatch.setattr(P, "PARK_VOO", True)
+    P.step(led, [], prices, "2026-11-24", fx=1000.0, park=True)
+    assert led["positions"].get("VOO", {}).get("park_qty", 0) > 0   # 켜면 파킹한다
+    monkeypatch.setattr(P, "PARK_VOO", False)
+    P.step(led, [], prices, "2026-11-25", fx=1000.0, park=True)
+    assert led["positions"].get("VOO", {}).get("park_qty", 0) == pytest.approx(0, abs=1e-9)   # 끄면 현금으로 돌린다
+    n = len(led["trades"])
+    P.step(led, [], prices, "2026-11-26", fx=1000.0, park="voo")
+    assert not any(t["ticker"] == "VOO" and t["side"] == "BUY" and "파킹" in t["reason"] for t in led["trades"][n:])
