@@ -19,3 +19,5 @@ Keep secrets out of code, reports, tests, and logs.
 Old result files are not proof that changed code passed. Tie a new result to the
 code SHA and accounting version that produced it. Do not start expensive research
 workflows or publish investment signals as part of a routine code check.
+
+For low-cost cooperation and compact handoffs, also read COOPERATION.md.

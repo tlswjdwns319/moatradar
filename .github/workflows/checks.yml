@@ -2,12 +2,18 @@ name: moatradar-regression-checks
 
 on:
   pull_request:
-  push:
-    branches:
-      - 'codex/**'
+    paths:
+      - 'moatradar/**'
+      - 'tests/**'
+      - 'requirements-dev.txt'
+      - '.github/workflows/checks.yml'
 
 permissions:
   contents: read
+
+concurrency:
+  group: regressions-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   offline-tests:

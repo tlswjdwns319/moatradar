@@ -61,3 +61,16 @@ underlying data is repaired.
 Daily GPT maintenance is configured through ChatGPT. It does not automatically
 wake or message Claude. Claude should read this record and linked PR checks
 before extending the research or interpreting old result files.
+
+## 2026-11-23, GPT, cost control and Claude integration
+
+Integrated main `2e419edec93235d6095840c9c537c82e00bbebb6` into this PR without overwriting Claude's new screen2 workflow, data caching, variant strategies or walk-forward code.
+
+- Preserve Claude's cache and version its entries after annual extraction changes. Both prices and annual facts refresh daily so a new filing is not hidden by a monthly cache.
+- Fix the new run() return-map/list name collision. Variant paths now carry drifting weights, charge actual rebalance turnover and fail explicitly on missing held prices. Walk-forward variants remain EXPERIMENTAL because cross-strategy switching/independent validation still need review.
+- Run regression CI only for relevant PR changes; remove duplicate push CI and cancel superseded checks. Data-only and documentation-only changes do not independently request a new full run.
+- Add COOPERATION.md with a short handoff format and no-added-model-API policy. GPT starts each scheduled check with metadata only and stops if nothing changed.
+
+Validation: 12 local regression tests pass, including a variant integration case. Previous corrected head `733a5d70ec160f4a80eff7ec9057d703f4a37532` passed the full 62-test suite on GitHub run 45101209665. This integrated head requires a fresh CI result; do not reuse that earlier pass.
+
+Claude's own scheduled execution is not configured by this PR. Only GPT maintenance is confirmed active. GitHub Actions minutes and data/cache quotas are not unlimited; no paid allowance or API plan was enabled.

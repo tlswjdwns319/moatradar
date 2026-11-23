@@ -47,6 +47,18 @@ class AccountingRegressions(unittest.TestCase):
         self.assertIsNone(missing["rules"][rule]["ret"])
         self.assertEqual(missing["rules"][rule]["status"], "MISSING_PRICE")
         self.assertAlmostEqual(complete["rules"][rule]["ret"], -.902)
+        variant = next(k for k in complete["rules"] if k.startswith("V "))
+        self.assertAlmostEqual(complete["rules"][variant]["ret"], -.9001)
+
+    def test_variant_holds_drifting_weights_and_fails_on_missing_price(self):
+        scored = {"A": {"roic": .3, "fcf": 1.}}
+        with patch.object(screen, "COST", 0.):
+            returns = screen.variant_series([("a", scored, {"A": 1.}),
+                                             ("b", scored, {"A": -.5})], 1, 4)
+        self.assertAlmostEqual((1 + returns[0]) * (1 + returns[1]) - 1, 0.)
+        missing = screen.variant_series([("a", scored, {"A": .1}),
+                                         ("b", scored, {}), ("c", scored, {"A": .1})], 1, 4)
+        self.assertEqual(missing[1:], [None, None])
 
     def test_cagr_never_stitches_across_unknown_periods(self):
         periods = [{"date": "2020-01-01", "bench": .1, "rules": {"x": {"ret": .2}}},

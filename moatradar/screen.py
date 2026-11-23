@@ -62,6 +62,12 @@ SLOTS = 8
 BUFFETT = "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY"
 MIN_FCFY = 0.06
 RULES["S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY"] = {"special": True}
+VARIANTS = [(n, k) for k in (1, 4) for n in (10, 20, 30, 50)]
+LOOKBACK = 12  # 워크포워드가 성적을 보는 직전 분기 수(3년)
+WF = "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)"
+for _n, _k in VARIANTS:
+    RULES[f"V ROIC 상위 {_n}, {_k}분기마다 교체"] = {"special": True}
+RULES[WF] = {"special": True}
 TRIALS = len(RULES)
 
 
@@ -285,6 +291,67 @@ def buffett_step(hold, scored, br):
     return {t: v / nav for t, v in end.items()}, nav - 1
 
 
+def variant_series(snaps, n, k):
+    """Carry weights between rebalances; missing held prices invalidate the path."""
+    weights, out, invalid = {}, [], False
+    for i, (_, scored, rets) in enumerate(snaps):
+        if invalid:
+            out.append(None)
+            continue
+        target = dict(weights)
+        if i % k == 0:
+            ok = sorted(((t, m["roic"]) for t, m in scored.items()
+                         if m["roic"] is not None and m["fcf"] is not None
+                         and m["roic"] >= 0.12 and m["fcf"] > 0),
+                        key=lambda x: (-x[1], x[0]))
+            picks = [t for t, _ in ok[:n]]
+            target = {t: 1 / len(picks) for t in picks}
+        if not target:
+            out.append(None)
+            continue
+        if any(rets.get(t) is None for t in target):
+            invalid = True
+            out.append(None)
+            continue
+        turnover = sum(abs(target.get(t, 0.) - weights.get(t, 0.))
+                       for t in set(target) | set(weights))
+        gross = {t: w * (1 + rets[t]) for t, w in target.items()}
+        nav = sum(gross.values())
+        fee = COST / 2 * turnover
+        if not math.isfinite(nav) or nav <= 0 or fee >= 1:
+            invalid = True
+            out.append(None)
+            continue
+        out.append(nav * (1 - fee) - 1)
+        weights = {t: v / nav for t, v in gross.items()}
+    return out
+
+
+def walk_forward(series, bench):
+    """매년(4분기마다) 직전 LOOKBACK분기 복리 초과수익이 가장 큰 변형을 골라 그 해에 쓴다. 미래 값은 안 본다."""
+    out, chosen = [], None
+    for i in range(len(bench)):
+        if i < LOOKBACK:
+            out.append((None, None))
+            continue
+        if (i - LOOKBACK) % 4 == 0:
+            best, bv = None, None
+            for name, ser in series.items():
+                win = ser[i - LOOKBACK:i]
+                bw = bench[i - LOOKBACK:i]
+                if any(x is None for x in win) or any(b is None for b in bw):
+                    continue
+                a = b = 1.0
+                for x, y in zip(win, bw):
+                    a *= 1 + x
+                    b *= 1 + y
+                if bv is None or a - b > bv:
+                    best, bv = name, a - b
+            chosen = best
+        out.append((series[chosen][i], chosen) if chosen else (None, None))
+    return out
+
+
 def select(rule, scored):
     ok = [(t, m) for t, m in scored.items() if rule["filter"](m)]
     ok.sort(key=lambda x: -rule["rank"](x[1]))
@@ -294,12 +361,12 @@ def select(rule, scored):
 def run(universe, annuals, prices, bench, berk=()):
     """annuals: {티커: 연간 재무}, prices: {티커: (rows, splits)}, bench: SPY rows."""
     dates = rebalance_dates(FIRST, bench[-1][0])
-    periods, hold = [], {}
+    periods, hold, snaps = [], {}, []
     for d0, d1 in zip(dates, dates[1:]):
         br = hold_return(bench, d0, d1)
         if br is None:
             continue
-        scored, allr, missing_returns = {}, [], 0
+        scored, allr, missing_returns, price_returns = {}, [], 0, {}
         benchmark_entry = entry(bench, d0)
         held = held_at(berk, d0)
         for t in universe:
@@ -310,6 +377,7 @@ def run(universe, annuals, prices, bench, berk=()):
             if not opening or not benchmark_entry or opening[0] != benchmark_entry[0]:
                 continue
             r = hold_return(rows, d0, d1)
+            price_returns[t] = r
             if r is not None:
                 allr.append(r)
             else:
@@ -333,6 +401,15 @@ def run(universe, annuals, prices, bench, berk=()):
                 row["rules"][name] = {"n": len(picks), "ret": sum(rets) / len(rets) - COST if complete else None,
                                       "picks": picks[:30], "status": "OK" if complete else "MISSING_PRICE"}
         periods.append(row)
+        snaps.append((d0, scored, price_returns))
+    series = {f"V ROIC 상위 {n}, {k}분기마다 교체": variant_series(snaps, n, k) for n, k in VARIANTS}
+    for name, ser in series.items():
+        for p, x in zip(periods, ser):
+            if x is not None:
+                p["rules"][name] = {"n": 0, "ret": x, "picks": [], "status": "EXPERIMENTAL"}
+    for p, (x, who) in zip(periods, walk_forward(series, [p["bench"] for p in periods])):
+        if x is not None:
+            p["rules"][WF] = {"n": 0, "ret": x, "picks": [who], "status": "EXPERIMENTAL"}
     return periods
 
 
@@ -372,7 +449,7 @@ def evaluate(periods):
                 incomplete = any(p["date"] >= SPLIT and p["rules"].get(name, {}).get("status") == "MISSING_PRICE"
                                  for p in periods)
                 out.append({"rule": name, "vs": label, "horizon": hz, "train": a, "test": b,
-                            "verdict": "INCOMPLETE" if incomplete else ("PASS" if ok else ("판정불가" if b["mean"] is None else "FAIL"))})
+                            "verdict": "EXPERIMENTAL" if name.startswith("V ") or name == WF else "INCOMPLETE" if incomplete else ("PASS" if ok else ("판정불가" if b["mean"] is None else "FAIL"))})
     for name in RULES:
         for label, key in (("SPY 대비", "bench"), ("유니버스 평균 대비", "universe")):
             xs = [p["rules"][name]["ret"] - p[key] for p in periods
@@ -402,13 +479,38 @@ def fmt(x, pct=True):
     return "-" if x is None else (f"{x * 100:+.1f}%" if pct else f"{x:.2f}")
 
 
+def _cache_path(kind, t):
+    import os
+    base = os.environ.get("MOATRADAR_CACHE")
+    if not base:
+        return None
+    Path(base).mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d")
+    return Path(base) / f"v2_{kind}_{t}_{stamp}.json.gz"
+
+
+def _cached(kind, t, fn):
+    """Use same-day, schema-versioned data; refresh missing or corrupt entries."""
+    import gzip
+    p = _cache_path(kind, t)
+    if p and p.exists():
+        try:
+            return json.loads(gzip.decompress(p.read_bytes()).decode("utf-8"))
+        except Exception:
+            pass
+    v = fn()
+    if p:
+        p.write_bytes(gzip.compress(json.dumps(v).encode("utf-8")))
+    return v
+
+
 def main(data_dir, universe_name="sp500"):
     uni = load_universe(universe_name)
     ciks = fundamentals.load_cik_map()
     annuals, prices, miss_f, miss_p = {}, {}, [], []
     for t in uni + ["SPY"]:
         try:
-            prices[t] = fetch(t)
+            prices[t] = _cached("p", t, lambda t=t: fetch(t))
         except Exception as ex:
             miss_p.append(t)
             continue
@@ -421,8 +523,8 @@ def main(data_dir, universe_name="sp500"):
             miss_f.append(t)
             continue
         try:
-            raw = edgar.http_get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json")
-            annuals[t] = fundamentals.extract_annual(json.loads(raw.decode("utf-8")))
+            annuals[t] = _cached("f", t, lambda cik=cik: fundamentals.extract_annual(json.loads(
+                edgar.http_get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json").decode("utf-8"))))
         except Exception:
             miss_f.append(t)
     periods = run(uni, annuals, prices, prices["SPY"][0], load_berkshire(data_dir))
