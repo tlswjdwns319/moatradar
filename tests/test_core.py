@@ -785,18 +785,30 @@ def test_paper_history_prunes_old_intraday_and_keeps_last_per_day():
     assert "2026-11-20T14:00Z" in days and "2026-11-23T15:00Z" in days       # 최근은 장중 점 유지
 
 
-def test_paper_fx_and_pin_text_no_invention():
+def test_paper_fx_uses_0900_kst_bar_all_day_and_never_invents():
     import io, json
+    from datetime import datetime, timezone
     from moatradar import paper
 
     class R(io.BytesIO):
         def __enter__(self): return self
         def __exit__(self, *a): pass
-    ok = lambda req, timeout=0: R(json.dumps({"chart": {"result": [{"meta": {"regularMarketPrice": 1400.5}}]}}).encode())
+    d = lambda day, h: int(datetime(2026, 11, day, h, tzinfo=timezone.utc).timestamp())
+    payload = {"chart": {"result": [{"timestamp": [d(20, 0), d(20, 5), d(23, 0), d(23, 4)],
+                                     "indicators": {"quote": [{"open": [1340.0, 1342.0, 1345.5, 1350.0]}]}}]}}
+    ok = lambda req, timeout=0: R(json.dumps(payload).encode())
     bad = lambda req, timeout=0: (_ for _ in ()).throw(OSError("x"))
-    assert paper.fx_krw(ok) == 1400.5 and paper.fx_krw(bad) is None
+    # 23일 낮에는 23일 09시 KST(00:00 UTC) 시가를 쓴다. 이후 봉(04시)은 안 쓴다
+    assert paper.fx_krw(ok, datetime(2026, 11, 23, 10, tzinfo=timezone.utc))[0] == 1345.5
+    # 22일(일)은 09시 봉이 없으니 그 이전에 실제로 있던 가장 가까운 봉(20일 05시 UTC)을 쓴다
+    assert paper.fx_krw(ok, datetime(2026, 11, 22, 12, tzinfo=timezone.utc))[0] == 1342.0
+    assert paper.fx_krw(bad) == (None, None)
+
+
+def test_paper_pin_text_no_won_without_fx():
+    from moatradar import paper
     s = {"equity": 100000.0, "pnl_usd": 10.0, "return_pct": 0.0001, "bench_return_pct": 0.0, "positions": [1], "date": "d", "fx_krw": None}
-    assert "원화" not in paper.pin_text(s)          # 환율 없으면 원화 문구 자체를 안 쓴다
+    assert "원화" not in paper.pin_text(s)
     s["fx_krw"] = 1400.5
     assert "원화" in paper.pin_text(s)
 
