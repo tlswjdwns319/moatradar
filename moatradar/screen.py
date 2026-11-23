@@ -220,23 +220,29 @@ def metrics(annual, rows, splits, d):
 
 
 def load_berkshire(data_dir):
-    """분기별 버크셔 보유 티커. 공시가 공개된 뒤(first_public_at)부터만 알 수 있는 정보로 취급한다.
-    반환: [(공개일, {티커})] 오름차순. CUSIP-티커 매핑은 백테스트 때 만든 figi.json을 쓴다."""
-    import csv
+    """Replay raw filings into complete snapshots of the latest known quarter.
+    Old-quarter amendments must not replace newer-quarter holdings.
+    """
+    from .collect import load_filings
+    from .holdings import group_by_period, visible_holdings
     base = Path(data_dir)
     figi_path = base / "cache" / "figi.json"
     if not figi_path.exists():
         return []
     figi = json.loads(figi_path.read_text())
-    by = {}
-    with open(base / "out" / "positions.csv", encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            if r["put_call"]:
-                continue
-            tk = figi.get(r["cusip"])
-            if tk:
-                by.setdefault((r["period"], r["first_public_at"][:10]), set()).add(tk.replace("/", "-").replace(".", "-").upper())
-    return sorted((pub, s) for (_, pub), s in by.items())
+    filings = load_filings(base)
+    groups = group_by_period(filings)
+    snapshots = []
+    for t in sorted({f["acceptance"] for f in filings}):
+        known = [period for period, fs in groups.items()
+                 if any(f["form"] == "13F-HR" and f["acceptance"] <= t for f in fs)]
+        if not known:
+            continue
+        positions = visible_holdings(groups[max(known)], t)
+        tickers = {figi[p["cusip"]].replace("/", "-").replace(".", "-").upper()
+                   for p in positions.values() if not p["put_call"] and figi.get(p["cusip"])}
+        snapshots.append((t[:10], tickers))
+    return snapshots
 
 
 def held_at(berk, d):
@@ -256,29 +262,68 @@ def hold_return(rows, d0, d1):
 
 def buffett_step(hold, scored, br):
     """S6 한 분기. 점수표를 계속 통과하는 보유 종목은 들고 가고, 빈 자리만 싼 우량주로 채운다. 못 채우면 SPY."""
-    keep = [t for t in hold if t in scored and _scorecard_ok(scored[t])]
+    # Weights drift with returns. None marks an unvalueable portfolio and must
+    # propagate rather than silently resetting it to cash in the next quarter.
+    if hold is None:
+        return None, None
+    weights = dict(hold)
+    reserve = weights.pop("__SPY__", 1.0 if not weights else 0.0)
+    if any(t not in scored for t in weights):
+        return None, None
+    keep = {t: w for t, w in weights.items() if _scorecard_ok(scored[t])}
+    sold = sum(w for t, w in weights.items() if t not in keep)
+    reserve += sold * (1 - COST / 2)
     cands = sorted((t for t, m in scored.items() if t not in keep and _scorecard_ok(m) and m["fcfy"] >= MIN_FCFY),
-                   key=lambda t: -scored[t]["fcfy"])
-    new = keep + cands[:max(0, SLOTS - len(keep))]
-    buys = len(new) - len(keep)
-    ret = (sum(scored[t]["ret"] for t in new) + (SLOTS - len(new)) * br) / SLOTS - COST * buys / SLOTS
-    return new, ret
+                   key=lambda t: (-scored[t]["fcfy"], t))
+    for t in cands[:max(0, SLOTS - len(keep))]:
+        purchase = min(1 / SLOTS, reserve / (1 + COST / 2))
+        if purchase <= 0:
+            break
+        keep[t] = purchase
+        reserve -= purchase * (1 + COST / 2)
+    if any(scored[t].get("ret") is None for t in keep):
+        return None, None
+    end = {t: w * (1 + scored[t]["ret"]) for t, w in keep.items()}
+    end["__SPY__"] = max(0.0, reserve) * (1 + br)
+    nav = sum(end.values())
+    if not math.isfinite(nav) or nav <= 0:
+        return None, None
+    return {t: v / nav for t, v in end.items()}, nav - 1
 
 
 def variant_series(snaps, n, k):
-    """ROIC 12% 이상, FCF 흑자 중 ROIC 상위 n개. k분기마다만 교체하고 새로 산 종목에만 비용을 뺀다."""
-    picks, out = [], []
+    """Carry weights between rebalances; missing held prices invalidate the path."""
+    weights, out, invalid = {}, [], False
     for i, (_, scored, rets) in enumerate(snaps):
-        buys = 0
+        if invalid:
+            out.append(None)
+            continue
+        target = dict(weights)
         if i % k == 0:
             ok = sorted(((t, m["roic"]) for t, m in scored.items()
-                         if m["roic"] is not None and m["fcf"] is not None and m["roic"] >= 0.12 and m["fcf"] > 0),
-                        key=lambda x: -x[1])
-            new = [t for t, _ in ok[:n]]
-            buys = len(set(new) - set(picks))
-            picks = new
-        rs = [rets[t] for t in picks if t in rets]
-        out.append(sum(rs) / len(rs) - COST * buys / len(picks) if rs else None)
+                         if m["roic"] is not None and m["fcf"] is not None
+                         and m["roic"] >= 0.12 and m["fcf"] > 0),
+                        key=lambda x: (-x[1], x[0]))
+            picks = [t for t, _ in ok[:n]]
+            target = {t: 1 / len(picks) for t in picks}
+        if not target:
+            out.append(None)
+            continue
+        if any(rets.get(t) is None for t in target):
+            invalid = True
+            out.append(None)
+            continue
+        turnover = sum(abs(target.get(t, 0.) - weights.get(t, 0.))
+                       for t in set(target) | set(weights))
+        gross = {t: w * (1 + rets[t]) for t, w in target.items()}
+        nav = sum(gross.values())
+        fee = COST / 2 * turnover
+        if not math.isfinite(nav) or nav <= 0 or fee >= 1:
+            invalid = True
+            out.append(None)
+            continue
+        out.append(nav * (1 - fee) - 1)
+        weights = {t: v / nav for t, v in gross.items()}
     return out
 
 
@@ -316,44 +361,55 @@ def select(rule, scored):
 def run(universe, annuals, prices, bench, berk=()):
     """annuals: {티커: 연간 재무}, prices: {티커: (rows, splits)}, bench: SPY rows."""
     dates = rebalance_dates(FIRST, bench[-1][0])
-    periods, hold, snaps = [], [], []
+    periods, hold, snaps = [], {}, []
     for d0, d1 in zip(dates, dates[1:]):
         br = hold_return(bench, d0, d1)
         if br is None:
             continue
-        scored, allr, rets = {}, [], {}
+        scored, allr, missing_returns, price_returns = {}, [], 0, {}
+        benchmark_entry = entry(bench, d0)
+        held = held_at(berk, d0)
         for t in universe:
             if t not in prices:
                 continue
             rows, spl = prices[t]
+            opening = entry(rows, d0)
+            if not opening or not benchmark_entry or opening[0] != benchmark_entry[0]:
+                continue
             r = hold_return(rows, d0, d1)
+            price_returns[t] = r
             if r is not None:
                 allr.append(r)
-                rets[t] = r
-            if t in annuals and r is not None:
-                held = held_at(berk, d0)
+            else:
+                missing_returns += 1
+            if t in annuals:
                 scored[t] = {**metrics(annuals[t], rows, spl, d0), "ret": r, "held": (t in held) if held is not None else None}
-        row = {"date": d0, "bench": br, "universe": sum(allr) / len(allr) if allr else None,
+        row = {"date": d0, "bench": br, "universe": sum(allr) / len(allr) if allr and not missing_returns else None,
+               "missing_returns": missing_returns,
                "scored": len(scored), "rules": {}}
         hold, bret = buffett_step(hold, scored, br)
-        row["rules"][BUFFETT] = {"n": len(hold), "ret": bret, "picks": list(hold)}
+        stock_hold = [t for t in (hold or {}) if t != "__SPY__"]
+        row["rules"][BUFFETT] = {"n": len(stock_hold), "ret": bret, "picks": stock_hold,
+                                  "status": "OK" if bret is not None else "MISSING_PRICE"}
         for name, rule in RULES.items():
             if rule.get("special"):
                 continue
             picks = select(rule, scored)
             if picks:
                 rets = [scored[t]["ret"] for t in picks]
-                row["rules"][name] = {"n": len(picks), "ret": sum(rets) / len(rets) - COST, "picks": picks[:30]}
+                complete = all(r is not None for r in rets)
+                row["rules"][name] = {"n": len(picks), "ret": sum(rets) / len(rets) - COST if complete else None,
+                                      "picks": picks[:30], "status": "OK" if complete else "MISSING_PRICE"}
         periods.append(row)
-        snaps.append((d0, scored, rets))
+        snaps.append((d0, scored, price_returns))
     series = {f"V ROIC 상위 {n}, {k}분기마다 교체": variant_series(snaps, n, k) for n, k in VARIANTS}
     for name, ser in series.items():
         for p, x in zip(periods, ser):
             if x is not None:
-                p["rules"][name] = {"n": 0, "ret": x, "picks": []}
+                p["rules"][name] = {"n": 0, "ret": x, "picks": [], "status": "EXPERIMENTAL"}
     for p, (x, who) in zip(periods, walk_forward(series, [p["bench"] for p in periods])):
         if x is not None:
-            p["rules"][WF] = {"n": 0, "ret": x, "picks": [who]}
+            p["rules"][WF] = {"n": 0, "ret": x, "picks": [who], "status": "EXPERIMENTAL"}
     return periods
 
 
@@ -372,7 +428,7 @@ def blocks(periods, name, key, n):
     out = []
     for i in range(0, len(periods) - n + 1, n):
         grp = periods[i:i + n]
-        if any(p["rules"].get(name) is None or p[key] is None for p in grp):
+        if any(p["rules"].get(name, {}).get("ret") is None or p[key] is None for p in grp):
             continue
         a = b = 1.0
         for p in grp:
@@ -390,16 +446,20 @@ def evaluate(periods):
                 bl = blocks(periods, name, key, n)
                 a, b = stats([x for d, x in bl if d < SPLIT]), stats([x for d, x in bl if d >= SPLIT])
                 ok = b["mean"] is not None and b["t"] is not None and b["mean"] > 0 and b["t"] >= 2
+                incomplete = any(p["date"] >= SPLIT and p["rules"].get(name, {}).get("status") == "MISSING_PRICE"
+                                 for p in periods)
                 out.append({"rule": name, "vs": label, "horizon": hz, "train": a, "test": b,
-                            "verdict": "PASS" if ok else ("판정불가" if b["mean"] is None else "FAIL")})
+                            "verdict": "EXPERIMENTAL" if name.startswith("V ") or name == WF else "INCOMPLETE" if incomplete else ("PASS" if ok else ("판정불가" if b["mean"] is None else "FAIL"))})
     for name in RULES:
         for label, key in (("SPY 대비", "bench"), ("유니버스 평균 대비", "universe")):
             xs = [p["rules"][name]["ret"] - p[key] for p in periods
-                  if p["date"] < HOLDOUT_END and p["rules"].get(name) and p[key] is not None]
+                  if p["date"] < HOLDOUT_END and p["rules"].get(name, {}).get("ret") is not None and p[key] is not None]
             st = stats(xs)
             ok = st["mean"] is not None and st["t"] is not None and st["mean"] > 0 and st["t"] >= 2
+            incomplete = any(p["date"] < HOLDOUT_END and p["rules"].get(name, {}).get("status") == "MISSING_PRICE"
+                             for p in periods)
             out.append({"rule": name, "vs": label, "horizon": "홀드아웃2011-13", "train": {"periods": 0, "mean": None, "t": None, "hit": None},
-                        "test": st, "verdict": "PASS" if ok else ("판정불가" if st["mean"] is None else "FAIL")})
+                        "test": st, "verdict": "INCOMPLETE" if incomplete else ("PASS" if ok else ("판정불가" if st["mean"] is None else "FAIL"))})
     return out
 
 
@@ -409,7 +469,7 @@ def cagr(periods, name, key=None):
     for p in periods:
         r = p["rules"].get(name, {}).get("ret") if key is None else p[key]
         if r is None:
-            continue
+            return None
         v *= 1 + r
         n += 1
     return (v ** (4 / n) - 1) if n else None
@@ -425,12 +485,12 @@ def _cache_path(kind, t):
     if not base:
         return None
     Path(base).mkdir(parents=True, exist_ok=True)
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%d" if kind == "p" else "%Y%m")
-    return Path(base) / f"{kind}_{t}_{stamp}.json.gz"
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d")
+    return Path(base) / f"v2_{kind}_{t}_{stamp}.json.gz"
 
 
 def _cached(kind, t, fn):
-    """가격은 하루, 재무는 한 달 안이면 저장본을 쓴다. 저장본이 없거나 깨졌으면 새로 받는다."""
+    """Use same-day, schema-versioned data; refresh missing or corrupt entries."""
     import gzip
     p = _cache_path(kind, t)
     if p and p.exists():
@@ -471,7 +531,8 @@ def main(data_dir, universe_name="sp500"):
     res = evaluate(periods)
     lines = [f"유니버스 {universe_name} {len(uni)}개, 가격 못 받음 {len(miss_p)}개, 재무 못 받음 {len(miss_f)}개",
              f"시도한 규칙 {TRIALS}개, 접수 {SPLIT} 이전은 탐색, 이후는 검증, 분기 교체, 왕복비용 {COST * 100:.1f}%. "
-             "유니버스는 현재 구성 종목이라 생존편향이 있어 결과가 부풀려진다."]
+             "유니버스는 현재 구성 종목이라 생존편향이 있어 결과가 부풀려진다.",
+             "S6는 보유 비중을 이어가고 실제 주식 매수/매도에 편도 비용을 적용한다. SPY 거래비용과 세금은 미반영."]
     for r in res:
         a, b = r["train"], r["test"]
         lines.append(f"{r['verdict']:6} {r['rule']} | {r['vs']} | {r['horizon']} | 탐색 {fmt(a['mean'])}(표본 {a['periods']}) | 검증 {fmt(b['mean'])} t={fmt(b['t'], False)}(표본 {b['periods']})")
@@ -481,5 +542,7 @@ def main(data_dir, universe_name="sp500"):
     out = Path(data_dir) / "out"
     out.mkdir(parents=True, exist_ok=True)
     (out / f"screen_{universe_name}.json").write_text(json.dumps(
-        {"summary": res, "periods": periods, "miss_price": miss_p, "miss_fund": miss_f}, ensure_ascii=False, indent=1), encoding="utf-8")
+        {"schema_version": 2, "accounting": "drifting_weights_stock_side_costs", "summary": res,
+         "periods": periods, "miss_price": miss_p, "miss_fund": miss_f}, ensure_ascii=False, indent=1), encoding="utf-8")
     return lines
+

@@ -8,6 +8,7 @@
 """
 import csv
 import json
+from datetime import date
 from pathlib import Path
 
 from . import edgar
@@ -25,6 +26,17 @@ TAGS = {
 }
 MERGE = {"rev"}  # 회계기준 변경으로 연도마다 태그가 바뀌는 항목은 태그를 합친다
 UNIT = {"shares": "shares"}
+FLOW_KEYS = {"op", "cfo", "capex", "shares", "rev"}
+CACHE_SCHEMA = 2
+
+
+def _annual_duration(item):
+    """A 10-K also contains quarterly facts; require a full fiscal year."""
+    try:
+        days = (date.fromisoformat(item["end"]) - date.fromisoformat(item["start"])).days
+    except (KeyError, TypeError, ValueError):
+        return False
+    return 300 <= days <= 380
 
 
 def load_cik_map():
@@ -41,7 +53,8 @@ def extract_annual(facts_json):
         for tag in tags:
             items = usg.get(tag, {}).get("units", {}).get(UNIT.get(key, "USD"), [])
             rows = [{"end": i["end"], "filed": i["filed"], "val": i["val"]}
-                    for i in items if i.get("form") == "10-K" and i.get("fp") == "FY"]
+                    for i in items if i.get("form") == "10-K" and i.get("fp") == "FY"
+                    and (key not in FLOW_KEYS or _annual_duration(i))]
             if rows and key not in MERGE:
                 out[key] = sorted(rows, key=lambda r: (r["end"], r["filed"]))
                 break
@@ -87,8 +100,10 @@ def main(data_dir):
     for tk in tickers:
         p = cache / f"{tk.replace('/', '_')}.json"
         if p.exists():
-            annual[tk] = json.loads(p.read_text())
-            continue
+            cached = json.loads(p.read_text())
+            if cached.get("schema_version") == CACHE_SCHEMA and "annual" in cached:
+                annual[tk] = cached["annual"]
+                continue
         cik = ciks.get(tk.replace("/", "-").upper())
         if cik is None:
             miss.append(tk)
@@ -96,7 +111,7 @@ def main(data_dir):
         try:
             raw = edgar.http_get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json")
             annual[tk] = extract_annual(json.loads(raw.decode("utf-8")))
-            p.write_text(json.dumps(annual[tk]))
+            p.write_text(json.dumps({"schema_version": CACHE_SCHEMA, "annual": annual[tk]}))
         except Exception as ex:
             miss.append(tk)
             print(f"[fundamentals] {tk} 실패 {type(ex).__name__}")
@@ -113,3 +128,4 @@ def main(data_dir):
         w.writerows(out_rows)
     print(f"재무 확보 {len(annual)}개, 못 구한 티커 {len(miss)}개")
     return out_rows
+

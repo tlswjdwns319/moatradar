@@ -581,7 +581,7 @@ def test_fundamentals_point_in_time_and_missing_stays_none():
 def test_fundamentals_extract_annual_filters_form_and_period():
     from moatradar.fundamentals import extract_annual
     j = {"facts": {"us-gaap": {"OperatingIncomeLoss": {"units": {"USD": [
-        {"end": "2024-12-31", "filed": "2025-02-20", "val": 5, "form": "10-K", "fp": "FY"},
+        {"start": "2024-01-01", "end": "2024-12-31", "filed": "2025-02-20", "val": 5, "form": "10-K", "fp": "FY"},
         {"end": "2024-09-30", "filed": "2024-11-01", "val": 3, "form": "10-Q", "fp": "Q3"}]}}}}}
     out = extract_annual(j)
     assert len(out["op"]) == 1 and out["op"][0]["val"] == 5
@@ -662,14 +662,14 @@ def test_screen_buffett_holds_until_fail_and_fills_with_bench():
     good = {"roic": 0.2, "roic5min": 0.15, "fcf5min": 1.0, "de": 0.5, "revcagr3": 0.05, "opm_chg3": 0.0, "fcfy": 0.08}
     scored = {"A": {**good, "ret": 0.10}, "B": {**good, "fcfy": 0.03, "ret": 0.50}}  # B는 안 싸서 못 산다
     hold, ret = screen.buffett_step([], scored, 0.02)
-    assert hold == ["A"]
-    expect = (0.10 + 7 * 0.02) / 8 - screen.COST * 1 / 8
+    assert set(hold) == {"A", "__SPY__"}
+    expect = 0.125 * 1.10 + (0.875 - screen.COST / 2 / 8) * 1.02 - 1
     assert abs(ret - expect) < 1e-12
     # A가 점수표에서 탈락하면 판다. 싸지 않아진 건(0.03) 탈락 사유가 아니라 계속 보유
     scored2 = {"A": {**good, "fcfy": 0.03, "ret": 0.0}}
-    assert screen.buffett_step(["A"], scored2, 0.0)[0] == ["A"]
+    assert "A" in screen.buffett_step(hold, scored2, 0.0)[0]
     scored3 = {"A": {**good, "roic": 0.05, "ret": 0.0}}
-    assert screen.buffett_step(["A"], scored3, 0.0)[0] == []
+    assert set(screen.buffett_step(hold, scored3, 0.0)[0]) == {"__SPY__"}
 
 
 def test_screen_variant_cost_only_on_rebalance_and_walkforward_no_lookahead():
@@ -677,7 +677,7 @@ def test_screen_variant_cost_only_on_rebalance_and_walkforward_no_lookahead():
     sc = {"A": {"roic": 0.3, "fcf": 1.0}, "B": {"roic": 0.2, "fcf": 1.0}, "C": {"roic": 0.05, "fcf": 1.0}}
     snaps = [("d0", sc, {"A": 0.1, "B": 0.0, "C": 0.5}), ("d1", sc, {"A": 0.2, "B": 0.0, "C": 0.5})]
     ser = screen.variant_series(snaps, 2, 4)  # 4분기마다 교체: 두 번째 분기는 비용 없음
-    assert abs(ser[0] - (0.05 - screen.COST)) < 1e-12 and abs(ser[1] - 0.10) < 1e-12
+    assert abs(ser[0] - (1.05 * (1 - screen.COST / 2) - 1)) < 1e-12 and abs(ser[1] - (0.55 / 1.05 * 0.2)) < 1e-12
     # 워크포워드: 12분기 전엔 선택 안 함, 선택은 직전 구간만 본다
     good, bad = [0.02] * 20, [-0.02] * 20
     bench = [0.0] * 20
@@ -688,3 +688,4 @@ def test_screen_variant_cost_only_on_rebalance_and_walkforward_no_lookahead():
     late = [-0.02] * 12 + [0.5] * 8
     out2 = screen.walk_forward({"late": late, "ok": [0.01] * 20}, bench)
     assert out2[12][1] == "ok"
+

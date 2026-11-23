@@ -1,5 +1,9 @@
 # MoatRadar
 
+Maintenance and collaboration: read [MAINTENANCE.md](MAINTENANCE.md) and
+[AGENTS.md](AGENTS.md). Existing `data/out` results predate the backtest accounting
+fixes described there; do not treat them as results of the corrected code.
+
 버크셔 해서웨이 13F 기반 리서치/스카우트 엔진. 알림 전용이고 주문 기능은 없다.
 기존 5종목 가치평가 엔진(valuation-engine)과는 저장소, 상태 파일, 테스트, 워크플로, 시크릿이 전부 별개다.
 
@@ -64,3 +68,4 @@ python -m moatradar build                # 저장된 공시로 CSV만 재생성
 
 2. 백테스트: events.csv의 observable_at 다음 거래일 시가 이후로만 진입. 공시 지연 반영. 가격 데이터 출처 확정 필요.
 3. 가벼운 숫자 필터.
+
