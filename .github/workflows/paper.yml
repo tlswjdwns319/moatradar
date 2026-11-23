@@ -31,7 +31,7 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
           MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
-          MOATRADAR_SITE_URL: ${{ secrets.MOATRADAR_SITE_URL }}
+          MOATRADAR_SITE_URL: ${{ secrets.MOATRADAR_SITE_URL || 'https://moatradar.pages.dev' }}
         run: python -m moatradar paper
       - name: Commit paper ledger
         run: |
