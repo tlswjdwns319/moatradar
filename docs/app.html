@@ -27,7 +27,7 @@ button{cursor:pointer;font:inherit}button:focus-visible,[role=button]:focus-visi
 .ic{width:48px;height:48px;border-radius:15px;background:#26324a;color:#8fb4ff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;margin-right:14px;flex:none;letter-spacing:-.3px}
 .nm{font-weight:600;font-size:17px}.r{text-align:right}.r .nm{font-size:17px}
 .cardx{background:var(--card);border-radius:18px;padding:14px 12px 12px;margin-top:14px}
-.chips{display:flex;gap:6px;padding:2px 4px 6px}.chip{border:0;background:var(--pill);color:var(--sub);font-size:13px;border-radius:999px;padding:6px 12px}.chip.on{background:#fff;color:#000}
+.chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:2px 4px 6px}.chips .chip{padding:6px 2px;white-space:nowrap}.chip{border:0;background:var(--pill);color:var(--sub);font-size:13px;border-radius:999px;padding:6px 12px}.chip.on{background:#fff;color:#000}
 .kv{display:flex;justify-content:space-between;padding:12px 0;font-size:15px}.kv span:first-child{color:var(--sub)}
 .bar{height:8px;background:#3a3a45;border-radius:4px;overflow:hidden;display:flex;margin:10px 0}.seg{height:100%}
 .nav{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 14px);display:flex;justify-content:center;pointer-events:none}
@@ -63,8 +63,14 @@ const m=(n,sign)=>{const w=cur==="KRW"&&fx();const t=num(n,sign);return w?t+"원
 const pc=n=>(n>0?"+":"")+(n*100).toFixed(1)+"%";
 const cl=n=>Math.abs(n)<1e-9?"z":n>0?"up":"dn";
 function pts(){const h=D.history||[];if(range==="all"||!h.length)return h;
- const last=new Date(h[h.length-1].ts||h[h.length-1].date+"T00:00Z").getTime();const span=range==="1d"?864e5:range==="1w"?6048e5:2592e6;
- const f=h.filter(x=>last-new Date(x.ts||x.date+"T00:00Z").getTime()<=span);return f.length?f:h}
+ const stamp=x=>new Date(x.ts||x.date+"T00:00Z").getTime();
+ const last=stamp(h[h.length-1]);if(!Number.isFinite(last))return h;
+ const cutoff=new Date(last);
+ if(range==="1d"||range==="1w")cutoff.setUTCDate(cutoff.getUTCDate()-(range==="1d"?1:7));
+ else{const months={"1m":1,"6m":6,"1y":12}[range];if(!months)return h;
+ const day=cutoff.getUTCDate();cutoff.setUTCDate(1);cutoff.setUTCMonth(cutoff.getUTCMonth()-months);
+ const end=new Date(Date.UTC(cutoff.getUTCFullYear(),cutoff.getUTCMonth()+1,0)).getUTCDate();cutoff.setUTCDate(Math.min(day,end));}
+ return h.filter(x=>stamp(x)>=cutoff.getTime()&&stamp(x)<=last)}
 function chart(){const h=pts();const W=480,H=170;const c0=D.equity>=D.start_cash?"#f04452":"#3182f6";
  if(h.length<2){const y=H/2;return `<svg viewBox="0 0 ${W} ${H}" width="100%"><line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="#3a3a45" stroke-dasharray="4 4"/><circle cx="${W-20}" cy="${y}" r="6" fill="${c0}"/><text x="${W/2}" y="${y-18}" text-anchor="middle" fill="#8b95a1" font-size="14">점이 하나뿐이다. 시세가 쌓이면 선이 그려진다.</text></svg>`}
  const kk=K()&&h.every(x=>x.equity_krw!=null);const ke=kk?"equity_krw":"equity",kb=kk?"bench_equity_krw":"bench_equity";const all=h.flatMap(x=>[x[ke],x[kb]]),lo=Math.min(...all),hi=Math.max(...all);
@@ -91,7 +97,7 @@ function compareView(){
  ${detail?`<div class="sm">수수료 포함 ${pp(net)}. 비용 포함 평가액 차이 ${finite(gap)?F(gap,1):'데이터 없음'}</div>`:''}
  <div class="sm">${hasGross?'비용을 다시 더한 참고 비교야.':'수수료 제외 데이터가 아직 없어.'} 잔액과 손익은 비용 포함 기준이며, 비용 포함 비교는 성적 탭에서 확인할 수 있어.</div>`
 }
-function home(){const A=acc();const ex=A.eq-A.bench;const F=K()?won:m;const pvv=D.positions.reduce((a,p)=>a+pv(p).value,0),cost=D.positions.reduce((a,p)=>{const v=pv(p);return a+(v.value-v.pnl)},0);const rg=[["1d","1일"],["1w","1주"],["1m","1개월"],["all","전체"]];
+function home(){const A=acc();const ex=A.eq-A.bench;const F=K()?won:m;const pvv=D.positions.reduce((a,p)=>a+pv(p).value,0),cost=D.positions.reduce((a,p)=>{const v=pv(p);return a+(v.value-v.pnl)},0);const rg=[["1d","1일"],["1w","1주일"],["1m","1개월"],["6m","6개월"],["1y","1년"],["all","전체"]];
  return `${compareView()}
  <div class="big">${F(A.eq)} <span style="color:var(--sub);font-size:26px">&rsaquo;</span></div>
  <div class="dlt ${cl(A.pnl)}">${F(A.pnl,1)} (${pc(A.pct)})</div>
