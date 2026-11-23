@@ -6,14 +6,14 @@
    "horizon": "분기",
    "train": {
     "periods": 48,
-    "mean": 0.006558310927530099,
-    "t": 1.3548855335610797,
+    "mean": 0.00655831135368901,
+    "t": 1.3548848606380859,
     "hit": 0.5416666666666666
    },
    "test": {
     "periods": 15,
-    "mean": -0.021518476733037386,
-    "t": -1.3708679287888899,
+    "mean": -0.021518480533187567,
+    "t": -1.3708684699469353,
     "hit": 0.4
    },
    "verdict": "FAIL"
@@ -24,8 +24,8 @@
    "horizon": "1년",
    "train": {
     "periods": 12,
-    "mean": 0.022399473214485748,
-    "t": 1.9600308947055363,
+    "mean": 0.0223994768594936,
+    "t": 1.9600199402334897,
     "hit": 0.5
    },
    "test": {
@@ -60,14 +60,14 @@
    "horizon": "분기",
    "train": {
     "periods": 48,
-    "mean": -0.005693958674142796,
-    "t": -1.257885478682044,
+    "mean": -0.005693960485382466,
+    "t": -1.2578858530658414,
     "hit": 0.4375
    },
    "test": {
     "periods": 15,
-    "mean": -0.01745468648595534,
-    "t": -1.2081878164436026,
+    "mean": -0.01745469136731924,
+    "t": -1.2081881851284488,
     "hit": 0.26666666666666666
    },
    "verdict": "FAIL"
@@ -78,8 +78,8 @@
    "horizon": "1년",
    "train": {
     "periods": 12,
-    "mean": -0.027041231188009524,
-    "t": -2.4278993917593614,
+    "mean": -0.02704124060313993,
+    "t": -2.42789955697577,
     "hit": 0.25
    },
    "test": {
@@ -114,14 +114,14 @@
    "horizon": "분기",
    "train": {
     "periods": 48,
-    "mean": 0.005937757805250038,
-    "t": 1.4008941415598049,
+    "mean": 0.0059377598580307904,
+    "t": 1.4008942779446065,
     "hit": 0.5208333333333334
    },
    "test": {
     "periods": 15,
-    "mean": -0.002099039341881907,
-    "t": -0.23743897943696038,
+    "mean": -0.002099040223030935,
+    "t": -0.23743925293879625,
     "hit": 0.5333333333333333
    },
    "verdict": "FAIL"
@@ -132,8 +132,8 @@
    "horizon": "1년",
    "train": {
     "periods": 12,
-    "mean": 0.023469660375053075,
-    "t": 1.498510827432684,
+    "mean": 0.023469665640867415,
+    "t": 1.4985086432577992,
     "hit": 0.75
    },
    "test": {
@@ -168,14 +168,14 @@
    "horizon": "분기",
    "train": {
     "periods": 48,
-    "mean": -0.006314511796422857,
-    "t": -1.4828742151560432,
+    "mean": -0.006314511981040685,
+    "t": -1.4828740393749247,
     "hit": 0.3541666666666667
    },
    "test": {
     "periods": 15,
-    "mean": 0.001964750905200141,
-    "t": 0.2384079551759825,
+    "mean": 0.0019647489428373946,
+    "t": 0.2384077262903743,
     "hit": 0.6
    },
    "verdict": "FAIL"
@@ -186,8 +186,8 @@
    "horizon": "1년",
    "train": {
     "periods": 12,
-    "mean": -0.025971044027442197,
-    "t": -1.49861387017585,
+    "mean": -0.025971051821766112,
+    "t": -1.4986148202067553,
     "hit": 0.16666666666666666
    },
    "test": {
@@ -222,14 +222,14 @@
    "horizon": "분기",
    "train": {
     "periods": 48,
-    "mean": 0.0073283955114012145,
-    "t": 1.4364185020473192,
+    "mean": 0.00732839764157938,
+    "t": 1.436417959168297,
     "hit": 0.5208333333333334
    },
    "test": {
     "periods": 15,
-    "mean": -0.019702750031520586,
-    "t": -1.1252335319522162,
+    "mean": -0.019702754736546473,
+    "t": -1.1252341251174378,
     "hit": 0.5333333333333333
    },
    "verdict": "FAIL"
@@ -240,8 +240,8 @@
    "horizon": "1년",
    "train": {
     "periods": 12,
-    "mean": 0.026150695944783725,
-    "t": 1.9250885773426456,
+    "mean": 0.026150707586072092,
+    "t": 1.9250794846798855,
     "hit": 0.75
    },
    "test": {
@@ -276,14 +276,14 @@
    "horizon": "분기",
    "train": {
     "periods": 48,
-    "mean": -0.004923874090271681,
-    "t": -1.0061101070531013,
+    "mean": -0.004923874197492096,
+    "t": -1.0061100262333127,
     "hit": 0.4375
    },
    "test": {
     "periods": 15,
-    "mean": -0.015638959784438536,
-    "t": -0.9194968002492434,
+    "mean": -0.01563896557067814,
+    "t": -0.9194972194820935,
     "hit": 0.3333333333333333
    },
    "verdict": "FAIL"
@@ -294,8 +294,8 @@
    "horizon": "1년",
    "train": {
     "periods": 12,
-    "mean": -0.023290008457711547,
-    "t": -1.7748437188153754,
+    "mean": -0.023290009876561435,
+    "t": -1.7748438335678127,
     "hit": 0.3333333333333333
    },
    "test": {
@@ -330,14 +330,14 @@
    "horizon": "분기",
    "train": {
     "periods": 32,
-    "mean": -0.013153096621863189,
-    "t": -1.6602051659554478,
+    "mean": -0.013153091551783892,
+    "t": -1.6602059152038353,
     "hit": 0.46875
    },
    "test": {
     "periods": 15,
-    "mean": -0.012118598803232435,
-    "t": -0.7477105841708886,
+    "mean": -0.012118599388145575,
+    "t": -0.7477102517413059,
     "hit": 0.5333333333333333
    },
    "verdict": "FAIL"
@@ -348,8 +348,8 @@
    "horizon": "1년",
    "train": {
     "periods": 8,
-    "mean": -0.054849242428164316,
-    "t": -1.2955534151863415,
+    "mean": -0.05484922552144306,
+    "t": -1.2955525957951144,
     "hit": 0.375
    },
    "test": {
@@ -384,14 +384,14 @@
    "horizon": "분기",
    "train": {
     "periods": 32,
-    "mean": -0.0246744155110037,
-    "t": -3.046328431929081,
+    "mean": -0.024674401866563934,
+    "t": -3.046328158262879,
     "hit": 0.34375
    },
    "test": {
     "periods": 15,
-    "mean": -0.008054808556150388,
-    "t": -0.5185708440232516,
+    "mean": -0.008054810222277246,
+    "t": -0.5185709173549261,
     "hit": 0.4666666666666667
    },
    "verdict": "FAIL"
@@ -402,8 +402,8 @@
    "horizon": "1년",
    "train": {
     "periods": 8,
-    "mean": -0.09946415283512156,
-    "t": -2.593884563776211,
+    "mean": -0.09946411422326765,
+    "t": -2.593886156211134,
     "hit": 0.25
    },
    "test": {
@@ -438,8 +438,8 @@
    "horizon": "분기",
    "train": {
     "periods": 7,
-    "mean": -0.09011733934008234,
-    "t": -1.4270695757731726,
+    "mean": -0.09011744250856135,
+    "t": -1.4270728788321947,
     "hit": 0.2857142857142857
    },
    "test": {
@@ -492,8 +492,8 @@
    "horizon": "분기",
    "train": {
     "periods": 7,
-    "mean": -0.11573212552220812,
-    "t": -1.6843137524921832,
+    "mean": -0.11573218271492762,
+    "t": -1.68431495237079,
     "hit": 0.2857142857142857
    },
    "test": {
@@ -546,14 +546,14 @@
    "horizon": "분기",
    "train": {
     "periods": 48,
-    "mean": -0.006537542602814149,
-    "t": -1.8045418782763858,
+    "mean": -0.00653754144865884,
+    "t": -1.8045436876452692,
     "hit": 0.22916666666666666
    },
    "test": {
     "periods": 15,
-    "mean": 0.005405569670019372,
-    "t": 0.5949941521654278,
+    "mean": 0.0054055626500900825,
+    "t": 0.594993518399908,
     "hit": 0.4666666666666667
    },
    "verdict": "FAIL"
@@ -564,8 +564,8 @@
    "horizon": "1년",
    "train": {
     "periods": 12,
-    "mean": -0.027648113328604857,
-    "t": -2.2109537580378613,
+    "mean": -0.02764810717404928,
+    "t": -2.210955853891976,
     "hit": 0.08333333333333333
    },
    "test": {
@@ -600,14 +600,14 @@
    "horizon": "분기",
    "train": {
     "periods": 48,
-    "mean": -0.018789812204487045,
-    "t": -4.059132545785794,
+    "mean": -0.018789813287730318,
+    "t": -4.059124425713785,
     "hit": 0.22916666666666666
    },
    "test": {
     "periods": 15,
-    "mean": 0.009469359917101421,
-    "t": 0.7170901614067338,
+    "mean": 0.009469351815958411,
+    "t": 0.7170895809911952,
     "hit": 0.6
    },
    "verdict": "FAIL"
@@ -618,8 +618,8 @@
    "horizon": "1년",
    "train": {
     "periods": 12,
-    "mean": -0.07708881773110013,
-    "t": -5.840154345258193,
+    "mean": -0.0770888246366828,
+    "t": -5.840160763460865,
     "hit": 0.08333333333333333
    },
    "test": {
@@ -649,6 +649,978 @@
    "verdict": "판정불가"
   },
   {
+   "rule": "V ROIC 상위 10, 1분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 10, 1분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 10, 1분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 10, 1분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 10, 1분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 10, 1분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 20, 1분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 20, 1분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 20, 1분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 20, 1분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 20, 1분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 20, 1분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 30, 1분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 30, 1분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 30, 1분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 30, 1분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 30, 1분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 30, 1분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 50, 1분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 50, 1분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 50, 1분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 50, 1분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 50, 1분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 50, 1분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 10, 4분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 10, 4분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 10, 4분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 10, 4분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 10, 4분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 10, 4분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 20, 4분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 20, 4분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 20, 4분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 20, 4분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 20, 4분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 20, 4분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 30, 4분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 30, 4분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 30, 4분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 30, 4분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 30, 4분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 30, 4분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 50, 4분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 50, 4분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 50, 4분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 50, 4분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 50, 4분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 50, 4분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)",
+   "vs": "SPY 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)",
+   "vs": "SPY 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)",
+   "vs": "SPY 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)",
+   "vs": "유니버스 평균 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)",
+   "vs": "유니버스 평균 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)",
+   "vs": "유니버스 평균 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
    "rule": "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20",
    "vs": "SPY 대비",
    "horizon": "홀드아웃2011-13",
@@ -660,8 +1632,8 @@
    },
    "test": {
     "periods": 12,
-    "mean": 0.003734336591488124,
-    "t": 0.5106173683496015,
+    "mean": 0.0037342883602048474,
+    "t": 0.5106068209761199,
     "hit": 0.5
    },
    "verdict": "FAIL"
@@ -678,8 +1650,8 @@
    },
    "test": {
     "periods": 12,
-    "mean": -0.010322039319757193,
-    "t": -1.1562534153393593,
+    "mean": -0.010322060024310284,
+    "t": -1.1562539869690525,
     "hit": 0.3333333333333333
    },
    "verdict": "FAIL"
@@ -696,8 +1668,8 @@
    },
    "test": {
     "periods": 12,
-    "mean": 0.005483238794935436,
-    "t": 0.7686270877627369,
+    "mean": 0.005483200879693868,
+    "t": 0.7686179397403079,
     "hit": 0.5833333333333334
    },
    "verdict": "FAIL"
@@ -714,8 +1686,8 @@
    },
    "test": {
     "periods": 12,
-    "mean": -0.00857313711630988,
-    "t": -1.0452188481771532,
+    "mean": -0.008573147504821263,
+    "t": -1.0452198230294003,
     "hit": 0.3333333333333333
    },
    "verdict": "FAIL"
@@ -732,8 +1704,8 @@
    },
    "test": {
     "periods": 12,
-    "mean": 0.0082688098815846,
-    "t": 0.9903337155481365,
+    "mean": 0.008268761341934302,
+    "t": 0.9903213662928826,
     "hit": 0.5833333333333334
    },
    "verdict": "FAIL"
@@ -750,8 +1722,8 @@
    },
    "test": {
     "periods": 12,
-    "mean": -0.005787566029660717,
-    "t": -0.6153338259016984,
+    "mean": -0.005787587042580829,
+    "t": -0.6153351358889788,
     "hit": 0.3333333333333333
    },
    "verdict": "FAIL"
@@ -858,28 +1830,352 @@
    },
    "test": {
     "periods": 12,
-    "mean": -0.014056375911245316,
-    "t": -2.429518436576506,
+    "mean": -0.014056348384515131,
+    "t": -2.429493636255072,
     "hit": 0.25
    },
    "verdict": "FAIL"
+  },
+  {
+   "rule": "V ROIC 상위 10, 1분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "홀드아웃2011-13",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 10, 1분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "홀드아웃2011-13",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 20, 1분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "홀드아웃2011-13",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 20, 1분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "홀드아웃2011-13",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 30, 1분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "홀드아웃2011-13",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 30, 1분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "홀드아웃2011-13",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 50, 1분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "홀드아웃2011-13",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 50, 1분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "홀드아웃2011-13",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 10, 4분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "홀드아웃2011-13",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 10, 4분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "홀드아웃2011-13",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 20, 4분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "홀드아웃2011-13",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 20, 4분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "홀드아웃2011-13",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 30, 4분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "홀드아웃2011-13",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 30, 4분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "홀드아웃2011-13",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 50, 4분기마다 교체",
+   "vs": "SPY 대비",
+   "horizon": "홀드아웃2011-13",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "V ROIC 상위 50, 4분기마다 교체",
+   "vs": "유니버스 평균 대비",
+   "horizon": "홀드아웃2011-13",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)",
+   "vs": "SPY 대비",
+   "horizon": "홀드아웃2011-13",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)",
+   "vs": "유니버스 평균 대비",
+   "horizon": "홀드아웃2011-13",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
   }
  ],
  "periods": [
   {
    "date": "2011-01-01",
-   "bench": 0.0525655049514131,
-   "universe": 0.07565273553613111,
+   "bench": 0.05256542168234346,
+   "universe": 0.07565275337015417,
    "scored": 428,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 0,
-     "ret": 0.0525655049514131,
+     "ret": 0.05256542168234346,
      "picks": []
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 6,
-     "ret": 0.03202659843564598,
+     "ret": 0.03202639574638396,
      "picks": [
       "BEN",
       "UNH",
@@ -891,7 +2187,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 8,
-     "ret": 0.05606613801250783,
+     "ret": 0.05606587058686485,
      "picks": [
       "MO",
       "MSFT",
@@ -905,7 +2201,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 6,
-     "ret": 0.03202659843564598,
+     "ret": 0.03202639574638396,
      "picks": [
       "BEN",
       "UNH",
@@ -919,18 +2215,18 @@
   },
   {
    "date": "2011-04-01",
-   "bench": 0.010769418899932992,
-   "universe": 0.020863846050289545,
+   "bench": 0.010769118260826716,
+   "universe": 0.020863828691831114,
    "scored": 432,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 0,
-     "ret": 0.010769418899932992,
+     "ret": 0.010769118260826716,
      "picks": []
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 17,
-     "ret": 0.06998628127130328,
+     "ret": 0.06998632896799177,
      "picks": [
       "BEN",
       "HUM",
@@ -953,7 +2249,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.05775147906618283,
+     "ret": 0.05775157263656232,
      "picks": [
       "SPGI",
       "PM",
@@ -979,7 +2275,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 12,
-     "ret": 0.08822135128579135,
+     "ret": 0.08822137332027957,
      "picks": [
       "BEN",
       "HUM",
@@ -999,18 +2295,18 @@
   },
   {
    "date": "2011-07-01",
-   "bench": -0.17489014948830617,
-   "universe": -0.2038949054745963,
+   "bench": -0.1748898297119511,
+   "universe": -0.20389490293613433,
    "scored": 433,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 0,
-     "ret": -0.17489014948830617,
+     "ret": -0.1748898297119511,
      "picks": []
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 19,
-     "ret": -0.1668433178020978,
+     "ret": -0.16684338665798112,
      "picks": [
       "BEN",
       "HUM",
@@ -1035,7 +2331,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": -0.16983118158851113,
+     "ret": -0.16983127121293437,
      "picks": [
       "SPGI",
       "PM",
@@ -1061,7 +2357,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 13,
-     "ret": -0.16153968678470776,
+     "ret": -0.16153973659240434,
      "picks": [
       "BEN",
       "HUM",
@@ -1082,18 +2378,18 @@
   },
   {
    "date": "2011-10-01",
-   "bench": 0.16718466192124315,
-   "universe": 0.19682198147218166,
+   "bench": 0.1671845567344663,
+   "universe": 0.19682197478992614,
    "scored": 433,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 0,
-     "ret": 0.16718466192124315,
+     "ret": 0.1671845567344663,
      "picks": []
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.1718811677161116,
+     "ret": 0.17188128178058304,
      "picks": [
       "BEN",
       "HUM",
@@ -1119,7 +2415,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.1361449793285608,
+     "ret": 0.13614510001283792,
      "picks": [
       "TPR",
       "SPGI",
@@ -1145,7 +2441,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 16,
-     "ret": 0.1735967348163252,
+     "ret": 0.17359681855661396,
      "picks": [
       "BEN",
       "HUM",
@@ -1169,18 +2465,18 @@
   },
   {
    "date": "2012-01-01",
-   "bench": 0.1173458976019417,
-   "universe": 0.14473571909496497,
+   "bench": 0.11734612923647014,
+   "universe": 0.14473571712573158,
    "scored": 435,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 0,
-     "ret": 0.1173458976019417,
+     "ret": 0.11734612923647014,
      "picks": []
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.09760476067026772,
+     "ret": 0.09760467502865856,
      "picks": [
       "HUM",
       "MSFT",
@@ -1206,7 +2502,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.1229411850977378,
+     "ret": 0.12294106677481138,
      "picks": [
       "TPR",
       "SPGI",
@@ -1232,7 +2528,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 15,
-     "ret": 0.1215226419422368,
+     "ret": 0.12152250520861192,
      "picks": [
       "HUM",
       "MSFT",
@@ -1255,18 +2551,18 @@
   },
   {
    "date": "2012-04-01",
-   "bench": -0.03259072221548476,
-   "universe": -0.027737797306209656,
+   "bench": -0.03259085366435133,
+   "universe": -0.027737804591595597,
    "scored": 435,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 0,
-     "ret": -0.03259072221548476,
+     "ret": -0.03259085366435133,
      "picks": []
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": -0.05872195573181997,
+     "ret": -0.058721901890743854,
      "picks": [
       "MPC",
       "HUM",
@@ -1292,7 +2588,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": -0.031182255093028147,
+     "ret": -0.031182277997819752,
      "picks": [
       "TPR",
       "DPZ",
@@ -1318,7 +2614,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 20,
-     "ret": -0.05872195573181997,
+     "ret": -0.058721901890743854,
      "picks": [
       "MPC",
       "HUM",
@@ -1346,18 +2642,18 @@
   },
   {
    "date": "2012-07-01",
-   "bench": 0.06307641350217907,
-   "universe": 0.054953383470727625,
+   "bench": 0.06307662328830932,
+   "universe": 0.054953392015152154,
    "scored": 439,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 0,
-     "ret": 0.06307641350217907,
+     "ret": 0.06307662328830932,
      "picks": []
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.06280415272950436,
+     "ret": 0.0628041805569162,
      "picks": [
       "HUM",
       "MPC",
@@ -1383,7 +2679,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.049515127105027035,
+     "ret": 0.04951521384059678,
      "picks": [
       "TPR",
       "DPZ",
@@ -1409,7 +2705,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 21,
-     "ret": 0.05678204091243549,
+     "ret": 0.0567821118371484,
      "picks": [
       "HUM",
       "MPC",
@@ -1438,18 +2734,18 @@
   },
   {
    "date": "2012-10-01",
-   "bench": 0.01902288651243067,
-   "universe": 0.05890890548125671,
+   "bench": 0.019022545438126093,
+   "universe": 0.05890894511591072,
    "scored": 440,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 0,
-     "ret": 0.01902288651243067,
+     "ret": 0.019022545438126093,
      "picks": []
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.060624267457915076,
+     "ret": 0.060624375035115224,
      "picks": [
       "HUM",
       "MCK",
@@ -1475,7 +2771,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.07423796749318438,
+     "ret": 0.07423806621831805,
      "picks": [
       "TPR",
       "DPZ",
@@ -1501,7 +2797,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 23,
-     "ret": 0.058428350466891744,
+     "ret": 0.058428466433875524,
      "picks": [
       "HUM",
       "MCK",
@@ -1532,18 +2828,18 @@
   },
   {
    "date": "2013-01-01",
-   "bench": 0.0731480506453912,
-   "universe": 0.10018887715514282,
+   "bench": 0.07314798953062818,
+   "universe": 0.10018884975414101,
    "scored": 443,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 0,
-     "ret": 0.0731480506453912,
+     "ret": 0.07314798953062818,
      "picks": []
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.06273947610485542,
+     "ret": 0.06273925045289257,
      "picks": [
       "HUM",
       "MSFT",
@@ -1569,7 +2865,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.06368967053275477,
+     "ret": 0.06368956140232737,
      "picks": [
       "TPR",
       "DPZ",
@@ -1595,7 +2891,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 21,
-     "ret": 0.06516747443541385,
+     "ret": 0.06516727315306256,
      "picks": [
       "HUM",
       "MSFT",
@@ -1624,18 +2920,18 @@
   },
   {
    "date": "2013-04-01",
-   "bench": 0.0394992746285141,
-   "universe": 0.05395200792433855,
+   "bench": 0.039499156595406815,
+   "universe": 0.05395200145718647,
    "scored": 445,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 0,
-     "ret": 0.0394992746285141,
+     "ret": 0.039499156595406815,
      "picks": []
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.053235447298038585,
+     "ret": 0.05323553757057613,
      "picks": [
       "GPC",
       "HUM",
@@ -1661,7 +2957,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.02475180988652769,
+     "ret": 0.02475184478960691,
      "picks": [
       "DPZ",
       "TPR",
@@ -1687,7 +2983,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 16,
-     "ret": 0.061583514504440925,
+     "ret": 0.06158366523023462,
      "picks": [
       "GPC",
       "HUM",
@@ -1711,18 +3007,18 @@
   },
   {
    "date": "2013-07-01",
-   "bench": 0.054569923425773936,
-   "universe": 0.08704410566310485,
+   "bench": 0.05456993632802054,
+   "universe": 0.0870440829575174,
    "scored": 449,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 0,
-     "ret": 0.054569923425773936,
+     "ret": 0.05456993632802054,
      "picks": []
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.058846748413171925,
+     "ret": 0.05884668224142142,
      "picks": [
       "GPC",
       "MPC",
@@ -1748,7 +3044,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.07179809149616116,
+     "ret": 0.0717980824171875,
      "picks": [
       "DPZ",
       "TPR",
@@ -1774,7 +3070,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 18,
-     "ret": 0.06957056766494946,
+     "ret": 0.06957049648504691,
      "picks": [
       "GPC",
       "MPC",
@@ -1800,18 +3096,18 @@
   },
   {
    "date": "2013-10-01",
-   "bench": 0.08605811634838423,
-   "universe": 0.08294692860102514,
+   "bench": 0.08605880824421175,
+   "universe": 0.08294694482686762,
    "scored": 449,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 0,
-     "ret": 0.08605811634838423,
+     "ret": 0.08605880824421175,
      "picks": []
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.07638768926837455,
+     "ret": 0.07638764345315116,
      "picks": [
       "GPC",
       "MPC",
@@ -1837,7 +3133,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.08567513093553344,
+     "ret": 0.08567518305047434,
      "picks": [
       "DPZ",
       "PM",
@@ -1863,7 +3159,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 17,
-     "ret": 0.06834736336482536,
+     "ret": 0.06834727057760925,
      "picks": [
       "GPC",
       "MPC",
@@ -1888,18 +3184,18 @@
   },
   {
    "date": "2014-01-01",
-   "bench": 0.033680705041773784,
-   "universe": 0.06167010634665082,
+   "bench": 0.0336799686136271,
+   "universe": 0.06167011570925833,
    "scored": 452,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 0,
-     "ret": 0.033680705041773784,
+     "ret": 0.0336799686136271,
      "picks": []
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.014009596947405742,
+     "ret": 0.014009778090275161,
      "picks": [
       "GPC",
       "DGX",
@@ -1925,7 +3221,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.028287283831619624,
+     "ret": 0.02828730557289135,
      "picks": [
       "DPZ",
       "PM",
@@ -1951,7 +3247,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 14,
-     "ret": 0.034681456740022105,
+     "ret": 0.03468167417176321,
      "picks": [
       "GPC",
       "DGX",
@@ -1973,18 +3269,18 @@
   },
   {
    "date": "2014-04-01",
-   "bench": 0.051655160947757794,
-   "universe": 0.04851477004834845,
+   "bench": 0.05165557583931113,
+   "universe": 0.04851477293335856,
    "scored": 452,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 0,
-     "ret": 0.051655160947757794,
+     "ret": 0.05165557583931113,
      "picks": []
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.061846484451024294,
+     "ret": 0.061846358250019495,
      "picks": [
       "GL",
       "CSCO",
@@ -2010,7 +3306,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.04738682741414206,
+     "ret": 0.04738670057034673,
      "picks": [
       "PM",
       "MAR",
@@ -2036,7 +3332,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 18,
-     "ret": 0.06186401440185657,
+     "ret": 0.06186389219705293,
      "picks": [
       "GL",
       "CSCO",
@@ -2062,18 +3358,18 @@
   },
   {
    "date": "2014-07-01",
-   "bench": -0.008991168726600773,
-   "universe": -0.01809147743542032,
+   "bench": -0.00899126282260232,
+   "universe": -0.018091482718144564,
    "scored": 454,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 0,
-     "ret": -0.008991168726600773,
+     "ret": -0.00899126282260232,
      "picks": []
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": -0.020913351972456903,
+     "ret": -0.020913322799342333,
      "picks": [
       "GL",
       "TPR",
@@ -2099,7 +3395,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.01292735028819464,
+     "ret": 0.012927436777914327,
      "picks": [
       "PM",
       "MAR",
@@ -2125,7 +3421,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 14,
-     "ret": 0.009130585723335615,
+     "ret": 0.009130708367848543,
      "picks": [
       "GL",
       "TPR",
@@ -2147,18 +3443,18 @@
   },
   {
    "date": "2014-10-01",
-   "bench": 0.0628443693114511,
-   "universe": 0.09784589310766158,
+   "bench": 0.06284408187792967,
+   "universe": 0.09784589517208152,
    "scored": 456,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 0,
-     "ret": 0.0628443693114511,
+     "ret": 0.06284408187792967,
      "picks": []
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.12795733887153232,
+     "ret": 0.12795725578834588,
      "picks": [
       "GL",
       "CAH",
@@ -2184,7 +3480,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.08817517510202662,
+     "ret": 0.08817512018780349,
      "picks": [
       "PM",
       "MAR",
@@ -2210,7 +3506,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 15,
-     "ret": 0.12050579284167245,
+     "ret": 0.12050572436325922,
      "picks": [
       "GL",
       "CAH",
@@ -2233,20 +3529,20 @@
   },
   {
    "date": "2015-01-01",
-   "bench": 0.00578421840934662,
-   "universe": 0.03457655495592663,
+   "bench": 0.005784310119649083,
+   "universe": 0.03457654090111001,
    "scored": 457,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 1,
-     "ret": -0.004155984468629248,
+     "ret": -0.004155820640671826,
      "picks": [
       "BEN"
      ]
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.03067736574638929,
+     "ret": 0.030677273363473298,
      "picks": [
       "GL",
       "NTAP",
@@ -2272,7 +3568,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.05911515715808548,
+     "ret": 0.05911527561404513,
      "picks": [
       "PM",
       "MAR",
@@ -2298,7 +3594,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 15,
-     "ret": 0.0038566345237201092,
+     "ret": 0.003856583703771948,
      "picks": [
       "GL",
       "NTAP",
@@ -2319,7 +3615,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 1,
-     "ret": -0.07373740461446032,
+     "ret": -0.07373673596291819,
      "picks": [
       "BEN"
      ]
@@ -2328,20 +3624,20 @@
   },
   {
    "date": "2015-04-01",
-   "bench": 0.013657540189006667,
-   "universe": 0.010252250703501047,
+   "bench": 0.013657453009596088,
+   "universe": 0.010252251606622374,
    "scored": 458,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 1,
-     "ret": 0.007368793774431198,
+     "ret": 0.007368718647769973,
      "picks": [
       "BEN"
      ]
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.015071551854705907,
+     "ret": 0.01507158329854458,
      "picks": [
       "CNC",
       "BBY",
@@ -2367,7 +3663,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.017875070438733133,
+     "ret": 0.01787513856499813,
      "picks": [
       "PM",
       "TJX",
@@ -2393,7 +3689,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 19,
-     "ret": 0.020724367072418197,
+     "ret": 0.020724357964962137,
      "picks": [
       "CNC",
       "BBY",
@@ -2418,7 +3714,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 5,
-     "ret": -0.048997934560169674,
+     "ret": -0.048997971320622356,
      "picks": [
       "BEN",
       "WMT",
@@ -2429,7 +3725,7 @@
     },
     "S5 버핏 점수표 통과 + 버크셔 보유 종목": {
      "n": 1,
-     "ret": -0.1057833852547766,
+     "ret": -0.10578356017260893,
      "picks": [
       "WMT"
      ]
@@ -2438,13 +3734,13 @@
   },
   {
    "date": "2015-07-01",
-   "bench": -0.06925892827380065,
-   "universe": -0.06397510994099165,
+   "bench": -0.06925841612540362,
+   "universe": -0.06397511517296126,
    "scored": 460,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 2,
-     "ret": -0.09532704814290838,
+     "ret": -0.09532670335802211,
      "picks": [
       "BEN",
       "WMT"
@@ -2452,7 +3748,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": -0.1250504867237748,
+     "ret": -0.1250504803549743,
      "picks": [
       "NTAP",
       "BBY",
@@ -2478,7 +3774,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": -0.09355107263437153,
+     "ret": -0.09355109776054216,
      "picks": [
       "PM",
       "TJX",
@@ -2504,7 +3800,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 21,
-     "ret": -0.12253904226957014,
+     "ret": -0.1225390597638468,
      "picks": [
       "NTAP",
       "BBY",
@@ -2531,7 +3827,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 5,
-     "ret": -0.18506225416508787,
+     "ret": -0.18506227745038745,
      "picks": [
       "WMT",
       "BEN",
@@ -2542,7 +3838,7 @@
     },
     "S5 버핏 점수표 통과 + 버크셔 보유 종목": {
      "n": 1,
-     "ret": -0.10176533300960533,
+     "ret": -0.10176545006799365,
      "picks": [
       "WMT"
      ]
@@ -2551,13 +3847,13 @@
   },
   {
    "date": "2015-10-01",
-   "bench": 0.05249779458551984,
-   "universe": 0.04466270561880017,
+   "bench": 0.05249777962372404,
+   "universe": 0.044662710245004046,
    "scored": 462,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 3,
-     "ret": 0.04381715625205419,
+     "ret": 0.043817249516967374,
      "picks": [
       "BEN",
       "WMT",
@@ -2566,7 +3862,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.055854659567416975,
+     "ret": 0.0558547429688387,
      "picks": [
       "CNC",
       "EBAY",
@@ -2592,7 +3888,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.024960362757459602,
+     "ret": 0.024960395236706852,
      "picks": [
       "PM",
       "TJX",
@@ -2618,7 +3914,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 24,
-     "ret": 0.05117374799070012,
+     "ret": 0.051173826637730756,
      "picks": [
       "CNC",
       "EBAY",
@@ -2648,7 +3944,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 6,
-     "ret": 0.0025542856232570665,
+     "ret": 0.002554396719091358,
      "picks": [
       "BEN",
       "CAH",
@@ -2662,13 +3958,13 @@
   },
   {
    "date": "2016-01-01",
-   "bench": 0.03465924696837974,
-   "universe": 0.05667470019183738,
+   "bench": 0.034659147322226413,
+   "universe": 0.05667469247634621,
    "scored": 464,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 3,
-     "ret": 0.042460391755309496,
+     "ret": 0.04246025473091726,
      "picks": [
       "BEN",
       "WMT",
@@ -2677,7 +3973,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.05333809311707007,
+     "ret": 0.053337972739950015,
      "picks": [
       "NTAP",
       "CNC",
@@ -2703,7 +3999,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.03720954805033677,
+     "ret": 0.03720954274761047,
      "picks": [
       "PM",
       "TJX",
@@ -2729,7 +4025,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 21,
-     "ret": 0.05376507624610329,
+     "ret": 0.05376495109557234,
      "picks": [
       "NTAP",
       "CNC",
@@ -2756,7 +4052,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 6,
-     "ret": 0.07068908546637699,
+     "ret": 0.07068901070391602,
      "picks": [
       "BEN",
       "WMT",
@@ -2768,7 +4064,7 @@
     },
     "S5 버핏 점수표 통과 + 버크셔 보유 종목": {
      "n": 1,
-     "ret": 0.12997633550105392,
+     "ret": 0.12997620824864642,
      "picks": [
       "WMT"
      ]
@@ -2777,13 +4073,13 @@
   },
   {
    "date": "2016-04-01",
-   "bench": 0.019774288783548588,
-   "universe": 0.03250975453317199,
+   "bench": 0.01977384914622471,
+   "universe": 0.032509771135136804,
    "scored": 464,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 2,
-     "ret": -0.00996745323070683,
+     "ret": -0.009967830080011689,
      "picks": [
       "BEN",
       "CAH"
@@ -2791,7 +4087,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.00906353611408169,
+     "ret": 0.0090636052627616,
      "picks": [
       "GL",
       "NTAP",
@@ -2817,7 +4113,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.006158673333638528,
+     "ret": 0.006158656251567437,
      "picks": [
       "PM",
       "TJX",
@@ -2843,7 +4139,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 23,
-     "ret": 0.0038968676381691105,
+     "ret": 0.0038969024019978394,
      "picks": [
       "GL",
       "NTAP",
@@ -2872,7 +4168,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 6,
-     "ret": -0.04038109637480527,
+     "ret": -0.04038126365195521,
      "picks": [
       "BEN",
       "CAH",
@@ -2886,13 +4182,13 @@
   },
   {
    "date": "2016-07-01",
-   "bench": 0.033107783149486814,
-   "universe": 0.06020527213072647,
+   "bench": 0.03310787719205943,
+   "universe": 0.0602052748721471,
    "scored": 466,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 3,
-     "ret": 0.015068310888581432,
+     "ret": 0.015068500494960085,
      "picks": [
       "BEN",
       "CAH",
@@ -2901,7 +4197,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.08198921615126217,
+     "ret": 0.08198928115236688,
      "picks": [
       "NTAP",
       "GL",
@@ -2927,7 +4223,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.015476701192205696,
+     "ret": 0.015476778777428436,
      "picks": [
       "PM",
       "TJX",
@@ -2953,7 +4249,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 22,
-     "ret": 0.0775500986556244,
+     "ret": 0.0775502038222831,
      "picks": [
       "NTAP",
       "GL",
@@ -2981,7 +4277,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 7,
-     "ret": 0.03637709281774104,
+     "ret": 0.03637724185016692,
      "picks": [
       "BEN",
       "CAH",
@@ -2996,13 +4292,13 @@
   },
   {
    "date": "2016-10-01",
-   "bench": 0.049993309406179964,
-   "universe": 0.05440681862741739,
+   "bench": 0.04999348329429654,
+   "universe": 0.054406814627041576,
    "scored": 468,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 3,
-     "ret": 0.031529205585551515,
+     "ret": 0.03152920083057188,
      "picks": [
       "BEN",
       "CAH",
@@ -3011,7 +4307,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.03333146607467554,
+     "ret": 0.03333138934332532,
      "picks": [
       "GL",
       "NTAP",
@@ -3037,7 +4333,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.01748536040038233,
+     "ret": 0.01748530888374327,
      "picks": [
       "PM",
       "TJX",
@@ -3063,7 +4359,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 18,
-     "ret": 0.036410739166134076,
+     "ret": 0.036410648963684164,
      "picks": [
       "GL",
       "NTAP",
@@ -3087,7 +4383,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 8,
-     "ret": -0.01486094688487327,
+     "ret": -0.014861048412836196,
      "picks": [
       "BEN",
       "CAH",
@@ -3103,13 +4399,13 @@
   },
   {
    "date": "2017-01-01",
-   "bench": 0.04934194546421544,
-   "universe": 0.06498011609719799,
+   "bench": 0.049342182049662675,
+   "universe": 0.06498012508897585,
    "scored": 469,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 2,
-     "ret": 0.04779160319401343,
+     "ret": 0.0477918430959763,
      "picks": [
       "CAH",
       "MCK"
@@ -3117,7 +4413,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.08122422671422629,
+     "ret": 0.08122431972805799,
      "picks": [
       "NTAP",
       "GL",
@@ -3143,7 +4439,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.09878199588258367,
+     "ret": 0.09878201874470911,
      "picks": [
       "PM",
       "TJX",
@@ -3169,7 +4465,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 19,
-     "ret": 0.07775918456835308,
+     "ret": 0.07775926364805436,
      "picks": [
       "NTAP",
       "GL",
@@ -3194,7 +4490,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 7,
-     "ret": 0.06261283799633775,
+     "ret": 0.06261292567872043,
      "picks": [
       "CAH",
       "MCK",
@@ -3209,13 +4505,13 @@
   },
   {
    "date": "2017-04-01",
-   "bench": 0.034254856650536736,
-   "universe": 0.0490565254651637,
+   "bench": 0.034254623466688505,
+   "universe": 0.0490565313672548,
    "scored": 471,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 4,
-     "ret": 0.04546236528758692,
+     "ret": 0.04546229516554452,
      "picks": [
       "CAH",
       "MCK",
@@ -3225,7 +4521,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.056306273208847235,
+     "ret": 0.056306312763954036,
      "picks": [
       "BBY",
       "CNC",
@@ -3251,7 +4547,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.02860975173940991,
+     "ret": 0.028609658277674338,
      "picks": [
       "PM",
       "TJX",
@@ -3277,7 +4573,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 18,
-     "ret": 0.05928551255124396,
+     "ret": 0.059285536706111905,
      "picks": [
       "BBY",
       "CNC",
@@ -3301,7 +4597,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 7,
-     "ret": 0.05978946224105208,
+     "ret": 0.05978944619544994,
      "picks": [
       "CAH",
       "MCK",
@@ -3316,13 +4612,13 @@
   },
   {
    "date": "2017-07-01",
-   "bench": 0.04691022637746789,
-   "universe": 0.054019276348220846,
+   "bench": 0.04691037170642787,
+   "universe": 0.05401925233278275,
    "scored": 473,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 4,
-     "ret": 0.020039253990328423,
+     "ret": 0.020039315764304205,
      "picks": [
       "CAH",
       "MCK",
@@ -3332,7 +4628,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.039222042952374,
+     "ret": 0.03922206863702825,
      "picks": [
       "MCK",
       "NTAP",
@@ -3358,7 +4654,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.03956219093039014,
+     "ret": 0.03956215120641462,
      "picks": [
       "PM",
       "TJX",
@@ -3384,7 +4680,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 15,
-     "ret": 0.03443829384628814,
+     "ret": 0.03443824555768659,
      "picks": [
       "MCK",
       "NTAP",
@@ -3405,7 +4701,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 7,
-     "ret": 0.02591741080445733,
+     "ret": 0.02591737164807289,
      "picks": [
       "MCK",
       "CAH",
@@ -3420,13 +4716,13 @@
   },
   {
    "date": "2017-10-01",
-   "bench": 0.07064002629194399,
-   "universe": 0.07430800306049672,
+   "bench": 0.07063960003489855,
+   "universe": 0.07430801446521781,
    "scored": 473,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 4,
-     "ret": 0.03639795146581763,
+     "ret": 0.036397624932157396,
      "picks": [
       "CAH",
       "MCK",
@@ -3436,7 +4732,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.08355624007358806,
+     "ret": 0.08355625718974231,
      "picks": [
       "MCK",
       "BBY",
@@ -3462,7 +4758,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.06533241100395615,
+     "ret": 0.06533243047699606,
      "picks": [
       "PM",
       "TJX",
@@ -3488,7 +4784,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 15,
-     "ret": 0.08502250939849397,
+     "ret": 0.08502254511223616,
      "picks": [
       "MCK",
       "BBY",
@@ -3509,7 +4805,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 6,
-     "ret": 0.02149814759988672,
+     "ret": 0.021498072711688507,
      "picks": [
       "MCK",
       "BIIB",
@@ -3523,13 +4819,13 @@
   },
   {
    "date": "2018-01-01",
-   "bench": -0.038206511190326364,
-   "universe": -0.01723100896495349,
+   "bench": -0.038206521097887025,
+   "universe": -0.01723102563820905,
    "scored": 474,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 4,
-     "ret": -0.06988435386575235,
+     "ret": -0.06988428649352271,
      "picks": [
       "CAH",
       "MCK",
@@ -3539,7 +4835,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": -0.057191022030118666,
+     "ret": -0.057191008021375056,
      "picks": [
       "MCK",
       "BBY",
@@ -3565,7 +4861,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": -0.032610775623638615,
+     "ret": -0.03261076021538225,
      "picks": [
       "PM",
       "TJX",
@@ -3591,7 +4887,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 13,
-     "ret": -0.06475426761526333,
+     "ret": -0.06475426347072216,
      "picks": [
       "MCK",
       "BBY",
@@ -3610,7 +4906,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 6,
-     "ret": -0.051364252000815756,
+     "ret": -0.051364275203750344,
      "picks": [
       "MCK",
       "BIIB",
@@ -3624,13 +4920,13 @@
   },
   {
    "date": "2018-04-01",
-   "bench": 0.06063128818662622,
-   "universe": 0.06449948697652068,
+   "bench": 0.06063103491670274,
+   "universe": 0.06449952195441676,
    "scored": 474,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 5,
-     "ret": 0.026949625756707035,
+     "ret": 0.026949539103002212,
      "picks": [
       "CAH",
       "MCK",
@@ -3641,7 +4937,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.09665837794033065,
+     "ret": 0.09665842970108876,
      "picks": [
       "MCK",
       "HUM",
@@ -3667,7 +4963,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.0361952355929774,
+     "ret": 0.03619531496260722,
      "picks": [
       "TJX",
       "CAH",
@@ -3693,7 +4989,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 17,
-     "ret": 0.09665738236210601,
+     "ret": 0.09665745920756084,
      "picks": [
       "MCK",
       "HUM",
@@ -3716,7 +5012,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 8,
-     "ret": 0.02043839449796167,
+     "ret": 0.02043836683155907,
      "picks": [
       "MCK",
       "HUM",
@@ -3732,13 +5028,13 @@
   },
   {
    "date": "2018-07-01",
-   "bench": 0.07794642541657093,
-   "universe": 0.07160977200736098,
+   "bench": 0.07794710055642828,
+   "universe": 0.0716097823339655,
    "scored": 474,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 5,
-     "ret": 0.11190807171024861,
+     "ret": 0.11190840259252882,
      "picks": [
       "CAH",
       "BIIB",
@@ -3749,7 +5045,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.08360597543025258,
+     "ret": 0.08360602379260287,
      "picks": [
       "HUM",
       "CMI",
@@ -3775,7 +5071,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.10325478416481537,
+     "ret": 0.1032547987089825,
      "picks": [
       "NTAP",
       "TJX",
@@ -3801,7 +5097,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 14,
-     "ret": 0.06851208674183167,
+     "ret": 0.06851215850499921,
      "picks": [
       "HUM",
       "CMI",
@@ -3821,7 +5117,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 9,
-     "ret": 0.11792847164287593,
+     "ret": 0.11792857871556801,
      "picks": [
       "HUM",
       "BBY",
@@ -3838,13 +5134,13 @@
   },
   {
    "date": "2018-10-01",
-   "bench": -0.13741819306907344,
-   "universe": -0.13289621857431327,
+   "bench": -0.13741835373298616,
+   "universe": -0.1328962434820082,
    "scored": 476,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 4,
-     "ret": -0.15976120097781626,
+     "ret": -0.15976133760127714,
      "picks": [
       "BIIB",
       "TT",
@@ -3854,7 +5150,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": -0.16695462928590077,
+     "ret": -0.1669546497420737,
      "picks": [
       "AMAT",
       "CMI",
@@ -3880,7 +5176,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": -0.16790324457837805,
+     "ret": -0.1679032486111752,
      "picks": [
       "NTAP",
       "TJX",
@@ -3906,7 +5202,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 12,
-     "ret": -0.1660431407395499,
+     "ret": -0.16604308534050738,
      "picks": [
       "AMAT",
       "CMI",
@@ -3924,7 +5220,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 10,
-     "ret": -0.17104924599742904,
+     "ret": -0.17104936765048434,
      "picks": [
       "HUM",
       "BBY",
@@ -3942,13 +5238,13 @@
   },
   {
    "date": "2019-01-01",
-   "bench": 0.1475297409284495,
-   "universe": 0.17835923739794515,
+   "bench": 0.14752968266384792,
+   "universe": 0.17835922274772056,
    "scored": 477,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 7,
-     "ret": 0.12416391351782267,
+     "ret": 0.12416384762700597,
      "picks": [
       "BIIB",
       "TT",
@@ -3961,7 +5257,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.1425831785908042,
+     "ret": 0.14258315335523028,
      "picks": [
       "BEN",
       "SMCI",
@@ -3987,7 +5283,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.18012935387659307,
+     "ret": 0.18012931132669213,
      "picks": [
       "NTAP",
       "TJX",
@@ -4013,7 +5309,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 20,
-     "ret": 0.1425831785908042,
+     "ret": 0.14258315335523028,
      "picks": [
       "BEN",
       "SMCI",
@@ -4039,7 +5335,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 14,
-     "ret": 0.10728920435144766,
+     "ret": 0.10728928281833483,
      "picks": [
       "AMAT",
       "BBY",
@@ -4061,13 +5357,13 @@
   },
   {
    "date": "2019-04-01",
-   "bench": 0.039421958666373325,
-   "universe": 0.0473744448366092,
+   "bench": 0.03942232072809215,
+   "universe": 0.04737446288113897,
    "scored": 480,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 5,
-     "ret": 0.07946763273278197,
+     "ret": 0.07946781958795886,
      "picks": [
       "TT",
       "AMAT",
@@ -4078,7 +5374,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.015748550132773403,
+     "ret": 0.015748709642530126,
      "picks": [
       "BEN",
       "BIIB",
@@ -4104,7 +5400,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.02445827054538504,
+     "ret": 0.024458305885420577,
      "picks": [
       "NTAP",
       "TJX",
@@ -4130,7 +5426,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 22,
-     "ret": 0.023913035951150498,
+     "ret": 0.023913172274164708,
      "picks": [
       "BEN",
       "BIIB",
@@ -4158,7 +5454,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 13,
-     "ret": 0.06939047862814299,
+     "ret": 0.06939050464617241,
      "picks": [
       "AMAT",
       "WMT",
@@ -4179,13 +5475,13 @@
   },
   {
    "date": "2019-07-01",
-   "bench": -0.00360475336021715,
-   "universe": -0.008144094373288233,
+   "bench": -0.003605096345818737,
+   "universe": -0.00814408209033337,
    "scored": 482,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 5,
-     "ret": 0.025187307384637786,
+     "ret": 0.025187100114594935,
      "picks": [
       "TT",
       "AMAT",
@@ -4196,7 +5492,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": -0.02772532960040075,
+     "ret": -0.027725450433552075,
      "picks": [
       "BIIB",
       "BEN",
@@ -4222,7 +5518,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": -0.012938363188420341,
+     "ret": -0.012938351569719168,
      "picks": [
       "NTAP",
       "TJX",
@@ -4248,7 +5544,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 20,
-     "ret": -0.02772532960040075,
+     "ret": -0.027725450433552075,
      "picks": [
       "BIIB",
       "BEN",
@@ -4274,7 +5570,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 14,
-     "ret": 0.031530114592935754,
+     "ret": 0.0315301661177458,
      "picks": [
       "WSM",
       "AMAT",
@@ -4296,13 +5592,13 @@
   },
   {
    "date": "2019-10-01",
-   "bench": 0.11331067543859752,
-   "universe": 0.10721188878780467,
+   "bench": 0.11331080349003231,
+   "universe": 0.10721188027627733,
    "scored": 483,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 4,
-     "ret": 0.11459401475729877,
+     "ret": 0.11459401266305766,
      "picks": [
       "TT",
       "AMAT",
@@ -4312,7 +5608,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.150099554987532,
+     "ret": 0.15009963142824573,
      "picks": [
       "CAH",
       "BEN",
@@ -4338,7 +5634,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.13158098110566904,
+     "ret": 0.13158092303061522,
      "picks": [
       "NTAP",
       "TJX",
@@ -4364,7 +5660,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 18,
-     "ret": 0.15506660816361045,
+     "ret": 0.15506669919571203,
      "picks": [
       "CAH",
       "BEN",
@@ -4388,7 +5684,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 13,
-     "ret": 0.12246327236724178,
+     "ret": 0.12246308050037197,
      "picks": [
       "WSM",
       "AMAT",
@@ -4410,12 +5706,12 @@
   {
    "date": "2020-01-01",
    "bench": -0.23785694110315536,
-   "universe": -0.2723021052618927,
+   "universe": -0.2723020951222889,
    "scored": 483,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 4,
-     "ret": -0.24854135642304143,
+     "ret": -0.24854120183993178,
      "picks": [
       "TT",
       "AMAT",
@@ -4425,7 +5721,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": -0.2572502468305576,
+     "ret": -0.25725022867997405,
      "picks": [
       "CAH",
       "BIIB",
@@ -4451,7 +5747,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": -0.21824853373665162,
+     "ret": -0.21824848553918708,
      "picks": [
       "NTAP",
       "TJX",
@@ -4477,7 +5773,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 14,
-     "ret": -0.27855145187523506,
+     "ret": -0.2785514241185519,
      "picks": [
       "CAH",
       "BIIB",
@@ -4497,7 +5793,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 11,
-     "ret": -0.2340943765707946,
+     "ret": -0.23409420622412103,
      "picks": [
       "WSM",
       "ETN",
@@ -4516,13 +5812,13 @@
   },
   {
    "date": "2020-04-01",
-   "bench": 0.2670587004136864,
-   "universe": 0.3139199488519543,
+   "bench": 0.2670585648588073,
+   "universe": 0.3139199095832217,
    "scored": 485,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 7,
-     "ret": 0.16967211799324974,
+     "ret": 0.16967189881510436,
      "picks": [
       "TT",
       "AMAT",
@@ -4535,7 +5831,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.3050419305231978,
+     "ret": 0.3050418246912226,
      "picks": [
       "CAH",
       "TPR",
@@ -4561,7 +5857,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.3652913066288793,
+     "ret": 0.3652912372785768,
      "picks": [
       "NTAP",
       "TJX",
@@ -4587,7 +5883,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 24,
-     "ret": 0.3093324952380297,
+     "ret": 0.3093323926584307,
      "picks": [
       "CAH",
       "TPR",
@@ -4617,7 +5913,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 15,
-     "ret": 0.2610703236061564,
+     "ret": 0.2610701513091535,
      "picks": [
       "CMI",
       "BIIB",
@@ -4647,13 +5943,13 @@
   },
   {
    "date": "2020-07-01",
-   "bench": 0.08974975503361926,
-   "universe": 0.0837387833923755,
+   "bench": 0.0897500855871276,
+   "universe": 0.08373879629162947,
    "scored": 485,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 7,
-     "ret": 0.13034802228771497,
+     "ret": 0.13034805872164396,
      "picks": [
       "TT",
       "AMAT",
@@ -4666,7 +5962,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.12816865659683213,
+     "ret": 0.1281685725813737,
      "picks": [
       "CAH",
       "BIIB",
@@ -4692,7 +5988,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.10286219491883648,
+     "ret": 0.10286219839123523,
      "picks": [
       "TJX",
       "AAPL",
@@ -4718,7 +6014,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 18,
-     "ret": 0.1351826782172426,
+     "ret": 0.13518257070156914,
      "picks": [
       "CAH",
       "BIIB",
@@ -4742,7 +6038,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 15,
-     "ret": 0.09047083403842128,
+     "ret": 0.09047088447244435,
      "picks": [
       "BIIB",
       "CMI",
@@ -4772,13 +6068,13 @@
   },
   {
    "date": "2020-10-01",
-   "bench": 0.09886688834108415,
-   "universe": 0.16657724166385304,
+   "bench": 0.0988664762374496,
+   "universe": 0.16657725237425935,
    "scored": 486,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 7,
-     "ret": 0.10261537956578311,
+     "ret": 0.10261545829684902,
      "picks": [
       "TT",
       "AMAT",
@@ -4791,7 +6087,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.11496749603322136,
+     "ret": 0.11496757065862646,
      "picks": [
       "BIIB",
       "AAPL",
@@ -4817,7 +6113,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.11738687161516533,
+     "ret": 0.11738685847832384,
      "picks": [
       "TJX",
       "AAPL",
@@ -4843,7 +6139,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 17,
-     "ret": 0.08583178416639474,
+     "ret": 0.08583187373004482,
      "picks": [
       "BIIB",
       "AAPL",
@@ -4866,7 +6162,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 15,
-     "ret": 0.10577986154514467,
+     "ret": 0.10577994499002875,
      "picks": [
       "BIIB",
       "CMI",
@@ -4896,13 +6192,13 @@
   },
   {
    "date": "2021-01-01",
-   "bench": 0.08983989267034853,
-   "universe": 0.13668878375467508,
+   "bench": 0.08984008740324567,
+   "universe": 0.13668879257849514,
    "scored": 488,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 6,
-     "ret": 0.1336104305447136,
+     "ret": 0.13361046284100092,
      "picks": [
       "TT",
       "WMT",
@@ -4914,7 +6210,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.20768533333437111,
+     "ret": 0.20768523409840256,
      "picks": [
       "BIIB",
       "GIS",
@@ -4940,7 +6236,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.11742315593224525,
+     "ret": 0.11742320465379082,
      "picks": [
       "AAPL",
       "TJX",
@@ -4966,7 +6262,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 10,
-     "ret": 0.2187290570815285,
+     "ret": 0.21872895178610494,
      "picks": [
       "BIIB",
       "GIS",
@@ -4982,7 +6278,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 13,
-     "ret": 0.09381383895918818,
+     "ret": 0.0938137743822449,
      "picks": [
       "BIIB",
       "INTC",
@@ -5010,13 +6306,13 @@
   },
   {
    "date": "2021-04-01",
-   "bench": 0.07795161037917508,
-   "universe": 0.07143697967009355,
+   "bench": 0.07795169235463262,
+   "universe": 0.07143697062947633,
    "scored": 489,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 4,
-     "ret": 0.01995069247174372,
+     "ret": 0.019950788373301456,
      "picks": [
       "INTC",
       "BBY",
@@ -5026,7 +6322,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.02448689774235921,
+     "ret": 0.024486943155641087,
      "picks": [
       "BBY",
       "LEN",
@@ -5052,7 +6348,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.062386714271321725,
+     "ret": 0.062386853562027264,
      "picks": [
       "TJX",
       "BBY",
@@ -5078,7 +6374,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 18,
-     "ret": 0.02444512081348199,
+     "ret": 0.02444516068811401,
      "picks": [
       "BBY",
       "LEN",
@@ -5102,7 +6398,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 7,
-     "ret": 0.024835805106752797,
+     "ret": 0.024835819447188635,
      "picks": [
       "BBY",
       "HUM",
@@ -5117,13 +6413,13 @@
   },
   {
    "date": "2021-07-01",
-   "bench": 0.012083709673089471,
-   "universe": 0.005744990675132867,
+   "bench": 0.012083556659291173,
+   "universe": 0.005744983951580287,
    "scored": 491,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 4,
-     "ret": -0.012678735465722096,
+     "ret": -0.012678895400685244,
      "picks": [
       "INTC",
       "BBY",
@@ -5133,7 +6429,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": -0.03656663234407135,
+     "ret": -0.03656669819618114,
      "picks": [
       "BBY",
       "LEN",
@@ -5159,7 +6455,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": -0.010929162184823347,
+     "ret": -0.010929285079989469,
      "picks": [
       "TJX",
       "BBY",
@@ -5185,7 +6481,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 17,
-     "ret": -0.02729784323873944,
+     "ret": -0.02729790838976926,
      "picks": [
       "BBY",
       "LEN",
@@ -5208,7 +6504,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 7,
-     "ret": -0.01738852905871286,
+     "ret": -0.01738857088220012,
      "picks": [
       "BBY",
       "INTC",
@@ -5223,13 +6519,13 @@
   },
   {
    "date": "2021-10-01",
-   "bench": 0.10397086572095127,
-   "universe": 0.08723409686301321,
+   "bench": 0.10397087353326806,
+   "universe": 0.08723410178391047,
    "scored": 492,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 4,
-     "ret": 0.06833638130979579,
+     "ret": 0.06833642917137082,
      "picks": [
       "INTC",
       "BBY",
@@ -5239,7 +6535,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.10110352752729704,
+     "ret": 0.1011035970723966,
      "picks": [
       "BBY",
       "LEN",
@@ -5265,7 +6561,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.1247330358843084,
+     "ret": 0.12473297254929466,
      "picks": [
       "TJX",
       "BBY",
@@ -5291,7 +6587,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 21,
-     "ret": 0.09871287576404582,
+     "ret": 0.09871293403195568,
      "picks": [
       "BBY",
       "LEN",
@@ -5318,7 +6614,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 7,
-     "ret": 0.06455740557341208,
+     "ret": 0.0645573898639373,
      "picks": [
       "BBY",
       "INTC",
@@ -5333,13 +6629,13 @@
   },
   {
    "date": "2022-01-01",
-   "bench": -0.04894805703862759,
-   "universe": -0.023382055972347507,
+   "bench": -0.048948128433093596,
+   "universe": -0.023382066306507066,
    "scored": 492,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 4,
-     "ret": -0.07467498835839957,
+     "ret": -0.07467499874237585,
      "picks": [
       "INTC",
       "BBY",
@@ -5349,7 +6645,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": -0.07683137361677096,
+     "ret": -0.07683142843681419,
      "picks": [
       "BBY",
       "LEN",
@@ -5375,7 +6671,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": -0.09693997711445598,
+     "ret": -0.09693990660265814,
      "picks": [
       "TJX",
       "BBY",
@@ -5401,7 +6697,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 19,
-     "ret": -0.09000928215474631,
+     "ret": -0.09000935500495463,
      "picks": [
       "BBY",
       "LEN",
@@ -5426,7 +6722,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 7,
-     "ret": -0.0981925495642434,
+     "ret": -0.09819254293470946,
      "picks": [
       "BBY",
       "INTC",
@@ -5441,13 +6737,13 @@
   },
   {
    "date": "2022-04-01",
-   "bench": -0.15462584259933176,
-   "universe": -0.14258489807632482,
+   "bench": -0.15462586473121842,
+   "universe": -0.142584898719127,
    "scored": 493,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 2,
-     "ret": -0.1725728011213441,
+     "ret": -0.17257281385809725,
      "picks": [
       "BBY",
       "WSM"
@@ -5455,7 +6751,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": -0.11911374603292935,
+     "ret": -0.11911371264996837,
      "picks": [
       "TPR",
       "BBY",
@@ -5481,7 +6777,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": -0.173353959257718,
+     "ret": -0.17335405119521285,
      "picks": [
       "MAR",
       "PM",
@@ -5507,7 +6803,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 19,
-     "ret": -0.12188073303795592,
+     "ret": -0.12188071517229516,
      "picks": [
       "TPR",
       "BBY",
@@ -5532,7 +6828,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 6,
-     "ret": -0.12958493981075253,
+     "ret": -0.1295848823690141,
      "picks": [
       "BBY",
       "WSM",
@@ -5546,13 +6842,13 @@
   },
   {
    "date": "2022-07-01",
-   "bench": -0.03442473720474448,
-   "universe": -0.01545026303962635,
+   "bench": -0.034424489065458586,
+   "universe": -0.015450251250161537,
    "scored": 493,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 3,
-     "ret": -0.02871372914451789,
+     "ret": -0.02871355647083995,
      "picks": [
       "BBY",
       "WSM",
@@ -5561,7 +6857,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": -0.016110191977203522,
+     "ret": -0.01611020734553098,
      "picks": [
       "AMZN",
       "BBY",
@@ -5587,7 +6883,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.006455360232563675,
+     "ret": 0.006455411303480941,
      "picks": [
       "MCK",
       "MAR",
@@ -5613,7 +6909,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 30,
-     "ret": 0.014529577858914977,
+     "ret": 0.014529539197691886,
      "picks": [
       "AMZN",
       "BBY",
@@ -5649,7 +6945,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 7,
-     "ret": 0.053189483062385245,
+     "ret": 0.053189464267361215,
      "picks": [
       "BBY",
       "WSM",
@@ -5664,13 +6960,13 @@
   },
   {
    "date": "2022-10-01",
-   "bench": 0.04353061754112786,
-   "universe": 0.08276972689249101,
+   "bench": 0.0435305260505523,
+   "universe": 0.0827697227207367,
    "scored": 493,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 3,
-     "ret": 0.07390638488364182,
+     "ret": 0.07390630523313407,
      "picks": [
       "BBY",
       "WSM",
@@ -5679,7 +6975,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.10745479257463786,
+     "ret": 0.10745481743853222,
      "picks": [
       "AMZN",
       "BBY",
@@ -5705,7 +7001,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.11354594055974739,
+     "ret": 0.11354597605929653,
      "picks": [
       "MCK",
       "MAR",
@@ -5731,7 +7027,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 29,
-     "ret": 0.09513606160686391,
+     "ret": 0.0951361172193805,
      "picks": [
       "AMZN",
       "BBY",
@@ -5766,7 +7062,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 8,
-     "ret": 0.1097880280274022,
+     "ret": 0.1097880099066074,
      "picks": [
       "BBY",
       "WSM",
@@ -5783,12 +7079,12 @@
   {
    "date": "2023-01-01",
    "bench": 0.08323735116953457,
-   "universe": 0.05807285632912787,
+   "universe": 0.0580728493030114,
    "scored": 494,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 3,
-     "ret": 0.04615328068316979,
+     "ret": 0.04615330636281152,
      "picks": [
       "BBY",
       "WSM",
@@ -5797,7 +7093,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.06940654200728637,
+     "ret": 0.06940656476781679,
      "picks": [
       "AMZN",
       "BEN",
@@ -5823,7 +7119,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.11276561686430056,
+     "ret": 0.11276557780718573,
      "picks": [
       "MCK",
       "MAR",
@@ -5849,7 +7145,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 27,
-     "ret": 0.09228353598351996,
+     "ret": 0.09228351557002552,
      "picks": [
       "AMZN",
       "BEN",
@@ -5882,7 +7178,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 8,
-     "ret": 0.03881737549362907,
+     "ret": 0.03881739295798482,
      "picks": [
       "WSM",
       "BBY",
@@ -5898,13 +7194,13 @@
   },
   {
    "date": "2023-04-01",
-   "bench": 0.0839236745709413,
-   "universe": 0.06814477320099717,
+   "bench": 0.08392375213175907,
+   "universe": 0.06814476823448741,
    "scored": 494,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 3,
-     "ret": 0.06067810410102943,
+     "ret": 0.060678082624598575,
      "picks": [
       "BBY",
       "WSM",
@@ -5913,7 +7209,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": -0.009160556823532394,
+     "ret": -0.009160579545794228,
      "picks": [
       "CF",
       "EXE",
@@ -5939,7 +7235,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.03501335809684583,
+     "ret": 0.03501331563830448,
      "picks": [
       "MCK",
       "MAR",
@@ -5965,7 +7261,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 23,
-     "ret": -0.011851601264145367,
+     "ret": -0.01185162470127335,
      "picks": [
       "CF",
       "EXE",
@@ -5994,7 +7290,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 11,
-     "ret": 0.013958074302151046,
+     "ret": 0.013957998284592604,
      "picks": [
       "WSM",
       "LDOS",
@@ -6013,13 +7309,13 @@
   },
   {
    "date": "2023-07-01",
-   "bench": -0.03373825459413837,
-   "universe": -0.043181088600488596,
+   "bench": -0.03373825217997728,
+   "universe": -0.0431810714253032,
    "scored": 494,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 3,
-     "ret": -0.004595410016496215,
+     "ret": -0.004595311500324911,
      "picks": [
       "BBY",
       "WSM",
@@ -6028,7 +7324,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.0045201336631534375,
+     "ret": 0.00452015435092842,
      "picks": [
       "VLO",
       "CF",
@@ -6054,7 +7350,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": -0.02246836258233302,
+     "ret": -0.022468309869846034,
      "picks": [
       "MAR",
       "ABNB",
@@ -6080,7 +7376,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 23,
-     "ret": 0.0012211562950088487,
+     "ret": 0.0012211727681941766,
      "picks": [
       "VLO",
       "CF",
@@ -6109,7 +7405,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 11,
-     "ret": -0.05700326564472174,
+     "ret": -0.05700312669719694,
      "picks": [
       "WSM",
       "LDOS",
@@ -6128,13 +7424,13 @@
   },
   {
    "date": "2023-10-01",
-   "bench": 0.11059019014713645,
-   "universe": 0.13809872200478998,
+   "bench": 0.1105901079034266,
+   "universe": 0.1380987042126103,
    "scored": 495,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 3,
-     "ret": 0.14674132543695323,
+     "ret": 0.14674121641054272,
      "picks": [
       "BBY",
       "WSM",
@@ -6143,7 +7439,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.08639269062198762,
+     "ret": 0.08639274111347377,
      "picks": [
       "MOS",
       "VLO",
@@ -6169,7 +7465,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.10103106255410461,
+     "ret": 0.10103101878977054,
      "picks": [
       "MAR",
       "ABNB",
@@ -6195,7 +7491,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 25,
-     "ret": 0.08564325971761336,
+     "ret": 0.08564329546723477,
      "picks": [
       "MOS",
       "VLO",
@@ -6226,7 +7522,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 12,
-     "ret": 0.12602173393827715,
+     "ret": 0.12602159826509088,
      "picks": [
       "LDOS",
       "WSM",
@@ -6246,13 +7542,13 @@
   },
   {
    "date": "2024-01-01",
-   "bench": 0.10818243278880946,
-   "universe": 0.1031867868205029,
+   "bench": 0.10818229942897317,
+   "universe": 0.10318679940141838,
    "scored": 495,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 3,
-     "ret": 0.17219033395598263,
+     "ret": 0.172190216833045,
      "picks": [
       "BBY",
       "WSM",
@@ -6261,7 +7557,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.08592842479702018,
+     "ret": 0.08592828128238558,
      "picks": [
       "VLO",
       "MOS",
@@ -6287,7 +7583,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.1291514490047907,
+     "ret": 0.12915145968332747,
      "picks": [
       "MAR",
       "ABNB",
@@ -6313,7 +7609,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 25,
-     "ret": 0.11720015675240951,
+     "ret": 0.11720007348041757,
      "picks": [
       "VLO",
       "MOS",
@@ -6344,7 +7640,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 13,
-     "ret": 0.18491417903161522,
+     "ret": 0.1849142059978419,
      "picks": [
       "LDOS",
       "GIS",
@@ -6365,13 +7661,13 @@
   },
   {
    "date": "2024-04-01",
-   "bench": 0.047761737719933084,
-   "universe": -0.011241305858914384,
+   "bench": 0.04776186380869474,
+   "universe": -0.011241313339928791,
    "scored": 498,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 2,
-     "ret": 0.029078203198001307,
+     "ret": 0.029078285898879702,
      "picks": [
       "WSM",
       "HUM"
@@ -6379,7 +7675,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": -0.08462512970231423,
+     "ret": -0.08462510525526992,
      "picks": [
       "MPC",
       "CF",
@@ -6405,7 +7701,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.021257207149633646,
+     "ret": 0.021257205130087935,
      "picks": [
       "SBUX",
       "GE",
@@ -6431,7 +7727,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 20,
-     "ret": -0.08462512970231423,
+     "ret": -0.08462510525526992,
      "picks": [
       "MPC",
       "CF",
@@ -6457,7 +7753,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 15,
-     "ret": 0.009506392660479014,
+     "ret": 0.009506329728428489,
      "picks": [
       "WSM",
       "HUM",
@@ -6480,13 +7776,13 @@
   },
   {
    "date": "2024-07-01",
-   "bench": 0.04588724213105855,
-   "universe": 0.10023120649312439,
+   "bench": 0.04588712727570088,
+   "universe": 0.10023120863180947,
    "scored": 498,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 4,
-     "ret": 0.01957308648022045,
+     "ret": 0.01957303181450086,
      "picks": [
       "WSM",
       "HUM",
@@ -6496,7 +7792,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.06119682689078214,
+     "ret": 0.06119682120147081,
      "picks": [
       "CMG",
       "GL",
@@ -6522,7 +7818,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.10615514932440724,
+     "ret": 0.1061551714417667,
      "picks": [
       "SBUX",
       "GE",
@@ -6548,7 +7844,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 25,
-     "ret": 0.05738159363217734,
+     "ret": 0.05738158462544857,
      "picks": [
       "CMG",
       "GL",
@@ -6579,7 +7875,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 16,
-     "ret": 0.10636660282344698,
+     "ret": 0.10636666952987511,
      "picks": [
       "NVDA",
       "WSM",
@@ -6603,13 +7899,13 @@
   },
   {
    "date": "2024-10-01",
-   "bench": 0.03163409243778226,
-   "universe": 0.012513270972221565,
+   "bench": 0.031633986095511046,
+   "universe": 0.012513271149037615,
    "scored": 498,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 5,
-     "ret": 0.022821487979055866,
+     "ret": 0.022821461419170297,
      "picks": [
       "WSM",
       "HUM",
@@ -6620,7 +7916,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": -0.04224680847145152,
+     "ret": -0.042246775832088065,
      "picks": [
       "CMG",
       "MPC",
@@ -6646,7 +7942,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": -0.023477688755896203,
+     "ret": -0.023477643638778904,
      "picks": [
       "SBUX",
       "GE",
@@ -6672,7 +7968,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 20,
-     "ret": -0.04224680847145152,
+     "ret": -0.042246775832088065,
      "picks": [
       "CMG",
       "MPC",
@@ -6698,7 +7994,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 17,
-     "ret": -0.009442734424167338,
+     "ret": -0.00944273471724413,
      "picks": [
       "WSM",
       "NVDA",
@@ -6723,13 +8019,13 @@
   },
   {
    "date": "2025-01-01",
-   "bench": -0.0376001589919045,
-   "universe": -0.007349109436098227,
+   "bench": -0.03759995409927441,
+   "universe": -0.007349108741794327,
    "scored": 498,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 6,
-     "ret": -0.028773959696328177,
+     "ret": -0.028773890451391698,
      "picks": [
       "WSM",
       "HUM",
@@ -6741,7 +8037,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": -0.008573437047557007,
+     "ret": -0.008573452548080993,
      "picks": [
       "CMG",
       "SMCI",
@@ -6767,7 +8063,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.014232836852632028,
+     "ret": 0.014232774981639452,
      "picks": [
       "GE",
       "PM",
@@ -6793,7 +8089,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 25,
-     "ret": -0.019737885701986195,
+     "ret": -0.019737909836139905,
      "picks": [
       "CMG",
       "SMCI",
@@ -6824,7 +8120,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 18,
-     "ret": -0.03439326082472156,
+     "ret": -0.034393278606135474,
      "picks": [
       "WSM",
       "TSCO",
@@ -6850,13 +8146,13 @@
   },
   {
    "date": "2025-04-01",
-   "bench": 0.10429416502617084,
-   "universe": 0.0862743055771282,
+   "bench": 0.10429438624147025,
+   "universe": 0.08627430356382915,
    "scored": 499,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 8,
-     "ret": 0.15337076941758895,
+     "ret": 0.15337073552317212,
      "picks": [
       "HUM",
       "NVDA",
@@ -6870,7 +8166,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.1409745417838977,
+     "ret": 0.14097455320254132,
      "picks": [
       "BIIB",
       "CF",
@@ -6896,7 +8192,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.11657699803527499,
+     "ret": 0.11657702673057406,
      "picks": [
       "PM",
       "ORLY",
@@ -6922,7 +8218,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 26,
-     "ret": 0.16805177794598194,
+     "ret": 0.1680517830772272,
      "picks": [
       "BIIB",
       "CF",
@@ -6954,7 +8250,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.12895423535373066,
+     "ret": 0.12895424922020304,
      "picks": [
       "PYPL",
       "CTAS",
@@ -6982,13 +8278,13 @@
   },
   {
    "date": "2025-07-01",
-   "bench": 0.0852478684151643,
-   "universe": 0.06622586866911159,
+   "bench": 0.08524765101531595,
+   "universe": 0.06622587258436875,
    "scored": 499,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 7,
-     "ret": 0.11423731131682012,
+     "ret": 0.11423728125127572,
      "picks": [
       "HUM",
       "NVDA",
@@ -7001,7 +8297,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.0396700145273326,
+     "ret": 0.03967000850673123,
      "picks": [
       "BIIB",
       "GL",
@@ -7027,7 +8323,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.0519522102405688,
+     "ret": 0.051952206677686165,
      "picks": [
       "PM",
       "ORLY",
@@ -7053,7 +8349,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 21,
-     "ret": 0.02483785142283315,
+     "ret": 0.024837845688927086,
      "picks": [
       "BIIB",
       "GL",
@@ -7080,7 +8376,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.09690627348691767,
+     "ret": 0.0969062969449683,
      "picks": [
       "PYPL",
       "HUM",
@@ -7109,12 +8405,12 @@
   {
    "date": "2025-10-01",
    "bench": 0.025040906817550557,
-   "universe": 0.03020162066750341,
+   "universe": 0.030201619865705204,
    "scored": 499,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 7,
-     "ret": -0.003799638665782895,
+     "ret": -0.003799642874031048,
      "picks": [
       "HUM",
       "NVDA",
@@ -7127,7 +8423,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": -0.008914724916215503,
+     "ret": -0.008914761632225886,
      "picks": [
       "BIIB",
       "CF",
@@ -7153,7 +8449,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": -0.00149682771852974,
+     "ret": -0.001496827057030779,
      "picks": [
       "PM",
       "ORLY",
@@ -7179,7 +8475,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 20,
-     "ret": -0.008914724916215503,
+     "ret": -0.008914761632225886,
      "picks": [
       "BIIB",
       "CF",
@@ -7205,7 +8501,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.04656030217149429,
+     "ret": 0.046560259123122553,
      "picks": [
       "PYPL",
       "HUM",
@@ -7234,12 +8530,12 @@
   {
    "date": "2026-01-01",
    "bench": -0.03826356713107837,
-   "universe": 0.008482782964368383,
+   "universe": 0.008482778196684729,
    "scored": 500,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 7,
-     "ret": -0.07199964306186227,
+     "ret": -0.0719996534799705,
      "picks": [
       "HUM",
       "NVDA",
@@ -7252,7 +8548,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": -0.012911119449663054,
+     "ret": -0.012911113781693554,
      "picks": [
       "NFLX",
       "FISV",
@@ -7278,7 +8574,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": -0.03730267048031437,
+     "ret": -0.037302673931907886,
      "picks": [
       "PM",
       "ORLY",
@@ -7304,7 +8600,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 21,
-     "ret": -0.02552571232753973,
+     "ret": -0.025525706929473542,
      "picks": [
       "NFLX",
       "FISV",
@@ -7331,7 +8627,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": -0.05775116466118546,
+     "ret": -0.05775115039192439,
      "picks": [
       "PYPL",
       "HUM",
@@ -7357,7 +8653,7 @@
     },
     "S5 버핏 점수표 통과 + 버크셔 보유 종목": {
      "n": 1,
-     "ret": -0.05768972283791696,
+     "ret": -0.05768981445816379,
      "picks": [
       "GOOGL"
      ]
@@ -7367,12 +8663,12 @@
   {
    "date": "2026-04-01",
    "bench": 0.14108002533764008,
-   "universe": 0.1227792158570748,
+   "universe": 0.12277921948280801,
    "scored": 500,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 8,
-     "ret": 0.12781530102170016,
+     "ret": 0.12781529758335788,
      "picks": [
       "HUM",
       "NVDA",
@@ -7386,7 +8682,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.033128234973245664,
+     "ret": 0.03312822412337982,
      "picks": [
       "FISV",
       "PYPL",
@@ -7412,7 +8708,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.14511834333599025,
+     "ret": 0.1451183480948445,
      "picks": [
       "PM",
       "AZO",
@@ -7438,7 +8734,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 27,
-     "ret": 0.01049723814981892,
+     "ret": 0.010497232799399746,
      "picks": [
       "FISV",
       "PYPL",
@@ -7471,7 +8767,7 @@
     },
     "S4 버핏 점수표 통과 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": -0.04515605211172082,
+     "ret": -0.04515604884743297,
      "picks": [
       "PYPL",
       "ADBE",
@@ -7507,12 +8803,12 @@
   {
    "date": "2026-07-01",
    "bench": 0.026988744748432714,
-   "universe": -0.009130308773646833,
+   "universe": -0.00913031004308935,
    "scored": 502,
    "rules": {
     "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY": {
      "n": 8,
-     "ret": 0.08185944349327126,
+     "ret": 0.0818594508993944,
      "picks": [
       "HUM",
       "NVDA",
@@ -7526,7 +8822,7 @@
     },
     "S1 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 상위 20": {
      "n": 20,
-     "ret": 0.10670366674350007,
+     "ret": 0.10670366061229078,
      "picks": [
       "FISV",
       "CTSH",
@@ -7552,7 +8848,7 @@
     },
     "S2 품질(ROIC 12%+, FCF 흑자) 중 ROIC 상위 20": {
      "n": 20,
-     "ret": 0.004272178543328582,
+     "ret": 0.004272174740592129,
      "picks": [
       "MCK",
       "PM",
@@ -7578,7 +8874,7 @@
     },
     "S3 품질(ROIC 12%+, FCF 흑자, 부채비율 1배 이하) 중 FCF 수익률 5% 이상 전부": {
      "n": 28,
-     "ret": 0.12451049260451366,
+     "ret": 0.12451048822507846,
      "picks": [
       "FISV",
       "CTSH",
