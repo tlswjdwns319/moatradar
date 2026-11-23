@@ -38,13 +38,18 @@ button{cursor:pointer;font:inherit}button:focus-visible,[role=button]:focus-visi
 .note{font-size:12px;color:var(--sub);padding:16px 0;line-height:1.55}
 .btn{width:100%;border:0;background:#3a3a45;color:#fff;border-radius:14px;padding:15px;font-size:15px;font-weight:700;margin-top:16px}
 #toast{display:none;position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#fff;color:#000;border-radius:12px;padding:12px 16px;font-size:14px;z-index:20}
+.chart-card{padding:18px 12px 14px}.chart-readout{min-height:92px;padding:0 6px 8px}.chart-value{font-size:25px;font-weight:700;margin:5px 0}.chart-meta{font-size:12px;color:var(--sub);line-height:1.6}
+.chart-plot{touch-action:pan-y;cursor:crosshair;outline-offset:2px}.chart-plot:focus-visible{outline:2px solid #6ea8fe}.chart-plot svg{display:block;width:100%;height:auto;user-select:none}
+.chart-ranges{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:12px 0}.chart-ranges button{border:0;background:none;color:var(--sub);font-size:13px;padding:9px 0;border-radius:10px;white-space:nowrap}.chart-ranges button.on{background:#3a3a45;color:#fff;font-weight:700}
+.month-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 4px 0;border-top:1px solid var(--line)}.month-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 4px 4px;font-size:13px}.month-form input{width:78px;background:var(--bg);color:var(--tx);border:1px solid #51515c;border-radius:9px;padding:10px;font:inherit}.month-form button{border:0;border-radius:9px;padding:10px;background:#3a3a45;color:#fff}.month-error{width:100%;color:#ffb86b;font-size:12px}
 </style></head><body>
 <div class="app" id="app"></div>
 <div class="nav"><div id="tabs"></div></div>
 <div id="toast"></div>
 <div class="sheet" id="sheet"><div class="shx" id="sh"></div></div>
 <script>
-let D=null,tab="home",range="all",cur="KRW",view="value",sort="value",acct="buffett",loadError="",loading=false,requestId=0,controller=null;
+let D=null,tab="home",range="1d",cur="KRW",view="value",sort="value",acct="buffett",loadError="",loading=false,requestId=0,controller=null;
+let customMonths=6,monthPicker=false,chartSelection=null,chartState=null;
 const AF={buffett:"summary_buffett.json",timing:"summary_timing.json",base:"summary.json"};
 const AN={buffett:"버핏",timing:"타이밍",base:"기본"};
 const TB=()=>Object.keys(AF).map(a=>`<button aria-pressed="${acct===a}" class="${acct===a?"on":""}" onclick="setAcct('${a}')">${AN[a]}</button>`).join("");
@@ -62,23 +67,61 @@ const num=(n,sign)=>{const w=cur==="KRW"&&fx();const v=w?n*fx():n;const a=Math.a
 const m=(n,sign)=>{const w=cur==="KRW"&&fx();const t=num(n,sign);return w?t+"원":(t[0]==="-"||t[0]==="+"?t[0]+"$"+t.slice(1):"$"+t)};
 const pc=n=>(n>0?"+":"")+(n*100).toFixed(1)+"%";
 const cl=n=>Math.abs(n)<1e-9?"z":n>0?"up":"dn";
-function pts(){const h=D.history||[];if(range==="all"||!h.length)return h;
- const stamp=x=>new Date(x.ts||x.date+"T00:00Z").getTime();
- const last=stamp(h[h.length-1]);if(!Number.isFinite(last))return h;
- const cutoff=new Date(last);
+const chartStamp=x=>new Date(x.ts||x.date+"T00:00Z").getTime();
+const RANGES=[["1d","1일"],["1w","1주"],["3m","3개월"],["1y","1년"],["5y","5년"],["all","전체"]];
+function rangeLabel(){return range==="custom"?customMonths+"개월":RANGES.find(x=>x[0]===range)?.[1]||"전체"}
+function setRange(r){if(!RANGES.some(x=>x[0]===r))return;range=r;chartSelection=null;draw()}
+function applyMonths(){const input=document.getElementById("chart-months"),n=Number(input.value);
+ if(!Number.isInteger(n)||n<1||n>120){document.getElementById("month-error").textContent="1~120 사이의 개월 수를 입력해줘.";return}
+ customMonths=n;range="custom";monthPicker=false;chartSelection=null;draw()}
+function pts(){const h=[...(D.history||[])].filter(x=>Number.isFinite(chartStamp(x))).sort((a,b)=>chartStamp(a)-chartStamp(b));if(range==="all"||!h.length)return h;
+ const last=chartStamp(h[h.length-1]),cutoff=new Date(last);
  if(range==="1d"||range==="1w")cutoff.setUTCDate(cutoff.getUTCDate()-(range==="1d"?1:7));
- else{const months={"1m":1,"6m":6,"1y":12}[range];if(!months)return h;
+ else{const months=range==="custom"?customMonths:{"1m":1,"3m":3,"6m":6,"1y":12,"5y":60}[range];if(!months)return h;
  const day=cutoff.getUTCDate();cutoff.setUTCDate(1);cutoff.setUTCMonth(cutoff.getUTCMonth()-months);
  const end=new Date(Date.UTC(cutoff.getUTCFullYear(),cutoff.getUTCMonth()+1,0)).getUTCDate();cutoff.setUTCDate(Math.min(day,end));}
- return h.filter(x=>stamp(x)>=cutoff.getTime()&&stamp(x)<=last)}
-function chart(){const h=pts();const W=480,H=170;const c0=D.equity>=D.start_cash?"#f04452":"#3182f6";
- if(h.length<2){const y=H/2;return `<svg viewBox="0 0 ${W} ${H}" width="100%"><line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="#3a3a45" stroke-dasharray="4 4"/><circle cx="${W-20}" cy="${y}" r="6" fill="${c0}"/><text x="${W/2}" y="${y-18}" text-anchor="middle" fill="#8b95a1" font-size="14">점이 하나뿐이다. 시세가 쌓이면 선이 그려진다.</text></svg>`}
- const kk=K()&&h.every(x=>x.equity_krw!=null);const ke=kk?"equity_krw":"equity",kb=kk?"bench_equity_krw":"bench_equity";const all=h.flatMap(x=>[x[ke],x[kb]]),lo=Math.min(...all),hi=Math.max(...all);
- const X=i=>16+i/(h.length-1)*(W-32),Y=v=>H-18-(v-lo)/((hi-lo)||1)*(H-36);
- const d=k=>h.map((x,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(x[k]).toFixed(1)).join(" ");
- const c=h[h.length-1][ke]>=h[0][ke]?"#f04452":"#3182f6";
- return `<svg viewBox="0 0 ${W} ${H}" width="100%"><path d="${d(kb)}" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 4"/><path d="${d(ke)}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
-function setAcct(a){if(!AF[a]||a===acct)return;acct=a;D=null;loadError="";document.getElementById("sheet").classList.remove("show");live()}
+ return h.filter(x=>chartStamp(x)>=cutoff.getTime()&&chartStamp(x)<=last)}
+function chart(){const h=pts(),krw=cur==="KRW",ke=krw?"equity_krw":"equity",kb=krw?"bench_equity_krw":"bench_equity";
+ chartState=null;
+ if(!h.length)return '<div class="empty">아직 평가 기록이 없어. 첫 기록이 쌓이면 그래프를 볼 수 있어.</div>';
+ if(!h.every(x=>finite(x[ke])))return '<div class="empty">이 기간의 '+(krw?'원화':'달러')+' 평가 기록이 부족해. 다른 통화나 기간을 선택해줘.</div>';
+ const W=480,H=260,first=chartStamp(h[0]),last=chartStamp(h[h.length-1]);
+ const values=h.flatMap(x=>[x[ke],...(finite(x[kb])?[x[kb]]:[])]),low=Math.min(...values),high=Math.max(...values),pad=Math.max((high-low)*.15,Math.abs(high)*.0001,0.01);
+ const X=i=>h.length===1?W/2:18+(last===first?i/(h.length-1):(chartStamp(h[i])-first)/(last-first))*(W-36);
+ const Y=v=>H-25-(v-(low-pad))/(high-low+2*pad)*(H-50);
+ const delta=h[h.length-1][ke]-h[0][ke],color=delta>0?'#f04452':delta<0?'#3182f6':'#8b95a1';
+ chartState={h,ke,kb,krw,X,Y,W,H};
+ const path=k=>h.map((x,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(x[k]).toFixed(1)).join(' ');
+ const bench=h.every(x=>finite(x[kb]))?'<path d="'+path(kb)+'" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 5"/>':'';
+ const lastX=X(h.length-1),lastY=Y(h[h.length-1][ke]);
+ return `<div id="chart-readout" class="chart-readout" aria-live="polite"></div>
+ <div id="chart-plot" class="chart-plot" role="slider" tabindex="0" aria-label="계좌 평가액 기록 탐색" aria-valuemin="1" aria-valuemax="${h.length}" aria-valuenow="${h.length}">
+ <svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${bench}<path d="${path(ke)}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="${lastX}" cy="${lastY}" r="10" fill="${color}" opacity=".12"/><circle cx="${lastX}" cy="${lastY}" r="4" fill="${color}"/>
+ <g id="chart-crosshair" style="display:none"><line id="chart-cursor" y1="8" y2="${H-8}" stroke="#aab1bd" stroke-width="1"/><circle id="chart-dot" r="5" fill="${color}" stroke="var(--card)" stroke-width="2"/></g></svg></div>`}
+function chartPanel(){return `<div class="cardx chart-card">${chart()}
+ <div class="chart-ranges" aria-label="차트 조회 기간">${RANGES.map(([k,n])=>`<button aria-pressed="${range===k}" class="${range===k?'on':''}" onclick="setRange('${k}')">${n}</button>`).join('')}</div>
+ <div class="month-tools"><span class="chart-meta">${range==='custom'?customMonths+'개월 직접 설정':'누르거나 좌우로 움직여 확인'}</span><button class="chip" aria-expanded="${monthPicker}" onclick="monthPicker=!monthPicker;draw()">기간 설정</button></div>
+ ${monthPicker?`<form class="month-form" onsubmit="event.preventDefault();applyMonths()"><label for="chart-months">최근</label><input id="chart-months" type="number" inputmode="numeric" min="1" max="120" step="1" value="${customMonths}" required><span>개월</span><button type="submit">적용</button><div class="month-error" id="month-error" role="status"></div></form>`:''}
+ <div class="chart-meta" style="padding:10px 4px 0">실선 내 계좌, 점선 VOO. ${cur} 기준, 비용 포함.<br>선택한 기간 안에 저장된 기록만 표시해. 기록이 하나면 점으로 보여.</div></div>`}
+function chartMoney(n){return chartState.krw?won(n):'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function showChartPoint(index,selected=true){const s=chartState;if(!s)return;index=Math.max(0,Math.min(s.h.length-1,index));const p=s.h[index],value=p[s.ke],base=s.h[0][s.ke],diff=value-base;
+ const box=document.getElementById('chart-readout'),plot=document.getElementById('chart-plot');if(!box||!plot)return;
+ const d=new Date(chartStamp(p)),dateText=d.toLocaleString('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})+' KST';
+ const signed=(diff>0?'+':diff<0?'-':'')+chartMoney(Math.abs(diff));
+ box.innerHTML='<div class="chart-meta">'+(selected?'선택한 시점':'마지막 기록')+' '+esc(dateText)+'</div><div class="chart-value">'+esc(chartMoney(value))+'</div><div class="chart-meta '+cl(diff)+'">기간 첫 기록 대비 '+esc(signed)+(base>0?' ('+pc(diff/base)+')':'')+'</div><div class="chart-meta">VOO '+(finite(p[s.kb])?esc(chartMoney(p[s.kb])):'데이터 없음')+'</div>';
+ const g=document.getElementById('chart-crosshair');g.style.display=selected?'':'none';
+ const x=s.X(index),y=s.Y(value),line=document.getElementById('chart-cursor'),dot=document.getElementById('chart-dot');line.setAttribute('x1',x);line.setAttribute('x2',x);dot.setAttribute('cx',x);dot.setAttribute('cy',y);
+ plot.setAttribute('aria-valuenow',index+1);plot.setAttribute('aria-valuetext',dateText+' '+chartMoney(value));plot.dataset.index=index;
+ if(selected)chartSelection=chartStamp(p)}
+function bindChart(){const plot=document.getElementById('chart-plot'),s=chartState;if(!plot||!s)return;
+ let drag=false;const pick=e=>{const rect=plot.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width*s.W;let index=0,dist=Infinity;for(let i=0;i<s.h.length;i++){const d=Math.abs(s.X(i)-x);if(d<dist){index=i;dist=d}}showChartPoint(index)};
+ plot.onpointerdown=e=>{if(e.button!==0)return;drag=true;plot.setPointerCapture(e.pointerId);pick(e)};
+ plot.onpointermove=e=>{if(drag)pick(e)};plot.onpointerup=e=>{if(drag)pick(e);drag=false};plot.onpointercancel=()=>{drag=false};plot.onlostpointercapture=()=>{drag=false};
+ plot.onkeydown=e=>{let i=Number(plot.dataset.index)||0;if(e.key==='ArrowLeft')i--;else if(e.key==='ArrowRight')i++;else if(e.key==='Home')i=0;else if(e.key==='End')i=s.h.length-1;else return;e.preventDefault();showChartPoint(i)};
+ const selected=s.h.findIndex(p=>chartStamp(p)===chartSelection);showChartPoint(selected<0?s.h.length-1:selected,selected>=0)}
+
+function setAcct(a){if(!AF[a]||a===acct)return;acct=a;D=null;loadError="";chartSelection=null;document.getElementById("sheet").classList.remove("show");live()}
 function toggleCur(c){if(c==="KRW"&&!fx()){toast("환율을 아직 못 받았다. 엔진이 한 번 더 돌면 켜진다.");return}cur=c;draw()}
 function toast(t){const e=document.getElementById("toast");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",2600)}
 const SORTS={value:"평가금 큰 순",pnl:"수익률 높은 순",name:"이름 순"};
@@ -97,12 +140,12 @@ function compareView(){
  ${detail?`<div class="sm">수수료 포함 ${pp(net)}. 비용 포함 평가액 차이 ${finite(gap)?F(gap,1):'데이터 없음'}</div>`:''}
  <div class="sm">${hasGross?'비용을 다시 더한 참고 비교야.':'수수료 제외 데이터가 아직 없어.'} 잔액과 손익은 비용 포함 기준이며, 비용 포함 비교는 성적 탭에서 확인할 수 있어.</div>`
 }
-function home(){const A=acc();const ex=A.eq-A.bench;const F=K()?won:m;const pvv=D.positions.reduce((a,p)=>a+pv(p).value,0),cost=D.positions.reduce((a,p)=>{const v=pv(p);return a+(v.value-v.pnl)},0);const rg=[["1d","1일"],["1w","1주일"],["1m","1개월"],["6m","6개월"],["1y","1년"],["all","전체"]];
+function home(){const A=acc();const ex=A.eq-A.bench;const F=K()?won:m;const pvv=D.positions.reduce((a,p)=>a+pv(p).value,0),cost=D.positions.reduce((a,p)=>{const v=pv(p);return a+(v.value-v.pnl)},0);;
  return `${compareView()}
  <div class="big">${F(A.eq)} <span style="color:var(--sub);font-size:26px">&rsaquo;</span></div>
  <div class="dlt ${cl(A.pnl)}">${F(A.pnl,1)} (${pc(A.pct)})</div>
  ${controls()}
- <div class="cardx"><div class="chips">${rg.map(([k,n])=>`<button class="chip ${k===range?'on':''}" onclick="range='${k}';draw()">${n}</button>`).join("")}</div>${chart()}<div class="sm" style="padding:0 6px">실선 내 계좌, 점선 VOO. 통화 ${cur}</div></div>
+ ${chartPanel()}
  <div class="sh">보유 종목 <span class="${cl(pvv-cost)}">${pc(cost?pvv/cost-1:0)}</span></div>
  ${sorted().map(rowP).join("")||'<div class="empty">아직 보유 종목이 없어. 매수가 기록되면 수량과 평가 손익이 여기에 표시돼.</div>'}
  ${(D.waiting&&D.waiting.length)?`<div class="sh">매수 대기 <span class="z">${D.waiting.length}종목</span></div>${D.waiting.map(w=>`<div class="row"><div class="l"><div class="ic" style="background:#2c2c35;color:#8b95a1">${w.ticker.slice(0,4)}</div><div><div class="nm">${w.ticker}</div><div class="sm">${w.reason}</div></div></div></div>`).join("")}`:""}
@@ -119,6 +162,7 @@ function det(t){const p=D.positions.find(x=>x.ticker===t);if(!p)return;const v=p
  document.getElementById("sheet").classList.add("show")}
 document.getElementById("sheet").onclick=e=>{if(e.target.id==="sheet")e.target.classList.remove("show")};
 function draw(){if(!D){wait();return}document.getElementById("app").innerHTML='<div class="hd"><b>'+AN[acct]+' 계좌</b><span class="tg">'+TB()+'</span></div>'+status()+{home,hist,score}[tab]();
+ if(tab==="home")bindChart();
  document.getElementById("tabs").innerHTML=[["home","증권"],["hist","거래"],["score","성적"]].map(([k,n])=>`<button class="${k===tab?'on':''}" onclick="tab='${k}';draw();scrollTo(0,0)">${n}</button>`).join("")}
 function validate(d){if(!d||!d.date||![d.start_cash,d.cash,d.equity,d.bench_equity].every(finite)||d.start_cash<=0||!Array.isArray(d.positions)||!Array.isArray(d.recent_trades))throw Error('데이터 형식 오류');return d}
 function dataUrls(a){return [...new Set(['../data/paper/','data/paper/'].map(p=>new URL(p+AF[a],location.href).href))]}
