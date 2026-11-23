@@ -1507,25 +1507,27 @@ def test_evaluate_uses_last_record_per_day_and_counts_turnover_and_mdd():
     assert r["days"] == 2 and r["mdd"] < 0 and r["trades"] == 1 and r["turnover"] > 0
 
 
-def test_paper_buffett_parks_in_tbill_etf_when_voo_not_cheap_and_moves_to_voo_when_cheap():
+def test_paper_buffett_keeps_small_tbill_reserve_and_parks_rest_in_voo_immediately():
     P, fx, prices, led = _cost_probe()
     prices = dict(prices, SGOV=100.0)
-    wait = {"VOO": (False, "대기: 1년 고점 대비 -2.0% (아직 안 쌈, 기준 -10%)")}
-    a = P.step(led, [], prices, "2026-11-23", "buffett", None, "", fx, etf=wait, park=True)
-    assert "VOO" not in a["positions"] and a["positions"]["SGOV"]["park_qty"] > 0 and a["positions"]["SGOV"]["kind"] == "etf"
-    assert "VOO가 아직 안 싸서" in a["trades"][0]["reason"] and "사용자 지시" in a["trades"][0]["reason"]
-    cheap = {"VOO": (True, "ETF 눌림 (1년 고점 대비 -11.0%)")}
-    b = P.step(a, [], prices, "2026-11-24", "buffett", None, "", fx, etf=cheap, park=True)
-    assert "SGOV" not in b["positions"] and b["positions"]["VOO"]["park_qty"] > 0   # 가격이 싸지면 단기 국채 파킹분이 VOO로 옮겨간다
-    assert any("VOO로 옮김" in t["reason"] for t in b["trades"] if t["side"] == "SELL")
+    a = P.step(led, [], prices, "2026-11-23", "buffett", None, "", fx, etf={"VOO": (False, "대기")}, park=True)   # VOO가 안 싸 보여도 바로 담는다
+    eq = P.equity(a, prices, fx)
+    sg = a["positions"]["SGOV"]
+    assert sg["kind"] == "etf" and sg["park_qty"] > 0 and sg["qty"] * 100.0 == pytest.approx(eq * P.DRY_POWDER, rel=2e-2)
+    assert a["positions"]["VOO"]["park_qty"] > 0 and a["positions"]["VOO"]["qty"] * 500.0 > eq * 0.5
+    assert any("비상금" in x["reason"] for x in a["trades"]) and any("바로 담음" in x["reason"] for x in a["trades"])
+    b = P.step(a, [], prices, "2026-11-24", "buffett", None, "", fx, etf={"VOO": (False, "대기")}, park=True)
+    assert len(b["trades"]) == len(a["trades"])   # 이미 채웠으면 푼돈 재매매 없음
 
 
 def test_paper_buffett_keeps_cash_when_tbill_price_unknown_and_sells_tbill_first_for_stock():
     P, fx, prices, led = _cost_probe()
     wait = {"VOO": (False, "대기")}
-    assert P.step(led, [], prices, "2026-11-23", "buffett", None, "", fx, etf=wait, park=True)["positions"] == {}   # 단기 국채 시세가 없으면 현금 그대로
+    import copy
+    no_tbill = P.step(copy.deepcopy(led), [], prices, "2026-11-23", "buffett", None, "", fx, etf=wait, park=True)["positions"]
+    assert "SGOV" not in no_tbill and "VOO" in no_tbill   # 단기 국채 시세가 없으면 비상금은 건너뛰고 VOO 파킹만
     prices = dict(prices, SGOV=100.0, BBB=50.0, CCC=20.0)
     led = P.step(led, [], prices, "2026-11-23", "buffett", None, "", fx, etf=wait, park=True)
     sg0 = led["positions"]["SGOV"]["qty"]
     led = P.step(led, ["AAA", "BBB", "CCC"], prices, "2026-11-24", "buffett", None, "", fx, etf=wait, park=True)
-    assert led["positions"]["SGOV"]["qty"] < sg0 and "VOO" not in led["positions"]   # 종목 매수 자금은 단기 국채 파킹분부터 판다
+    assert led["positions"]["SGOV"]["qty"] < sg0   # 종목 매수 자금은 단기 국채 파킹분부터 판다

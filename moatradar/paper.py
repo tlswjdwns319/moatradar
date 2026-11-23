@@ -30,7 +30,8 @@ ETFS = ("VOO", "QQQ", "QQQM", "SCHD", "VTI", "SCHG", "VUG", "VIG", "BRK-B")   # 
 ETF_DIP = 0.10        # ETF는 최근 1년 고점보다 10% 이상 싸졌을 때만 첫 매수(미리 정한 규칙, 검증 안 됨)
 ETF_BARS = 252
 HEDGES = ("GLD",)   # 방어자산(금만, 은은 사용자 지시로 뺌). 배당이 없어서 가격만으로 평가가 맞는 것만 넣는다. 배당/이자가 나오는 채권, 현금성은 배당 장부 반영 뒤에 넣는다
-PARK_CASH = "SGOV"      # 버핏 계좌는 VOO 가격이 싸 보이지 않으면 놀리는 현금을 단기 국채 ETF에 둔다(사용자 지시, 과거 시험 전, EXPERIMENTAL)
+PARK_CASH = "SGOV"      # 버핏 계좌의 비상금(단기 국채 ETF). 사용자 지시, 과거 시험 전, EXPERIMENTAL
+DRY_POWDER = 0.10       # 비상금은 총자산의 10%까지만(내가 정한 임시 값, 시험으로 정한 숫자 아님). 눌림 대기만 하면 38%는 못 사서 VOO에 졌다(buy_test)
 PARK_RESERVE = 0.02     # 파킹할 때 현금으로 남겨둘 비율(총자산 대비). 미리 정한 값, 검증 안 됨
 PARK_MIN = 0.01         # 파킹/회수 한 번의 최소 규모(총자산 대비). 푼돈 매매로 비용을 내지 않으려는 문턱
 HEDGE_OVERRIDE = ("GLD",)   # 과거 시험(hedgetest)을 통과하지 못해도 사용자가 허용한 자산. 사유에 시험 탈락을 그대로 적는다
@@ -176,12 +177,14 @@ def _pay(ledger, spend, fx, krw_mode):
     return b + (spend - u) * fx
 
 
-def park_buy(ledger, prices, today, fx, strategy, eq, tk=BENCH, why=None):
+def park_buy(ledger, prices, today, fx, strategy, eq, tk=BENCH, why=None, cap=None):
     """안 쓰는 현금(총자산의 PARK_RESERVE 초과분)을 tk(기본 VOO)에 둔다. 가격이나 환율을 모르면 안 한다."""
     krw_mode = ledger.get("cash_krw") is not None
     if tk not in prices or (krw_mode and not fx):
         return
     spend = cash_usd(ledger, fx) - eq * PARK_RESERVE
+    if cap is not None:
+        spend = min(spend, cap)
     if spend < max(1.0, eq * PARK_MIN):
         return
     px = prices[tk] * (1 + COST)
@@ -411,15 +414,14 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
                                  + (f", {etf[t][1]}" if is_etf and etf[t][0] and plan["done"] == 1 else ""), "strategy": strategy,
                                  **({"fx": fx, "krw": krw_cost} if fx else {})})
     if park:
-        voo = etf.get(BENCH) if etf_given else (True, "")
-        if voo is not None and voo[0]:
-            # VOO 가격이 싸 보이면(눌림 규칙 통과) 단기 국채 파킹분을 VOO로 옮기고 남는 현금도 VOO에 둔다
-            park_sell(ledger, float("inf"), prices, today, fx, strategy, tk=PARK_CASH, why=f"VOO 가격이 싸 보여 {PARK_CASH} 파킹분을 VOO로 옮김 ({voo[1]})")
-            park_buy(ledger, prices, today, fx, strategy, equity(ledger, prices, fx), why=f"현금 파킹: {voo[1]}, 쓰지 않는 현금을 {BENCH}에 둠")
-        else:
-            # 가격이 싸 보이지 않으면 VOO를 새로 안 담고, 놀리는 현금은 단기 국채 ETF에 둔다(버핏식). 시세를 모르면 현금 그대로
-            park_buy(ledger, prices, today, fx, strategy, equity(ledger, prices, fx), tk=PARK_CASH,
-                     why=f"현금 파킹: VOO가 아직 안 싸서(눌림 아님) 쓰지 않는 현금을 단기 국채 ETF {PARK_CASH}에 둠, 사용자 지시, 과거 시험 전")
+        eq = equity(ledger, prices, fx)
+        held = ledger["positions"].get(PARK_CASH)
+        have = held["qty"] * prices.get(PARK_CASH, 0.0) if held else 0.0
+        if PARK_CASH in prices:   # 비상금(단기 국채 ETF)을 총자산의 DRY_POWDER까지 먼저 채우고
+            park_buy(ledger, prices, today, fx, strategy, eq, tk=PARK_CASH, cap=eq * DRY_POWDER - have,
+                     why=f"비상금: 싸 보이는 종목이 나왔을 때 쓸 실탄을 단기 국채 ETF {PARK_CASH}에 둠 (총자산의 {DRY_POWDER * 100:.0f}%까지, 사용자 지시, 과거 시험 전)")
+        park_buy(ledger, prices, today, fx, strategy, equity(ledger, prices, fx),
+                 why=f"현금 파킹: 쓰지 않는 현금을 {BENCH}에 둠 (눌림만 기다리면 38%는 못 사서 바로 담음)")
     return ledger
 
 
