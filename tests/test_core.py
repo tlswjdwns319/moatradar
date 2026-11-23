@@ -1405,6 +1405,23 @@ def test_paper_base_and_timing_accounts_can_buy_etf_when_rule_ok(monkeypatch):
     assert "etf if b else None" not in src   # 세 계좌 모두 ETF 후보를 받는다(규칙 통과 때만 산다)
 
 
+def test_cashtest_passes_only_when_riskoff_switch_beats_voo_after_costs():
+    from moatradar import cashtest as C
+    voo = _syn_rows([0.0004] * 300 + [-0.004] * 80 + [0.0004] * 1200)   # 오르다가 크게 빠졌다가 다시 오름(SYNTHETIC)
+    cash = _syn_rows([0.0001] * 1580)                                      # 거의 안 변하는 현금성
+    res = C.simulate(voo, cash)
+    assert res["passed"] is True and res["cagr"] > res["bench_cagr"] and res["switches"] >= 1
+    calm = C.simulate(_syn_rows([0.0004] * 1580), cash)   # 한 번도 안 빠지면 갈아탈 일이 없어 VOO와 같다 -> 탈락(같으면 탈락)
+    assert calm["passed"] is False and calm["switches"] == 0
+
+
+def test_cashtest_short_history_never_passes_and_no_look_ahead():
+    from moatradar import cashtest as C
+    short = C.simulate(_syn_rows([0.0004] * 600), _syn_rows([0.0001] * 600))
+    assert short["passed"] is False and "부족" in short["reason"]
+    assert C.simulate(_syn_rows([0.001] * 100), _syn_rows([0.0001] * 100)) is None   # 200일 이력이 없으면 신호 자체가 없다
+
+
 def test_paper_long_hold_does_not_sell_on_short_drop_and_sells_after_a_quarter(monkeypatch):
     """장기 보유가 기본: 선정에서 빠져도 한 분기(60거래일) 이어지기 전에는 안 팔고, 다시 선정되면 카운트가 0으로 돌아간다."""
     from datetime import date, timedelta
