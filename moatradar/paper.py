@@ -129,6 +129,24 @@ def apply_dividends(ledger, divs, fx=None):
     return n
 
 
+def fees_paid(ledger):
+    """체결 기록에서 낸 비용을 거꾸로 센다. 매수 체결가는 시세x(1+c), 매도는 시세x(1-c)라 비용은 (금액 x c/(1+c)), (금액 x c/(1-c)).
+    반환: (달러, 원화). 원화는 체결 때 환율이 기록된 거래만 센다(없으면 0, 추정 안 함)."""
+    usd = krw = 0.0
+    for tr in ledger["trades"]:
+        amt = tr["qty"] * tr["price"]
+        fee = amt * COST / (1 + COST) if tr["side"] == "BUY" else amt * COST / (1 - COST)
+        usd += fee
+        if tr.get("fx"):
+            krw += fee * tr["fx"]
+    return usd, krw
+
+
+def bench_fee(ledger):
+    """VOO 비교용 시작 매수 비용(달러). 계좌 매수와 같은 기준."""
+    return ledger["start_cash"] * COST / (1 + COST)
+
+
 def new_ledger(today, prices, fx=None):
     """fx가 있으면 시드는 1,000만원을 원화 예수금(cash_krw)으로 그대로 둔다. 환전은 매수/매도하는 날 그날 환율로만 한다.
     VOO 비교용만 시작일에 한 번 샀다고 치고 시작일 환율을 쓴다. fx가 없으면(테스트) 달러 시드."""
@@ -309,6 +327,12 @@ def summary(ledger, prices, today, fx_now=None):
             "realized_pnl_usd": sum(c["pnl_usd"] for c in closed),
             "recent_trades": ledger["trades"][-20:], "history": ledger.get("history", []),
             "waiting": [{"ticker": k, "reason": v} for k, v in sorted(ledger.get("waiting", {}).items())]}
+    fu, fk = fees_paid(ledger)
+    bf = bench_fee(ledger)
+    sc = ledger["start_cash"]
+    out.update({"fees_usd": fu, "bench_fee_usd": bf,   # 수수료 제외 비교: 낸 비용을 양쪽에 다시 더해서 본다
+                "return_gross_pct": (eq + fu) / sc - 1, "bench_return_gross_pct": (bench_eq + bf) / sc - 1,
+                "excess_gross_pct": ((eq + fu) - (bench_eq + bf)) / sc})
     sk = ledger.get("start_krw")
     if fx_now and sk:   # 원화 기준: 시드는 1,000만원. 보유 주식은 지금 환율, 판 돈(달러 예수금)은 판 날 환율로 고정해서 센다
         stocks_krw = sum(p.get("value_krw", p["value"] * fx_now) for p in pos)
@@ -322,6 +346,10 @@ def summary(ledger, prices, today, fx_now=None):
                     "bench_equity_krw": bench_krw, "bench_return_krw_pct": bench_krw / sk - 1,
                     "excess_krw_pct": (tot - bench_krw) / sk,
                     "realized_pnl_krw": sum(c.get("pnl_krw", 0.0) for c in closed)})
+        bfk = bf * (ledger.get("start_fx") or fx_now)
+        out.update({"fees_krw": fk, "bench_fee_krw": bfk,
+                    "excess_krw_gross_pct": ((tot + fk) - (bench_krw + bfk)) / sk,
+                    "return_krw_gross_pct": (tot + fk) / sk - 1, "bench_return_krw_gross_pct": (bench_krw + bfk) / sk - 1})
     return out
 
 

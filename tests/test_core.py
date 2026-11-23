@@ -1146,3 +1146,24 @@ def test_paper_bench_dividend_counts_in_voo_value_and_summary():
     assert P.bench_value(led, prices) == pytest.approx(before + P.bench_qty(led) * 1.0)
     s = P.summary(led, prices, "2026-11-25", fx)
     assert s["bench_equity"] == pytest.approx(P.bench_value(led, prices))
+
+
+def test_paper_gross_compare_is_zero_at_start_while_net_shows_entry_cost_gap():
+    """전부 현금인 시작 계좌는 수수료 포함으로는 VOO보다 0.1% 앞서 보이고(VOO만 먼저 비용을 냄), 수수료 제외로는 정확히 0이다."""
+    P, fx, prices, led = _cost_probe()
+    s = P.summary(led, prices, "2026-11-23", fx)
+    assert s["excess_pct"] == pytest.approx(P.COST / (1 + P.COST), rel=1e-9)
+    assert s["excess_gross_pct"] == pytest.approx(0.0, abs=1e-12)
+    assert s["excess_krw_gross_pct"] == pytest.approx(0.0, abs=1e-12)
+
+
+def test_paper_gross_compare_adds_back_only_recorded_fees():
+    P, fx, prices, led = _cost_probe()
+    led = P.step(led, ["AAA"], prices, "2026-11-23", "buffett", None, "", fx)
+    tr = led["trades"][0]
+    fee = tr["qty"] * tr["price"] * P.COST / (1 + P.COST)
+    s = P.summary(led, prices, "2026-11-23", fx)
+    assert s["fees_usd"] == pytest.approx(fee, rel=1e-12)
+    assert s["fees_krw"] == pytest.approx(fee * fx, rel=1e-12)
+    assert s["return_gross_pct"] == pytest.approx(s["return_pct"] + fee / led["start_cash"], rel=1e-9)
+    assert s["excess_gross_pct"] == pytest.approx(0.0, abs=1e-9)   # 가격이 안 움직였으니 양쪽 다 본전
