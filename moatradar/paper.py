@@ -418,9 +418,9 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
     can_fx = fx is not None or ledger.get("start_krw") is None   # 원화 장부는 환율이 있어야 거래한다(그날 환율로 원가를 잡기 때문)
     if market_open_today and can_fx and TRADE_FROM_UTC <= now.hour < TRADE_TO_UTC and ledger.get("last_step") != today:
         if mode == "base":
-            ledger = step(ledger, picks, prices, today, fx=fx)
+            ledger = step(ledger, picks, prices, today, fx=fx, notes=notes)
         elif mode == "timing":
-            ledger = step(ledger, picks, prices, today, allow=timing, note=TIMING_NOTE, fx=fx, max_new=MAX_NEW)
+            ledger = step(ledger, picks, prices, today, allow=timing, note=TIMING_NOTE, fx=fx, max_new=MAX_NEW, notes=timing_notes(notes))
         else:
             ledger = step(ledger, picks, prices, today, strategy="BUFFETT", allow=timing, note=BUFFETT_NOTE, fx=fx,
                           etf=etf, max_new=MAX_NEW, notes=notes)
@@ -454,8 +454,35 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
             f"보유 {len(s['positions'])}종목, 대기 {len(s['waiting'])}종목, 청산 {s['closed_trades']}건")
 
 
+def numbers_note(d):
+    """선정 근거를 숫자로만 적는다. 값이 없는 항목은 적지 않는다(추정 안 함). 형용사나 전망 같은 말은 쓰지 않는다."""
+    parts = []
+    if d.get("roic") is not None:
+        parts.append(f"ROIC {d['roic'] * 100:.1f}%")
+    if d.get("fcfy") is not None:
+        parts.append(f"FCF 수익률 {d['fcfy'] * 100:.1f}%")
+    if d.get("de") is not None:
+        parts.append(f"부채비율 {d['de']:.2f}배")
+    if d.get("revcagr3") is not None:
+        parts.append(f"3년 매출 연평균 {d['revcagr3'] * 100:+.1f}%")
+    return ", ".join(parts)
+
+
+def timing_notes(notes):
+    """타이밍 계좌는 종목별 이유가 기본 문구를 덮어쓰므로 타이밍 통과 사실을 붙여준다."""
+    return {t: f"{n} + 타이밍 통과(200일선 위, 과열 아님, 5일 급락 아님)" for t, n in (notes or {}).items()}
+
+
+def s2_notes(last, name):
+    """기본/타이밍 계좌의 매수 이유. detail이 있으면 선정 규칙 이름에 실제 수치를 붙인다. 없으면 빈 dict(예전 파일과 호환)."""
+    det = last["rules"][name].get("detail", {})
+    label = name.split(" ")[0]
+    return {t: f"엔진 {label} 선정: {n}" for t, d in det.items() if (n := numbers_note(d))}
+
+
 def buffett_picks(last):
-    """버핏 계좌 후보. S5(점수표 통과 + 버크셔 보유)를 먼저, 그다음 S6(집중 8종목). 같은 회사 주식 클래스는 하나로 센다."""
+    """버핏 계좌 후보. S5(점수표 통과 + 버크셔 보유)를 먼저, 그다음 S6(집중 8종목). 같은 회사 주식 클래스는 하나로 센다.
+    매수 이유는 규칙 이름과 실제 수치만 쓴다(수치가 없으면 규칙 이름만)."""
     r5 = next(n for n in last["rules"] if n.startswith("S5"))
     r6 = next(n for n in last["rules"] if n.startswith("S6"))
     held = [SAME_CO.get(t, t) for t in last["rules"][r5]["picks"]]
@@ -465,6 +492,16 @@ def buffett_picks(last):
             seen.add(t)
             out.append(t)
     notes = {t: "버크셔 보유 종목 + " + BUFFETT_NOTE for t in dict.fromkeys(held)}
+    det5 = {SAME_CO.get(t, t): d for t, d in last["rules"][r5].get("detail", {}).items()}
+    det6 = {SAME_CO.get(t, t): d for t, d in last["rules"][r6].get("detail", {}).items()}
+    for t in out:
+        n = numbers_note(det5.get(t) or det6.get(t) or {})
+        if not n:
+            continue
+        if t in notes:
+            notes[t] += f", {n}"
+        else:
+            notes[t] = f"S6 선정(점수표 통과 + FCF 수익률 6% 이상): {n} + 타이밍 통과"
     return out, notes
 
 
@@ -479,6 +516,7 @@ def main(data_dir, today=None):
     name = next(n for n in last["rules"] if n.startswith("S2"))
     picks = last["rules"][name]["picks"]
     bpicks, bnotes = buffett_picks(last)
+    snotes = s2_notes(last, name)
     held = set()
     for _, lname, _, _ in ACCOUNTS:
         lp = base / "paper" / lname
@@ -506,5 +544,5 @@ def main(data_dir, today=None):
     for label, lname, sname, mode in ACCOUNTS:
         b = mode == "buffett"
         out.append(_run_account(base, label, lname, sname, mode, bpicks if b else picks, prices, timing, today, now, fx, fx_ref,
-                                site, b, open_today, etf if b else None, bnotes if b else None))
+                                site, b, open_today, etf if b else None, bnotes if b else snotes))
     return out

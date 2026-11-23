@@ -55,6 +55,18 @@ def _scorecard_ok(m):
             and m["revcagr3"] >= 0 and m["opm_chg3"] >= -0.03)
 
 
+DETAIL_KEYS = ("roic", "roic5min", "de", "fcfy", "revcagr3", "opm_chg3")
+
+
+def attach_detail(period, scored):
+    """선정 종목의 근거 수치를 규칙별 detail로 남긴다(매수 이유에 실제 값을 쓰려고). 값이 없으면 None 그대로(추정 안 함).
+    티커가 아닌 항목(워크포워드 이름 등)과 빈 규칙은 건너뛴다."""
+    for rr in period["rules"].values():
+        det = {t: {k: scored[t].get(k) for k in DETAIL_KEYS} for t in rr.get("picks", []) if t in scored}
+        if det:
+            rr["detail"] = det
+
+
 RULES["S4 버핏 점수표 통과 중 FCF 수익률 상위 20"] = {"filter": _scorecard_ok, "rank": lambda m: m["fcfy"], "n": 20}
 RULES["S5 버핏 점수표 통과 + 버크셔 보유 종목"] = {"filter": lambda m: _scorecard_ok(m) and m.get("held") is True,
                                           "rank": lambda m: m["fcfy"], "n": 10**6}
@@ -346,6 +358,8 @@ def run(universe, annuals, prices, bench, berk=()):
                 row["rules"][name] = {"n": len(picks), "ret": sum(pr) / len(pr) - COST, "picks": picks[:30]}
         periods.append(row)
         snaps.append((d0, scored, rets))
+    if periods:
+        attach_detail(periods[-1], snaps[-1][1])   # 마지막 분기만(파일 크기 때문)
     series = {f"V ROIC 상위 {n}, {k}분기마다 교체": variant_series(snaps, n, k) for n, k in VARIANTS}
     for name, ser in series.items():
         for p, x in zip(periods, ser):
