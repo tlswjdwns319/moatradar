@@ -30,6 +30,14 @@
    "bench_equity": 7438.459482894959,
    "equity_krw": 10000000.0,
    "bench_equity_krw": 9990000.0
+  },
+  {
+   "ts": "2026-11-23T05:53Z",
+   "date": "2026-11-23",
+   "equity": 7445.905388283242,
+   "bench_equity": 7438.459482894959,
+   "equity_krw": 10000000.0,
+   "bench_equity_krw": 9990000.0
   }
  ],
  "waiting": [],
@@ -47,7 +55,7 @@
  "bench_return_krw_pct": -0.0010000000000000009,
  "excess_krw_pct": 0.001,
  "realized_pnl_krw": 0,
- "updated": "2026-11-23T05:26Z",
+ "updated": "2026-11-23T05:53Z",
  "fx_krw": 1343.02001953125,
  "fx_ref_time": "2026-11-23T00:00Z",
  "account": "기본"
