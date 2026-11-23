@@ -1,0 +1,60 @@
+name: moatradar-quality
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: moatradar-collect
+  cancel-in-progress: false
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test deps
+        run: pip install -r requirements-dev.txt
+
+      - name: Offline tests
+        run: python -m pytest -q
+
+      - name: Build, backtest, fundamentals, strategies
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          python -m moatradar build
+          python -m moatradar backtest | tee backtest.log
+          python -m moatradar fundamentals | tee -a backtest.log
+          python -m moatradar strategies | tee -a backtest.log
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat backtest.log >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit results
+        run: |
+          git config user.name "moatradar-bot"
+          git config user.email "moatradar-bot@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+          else
+            git commit -m "data: backtest and strategy results"
+            git push
+          fi
+
+      - name: Notify failure
+        if: failure()
+        env:
+          MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
+          MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python -m moatradar notify-failure --detail "재무 연구 단계에서 중단됨."
