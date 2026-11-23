@@ -151,6 +151,29 @@ def parse_prices(payload):
     return rows, sorted(splits)
 
 
+def parse_dividends(payload):
+    """Yahoo 배당 이벤트. 반환: [(배당락일, 주당 금액)]. 이벤트에 있는 값만 쓰고 없으면 빈 목록."""
+    res = payload["chart"]["result"][0]
+    off = res["meta"].get("gmtoffset", 0)
+    out = []
+    for d in (res.get("events", {}).get("dividends", {}) or {}).values():
+        if d.get("amount") is None or d.get("date") is None:
+            continue
+        out.append((datetime.fromtimestamp(d["date"] + off, tz=timezone.utc).date().isoformat(), float(d["amount"])))
+    return sorted(out)
+
+
+def fetch_full(ticker, opener=urllib.request.urlopen):
+    """시세와 같은 응답에서 가격, 분할, 배당을 함께 읽는다(요청은 한 번)."""
+    p1 = int(datetime.strptime(START, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp())
+    url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?period1={p1}"
+           f"&period2={int(time.time()) + 86400}&interval=1d&events=div%7Csplit")
+    with opener(urllib.request.Request(url, headers=UA), timeout=30) as r:
+        payload = json.loads(r.read().decode("utf-8"))
+    rows, splits = parse_prices(payload)
+    return rows, splits, parse_dividends(payload)
+
+
 def fetch(ticker, opener=urllib.request.urlopen):
     p1 = int(datetime.strptime(START, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp())
     url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?period1={p1}"

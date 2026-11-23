@@ -1089,3 +1089,60 @@ def test_paper_s2_and_timing_notes_and_screen_attach_detail():
     S.attach_detail(period, {"AAPL": {"roic": 0.4, "fcfy": None, "de": 0.5, "extra": 1}})
     assert period["rules"]["S2"]["detail"] == {"AAPL": {"roic": 0.4, "roic5min": None, "de": 0.5, "fcfy": None, "revcagr3": None, "opm_chg3": None}}
     assert "detail" not in period["rules"]["WF"] and "detail" not in period["rules"]["V"]
+
+
+def test_screen_parse_dividends_reads_only_events_present():
+    from moatradar import screen
+    payload = {"chart": {"result": [{"meta": {"gmtoffset": 0}, "events": {"dividends": {
+        "1": {"amount": 1.5, "date": 1700000000}, "2": {"amount": None, "date": 1710000000}}}}]}}
+    assert screen.parse_dividends(payload) == [("2023-11-14", 1.5)]
+    assert screen.parse_dividends({"chart": {"result": [{"meta": {}}]}}) == []   # 이벤트가 없으면 빈 목록, 추정 안 함
+
+
+def _div_world():
+    import copy
+    P, fx, prices, led = _cost_probe()
+    led = P.step(led, ["AAA"], prices, "2026-11-23", "buffett", None, "", fx)
+    return P, fx, prices, copy.deepcopy(led)
+
+
+def test_paper_dividend_credited_once_for_held_qty_with_receipt_day_fx():
+    P, fx, prices, led = _div_world()
+    q = led["positions"]["AAA"]["qty"]
+    cash0, basis0 = led["cash"], led.get("cash_basis_krw", 0.0)
+    divs = {"AAA": [("2026-11-24", 0.5)]}
+    assert P.apply_dividends(led, divs, 1400.0) == 1
+    assert led["cash"] == pytest.approx(cash0 + q * 0.5)
+    assert led["cash_basis_krw"] == pytest.approx(basis0 + q * 0.5 * 1400.0)
+    assert P.apply_dividends(led, divs, 1400.0) == 0   # 같은 배당은 두 번 안 받는다
+    assert led["cash"] == pytest.approx(cash0 + q * 0.5)
+
+
+def test_paper_dividend_ignored_if_not_held_before_exdate_or_before_start():
+    P, fx, prices, led = _div_world()
+    cash0 = led["cash"]
+    started = led["started"]
+    P.apply_dividends(led, {"AAA": [("2026-11-23", 1.0)]}, 1400.0)   # 산 날 배당락이면 전날 안 들고 있었다
+    P.apply_dividends(led, {"AAA": [(started, 1.0)]}, 1400.0)         # 시작일 이전/당일 배당락은 안 센다
+    P.apply_dividends(led, {"ZZZ": [("2026-11-30", 1.0)]}, 1400.0)   # 안 든 종목
+    assert led["cash"] == pytest.approx(cash0)
+    assert not led.get("dividends")
+
+
+def test_paper_dividend_krw_ledger_waits_for_fx_instead_of_guessing():
+    P, fx, prices, led = _div_world()
+    cash0 = led["cash"]
+    assert P.apply_dividends(led, {"AAA": [("2026-11-24", 0.5)]}, None) == 0
+    assert led["cash"] == cash0 and not led.get("div_done")
+    assert P.apply_dividends(led, {"AAA": [("2026-11-24", 0.5)]}, 1400.0) == 1   # 환율이 생기면 그때 받는다
+
+
+def test_paper_bench_dividend_counts_in_voo_value_and_summary():
+    P, fx, prices, led = _div_world()
+    before = P.bench_value(led, prices)
+    P.apply_dividends(led, {"VOO": [("2026-11-24", 1.0)]}, 1400.0)
+    assert P.bench_value(led, prices) == pytest.approx(before + P.bench_qty(led) * 1.0)
+    P.apply_dividends(led, {"VOO": [("2026-11-24", 1.0)]}, 1400.0)   # 두 번 안 센다
+    assert P.bench_value(led, prices) == pytest.approx(before + P.bench_qty(led) * 1.0)
+    s = P.summary(led, prices, "2026-11-25", fx)
+    assert s["bench_equity"] == pytest.approx(P.bench_value(led, prices))
