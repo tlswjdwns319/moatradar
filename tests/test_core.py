@@ -1056,3 +1056,36 @@ def test_paper_hedge_is_not_sold_by_selection_drop_and_needs_price(monkeypatch):
     assert "GLD" in led["positions"] and led["closed"] == []
     no_px = P.step(P.new_ledger("2026-11-23", prices, fx), [], {"VOO": 500.0}, "2026-11-23", "buffett", None, "", fx, etf=etf)
     assert no_px["positions"] == {}   # 가격을 모르면 사지 않는다
+
+
+def test_paper_numbers_note_has_only_values_no_narrative_and_skips_missing():
+    from moatradar import paper as P
+    d = {"roic": 0.312, "fcfy": 0.064, "de": 0.3, "revcagr3": 0.081}
+    assert P.numbers_note(d) == "ROIC 31.2%, FCF 수익률 6.4%, 부채비율 0.30배, 3년 매출 연평균 +8.1%"
+    assert P.numbers_note({"roic": 0.2, "fcfy": None}) == "ROIC 20.0%"   # 없는 값은 적지 않는다
+    assert P.numbers_note({}) == ""
+
+
+def test_paper_buffett_picks_attach_numbers_when_detail_exists_and_keep_old_text_without():
+    from moatradar import paper as P
+    last = {"rules": {
+        "S5 점수표+보유": {"picks": ["GOOG", "GOOGL"], "detail": {"GOOG": {"roic": 0.25, "fcfy": 0.07}, "GOOGL": {"roic": 0.25, "fcfy": 0.07}}},
+        "S6 집중": {"picks": ["NVDA", "ADBE"], "detail": {"NVDA": {"roic": 0.5, "fcfy": 0.06, "de": 0.2}}}}}
+    picks, notes = P.buffett_picks(last)
+    assert picks == ["GOOG", "NVDA", "ADBE"]
+    assert notes["GOOG"].startswith("버크셔 보유 종목 + ") and notes["GOOG"].endswith("ROIC 25.0%, FCF 수익률 7.0%")
+    assert notes["NVDA"] == "S6 선정(점수표 통과 + FCF 수익률 6% 이상): ROIC 50.0%, FCF 수익률 6.0%, 부채비율 0.20배 + 타이밍 통과"
+    assert "ADBE" not in notes   # 수치가 없으면 이유를 지어내지 않는다
+
+
+def test_paper_s2_and_timing_notes_and_screen_attach_detail():
+    from moatradar import paper as P, screen as S
+    last = {"rules": {"S2 ROIC 상위 20": {"picks": ["AAPL", "MSFT"], "detail": {"AAPL": {"roic": 0.4, "fcfy": 0.03}}}}}
+    n = P.s2_notes(last, "S2 ROIC 상위 20")
+    assert n == {"AAPL": "엔진 S2 선정: ROIC 40.0%, FCF 수익률 3.0%"}   # MSFT는 수치가 없어 이유 없음
+    assert P.timing_notes(n)["AAPL"].endswith("+ 타이밍 통과(200일선 위, 과열 아님, 5일 급락 아님)")
+    assert P.s2_notes({"rules": {"S2 ROIC 상위 20": {"picks": ["AAPL"]}}}, "S2 ROIC 상위 20") == {}   # 예전 파일과 호환
+    period = {"rules": {"S2": {"picks": ["AAPL", "ZZZ"]}, "WF": {"picks": ["V ROIC 상위 10"]}, "V": {"picks": []}}}
+    S.attach_detail(period, {"AAPL": {"roic": 0.4, "fcfy": None, "de": 0.5, "extra": 1}})
+    assert period["rules"]["S2"]["detail"] == {"AAPL": {"roic": 0.4, "roic5min": None, "de": 0.5, "fcfy": None, "revcagr3": None, "opm_chg3": None}}
+    assert "detail" not in period["rules"]["WF"] and "detail" not in period["rules"]["V"]
