@@ -43,7 +43,7 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,Bli
 const SNAP={date:"",updated:"",start_cash:1,cash:0,equity:1,bench_equity:1,fx_krw:null,fx_ref_time:null,closed_trades:0,win_rate:null,realized_pnl_usd:0,history:[],P:""};
 function fromSnap(){const positions=(SNAP.P?SNAP.P.split(";"):[]).map(x=>{const [t,q,a,p]=x.split(",").map((y,i)=>i?+y:y);return{ticker:t,qty:q,avg_cost:a,price:p,value:q*p,pnl_usd:q*(p-a),pnl_pct:p/a-1,tranches:"1회",fill_pct:0.3333}});
  return{...SNAP,positions,recent_trades:positions.map(p=>({date:SNAP.date,ticker:p.ticker,side:"BUY",qty:p.qty,price:p.avg_cost,reason:"1회차, 첫 매수 (목표의 33%)"}))}}
-let D=fromSnap(),tab="home",range="all",cur="KRW",view="value",sort="value",acct="timing";
+let D=fromSnap(),tab="home",range="all",cur="KRW",view="value",sort="value",acct="buffett";const AF={buffett:"summary_buffett.json",timing:"summary_timing.json",base:"summary.json"},TB=()=>["buffett","timing","base"].map(a=>`<button class="${acct===a?"on":""}" onclick="setAcct('${a}')">${{buffett:"버핏",timing:"타이밍",base:"기본"}[a]}</button>`).join("");
 const fx=()=>D.fx_krw||D.fx_now;
 const K=()=>cur==="KRW"&&D.equity_krw!=null;
 const won=(n,sign)=>(n<0?"-":sign&&n>0?"+":"")+Math.round(Math.abs(n)).toLocaleString("ko-KR")+"원";
@@ -73,7 +73,7 @@ function cycleSort(){const k=Object.keys(SORTS);sort=k[(k.indexOf(sort)+1)%k.len
 function controls(){return `<div class="bar2"><button class="pill" onclick="cycleSort()">${SORTS[sort]}</button><div style="display:flex;gap:8px"><div class="tg"><button class="${view==='price'?'on':''}" onclick="view='price';draw()">현재가</button><button class="${view==='value'?'on':''}" onclick="view='value';draw()">평가금</button></div><div class="tg"><button class="${cur==='USD'?'on':''}" onclick="toggleCur('USD')">$</button><button class="${cur==='KRW'?'on':''}" onclick="toggleCur('KRW')">원</button></div></div></div>`}
 function rowP(p){const v=pv(p);const main=view==="price"?v.fmt(v.price):v.fmt(v.value);return `<div class="row" onclick="det('${p.ticker}')"><div class="l"><div class="ic">${p.ticker.slice(0,4)}</div><div><div class="nm">${p.ticker}</div><div class="sm">${p.qty.toFixed(4)}주, 분할 ${p.tranches}</div></div></div><div class="r"><div class="nm">${main}</div><div class="sm ${cl(v.pnl)}" style="font-size:15px">${v.nf(v.pnl,1)} (${(Math.abs(v.pct||0)*100).toFixed(1)}%)</div></div></div>`}
 function home(){const A=acc();const ex=A.eq-A.bench;const F=K()?won:m;const pvv=D.positions.reduce((a,p)=>a+pv(p).value,0),cost=D.positions.reduce((a,p)=>{const v=pv(p);return a+(v.value-v.pnl)},0);const rg=[["1d","1일"],["1w","1주"],["1m","1개월"],["all","전체"]];
- return `<div class="hd"><b>VOO 대비 <span class="${cl(ex)}">${F(ex,1)} (${pc(ex/(A.bench||1))})</span></b><span class="tg"><button class="${acct==='timing'?'on':''}" onclick="setAcct('timing')">타이밍</button><button class="${acct==='base'?'on':''}" onclick="setAcct('base')">기본</button></span></div>
+ return `<div class="hd"><b>VOO 대비 <span class="${cl(ex)}">${F(ex,1)} (${pc(ex/(A.bench||1))})</span></b><span class="tg">${TB()}</span></div>
  <div class="big">${F(A.eq)} <span style="color:var(--sub);font-size:26px">&rsaquo;</span></div>
  <div class="dlt ${cl(A.pnl)}">${F(A.pnl,1)} (${pc(A.pct)})</div>
  ${controls()}
@@ -95,7 +95,7 @@ function det(t){const p=D.positions.find(x=>x.ticker===t);const v=pv(p);const fi
 document.getElementById("sheet").onclick=e=>{if(e.target.id==="sheet")e.target.classList.remove("show")};
 function draw(){document.getElementById("app").innerHTML={home,hist,score}[tab]();
  document.getElementById("tabs").innerHTML=[["home","증권"],["hist","거래"],["score","성적"]].map(([k,n])=>`<button class="${k===tab?'on':''}" onclick="tab='${k}';draw();scrollTo(0,0)">${n}</button>`).join("")}
-async function live(){try{const r=await fetch("data/paper/"+(acct==="timing"?"summary_timing.json":"summary.json")+"?x="+Date.now(),{cache:"no-store"});if(!r.ok){wait();return}D=await r.json();draw()}catch(e){wait()}}
-function wait(){if(!D.date){document.getElementById("app").innerHTML='<div class="hd"><b>MoatRadar 모의투자</b><span class="tg"><button class="'+(acct==="timing"?"on":"")+'" onclick="setAcct(\'timing\')">타이밍</button><button class="'+(acct==="base"?"on":"")+'" onclick="setAcct(\'base\')">기본</button></span></div><div class="note">데이터를 불러오는 중이다. 계좌를 처음 만들면 엔진이 한 번 돌아야 나온다.</div>'}}
+async function live(){try{const r=await fetch("data/paper/"+AF[acct]+"?x="+Date.now(),{cache:"no-store"});if(!r.ok){wait();return}D=await r.json();draw()}catch(e){wait()}}
+function wait(){if(!D.date){document.getElementById("app").innerHTML='<div class="hd"><b>MoatRadar 모의투자</b><span class="tg">'+TB()+'</span></div><div class="note">데이터를 불러오는 중이다. 계좌를 처음 만들면 엔진이 한 번 돌아야 나온다.</div>'}}
 wait();live();setInterval(live,60000);
 </script></body></html>
