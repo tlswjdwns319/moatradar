@@ -1453,3 +1453,20 @@ def test_paper_etf_universe_is_plain_broad_us_equity_only():
     bad = ("TQQQ", "SQQQ", "UPRO", "SPXU", "SOXL", "TLT", "BND", "USO", "UVXY", "ARKK")   # 레버리지, 인버스, 채권, 원자재, 테마는 사지 않는다
     assert not set(bad) & set(P.ETFS)
     assert len(set(P.ETFS)) == len(P.ETFS) and all(t in P.TICKER_KO for t in P.ETFS)
+
+
+def test_buytest_waiting_loses_in_steady_uptrend_and_never_passes_on_short_history():
+    from moatradar import buytest as B
+    steady = B.simulate(_syn_rows([0.0005] * 4000))   # 계속 오르기만 하면 눌림이 없어 못 산다 -> 바로 사는 쪽이 이긴다(SYNTHETIC)
+    assert steady["passed"] is False and steady["never_bought_rate"] == 1.0 and steady["median_buy_now"] > steady["median_dip_rule"]
+    short = B.simulate(_syn_rows([0.0005] * 400))
+    assert short["passed"] is False and "표본 부족" in short["reason"]
+
+
+def test_buytest_dip_rule_can_win_when_prices_fall_after_start():
+    from moatradar import buytest as B
+    # 오르다가 20퍼센트 빠졌다가 완만히 회복하는 모양을 반복(SYNTHETIC). 빠진 뒤에 사는 쪽이 이길 수 있는 세계에서 판정이 뒤집히는지 확인
+    pat = [0.002] * 250 + [-0.006] * 40 + [0.001] * 300
+    res = B.simulate(_syn_rows(pat * 8))
+    assert res["samples"] >= B.MIN_SAMPLES and 0.0 <= res["dip_win_rate"] <= 1.0
+    assert res["passed"] == (res["median_dip_rule"] > res["median_buy_now"] and res["dip_win_rate"] > 0.5)
