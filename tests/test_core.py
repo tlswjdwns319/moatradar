@@ -688,3 +688,27 @@ def test_screen_variant_cost_only_on_rebalance_and_walkforward_no_lookahead():
     late = [-0.02] * 12 + [0.5] * 8
     out2 = screen.walk_forward({"late": late, "ok": [0.01] * 20}, bench)
     assert out2[12][1] == "ok"
+
+
+def test_screen_run_variants_and_walkforward_actually_populate():
+    from moatradar import screen
+    def mk(n):  # 분기마다 +2% 오르는 종목의 가격과 재무
+        rows, d = [], []
+        for y in range(2010, 2018):
+            for m in (1, 4, 7, 10):
+                rows.append((f"{y}-{m:02d}-02", 100.0 * 1.02 ** (len(rows)), 100.0 * 1.02 ** len(rows)))
+        return rows, []
+    ann = {"op": [{"end": "2008-12-31", "filed": "2009-02-01", "val": 100}],
+           "equity": [{"end": "2008-12-31", "filed": "2009-02-01", "val": 500}],
+           "debt": [{"end": "2008-12-31", "filed": "2009-02-01", "val": 0}],
+           "cash": [{"end": "2008-12-31", "filed": "2009-02-01", "val": 0}],
+           "cfo": [{"end": "2008-12-31", "filed": "2009-02-01", "val": 80}],
+           "capex": [{"end": "2008-12-31", "filed": "2009-02-01", "val": 10}],
+           "shares": [{"end": "2008-12-31", "filed": "2009-02-01", "val": 10}]}
+    prices = {"A": mk("A"), "B": mk("B")}
+    bench = [(r[0], r[1], r[2]) for r in [(f"{y}-{m:02d}-02", 100.0 * 1.01 ** i, 100.0 * 1.01 ** i)
+             for i, (y, m) in enumerate((y, m) for y in range(2010, 2018) for m in (1, 4, 7, 10))]]
+    periods = screen.run(["A", "B"], {"A": ann, "B": ann}, prices, bench)
+    v = "V ROIC 상위 10, 1분기마다 교체"
+    assert any(v in p["rules"] for p in periods)
+    assert any(screen.WF in p["rules"] for p in periods)
