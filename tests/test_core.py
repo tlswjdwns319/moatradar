@@ -1531,3 +1531,12 @@ def test_paper_buffett_keeps_cash_when_tbill_price_unknown_and_sells_tbill_first
     sg0 = led["positions"]["SGOV"]["qty"]
     led = P.step(led, ["AAA", "BBB", "CCC"], prices, "2026-11-24", "buffett", None, "", fx, etf=wait, park=True)
     assert led["positions"]["SGOV"]["qty"] < sg0   # 종목 매수 자금은 단기 국채 파킹분부터 판다
+
+
+def test_paper_voo_only_parking_for_base_and_timing_has_no_tbill_reserve():
+    P, fx, prices, led = _cost_probe()
+    prices = dict(prices, SGOV=100.0)
+    a = P.step(led, [], prices, "2026-11-23", "base", None, "", fx, park="voo")
+    assert "SGOV" not in a["positions"] and a["positions"]["VOO"]["park_qty"] > 0   # VOO 바닥선만, 비상금은 버핏 계좌만
+    eq = P.equity(a, prices, fx)
+    assert P.cash_usd(a, fx) == pytest.approx(eq * P.PARK_RESERVE, rel=5e-3)

@@ -417,7 +417,7 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
         eq = equity(ledger, prices, fx)
         held = ledger["positions"].get(PARK_CASH)
         have = held["qty"] * prices.get(PARK_CASH, 0.0) if held else 0.0
-        if PARK_CASH in prices:   # 비상금(단기 국채 ETF)을 총자산의 DRY_POWDER까지 먼저 채우고
+        if park is True and PARK_CASH in prices:   # 비상금(단기 국채 ETF)은 버핏 계좌만(park=True). 총자산의 DRY_POWDER까지 먼저 채우고
             park_buy(ledger, prices, today, fx, strategy, eq, tk=PARK_CASH, cap=eq * DRY_POWDER - have,
                      why=f"비상금: 싸 보이는 종목이 나왔을 때 쓸 실탄을 단기 국채 ETF {PARK_CASH}에 둠 (총자산의 {DRY_POWDER * 100:.0f}%까지, 사용자 지시, 과거 시험 전)")
         park_buy(ledger, prices, today, fx, strategy, equity(ledger, prices, fx),
@@ -697,9 +697,9 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
     can_fx = fx is not None or ledger.get("start_krw") is None   # 원화 장부는 환율이 있어야 거래한다(그날 환율로 원가를 잡기 때문)
     if market_open_today and can_fx and not missing and TRADE_FROM_UTC <= now.hour < TRADE_TO_UTC and ledger.get("last_step") != today:
         if mode == "base":
-            ledger = step(ledger, picks, prices, today, fx=fx, notes=notes, etf=etf)
+            ledger = step(ledger, picks, prices, today, fx=fx, notes=notes, etf=etf, park="voo")
         elif mode == "timing":
-            ledger = step(ledger, picks, prices, today, allow=timing, note=TIMING_NOTE, fx=fx, max_new=MAX_NEW, notes=timing_notes(notes), etf=etf)
+            ledger = step(ledger, picks, prices, today, allow=timing, note=TIMING_NOTE, fx=fx, max_new=MAX_NEW, notes=timing_notes(notes), etf=etf, park="voo")
         else:
             ledger = step(ledger, picks, prices, today, strategy="BUFFETT", allow=timing, note=BUFFETT_NOTE, fx=fx,
                           etf=etf, max_new=MAX_NEW, notes=notes, park=True)
