@@ -452,3 +452,11 @@ def test_ai_rejects_english_leak_truncation_and_thought_parts(monkeypatch):
     ai._state["order"] = ["m1"]
     assert ai.comment("ALPHA NEW", op(thought)) == good
     ai._state["order"] = None
+
+
+def test_korean_names_and_fallback():
+    from moatradar.names import ko_name
+    assert ko_name("LENNAR CORP") == "레나"
+    assert ko_name("CAPITAL ONE FINL CORP") == "캐피탈원 파이낸셜"
+    assert ko_name("BENDING SPOONS SPA") == "벤딩스푼즈"
+    assert ko_name("ZZZ UNKNOWN INC") == "ZZZ UNKNOWN INC"  # 목록에 없으면 원문 유지
