@@ -58,6 +58,10 @@ def _scorecard_ok(m):
 RULES["S4 버핏 점수표 통과 중 FCF 수익률 상위 20"] = {"filter": _scorecard_ok, "rank": lambda m: m["fcfy"], "n": 20}
 RULES["S5 버핏 점수표 통과 + 버크셔 보유 종목"] = {"filter": lambda m: _scorecard_ok(m) and m.get("held") is True,
                                           "rank": lambda m: m["fcfy"], "n": 10**6}
+SLOTS = 8
+BUFFETT = "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY"
+MIN_FCFY = 0.06
+RULES["S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY"] = {"special": True}
 TRIALS = len(RULES)
 
 
@@ -244,6 +248,17 @@ def hold_return(rows, d0, d1):
     return b[1] / a[1] - 1
 
 
+def buffett_step(hold, scored, br):
+    """S6 한 분기. 점수표를 계속 통과하는 보유 종목은 들고 가고, 빈 자리만 싼 우량주로 채운다. 못 채우면 SPY."""
+    keep = [t for t in hold if t in scored and _scorecard_ok(scored[t])]
+    cands = sorted((t for t, m in scored.items() if t not in keep and _scorecard_ok(m) and m["fcfy"] >= MIN_FCFY),
+                   key=lambda t: -scored[t]["fcfy"])
+    new = keep + cands[:max(0, SLOTS - len(keep))]
+    buys = len(new) - len(keep)
+    ret = (sum(scored[t]["ret"] for t in new) + (SLOTS - len(new)) * br) / SLOTS - COST * buys / SLOTS
+    return new, ret
+
+
 def select(rule, scored):
     ok = [(t, m) for t, m in scored.items() if rule["filter"](m)]
     ok.sort(key=lambda x: -rule["rank"](x[1]))
@@ -253,7 +268,7 @@ def select(rule, scored):
 def run(universe, annuals, prices, bench, berk=()):
     """annuals: {티커: 연간 재무}, prices: {티커: (rows, splits)}, bench: SPY rows."""
     dates = rebalance_dates(FIRST, bench[-1][0])
-    periods = []
+    periods, hold = [], []
     for d0, d1 in zip(dates, dates[1:]):
         br = hold_return(bench, d0, d1)
         if br is None:
@@ -271,7 +286,11 @@ def run(universe, annuals, prices, bench, berk=()):
                 scored[t] = {**metrics(annuals[t], rows, spl, d0), "ret": r, "held": (t in held) if held is not None else None}
         row = {"date": d0, "bench": br, "universe": sum(allr) / len(allr) if allr else None,
                "scored": len(scored), "rules": {}}
+        hold, bret = buffett_step(hold, scored, br)
+        row["rules"][BUFFETT] = {"n": len(hold), "ret": bret, "picks": list(hold)}
         for name, rule in RULES.items():
+            if rule.get("special"):
+                continue
             picks = select(rule, scored)
             if picks:
                 rets = [scored[t]["ret"] for t in picks]
