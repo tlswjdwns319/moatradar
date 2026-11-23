@@ -18,7 +18,7 @@ RISE = 0.05           # 평단보다 5% 이상 오르면 추가매수 후보(상
 ADD_FRAC = 0.5        # 추가매수는 남은 목표의 절반, 단 최소 첫 매수 크기
 STOP_ADD_DD = 0.20    # 평단보다 20% 넘게 빠지면 더 안 산다(물타기 중단)
 MAX_BUYS = 6          # 한 종목 최대 매수 횟수(안전장치)
-DROP_SELL = 2         # 연속으로 선정에서 빠지면 매도
+DROP_SELL = 60        # 선정에서 빠진 채로 이만큼(거래일, 약 한 분기) 이어지면 매도. 장기 보유가 기본이라 일시 탈락으로는 안 판다
 COST = 0.001          # 슬리피지 + 수수료 한쪽
 BENCH = "VOO"
 TRADE_FROM_UTC, TRADE_TO_UTC = 15, 21   # 미국 장중에만 매매(15시 UTC = 한국 0시). 보고는 21시 UTC 이후 아침 실행
@@ -319,7 +319,7 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
                                      "days": _days(pos["opened"], today), "closed": today,
                                      **({"pnl_krw": krw["pnl_krw"]} if krw else {})})
             ledger["trades"].append({"date": today, "ticker": t, "side": "SELL", "qty": pos["qty"], "price": px,
-                                     "reason": f"엔진 선정에서 {DROP_SELL}회 연속 탈락해서 매도", "strategy": strategy,
+                                     "reason": f"엔진 선정에서 {DROP_SELL}거래일 연속 탈락해서 매도", "strategy": strategy,
                                      "pnl_usd": pnl, "pnl_pct": px / pos["avg_cost"] - 1, **krw})
             ledger["plans"].pop(t, None)
             ledger["dropped"].pop(t, None)
