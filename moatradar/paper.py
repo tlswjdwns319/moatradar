@@ -17,6 +17,7 @@ DIP = 0.05            # 평단보다 5% 이상 내리면 추가매수 후보(눌
 RISE = 0.05           # 평단보다 5% 이상 오르면 추가매수 후보(상승 확인)
 ADD_FRAC = 0.5        # 추가매수는 남은 목표의 절반, 단 최소 첫 매수 크기
 STOP_ADD_DD = 0.20    # 평단보다 20% 넘게 빠지면 더 안 산다(물타기 중단)
+MAX_HOLD = 25          # 개별 종목 보유 수 상한(계좌가 지저분해지지 않게). ETF, 파킹은 제외
 MAX_BUYS = 6          # 한 종목 최대 매수 횟수(안전장치)
 DROP_SELL = 60        # 선정에서 빠진 채로 이만큼(거래일, 약 한 분기) 이어지면 매도. 장기 보유가 기본이라 일시 탈락으로는 안 판다
 COST = 0.001          # 슬리피지 + 수수료 한쪽
@@ -381,6 +382,9 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
                 waiting[t] = wmsg
                 continue
             waiting.pop(t, None)
+        if not is_etf and t not in ledger["positions"] and sum(1 for k, q in ledger["positions"].items() if q.get("kind") != "etf" and k not in (BENCH, PARK_CASH)) >= MAX_HOLD:
+            waiting[t] = f"대기: 개별 종목 보유 {MAX_HOLD}개 상한"
+            continue
         plan = ledger["plans"].setdefault(t, {"done": 0, "last": None})
         pos = ledger["positions"].get(t)
         px_now = prices[t]

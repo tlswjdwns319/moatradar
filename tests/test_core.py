@@ -1625,3 +1625,14 @@ def test_paper_every_account_buys_at_most_two_new_per_day(tmp_path, mode):
     park = {P.BENCH, P.PARK_CASH}
     bought = [t for t in led["trades"] if t["side"] == "BUY" and t["ticker"] not in park]
     assert 1 <= len(bought) <= 2   # 하루 신규 매수는 모든 계좌 최대 2건
+
+
+def test_paper_max_hold_blocks_new_names_over_cap(monkeypatch):
+    import moatradar.paper as P
+    monkeypatch.setattr(P, "MAX_HOLD", 2)
+    picks = ["A1", "A2", "A3", "A4"]
+    prices = {"VOO": 100.0, **{t: 50.0 for t in picks}}
+    led = P.new_ledger("2026-11-24", prices, 1000.0)
+    P.step(led, picks, prices, "2026-11-24", fx=1000.0)
+    held = [k for k in led["positions"] if k in picks]
+    assert len(held) == 2 and "대기" in led["waiting"]["A3"]
