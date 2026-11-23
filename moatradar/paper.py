@@ -29,9 +29,10 @@ MAX_NEW = 2           # 타이밍/버핏 계좌는 하루에 새로 사는 건 �
 ETFS = ("VOO", "QQQ", "SCHD", "BRK-B")   # 개별주 말고 담을 수 있는 것. 버크셔 자체 주식도 포함
 ETF_DIP = 0.10        # ETF는 최근 1년 고점보다 10% 이상 싸졌을 때만 첫 매수(미리 정한 규칙, 검증 안 됨)
 ETF_BARS = 252
-HEDGES = ("GLD", "SLV")   # 방어자산(금, 은). 배당이 없어서 가격만으로 평가가 맞는 것만 넣는다. 배당/이자가 나오는 채권, 현금성은 배당 장부 반영 뒤에 넣는다
+HEDGES = ("GLD",)   # 방어자산(금만, 은은 사용자 지시로 뺌). 배당이 없어서 가격만으로 평가가 맞는 것만 넣는다. 배당/이자가 나오는 채권, 현금성은 배당 장부 반영 뒤에 넣는다
 PARK_RESERVE = 0.02     # 파킹할 때 현금으로 남겨둘 비율(총자산 대비). 미리 정한 값, 검증 안 됨
 PARK_MIN = 0.01         # 파킹/회수 한 번의 최소 규모(총자산 대비). 푼돈 매매로 비용을 내지 않으려는 문턱
+HEDGE_OVERRIDE = ("GLD",)   # 과거 시험(hedgetest)을 통과하지 못해도 사용자가 허용한 자산. 사유에 시험 탈락을 그대로 적는다
 HEDGE_CAP = 0.15        # 방어자산 합계는 원가 기준 총자산의 15%까지(미리 정한 값, 검증 안 됨)
 SAME_CO = {"GOOGL": "GOOG", "BRK-A": "BRK-B"}   # 같은 회사 다른 주식 클래스는 한 종목으로 센다
 
@@ -67,6 +68,16 @@ def etf_ok(closes):
     if r5 <= CRASH5:
         return False, f"대기: 5일 급락 ({r5 * 100:+.1f}%)"
     return True, f"ETF 눌림 (1년 고점 대비 {dd * 100:+.1f}%)"
+
+
+def hedge_entry(t, closes, passed):
+    """방어자산 매수 판단 항목. 시험 통과 자산이거나 사용자가 허용한 자산만 판단하고, 나머지는 None(사지 않는다)."""
+    if t not in passed and t not in HEDGE_OVERRIDE:
+        return None
+    ok, msg = hedge_ok(closes)
+    if ok and t not in passed:
+        msg += ", 과거 시험은 탈락(VOO 수익률 미달)이나 사용자 지시로 허용"
+    return ok, msg
 
 
 def hedge_ok(closes):
@@ -767,7 +778,10 @@ def main(data_dir, today=None):
     etf = {t: etf_ok(closes[t]) for t in ETFS if t in closes}
     from . import hedgetest
     allowed = hedgetest.passed_set(base)   # 과거 시험(hedge_test.json)을 통과한 방어자산만 산다. 파일이 없으면 안 산다
-    etf.update({t: hedge_ok(closes[t]) for t in HEDGES if t in closes and t in allowed})   # 방어자산은 추세 규칙, 매매 방식은 ETF와 같다
+    for t in HEDGES:   # 방어자산은 추세 규칙, 매매 방식은 ETF와 같다
+        e = hedge_entry(t, closes[t], allowed) if t in closes else None
+        if e is not None:
+            etf[t] = e
     fx, fx_ref = fx_krw()
     site = os.environ.get("MOATRADAR_SITE_URL", "").strip() or None
     open_today = bench_date == today

@@ -1009,14 +1009,14 @@ def test_paper_summary_bench_recomputed_for_existing_ledger_without_editing_data
 
 
 def _hedge_world(cap=None, monkeypatch=None):
-    """가짜 시세(SYNTHETIC)로 장부를 만들고 GLD, SLV가 추세 통과한 상태를 만든다."""
+    """가짜 시세(SYNTHETIC)로 장부를 만들고 GLD가 추세 통과한 상태를 만든다."""
     from moatradar import paper as P
     if cap is not None:
         monkeypatch.setattr(P, "HEDGE_CAP", cap)
     fx = 1343.02
-    prices = {"VOO": 500.0, "GLD": 200.0, "SLV": 30.0}
+    prices = {"VOO": 500.0, "GLD": 200.0}
     led = P.new_ledger("2026-11-23", prices, fx)
-    etf = {"GLD": (True, "방어자산 추세 통과"), "SLV": (True, "방어자산 추세 통과")}
+    etf = {"GLD": (True, "방어자산 추세 통과")}
     return P, fx, prices, led, etf
 
 
@@ -1033,7 +1033,7 @@ def test_paper_hedge_rule_reuses_trend_rule_and_waits_on_short_history():
 def test_paper_hedge_buys_only_with_rule_ok_and_within_total_cap(monkeypatch):
     P, fx, prices, led, etf = _hedge_world(monkeypatch=monkeypatch)
     led = P.step(led, [], prices, "2026-11-23", "buffett", None, "", fx, etf=etf)
-    assert set(led["positions"]) == {"GLD", "SLV"} and all(p["kind"] == "etf" for p in led["positions"].values())
+    assert set(led["positions"]) == {"GLD"} and all(p["kind"] == "etf" for p in led["positions"].values())
     eq = P.equity(led, prices, fx)
     used = sum(p["qty"] * p["avg_cost"] for p in led["positions"].values())
     assert used <= eq * P.HEDGE_CAP
@@ -1335,3 +1335,16 @@ def test_paper_morning_text_without_comment_or_when_ai_fails_has_no_ai_line_and_
     boom = paper.morning_text("버핏", "d", s, q, [], comment=lambda f: (_ for _ in ()).throw(RuntimeError("x")))
     none = paper.morning_text("버핏", "d", s, q, [], comment=lambda f: None)
     assert "\U0001F4AC" not in boom and "\U0001F4AC" not in none and "목표 채움" in boom
+
+
+def test_paper_gold_only_user_override_marks_failed_test_in_reason_and_silver_is_out():
+    from moatradar import paper as P
+    up = [100 + i * 0.1 for i in range(260)]
+    assert P.HEDGES == ("GLD",) and "SLV" not in P.HEDGES
+    ok, msg = P.hedge_entry("GLD", up, set())   # 시험 통과 목록에 없어도 사용자가 허용한 금은 추세 규칙만 본다
+    assert ok is True and "추세 통과" in msg and "시험은 탈락" in msg and "사용자 지시" in msg
+    assert P.hedge_entry("GLD", up, {"GLD"}) == (True, "방어자산 추세 통과")   # 시험을 통과하면 꼬리표 없음
+    assert P.hedge_entry("SLV", up, {"SLV"}) is not None   # 통과 목록에 있으면 규칙은 판단하지만...
+    assert P.hedge_entry("SLV", up, set()) is None          # 허용도 통과도 아니면 사지 않는다
+    down = [200 - i * 0.2 for i in range(260)]
+    assert P.hedge_entry("GLD", down, set())[0] is False    # 추세가 아니면 금도 안 산다
