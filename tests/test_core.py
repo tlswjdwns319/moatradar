@@ -1607,3 +1607,21 @@ def test_paper_voo_parking_is_staged_daily_and_releases_overshoot(monkeypatch):
     big["positions"]["VOO"] = dict(a["positions"]["VOO"], qty=a["positions"]["VOO"]["qty"] * 10, park_qty=a["positions"]["VOO"]["park_qty"] * 10)
     c = P.step(big, [], prices, "2026-11-24", "base", None, "", fx, park="voo")
     assert any("한도 초과분을 현금으로" in t["reason"] for t in c["trades"])
+
+
+@pytest.mark.parametrize("mode", ["base", "timing", "buffett"])
+def test_paper_every_account_buys_at_most_two_new_per_day(tmp_path, mode):
+    import json
+    from datetime import datetime, timezone
+    import moatradar.paper as P
+    picks = ["A1", "A2", "A3", "A4", "A5"]
+    prices = {"VOO": 100.0, "SGOV": 100.0, **{t: 50.0 for t in picks}}
+    timing = {t: (True, "ok") for t in picks}
+    (tmp_path / "paper").mkdir()
+    now = datetime(2026, 11, 24, 16, 0, tzinfo=timezone.utc)
+    P._run_account(tmp_path, "t", "l.json", "s.json", mode, picks, prices, timing,
+                   "2026-11-24", now, 1000.0, None, None, None, True)
+    led = json.loads((tmp_path / "paper" / "l.json").read_text(encoding="utf-8"))
+    park = {P.BENCH, P.PARK_CASH}
+    bought = [t for t in led["trades"] if t["side"] == "BUY" and t["ticker"] not in park]
+    assert 1 <= len(bought) <= 2   # 하루 신규 매수는 모든 계좌 최대 2건

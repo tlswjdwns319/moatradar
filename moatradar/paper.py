@@ -25,7 +25,7 @@ TRADE_FROM_UTC, TRADE_TO_UTC = 15, 21   # 미국 장중에만 매매(15시 UTC =
 MIN_BARS = 201        # 200일선을 계산할 최소 일봉 수
 EXTENDED = 0.15       # 50일선보다 15% 넘게 위면 과열로 보고 대기
 CRASH5 = -0.07        # 최근 5거래일 -7% 이하면 급락 중으로 보고 대기
-MAX_NEW = 2           # 타이밍/버핏 계좌는 하루에 새로 사는 건 최대 2건(확신 없으면 안 산다, 매일 안 사도 된다)
+MAX_NEW = 2           # 모든 계좌(기본, 타이밍, 버핏)가 하루에 새로 사는 건 최대 2건(확신 없으면 안 산다, 매일 안 사도 된다)
 ETFS = ("VOO", "QQQ", "QQQM", "SCHD", "VTI", "SCHG", "VUG", "VIG", "BRK-B")   # 개별주 말고 담을 수 있는 것. 미국 대형주를 넓게 담는 평범한 ETF만(레버리지, 인버스, 테마, 채권, 원자재 제외). 버크셔 자체 주식도 포함
 ETF_DIP = 0.10        # ETF는 최근 1년 고점보다 10% 이상 싸졌을 때만 첫 매수(미리 정한 규칙, 검증 안 됨)
 ETF_BARS = 252
@@ -739,7 +739,7 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
     if market_open_today and can_fx and not missing and TRADE_FROM_UTC <= now.hour < TRADE_TO_UTC and ledger.get("last_step") != today:
         rebase_bench(ledger, prices, today)   # 첫 거래일에만(거래 0건, 매매 단계 미실행 장부)
         if mode == "base":
-            ledger = step(ledger, picks, prices, today, fx=fx, notes=base_notes(notes, timing), etf=etf, park="voo")
+            ledger = step(ledger, picks, prices, today, fx=fx, max_new=MAX_NEW, notes=base_notes(notes, timing), etf=etf, park="voo")
         elif mode == "timing":
             ledger = step(ledger, picks, prices, today, allow=timing, note=TIMING_NOTE, fx=fx, max_new=MAX_NEW, notes=timing_notes(notes, timing), etf=etf, park="cash")
         else:
