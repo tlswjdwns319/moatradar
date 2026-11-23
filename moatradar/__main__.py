@@ -16,6 +16,7 @@ def main(argv=None):
     run.add_argument("--notify", action="store_true")
     sub.add_parser("notify-latest", help="저장된 가장 최근 공시 알림을 다시 보냄(텔레그램 테스트)")
     sub.add_parser("build", help="저장된 공시로 events.csv, positions.csv 재생성(오프라인)")
+    sub.add_parser("backtest", help="공시일 기준 백테스트(OpenFIGI, Yahoo 필요)")
     nf = sub.add_parser("notify-failure", help="실패 알림 전송")
     nf.add_argument("--detail", default="")
     args = ap.parse_args(argv)
@@ -34,6 +35,14 @@ def main(argv=None):
         rec = filings[-1]
         notify.send("[MoatRadar 테스트] 가장 최근 공시 알림을 다시 보낸 것(소리 울림)\n\n" + notify.format_new_filing(rec, events))
         notify.send("[MoatRadar 테스트] 매일 오는 점검 메시지(무음)\n\n" + notify.format_heartbeat(filings, events), silent=True)
+        return 0
+
+    if args.cmd == "backtest":
+        from . import backtest
+        summ, skipped = backtest.main(args.data_dir)
+        for r in summ:
+            print(f"{r['action']:9} {r['horizon']:4}일 n={r['n']:3} 평균초과 {r['mean_excess'] * 100:+.1f}% 승률 {r['hit_rate'] * 100:.0f}%")
+        print("제외:", skipped)
         return 0
 
     if args.cmd == "notify-failure":
