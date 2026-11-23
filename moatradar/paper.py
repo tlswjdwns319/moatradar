@@ -25,6 +25,11 @@ TRADE_FROM_UTC, TRADE_TO_UTC = 15, 21   # 미국 장중에만 매매(15시 UTC =
 MIN_BARS = 201        # 200일선을 계산할 최소 일봉 수
 EXTENDED = 0.15       # 50일선보다 15% 넘게 위면 과열로 보고 대기
 CRASH5 = -0.07        # 최근 5거래일 -7% 이하면 급락 중으로 보고 대기
+MAX_NEW = 2           # 타이밍/버핏 계좌는 하루에 새로 사는 건 최대 2건(확신 없으면 안 산다, 매일 안 사도 된다)
+ETFS = ("VOO", "QQQ", "SCHD", "BRK-B")   # 개별주 말고 담을 수 있는 것. 버크셔 자체 주식도 포함
+ETF_DIP = 0.10        # ETF는 최근 1년 고점보다 10% 이상 싸졌을 때만 첫 매수(미리 정한 규칙, 검증 안 됨)
+ETF_BARS = 252
+SAME_CO = {"GOOGL": "GOOG", "BRK-A": "BRK-B"}   # 같은 회사 다른 주식 클래스는 한 종목으로 센다
 
 
 def timing_ok(closes):
@@ -44,6 +49,20 @@ def timing_ok(closes):
     if r5 <= CRASH5:
         return False, f"대기: 5일 급락 ({r5 * 100:+.1f}%)"
     return True, "타이밍 통과"
+
+
+def etf_ok(closes):
+    """ETF 눌림 규칙(미리 정함, 결과 보고 고치지 않음): 1년 고점 대비 -10% 이하이고, 5일 급락 중이 아닐 때만 산다."""
+    if len(closes) < ETF_BARS + 1:
+        return False, "대기: 시세 이력 부족"
+    hi = max(closes[-ETF_BARS:])
+    dd = closes[-1] / hi - 1
+    r5 = closes[-1] / closes[-6] - 1
+    if dd > -ETF_DIP:
+        return False, f"대기: 1년 고점 대비 {dd * 100:+.1f}% (아직 안 쌈, 기준 -{ETF_DIP * 100:.0f}%)"
+    if r5 <= CRASH5:
+        return False, f"대기: 5일 급락 ({r5 * 100:+.1f}%)"
+    return True, f"ETF 눌림 (1년 고점 대비 {dd * 100:+.1f}%)"
 
 
 def new_ledger(today, prices, fx=None):
@@ -73,7 +92,7 @@ def equity(ledger, prices, fx=None):
     return cash_usd(ledger, fx) + sum(p["qty"] * prices[t] for t, p in ledger["positions"].items() if t in prices)
 
 
-def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=None):
+def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=None, etf=None, max_new=None, notes=None):
     """하루치 판단. prices에 없는 종목은 건드리지 않는다(가격을 모르면 사지도 팔지도 않는다)."""
     picks = [t for t in picks if t in prices]
     krw_mode = ledger.get("cash_krw") is not None
@@ -84,6 +103,8 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
     for t in list(ledger["positions"]):
         if t not in prices:
             continue
+        if ledger["positions"][t].get("kind") == "etf":
+            continue   # ETF는 선정 탈락으로 안 판다(장기 보유)
         if t in picks:
             ledger["dropped"][t] = 0
             continue
@@ -114,8 +135,21 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
     eq = equity(ledger, prices, fx)
     target = eq / N_MAX
     waiting = ledger.setdefault("waiting", {})
-    for t in picks:
-        if allow is not None:   # 타이밍 계좌: 확실한 타이밍일 때만 매수
+    etf = etf or {}
+    order = [t for t in picks if t not in etf] + [t for t in etf if t in prices]
+    n_new = 0
+    for t in order:
+        is_etf = t in etf
+        if max_new is not None and n_new >= max_new:
+            break
+        if is_etf:
+            if t not in ledger["positions"]:   # 첫 매수는 눌렸을 때만, 추가매수는 아래 분할 규칙
+                ok, wmsg = etf[t]
+                if not ok:
+                    waiting[t] = wmsg
+                    continue
+                waiting.pop(t, None)
+        elif allow is not None:   # 타이밍 계좌: 확실한 타이밍일 때만 매수
             ok, wmsg = allow.get(t, (False, "대기: 시세 이력 부족"))
             if not ok:
                 waiting[t] = wmsg
@@ -135,7 +169,7 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
                 continue
             if chg <= -DIP:
                 why = f"하락 추가매수 (평단 대비 {chg * 100:+.1f}%)"
-            elif chg >= RISE:
+            elif chg >= RISE and not is_etf:   # ETF는 싸졌을 때만 더 산다
                 why = f"상승 확인 추가매수 (평단 대비 {chg * 100:+.1f}%)"
             else:
                 continue
@@ -146,6 +180,8 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
         px = px_now * (1 + COST)
         qty = spend / px
         pos = ledger["positions"].setdefault(t, {"qty": 0.0, "avg_cost": 0.0, "opened": today})
+        if is_etf:
+            pos["kind"] = "etf"
         pos["avg_cost"] = (pos["qty"] * pos["avg_cost"] + qty * px) / (pos["qty"] + qty)
         pos["qty"] += qty
         krw_cost = spend * fx if fx else 0.0
@@ -164,9 +200,11 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
         if fx:
             pos["cost_krw"] = pos.get("cost_krw", 0.0) + krw_cost
         plan["done"] += 1
+        n_new += 1
         plan["last"] = today
         ledger["trades"].append({"date": today, "ticker": t, "side": "BUY", "qty": qty, "price": px,
-                                 "reason": f"{plan['done']}회차, {why}" + (f", {note}" if note else ""), "strategy": strategy,
+                                 "reason": f"{plan['done']}회차, {why}" + (f", {(notes or {}).get(t, note)}" if (notes or {}).get(t, note) else "")
+                                 + (f", {etf[t][1]}" if is_etf and etf[t][0] and plan["done"] == 1 else ""), "strategy": strategy,
                                  **({"fx": fx, "krw": krw_cost} if fx else {})})
     return ledger
 
@@ -299,7 +337,9 @@ def pin_text(s, url=None, label=None):
             f"손익 ${s['pnl_usd']:+,.2f}, VOO {s['bench_return_pct'] * 100:+.2f}%, 보유 {len(s['positions'])}종목\n갱신 {s.get('updated', s['date'])}")
 
 
-ACCOUNTS = [("기본", "ledger.json", "summary.json", False), ("타이밍", "ledger_timing.json", "summary_timing.json", True)]
+ACCOUNTS = [("기본", "ledger.json", "summary.json", "base"), ("타이밍", "ledger_timing.json", "summary_timing.json", "timing"),
+            ("버핏", "ledger_buffett.json", "summary_buffett.json", "buffett")]
+BUFFETT_NOTE = "버핏식 선정(점수표 통과, FCF 수익률 6% 이상) + 타이밍 통과"
 TIMING_NOTE = "엔진 S2 선정 + 타이밍 통과(200일선 위, 과열 아님, 5일 급락 아님)"
 
 
@@ -343,7 +383,7 @@ def morning_text(label, today, s, queue, extras):
     return "\n".join(lines)
 
 
-def _run_account(base, label, lname, sname, use_timing, picks, prices, timing, today, now, fx, fx_ref, site, pin, market_open_today):
+def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, now, fx, fx_ref, site, pin, market_open_today, etf=None, notes=None):
     lp = base / "paper" / lname
     ledger = load_or_new(lp, prices, today, fx)
     if ledger is None:
@@ -352,7 +392,13 @@ def _run_account(base, label, lname, sname, use_timing, picks, prices, timing, t
     # 매매는 미국 장중(한국 밤)에 하루 한 번. 휴장일(오늘 봉 없음)이면 안 한다
     can_fx = fx is not None or ledger.get("start_krw") is None   # 원화 장부는 환율이 있어야 거래한다(그날 환율로 원가를 잡기 때문)
     if market_open_today and can_fx and TRADE_FROM_UTC <= now.hour < TRADE_TO_UTC and ledger.get("last_step") != today:
-        ledger = step(ledger, picks, prices, today, allow=timing if use_timing else None, note=TIMING_NOTE if use_timing else "", fx=fx)
+        if mode == "base":
+            ledger = step(ledger, picks, prices, today, fx=fx)
+        elif mode == "timing":
+            ledger = step(ledger, picks, prices, today, allow=timing, note=TIMING_NOTE, fx=fx, max_new=MAX_NEW)
+        else:
+            ledger = step(ledger, picks, prices, today, strategy="BUFFETT", allow=timing, note=BUFFETT_NOTE, fx=fx,
+                          etf=etf, max_new=MAX_NEW, notes=notes)
         ledger["last_step"] = today
     ledger.setdefault("report_queue", []).extend(ledger["trades"][n0:])
     now_iso = now.strftime("%Y-%m-%dT%H:%MZ")
@@ -383,8 +429,22 @@ def _run_account(base, label, lname, sname, use_timing, picks, prices, timing, t
             f"보유 {len(s['positions'])}종목, 대기 {len(s['waiting'])}종목, 청산 {s['closed_trades']}건")
 
 
+def buffett_picks(last):
+    """버핏 계좌 후보. S5(점수표 통과 + 버크셔 보유)를 먼저, 그다음 S6(집중 8종목). 같은 회사 주식 클래스는 하나로 센다."""
+    r5 = next(n for n in last["rules"] if n.startswith("S5"))
+    r6 = next(n for n in last["rules"] if n.startswith("S6"))
+    held = [SAME_CO.get(t, t) for t in last["rules"][r5]["picks"]]
+    out, seen = [], set()
+    for t in held + [SAME_CO.get(t, t) for t in last["rules"][r6]["picks"]]:
+        if t not in seen:
+            seen.add(t)
+            out.append(t)
+    notes = {t: "버크셔 보유 종목 + " + BUFFETT_NOTE for t in dict.fromkeys(held)}
+    return out, notes
+
+
 def main(data_dir, today=None):
-    """엔진 선정 종목(스크리너 결과의 최신 분기 S2)으로 모의투자 두 계좌(기본, 타이밍)를 돌린다."""
+    """엔진 선정 종목으로 모의투자 세 계좌를 돌린다. 기본/타이밍은 S2, 버핏은 S5+S6 + ETF 눌림."""
     from . import screen
     base = Path(data_dir)
     now = datetime.now(timezone.utc)
@@ -393,13 +453,14 @@ def main(data_dir, today=None):
     last = scr["periods"][-1]
     name = next(n for n in last["rules"] if n.startswith("S2"))
     picks = last["rules"][name]["picks"]
+    bpicks, bnotes = buffett_picks(last)
     held = set()
     for _, lname, _, _ in ACCOUNTS:
         lp = base / "paper" / lname
         if lp.exists():
             held |= set(json.loads(lp.read_text(encoding="utf-8")).get("positions", {}).keys())
     prices, closes, bench_date = {}, {}, None
-    for t in set(picks) | held | {BENCH}:
+    for t in set(picks) | set(bpicks) | set(ETFS) | held | {BENCH}:
         try:
             rows, _ = screen.fetch(t)
             prices[t] = rows[-1][2]
@@ -411,8 +472,13 @@ def main(data_dir, today=None):
     if BENCH not in prices:
         raise RuntimeError("VOO 가격을 못 받음")
     timing = {t: timing_ok(closes[t]) for t in closes if t != BENCH}
+    etf = {t: etf_ok(closes[t]) for t in ETFS if t in closes}
     fx, fx_ref = fx_krw()
     site = os.environ.get("MOATRADAR_SITE_URL", "").strip() or None
     open_today = bench_date == today
-    return [_run_account(base, label, lname, sname, ut, picks, prices, timing, today, now, fx, fx_ref, site, ut, open_today)
-            for label, lname, sname, ut in ACCOUNTS]
+    out = []
+    for label, lname, sname, mode in ACCOUNTS:
+        b = mode == "buffett"
+        out.append(_run_account(base, label, lname, sname, mode, bpicks if b else picks, prices, timing, today, now, fx, fx_ref,
+                                site, b, open_today, etf if b else None, bnotes if b else None))
+    return out
