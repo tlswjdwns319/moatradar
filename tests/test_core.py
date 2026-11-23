@@ -1264,3 +1264,12 @@ def test_paper_run_account_skips_history_trading_and_alerts_when_unpriced(tmp_pa
     s = json.loads((tmp_path / "paper" / "s.json").read_text(encoding="utf-8"))
     assert after["history"] == [] and len(after["trades"]) == len(led["trades"])   # 가짜 낙폭 기록 없음, 매매 없음
     assert s["valuation_complete"] is False and s["unpriced"] == ["TEST"]
+
+
+def test_paper_summary_exports_park_qty_only_when_parked():
+    P, fx, prices, led = _cost_probe()
+    led = P.step(led, [], prices, "2026-11-23", "buffett", None, "", fx, park=True)
+    row = next(r for r in P.summary(led, prices, "2026-11-23", fx)["positions"] if r["ticker"] == "VOO")
+    assert row["park_qty"] == pytest.approx(led["positions"]["VOO"]["park_qty"])
+    led2 = P.step(P.new_ledger("2026-11-23", prices, fx), ["AAA"], {**prices}, "2026-11-23", "buffett", None, "", fx)
+    assert all("park_qty" not in r for r in P.summary(led2, prices, "2026-11-23", fx)["positions"])

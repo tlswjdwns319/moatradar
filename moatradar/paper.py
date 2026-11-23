@@ -414,6 +414,7 @@ def summary(ledger, prices, today, fx_now=None):
         cost = p["qty"] * p["avg_cost"]
         pos.append({"ticker": t, "qty": p["qty"], "avg_cost": p["avg_cost"], "price": px, "value": val,
                     **({"stale": True, "price_date": p.get("last_price_date")} if is_stale else {}),
+                    **({"park_qty": p["park_qty"]} if p.get("park_qty") else {}),   # 현금 파킹으로 둔 VOO 수량(UI 구분 표시용)
                     "pnl_usd": val - cost, "pnl_pct": val / cost - 1 if cost else None,
                     "tranches": f"{ledger['plans'].get(t, {}).get('done', 0)}회",
                     "fill_pct": cost / (equity(ledger, prices, fxe) / N_MAX)})
