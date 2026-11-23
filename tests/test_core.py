@@ -721,7 +721,7 @@ def test_paper_flexible_tranches_dip_rise_and_limits():
     L = paper.new_ledger("2026-01-01", px)
     paper.step(L, ["A"], px, "2026-01-01")                       # 첫 매수: 목표의 3분의 1
     buys = [x for x in L["trades"] if x["side"] == "BUY"]
-    assert len(buys) == 1 and abs(buys[0]["qty"] * px["A"] * (1 + paper.COST) / 100_000 - 0.05 / 3) < 1e-3
+    assert len(buys) == 1 and abs(buys[0]["qty"] * px["A"] * (1 + paper.COST) / paper.START_CASH - 0.05 / 3) < 1e-3
     paper.step(L, ["A"], px, "2026-01-05")                       # 간격 미달
     paper.step(L, ["A"], px, "2026-01-20")                       # 평단 근처라 안 산다(횡보)
     assert len([x for x in L["trades"] if x["side"] == "BUY"]) == 1
@@ -805,12 +805,13 @@ def test_paper_fx_uses_0900_kst_bar_all_day_and_never_invents():
     assert paper.fx_krw(bad) == (None, None)
 
 
-def test_paper_pin_text_no_won_without_fx():
+def test_paper_pin_text_krw_only_when_krw_fields_exist():
     from moatradar import paper
-    s = {"equity": 100000.0, "pnl_usd": 10.0, "return_pct": 0.0001, "bench_return_pct": 0.0, "positions": [1], "date": "d", "fx_krw": None}
-    assert "원화" not in paper.pin_text(s)
-    s["fx_krw"] = 1400.5
-    assert "원화" in paper.pin_text(s)
+    s = {"equity": 7400.0, "pnl_usd": 10.0, "return_pct": 0.001, "bench_return_pct": 0.0, "positions": [1], "date": "d"}
+    assert "$" in paper.pin_text(s) and "원 " not in paper.pin_text(s)
+    s.update({"equity_krw": 10_000_000.0, "pnl_krw": 50_000.0, "return_krw_pct": 0.005, "bench_return_krw_pct": 0.0,
+              "cash_krw": 9_000_000.0, "fx_now": 1350.0})
+    assert "10,000,000원" in paper.pin_text(s)
 
 
 def test_paper_history_accepts_old_entries_without_ts():
@@ -818,3 +819,107 @@ def test_paper_history_accepts_old_entries_without_ts():
     old = [{"date": "2026-11-23", "equity": 1.0, "bench_equity": 1.0}]
     h = paper.add_history(old, "2026-11-23T15:00Z", 2.0, 1.0)
     assert len(h) == 2 and all("ts" in x for x in h)
+
+
+def test_paper_timing_rule_and_gated_buying():
+    from moatradar import paper
+    up = [100.0 + i * 0.1 for i in range(250)]                  # 꾸준한 상승
+    assert paper.timing_ok(up)[0] is True
+    assert paper.timing_ok(up[:100])[0] is False                 # 이력 부족은 대기
+    down = [200.0 - i * 0.2 for i in range(250)]                 # 200일선 아래
+    ok, why = paper.timing_ok(down)
+    assert ok is False and "200일선" in why
+    spike = up[:-1] + [up[-1] * 1.4]                             # 과열
+    assert paper.timing_ok(spike)[0] is False and "과열" in paper.timing_ok(spike)[1]
+    crash = up[:-5] + [up[-6] * 0.9] * 5                         # 5일 급락
+    assert paper.timing_ok(crash)[0] is False
+    px = {"VOO": 500.0, "A": 100.0, "B": 100.0}
+    L = paper.new_ledger("2026-01-01", px)
+    paper.step(L, ["A", "B"], px, "2026-01-01", allow={"A": (True, "ok"), "B": (False, "대기: 테스트")})
+    assert set(L["positions"]) == {"A"} and L["waiting"] == {"B": "대기: 테스트"}
+    s = paper.summary(L, px, "2026-01-01")
+    assert s["waiting"] == [{"ticker": "B", "reason": "대기: 테스트"}]
+
+
+def test_paper_sell_returns_cash_and_equity_consistent_and_reinvests():
+    from moatradar import paper
+    px = {"VOO": 500.0, "A": 100.0}
+    L = paper.new_ledger("2026-01-01", px)
+    paper.step(L, ["A"], px, "2026-01-01")
+    cash0 = L["cash"]
+    up = {"VOO": 500.0, "A": 110.0}                       # 10% 이익
+    paper.step(L, [], up, "2026-01-02"); paper.step(L, [], up, "2026-01-03")
+    sell = [t for t in L["trades"] if t["side"] == "SELL"][0]
+    proceeds = sell["qty"] * sell["price"]
+    assert abs(L["cash"] - (cash0 + proceeds)) < 1e-6      # 판 돈만큼 예수금 증가
+    assert sell["pnl_usd"] > 0 and sell["pnl_pct"] > 0.09  # 수수료 빼고도 약 이익
+    assert abs(paper.equity(L, up) - L["cash"]) < 1e-6    # 보유 없으니 총자산은 예수금
+    assert paper.equity(L, up) > paper.START_CASH         # 이익이 시드에 얹힌다
+    paper.step(L, ["A"], up, "2026-02-01")                # 다음 매수는 불어난 총자산 기준 목표
+    buy = [t for t in L["trades"] if t["side"] == "BUY"][-1]
+    assert buy["qty"] * buy["price"] > paper.START_CASH / paper.N_MAX * paper.FIRST_FRAC
+
+
+def test_paper_morning_text_has_reasons_amounts_and_cash():
+    from moatradar import paper
+    s = {"equity": 10010.0, "return_pct": 0.001, "bench_return_pct": 0.0, "cash": 9000.0, "fx_krw": 1343.0, "waiting": [{"ticker": "B", "reason": "대기: 과열 (50일선 대비 +18.0%)"}]}
+    q = [{"side": "BUY", "ticker": "A", "qty": 1.5, "price": 100.0, "reason": "1회차, 첫 매수"},
+         {"side": "SELL", "ticker": "C", "qty": 2.0, "price": 55.0, "reason": "엔진 선정에서 2회 연속 탈락해서 매도", "pnl_usd": 10.0, "pnl_pct": 0.1}]
+    t = paper.morning_text("타이밍", "2026-11-24", s, q, [])
+    assert "왜: 1회차, 첫 매수" in t and "예수금으로 들어온 돈 $110.00" in t and "예수금 $9,000.00" in t and "B(과열" in t
+    assert "거래 없음" in paper.morning_text("기본", "d", s, [], [])
+
+
+def test_paper_load_or_new_archives_when_seed_changes(tmp_path):
+    from moatradar import paper
+    lp = tmp_path / "ledger.json"
+    old = paper.new_ledger("2026-01-01", {"VOO": 500.0}); old["start_cash"] = 100_000.0
+    lp.write_text(__import__("json").dumps(old), encoding="utf-8")
+    L = paper.load_or_new(lp, {"VOO": 500.0}, "2026-11-24", 1343.0)
+    assert L["start_krw"] == paper.START_KRW and abs(L["start_cash"] - 10_000_000 / 1343.0) < 1e-6
+    assert (tmp_path / "ledger_archive_2026-11-24.json").exists()
+    assert paper.load_or_new(tmp_path / "none.json", {"VOO": 500.0}, "d", None) is None   # 환율 없으면 새 장부 안 만든다
+
+
+def test_paper_krw_cost_uses_trade_day_fx_and_includes_fx_gain():
+    from moatradar import paper
+    px = {"VOO": 500.0, "A": 100.0}
+    L = paper.new_ledger("2026-01-01", px, 1300.0)          # 시드 1,000만원 / 1300
+    assert L["cash_krw"] == 10_000_000                       # 원화는 원화로 들고 있다
+    paper.step(L, ["A"], px, "2026-01-01", fx=1300.0)
+    spent_usd = L["positions"]["A"]["qty"] * L["positions"]["A"]["avg_cost"]
+    assert abs(L["cash_krw"] - (10_000_000 - spent_usd * 1300.0)) < 1e-3   # 그날 환율로 환전해서 산 만큼만 빠진다
+    assert abs(L["positions"]["A"]["cost_krw"] - spent_usd * 1300.0) < 1e-3
+    s = paper.summary(L, px, "2026-01-02", 1400.0)          # 주가는 그대로, 환율만 1400으로 상승
+    p = s["positions"][0]
+    assert p["pnl_krw"] < 0 and p["pnl_usd"] < 0            # 환율이 올라도 평가에 안 들어간다(산 날 환율 기준), 수수료만큼만 손실
+    assert abs(s["cash_krw"] - L["cash_krw"]) < 1e-6          # 환율이 변해도 원화 예수금은 그대로
+    assert abs(s["equity_krw"] - (L["cash_krw"] + p["value_krw"])) < 1e-3 and abs(p["value_krw"] - p["cost_krw"] * p["value"] / (p["qty"] * p["avg_cost"])) < 1e-3
+    assert s["pnl_krw"] < 0 and abs(s["bench_return_krw_pct"]) < 0.01   # VOO도 시작일 환율로 고정, 환율 상승이 안 잡힌다
+    up = {"VOO": 500.0, "A": 110.0}
+    paper.step(L, [], up, "2026-01-03", fx=1400.0); paper.step(L, [], up, "2026-01-04", fx=1400.0)
+    sell = [x for x in L["trades"] if x["side"] == "SELL"][0]
+    assert sell["fx"] == 1400.0 and sell["pnl_krw"] > 0 and abs(sell["pnl_krw"] - sell["pnl_pct"] * L["closed"][0]["pnl_krw"] / sell["pnl_pct"]) < 1e-6   # 산 날 환율 기준
+    assert L["closed"][0]["pnl_krw"] == sell["pnl_krw"]
+
+
+def test_paper_krw_cash_not_converted_until_trade():
+    from moatradar import paper
+    px = {"VOO": 500.0, "A": 100.0}
+    L = paper.new_ledger("2026-01-01", px, 1300.0)
+    s0 = paper.summary(L, px, "2026-01-01", 1500.0)
+    assert s0["cash_krw"] == 10_000_000 and abs(s0["equity_krw"] - 10_000_000) < 1e-6   # 환율 올라도 현금은 그대로
+    assert paper.step(L, ["A"], px, "2026-01-01", fx=None)["positions"] == {}            # 환율 모르면 매매 안 함
+    paper.step(L, ["A"], px, "2026-01-02", fx=1500.0)
+    buy = L["trades"][0]
+    assert buy["fx"] == 1500.0 and abs(L["cash_krw"] - (10_000_000 - buy["krw"])) < 1e-3   # 사는 날 환율 적용
+    up = {"VOO": 500.0, "A": 100.0}
+    before = L["cash_krw"]
+    paper.step(L, [], up, "2026-01-03", fx=1400.0); paper.step(L, [], up, "2026-01-04", fx=1400.0)
+    sell = [x for x in L["trades"] if x["side"] == "SELL"][0]
+    assert sell["fx"] == 1400.0 and abs(L["cash_krw"] - before) < 1e-6 and abs(L["cash"] - sell["qty"] * sell["price"]) < 1e-6   # 판 돈은 달러로 남는다
+    s2 = paper.summary(L, up, "2026-01-05", 1600.0)
+    assert abs(s2["total_assets_krw"] - (L["cash_krw"] + sell["krw"] + sum(q["value"] for q in s2["positions"]) * 1600.0)) < 1e-3 and s2["cash_usd_only"] == L["cash"]
+    held = L["cash"]
+    paper.step(L, ["A"], up, "2026-01-06", fx=1600.0)   # 다시 사면 달러 예수금부터 쓴다
+    assert L["cash"] < held and abs(L["cash_krw"] - before) < 1e-6
