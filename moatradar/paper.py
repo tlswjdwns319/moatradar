@@ -728,7 +728,9 @@ def main(data_dir, today=None):
         raise RuntimeError("VOO 가격을 못 받음")
     timing = {t: timing_ok(closes[t]) for t in closes if t != BENCH}
     etf = {t: etf_ok(closes[t]) for t in ETFS if t in closes}
-    etf.update({t: hedge_ok(closes[t]) for t in HEDGES if t in closes})   # 방어자산은 추세 규칙, 매매 방식은 ETF와 같다
+    from . import hedgetest
+    allowed = hedgetest.passed_set(base)   # 과거 시험(hedge_test.json)을 통과한 방어자산만 산다. 파일이 없으면 안 산다
+    etf.update({t: hedge_ok(closes[t]) for t in HEDGES if t in closes and t in allowed})   # 방어자산은 추세 규칙, 매매 방식은 ETF와 같다
     fx, fx_ref = fx_krw()
     site = os.environ.get("MOATRADAR_SITE_URL", "").strip() or None
     open_today = bench_date == today
