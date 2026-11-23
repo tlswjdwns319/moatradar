@@ -258,6 +258,21 @@ def rebase_bench(ledger, prices, today):
     return True
 
 
+ETF_FAMILIES = (("QQQM", "QQQ"), ("SCHG", "VUG"), ("VOO", "VTI"))   # 거의 같은 지수를 따라가는 ETF 묶음. 묶음 안에서는 앞쪽 하나만 산다(중복 매수로 한쪽에 쏠리는 것 방지)
+
+
+def dedupe_etf(etf, held):
+    """같은 묶음의 ETF는 이미 보유한 것이 있으면 그것만, 없으면 앞쪽 하나만 매수 후보로 남긴다. 이미 가진 종목의 추가매수는 막지 않는다."""
+    out = dict(etf)
+    for fam in ETF_FAMILIES:
+        have = [t for t in fam if t in held]
+        keep = have[0] if have else next((t for t in fam if t in out), None)
+        for t in fam:
+            if t != keep and t in out and t not in held:
+                out.pop(t)
+    return out
+
+
 def _days(a, b):
     return (date.fromisoformat(b) - date.fromisoformat(a)).days
 
@@ -345,7 +360,7 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
     target = eq / N_MAX
     waiting = ledger.setdefault("waiting", {})
     etf_given = etf is not None   # 파킹 규칙이 VOO 가격 판단을 쓸지(운영) 옛 동작으로 갈지(테스트) 가른다
-    etf = etf or {}
+    etf = dedupe_etf(etf or {}, set(ledger["positions"]))
     order = [t for t in picks if t not in etf] + [t for t in etf if t in prices]
     n_new = 0
     for t in order:

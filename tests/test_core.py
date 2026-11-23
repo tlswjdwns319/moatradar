@@ -1553,3 +1553,13 @@ def test_paper_bench_rebases_once_on_first_trading_day_only_when_no_trades():
     led2 = P.step(P.new_ledger("2026-11-23", prices, fx), [], prices, "2026-11-23", "buffett", None, "", fx, park=True)
     led2["last_step"] = "2026-11-23"
     assert P.rebase_bench(led2, moved, "2026-11-24") is False   # 이미 거래한 장부는 안 건드린다
+
+
+def test_paper_etf_family_dedupe_keeps_one_buy_candidate_and_never_blocks_held():
+    from moatradar import paper as P
+    ok = (True, "눌림")
+    etf = {t: ok for t in ("QQQ", "QQQM", "SCHG", "VUG", "VTI", "VOO", "SCHD")}
+    out = P.dedupe_etf(etf, set())
+    assert set(out) == {"QQQM", "SCHG", "VOO", "SCHD"}   # 묶음마다 앞쪽 하나만
+    held = P.dedupe_etf(etf, {"QQQ", "VOO"})
+    assert "QQQ" in held and "QQQM" not in held and "VTI" not in held   # 이미 가진 쪽이 우선, 추가매수는 계속 가능
