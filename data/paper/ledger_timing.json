@@ -1,0 +1,30 @@
+{
+ "start_cash": 7445.905388283242,
+ "start_krw": 10000000,
+ "start_fx": 1343.02001953125,
+ "cash": 0.0,
+ "cash_krw": 10000000.0,
+ "last_fx": 1343.02001953125,
+ "started": "2026-11-23",
+ "trades": [],
+ "closed": [],
+ "positions": {},
+ "plans": {},
+ "dropped": {},
+ "bench_qty": 11.704156685757578,
+ "bench_start_price": 635.5399780273438,
+ "report_queue": [],
+ "history": [
+  {
+   "ts": "2026-11-23T05:19Z",
+   "date": "2026-11-23",
+   "equity": 7445.905388283242,
+   "bench_equity": 7438.459482894959,
+   "equity_krw": 10000000.0,
+   "bench_equity_krw": 9990000.0
+  }
+ ],
+ "report_extra": [],
+ "day_marks": [],
+ "pin_id": 58
+}
