@@ -15,6 +15,7 @@ _REAL_DROP_SELL = _paper.DROP_SELL   # 실제 운영 값(거래일 수). 기존 
 @pytest.fixture(autouse=True)
 def _short_drop_sell(monkeypatch):
     monkeypatch.setattr(_paper, "DROP_SELL", 2)
+    monkeypatch.setattr(_paper, "PARK_DAILY", 1.0)   # 옛 파킹 테스트는 한도 없이 바로 담는 동작을 본다(분할 투입은 따로 시험)
 from moatradar.collect import collect, parse_filing
 from moatradar.holdings import (
     HoldingsError, aggregate, build_events, diff_holdings, pos_key, visible_holdings,
@@ -1515,7 +1516,7 @@ def test_paper_buffett_keeps_small_tbill_reserve_and_parks_rest_in_voo_immediate
     sg = a["positions"]["SGOV"]
     assert sg["kind"] == "etf" and sg["park_qty"] > 0 and sg["qty"] * 100.0 == pytest.approx(eq * P.DRY_POWDER, rel=2e-2)
     assert a["positions"]["VOO"]["park_qty"] > 0 and a["positions"]["VOO"]["qty"] * 500.0 > eq * 0.5
-    assert any("비상금" in x["reason"] for x in a["trades"]) and any("바로 담음" in x["reason"] for x in a["trades"])
+    assert any("비상금" in x["reason"] for x in a["trades"]) and any("현금 파킹" in x["reason"] for x in a["trades"])
     b = P.step(a, [], prices, "2026-11-24", "buffett", None, "", fx, etf={"VOO": (False, "대기")}, park=True)
     assert len(b["trades"]) == len(a["trades"])   # 이미 채웠으면 푼돈 재매매 없음
 
@@ -1577,3 +1578,32 @@ def test_paper_trade_reasons_carry_real_timing_numbers_and_why_today():
     assert "시점 판단 없이" in b["AAA"] and "매수엔 안 씀" in b["BBB"] and "200일선 아래" in b["BBB"]   # 기본 계좌: 왜 바로 샀는지와 참고 수치
     bf = P.buffett_notes({"AAA": "S6 선정: ROIC 30% + 타이밍 통과"}, timing)
     assert msg in bf["AAA"]
+
+
+def test_paper_timing_account_holds_cash_and_returns_parked_voo_to_cash():
+    P, fx, prices, led = _cost_probe()
+    a = P.step(led, [], prices, "2026-11-23", "base", None, "", fx, park="voo")   # 먼저 파킹된 상태(옛 동작)
+    assert a["positions"]["VOO"]["park_qty"] > 0
+    b = P.step(a, [], prices, "2026-11-24", "timing", None, "", fx, park="cash")
+    assert "VOO" not in b["positions"] and any("현금으로 되돌림" in t["reason"] for t in b["trades"])
+    eq = P.equity(b, prices, fx)
+    assert P.cash_usd(b, fx) > eq * 0.9   # 거의 전부 현금
+    c = P.step(b, [], prices, "2026-11-25", "timing", None, "", fx, park="cash")
+    assert len(c["trades"]) == len(b["trades"]) and "VOO" not in c["positions"]   # 다시 파킹하지 않는다
+
+
+def test_paper_voo_parking_is_staged_daily_and_releases_overshoot(monkeypatch):
+    P, fx, prices, led = _cost_probe()
+    monkeypatch.setattr(P, "PARK_DAILY", 0.05)
+    a = P.step(led, [], prices, "2026-11-23", "base", None, "", fx, park="voo")
+    eq = P.equity(a, prices, fx)
+    v1 = a["positions"]["VOO"]["qty"] * prices["VOO"]
+    assert v1 == pytest.approx(eq * 0.05, rel=0.05) and P.cash_usd(a, fx) > eq * 0.9   # 첫날 5퍼센트만
+    b = P.step(a, [], prices, "2026-11-24", "base", None, "", fx, park="voo")
+    v2 = b["positions"]["VOO"]["qty"] * prices["VOO"]
+    assert v2 == pytest.approx(eq * 0.10, rel=0.05)   # 둘째날 10퍼센트까지
+    big = dict(a)
+    big["positions"] = dict(a["positions"])
+    big["positions"]["VOO"] = dict(a["positions"]["VOO"], qty=a["positions"]["VOO"]["qty"] * 10, park_qty=a["positions"]["VOO"]["park_qty"] * 10)
+    c = P.step(big, [], prices, "2026-11-24", "base", None, "", fx, park="voo")
+    assert any("한도 초과분을 현금으로" in t["reason"] for t in c["trades"])
