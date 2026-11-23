@@ -342,8 +342,8 @@ def run(universe, annuals, prices, bench, berk=()):
                 continue
             picks = select(rule, scored)
             if picks:
-                rets = [scored[t]["ret"] for t in picks]
-                row["rules"][name] = {"n": len(picks), "ret": sum(rets) / len(rets) - COST, "picks": picks[:30]}
+                pr = [scored[t]["ret"] for t in picks]
+                row["rules"][name] = {"n": len(picks), "ret": sum(pr) / len(pr) - COST, "picks": picks[:30]}
         periods.append(row)
         snaps.append((d0, scored, rets))
     series = {f"V ROIC 상위 {n}, {k}분기마다 교체": variant_series(snaps, n, k) for n, k in VARIANTS}
