@@ -1645,3 +1645,18 @@ def test_paper_roic_trusted_rejects_inflated_or_unknown():
     assert not P.roic_trusted({"roic": 0.4, "de": None})
     assert not P.roic_trusted({"roic": 1.04, "de": 1.6})
     assert not P.roic_trusted(None)
+
+
+def test_screen_run_open_period_gives_fresh_picks_without_polluting_stats():
+    from moatradar import screen
+    def rows():
+        r = [(f"{y}-{m:02d}-02", 100.0 * 1.02 ** i, 100.0 * 1.02 ** i) for i, (y, m) in enumerate((y, m) for y in range(2010, 2018) for m in (1, 4, 7, 10))]
+        r.append(("2017-11-15", r[-1][1] * 1.01, r[-1][2] * 1.01))
+        return r
+    ann = {k: [{"end": "2008-12-31", "filed": "2009-02-01", "val": v}] for k, v in
+           {"op": 100, "equity": 500, "debt": 0, "cash": 0, "cfo": 80, "capex": 10, "shares": 10}.items()}
+    prices = {"A": (rows(), []), "B": (rows(), [])}
+    cur = []
+    periods = screen.run(["A", "B"], {"A": ann, "B": ann}, prices, rows(), open_out=cur)
+    assert periods[-1]["date"] == "2017-07-01"   # 통계용 구간에는 안 들어간다
+    assert len(cur) == 1 and cur[0]["date"] == "2017-10-01"   # 최신 분기 첫날 기준 후보는 따로 나간다

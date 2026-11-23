@@ -348,9 +348,12 @@ def select(rule, scored):
     return [t for t, _ in ok[:rule["n"]]]
 
 
-def run(universe, annuals, prices, bench, berk=()):
+def run(universe, annuals, prices, bench, berk=(), open_out=None):
     """annuals: {티커: 연간 재무}, prices: {티커: (rows, splits)}, bench: SPY rows."""
     dates = rebalance_dates(FIRST, bench[-1][0])
+    extended = bool(dates) and dates[-1] < bench[-1][0]
+    if extended:
+        dates = dates + [bench[-1][0]]   # 마지막 분기 첫날 이후 아직 안 끝난 구간. 통계엔 안 넣고 현재 후보 뽑는 데만 쓴다
     periods, hold, snaps = [], [], []
     for d0, d1 in zip(dates, dates[1:]):
         br = hold_return(bench, d0, d1)
@@ -381,6 +384,11 @@ def run(universe, annuals, prices, bench, berk=()):
                 row["rules"][name] = {"n": len(picks), "ret": sum(pr) / len(pr) - COST, "picks": picks[:30]}
         periods.append(row)
         snaps.append((d0, scored, rets))
+    if extended and periods and periods[-1]["date"] == dates[-2]:
+        open_row, open_snap = periods.pop(), snaps.pop()
+        attach_detail(open_row, open_snap[1])
+        if open_out is not None:
+            open_out.append(open_row)
     if periods:
         attach_detail(periods[-1], snaps[-1][1])   # 마지막 분기만(파일 크기 때문)
     series = {f"V ROIC 상위 {n}, {k}분기마다 교체": variant_series(snaps, n, k) for n, k in VARIANTS}
@@ -504,7 +512,8 @@ def main(data_dir, universe_name="sp500"):
                 edgar.http_get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json").decode("utf-8"))))
         except Exception:
             miss_f.append(t)
-    periods = run(uni, annuals, prices, prices["SPY"][0], load_berkshire(data_dir))
+    cur = []
+    periods = run(uni, annuals, prices, prices["SPY"][0], load_berkshire(data_dir), open_out=cur)
     res = evaluate(periods)
     lines = [f"유니버스 {universe_name} {len(uni)}개, 가격 못 받음 {len(miss_p)}개, 재무 못 받음 {len(miss_f)}개",
              f"시도한 규칙 {TRIALS}개, 접수 {SPLIT} 이전은 탐색, 이후는 검증, 분기 교체, 왕복비용 {COST * 100:.1f}%. "
@@ -518,5 +527,5 @@ def main(data_dir, universe_name="sp500"):
     out = Path(data_dir) / "out"
     out.mkdir(parents=True, exist_ok=True)
     (out / f"screen_{universe_name}.json").write_text(json.dumps(
-        {"summary": res, "periods": periods, "miss_price": miss_p, "miss_fund": miss_f}, ensure_ascii=False, indent=1), encoding="utf-8")
+        {"summary": res, "periods": periods, "current": cur[0] if cur else None, "miss_price": miss_p, "miss_fund": miss_f}, ensure_ascii=False, indent=1), encoding="utf-8")
     return lines
