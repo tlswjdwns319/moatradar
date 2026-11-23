@@ -65,11 +65,20 @@ def etf_ok(closes):
     return True, f"ETF 눌림 (1년 고점 대비 {dd * 100:+.1f}%)"
 
 
+def bench_qty(ledger):
+    """VOO 비교 수량. 시작일에 시드 전부를 계좌 매수와 같은 기준(체결가 = 시세 x (1+COST))으로 한 번 산 것으로 센다.
+    예전 장부에 저장된 bench_qty는 수량에 (1-COST)를 곱한 다른 기준이라, 장부 파일은 안 고치고 시작 시드와 시작 가격에서 다시 센다."""
+    p0 = ledger.get("bench_start_price")
+    if p0 and ledger.get("start_cash"):
+        return ledger["start_cash"] / (p0 * (1 + COST))
+    return ledger["bench_qty"]
+
+
 def new_ledger(today, prices, fx=None):
     """fx가 있으면 시드는 1,000만원을 원화 예수금(cash_krw)으로 그대로 둔다. 환전은 매수/매도하는 날 그날 환율로만 한다.
     VOO 비교용만 시작일에 한 번 샀다고 치고 시작일 환율을 쓴다. fx가 없으면(테스트) 달러 시드."""
     cash = START_KRW / fx if fx else START_CASH
-    q = cash * (1 - COST) / prices[BENCH]
+    q = cash / (prices[BENCH] * (1 + COST))   # 계좌 매수와 같은 기준: 체결가 = 시세 x (1+COST)
     return {"start_cash": cash, "start_krw": START_KRW if fx else None, "start_fx": fx, "cash": 0.0 if fx else cash,
             "cash_krw": float(START_KRW) if fx else None, "last_fx": fx, "started": today,
             "trades": [], "closed": [], "positions": {}, "plans": {}, "dropped": {}, "bench_qty": q,
@@ -226,7 +235,7 @@ def summary(ledger, prices, today, fx_now=None):
             pos[-1].update({"value_krw": vk, "cost_krw": p["cost_krw"], "pnl_krw": vk - p["cost_krw"],
                             "pnl_pct_krw": vk / p["cost_krw"] - 1 if p["cost_krw"] else None})
     eq = equity(ledger, prices, fxe)
-    bench_eq = ledger["bench_qty"] * prices[BENCH]
+    bench_eq = bench_qty(ledger) * prices[BENCH]
     closed = ledger["closed"]
     wins = [c for c in closed if c.get("pnl_krw", c["pnl_usd"]) > 0]
     out = {"date": today, "start_cash": ledger["start_cash"], "cash": cash_usd(ledger, fxe), "equity": eq,
@@ -402,7 +411,7 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
         ledger["last_step"] = today
     ledger.setdefault("report_queue", []).extend(ledger["trades"][n0:])
     now_iso = now.strftime("%Y-%m-%dT%H:%MZ")
-    eqv, bv = equity(ledger, prices, fx), ledger["bench_qty"] * prices[BENCH]
+    eqv, bv = equity(ledger, prices, fx), bench_qty(ledger) * prices[BENCH]
     s = summary(ledger, prices, today, fx if ledger.get("start_krw") else None)
     k = (s["equity_krw"], s["bench_equity_krw"]) if "equity_krw" in s else (None, None)   # 그래프도 같은 총자산(원화+달러+주식) 기준
     ledger["history"] = add_history(ledger.get("history", []), now_iso, eqv, bv, *k)
