@@ -14,7 +14,7 @@ import urllib.request
 # v5 엔진과 같은 순서(센 모델부터). 계정이 실제로 쓸 수 있는 모델 목록과 교집합만 시도한다.
 PREFERRED = ["gemini-3.1-pro-preview", "gemini-pro-latest", "gemini-flash-latest", "gemini-2.5-flash", "gemini-3.5-flash"]
 BASE = "https://generativelanguage.googleapis.com/v1beta"
-_state = {"order": None}
+_state = {"order": None, "dead": False}   # dead: 이번 실행에서 모든 모델이 실패하면 남은 해설 호출은 안 한다(한도와 비용 보호)
 _NUM = re.compile(r"\d[\d,]*\.?\d*")
 
 PROMPT = (
@@ -79,6 +79,8 @@ def comment(facts, opener=urllib.request.urlopen):
         return None
     if not facts:
         return None
+    if _state["dead"]:
+        return None   # 이번 실행에서 이미 전부 실패했다. 같은 실패를 거래마다 반복하지 않는다
     body = json.dumps({"contents": [{"parts": [{"text": PROMPT.format(facts=facts)}]}],
                        "generationConfig": {"maxOutputTokens": 2048}}).encode("utf-8")
     for model in list(_order(key, opener)):
@@ -124,4 +126,6 @@ def comment(facts, opener=urllib.request.urlopen):
             _drop(model)
             continue
         return text
+    _state["dead"] = True
+    _log("모든 모델 실패, 이번 실행의 남은 해설은 건너뜀")
     return None

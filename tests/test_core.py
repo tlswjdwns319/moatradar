@@ -302,6 +302,33 @@ def test_gauge_shape():
     assert gauge(5.0) == "[-----#####]"  # 100퍼센트 넘으면 가득 찬 채로 고정
 
 
+@pytest.fixture(autouse=True)
+def _reset_ai_dead_flag():
+    from moatradar import ai
+    ai._state["dead"] = False   # AI 전부 실패 차단 상태가 테스트끼리 새지 않게
+    yield
+    ai._state["dead"] = False
+
+
+def test_ai_stops_calling_after_all_models_fail_in_one_run(monkeypatch):
+    """비용 보호: 모든 모델이 실패하면 같은 실행의 남은 해설 호출은 네트워크를 안 탄다."""
+    from moatradar import ai
+    import urllib.error
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    monkeypatch.setattr(ai.time, "sleep", lambda s: None)
+    ai._state["order"] = ["gemini-flash-latest"]
+    calls = []
+
+    def boom(req, timeout=0):
+        calls.append(1)
+        raise urllib.error.HTTPError("u", 503, "x", {}, None)
+    assert ai.comment("누코 비중 줄임 14.9퍼센트", opener=boom) is None
+    n = len(calls)
+    assert n >= 1 and ai._state["dead"] is True
+    assert ai.comment("엔비디아 매수", opener=boom) is None and len(calls) == n   # 두 번째는 호출 0번
+    ai._state["order"] = None
+
+
 def test_ai_rejects_invented_numbers(monkeypatch):
     from moatradar import ai
     monkeypatch.setenv("GEMINI_API_KEY", "x")
@@ -447,9 +474,9 @@ def test_ai_rejects_english_leak_truncation_and_thought_parts(monkeypatch):
     cut = {"candidates": [{"finishReason": "MAX_TOKENS", "content": {"parts": [{"text": good}]}}]}
     thought = {"candidates": [{"content": {"parts": [{"text": "thinking in english here", "thought": True}, {"text": good}]}}]}
     assert ai.comment("ALPHA NEW", op(leak)) is None
-    ai._state["order"] = ["m1"]
+    ai._state["order"], ai._state["dead"] = ["m1"], False   # 실패 차단 상태는 케이스마다 되돌린다
     assert ai.comment("ALPHA NEW", op(cut)) is None
-    ai._state["order"] = ["m1"]
+    ai._state["order"], ai._state["dead"] = ["m1"], False
     assert ai.comment("ALPHA NEW", op(thought)) == good
     ai._state["order"] = None
 
