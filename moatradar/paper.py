@@ -30,6 +30,8 @@ ETFS = ("VOO", "QQQ", "SCHD", "BRK-B")   # 개별주 말고 담을 수 있는 �
 ETF_DIP = 0.10        # ETF는 최근 1년 고점보다 10% 이상 싸졌을 때만 첫 매수(미리 정한 규칙, 검증 안 됨)
 ETF_BARS = 252
 HEDGES = ("GLD", "SLV")   # 방어자산(금, 은). 배당이 없어서 가격만으로 평가가 맞는 것만 넣는다. 배당/이자가 나오는 채권, 현금성은 배당 장부 반영 뒤에 넣는다
+PARK_RESERVE = 0.02     # 파킹할 때 현금으로 남겨둘 비율(총자산 대비). 미리 정한 값, 검증 안 됨
+PARK_MIN = 0.01         # 파킹/회수 한 번의 최소 규모(총자산 대비). 푼돈 매매로 비용을 내지 않으려는 문턱
 HEDGE_CAP = 0.15        # 방어자산 합계는 원가 기준 총자산의 15%까지(미리 정한 값, 검증 안 됨)
 SAME_CO = {"GOOGL": "GOOG", "BRK-A": "BRK-B"}   # 같은 회사 다른 주식 클래스는 한 종목으로 센다
 
@@ -147,6 +149,75 @@ def bench_fee(ledger):
     return ledger["start_cash"] * COST / (1 + COST)
 
 
+def _pay(ledger, spend, fx, krw_mode):
+    """매수 대금 차감. 달러 예수금부터 쓰고 모자라면 원화를 그날 환율로 환전. 반환: 원화 원가."""
+    if not krw_mode:
+        ledger["cash"] -= spend
+        return spend * fx if fx else 0.0
+    u = min(spend, ledger["cash"])
+    b = 0.0
+    if u > 0:
+        b = ledger.get("cash_basis_krw", 0.0) * (u / ledger["cash"])
+        ledger["cash_basis_krw"] = ledger.get("cash_basis_krw", 0.0) - b
+        ledger["cash"] -= u
+    ledger["cash_krw"] -= (spend - u) * fx
+    return b + (spend - u) * fx
+
+
+def park_buy(ledger, prices, today, fx, strategy, eq):
+    """안 쓰는 현금(총자산의 PARK_RESERVE 초과분)을 VOO에 둔다. 가격이나 환율을 모르면 안 한다."""
+    krw_mode = ledger.get("cash_krw") is not None
+    if BENCH not in prices or (krw_mode and not fx):
+        return
+    spend = cash_usd(ledger, fx) - eq * PARK_RESERVE
+    if spend < max(1.0, eq * PARK_MIN):
+        return
+    px = prices[BENCH] * (1 + COST)
+    qty = spend / px
+    krw_cost = _pay(ledger, spend, fx, krw_mode)
+    pos = ledger["positions"].setdefault(BENCH, {"qty": 0.0, "avg_cost": 0.0, "opened": today})
+    pos["kind"] = "etf"
+    pos["avg_cost"] = (pos["qty"] * pos["avg_cost"] + qty * px) / (pos["qty"] + qty)
+    pos["qty"] += qty
+    pos["park_qty"] = pos.get("park_qty", 0.0) + qty
+    if fx:
+        pos["cost_krw"] = pos.get("cost_krw", 0.0) + krw_cost
+    ledger["trades"].append({"date": today, "ticker": BENCH, "side": "BUY", "qty": qty, "price": px,
+                             "reason": f"현금 파킹: 쓰지 않는 현금을 {BENCH}에 둠 (현금은 총자산의 {PARK_RESERVE * 100:.0f}%만 남김)",
+                             "strategy": strategy, **({"fx": fx, "krw": krw_cost} if fx else {})})
+
+
+def park_sell(ledger, need, prices, today, fx, strategy):
+    """종목 매수에 달러가 모자라면 파킹한 VOO(park_qty)만큼만 판다. 원가와 원화 기준은 판 비율만큼 덜어낸다."""
+    pos = ledger["positions"].get(BENCH)
+    if not pos or BENCH not in prices or need <= 0:
+        return
+    if ledger.get("cash_krw") is not None and not fx:
+        return
+    px = prices[BENCH] * (1 - COST)
+    qty = min(pos.get("park_qty", 0.0), pos["qty"], need / px)
+    if qty * px < 1:
+        return
+    proceeds, frac = qty * px, qty / pos["qty"]
+    pnl = proceeds - qty * pos["avg_cost"]
+    krw = {}
+    ck = None
+    if pos.get("cost_krw") is not None:
+        ck = pos["cost_krw"] * frac
+        pos["cost_krw"] -= ck
+        krw = {"fx": fx, "krw": ck, "pnl_krw": ck * proceeds / (qty * pos["avg_cost"]) - ck} if fx else {}
+    ledger["cash"] += proceeds
+    if ledger.get("cash_krw") is not None:
+        ledger["cash_basis_krw"] = ledger.get("cash_basis_krw", 0.0) + (ck * proceeds / (qty * pos["avg_cost"]) if ck is not None else proceeds * fx)
+    pos["qty"] -= qty
+    pos["park_qty"] = max(pos.get("park_qty", 0.0) - qty, 0.0)
+    ledger["trades"].append({"date": today, "ticker": BENCH, "side": "SELL", "qty": qty, "price": px,
+                             "reason": f"종목 매수 자금 마련: 파킹한 {BENCH} 일부 매도", "strategy": strategy,
+                             "pnl_usd": pnl, "pnl_pct": px / pos["avg_cost"] - 1, **krw})
+    if pos["qty"] < 1e-9:
+        ledger["positions"].pop(BENCH, None)
+
+
 def new_ledger(today, prices, fx=None):
     """fx가 있으면 시드는 1,000만원을 원화 예수금(cash_krw)으로 그대로 둔다. 환전은 매수/매도하는 날 그날 환율로만 한다.
     VOO 비교용만 시작일에 한 번 샀다고 치고 시작일 환율을 쓴다. fx가 없으면(테스트) 달러 시드."""
@@ -174,7 +245,7 @@ def equity(ledger, prices, fx=None):
     return cash_usd(ledger, fx) + sum(p["qty"] * prices[t] for t, p in ledger["positions"].items() if t in prices)
 
 
-def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=None, etf=None, max_new=None, notes=None):
+def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=None, etf=None, max_new=None, notes=None, park=False):
     """하루치 판단. prices에 없는 종목은 건드리지 않는다(가격을 모르면 사지도 팔지도 않는다)."""
     picks = [t for t in picks if t in prices]
     krw_mode = ledger.get("cash_krw") is not None
@@ -256,6 +327,8 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
             else:
                 continue
             spend = min(max(target * FIRST_FRAC, remaining * ADD_FRAC), remaining)
+        if park and t != BENCH and spend > cash_usd(ledger, fx):
+            park_sell(ledger, spend - cash_usd(ledger, fx), prices, today, fx, strategy)   # 파킹한 VOO를 팔아 자금 마련
         spend = min(spend, cash_usd(ledger, fx))
         if t in HEDGES:   # 방어자산은 합계 한도(원가 기준)를 넘기지 않는다
             used = sum(q["qty"] * q["avg_cost"] for k, q in ledger["positions"].items() if k in HEDGES)
@@ -295,6 +368,8 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
                                  "reason": f"{plan['done']}회차, {why}" + (f", {(notes or {}).get(t, note)}" if (notes or {}).get(t, note) else "")
                                  + (f", {etf[t][1]}" if is_etf and etf[t][0] and plan["done"] == 1 else ""), "strategy": strategy,
                                  **({"fx": fx, "krw": krw_cost} if fx else {})})
+    if park:
+        park_buy(ledger, prices, today, fx, strategy, equity(ledger, prices, fx))
     return ledger
 
 
@@ -499,7 +574,7 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
             ledger = step(ledger, picks, prices, today, allow=timing, note=TIMING_NOTE, fx=fx, max_new=MAX_NEW, notes=timing_notes(notes))
         else:
             ledger = step(ledger, picks, prices, today, strategy="BUFFETT", allow=timing, note=BUFFETT_NOTE, fx=fx,
-                          etf=etf, max_new=MAX_NEW, notes=notes)
+                          etf=etf, max_new=MAX_NEW, notes=notes, park=True)
         ledger["last_step"] = today
     ledger.setdefault("report_queue", []).extend(ledger["trades"][n0:])
     now_iso = now.strftime("%Y-%m-%dT%H:%MZ")
