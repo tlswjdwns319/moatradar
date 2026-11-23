@@ -80,8 +80,19 @@ function sorted(){const a=[...D.positions];if(sort==="value")a.sort((x,y)=>pv(y)
 function cycleSort(){const k=Object.keys(SORTS);sort=k[(k.indexOf(sort)+1)%k.length];draw()}
 function controls(){return `<div class="bar2"><button class="pill" onclick="cycleSort()">${SORTS[sort]}</button><div style="display:flex;gap:8px"><div class="tg"><button class="${view==='price'?'on':''}" onclick="view='price';draw()">현재가</button><button class="${view==='value'?'on':''}" onclick="view='value';draw()">평가금</button></div><div class="tg"><button class="${cur==='USD'?'on':''}" onclick="toggleCur('USD')">$</button><button class="${cur==='KRW'?'on':''}" onclick="toggleCur('KRW')">원</button></div></div></div>`}
 function rowP(p){const v=pv(p);const main=view==="price"?v.fmt(v.price):v.fmt(v.value);return `<div class="row" onclick="det('${p.ticker}')"><div class="l"><div class="ic">${p.ticker.slice(0,4)}</div><div><div class="nm">${p.ticker}</div><div class="sm">${p.qty.toFixed(4)}주, 분할 ${p.tranches}</div></div></div><div class="r"><div class="nm">${main}</div><div class="sm ${cl(v.pnl)}" style="font-size:15px">${v.nf(v.pnl,1)} (${pc(v.pct||0)})</div></div></div>`}
+// VOO 격차는 엔진 제공 수익률 차이(%p). 잔액과 실제 손익은 비용 포함 그대로 표시한다.
+function compareView(){
+ const gross=K()?D.excess_krw_gross_pct:D.excess_gross_pct;
+ const net=K()?D.excess_krw_pct:D.excess_pct;
+ const pp=n=>finite(n)?(n>0?"+":"")+(n*100).toFixed(2)+"%p":"데이터 없음";
+ const hasGross=finite(gross),primary=hasGross?gross:net;
+ const A=acc(),gap=A.eq-A.bench,F=K()?won:m;
+ return `<div class="hd"><b>VOO 대비 <span class="${finite(primary)?cl(primary):'z'}">${pp(primary)}</span></b><span class="badge">${hasGross?'수수료 제외':'수수료 포함'}</span></div>
+ <div class="sm">${hasGross?'수수료 포함 '+pp(net):'수수료 제외 데이터 없음'}. 비용 포함 평가액 차이 ${finite(gap)?F(gap,1):'데이터 없음'}</div>
+ <div class="sm">${hasGross?'비용을 다시 더한 참고 비교야.':'새 비교 필드는 아직 제공되지 않았어.'} 아래 잔액, 손익과 그래프는 수수료 포함 기준이야.</div>`
+}
 function home(){const A=acc();const ex=A.eq-A.bench;const F=K()?won:m;const pvv=D.positions.reduce((a,p)=>a+pv(p).value,0),cost=D.positions.reduce((a,p)=>{const v=pv(p);return a+(v.value-v.pnl)},0);const rg=[["1d","1일"],["1w","1주"],["1m","1개월"],["all","전체"]];
- return `<div class="hd"><b>VOO 대비 <span class="${cl(ex)}">${F(ex,1)}</span></b><span class="badge">모의투자</span></div>
+ return `${compareView()}
  <div class="big">${F(A.eq)} <span style="color:var(--sub);font-size:26px">&rsaquo;</span></div>
  <div class="dlt ${cl(A.pnl)}">${F(A.pnl,1)} (${pc(A.pct)})</div>
  ${controls()}
@@ -93,7 +104,7 @@ function home(){const A=acc();const ex=A.eq-A.bench;const F=K()?won:m;const pvv=
  <div class="kv"><span>주식 (${D.positions.length}종목)</span><b>${F(pvv)}</b></div><div class="kv"><span>예수금 합계</span><b>${F(A.cash)}</b></div>${(K()&&D.cash_usd_only!=null)?`<div class="kv"><span>원화 예수금</span><b>${Math.round(D.cash_krw_only).toLocaleString()}원</b></div><div class="kv"><span>달러 예수금 (산 날 환율 기준)</span><b>$${D.cash_usd_only.toLocaleString(undefined,{maximumFractionDigits:2})}, ${Math.round(D.cash_usd_krw||0).toLocaleString()}원</b></div>`:''}
  <div class="note">시세는 야후 기준이고 매수 단가에는 슬리피지와 수수료 0.1%가 포함된다. 진짜 주문이 아닌 가상 거래다.${K()?" 환율은 사고파는 날 그날 환율만 적용하고, 보유 평가에는 환율 변동이 반영되지 않는다. 참고 환율은 "+(fx()?fx().toFixed(2)+"원":"미제공")+"이다.":""}</div>`}
 function hist(){return `<div class="hd"><b>거래 내역</b><span class="badge">가상 거래</span></div>${[...D.recent_trades].reverse().map(t=>{const b=t.side==="BUY";return `<div class="row"><div class="l"><div class="ic" style="background:${b?'#3a2328':'#1d2a44'};color:${b?'#f04452':'#6ea8fe'}">${b?"매수":"매도"}</div><div><div class="nm">${t.ticker}</div><div class="sm">${t.date}, ${t.reason}</div></div></div><div class="r"><div class="nm">${t.qty.toFixed(3)}주</div><div class="sm">${K()&&t.krw!=null?won(t.krw):m(t.qty*t.price)}</div></div></div>`}).join("")||'<div class="sm">거래 없음</div>'}`}
-function score(){const w=D.win_rate==null?"아직 없음":(D.win_rate*100).toFixed(0)+"%";return `<div class="hd"><b>성적</b><span class="badge">가상 거래</span></div><div class="kv"><span>청산한 거래</span><b>${D.closed_trades}건</b></div><div class="kv"><span>승률</span><b>${w}</b></div><div class="kv"><span>확정 손익</span><b class="${cl(K()?D.realized_pnl_krw:D.realized_pnl_usd)}">${K()?won(D.realized_pnl_krw,1):m(D.realized_pnl_usd,1)}</b></div><div class="kv"><span>VOO 대비</span><b class="${cl(acc().eq-acc().bench)}">${(K()?won:m)(acc().eq-acc().bench,1)}</b></div><div class="note">승률은 매도로 청산한 거래가 생겨야 계산된다. 계좌마다 매매 규칙이 다르며, 이 화면은 선택한 계좌의 기록을 표시한다. 매매가 아직 없으면 승률과 전략 성과를 판단할 수 없다.</div>`}
+function score(){const w=D.win_rate==null?"아직 없음":(D.win_rate*100).toFixed(0)+"%";return `<div class="hd"><b>성적</b><span class="badge">가상 거래</span></div><div class="kv"><span>청산한 거래</span><b>${D.closed_trades}건</b></div><div class="kv"><span>승률</span><b>${w}</b></div><div class="kv"><span>확정 손익</span><b class="${cl(K()?D.realized_pnl_krw:D.realized_pnl_usd)}">${K()?won(D.realized_pnl_krw,1):m(D.realized_pnl_usd,1)}</b></div>${compareView()}<div class="note">승률은 매도로 청산한 거래가 생겨야 계산된다. 계좌마다 매매 규칙이 다르며, 이 화면은 선택한 계좌의 기록을 표시한다. 매매가 아직 없으면 승률과 전략 성과를 판단할 수 없다.</div>`}
 function det(t){const p=D.positions.find(x=>x.ticker===t);if(!p)return;const v=pv(p);const fill=Math.min(1,p.fill_pct||0);
  document.getElementById("sh").innerHTML=`<div class="nm" style="font-size:20px">${p.ticker}</div><div class="big" style="font-size:30px;margin:6px 0">${v.fmt(v.price)}</div><div class="dlt ${cl(v.pnl)}" style="font-size:16px">${v.fmt(v.pnl,1)} (${pc(v.pct||0)})</div>
  <div class="sm" style="margin-top:16px">분할매수 ${p.tranches}, 목표 비중 ${(fill*100).toFixed(0)}% 채움</div><div class="bar" style="margin:8px 0 6px"><div class="seg" style="width:${fill*100}%;background:#3182f6"></div></div>
