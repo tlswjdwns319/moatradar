@@ -460,3 +460,11 @@ def test_korean_names_and_fallback():
     assert ko_name("CAPITAL ONE FINL CORP") == "캐피탈원 파이낸셜"
     assert ko_name("BENDING SPOONS SPA") == "벤딩스푼즈"
     assert ko_name("ZZZ UNKNOWN INC") == "ZZZ UNKNOWN INC"  # 목록에 없으면 원문 유지
+
+
+def test_fallback_comment_always_present_and_numberless():
+    from moatradar.notify import fallback_comment
+    for act, pct in (("INCREASED", 0.9), ("INCREASED", 0.1), ("DECREASED", -0.7), ("DECREASED", -0.1), ("NEW", None), ("EXITED", None)):
+        for r in range(3):
+            t = fallback_comment(_ev("LENNAR CORP", act, 10, 20, pct), r)
+            assert "레나" in t and not any(ch.isdigit() for ch in t)
