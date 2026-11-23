@@ -508,7 +508,7 @@ def summary(ledger, prices, today, fx_now=None):
     out = {"date": today, "valuation_complete": not missing, "unpriced": missing, "stale_prices": stale,
             "start_cash": ledger["start_cash"], "cash": cash_usd(ledger, fxe), "equity": eq,
             "pnl_usd": eq - ledger["start_cash"], "return_pct": eq / ledger["start_cash"] - 1,
-            "bench": BENCH, "bench_equity": bench_eq, "bench_return_pct": bench_eq / ledger["start_cash"] - 1,
+            "bench": BENCH, "bench_equity": bench_eq, "bench_qty": bench_qty(ledger), "bench_start_price": ledger.get("bench_start_price"), "bench_price": prices.get(BENCH), "bench_return_pct": bench_eq / ledger["start_cash"] - 1,
             "excess_pct": eq / ledger["start_cash"] - bench_eq / ledger["start_cash"],
             "positions": pos, "closed_trades": len(closed),
             "win_rate": (len(wins) / len(closed)) if closed else None,

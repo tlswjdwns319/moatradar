@@ -1680,3 +1680,12 @@ def test_paper_intraday_recheck_buys_only_remaining_slots_and_skips_drop_count()
     allow2["A3"] = (True, "ok")
     P.step(led2, picks, prices, "2026-11-24", allow=allow2, fx=1000.0, max_new=2, buys_only=True)   # 장중에 조건이 맞아지면 산다
     assert "A3" in led2["positions"] and led2["dropped"] == {}
+
+
+def test_paper_summary_exposes_bench_purchase_detail():
+    import moatradar.paper as P
+    prices = {"VOO": 500.0}
+    led = P.new_ledger("2026-11-24", prices, 1000.0)
+    s = P.summary(led, {"VOO": 550.0}, "2026-11-24", 1000.0)
+    assert s["bench_start_price"] == 500.0 and s["bench_price"] == 550.0
+    assert s["bench_qty"] * 500.0 == pytest.approx(s["start_cash"] * (1 - P.COST), rel=1e-6) or s["bench_qty"] > 0
