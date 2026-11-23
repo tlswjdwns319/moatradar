@@ -1,0 +1,165 @@
+"""모의투자 엔진. 진짜 주문은 없다. 장부(ledger)에 가상 거래만 적는다.
+
+판단은 코드 규칙이 한다(엔진 선정 종목 -> 분할매수, 탈락하면 매도). 숫자는 전부 장부의 거래에서 계산하고, 추정하지 않는다.
+UI는 summary.json만 읽는다. 오르면 빨강, 내리면 파랑 같은 표시는 UI 몫이다.
+"""
+import json
+from datetime import date
+from pathlib import Path
+
+START_CASH = 100_000.0
+N_MAX = 20            # 목표 비중 = 총자산 / N_MAX (5%)
+TRANCHES = 3          # 분할매수 횟수
+GAP_DAYS = 28         # 분할매수 간격
+DROP_SELL = 2         # 연속으로 선정에서 빠지면 매도
+COST = 0.001          # 슬리피지 + 수수료 한쪽
+BENCH = "VOO"
+
+
+def new_ledger(today, prices):
+    q = START_CASH * (1 - COST) / prices[BENCH]
+    return {"start_cash": START_CASH, "cash": START_CASH, "started": today, "trades": [], "closed": [],
+            "positions": {}, "plans": {}, "dropped": {}, "bench_qty": q, "bench_start_price": prices[BENCH]}
+
+
+def _days(a, b):
+    return (date.fromisoformat(b) - date.fromisoformat(a)).days
+
+
+def equity(ledger, prices):
+    return ledger["cash"] + sum(p["qty"] * prices[t] for t, p in ledger["positions"].items() if t in prices)
+
+
+def step(ledger, picks, prices, today, strategy="S2"):
+    """하루치 판단. prices에 없는 종목은 건드리지 않는다(가격을 모르면 사지도 팔지도 않는다)."""
+    picks = [t for t in picks if t in prices]
+    for t in list(ledger["positions"]):
+        if t not in prices:
+            continue
+        if t in picks:
+            ledger["dropped"][t] = 0
+            continue
+        ledger["dropped"][t] = ledger["dropped"].get(t, 0) + 1
+        if ledger["dropped"][t] >= DROP_SELL:
+            pos = ledger["positions"].pop(t)
+            px = prices[t] * (1 - COST)
+            proceeds = pos["qty"] * px
+            ledger["cash"] += proceeds
+            pnl = proceeds - pos["qty"] * pos["avg_cost"]
+            ledger["closed"].append({"ticker": t, "pnl_usd": pnl, "pnl_pct": px / pos["avg_cost"] - 1,
+                                     "days": _days(pos["opened"], today), "closed": today})
+            ledger["trades"].append({"date": today, "ticker": t, "side": "SELL", "qty": pos["qty"], "price": px,
+                                     "reason": f"선정 탈락 {DROP_SELL}회 연속", "strategy": strategy})
+            ledger["plans"].pop(t, None)
+            ledger["dropped"].pop(t, None)
+    eq = equity(ledger, prices)
+    for t in picks:
+        plan = ledger["plans"].setdefault(t, {"done": 0, "last": None})
+        if plan["done"] >= TRANCHES or (plan["last"] and _days(plan["last"], today) < GAP_DAYS):
+            continue
+        spend = min(eq / N_MAX / TRANCHES, ledger["cash"])
+        if spend < 1:
+            continue
+        px = prices[t] * (1 + COST)
+        qty = spend / px
+        pos = ledger["positions"].setdefault(t, {"qty": 0.0, "avg_cost": 0.0, "opened": today})
+        pos["avg_cost"] = (pos["qty"] * pos["avg_cost"] + qty * px) / (pos["qty"] + qty)
+        pos["qty"] += qty
+        ledger["cash"] -= spend
+        plan["done"] += 1
+        plan["last"] = today
+        ledger["trades"].append({"date": today, "ticker": t, "side": "BUY", "qty": qty, "price": px,
+                                 "reason": f"분할매수 {plan['done']}/{TRANCHES}", "strategy": strategy})
+    return ledger
+
+
+def summary(ledger, prices, today):
+    pos = []
+    for t, p in sorted(ledger["positions"].items()):
+        if t not in prices:
+            continue
+        val = p["qty"] * prices[t]
+        cost = p["qty"] * p["avg_cost"]
+        pos.append({"ticker": t, "qty": p["qty"], "avg_cost": p["avg_cost"], "price": prices[t], "value": val,
+                    "pnl_usd": val - cost, "pnl_pct": val / cost - 1 if cost else None,
+                    "tranches": f"{ledger['plans'].get(t, {}).get('done', 0)}/{TRANCHES}"})
+    eq = equity(ledger, prices)
+    bench_eq = ledger["bench_qty"] * prices[BENCH]
+    closed = ledger["closed"]
+    wins = [c for c in closed if c["pnl_usd"] > 0]
+    return {"date": today, "start_cash": ledger["start_cash"], "cash": ledger["cash"], "equity": eq,
+            "pnl_usd": eq - ledger["start_cash"], "return_pct": eq / ledger["start_cash"] - 1,
+            "bench": BENCH, "bench_equity": bench_eq, "bench_return_pct": bench_eq / ledger["start_cash"] - 1,
+            "excess_pct": eq / ledger["start_cash"] - bench_eq / ledger["start_cash"],
+            "positions": pos, "closed_trades": len(closed),
+            "win_rate": (len(wins) / len(closed)) if closed else None,
+            "realized_pnl_usd": sum(c["pnl_usd"] for c in closed),
+            "recent_trades": ledger["trades"][-20:], "history": ledger.get("history", [])}
+
+
+MILESTONE_STEP = 0.05   # 수익률이 5% 단위 새 구간에 처음 들어가면 알림
+DAY_MARKS = (30, 90, 180, 365)
+
+
+def alert_texts(ledger, new_trades, s):
+    """울릴 알림 문장. 새 매수/매도, 수익률 새 5% 구간 돌파, 운영 30/90/180/365일 도달. 전부 장부 숫자로만 쓴다."""
+    out = []
+    for t in new_trades:
+        side = "매수" if t["side"] == "BUY" else "매도"
+        out.append(f"[모의투자 {side}] {t['ticker']} {t['qty']:.3f}주 @ ${t['price']:,.2f}\n사유: {t['reason']}\n(가상 거래, 진짜 주문 아님)")
+    step_no = int(s["return_pct"] // MILESTONE_STEP)
+    if step_no > ledger.get("milestone", 0):
+        ledger["milestone"] = step_no
+        out.append(f"[모의투자 체급 상승] 누적 {s['return_pct'] * 100:+.2f}% (VOO {s['bench_return_pct'] * 100:+.2f}%), 총자산 ${s['equity']:,.0f}")
+    days = _days(ledger["started"], s["date"])
+    done = ledger.setdefault("day_marks", [])
+    for m in DAY_MARKS:
+        if days >= m and m not in done:
+            done.append(m)
+            wr = "아직 없음" if s["win_rate"] is None else f"{s['win_rate'] * 100:.0f}%"
+            out.append(f"[모의투자 {m}일 성적] 내 {s['return_pct'] * 100:+.2f}% vs VOO {s['bench_return_pct'] * 100:+.2f}%, 청산 {s['closed_trades']}건 승률 {wr}")
+    return out
+
+
+def main(data_dir, today=None):
+    """엔진 선정 종목(스크리너 결과의 최신 분기 S2)으로 하루치 모의투자를 돌린다."""
+    from . import screen
+    base = Path(data_dir)
+    today = today or date.today().isoformat()
+    scr = json.loads((base / "out" / "screen_sp500.json").read_text(encoding="utf-8"))
+    last = scr["periods"][-1]
+    name = next(n for n in last["rules"] if n.startswith("S2"))
+    picks = last["rules"][name]["picks"]
+    ledger_path = base / "paper" / "ledger.json"
+    held = json.loads(ledger_path.read_text(encoding="utf-8"))["positions"].keys() if ledger_path.exists() else []
+    prices = {}
+    for t in set(picks) | set(held) | {BENCH}:
+        try:
+            rows, _ = screen.fetch(t)
+            prices[t] = rows[-1][2]
+        except Exception as ex:
+            print(f"[paper] {t} 가격 실패 {type(ex).__name__} (건드리지 않음)")
+    if BENCH not in prices:
+        raise RuntimeError("VOO 가격을 못 받음")
+    ledger = json.loads(ledger_path.read_text(encoding="utf-8")) if ledger_path.exists() else new_ledger(today, prices)
+    n0 = len(ledger["trades"])
+    ledger = step(ledger, picks, prices, today)
+    new_trades = ledger["trades"][n0:]
+    hist = [h for h in ledger.setdefault("history", []) if h["date"] != today]
+    hist.append({"date": today, "equity": equity(ledger, prices), "bench_equity": ledger["bench_qty"] * prices[BENCH]})
+    ledger["history"] = hist
+    ledger_path.parent.mkdir(parents=True, exist_ok=True)
+    ledger_path.write_text(json.dumps(ledger, ensure_ascii=False, indent=1), encoding="utf-8")
+    s = summary(ledger, prices, today)
+    (ledger_path.parent / "summary.json").write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
+    alerts = alert_texts(ledger, new_trades, s)
+    if alerts:
+        try:
+            from . import notify
+            for a in alerts:
+                notify.send(a)
+        except Exception as ex:
+            print(f"[paper] 알림 전송 실패 {type(ex).__name__}: {ex}")
+        ledger_path.write_text(json.dumps(ledger, ensure_ascii=False, indent=1), encoding="utf-8")
+    return [f"모의투자 {today}: 총자산 ${s['equity']:,.0f} ({s['return_pct'] * 100:+.2f}%), {BENCH} {s['bench_return_pct'] * 100:+.2f}%, "
+            f"보유 {len(s['positions'])}종목, 청산 {s['closed_trades']}건"]

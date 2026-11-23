@@ -21,6 +21,7 @@ def main(argv=None):
     sub.add_parser("strategies", help="미리 정한 규칙을 탐색/검증 구간으로 나눠 평가")
     sc = sub.add_parser("screen", help="버크셔식 스크리너 백테스트(위키 유니버스, SEC, Yahoo 필요)")
     sc.add_argument("--universe", default="sp500", choices=["sp500", "sp1000"])
+    sub.add_parser("paper", help="모의투자 하루치 실행(가상 거래만, 진짜 주문 없음)")
     nf = sub.add_parser("notify-failure", help="실패 알림 전송")
     nf.add_argument("--detail", default="")
     args = ap.parse_args(argv)
@@ -62,6 +63,11 @@ def main(argv=None):
     if args.cmd == "screen":
         from . import screen
         print("\n".join(screen.main(args.data_dir, args.universe)))
+        return 0
+
+    if args.cmd == "paper":
+        from . import paper
+        print("\n".join(paper.main(args.data_dir)))
         return 0
 
     if args.cmd == "notify-failure":
