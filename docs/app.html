@@ -85,11 +85,11 @@ function compareView(){
  const gross=K()?D.excess_krw_gross_pct:D.excess_gross_pct;
  const net=K()?D.excess_krw_pct:D.excess_pct;
  const pp=n=>finite(n)?(n>0?"+":"")+(n*100).toFixed(2)+"%p":"데이터 없음";
- const hasGross=finite(gross),primary=hasGross?gross:net;
+ const hasGross=finite(gross),detail=tab==="score";
  const A=acc(),gap=A.eq-A.bench,F=K()?won:m;
- return `<div class="hd"><b>VOO 대비 <span class="${finite(primary)?cl(primary):'z'}">${pp(primary)}</span></b><span class="badge">${hasGross?'수수료 제외':'수수료 포함'}</span></div>
- <div class="sm">${hasGross?'수수료 포함 '+pp(net):'수수료 제외 데이터 없음'}. 비용 포함 평가액 차이 ${finite(gap)?F(gap,1):'데이터 없음'}</div>
- <div class="sm">${hasGross?'비용을 다시 더한 참고 비교야.':'새 비교 필드는 아직 제공되지 않았어.'} 아래 잔액, 손익과 그래프는 수수료 포함 기준이야.</div>`
+ return `<div class="hd"><b>VOO 대비 <span class="${hasGross?cl(gross):'z'}">${hasGross?pp(gross):'비교 데이터 준비 중'}</span></b><span class="badge">${hasGross?'수수료 제외':'집계 대기'}</span></div>
+ ${detail?`<div class="sm">수수료 포함 ${pp(net)}. 비용 포함 평가액 차이 ${finite(gap)?F(gap,1):'데이터 없음'}</div>`:''}
+ <div class="sm">${hasGross?'비용을 다시 더한 참고 비교야.':'수수료 제외 데이터가 아직 없어.'} 잔액과 손익은 비용 포함 기준이며, 비용 포함 비교는 성적 탭에서 확인할 수 있어.</div>`
 }
 function home(){const A=acc();const ex=A.eq-A.bench;const F=K()?won:m;const pvv=D.positions.reduce((a,p)=>a+pv(p).value,0),cost=D.positions.reduce((a,p)=>{const v=pv(p);return a+(v.value-v.pnl)},0);const rg=[["1d","1일"],["1w","1주"],["1m","1개월"],["all","전체"]];
  return `${compareView()}
