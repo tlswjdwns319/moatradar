@@ -42,6 +42,20 @@ RULES = {
         and m["roic"] >= 0.12 and m["fcf"] > 0 and m["de"] <= 1.0 and m["fcfy"] is not None and m["fcfy"] >= 0.05,
         "rank": lambda m: m["fcfy"], "n": 10**6},
 }
+
+
+def _scorecard_ok(m):
+    """버핏 점수표: 5년 연속 품질, 빚 적음, 도태 아님. 하나라도 값이 없으면 탈락(추정 안 함)."""
+    need = ("roic5min", "fcf5min", "de", "revcagr3", "opm_chg3", "roic", "fcfy")
+    if any(m.get(k) is None for k in need):
+        return False
+    return (m["roic"] >= 0.12 and m["roic5min"] >= 0.10 and m["fcf5min"] > 0 and m["de"] <= 1.0
+            and m["revcagr3"] >= 0 and m["opm_chg3"] >= -0.03)
+
+
+RULES["S4 버핏 점수표 통과 중 FCF 수익률 상위 20"] = {"filter": _scorecard_ok, "rank": lambda m: m["fcfy"], "n": 20}
+RULES["S5 버핏 점수표 통과 + 버크셔 보유 종목"] = {"filter": lambda m: _scorecard_ok(m) and m.get("held") is True,
+                                          "rank": lambda m: m["fcfy"], "n": 10**6}
 TRIALS = len(RULES)
 
 
@@ -154,6 +168,27 @@ def _plus(d, days):
     return (datetime.strptime(d, "%Y-%m-%d") + timedelta(days=days)).date().isoformat()
 
 
+def _shift(d, years):
+    return f"{int(d[:4]) - years}{d[4:]}"
+
+
+def history(annual, d):
+    """d 시점에 알 수 있던 5년치 품질 지표. 각 시점마다 그때 공시된 값만 쓴다."""
+    fs = [fundamentals.features(annual, _shift(d, k)) for k in range(5)]
+    roics = [f["roic"] for f in fs]
+    fcfs = [f["fcf"] for f in fs]
+    out = {"roic5min": min(roics) if all(r is not None for r in roics) else None,
+           "fcf5min": min(fcfs) if all(x is not None for x in fcfs) else None,
+           "revcagr3": None, "opm_chg3": None}
+    r0, r3 = fundamentals.pick(annual.get("rev"), d), fundamentals.pick(annual.get("rev"), _shift(d, 3))
+    if r0 and r3 and r0 > 0 and r3 > 0:
+        out["revcagr3"] = (r0 / r3) ** (1 / 3) - 1
+    o0, o3 = fundamentals.pick(annual.get("op"), d), fundamentals.pick(annual.get("op"), _shift(d, 3))
+    if r0 and r3 and o0 is not None and o3 is not None and r0 > 0 and r3 > 0:
+        out["opm_chg3"] = o0 / r0 - o3 / r3
+    return out
+
+
 def metrics(annual, rows, splits, d):
     """d 시점에 알 수 있는 값으로 품질, 가치 지표를 만든다. 못 구하면 None(추정 안 함)."""
     f = fundamentals.features(annual, d)
@@ -169,7 +204,35 @@ def metrics(annual, rows, splits, d):
         mcap = pb[2] * sh * factor
         if mcap > 0:
             fcfy = f["fcf"] / mcap
-    return {**f, "fcfy": fcfy}
+    return {**f, "fcfy": fcfy, **history(annual, d)}
+
+
+def load_berkshire(data_dir):
+    """분기별 버크셔 보유 티커. 공시가 공개된 뒤(first_public_at)부터만 알 수 있는 정보로 취급한다.
+    반환: [(공개일, {티커})] 오름차순. CUSIP-티커 매핑은 백테스트 때 만든 figi.json을 쓴다."""
+    import csv
+    base = Path(data_dir)
+    figi_path = base / "cache" / "figi.json"
+    if not figi_path.exists():
+        return []
+    figi = json.loads(figi_path.read_text())
+    by = {}
+    with open(base / "out" / "positions.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["put_call"]:
+                continue
+            tk = figi.get(r["cusip"])
+            if tk:
+                by.setdefault((r["period"], r["first_public_at"][:10]), set()).add(tk.replace("/", "-").replace(".", "-").upper())
+    return sorted((pub, s) for (_, pub), s in by.items())
+
+
+def held_at(berk, d):
+    last = None
+    for pub, tks in berk:
+        if pub < d:
+            last = tks
+    return last
 
 
 def hold_return(rows, d0, d1):
@@ -185,7 +248,7 @@ def select(rule, scored):
     return [t for t, _ in ok[:rule["n"]]]
 
 
-def run(universe, annuals, prices, bench):
+def run(universe, annuals, prices, bench, berk=()):
     """annuals: {티커: 연간 재무}, prices: {티커: (rows, splits)}, bench: SPY rows."""
     dates = rebalance_dates("2014-01-01", bench[-1][0])
     periods = []
@@ -202,7 +265,8 @@ def run(universe, annuals, prices, bench):
             if r is not None:
                 allr.append(r)
             if t in annuals and r is not None:
-                scored[t] = {**metrics(annuals[t], rows, spl, d0), "ret": r}
+                held = held_at(berk, d0)
+                scored[t] = {**metrics(annuals[t], rows, spl, d0), "ret": r, "held": (t in held) if held is not None else None}
         row = {"date": d0, "bench": br, "universe": sum(allr) / len(allr) if allr else None,
                "scored": len(scored), "rules": {}}
         for name, rule in RULES.items():
@@ -224,22 +288,44 @@ def stats(xs):
             "hit": sum(1 for x in xs if x > 0) / n}
 
 
+def blocks(periods, name, key, n):
+    """n분기씩 겹치지 않게 묶어 복리 초과수익을 낸다. 중간에 비는 분기가 있으면 그 묶음은 버린다."""
+    out = []
+    for i in range(0, len(periods) - n + 1, n):
+        grp = periods[i:i + n]
+        if any(p["rules"].get(name) is None or p[key] is None for p in grp):
+            continue
+        a = b = 1.0
+        for p in grp:
+            a *= 1 + p["rules"][name]["ret"]
+            b *= 1 + p[key]
+        out.append((grp[0]["date"], a - b))
+    return out
+
+
 def evaluate(periods):
     out = []
     for name in RULES:
         for label, key in (("SPY 대비", "bench"), ("유니버스 평균 대비", "universe")):
-            tr, te = [], []
-            for p in periods:
-                r = p["rules"].get(name)
-                base = p[key]
-                if r is None or base is None:
-                    continue
-                (tr if p["date"] < SPLIT else te).append(r["ret"] - base)
-            a, b = stats(tr), stats(te)
-            ok = b["mean"] is not None and b["t"] is not None and b["mean"] > 0 and b["t"] >= 2
-            out.append({"rule": name, "vs": label, "train": a, "test": b,
-                        "verdict": "PASS" if ok else ("판정불가" if b["mean"] is None else "FAIL")})
+            for hz, n in (("분기", 1), ("1년", 4), ("3년", 12)):
+                bl = blocks(periods, name, key, n)
+                a, b = stats([x for d, x in bl if d < SPLIT]), stats([x for d, x in bl if d >= SPLIT])
+                ok = b["mean"] is not None and b["t"] is not None and b["mean"] > 0 and b["t"] >= 2
+                out.append({"rule": name, "vs": label, "horizon": hz, "train": a, "test": b,
+                            "verdict": "PASS" if ok else ("판정불가" if b["mean"] is None else "FAIL")})
     return out
+
+
+def cagr(periods, name, key=None):
+    """전체 기간 연복리. key가 없으면 규칙 자체, 있으면 그 기준(bench, universe)."""
+    v, n = 1.0, 0
+    for p in periods:
+        r = p["rules"].get(name, {}).get("ret") if key is None else p[key]
+        if r is None:
+            continue
+        v *= 1 + r
+        n += 1
+    return (v ** (4 / n) - 1) if n else None
 
 
 def fmt(x, pct=True):
@@ -269,14 +355,17 @@ def main(data_dir, universe_name="sp500"):
             annuals[t] = fundamentals.extract_annual(json.loads(raw.decode("utf-8")))
         except Exception:
             miss_f.append(t)
-    periods = run(uni, annuals, prices, prices["SPY"][0])
+    periods = run(uni, annuals, prices, prices["SPY"][0], load_berkshire(data_dir))
     res = evaluate(periods)
     lines = [f"유니버스 {universe_name} {len(uni)}개, 가격 못 받음 {len(miss_p)}개, 재무 못 받음 {len(miss_f)}개",
              f"시도한 규칙 {TRIALS}개, 접수 {SPLIT} 이전은 탐색, 이후는 검증, 분기 교체, 왕복비용 {COST * 100:.1f}%. "
              "유니버스는 현재 구성 종목이라 생존편향이 있어 결과가 부풀려진다."]
     for r in res:
         a, b = r["train"], r["test"]
-        lines.append(f"{r['verdict']:6} {r['rule']} | {r['vs']} | 탐색 {fmt(a['mean'])}(분기 {a['periods']}) | 검증 {fmt(b['mean'])} t={fmt(b['t'], False)}(분기 {b['periods']})")
+        lines.append(f"{r['verdict']:6} {r['rule']} | {r['vs']} | {r['horizon']} | 탐색 {fmt(a['mean'])}(표본 {a['periods']}) | 검증 {fmt(b['mean'])} t={fmt(b['t'], False)}(표본 {b['periods']})")
+    lines.append(f"전체기간 연복리: SPY {fmt(cagr(periods, '', 'bench'))}, 유니버스 평균 {fmt(cagr(periods, '', 'universe'))}")
+    for name in RULES:
+        lines.append(f"전체기간 연복리: {name[:30]} {fmt(cagr(periods, name))}")
     out = Path(data_dir) / "out"
     out.mkdir(parents=True, exist_ok=True)
     (out / f"screen_{universe_name}.json").write_text(json.dumps(

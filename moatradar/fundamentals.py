@@ -21,7 +21,9 @@ TAGS = {
     "cfo": ["NetCashProvidedByUsedInOperatingActivities"],
     "capex": ["PaymentsToAcquirePropertyPlantAndEquipment"],
     "shares": ["WeightedAverageNumberOfDilutedSharesOutstanding"],
+    "rev": ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet"],
 }
+MERGE = {"rev"}  # 회계기준 변경으로 연도마다 태그가 바뀌는 항목은 태그를 합친다
 UNIT = {"shares": "shares"}
 
 
@@ -35,13 +37,17 @@ def extract_annual(facts_json):
     usg = facts_json.get("facts", {}).get("us-gaap", {})
     out = {}
     for key, tags in TAGS.items():
+        merged = []
         for tag in tags:
             items = usg.get(tag, {}).get("units", {}).get(UNIT.get(key, "USD"), [])
             rows = [{"end": i["end"], "filed": i["filed"], "val": i["val"]}
                     for i in items if i.get("form") == "10-K" and i.get("fp") == "FY"]
-            if rows:
+            if rows and key not in MERGE:
                 out[key] = sorted(rows, key=lambda r: (r["end"], r["filed"]))
                 break
+            merged += rows
+        if key in MERGE and merged:
+            out[key] = sorted(merged, key=lambda r: (r["end"], r["filed"]))
     return out
 
 
