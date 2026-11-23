@@ -1109,8 +1109,8 @@ def test_paper_buffett_picks_attach_numbers_when_detail_exists_and_keep_old_text
         "S6 집중": {"picks": ["NVDA", "ADBE"], "detail": {"NVDA": {"roic": 0.5, "fcfy": 0.06, "de": 0.2}}}}}
     picks, notes = P.buffett_picks(last)
     assert picks == ["GOOG", "NVDA", "ADBE"]
-    assert notes["GOOG"].startswith("버크셔 보유 종목 + ") and notes["GOOG"].endswith("ROIC 25.0%, FCF 수익률 7.0%")
-    assert notes["NVDA"] == "S6 선정(점수표 통과 + FCF 수익률 6% 이상): ROIC 50.0%, FCF 수익률 6.0%, 부채비율 0.20배 + 타이밍 통과"
+    assert notes["GOOG"].startswith("버크셔 보유 종목 + ") and notes["GOOG"].endswith("ROIC 25.0%, FCF 수익률 7.0%, 근거 충족 1/5")
+    assert notes["NVDA"] == "S6 선정(점수표 통과 + FCF 수익률 6% 이상): ROIC 50.0%, FCF 수익률 6.0%, 부채비율 0.20배, 근거 충족 2/5 + 타이밍 통과"
     assert "ADBE" not in notes   # 수치가 없으면 이유를 지어내지 않는다
 
 
@@ -1118,7 +1118,7 @@ def test_paper_s2_and_timing_notes_and_screen_attach_detail():
     from moatradar import paper as P, screen as S
     last = {"rules": {"S2 ROIC 상위 20": {"picks": ["AAPL", "MSFT"], "detail": {"AAPL": {"roic": 0.4, "fcfy": 0.03}}}}}
     n = P.s2_notes(last, "S2 ROIC 상위 20")
-    assert n == {"AAPL": "엔진 S2 선정: ROIC 40.0%, FCF 수익률 3.0%"}   # MSFT는 수치가 없어 이유 없음
+    assert n == {"AAPL": "엔진 S2 선정: ROIC 40.0%, FCF 수익률 3.0%, 근거 충족 0/5"}   # MSFT는 수치가 없어 이유 없음
     assert P.timing_notes(n)["AAPL"].endswith("+ 타이밍 통과(200일선 위, 과열 아님, 5일 급락 아님)")
     assert P.s2_notes({"rules": {"S2 ROIC 상위 20": {"picks": ["AAPL"]}}}, "S2 ROIC 상위 20") == {}   # 예전 파일과 호환
     period = {"rules": {"S2": {"picks": ["AAPL", "ZZZ"]}, "WF": {"picks": ["V ROIC 상위 10"]}, "V": {"picks": []}}}
@@ -1689,3 +1689,12 @@ def test_paper_summary_exposes_bench_purchase_detail():
     s = P.summary(led, {"VOO": 550.0}, "2026-11-24", 1000.0)
     assert s["bench_start_price"] == 500.0 and s["bench_price"] == 550.0
     assert s["bench_qty"] * 500.0 == pytest.approx(s["start_cash"] * (1 - P.COST), rel=1e-6) or s["bench_qty"] > 0
+
+
+def test_paper_conviction_counts_real_criteria_only():
+    import moatradar.paper as P
+    full = {"fcfy": 0.06, "de": 0.5, "revcagr3": 0.08, "opm_chg3": 0.01, "roic5min": 0.2}
+    assert P.conviction(full) == (5, 5)
+    assert P.conviction({"fcfy": 0.06, "de": None}) == (1, 5)   # 값이 없으면 채운 걸로 안 센다
+    assert P.conviction(None) == (0, 5)
+    assert P.conv_text(full) == "근거 충족 5/5"
