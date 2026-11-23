@@ -963,3 +963,46 @@ def test_buffett_picks_dedupes_same_company():
     last = {"rules": {"S5 x": {"picks": ["GOOG", "GOOGL"]}, "S6 y": {"picks": ["NVDA", "GOOG", "ADBE"]}}}
     picks, notes = paper.buffett_picks(last)
     assert picks == ["GOOG", "NVDA", "ADBE"] and "GOOG" in notes and "NVDA" not in notes
+
+
+def _cost_probe():
+    """같은 시드, 같은 날, 같은 환율로 장부를 만들고 가짜 종목 AAA를 한 번 산다(전부 SYNTHETIC)."""
+    from moatradar import paper as P
+    fx = 1343.02
+    prices = {"VOO": 500.0, "AAA": 100.0}
+    led = P.new_ledger("2026-11-23", prices, fx)
+    return P, fx, prices, led
+
+
+def test_paper_bench_entry_cost_uses_same_convention_as_account_buy():
+    """회귀: VOO 비교는 시작일에 한 번 산 것으로 치는데, 예전에는 수량에 (1-0.1%)를 곱했고 계좌 매수는 체결가에 (1+0.1%)를 곱했다.
+    같은 0.1%라도 기준이 달라 비교 기준이 시작부터 100만분의 1쯤 어긋났다. 같은 기준이어야 한다."""
+    import copy
+    P, fx, prices, led = _cost_probe()
+    bench_ratio = P.bench_qty(led) * prices["VOO"] / led["start_cash"]   # 산 돈 대비 시세로 본 가치
+    acct = P.step(copy.deepcopy(led), ["AAA"], prices, "2026-11-23", "buffett", None, "", fx)
+    pos = acct["positions"]["AAA"]
+    acct_ratio = pos["qty"] * prices["AAA"] / (pos["qty"] * pos["avg_cost"])
+    assert bench_ratio == pytest.approx(acct_ratio, rel=1e-12)
+
+
+def test_paper_cost_charged_once_per_side_no_double_deduction():
+    """비용은 매수 한 번, 매도 한 번만 뗀다. 산 직후 총자산 감소는 체결가의 0.1% 하나뿐이고, 왕복은 (1-c)/(1+c)다."""
+    P, fx, prices, led = _cost_probe()
+    before = P.equity(led, prices, fx)
+    led = P.step(led, ["AAA"], prices, "2026-11-23", "buffett", None, "", fx)
+    pos = led["positions"]["AAA"]
+    spend = pos["qty"] * pos["avg_cost"]
+    assert before - P.equity(led, prices, fx) == pytest.approx(spend * (1 - 1 / (1 + P.COST)), rel=1e-9)
+    for d in ("2026-11-24", "2026-11-25"):   # 선정에서 두 번 빠지면 판다
+        led = P.step(led, [], prices, d, "buffett", None, "", fx)
+    assert led["closed"][-1]["pnl_pct"] == pytest.approx((1 - P.COST) / (1 + P.COST) - 1, rel=1e-9)
+
+
+def test_paper_summary_bench_recomputed_for_existing_ledger_without_editing_data():
+    """이미 만들어진 장부는 예전 기준의 bench_qty가 저장돼 있다. 장부 파일을 고치지 않고 시작 시드와 시작 가격에서 새 기준으로 다시 센다."""
+    P, fx, prices, led = _cost_probe()
+    led["bench_qty"] = led["start_cash"] * (1 - P.COST) / prices["VOO"]   # 옛 기준 값을 그대로 저장해둔 장부
+    s = P.summary(led, prices, "2026-11-23", fx)
+    assert s["bench_equity"] == pytest.approx(led["start_cash"] / (1 + P.COST), rel=1e-12)
+    assert s["bench_equity_krw"] == pytest.approx(10_000_000 / (1 + P.COST), rel=1e-12)
