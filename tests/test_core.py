@@ -655,3 +655,18 @@ def test_screen_history_uses_only_filed_data():
     assert abs(h["revcagr3"] - 0.1) < 1e-9
     assert abs(h["opm_chg3"] - (20 / 133.1 - 10 / 100)) < 1e-9
     assert screen.history(ann, "2021-01-01")["revcagr3"] is None  # 2021-02 공시는 아직 모름
+
+
+def test_screen_buffett_holds_until_fail_and_fills_with_bench():
+    from moatradar import screen
+    good = {"roic": 0.2, "roic5min": 0.15, "fcf5min": 1.0, "de": 0.5, "revcagr3": 0.05, "opm_chg3": 0.0, "fcfy": 0.08}
+    scored = {"A": {**good, "ret": 0.10}, "B": {**good, "fcfy": 0.03, "ret": 0.50}}  # B는 안 싸서 못 산다
+    hold, ret = screen.buffett_step([], scored, 0.02)
+    assert hold == ["A"]
+    expect = (0.10 + 7 * 0.02) / 8 - screen.COST * 1 / 8
+    assert abs(ret - expect) < 1e-12
+    # A가 점수표에서 탈락하면 판다. 싸지 않아진 건(0.03) 탈락 사유가 아니라 계속 보유
+    scored2 = {"A": {**good, "fcfy": 0.03, "ret": 0.0}}
+    assert screen.buffett_step(["A"], scored2, 0.0)[0] == ["A"]
+    scored3 = {"A": {**good, "roic": 0.05, "ret": 0.0}}
+    assert screen.buffett_step(["A"], scored3, 0.0)[0] == []
