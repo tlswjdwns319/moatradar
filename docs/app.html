@@ -40,10 +40,8 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,Bli
 <div id="toast"></div>
 <div class="sheet" id="sheet"><div class="shx" id="sh"></div></div>
 <script>
-const SNAP={date:"2026-11-23",updated:"2026-11-23T03:18Z",start_cash:100000,cash:66666.6667,equity:99966.6999,bench_equity:99900,fx_krw:1345.49,closed_trades:0,win_rate:null,realized_pnl_usd:0,
-history:[{ts:"2026-11-23T00:00Z",date:"2026-11-23",equity:99966.6999,bench_equity:99900},{ts:"2026-11-23T03:18Z",date:"2026-11-23",equity:99966.6999,bench_equity:99900}],
-P:"AAPL,4.8605,342.9026,342.56;ADBE,7.6478,217.9277,217.71;APH,23.8813,69.7897,69.72;APP,4.7805,348.6383,348.29;AZO,0.5115,3258.6854,3255.4299;CMG,46.8355,35.5855,35.55;EXPE,7.0863,235.195,234.96;FICO,2.3981,695.0043,694.3100;FIX,1.5972,1043.5124,1042.4700;IDXX,2.4623,676.8862,676.2100;MCK,1.5569,1070.4995,1069.4301;NTAP,10.5614,157.8076,157.6500;NVDA,13.2638,125.6555,125.5300;ORLY,17.9709,92.7427,92.6500;PM,9.0445,184.2741,184.0900;ROST,7.8001,213.6735,213.4600;SBUX,16.1447,103.2331,103.1300;SMCI,76.9054,21.6716,21.6500;TJX,11.9252,139.7596,139.6200;WSM,7.9022,210.9107,210.7000"};
-function fromSnap(){const positions=SNAP.P.split(";").map(x=>{const [t,q,a,p]=x.split(",").map((y,i)=>i?+y:y);return{ticker:t,qty:q,avg_cost:a,price:p,value:q*p,pnl_usd:q*(p-a),pnl_pct:p/a-1,tranches:"1회",fill_pct:0.3333}});
+const SNAP={date:"",updated:"",start_cash:1,cash:0,equity:1,bench_equity:1,fx_krw:null,fx_ref_time:null,closed_trades:0,win_rate:null,realized_pnl_usd:0,history:[],P:""};
+function fromSnap(){const positions=(SNAP.P?SNAP.P.split(";"):[]).map(x=>{const [t,q,a,p]=x.split(",").map((y,i)=>i?+y:y);return{ticker:t,qty:q,avg_cost:a,price:p,value:q*p,pnl_usd:q*(p-a),pnl_pct:p/a-1,tranches:"1회",fill_pct:0.3333}});
  return{...SNAP,positions,recent_trades:positions.map(p=>({date:SNAP.date,ticker:p.ticker,side:"BUY",qty:p.qty,price:p.avg_cost,reason:"1회차, 첫 매수 (목표의 33%)"}))}}
 let D=fromSnap(),tab="home",range="all",cur="USD",view="value",sort="value";
 const fx=()=>D.fx_krw;
@@ -78,7 +76,7 @@ function home(){const pnl=D.equity-D.start_cash,ex=D.equity-D.bench_equity;const
  ${sorted().map(rowP).join("")}
  <div class="sh">자산 구성</div><div class="bar"><div class="seg" style="width:${pv/D.equity*100}%;background:#3182f6"></div></div>
  <div class="kv"><span>주식 (${D.positions.length}종목)</span><b>${m(pv)}</b></div><div class="kv"><span>현금</span><b>${m(D.cash)}</b></div>
- <div class="note">시세는 야후 기준이고 매수 단가에는 슬리피지와 수수료 0.1%가 포함된다. 진짜 주문이 아닌 가상 거래다.${cur==="KRW"&&fx()?" 원화는 환율 "+fx().toFixed(2)+"로 환산한 참고용이다.":""}</div>`}
+ <div class="note">시세는 야후 기준이고 매수 단가에는 슬리피지와 수수료 0.1%가 포함된다. 진짜 주문이 아닌 가상 거래다.${cur==="KRW"&&fx()?" 원화는 한국시간 오전 9시 기준 환율 "+fx().toFixed(2)+"로 하루 종일 환산한 참고용이다.":""}</div>`}
 function hist(){return `<div class="hd"><b>거래 내역</b><span class="badge">가상 거래</span></div>${[...D.recent_trades].reverse().map(t=>{const b=t.side==="BUY";return `<div class="row"><div class="l"><div class="ic" style="background:${b?'#3a2328':'#1d2a44'};color:${b?'#f04452':'#6ea8fe'}">${b?"매수":"매도"}</div><div><div class="nm">${t.ticker}</div><div class="sm">${t.date}, ${t.reason}</div></div></div><div class="r"><div class="nm">${t.qty.toFixed(3)}주</div><div class="sm">${m(t.price)}</div></div></div>`}).join("")||'<div class="sm">거래 없음</div>'}`}
 function score(){const w=D.win_rate==null?"아직 없음":(D.win_rate*100).toFixed(0)+"%";return `<div class="hd"><b>성적</b><span class="badge">가상 거래</span></div><div class="kv"><span>청산한 거래</span><b>${D.closed_trades}건</b></div><div class="kv"><span>승률</span><b>${w}</b></div><div class="kv"><span>확정 손익</span><b class="${cl(D.realized_pnl_usd)}">${m(D.realized_pnl_usd,1)}</b></div><div class="kv"><span>VOO 대비</span><b class="${cl(D.equity-D.bench_equity)}">${m(D.equity-D.bench_equity,1)}</b></div><div class="note">승률은 매도로 청산한 거래가 생겨야 계산된다. 규칙은 선정에서 2번 연속 빠지면 매도다. 첫 매수는 목표의 3분의 1이고, 추가매수는 평단 대비 5% 하락(눌림목)이나 5% 상승(확인) 때 최소 14일 간격으로 남은 목표 안에서 한다.</div>`}
 function det(t){const p=D.positions.find(x=>x.ticker===t);const fill=Math.min(1,p.fill_pct||0);
@@ -90,6 +88,7 @@ function det(t){const p=D.positions.find(x=>x.ticker===t);const fill=Math.min(1,
 document.getElementById("sheet").onclick=e=>{if(e.target.id==="sheet")e.target.classList.remove("show")};
 function draw(){document.getElementById("app").innerHTML={home,hist,score}[tab]();
  document.getElementById("tabs").innerHTML=[["home","증권"],["hist","거래"],["score","성적"]].map(([k,n])=>`<button class="${k===tab?'on':''}" onclick="tab='${k}';draw();scrollTo(0,0)">${n}</button>`).join("")}
-async function live(){try{const r=await fetch("data/paper/summary.json?x="+Date.now(),{cache:"no-store"});if(!r.ok)return;D=await r.json();draw()}catch(e){}}
-draw();live();setInterval(live,60000);
+async function live(){try{const r=await fetch("data/paper/summary.json?x="+Date.now(),{cache:"no-store"});if(!r.ok){wait();return}D=await r.json();draw()}catch(e){wait()}}
+function wait(){if(!D.date){document.getElementById("app").innerHTML='<div class="hd"><b>MoatRadar 모의투자</b></div><div class="note">데이터를 불러오는 중이다. 처음이면 엔진이 한 번 돌아야 나온다.</div>'}}
+wait();live();setInterval(live,60000);
 </script></body></html>
