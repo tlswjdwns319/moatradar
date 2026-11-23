@@ -1335,3 +1335,13 @@ def test_paper_morning_text_without_comment_or_when_ai_fails_has_no_ai_line_and_
     boom = paper.morning_text("버핏", "d", s, q, [], comment=lambda f: (_ for _ in ()).throw(RuntimeError("x")))
     none = paper.morning_text("버핏", "d", s, q, [], comment=lambda f: None)
     assert "\U0001F4AC" not in boom and "\U0001F4AC" not in none and "목표 채움" in boom
+
+
+def test_paper_morning_text_shows_korean_name_usd_and_krw_separately_without_inventing():
+    from moatradar import paper
+    s, q = _report_inputs()
+    q[0]["ticker"], q[0]["krw"], q[0]["fx"] = "NVDA", 201450.0, 1343.0
+    t = paper.morning_text("버핏", "d", s, q, [])
+    assert "매수 엔비디아(NVDA) 1.5000주 @ $100.00" in t and "금액 $150.00" in t and "원화 약 201,450원 (거래일 환율 1,343.00)" in t
+    assert "매도 C 2.0000주" in t and "원화 기록 없음" in t   # 한글명이 없으면 티커 그대로, 원화 기록이 없으면 없다고 쓴다(환산 안 함)
+    assert paper.tlabel("ZZZZ") == "ZZZZ"
