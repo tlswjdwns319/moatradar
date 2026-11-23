@@ -46,7 +46,7 @@ jobs:
             echo "변경 없음"
           else
             git commit -m "data: update 13F filings"
-            for i in 1 2 3 4; do git pull --rebase -q origin main && git push && break; sleep $((i * 5)); done
+            bash .github/scripts/push-data.sh
           fi
 
       - name: Notify failure
@@ -56,3 +56,4 @@ jobs:
           MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
           GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: python -m moatradar notify-failure --detail "수집 또는 검증 단계에서 중단됨."
+

@@ -4,6 +4,7 @@
 UI는 summary.json만 읽는다. 오르면 빨강, 내리면 파랑 같은 표시는 UI 몫이다.
 """
 import json
+import math
 import os
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -514,6 +515,7 @@ def summary(ledger, prices, today, fx_now=None):
             "win_rate": (len(wins) / len(closed)) if closed else None,
             "realized_pnl_usd": sum(c["pnl_usd"] for c in closed),
             "recent_trades": ledger["trades"][-20:], "history": ledger.get("history", []),
+            "position_history": ledger.get("position_history", {}),
             "waiting": [{"ticker": k, "reason": v} for k, v in sorted(ledger.get("waiting", {}).items())]}
     fu, fk = fees_paid(ledger)
     bf = bench_fee(ledger)
@@ -569,11 +571,17 @@ def alert_texts(ledger, new_trades, s):
 KEEP_INTRADAY_DAYS = 7
 
 
-def add_history(hist, now_iso, eq, bench_eq, eq_krw=None, bench_krw=None):
+def add_history(hist, now_iso, eq, bench_eq, eq_krw=None, bench_krw=None, *, bench_price=None, bench_qty=None, bench_div=None):
     """시각(ts)별 점을 쌓는다. 7일 지난 날은 그날 마지막 점 하나만 남긴다."""
     hist = [dict(h, ts=h.get("ts") or h["date"] + "T00:00Z") for h in hist]   # 예전 기록(ts 없음) 호환
     hist = [h for h in hist if h["ts"] != now_iso]
     pt = {"ts": now_iso, "date": now_iso[:10], "equity": eq, "bench_equity": bench_eq}
+    if _positive_quote(bench_price):
+        pt["bench_price"] = bench_price
+    if _positive_quote(bench_qty):
+        pt["bench_qty"] = bench_qty
+    if isinstance(bench_div, (int, float)) and math.isfinite(bench_div) and bench_div >= 0:
+        pt["bench_div"] = bench_div
     if eq_krw is not None:
         pt["equity_krw"], pt["bench_equity_krw"] = eq_krw, bench_krw
     hist.append(pt)
@@ -582,6 +590,64 @@ def add_history(hist, now_iso, eq, bench_eq, eq_krw=None, bench_krw=None):
     for h in hist:
         last_of[h["date"]] = h["ts"]
     return [h for h in hist if date.fromisoformat(h["date"]).toordinal() > cut or last_of[h["date"]] == h["ts"]]
+
+
+def _positive_quote(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value > 0
+
+
+def record_position_history(existing, positions, prices, now_iso, seed=None):
+    """Persist actual paired evaluation quotes, independent of browser visits and account valuation completeness."""
+    existing = existing if isinstance(existing, dict) else {}
+    seed = seed if isinstance(seed, dict) else {}
+    now = datetime.fromisoformat(now_iso.replace("Z", "+00:00"))
+    if now.tzinfo is None:
+        raise ValueError("price history timestamp must include a timezone")
+    now = now.astimezone(timezone.utc)
+    targets = set(existing) | set(positions) | {BENCH}
+    out = {}
+    for ticker in sorted(targets):
+        by_time = {}
+        # Existing persisted records take precedence over recovery seeds at the same timestamp.
+        for rows in (seed.get(ticker, []), existing.get(ticker, [])):
+            if not isinstance(rows, list):
+                continue
+            for row in rows:
+                if not isinstance(row, dict) or not _positive_quote(row.get("price")) or not _positive_quote(row.get("bench_price")):
+                    continue
+                try:
+                    stamp = datetime.fromisoformat(row["ts"].replace("Z", "+00:00"))
+                    if stamp.tzinfo is None or stamp > now:
+                        continue
+                    stamp = stamp.astimezone(timezone.utc)
+                except (KeyError, TypeError, ValueError, AttributeError):
+                    continue
+                ts = stamp.strftime("%Y-%m-%dT%H:%MZ")
+                by_time[ts] = {"ts": ts, "price": row["price"], "bench_price": row["bench_price"]}
+        # Do not turn a held fallback price into a fresh quote or keep collecting sold positions.
+        if (ticker in positions or ticker == BENCH) and _positive_quote(prices.get(ticker)) and _positive_quote(prices.get(BENCH)):
+            by_time[now.strftime("%Y-%m-%dT%H:%MZ")] = {
+                "ts": now.strftime("%Y-%m-%dT%H:%MZ"), "price": prices[ticker], "bench_price": prices[BENCH]}
+        rows = sorted(by_time.values(), key=lambda row: row["ts"])
+        if rows:
+            last_of_day = {row["ts"][:10]: row["ts"] for row in rows}
+            cutoff = now.date().toordinal() - KEEP_INTRADAY_DAYS
+            first = rows[0]["ts"]   # The fixed comparison baseline must survive compaction.
+            out[ticker] = [row for row in rows if row["ts"] == first or
+                           date.fromisoformat(row["ts"][:10]).toordinal() > cutoff or
+                           last_of_day[row["ts"][:10]] == row["ts"]]
+    return out
+
+
+def load_position_history_seed(path):
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValueError) as ex:
+        print(f"[paper] price history recovery seed unavailable: {type(ex).__name__}")
+        return {}
+    return payload.get("position_history", {}) if isinstance(payload, dict) and payload.get("version") == 1 else {}
 
 
 def fx_krw(opener=None, now=None):
@@ -777,11 +843,16 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
                           etf=etf, max_new=MAX_NEW, notes=buffett_notes(notes, timing), park=True, buys_only=True)
     ledger.setdefault("report_queue", []).extend(ledger["trades"][n0:])
     now_iso = now.strftime("%Y-%m-%dT%H:%MZ")
+    ledger["position_history"] = record_position_history(
+        ledger.get("position_history", {}), ledger["positions"], prices, now_iso,
+        load_position_history_seed(lp.parent / "position_history_seed.json"))
     eqv, bv = equity(ledger, prices, fx), bench_value(ledger, prices)
     s = summary(ledger, prices, today, fx if ledger.get("start_krw") else None)
     k = (s["equity_krw"], s["bench_equity_krw"]) if "equity_krw" in s else (None, None)   # 그래프도 같은 총자산(원화+달러+주식) 기준
     if not missing:   # 불완전한 평가는 성과 기록, 알림, 고정 메시지에 남기지 않는다(가짜 낙폭 방지)
-        ledger["history"] = add_history(ledger.get("history", []), now_iso, eqv, bv, *k)
+        ledger["history"] = add_history(ledger.get("history", []), now_iso, eqv, bv, *k,
+                                        bench_price=prices.get(BENCH), bench_qty=bench_qty(ledger),
+                                        bench_div=ledger.get("bench_div", 0.0))
     s["history"] = ledger.get("history", [])
     s["updated"], s["fx_krw"], s["fx_ref_time"], s["account"] = now_iso, fx, fx_ref, label
     if missing:
@@ -957,3 +1028,4 @@ def main(data_dir, today=None):
         out.append(_run_account(base, label, lname, sname, mode, bpicks if b else picks, prices, timing, today, now, fx, fx_ref,
                                 site, b, open_today, etf, bnotes if b else snotes, divs))
     return out
+

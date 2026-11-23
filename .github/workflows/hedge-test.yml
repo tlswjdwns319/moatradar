@@ -52,5 +52,6 @@ jobs:
             echo "변경 없음"
           else
             git commit -m "data: hedge test"
-            for i in 1 2 3 4; do git pull --rebase -q origin main && git push && break; sleep $((i * 5)); done
+            bash .github/scripts/push-data.sh
           fi
+
