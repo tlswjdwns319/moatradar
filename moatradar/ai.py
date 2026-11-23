@@ -78,24 +78,31 @@ def comment(facts, opener=urllib.request.urlopen):
         return None
     if not facts:
         return None
-    body = json.dumps({"contents": [{"parts": [{"text": PROMPT.format(facts=facts)}]}]}).encode("utf-8")
+    body = json.dumps({"contents": [{"parts": [{"text": PROMPT.format(facts=facts)}]}],
+                       "generationConfig": {"maxOutputTokens": 512}}).encode("utf-8")
     for model in list(_order(key, opener)):
         req = urllib.request.Request(
             f"{BASE}/models/{model}:generateContent",
             data=body,
             headers={"Content-Type": "application/json", "x-goog-api-key": key},
         )
-        try:
-            with opener(req, timeout=60) as r:
-                data = json.loads(r.read().decode("utf-8"))
-            text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
-        except urllib.error.HTTPError as e:
-            _log(f"{model} HTTP {e.code}")
+        text = None
+        for attempt in (1, 2):  # 503이나 시간초과는 한 번만 더 시도
+            try:
+                with opener(req, timeout=40) as r:
+                    data = json.loads(r.read().decode("utf-8"))
+                text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                break
+            except urllib.error.HTTPError as e:
+                _log(f"{model} HTTP {e.code} (시도 {attempt})")
+                if e.code != 503 or attempt == 2:
+                    break
+            except Exception as e:
+                _log(f"{model} 실패 {type(e).__name__} (시도 {attempt})")
+                if attempt == 2:
+                    break
+        if text is None:
             _drop(model)  # 한도(429), 미지원(404) 등은 이번 실행 동안 다시 안 부른다
-            continue
-        except Exception as e:
-            _log(f"{model} 실패 {type(e).__name__}")
-            _drop(model)
             continue
         extra = _nums(text) - _nums(facts)
         if not text or extra:
