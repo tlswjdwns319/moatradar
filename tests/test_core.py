@@ -1660,3 +1660,23 @@ def test_screen_run_open_period_gives_fresh_picks_without_polluting_stats():
     periods = screen.run(["A", "B"], {"A": ann, "B": ann}, prices, rows(), open_out=cur)
     assert periods[-1]["date"] == "2017-07-01"   # 통계용 구간에는 안 들어간다
     assert len(cur) == 1 and cur[0]["date"] == "2017-10-01"   # 최신 분기 첫날 기준 후보는 따로 나간다
+
+
+def test_paper_intraday_recheck_buys_only_remaining_slots_and_skips_drop_count():
+    import moatradar.paper as P
+    picks = ["A1", "A2", "A3", "A4"]
+    prices = {"VOO": 100.0, **{t: 50.0 for t in picks}}
+    led = P.new_ledger("2026-11-24", prices, 1000.0)
+    allow = {"A1": (True, "ok"), "A2": (True, "ok"), "A3": (False, "대기"), "A4": (False, "대기")}
+    P.step(led, picks, prices, "2026-11-24", allow=allow, fx=1000.0, max_new=2)
+    assert P.new_today(led, "2026-11-24") == 2
+    n = len(led["trades"])
+    P.step(led, picks, prices, "2026-11-24", allow=allow, fx=1000.0, max_new=2, buys_only=True)
+    assert len(led["trades"]) == n   # 한도 소진이라 더 안 산다
+    led2 = P.new_ledger("2026-11-24", prices, 1000.0)
+    allow2 = {t: (False, "대기") for t in picks}
+    P.step(led2, picks, prices, "2026-11-24", allow=allow2, fx=1000.0, max_new=2)
+    assert P.new_today(led2, "2026-11-24") == 0
+    allow2["A3"] = (True, "ok")
+    P.step(led2, picks, prices, "2026-11-24", allow=allow2, fx=1000.0, max_new=2, buys_only=True)   # 장중에 조건이 맞아지면 산다
+    assert "A3" in led2["positions"] and led2["dropped"] == {}

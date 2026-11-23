@@ -319,15 +319,21 @@ def equity(ledger, prices, fx=None):
     return tot
 
 
-def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=None, etf=None, max_new=None, notes=None, park=False):
-    """하루치 판단. prices에 없는 종목은 건드리지 않는다(가격을 모르면 사지도 팔지도 않는다)."""
+def new_today(ledger, today):
+    """오늘 종목, ETF를 새로 산 건수. 파킹, 비상금, 분할 투입 거래는 세지 않는다."""
+    skip = ("현금 파킹", "비상금", "분할 투입")
+    return sum(1 for t in ledger["trades"] if t["date"] == today and t["side"] == "BUY" and not str(t.get("reason", "")).startswith(skip))
+
+
+def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=None, etf=None, max_new=None, notes=None, park=False, buys_only=False):
+    """하루치 판단. buys_only면 장중 재확인용: 매도 판정(탈락 일수)과 파킹은 건너뛰고 오늘 남은 신규 매수 자리만 본다. prices에 없는 종목은 건드리지 않는다(가격을 모르면 사지도 팔지도 않는다)."""
     picks = [t for t in picks if t in prices]
     krw_mode = ledger.get("cash_krw") is not None
     if krw_mode and not fx:
         return ledger   # 환율을 모르면 환전을 못 하니 매매 안 한다
     if fx:
         ledger["last_fx"] = fx
-    for t in list(ledger["positions"]):
+    for t in (list(ledger["positions"]) if not buys_only else []):
         if t not in prices:
             continue
         if ledger["positions"][t].get("kind") == "etf":
@@ -365,7 +371,7 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
     etf_given = etf is not None   # 파킹 규칙이 VOO 가격 판단을 쓸지(운영) 옛 동작으로 갈지(테스트) 가른다
     etf = dedupe_etf(etf or {}, set(ledger["positions"]))
     order = [t for t in picks if t not in etf] + [t for t in etf if t in prices]
-    n_new = 0
+    n_new = new_today(ledger, today)   # 오늘 이미 새로 산 건수(장중에 여러 번 확인해도 하루 한도는 그대로)
     for t in order:
         is_etf = t in etf
         if max_new is not None and n_new >= max_new:
@@ -448,6 +454,8 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
                                  "reason": f"{plan['done']}회차, {why}" + (f", {(notes or {}).get(t, note)}" if (notes or {}).get(t, note) else "")
                                  + (f", {etf[t][1]}" if is_etf and etf[t][0] and plan["done"] == 1 else ""), "strategy": strategy,
                                  **({"fx": fx, "krw": krw_cost} if fx else {})})
+    if buys_only:
+        return ledger
     if park == "cash":   # 타이밍 계좌: 시점이 안 맞으면 현금으로 기다린다. 이미 파킹한 VOO는 현금으로 돌려놓고 새로 파킹하지 않는다(종목 매수 자금은 위에서 파킹분부터 판다)
         park_sell(ledger, float("inf"), prices, today, fx, strategy, why="타이밍 계좌는 대기 중에 현금으로 둔다(사용자 지시): 파킹한 VOO를 현금으로 되돌림")
     elif park:
@@ -751,6 +759,15 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
             ledger = step(ledger, picks, prices, today, strategy="BUFFETT", allow=timing, note=BUFFETT_NOTE, fx=fx,
                           etf=etf, max_new=MAX_NEW, notes=buffett_notes(notes, timing), park=True)
         ledger["last_step"] = today
+    elif market_open_today and can_fx and not missing and TRADE_FROM_UTC <= now.hour < TRADE_TO_UTC and ledger.get("last_step") == today:
+        # 하루 한 번 정해진 판단 뒤에도 장중에는 계속 확인한다. 가격이 괜찮아져서 살 만해지면 오늘 남은 신규 자리만큼만 산다
+        if mode == "base":
+            ledger = step(ledger, picks, prices, today, fx=fx, max_new=MAX_NEW, notes=base_notes(notes, timing), etf=etf, park="voo", buys_only=True)
+        elif mode == "timing":
+            ledger = step(ledger, picks, prices, today, allow=timing, note=TIMING_NOTE, fx=fx, max_new=MAX_NEW, notes=timing_notes(notes, timing), etf=etf, park="cash", buys_only=True)
+        else:
+            ledger = step(ledger, picks, prices, today, strategy="BUFFETT", allow=timing, note=BUFFETT_NOTE, fx=fx,
+                          etf=etf, max_new=MAX_NEW, notes=buffett_notes(notes, timing), park=True, buys_only=True)
     ledger.setdefault("report_queue", []).extend(ledger["trades"][n0:])
     now_iso = now.strftime("%Y-%m-%dT%H:%MZ")
     eqv, bv = equity(ledger, prices, fx), bench_value(ledger, prices)
