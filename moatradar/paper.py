@@ -30,6 +30,7 @@ ETFS = ("VOO", "QQQ", "QQQM", "SCHD", "VTI", "SCHG", "VUG", "VIG", "BRK-B")   # 
 ETF_DIP = 0.10        # ETF는 최근 1년 고점보다 10% 이상 싸졌을 때만 첫 매수(미리 정한 규칙, 검증 안 됨)
 ETF_BARS = 252
 HEDGES = ("GLD",)   # 방어자산(금만, 은은 사용자 지시로 뺌). 배당이 없어서 가격만으로 평가가 맞는 것만 넣는다. 배당/이자가 나오는 채권, 현금성은 배당 장부 반영 뒤에 넣는다
+PARK_CASH = "SGOV"      # 버핏 계좌는 VOO 가격이 싸 보이지 않으면 놀리는 현금을 단기 국채 ETF에 둔다(사용자 지시, 과거 시험 전, EXPERIMENTAL)
 PARK_RESERVE = 0.02     # 파킹할 때 현금으로 남겨둘 비율(총자산 대비). 미리 정한 값, 검증 안 됨
 PARK_MIN = 0.01         # 파킹/회수 한 번의 최소 규모(총자산 대비). 푼돈 매매로 비용을 내지 않으려는 문턱
 HEDGE_OVERRIDE = ("GLD",)   # 과거 시험(hedgetest)을 통과하지 못해도 사용자가 허용한 자산. 사유에 시험 탈락을 그대로 적는다
@@ -175,37 +176,37 @@ def _pay(ledger, spend, fx, krw_mode):
     return b + (spend - u) * fx
 
 
-def park_buy(ledger, prices, today, fx, strategy, eq):
-    """안 쓰는 현금(총자산의 PARK_RESERVE 초과분)을 VOO에 둔다. 가격이나 환율을 모르면 안 한다."""
+def park_buy(ledger, prices, today, fx, strategy, eq, tk=BENCH, why=None):
+    """안 쓰는 현금(총자산의 PARK_RESERVE 초과분)을 tk(기본 VOO)에 둔다. 가격이나 환율을 모르면 안 한다."""
     krw_mode = ledger.get("cash_krw") is not None
-    if BENCH not in prices or (krw_mode and not fx):
+    if tk not in prices or (krw_mode and not fx):
         return
     spend = cash_usd(ledger, fx) - eq * PARK_RESERVE
     if spend < max(1.0, eq * PARK_MIN):
         return
-    px = prices[BENCH] * (1 + COST)
+    px = prices[tk] * (1 + COST)
     qty = spend / px
     krw_cost = _pay(ledger, spend, fx, krw_mode)
-    pos = ledger["positions"].setdefault(BENCH, {"qty": 0.0, "avg_cost": 0.0, "opened": today})
+    pos = ledger["positions"].setdefault(tk, {"qty": 0.0, "avg_cost": 0.0, "opened": today})
     pos["kind"] = "etf"
     pos["avg_cost"] = (pos["qty"] * pos["avg_cost"] + qty * px) / (pos["qty"] + qty)
     pos["qty"] += qty
     pos["park_qty"] = pos.get("park_qty", 0.0) + qty
     if fx:
         pos["cost_krw"] = pos.get("cost_krw", 0.0) + krw_cost
-    ledger["trades"].append({"date": today, "ticker": BENCH, "side": "BUY", "qty": qty, "price": px,
-                             "reason": f"현금 파킹: 쓰지 않는 현금을 {BENCH}에 둠 (현금은 총자산의 {PARK_RESERVE * 100:.0f}%만 남김)",
+    ledger["trades"].append({"date": today, "ticker": tk, "side": "BUY", "qty": qty, "price": px,
+                             "reason": why or f"현금 파킹: 쓰지 않는 현금을 {tk}에 둠 (현금은 총자산의 {PARK_RESERVE * 100:.0f}%만 남김)",
                              "strategy": strategy, **({"fx": fx, "krw": krw_cost} if fx else {})})
 
 
-def park_sell(ledger, need, prices, today, fx, strategy):
+def park_sell(ledger, need, prices, today, fx, strategy, tk=BENCH, why=None):
     """종목 매수에 달러가 모자라면 파킹한 VOO(park_qty)만큼만 판다. 원가와 원화 기준은 판 비율만큼 덜어낸다."""
-    pos = ledger["positions"].get(BENCH)
-    if not pos or BENCH not in prices or need <= 0:
+    pos = ledger["positions"].get(tk)
+    if not pos or tk not in prices or need <= 0:
         return
     if ledger.get("cash_krw") is not None and not fx:
         return
-    px = prices[BENCH] * (1 - COST)
+    px = prices[tk] * (1 - COST)
     qty = min(pos.get("park_qty", 0.0), pos["qty"], need / px)
     if qty * px < 1:
         return
@@ -222,11 +223,11 @@ def park_sell(ledger, need, prices, today, fx, strategy):
         ledger["cash_basis_krw"] = ledger.get("cash_basis_krw", 0.0) + (ck * proceeds / (qty * pos["avg_cost"]) if ck is not None else proceeds * fx)
     pos["qty"] -= qty
     pos["park_qty"] = max(pos.get("park_qty", 0.0) - qty, 0.0)
-    ledger["trades"].append({"date": today, "ticker": BENCH, "side": "SELL", "qty": qty, "price": px,
-                             "reason": f"종목 매수 자금 마련: 파킹한 {BENCH} 일부 매도", "strategy": strategy,
+    ledger["trades"].append({"date": today, "ticker": tk, "side": "SELL", "qty": qty, "price": px,
+                             "reason": why or f"종목 매수 자금 마련: 파킹한 {tk} 일부 매도", "strategy": strategy,
                              "pnl_usd": pnl, "pnl_pct": px / pos["avg_cost"] - 1, **krw})
     if pos["qty"] < 1e-9:
-        ledger["positions"].pop(BENCH, None)
+        ledger["positions"].pop(tk, None)
 
 
 def new_ledger(today, prices, fx=None):
@@ -326,6 +327,7 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
     eq = equity(ledger, prices, fx)
     target = eq / N_MAX
     waiting = ledger.setdefault("waiting", {})
+    etf_given = etf is not None   # 파킹 규칙이 VOO 가격 판단을 쓸지(운영) 옛 동작으로 갈지(테스트) 가른다
     etf = etf or {}
     order = [t for t in picks if t not in etf] + [t for t in etf if t in prices]
     n_new = 0
@@ -365,8 +367,10 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
             else:
                 continue
             spend = min(max(target * FIRST_FRAC, remaining * ADD_FRAC), remaining)
-        if park and t != BENCH and spend > cash_usd(ledger, fx):
-            park_sell(ledger, spend - cash_usd(ledger, fx), prices, today, fx, strategy)   # 파킹한 VOO를 팔아 자금 마련
+        if park and spend > cash_usd(ledger, fx):
+            park_sell(ledger, spend - cash_usd(ledger, fx), prices, today, fx, strategy, tk=PARK_CASH)   # 단기 국채 파킹분부터 팔아 자금 마련
+            if t != BENCH and spend > cash_usd(ledger, fx):
+                park_sell(ledger, spend - cash_usd(ledger, fx), prices, today, fx, strategy)   # 모자라면 파킹한 VOO
         spend = min(spend, cash_usd(ledger, fx))
         if t in HEDGES:   # 방어자산은 합계 한도(원가 기준)를 넘기지 않는다
             used = sum(q["qty"] * q["avg_cost"] for k, q in ledger["positions"].items() if k in HEDGES)
@@ -407,7 +411,15 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
                                  + (f", {etf[t][1]}" if is_etf and etf[t][0] and plan["done"] == 1 else ""), "strategy": strategy,
                                  **({"fx": fx, "krw": krw_cost} if fx else {})})
     if park:
-        park_buy(ledger, prices, today, fx, strategy, equity(ledger, prices, fx))
+        voo = etf.get(BENCH) if etf_given else (True, "")
+        if voo is not None and voo[0]:
+            # VOO 가격이 싸 보이면(눌림 규칙 통과) 단기 국채 파킹분을 VOO로 옮기고 남는 현금도 VOO에 둔다
+            park_sell(ledger, float("inf"), prices, today, fx, strategy, tk=PARK_CASH, why=f"VOO 가격이 싸 보여 {PARK_CASH} 파킹분을 VOO로 옮김 ({voo[1]})")
+            park_buy(ledger, prices, today, fx, strategy, equity(ledger, prices, fx), why=f"현금 파킹: {voo[1]}, 쓰지 않는 현금을 {BENCH}에 둠")
+        else:
+            # 가격이 싸 보이지 않으면 VOO를 새로 안 담고, 놀리는 현금은 단기 국채 ETF에 둔다(버핏식). 시세를 모르면 현금 그대로
+            park_buy(ledger, prices, today, fx, strategy, equity(ledger, prices, fx), tk=PARK_CASH,
+                     why=f"현금 파킹: VOO가 아직 안 싸서(눌림 아님) 쓰지 않는 현금을 단기 국채 ETF {PARK_CASH}에 둠, 사용자 지시, 과거 시험 전")
     return ledger
 
 
@@ -575,7 +587,7 @@ def load_or_new(lp, prices, today, fx=None):
 
 
 # 한글 표기는 확실한 것만. 없으면 티커 그대로 쓴다(없는 이름을 지어내지 않는다).
-TICKER_KO = {"VOO": "뱅가드 S&P500 ETF", "QQQ": "나스닥100 ETF", "QQQM": "나스닥100 ETF(저렴한 판)", "VTI": "미국 전체시장 ETF", "SCHG": "미국 대형 성장 ETF", "VUG": "미국 대형 성장 ETF(뱅가드)", "VIG": "배당성장 ETF(뱅가드)", "SCHD": "배당성장 ETF", "BRK-B": "버크셔 해서웨이", "GLD": "금 ETF", "SLV": "은 ETF",
+TICKER_KO = {"VOO": "뱅가드 S&P500 ETF", "QQQ": "나스닥100 ETF", "QQQM": "나스닥100 ETF(저렴한 판)", "VTI": "미국 전체시장 ETF", "SCHG": "미국 대형 성장 ETF", "VUG": "미국 대형 성장 ETF(뱅가드)", "VIG": "배당성장 ETF(뱅가드)", "SCHD": "배당성장 ETF", "BRK-B": "버크셔 해서웨이", "GLD": "금 ETF", "SGOV": "단기 국채 ETF", "SLV": "은 ETF",
              "NVDA": "엔비디아", "GOOG": "알파벳", "GOOGL": "알파벳", "AAPL": "애플", "ADBE": "어도비", "HUM": "휴매나", "CTAS": "신타스",
              "TSCO": "트랙터 서플라이", "PYPL": "페이팔", "LDOS": "레이도스", "MSFT": "마이크로소프트", "AMZN": "아마존", "META": "메타", "KO": "코카콜라"}
 
@@ -792,7 +804,7 @@ def main(data_dir, today=None):
         if lp.exists():
             held |= set(json.loads(lp.read_text(encoding="utf-8")).get("positions", {}).keys())
     prices, closes, bench_date, divs = {}, {}, None, {}
-    for t in set(picks) | set(bpicks) | set(ETFS) | set(HEDGES) | held | {BENCH}:
+    for t in set(picks) | set(bpicks) | set(ETFS) | set(HEDGES) | held | {BENCH, PARK_CASH}:
         try:
             rows, _, dv = screen.fetch_full(t)
             divs[t] = dv
