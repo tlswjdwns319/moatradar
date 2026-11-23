@@ -34,6 +34,7 @@ ETF_BARS = 252
 HEDGES = ("GLD",)   # 방어자산(금만, 은은 사용자 지시로 뺌). 배당이 없어서 가격만으로 평가가 맞는 것만 넣는다. 배당/이자가 나오는 채권, 현금성은 배당 장부 반영 뒤에 넣는다
 PARK_CASH = "SGOV"      # 버핏 계좌의 비상금(단기 국채 ETF). 사용자 지시, 과거 시험 전, EXPERIMENTAL
 DRY_POWDER = 0.10       # 비상금은 총자산의 10%까지만(내가 정한 임시 값, 시험으로 정한 숫자 아님). 눌림 대기만 하면 38%는 못 사서 VOO에 졌다(buy_test)
+PARK_VOO = False       # True면 쉬는 현금을 VOO에 매일 분할 파킹. 기본은 끔: 이유 없이 매일 VOO만 사면 엔진이 아니라 VOO 적립 기계가 된다(사용자 지적). VOO는 ETF 눌림 규칙으로만 산다
 PARK_DAILY = 0.05       # VOO 파킹은 하루에 총자산의 5%씩만 늘린다(천만원을 하루에 다 넣지 않는다, 사용자 지시, 과거 시험 전, 내가 정한 임시 값)
 PARK_RESERVE = 0.02     # 파킹할 때 현금으로 남겨둘 비율(총자산 대비). 미리 정한 값, 검증 안 됨
 PARK_MIN = 0.01         # 파킹/회수 한 번의 최소 규모(총자산 대비). 푼돈 매매로 비용을 내지 않으려는 문턱
@@ -456,15 +457,15 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
                                  **({"fx": fx, "krw": krw_cost} if fx else {})})
     if buys_only:
         return ledger
-    if park == "cash":   # 타이밍 계좌: 시점이 안 맞으면 현금으로 기다린다. 이미 파킹한 VOO는 현금으로 돌려놓고 새로 파킹하지 않는다(종목 매수 자금은 위에서 파킹분부터 판다)
-        park_sell(ledger, float("inf"), prices, today, fx, strategy, why="타이밍 계좌는 대기 중에 현금으로 둔다(사용자 지시): 파킹한 VOO를 현금으로 되돌림")
-    elif park:
+    if park is True and PARK_CASH in prices:   # 비상금(단기 국채 ETF)은 버핏 계좌만(park=True). 총자산의 DRY_POWDER까지
         eq = equity(ledger, prices, fx)
         held = ledger["positions"].get(PARK_CASH)
         have = held["qty"] * prices.get(PARK_CASH, 0.0) if held else 0.0
-        if park is True and PARK_CASH in prices:   # 비상금(단기 국채 ETF)은 버핏 계좌만(park=True). 총자산의 DRY_POWDER까지 먼저 채우고
-            park_buy(ledger, prices, today, fx, strategy, eq, tk=PARK_CASH, cap=eq * DRY_POWDER - have,
-                     why=f"비상금: 싸 보이는 종목이 나왔을 때 쓸 실탄을 단기 국채 ETF {PARK_CASH}에 둠 (총자산의 {DRY_POWDER * 100:.0f}%까지, 사용자 지시, 과거 시험 전)")
+        park_buy(ledger, prices, today, fx, strategy, eq, tk=PARK_CASH, cap=eq * DRY_POWDER - have,
+                 why=f"비상금: 싸 보이는 종목이 나왔을 때 쓸 실탄을 단기 국채 ETF {PARK_CASH}에 둠 (총자산의 {DRY_POWDER * 100:.0f}%까지, 사용자 지시, 과거 시험 전)")
+    if park == "cash" or (park and not PARK_VOO):   # 쉬는 현금은 현금으로 둔다. 이미 파킹한 VOO는 현금으로 돌려놓고 새로 파킹하지 않는다(VOO는 눌림 규칙으로만 산다)
+        park_sell(ledger, float("inf"), prices, today, fx, strategy, why="이유 없는 VOO 적립은 안 한다(사용자 지시): 파킹한 VOO를 현금으로 되돌림")
+    elif park:
         ledger["park_days"] = ledger.get("park_days", 0) + 1   # 매매 단계를 돈 날 수(하루 한 번)
         eq = equity(ledger, prices, fx)
         cap_val = min(1.0, PARK_DAILY * ledger["park_days"]) * eq   # 오늘까지 VOO 파킹 한도
