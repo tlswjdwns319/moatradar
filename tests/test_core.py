@@ -555,3 +555,33 @@ def test_backtest_drawdown_uses_only_past_prices():
     s2 = [(dt, p) for dt, p in s]
     s2[-1] = (s2[-1][0], 1.0)  # 맨 끝 급락은 진입일 이후라서 영향 없어야 함
     assert drawdown_252(s2, "2026-06-01T21:00:00Z") == d
+
+
+# ---------- 재무 지표(SYNTHETIC 데이터) ----------
+
+def test_fundamentals_point_in_time_and_missing_stays_none():
+    from moatradar.fundamentals import features, pick
+    row = lambda end, filed, val: {"end": end, "filed": filed, "val": val}
+    annual = {
+        "op": [row("2023-12-31", "2024-02-20", 100.0), row("2024-12-31", "2025-02-20", 500.0)],
+        "equity": [row("2023-12-31", "2024-02-20", 400.0), row("2024-12-31", "2025-02-20", 900.0)],
+        "debt": [row("2023-12-31", "2024-02-20", 200.0), row("2024-12-31", "2025-02-20", 100.0)],
+        "cash": [row("2023-12-31", "2024-02-20", 100.0), row("2024-12-31", "2025-02-20", 50.0)],
+        "cfo": [row("2023-12-31", "2024-02-20", 150.0)],
+    }
+    # 2024-06 시점에는 2024년 결산(2025-02 공시)을 아직 못 본다
+    f = features(annual, "2024-06-10T21:00:00Z")
+    assert abs(f["roic"] - 100 * 0.79 / (400 + 200 - 100)) < 1e-12 and abs(f["de"] - 0.5) < 1e-12
+    assert f["fcf"] is None  # 설비투자 값이 없으면 추정하지 않음
+    f2 = features(annual, "2025-06-10T21:00:00Z")
+    assert abs(f2["roic"] - 500 * 0.79 / (900 + 100 - 50)) < 1e-12
+    assert pick(annual["op"], "2024-02-20") is None  # 공시 당일은 못 본다(엄격히 이전만)
+
+
+def test_fundamentals_extract_annual_filters_form_and_period():
+    from moatradar.fundamentals import extract_annual
+    j = {"facts": {"us-gaap": {"OperatingIncomeLoss": {"units": {"USD": [
+        {"end": "2024-12-31", "filed": "2025-02-20", "val": 5, "form": "10-K", "fp": "FY"},
+        {"end": "2024-09-30", "filed": "2024-11-01", "val": 3, "form": "10-Q", "fp": "Q3"}]}}}}}
+    out = extract_annual(j)
+    assert len(out["op"]) == 1 and out["op"][0]["val"] == 5
