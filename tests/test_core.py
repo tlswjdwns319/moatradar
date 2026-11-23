@@ -1636,3 +1636,12 @@ def test_paper_max_hold_blocks_new_names_over_cap(monkeypatch):
     P.step(led, picks, prices, "2026-11-24", fx=1000.0)
     held = [k for k in led["positions"] if k in picks]
     assert len(held) == 2 and "대기" in led["waiting"]["A3"]
+
+
+def test_paper_roic_trusted_rejects_inflated_or_unknown():
+    import moatradar.paper as P
+    assert P.roic_trusted({"roic": 0.55, "de": 0.5})
+    assert not P.roic_trusted({"roic": 12.9, "de": None})   # 부채비율 못 구함 + 비정상적으로 큼
+    assert not P.roic_trusted({"roic": 0.4, "de": None})
+    assert not P.roic_trusted({"roic": 1.04, "de": 1.6})
+    assert not P.roic_trusted(None)

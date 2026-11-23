@@ -17,6 +17,7 @@ DIP = 0.05            # 평단보다 5% 이상 내리면 추가매수 후보(눌
 RISE = 0.05           # 평단보다 5% 이상 오르면 추가매수 후보(상승 확인)
 ADD_FRAC = 0.5        # 추가매수는 남은 목표의 절반, 단 최소 첫 매수 크기
 STOP_ADD_DD = 0.20    # 평단보다 20% 넘게 빠지면 더 안 산다(물타기 중단)
+ROIC_CAP = 1.0         # ROIC가 100%를 넘으면 투하자본이 너무 작아 숫자가 부풀려진 것으로 보고 믿지 않는다(내가 정한 상식선, 백테스트 전)
 MAX_HOLD = 25          # 개별 종목 보유 수 상한(계좌가 지저분해지지 않게). ETF, 파킹은 제외
 MAX_BUYS = 6          # 한 종목 최대 매수 횟수(안전장치)
 DROP_SELL = 60        # 선정에서 빠진 채로 이만큼(거래일, 약 한 분기) 이어지면 매도. 장기 보유가 기본이라 일시 탈락으로는 안 판다
@@ -815,6 +816,13 @@ def base_notes(notes, timing=None):
     return {t: f"{n} / 기본 계좌는 시점 판단 없이 선정되면 바로 담는 비교 기준" + (f" (참고, 매수엔 안 씀: {t0[t][1]})" if t in t0 else "") for t, n in (notes or {}).items()}
 
 
+def roic_trusted(d):
+    """ROIC를 믿을 수 있는지. 수치가 없거나, 부채비율을 못 구하는 종목(자본이 0 이하일 수 있음)이거나, ROIC가 ROIC_CAP을 넘으면 믿지 않는다."""
+    if not d or d.get("roic") is None or d.get("de") is None:
+        return False
+    return d["roic"] <= ROIC_CAP
+
+
 def s2_notes(last, name):
     """기본/타이밍 계좌의 매수 이유. detail이 있으면 선정 규칙 이름에 실제 수치를 붙인다. 없으면 빈 dict(예전 파일과 호환)."""
     det = last["rules"][name].get("detail", {})
@@ -858,6 +866,11 @@ def main(data_dir, today=None):
     name = next(n for n in last["rules"] if n.startswith("S2"))
     picks = last["rules"][name]["picks"]
     bpicks, bnotes = buffett_picks(last)
+    sdet = last["rules"][name].get("detail", {})
+    ok_picks = [t for t in picks if roic_trusted(sdet.get(t))]
+    if len(ok_picks) < len(picks):
+        print(f"[paper] S2 후보 중 ROIC 신뢰 불가로 제외: {[t for t in picks if t not in ok_picks]}")
+    picks = ok_picks
     snotes = s2_notes(last, name)
     held = set()
     for _, lname, _, _ in ACCOUNTS:
