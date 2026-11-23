@@ -563,6 +563,16 @@ def load_or_new(lp, prices, today, fx=None):
     return new_ledger(today, prices, fx)
 
 
+# 한글 표기는 확실한 것만. 없으면 티커 그대로 쓴다(없는 이름을 지어내지 않는다).
+TICKER_KO = {"VOO": "뱅가드 S&P500 ETF", "QQQ": "나스닥100 ETF", "SCHD": "배당성장 ETF", "BRK-B": "버크셔 해서웨이", "GLD": "금 ETF", "SLV": "은 ETF",
+             "NVDA": "엔비디아", "GOOG": "알파벳", "GOOGL": "알파벳", "AAPL": "애플", "ADBE": "어도비", "HUM": "휴매나", "CTAS": "신타스",
+             "TSCO": "트랙터 서플라이", "PYPL": "페이팔", "LDOS": "레이도스", "MSFT": "마이크로소프트", "AMZN": "아마존", "META": "메타", "KO": "코카콜라"}
+
+
+def tlabel(t):
+    return f"{TICKER_KO[t]}({t})" if t in TICKER_KO else t
+
+
 def _bar(pct, up="\U0001F7E5", down="\U0001F7E6", width=10):
     """게이지 막대. 변화율 절대값 100퍼센트에서 가득 참(notify.bar와 같은 모양, 색만 한국식)."""
     n = min(width, int(round(abs(pct) * width)))
@@ -601,18 +611,21 @@ def morning_text(label, today, s, queue, extras, comment=None):
         tgt = (s["equity"] / N_MAX) if s.get("equity") else None
         for i, t in enumerate(queue):
             amt = t["qty"] * t["price"]
-            won = f" (약 {t['krw']:,.0f}원, 환율 {t['fx']:,.2f})" if t.get("krw") else ""
+            kline = (f"원화 약 {t['krw']:,.0f}원 (거래일 환율 {t['fx']:,.2f})" if t.get("krw") else "원화 기록 없음(거래 때 환율이 없었다)")
+            lines.append("-" * 22)
             if t["side"] == "BUY":
-                lines.append("-" * 22)
-                lines.append(f"매수 {t['ticker']} {t['qty']:.4f}주 @ ${t['price']:,.2f} = ${amt:,.2f}{won}")
+                lines.append(f"매수 {tlabel(t['ticker'])} {t['qty']:.4f}주 @ ${t['price']:,.2f}")
+                lines.append(f"금액 ${amt:,.2f}")
+                lines.append(kline)
                 if tgt:
                     lines.append(f"목표 채움 {_bar(amt / tgt, '\U0001F7E8', '\U0001F7E8')} {amt / tgt * 100:.0f}%")
                 lines.append(f"  왜: {t['reason']}")
             else:
-                pk = f", 원화 손익 {t['pnl_krw']:+,.0f}원" if t.get("pnl_krw") is not None else ""
                 pp = t.get("pnl_pct", 0)
-                lines.append("-" * 22)
-                lines.append(f"매도 {t['ticker']} {t['qty']:.4f}주 @ ${t['price']:,.2f} = ${amt:,.2f}{won}, 손익 ${t.get('pnl_usd', 0):+,.2f} ({pp * 100:+.1f}%){pk}")
+                lines.append(f"매도 {tlabel(t['ticker'])} {t['qty']:.4f}주 @ ${t['price']:,.2f}")
+                lines.append(f"금액 ${amt:,.2f}")
+                lines.append(kline)
+                lines.append(f"손익 ${t.get('pnl_usd', 0):+,.2f} ({pp * 100:+.1f}%)" + (f", {t['pnl_krw']:+,.0f}원" if t.get("pnl_krw") is not None else ""))
                 lines.append(f"손익 {_bar(pp * 2, '\U0001F7E5', '\U0001F7E6')} (가득 차면 50%)")
                 lines.append(f"  왜: {t['reason']}\n  예수금으로 들어온 돈 ${amt:,.2f}")
             if comment and i < 3:   # AI 한 줄은 앞 3건까지만(호출 수 제한)
