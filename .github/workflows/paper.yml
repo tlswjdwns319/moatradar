@@ -2,7 +2,8 @@ name: moatradar-paper
 
 on:
   schedule:
-    - cron: "30 21 * * 1-5"   # 평일 21:30 UTC = 06:30 KST. 미국 장 마감 후 종가 기준
+    - cron: "30 21 * * 1-5"   # 평일 21:30 UTC = 06:30 KST. 미국 장 마감 후 종가 기준, 이때만 매매 판단
+    - cron: "*/30 13-20 * * 1-5"   # 미국 장중 30분마다 시세만 반영(그래프, 고정 메시지 갱신)
   workflow_dispatch: {}
 
 permissions:
@@ -30,6 +31,7 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
           MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          MOATRADAR_SITE_URL: ${{ secrets.MOATRADAR_SITE_URL }}
         run: python -m moatradar paper
       - name: Commit paper ledger
         run: |
