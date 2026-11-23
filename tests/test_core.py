@@ -1505,3 +1505,27 @@ def test_evaluate_uses_last_record_per_day_and_counts_turnover_and_mdd():
     h.insert(0, dict(h[0], equity=1.0, bench_equity=1.0))   # 같은 날짜의 더 이른 기록은 무시되고 마지막 기록만 쓴다
     r = E.evaluate(h, [{"qty": 2, "price": 50.0}])
     assert r["days"] == 2 and r["mdd"] < 0 and r["trades"] == 1 and r["turnover"] > 0
+
+
+def test_paper_buffett_parks_in_tbill_etf_when_voo_not_cheap_and_moves_to_voo_when_cheap():
+    P, fx, prices, led = _cost_probe()
+    prices = dict(prices, SGOV=100.0)
+    wait = {"VOO": (False, "대기: 1년 고점 대비 -2.0% (아직 안 쌈, 기준 -10%)")}
+    a = P.step(led, [], prices, "2026-11-23", "buffett", None, "", fx, etf=wait, park=True)
+    assert "VOO" not in a["positions"] and a["positions"]["SGOV"]["park_qty"] > 0 and a["positions"]["SGOV"]["kind"] == "etf"
+    assert "VOO가 아직 안 싸서" in a["trades"][0]["reason"] and "사용자 지시" in a["trades"][0]["reason"]
+    cheap = {"VOO": (True, "ETF 눌림 (1년 고점 대비 -11.0%)")}
+    b = P.step(a, [], prices, "2026-11-24", "buffett", None, "", fx, etf=cheap, park=True)
+    assert "SGOV" not in b["positions"] and b["positions"]["VOO"]["park_qty"] > 0   # 가격이 싸지면 단기 국채 파킹분이 VOO로 옮겨간다
+    assert any("VOO로 옮김" in t["reason"] for t in b["trades"] if t["side"] == "SELL")
+
+
+def test_paper_buffett_keeps_cash_when_tbill_price_unknown_and_sells_tbill_first_for_stock():
+    P, fx, prices, led = _cost_probe()
+    wait = {"VOO": (False, "대기")}
+    assert P.step(led, [], prices, "2026-11-23", "buffett", None, "", fx, etf=wait, park=True)["positions"] == {}   # 단기 국채 시세가 없으면 현금 그대로
+    prices = dict(prices, SGOV=100.0, BBB=50.0, CCC=20.0)
+    led = P.step(led, [], prices, "2026-11-23", "buffett", None, "", fx, etf=wait, park=True)
+    sg0 = led["positions"]["SGOV"]["qty"]
+    led = P.step(led, ["AAA", "BBB", "CCC"], prices, "2026-11-24", "buffett", None, "", fx, etf=wait, park=True)
+    assert led["positions"]["SGOV"]["qty"] < sg0 and "VOO" not in led["positions"]   # 종목 매수 자금은 단기 국채 파킹분부터 판다
