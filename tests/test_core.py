@@ -1470,3 +1470,38 @@ def test_buytest_dip_rule_can_win_when_prices_fall_after_start():
     res = B.simulate(_syn_rows(pat * 8))
     assert res["samples"] >= B.MIN_SAMPLES and 0.0 <= res["dip_win_rate"] <= 1.0
     assert res["passed"] == (res["median_dip_rule"] > res["median_buy_now"] and res["dip_win_rate"] > 0.5)
+
+
+def _hist(eq_daily, bn_daily, start_ord=738000):
+    from datetime import date
+    out, e, b = [], 100.0, 100.0
+    for i, (x, y) in enumerate(zip(eq_daily, bn_daily)):
+        e *= 1 + x
+        b *= 1 + y
+        out.append({"date": date.fromordinal(start_ord + i).isoformat(), "equity": e, "bench_equity": b})
+    return out
+
+
+def test_evaluate_holds_verdict_when_period_is_short_even_if_ahead():
+    from moatradar import evaluate as E
+    r = E.evaluate(_hist([0.002] * 30, [0.001] * 30))
+    assert r["verdict"] == "판정 보류" and "기간 부족" in r["reason"] and r["excess"] > 0
+    assert E.evaluate([])["verdict"] == "판정 보류"
+
+
+def test_evaluate_requires_steady_excess_for_evidence_and_rejects_noise():
+    from moatradar import evaluate as E
+    steady = E.evaluate(_hist([0.0011, 0.0013] * 100, [0.001] * 200))   # 매일 조금씩 꾸준히 앞선다(SYNTHETIC)
+    assert steady["days"] == 199 and steady["verdict"].startswith("VOO 초과 증거 있음")
+    noisy = E.evaluate(_hist([0.03, -0.03] * 100, [0.0] * 200))   # 평균 0에 흔들림만 큼
+    assert noisy["verdict"] == "증거 없음"
+    behind = E.evaluate(_hist([0.0005] * 200, [0.001] * 200))
+    assert behind["verdict"] == "증거 없음" and behind["excess"] < 0
+
+
+def test_evaluate_uses_last_record_per_day_and_counts_turnover_and_mdd():
+    from moatradar import evaluate as E
+    h = _hist([0.01, -0.05, 0.02], [0.0, 0.0, 0.0])
+    h.insert(0, dict(h[0], equity=1.0, bench_equity=1.0))   # 같은 날짜의 더 이른 기록은 무시되고 마지막 기록만 쓴다
+    r = E.evaluate(h, [{"qty": 2, "price": 50.0}])
+    assert r["days"] == 2 and r["mdd"] < 0 and r["trades"] == 1 and r["turnover"] > 0
