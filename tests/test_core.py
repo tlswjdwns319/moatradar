@@ -765,3 +765,30 @@ def test_paper_alerts_trades_and_milestones_once():
     a2 = paper.alert_texts(L, [], s2)
     assert sum("체급" in x for x in a2) == 1 and sum("30일" in x for x in a2) == 1
     assert paper.alert_texts(L, [], s2) == []   # 같은 구간은 다시 안 울림
+
+
+def test_paper_history_prunes_old_intraday_and_keeps_last_per_day():
+    from moatradar import paper
+    h = []
+    for ts in ["2026-11-01T14:00Z", "2026-11-01T20:00Z", "2026-11-20T14:00Z", "2026-11-20T20:00Z"]:
+        h = paper.add_history(h, ts, 100.0, 100.0)
+    h = paper.add_history(h, "2026-11-23T15:00Z", 101.0, 100.0)
+    days = [x["ts"] for x in h]
+    assert "2026-11-01T14:00Z" not in days and "2026-11-01T20:00Z" in days   # 오래된 날은 마지막 점만
+    assert "2026-11-20T14:00Z" in days and "2026-11-23T15:00Z" in days       # 최근은 장중 점 유지
+
+
+def test_paper_fx_and_pin_text_no_invention():
+    import io, json
+    from moatradar import paper
+
+    class R(io.BytesIO):
+        def __enter__(self): return self
+        def __exit__(self, *a): pass
+    ok = lambda req, timeout=0: R(json.dumps({"chart": {"result": [{"meta": {"regularMarketPrice": 1400.5}}]}}).encode())
+    bad = lambda req, timeout=0: (_ for _ in ()).throw(OSError("x"))
+    assert paper.fx_krw(ok) == 1400.5 and paper.fx_krw(bad) is None
+    s = {"equity": 100000.0, "pnl_usd": 10.0, "return_pct": 0.0001, "bench_return_pct": 0.0, "positions": [1], "date": "d", "fx_krw": None}
+    assert "원화" not in paper.pin_text(s)          # 환율 없으면 원화 문구 자체를 안 쓴다
+    s["fx_krw"] = 1400.5
+    assert "원화" in paper.pin_text(s)
