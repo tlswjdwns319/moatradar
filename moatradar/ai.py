@@ -6,6 +6,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -87,26 +88,31 @@ def comment(facts, opener=urllib.request.urlopen):
             headers={"Content-Type": "application/json", "x-goog-api-key": key},
         )
         text = None
-        for attempt in (1, 2):  # 503이나 시간초과는 한 번만 더 시도
+        for attempt in (1, 2, 3):  # 503, 시간초과, 한도(flash만), 숫자 위반은 몇 번 더 시도
             try:
                 with opener(req, timeout=40) as r:
                     data = json.loads(r.read().decode("utf-8"))
-                text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
-                break
+                cand = data["candidates"][0]["content"]["parts"][0]["text"].strip()
             except urllib.error.HTTPError as e:
                 _log(f"{model} HTTP {e.code} (시도 {attempt})")
-                if e.code != 503 or attempt == 2:
+                retry = e.code == 503 or (e.code == 429 and "flash" in model)
+                if not retry or attempt == 3:
                     break
+                time.sleep(20 if e.code == 429 else 3)
+                continue
             except Exception as e:
                 _log(f"{model} 실패 {type(e).__name__} (시도 {attempt})")
-                if attempt == 2:
+                if attempt == 3:
                     break
+                continue
+            extra = _nums(cand) - _nums(facts)
+            if not cand or extra:
+                _log(f"{model} 답 버림(입력에 없는 숫자 {sorted(extra)}) (시도 {attempt})")
+                continue
+            text = cand
+            break
         if text is None:
-            _drop(model)  # 한도(429), 미지원(404) 등은 이번 실행 동안 다시 안 부른다
-            continue
-        extra = _nums(text) - _nums(facts)
-        if not text or extra:
-            _log(f"{model} 답 버림(입력에 없는 숫자 {sorted(extra)})")
+            _drop(model)
             continue
         return text
     return None
