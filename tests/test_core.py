@@ -670,3 +670,21 @@ def test_screen_buffett_holds_until_fail_and_fills_with_bench():
     assert screen.buffett_step(["A"], scored2, 0.0)[0] == ["A"]
     scored3 = {"A": {**good, "roic": 0.05, "ret": 0.0}}
     assert screen.buffett_step(["A"], scored3, 0.0)[0] == []
+
+
+def test_screen_variant_cost_only_on_rebalance_and_walkforward_no_lookahead():
+    from moatradar import screen
+    sc = {"A": {"roic": 0.3, "fcf": 1.0}, "B": {"roic": 0.2, "fcf": 1.0}, "C": {"roic": 0.05, "fcf": 1.0}}
+    snaps = [("d0", sc, {"A": 0.1, "B": 0.0, "C": 0.5}), ("d1", sc, {"A": 0.2, "B": 0.0, "C": 0.5})]
+    ser = screen.variant_series(snaps, 2, 4)  # 4분기마다 교체: 두 번째 분기는 비용 없음
+    assert abs(ser[0] - (0.05 - screen.COST)) < 1e-12 and abs(ser[1] - 0.10) < 1e-12
+    # 워크포워드: 12분기 전엔 선택 안 함, 선택은 직전 구간만 본다
+    good, bad = [0.02] * 20, [-0.02] * 20
+    bench = [0.0] * 20
+    out = screen.walk_forward({"good": good, "bad": bad}, bench)
+    assert out[11] == (None, None)
+    assert out[12] == (0.02, "good")
+    # 직전 구간이 나빴던 변형은, 그 뒤에 아무리 좋아져도 안 고른다
+    late = [-0.02] * 12 + [0.5] * 8
+    out2 = screen.walk_forward({"late": late, "ok": [0.01] * 20}, bench)
+    assert out2[12][1] == "ok"
