@@ -863,6 +863,9 @@ def main(data_dir, today=None):
     today = today or now.date().isoformat()
     scr = json.loads((base / "out" / "screen_sp500.json").read_text(encoding="utf-8"))
     last = scr["periods"][-1]
+    cur = scr.get("current")
+    if cur and cur.get("date", "") > last.get("date", ""):
+        last = cur   # 가장 최근 분기 첫날 기준 후보(아직 안 끝난 구간). 없으면 직전 완료 분기
     name = next(n for n in last["rules"] if n.startswith("S2"))
     picks = last["rules"][name]["picks"]
     bpicks, bnotes = buffett_picks(last)
