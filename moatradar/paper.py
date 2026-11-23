@@ -160,20 +160,32 @@ def add_history(hist, now_iso, eq, bench_eq):
     return [h for h in hist if date.fromisoformat(h["date"]).toordinal() > cut or last_of[h["date"]] == h["ts"]]
 
 
-def fx_krw(opener=None):
-    """원달러 환율(야후). 못 받으면 None. 추정값은 쓰지 않는다."""
+def fx_krw(opener=None, now=None):
+    """원달러 기준 환율: 한국시간 오전 9시(00:00 UTC) 시각의 야후 1시간봉 시가를 하루 종일 쓴다.
+    아직 오늘 9시 전이면 전날 9시 값. 주말 등으로 그 봉이 없으면 그 이전 가장 가까운 봉. 못 받으면 None(추정 안 함).
+    반환: (환율, 기준 봉 시각 ISO) 또는 (None, None)."""
     import urllib.request
     op = opener or urllib.request.urlopen
+    now = now or datetime.now(timezone.utc)
     try:
-        req = urllib.request.Request("https://query1.finance.yahoo.com/v8/finance/chart/KRW=X?range=1d&interval=1d",
+        req = urllib.request.Request("https://query1.finance.yahoo.com/v8/finance/chart/KRW=X?range=5d&interval=1h",
                                      headers={"User-Agent": "Mozilla/5.0"})
         with op(req, timeout=30) as r:
-            meta = json.loads(r.read().decode("utf-8"))["chart"]["result"][0]["meta"]
-        v = float(meta["regularMarketPrice"])
-        return v if v > 0 else None
+            res = json.loads(r.read().decode("utf-8"))["chart"]["result"][0]
+        ts, opens = res["timestamp"], res["indicators"]["quote"][0]["open"]
+        ref = now.replace(hour=0, minute=0, second=0, microsecond=0)   # 오늘 09:00 KST
+        best = None
+        for t, o in zip(ts, opens):
+            if o is None or o <= 0:
+                continue
+            if t <= ref.timestamp() and (best is None or t > best[0]):
+                best = (t, float(o))
+        if best is None:
+            return None, None
+        return best[1], datetime.fromtimestamp(best[0], tz=timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     except Exception as ex:
         print(f"[paper] 환율 실패 {type(ex).__name__} (원화 표시 없음)")
-        return None
+        return None, None
 
 
 def pin_text(s, url=None):
@@ -219,7 +231,7 @@ def main(data_dir, today=None):
     ledger_path.write_text(json.dumps(ledger, ensure_ascii=False, indent=1), encoding="utf-8")
     s = summary(ledger, prices, today)
     s["updated"] = now_iso
-    s["fx_krw"] = fx_krw()
+    s["fx_krw"], s["fx_ref_time"] = fx_krw()
     site = os.environ.get("MOATRADAR_SITE_URL", "").strip() or None
     if os.environ.get("MOATRADAR_TG_TOKEN") and os.environ.get("MOATRADAR_TG_CHAT_ID"):
         try:
