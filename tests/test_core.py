@@ -1167,3 +1167,51 @@ def test_paper_gross_compare_adds_back_only_recorded_fees():
     assert s["fees_krw"] == pytest.approx(fee * fx, rel=1e-12)
     assert s["return_gross_pct"] == pytest.approx(s["return_pct"] + fee / led["start_cash"], rel=1e-9)
     assert s["excess_gross_pct"] == pytest.approx(0.0, abs=1e-9)   # 가격이 안 움직였으니 양쪽 다 본전
+
+
+def test_paper_park_default_off_keeps_cash_and_on_parks_excess_in_voo():
+    P, fx, prices, led = _cost_probe()
+    import copy
+    off = P.step(copy.deepcopy(led), [], prices, "2026-11-23", "buffett", None, "", fx)
+    assert "VOO" not in off["positions"] and off["cash_krw"] == led["cash_krw"]
+    on = P.step(copy.deepcopy(led), [], prices, "2026-11-23", "buffett", None, "", fx, park=True)
+    pos = on["positions"]["VOO"]
+    eq = P.equity(on, prices, fx)
+    assert P.cash_usd(on, fx) == pytest.approx(eq * P.PARK_RESERVE, rel=5e-3)   # 현금은 총자산의 2%쯤만 남는다(산 비용만큼 총자산이 줄어 약간 어긋남)
+    assert pos["park_qty"] == pytest.approx(pos["qty"]) and pos["kind"] == "etf"
+    assert on["trades"][0]["reason"].startswith("현금 파킹")
+
+
+def test_paper_park_does_not_churn_small_excess():
+    P, fx, prices, led = _cost_probe()
+    led = P.step(led, [], prices, "2026-11-23", "buffett", None, "", fx, park=True)
+    n = len(led["trades"])
+    led["cash"] += 5.0   # 5달러(총자산의 1% 미만)는 푼돈이라 매매 안 한다
+    led = P.step(led, [], prices, "2026-11-24", "buffett", None, "", fx, park=True)
+    assert len(led["trades"]) == n
+
+
+def test_paper_park_sells_only_what_is_needed_for_a_stock_buy_and_keeps_krw_basis():
+    P, fx, prices, led = _cost_probe()
+    led = P.step(led, [], prices, "2026-11-23", "buffett", None, "", fx, park=True)
+    q0, ck0 = led["positions"]["VOO"]["qty"], led["positions"]["VOO"]["cost_krw"]
+    prices = {**prices, "BBB": 50.0, "CCC": 20.0}
+    eq0 = P.equity(led, prices, fx)
+    led = P.step(led, ["AAA", "BBB", "CCC"], prices, "2026-11-24", "buffett", None, "", fx, park=True)
+    sells = [t for t in led["trades"] if t["side"] == "SELL" and t["ticker"] == "VOO"]
+    buys = [t for t in led["trades"] if t["side"] == "BUY" and t["ticker"] != "VOO"]
+    assert len(sells) >= 1 and len(buys) == 3 and "자금 마련" in sells[0]["reason"]
+    v = led["positions"]["VOO"]
+    assert v["qty"] < q0 and v["park_qty"] == pytest.approx(v["qty"])
+    assert v["cost_krw"] / ck0 == pytest.approx(v["qty"] / q0, rel=1e-9)   # 원화 원가도 판 비율만큼만 줄었다
+    fees = sum(s_["qty"] * prices["VOO"] * P.COST for s_ in sells) + sum(b["qty"] * prices[b["ticker"]] * P.COST for b in buys)
+    assert eq0 - P.equity(led, prices, fx) == pytest.approx(fees, rel=2e-2)   # 줄어든 건 양쪽 비용뿐(파킹 재매수 비용 포함 여유 2%)
+
+
+def test_paper_park_needs_price_and_fx_and_never_sells_unparked_voo():
+    P, fx, prices, led = _cost_probe()
+    assert P.step(led, [], {"AAA": 100.0}, "2026-11-23", "buffett", None, "", fx, park=True)["positions"] == {}   # VOO 가격 없으면 안 둔다
+    assert P.step(led, [], prices, "2026-11-23", "buffett", None, "", None, park=True)["positions"] == {}      # 환율 없으면 안 둔다
+    led["positions"]["VOO"] = {"qty": 10.0, "avg_cost": 500.0, "opened": "2026-11-23", "kind": "etf", "cost_krw": 6_700_000.0}
+    P.park_sell(led, 1000.0, prices, "2026-11-24", fx, "buffett")
+    assert led["positions"]["VOO"]["qty"] == 10.0   # 파킹분(park_qty)이 없으면 팔지 않는다
