@@ -792,3 +792,10 @@ def test_paper_fx_and_pin_text_no_invention():
     assert "원화" not in paper.pin_text(s)          # 환율 없으면 원화 문구 자체를 안 쓴다
     s["fx_krw"] = 1400.5
     assert "원화" in paper.pin_text(s)
+
+
+def test_paper_history_accepts_old_entries_without_ts():
+    from moatradar import paper
+    old = [{"date": "2026-11-23", "equity": 1.0, "bench_equity": 1.0}]
+    h = paper.add_history(old, "2026-11-23T15:00Z", 2.0, 1.0)
+    assert len(h) == 2 and all("ts" in x for x in h)
