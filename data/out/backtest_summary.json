@@ -1,0 +1,106 @@
+{
+ "summary": [
+  {
+   "action": "NEW",
+   "horizon": 21,
+   "n": 72,
+   "mean_excess": 0.011820854077041547,
+   "median_excess": -0.00961255745763867,
+   "hit_rate": 0.4861111111111111
+  },
+  {
+   "action": "NEW",
+   "horizon": 63,
+   "n": 72,
+   "mean_excess": -0.03129769267778015,
+   "median_excess": -0.037165727833142204,
+   "hit_rate": 0.4027777777777778
+  },
+  {
+   "action": "NEW",
+   "horizon": 126,
+   "n": 71,
+   "mean_excess": -0.06105165911423905,
+   "median_excess": -0.06195409312892719,
+   "hit_rate": 0.323943661971831
+  },
+  {
+   "action": "INCREASED",
+   "horizon": 21,
+   "n": 200,
+   "mean_excess": -0.014093852932382469,
+   "median_excess": 0.00011428065855345615,
+   "hit_rate": 0.505
+  },
+  {
+   "action": "INCREASED",
+   "horizon": 63,
+   "n": 200,
+   "mean_excess": -0.023051397480526287,
+   "median_excess": -0.033979911496011095,
+   "hit_rate": 0.37
+  },
+  {
+   "action": "INCREASED",
+   "horizon": 126,
+   "n": 194,
+   "mean_excess": -0.03472471919687901,
+   "median_excess": -0.05018396324256069,
+   "hit_rate": 0.38144329896907214
+  },
+  {
+   "action": "DECREASED",
+   "horizon": 21,
+   "n": 228,
+   "mean_excess": 0.00017667455140211934,
+   "median_excess": 0.002589438774265984,
+   "hit_rate": 0.5263157894736842
+  },
+  {
+   "action": "DECREASED",
+   "horizon": 63,
+   "n": 228,
+   "mean_excess": -0.00932030875556047,
+   "median_excess": -0.023421460537555894,
+   "hit_rate": 0.43859649122807015
+  },
+  {
+   "action": "DECREASED",
+   "horizon": 126,
+   "n": 222,
+   "mean_excess": -0.003928795399651081,
+   "median_excess": -0.011964252552044696,
+   "hit_rate": 0.46846846846846846
+  },
+  {
+   "action": "EXITED",
+   "horizon": 21,
+   "n": 69,
+   "mean_excess": 0.007769252357030773,
+   "median_excess": 0.002491035304603706,
+   "hit_rate": 0.5217391304347826
+  },
+  {
+   "action": "EXITED",
+   "horizon": 63,
+   "n": 69,
+   "mean_excess": 0.002611971695658832,
+   "median_excess": -0.001199373923727487,
+   "hit_rate": 0.4927536231884058
+  },
+  {
+   "action": "EXITED",
+   "horizon": 126,
+   "n": 68,
+   "mean_excess": 0.05114844439971397,
+   "median_excess": 0.0239946811059073,
+   "hit_rate": 0.5147058823529411
+  }
+ ],
+ "skipped": {
+  "FLAGGED": 21,
+  "NO_TICKER": 246,
+  "NO_PRICE": 13,
+  "NOT_YET": 41
+ }
+}
