@@ -1006,3 +1006,53 @@ def test_paper_summary_bench_recomputed_for_existing_ledger_without_editing_data
     s = P.summary(led, prices, "2026-11-23", fx)
     assert s["bench_equity"] == pytest.approx(led["start_cash"] / (1 + P.COST), rel=1e-12)
     assert s["bench_equity_krw"] == pytest.approx(10_000_000 / (1 + P.COST), rel=1e-12)
+
+
+def _hedge_world(cap=None, monkeypatch=None):
+    """가짜 시세(SYNTHETIC)로 장부를 만들고 GLD, SLV가 추세 통과한 상태를 만든다."""
+    from moatradar import paper as P
+    if cap is not None:
+        monkeypatch.setattr(P, "HEDGE_CAP", cap)
+    fx = 1343.02
+    prices = {"VOO": 500.0, "GLD": 200.0, "SLV": 30.0}
+    led = P.new_ledger("2026-11-23", prices, fx)
+    etf = {"GLD": (True, "방어자산 추세 통과"), "SLV": (True, "방어자산 추세 통과")}
+    return P, fx, prices, led, etf
+
+
+def test_paper_hedge_rule_reuses_trend_rule_and_waits_on_short_history():
+    from moatradar import paper as P
+    up = [100 + i * 0.1 for i in range(260)]            # 꾸준히 오르는 가짜 시세
+    down = [200 - i * 0.2 for i in range(260)]           # 꾸준히 내리는 가짜 시세
+    assert P.hedge_ok(up)[0] is True and P.hedge_ok(up)[1] == "방어자산 추세 통과"
+    ok, why = P.hedge_ok(down)
+    assert ok is False and "200일선 아래" in why
+    assert P.hedge_ok(up[:50]) == (False, "대기: 시세 이력 부족")   # 일봉이 모자라면 안 산다
+
+
+def test_paper_hedge_buys_only_with_rule_ok_and_within_total_cap(monkeypatch):
+    P, fx, prices, led, etf = _hedge_world(monkeypatch=monkeypatch)
+    led = P.step(led, [], prices, "2026-11-23", "buffett", None, "", fx, etf=etf)
+    assert set(led["positions"]) == {"GLD", "SLV"} and all(p["kind"] == "etf" for p in led["positions"].values())
+    eq = P.equity(led, prices, fx)
+    used = sum(p["qty"] * p["avg_cost"] for p in led["positions"].values())
+    assert used <= eq * P.HEDGE_CAP
+    waiting_led = P.step(P.new_ledger("2026-11-23", prices, fx), [], prices, "2026-11-23", "buffett", None, "", fx,
+                         etf={"GLD": (False, "대기: 200일선 아래 (-3.0%)")})
+    assert "GLD" not in waiting_led["positions"] and "200일선 아래" in waiting_led["waiting"]["GLD"]
+
+
+def test_paper_hedge_cap_blocks_new_buy_and_records_reason(monkeypatch):
+    P, fx, prices, led, etf = _hedge_world(cap=0.0001, monkeypatch=monkeypatch)   # 한도가 너무 작으면 1달러도 못 산다
+    led = P.step(led, [], prices, "2026-11-23", "buffett", None, "", fx, etf=etf)
+    assert led["positions"] == {} and "방어자산 한도" in led["waiting"]["GLD"]
+
+
+def test_paper_hedge_is_not_sold_by_selection_drop_and_needs_price(monkeypatch):
+    P, fx, prices, led, etf = _hedge_world(monkeypatch=monkeypatch)
+    led = P.step(led, [], prices, "2026-11-23", "buffett", None, "", fx, etf=etf)
+    for d in ("2026-11-24", "2026-11-25", "2026-11-26"):   # 선정에 안 들어도 ETF류는 팔지 않는다
+        led = P.step(led, [], prices, d, "buffett", None, "", fx, etf=etf)
+    assert "GLD" in led["positions"] and led["closed"] == []
+    no_px = P.step(P.new_ledger("2026-11-23", prices, fx), [], {"VOO": 500.0}, "2026-11-23", "buffett", None, "", fx, etf=etf)
+    assert no_px["positions"] == {}   # 가격을 모르면 사지 않는다
