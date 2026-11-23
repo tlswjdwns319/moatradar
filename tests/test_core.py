@@ -712,3 +712,56 @@ def test_screen_run_variants_and_walkforward_actually_populate():
     v = "V ROIC 상위 10, 1분기마다 교체"
     assert any(v in p["rules"] for p in periods)
     assert any(screen.WF in p["rules"] for p in periods)
+
+
+# ---- 모의투자 ----
+def test_paper_tranches_spaced_and_sized():
+    from moatradar import paper
+    px = {"VOO": 500.0, "A": 100.0}
+    L = paper.new_ledger("2026-01-01", px)
+    paper.step(L, ["A"], px, "2026-01-01")
+    paper.step(L, ["A"], px, "2026-01-10")   # 간격 미달: 안 산다
+    paper.step(L, ["A"], px, "2026-02-01")
+    paper.step(L, ["A"], px, "2026-03-01")
+    paper.step(L, ["A"], px, "2026-04-01")   # 3번 다 샀으면 더 안 산다
+    buys = [t for t in L["trades"] if t["side"] == "BUY"]
+    assert len(buys) == 3
+    # 목표 5%를 3번에 나눠 사니 한 번에 총자산의 약 1.67%
+    assert abs(buys[0]["qty"] * px["A"] * (1 + paper.COST) / 100_000 - 0.05 / 3) < 1e-3
+
+
+def test_paper_sell_after_two_drops_and_stats_from_ledger():
+    from moatradar import paper
+    px = {"VOO": 500.0, "A": 100.0}
+    L = paper.new_ledger("2026-01-01", px)
+    paper.step(L, ["A"], px, "2026-01-01")
+    px2 = {"VOO": 500.0, "A": 120.0}
+    paper.step(L, [], px2, "2026-01-05")   # 1회 탈락: 보유
+    assert "A" in L["positions"]
+    paper.step(L, [], px2, "2026-01-06")   # 2회 연속: 매도
+    assert "A" not in L["positions"] and len(L["closed"]) == 1
+    s = paper.summary(L, px2, "2026-01-06")
+    assert s["win_rate"] == 1.0 and s["realized_pnl_usd"] > 0
+    assert abs(s["equity"] - (L["cash"])) < 1e-6
+
+
+def test_paper_never_trades_without_price():
+    from moatradar import paper
+    px = {"VOO": 500.0}
+    L = paper.new_ledger("2026-01-01", px)
+    paper.step(L, ["ZZZ"], px, "2026-01-01")   # 가격 없는 종목은 사지 않는다
+    assert L["trades"] == [] and L["cash"] == paper.START_CASH
+
+
+def test_paper_alerts_trades_and_milestones_once():
+    from moatradar import paper
+    px = {"VOO": 500.0, "A": 100.0}
+    L = paper.new_ledger("2026-01-01", px)
+    paper.step(L, ["A"], px, "2026-01-01")
+    s = paper.summary(L, px, "2026-01-01")
+    a = paper.alert_texts(L, L["trades"], s)
+    assert any("매수" in x and "A" in x for x in a)
+    s2 = dict(s, return_pct=0.06, date="2026-02-05")
+    a2 = paper.alert_texts(L, [], s2)
+    assert sum("체급" in x for x in a2) == 1 and sum("30일" in x for x in a2) == 1
+    assert paper.alert_texts(L, [], s2) == []   # 같은 구간은 다시 안 울림
