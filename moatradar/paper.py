@@ -1091,10 +1091,7 @@ def apply_conv_floor(timing, tickers, dets):
     return timing
 
 
-def watch_update(path, snap_date, picks, prices, today):
-    """모멘텀 후보(M3)를 계좌에 안 넣고 지켜보기만 한다. 후보가 바뀐 분기마다 그 시점 가격을 기록하고, 이후 같은 비중 평균 수익률을 VOO와 비교한다.
-    가격 기준(배당 제외, 양쪽 같음). 가격을 못 받은 종목은 빼고 센다."""
-    w = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"snapshots": []}
+def _watch_apply(w, snap_date, picks, prices, today):
     if snap_date and not any(x["date"] == snap_date for x in w["snapshots"]) and BENCH in prices:
         p0 = {t: prices[t] for t in picks if t in prices}
         if p0:
@@ -1107,6 +1104,34 @@ def watch_update(path, snap_date, picks, prices, today):
             x["excess"] = x["ret"] - x["bench_ret"]
             x["n"] = len(r)
             x["asof"] = today
+    return w
+
+
+def watch_update(path, snap_date, picks, prices, today):
+    """모멘텀 후보(M3)를 계좌에 안 넣고 지켜보기만 한다. 후보가 바뀐 분기마다 그 시점 가격을 기록하고, 이후 같은 비중 평균 수익률을 VOO와 비교한다.
+    가격 기준(배당 제외, 양쪽 같음). 가격을 못 받은 종목은 빼고 센다."""
+    w = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"snapshots": []}
+    _watch_apply(w, snap_date, picks, prices, today)
+    path.write_text(json.dumps(w, ensure_ascii=False, indent=1), encoding="utf-8")
+    return w
+
+
+def shadow_tickers(last):
+    """그림자 추적에 필요한 모든 규칙의 후보 티커. 문자열 티커만."""
+    return {t for rr in last.get("rules", {}).values() for t in rr.get("picks", []) if isinstance(t, str)}
+
+
+def shadow_update(path, last, prices, today, trials=None):
+    """모든 규칙의 분기 명단을 계좌 없이 지켜본다(그림자 포트폴리오). 분기마다 그 시점 가격을 저장하고 같은 비중 평균 수익률을 VOO와 비교한다.
+    규칙마다 추적 시작일(first_seen)을 적는다. 같은 시장과 같은 기간을 보므로 규칙 수만큼 증거가 늘지 않는다(독립 시험은 기간 수)."""
+    w = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"rules": {}}
+    for name, rr in last.get("rules", {}).items():
+        picks = [t for t in rr.get("picks", []) if isinstance(t, str)]
+        if not picks:
+            continue
+        e = w["rules"].setdefault(name, {"first_seen": today, "snapshots": []})
+        _watch_apply(e, last.get("date"), picks, prices, today)
+    w["trials"], w["updated"] = trials, today
     path.write_text(json.dumps(w, ensure_ascii=False, indent=1), encoding="utf-8")
     return w
 
@@ -1139,7 +1164,7 @@ def main(data_dir, today=None):
     m3n = next((n for n in last["rules"] if n.startswith("M3")), None)
     m3 = last["rules"][m3n]["picks"] if m3n else []
     prices, closes, bench_date, divs = {}, {}, None, {}
-    for t in set(picks) | set(bpicks) | set(m3) | set(ETFS) | set(HEDGES) | held | {BENCH, PARK_CASH}:
+    for t in set(picks) | set(bpicks) | set(m3) | set(ETFS) | set(HEDGES) | held | {BENCH, PARK_CASH} | (shadow_tickers(last) if now.hour >= TRADE_TO_UTC else set()):
         try:
             rows, _, dv = screen.fetch_full(t)
             divs[t] = dv
@@ -1159,6 +1184,11 @@ def main(data_dir, today=None):
     timing_b = apply_a_grade(apply_conv_floor(dict(raw), [t for t in bpicks if t in raw], bdet), [t for t in bpicks if t in raw], bdet)   # 버핏 계좌용: A급만
     if m3:
         watch_update(base / "paper" / "watch_momentum.json", last.get("date"), m3, prices, today)
+    if now.hour >= TRADE_TO_UTC:   # 하루 한 번(아침 실행). 그림자 포트폴리오는 가격 수집이 많아서 장중 반복 실행에서는 안 한다
+        try:
+            shadow_update(base / "paper" / "shadow_rules.json", last, prices, today, trials=len(last.get("rules", {})))
+        except Exception as ex:
+            print(f"[paper] 그림자 추적 실패 {type(ex).__name__}: {ex}")
     etf = {t: etf_ok(closes[t]) for t in ETFS if t in closes}
     from . import hedgetest
     allowed = hedgetest.passed_set(base)   # 과거 시험(hedge_test.json)을 통과한 방어자산만 산다. 파일이 없으면 안 산다
