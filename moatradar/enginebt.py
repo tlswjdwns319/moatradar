@@ -13,6 +13,7 @@
 import contextlib
 import io
 import json
+import os
 from bisect import bisect_right
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -160,6 +161,19 @@ def summarize(res):
         if 0 < k < len(days):
             row["cagr_before"], row["voo_cagr_before"] = cagr(e[0], e[k - 1], days[0], days[k - 1]), cagr(voo[0], voo[k - 1], days[0], days[k - 1])
             row["cagr_after"], row["voo_cagr_after"] = cagr(e[k - 1], e[-1], days[k - 1], days[-1]), cagr(voo[k - 1], voo[-1], days[k - 1], days[-1])
+        nonstock = set(paper.ETFS) | set(paper.HEDGES) | {paper.PARK_CASH}
+        sells = [t for t in lg["trades"] if t.get("side") == "SELL"]
+        why = {}
+        for t in sells:
+            r = t.get("reason", "")
+            k = ("선정 탈락" if "연속 탈락" in r else "강제(ROIC 못 믿음)" if ("신뢰" in r or "강제" in r) else "파킹 되돌림" if "파킹" in r else "비상금/ETF/방어자산" if t["ticker"] in nonstock else "기타")
+            why[k] = why.get(k, 0) + 1
+        held_days = sorted(c["days"] for c in lg["closed"] if c["ticker"] not in nonstock)
+        row["stock_buys"] = sum(1 for t in lg["trades"] if t.get("side") == "BUY" and t["ticker"] not in nonstock)
+        row["stock_sells"] = sum(1 for t in sells if t["ticker"] not in nonstock)
+        row["sell_reasons"] = why
+        row["closed_stock"] = len(held_days)
+        row["median_hold_days"] = held_days[len(held_days) // 2] if held_days else None
         out["accounts"][m] = row
     return out
 
@@ -172,6 +186,9 @@ FILTER_VARIANTS = [("A 현재(점수 3/5, FCF 6%)", 3, 0.06), ("B FCF 하한만 
 
 
 def run_variants(periods, series, variants=FILTER_VARIANTS):
+    only = os.environ.get("ENGINEBT_ONLY", "").strip()   # 예: "D"면 이름이 D로 시작하는 변형만(시간 절약)
+    if only:
+        variants = [v for v in variants if v[0].startswith(tuple(only.split(",")))]
     keep = (paper.CONV_MIN, screen.MIN_FCFY)
     out = []
     try:
@@ -205,5 +222,6 @@ def main(data_dir):
     for v in variants:
         lines.append(f"[{v['name']}] {v['start']} ~ {v['end']}, 오류 {v['errors']}번")
         for m, r in v["accounts"].items():
+            lines.append(f"  {m} 주식 매수 {r['stock_buys']} 매도 {r['stock_sells']}(청산 {r['closed_stock']}건, 보유 중앙값 {r['median_hold_days']}일) 매도 사유 {r['sell_reasons']}")
             lines.append(f"  {m}: 연 {f(r['cagr'])} (VOO {f(r['voo_cagr'])}) | 2023 전 {f(r.get('cagr_before'))} vs {f(r.get('voo_cagr_before'))} | 후 {f(r.get('cagr_after'))} vs {f(r.get('voo_cagr_after'))} | 낙폭 {f(r['mdd'])} | 평균 현금 {f(v['avg'][m]['cash'])}, 종목 {v['avg'][m]['n']} | 매수 {r['buys']} 매도 {r['sells']}")
     return lines
