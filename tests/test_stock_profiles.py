@@ -205,3 +205,12 @@ def test_sec_contact_header_is_not_sent_to_other_providers(monkeypatch):
     monkeypatch.setattr(P.urllib.request, 'build_opener', lambda *args: Opener())
     P.http_json('https://query1.finance.yahoo.com/example')
     assert '@' not in headers[0] and 'research@example.com' not in headers[0]
+
+
+def test_missing_profile_checker_uses_active_cache_not_old_ui_list(tmp_path):
+    spec = importlib.util.spec_from_file_location('missing_profiles', Path(__file__).parents[1] / '.github/scripts/missing_profiles.py')
+    check = importlib.util.module_from_spec(spec); spec.loader.exec_module(check)
+    setup(tmp_path, base=['MSFT'], waiting=['GOOGL'])
+    save(tmp_path / 'data/paper/company_profiles.json', {'version': 1, 'symbols': {
+        'MSFT': {'status': 'ready'}, 'GOOG': {'status': 'pending'}, 'SOLD': {'status': 'pending'}}})
+    assert check.missing(tmp_path) == ['GOOG']

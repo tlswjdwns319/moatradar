@@ -1,0 +1,41 @@
+name: moatradar-automerge
+
+# 사용자가 허용한 범위(2026-11-25): GPT의 UI 전용 PR과 Claude의 오류 수정 PR만, 테스트가 통과하면 자동 병합한다.
+# 규칙 변경, 워크플로, data, 동결 문서는 정책이 막아서 사용자 승인을 기다린다. 정책은 .github/scripts/automerge_policy.py.
+on:
+  workflow_run:
+    workflows: ["moatradar-pr-check"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  merge:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 정책 확인 후 병합
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.workflow_run.pull_requests[0].number }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          [ -n "${PR}" ] || { echo "PR 없음"; exit 0; }
+          R="${GITHUB_REPOSITORY}"
+          info=$(gh api "repos/$R/pulls/$PR")
+          state=$(echo "$info" | jq -r .state); draft=$(echo "$info" | jq -r .draft); sha=$(echo "$info" | jq -r .head.sha)
+          [ "$state" = open ] && [ "$draft" = false ] || { echo "열린 일반 PR이 아님"; exit 0; }
+          [ "$sha" = "$HEAD_SHA" ] || { echo "테스트 이후 커밋이 더 올라옴, 다음 실행을 기다림"; exit 0; }
+          files=$(gh api "repos/$R/pulls/$PR/files?per_page=100" --jq '[.[].filename]')
+          out=$(jq -n --arg b "$(echo "$info" | jq -r .head.ref)" --argjson f "$files" --arg body "$(echo "$info" | jq -r '.body // ""')" '{branch:$b,files:$f,body:$body}' | python3 .github/scripts/automerge_policy.py)
+          echo "$out"
+          [ "$(echo "$out" | jq -r .merge)" = true ] || exit 0
+          gh api -X PUT "repos/$R/pulls/$PR/merge" -f merge_method=squash -f sha="$sha" --jq .merged
+          gh api "repos/$R/issues/$PR/comments" -f body="[AUTO-MERGE] 정책 통과: $(echo "$out" | jq -r .reason). 테스트 통과 확인 후 자동 병합했습니다. 되돌릴 일이 있으면 revert PR로 처리합니다." >/dev/null

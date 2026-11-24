@@ -2235,3 +2235,10 @@ def test_etf_timeout_buys_after_waiting_but_not_during_crash_or_for_buffett():
     assert o["VOO"][0] is True and "시한" in o["VOO"][1]
     assert o["QQQ"][0] is False                                                     # 급락 대기는 시한과 무관
     assert P.ETF_DIP == 0.05 and P.BUFFETT_ETF_DIP == 0.10
+
+
+def test_base_note_states_fcf_rule_precisely():
+    from moatradar import paper as P
+    import inspect
+    src = inspect.getsource(P)
+    assert "하한 없음)만" not in src and "-100% 미만만 제외" in src
