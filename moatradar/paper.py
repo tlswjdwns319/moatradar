@@ -877,13 +877,22 @@ import re
 
 def _conv_lines(tk, s, rs=""):
     """종목마다 확신 점수 게이지를 빠짐없이 낸다. 사유에 적힌 점수가 있으면 그것, 없으면 지금 기준 점수, 둘 다 없으면 값이 없다고 적는다(지어내지 않는다)."""
+    def bar(n, m):   # 10칸. 항목 하나가 칸 (10/m)개
+        k = round(n / m * 10)
+        return "\U0001F7E9" * k + "\u2B1C" * (10 - k)
+    items = (s.get("conv_items") or {}).get(tk)
+    detail = []
+    if items:
+        ok = [f"{a} {b}" for a, b, c in items if c]
+        no = [f"{a} {b}" for a, b, c in items if not c]
+        detail = ([f"통과: {', '.join(ok)}"] if ok else []) + ([f"미달: {', '.join(no)}"] if no else [])
     mc = re.search(r"근거 충족 (\d)/(\d)", rs or "")
     if mc:
         n, m = int(mc.group(1)), int(mc.group(2))
-        return [f"엔진 확신 점수 {n}/{m} (재무 조건 {m}개 중 {n}개 통과)", "\U0001F7E9" * n + "\u2B1C" * (m - n)]
+        return [f"엔진 확신 점수 {n}/{m} (샀을 때 기록, 재무 조건 {m}개 중 {n}개 통과)", bar(n, m)] + detail
     cv = (s.get("conv") or {}).get(tk)
     if cv:
-        return [f"엔진 확신 점수 {cv[0]}/{cv[1]} (지금 기준으로 다시 센 값)", "\U0001F7E9" * cv[0] + "\u2B1C" * (cv[1] - cv[0])]
+        return [f"엔진 확신 점수 {cv[0]}/{cv[1]} (지금 기준으로 다시 센 값)", bar(cv[0], cv[1])] + detail
     return ["엔진 확신 점수 값 없음 (지금 후보 명단에 없어서 못 셈)"]
 
 
@@ -1052,6 +1061,7 @@ def mark_account(ledger, prices, today, now, fx, fx_ref=None, label="", dets=Non
     s = summary(ledger, prices, today, fx if ledger.get("start_krw") else None)
     if dets:   # 보유 종목의 확신 점수(지금 기준). 최신 스크린 숫자로 다시 센 값이고 값이 없는 종목은 넣지 않는다
         s["conv"] = {t: list(conviction(dets[t])) for t in ledger["positions"] if dets.get(t)}
+        s["conv_items"] = {t: [list(x) for x in conv_items(dets[t])] for t in ledger["positions"] if dets.get(t)}
     k = (s["equity_krw"], s["bench_equity_krw"]) if "equity_krw" in s else (None, None)   # 그래프도 같은 총자산(원화+달러+주식) 기준
     if not missing:   # 불완전한 평가는 성과 기록, 알림, 고정 메시지에 남기지 않는다(가짜 낙폭 방지)
         ledger["history"] = add_history(ledger.get("history", []), now_iso, eqv, bv, *k,
@@ -1108,6 +1118,18 @@ def conviction(d):
     """(충족 수, 전체 수). 확률이 아니라 규칙 항목을 몇 개 채웠는지 센 값이다."""
     d = d or {}
     return sum(1 for _, f in CONV_CHECKS if f(d)), len(CONV_CHECKS)
+
+
+def conv_items(d):
+    """확신 점수 항목별 (이름, 실제 값 글자, 통과 여부). 값이 없으면 값 없음으로 적고 못 채운 것으로 센다."""
+    d = d or {}
+    def pct(k, plus=False):
+        v = d.get(k)
+        return "값 없음" if v is None else f"{v * 100:{'+' if plus else ''}.1f}%"
+    vals = (pct("fcfy"), "값 없음" if d.get("de") is None else f"{d['de']:.2f}배", pct("revcagr3", True),
+            "값 없음" if d.get("opm_chg3") is None else f"{d['opm_chg3'] * 100:+.1f}%p", pct("roic5min"))
+    names = ("FCF 수익률", "부채비율", "3년 매출 성장", "영업이익률 변화", "5년 최저 ROIC")
+    return [(nm, v, bool(f(d))) for nm, v, (_, f) in zip(names, vals, CONV_CHECKS)]
 
 
 def conv_text(d):

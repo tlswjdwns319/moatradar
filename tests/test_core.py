@@ -1821,7 +1821,7 @@ def test_paper_morning_text_shows_conviction_score_gauge_from_reason_only():
     s, q = _report_inputs()
     q[0]["reason"] = "1회차, 첫 매수, ROIC 20.0%, 근거 충족 4/5"
     t = paper.morning_text("버핏", "d", s, q, [])
-    assert "엔진 확신 점수 4/5" in t and "\n\U0001F7E9\U0001F7E9\U0001F7E9\U0001F7E9\u2B1C\n" in t   # 게이지는 한 줄에 혼자(안 잘리게)
+    assert "엔진 확신 점수 4/5" in t and "\n"+"\U0001F7E9"*8+"\u2B1C"*2+"\n" in t   # 게이지는 한 줄에 혼자(안 잘리게)
     q[0]["reason"] = "1회차, 첫 매수"
     t2 = paper.morning_text("버핏", "d", s, q, [])   # 사유에 점수가 없고 지금 점수도 없으면 값 없음이라고 적는다(지어내지 않음)
     assert "확신 점수 값 없음" in t2 and "\U0001F7E9" not in t2
@@ -1930,7 +1930,7 @@ def test_paper_morning_text_lists_holdings_with_gauges_and_etf_line():
                       {"ticker": "SGOV", "value": 743.0, "value_krw": 999000.0, "pnl_pct": 0.0, "fill_pct": 2.0}]
     s["conv"] = {"CTAS": [4, 5]}
     t = paper.morning_text("버핏", "d", s, [], [])
-    assert "지금 들고 있는 종목 1개" in t and "엔진 확신 점수 4/5 (지금 기준으로 다시 센 값)" in t and "\n\U0001F7E9\U0001F7E9\U0001F7E9\U0001F7E9\u2B1C\n" in t
+    assert "지금 들고 있는 종목 1개" in t and "엔진 확신 점수 4/5 (지금 기준으로 다시 센 값)" in t and "\n"+"\U0001F7E9"*8+"\u2B1C"*2+"\n" in t
     assert "넣기로 한 돈 중 채운 비율 33%" in t and "ETF: " in t and "SGOV" in t
     s["conv"] = {}
     assert "확신 점수(지금 기준)" not in paper.morning_text("버핏", "d", s, [], [])   # 점수 값이 없으면 지어내지 않는다
@@ -2019,3 +2019,16 @@ def test_paper_every_bought_stock_gets_a_conviction_gauge_line_in_trades_and_hol
     t = paper.morning_text("버핏", "d", s, q, [])
     assert t.count("엔진 확신 점수") == 4   # 거래 두 건과 보유 두 종목, 하나도 빠지지 않는다
     assert "채운 비율 값 없음" in t
+
+
+def test_paper_conviction_gauge_has_ten_cells_and_lists_filter_values():
+    from moatradar import paper
+    d = {"fcfy": 0.061, "de": 0.52, "revcagr3": 0.096, "opm_chg3": -0.01, "roic5min": None}
+    it = paper.conv_items(d)
+    assert [c for _, _, c in it] == [True, True, True, False, False] and it[0][1] == "6.1%" and it[4][1] == "값 없음"
+    s, q = _report_inputs()
+    tk = q[0]["ticker"]
+    s["conv"] = {tk: [3, 5]}; s["conv_items"] = {tk: [list(x) for x in it]}
+    t = paper.morning_text("버핏", "d", s, q, [])
+    assert "\n" + "\U0001F7E9" * 6 + "\u2B1C" * 4 + "\n" in t   # 3/5가 10칸 중 6칸
+    assert "통과: FCF 수익률 6.1%, 부채비율 0.52배, 3년 매출 성장 +9.6%" in t and "미달: 영업이익률 변화 -1.0%p, 5년 최저 ROIC 값 없음" in t
