@@ -1749,3 +1749,20 @@ def test_screen_momentum_skips_last_month_and_needs_history():
     assert m is not None and m > 0
     assert screen.momentum(rows[-10:], "2025-02-01") is None   # 1년 전 이력이 없으면 값을 만들지 않는다
     assert any(n.startswith("M3") for n in screen.RULES) and any(n.startswith("M4") for n in screen.RULES)
+
+
+def test_paper_conv_floor_blocks_low_evidence_for_timing_accounts():
+    import moatradar.paper as P
+    timing = {"A": (True, "ok"), "B": (True, "ok")}
+    dets = {"A": {"fcfy": 0.06, "de": 0.5, "revcagr3": 0.08, "opm_chg3": 0.01, "roic5min": 0.2}, "B": {"fcfy": 0.01}}
+    P.apply_conv_floor(timing, ["A", "B"], dets)
+    assert timing["A"][0] is True and timing["B"][0] is False and "근거 충족 0/5" in timing["B"][1]
+
+
+def test_paper_watch_momentum_tracks_equal_weight_vs_voo(tmp_path):
+    import moatradar.paper as P
+    f = tmp_path / "w.json"
+    P.watch_update(f, "2026-10-01", ["A", "B"], {"VOO": 100.0, "A": 10.0, "B": 20.0}, "2026-11-24")
+    w = P.watch_update(f, "2026-10-01", ["A", "B"], {"VOO": 110.0, "A": 12.0, "B": 20.0}, "2026-11-25")
+    x = w["snapshots"][0]
+    assert len(w["snapshots"]) == 1 and abs(x["ret"] - 0.10) < 1e-9 and abs(x["bench_ret"] - 0.10) < 1e-9 and abs(x["excess"]) < 1e-9
