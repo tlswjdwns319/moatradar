@@ -754,61 +754,103 @@ def _fallback_trade(side, pnl_pct=None):
     return "손해 보고 팔았다 게이야, 규칙대로 잘랐으니 미련 갖지 마라"
 
 
+def _man(krw):
+    return f"{krw / 10000:,.1f}만원"
+
+
+def _pretty_reason(reason):
+    """긴 매수 이유 한 줄을 단계, 규칙, 재무, 타이밍 줄로 나눈다. 글자는 하나도 안 바꾸고 나눠 담기만 한다(못 나누면 원문 그대로)."""
+    import re
+    main, tm = str(reason), None
+    if " + 타이밍 통과(" in main:
+        main, tm = main.split(" + 타이밍 통과(", 1)
+        tm = tm.rstrip(")")
+    head, rule, fin = [], [], []
+    for seg in [x.strip() for x in main.split(", ") if x.strip()]:
+        if ": " in seg and not seg.startswith(("ROIC", "FCF", "부채", "3년", "근거")):
+            r, seg = seg.split(": ", 1)
+            rule.append(r)
+        if any(k in seg for k in ("ROIC", "FCF 수익률", "부채비율", "매출", "근거 충족")):
+            fin.append(seg)
+        elif re.match(r"^\d+회차", seg) or seg.startswith(("첫 매수", "하락 추가매수", "상승 확인 추가매수")):
+            head.append(seg)
+        else:
+            rule.append(seg)
+    if not head and not fin and not tm:
+        return [str(reason)]   # 단순한 사유(비상금, 파킹 등)는 원문 그대로
+    out = []
+    if head:
+        out.append("단계: " + ", ".join(head))
+    if rule:
+        out.append("규칙: " + " / ".join(rule))
+    if fin:
+        out.append("재무: " + " \u00b7 ".join(fin))
+    if tm:
+        out.append("타이밍: " + tm.replace("종가가 ", "").replace(", ", " \u00b7 "))
+    return out or [str(reason)]
+
+
 def morning_text(label, today, s, queue, extras, comment=None):
     """아침 보고. 밤사이 거래마다 왜 샀고 왜 팔았는지, 금액, 예수금을 장부 숫자로만 쓴다. 원화는 거래한 날 환율로 계산된 값이다."""
     k = s.get("equity_krw")
-    if k:
-        lines = [f"[모의투자 아침 보고 {today}] {label} 계좌 (가상, 진짜 주문 아님)",
-                 f"총자산 {k:,.0f}원 ({s['return_krw_pct'] * 100:+.2f}%), VOO {s['bench_return_krw_pct'] * 100:+.2f}%, 예수금 {s['cash_krw']:,.0f}원",
-                 f"(달러 ${s['equity']:,.2f}, 예수금 ${s['cash']:,.2f}, 오전 9시 기준 환율 {s['fx_now']:,.2f})"]
-    else:
-        lines = [f"[모의투자 아침 보고 {today}] {label} 계좌 (가상, 진짜 주문 아님)",
-                 f"총자산 ${s['equity']:,.2f} ({s['return_pct'] * 100:+.2f}%), VOO {s['bench_return_pct'] * 100:+.2f}%, 예수금 ${s['cash']:,.2f}"]
     gap = s.get("excess_krw_gross_pct", s.get("excess_gross_pct"))
+    lines = [f"\U0001F4CA {label} 계좌 \u00b7 {today} (가상, 진짜 주문 아님)", ""]
+    if k:
+        cash_pct = f" (총자산의 {s['cash_krw'] / k * 100:.0f}%)" if k > 0 else ""
+        lines += [f"총자산 {k:,.0f}원 ({s['return_krw_pct'] * 100:+.2f}%)",
+                  f"VOO {s['bench_return_krw_pct'] * 100:+.2f}%",
+                  f"현금 {s['cash_krw']:,.0f}원{cash_pct}",
+                  f"환율 {s['fx_now']:,.2f} (오전 9시 기준) \u00b7 달러 총자산 ${s['equity']:,.2f}"]
+    else:
+        lines += [f"총자산 ${s['equity']:,.2f} ({s['return_pct'] * 100:+.2f}%)",
+                  f"VOO {s['bench_return_pct'] * 100:+.2f}%", f"현금 ${s['cash']:,.2f}"]
     if gap is not None:   # VOO 대비 격차 게이지(수수료 제외). 가득 차면 10%p. 오르면 빨강, 내리면 파랑(한국식)
-        lines.append(f"VOO 대비(수수료 제외) {gap * 100:+.2f}%p\n{_bar(gap * 10, '\U0001F7E5', '\U0001F7E6')}")
-    if True:
-        note = comment and _safe_comment(comment, f"총자산 {s.get('equity_krw') or s['equity']:,.0f} 수익률 {s.get('return_krw_pct', s['return_pct']) * 100:+.2f}퍼센트 "
-                                      f"VOO {s.get('bench_return_krw_pct', s['bench_return_pct']) * 100:+.2f}퍼센트 밤사이 거래 {len(queue)}건")
-        lines.append(f"\U0001F4AC {note or _fallback_total(gap, len(queue))}")
+        lines += ["", f"VOO 대비(수수료 제외) {gap * 100:+.2f}%p " + ("앞섬" if gap > 0 else "뒤짐" if gap < 0 else "같음"),
+                  _bar(gap * 10, '\U0001F7E5', '\U0001F7E6') + " (가득 차면 10%p)"]
+    note = comment and _safe_comment(comment, f"총자산 {s.get('equity_krw') or s['equity']:,.0f} 수익률 {s.get('return_krw_pct', s['return_pct']) * 100:+.2f}퍼센트 "
+                                  f"VOO {s.get('bench_return_krw_pct', s['bench_return_pct']) * 100:+.2f}퍼센트 밤사이 거래 {len(queue)}건")
+    lines.append(f"\U0001F4AC {note or _fallback_total(gap, len(queue))}")
     if queue:
-        lines.append(f"\n밤사이 거래 {len(queue)}건")
+        lines += ["", f"\u2501\u2501 밤사이 거래 {len(queue)}건 \u2501\u2501"]
         tgt = (s["equity"] / N_MAX) if s.get("equity") else None
         for i, t in enumerate(queue):
             amt = t["qty"] * t["price"]
-            kline = (f"원화 약 {t['krw']:,.0f}원 (거래일 환율 {t['fx']:,.2f})" if t.get("krw") else "원화 기록 없음(거래 때 환율이 없었다)")
-            lines.append("-" * 22)
+            won = f" (약 {_man(t['krw'])})" if t.get("krw") else " (원화 기록 없음)"
+            lines.append("")
             if t["side"] == "BUY":
-                lines.append(f"매수 {tlabel(t['ticker'])} {t['qty']:.4f}주 @ ${t['price']:,.2f}")
-                lines.append(f"금액 ${amt:,.2f}")
-                lines.append(kline)
+                lines.append(f"\U0001F7E2 매수 {tlabel(t['ticker'])}")
+                lines.append(f"  {t['qty']:.4f}주 \u00b7 ${t['price']:,.2f} \u00b7 ${amt:,.2f}{won}")
                 rs = str(t.get("reason", ""))
                 if s.get("equity") and rs.startswith("비상금"):   # 비상금은 총자산의 DRY_POWDER가 목표(종목 목표 5%와 다르다)
                     f = amt / (s["equity"] * DRY_POWDER)
-                    lines.append(f"비상금 채움 {_bar(f, '\U0001F7E8', '\U0001F7E8')} {f * 100:.0f}% (총자산 {DRY_POWDER * 100:.0f}%까지)")
+                    lines.append(f"  비상금 채움 {_bar(f, '\U0001F7E8', '\U0001F7E8')} {f * 100:.0f}% (총자산 {DRY_POWDER * 100:.0f}%까지)")
                 elif s.get("equity") and rs.startswith("현금 파킹"):   # 파킹은 하루 한도(총자산의 PARK_DAILY)가 기준
                     f = amt / (s["equity"] * PARK_DAILY)
-                    lines.append(f"오늘 파킹 한도 {_bar(f, '\U0001F7E8', '\U0001F7E8')} {f * 100:.0f}% (하루 {PARK_DAILY * 100:.0f}%씩)")
+                    lines.append(f"  오늘 파킹 한도 {_bar(f, '\U0001F7E8', '\U0001F7E8')} {f * 100:.0f}% (하루 {PARK_DAILY * 100:.0f}%씩)")
                 elif tgt:
-                    lines.append(f"목표 채움 {_bar(amt / tgt, '\U0001F7E8', '\U0001F7E8')} {amt / tgt * 100:.0f}%")
-                lines.append(f"  왜: {t['reason']}")
+                    lines.append(f"  목표 채움 {_bar(amt / tgt, '\U0001F7E8', '\U0001F7E8')} {amt / tgt * 100:.0f}%")
+                lines.append("  왜")
+                lines += [f"   \u00b7 {x}" for x in _pretty_reason(rs)]
             else:
                 pp = t.get("pnl_pct", 0)
-                lines.append(f"매도 {tlabel(t['ticker'])} {t['qty']:.4f}주 @ ${t['price']:,.2f}")
-                lines.append(f"금액 ${amt:,.2f}")
-                lines.append(kline)
-                lines.append(f"손익 ${t.get('pnl_usd', 0):+,.2f} ({pp * 100:+.1f}%)" + (f", {t['pnl_krw']:+,.0f}원" if t.get("pnl_krw") is not None else ""))
-                lines.append(f"손익 {_bar(pp * 2, '\U0001F7E5', '\U0001F7E6')} (가득 차면 50%)")
-                lines.append(f"  왜: {t['reason']}\n  예수금으로 들어온 돈 ${amt:,.2f}")
+                lines.append(f"\U0001F534 매도 {tlabel(t['ticker'])}")
+                lines.append(f"  {t['qty']:.4f}주 \u00b7 ${t['price']:,.2f} \u00b7 ${amt:,.2f}{won}")
+                lines.append(f"  손익 ${t.get('pnl_usd', 0):+,.2f} ({pp * 100:+.1f}%)" + (f", {t['pnl_krw']:+,.0f}원" if t.get("pnl_krw") is not None else ""))
+                lines.append(f"  손익 {_bar(pp * 2, '\U0001F7E5', '\U0001F7E6')} (가득 차면 50%)")
+                lines.append("  왜")
+                lines += [f"   \u00b7 {x}" for x in _pretty_reason(t.get("reason", ""))]
+                lines.append(f"  예수금으로 들어온 돈 ${amt:,.2f}")
             if i < 3:   # 한 줄은 앞 3건까지만(AI 호출 수 제한). AI가 안 되면 정해진 말투 문장이 나간다
                 note = comment and _safe_comment(comment, f"{t['ticker']} {t['qty']:.2f}주 {'매수' if t['side'] == 'BUY' else '매도'} 체결가 {t['price']:.2f}달러 "
                                               f"금액 {amt:.2f}달러 사유 {t['reason']}")
-                lines.append(f"\U0001F4AC {note or _fallback_trade(t['side'], t.get('pnl_pct'))}")
+                lines.append(f"  \U0001F4AC {note or _fallback_trade(t['side'], t.get('pnl_pct'))}")
     else:
-        lines.append("\n밤사이 거래 없음")
+        lines += ["", "밤사이 거래 없음"]
     if s.get("waiting"):
-        lines.append("\n타이밍 대기 " + ", ".join(f"{w['ticker']}({w['reason'].replace('대기: ', '')})" for w in s["waiting"][:8]))
-    lines += extras
+        lines += ["", f"\u23F3 대기 {len(s['waiting'])}종목 (조건이 안 맞아 안 샀다)"]
+        lines += [f"  \u00b7 {tlabel(w['ticker'])}: {w['reason'].replace('대기: ', '')}" for w in s["waiting"][:8]]
+    if extras:
+        lines += [""] + list(extras)
     return "\n".join(lines)
 
 
@@ -975,6 +1017,19 @@ def buffett_picks(last):
     return out, notes
 
 
+def apply_a_grade(timing, tickers, dets):
+    """버핏 계좌 신규 매수는 A급만: 후보 규칙 이름대로 FCF 수익률이 MIN_FCFY 이상이어야 한다(점수표 통과로 보유만 유지되는 종목은 새로 사지 않는다).
+    값이 없으면 안 산다(추정 안 함). 이미 가진 종목은 영향 없다."""
+    from .screen import MIN_FCFY
+    for t in tickers:
+        fy = (dets.get(t) or {}).get("fcfy")
+        if fy is None:
+            timing[t] = (False, "대기: FCF 수익률 값 없음 (A급 판정 불가)")
+        elif fy < MIN_FCFY:
+            timing[t] = (False, f"대기: FCF 수익률 {fy * 100:.1f}%가 {MIN_FCFY * 100:.0f}% 미만 (A급 아님)")
+    return timing
+
+
 def apply_conv_floor(timing, tickers, dets):
     """근거 충족이 CONV_MIN 미만인 종목은 타이밍 판정을 대기로 덮는다(타이밍, 버핏 계좌가 이 판정을 쓴다)."""
     for t in tickers:
@@ -1044,12 +1099,12 @@ def main(data_dir, today=None):
             print(f"[paper] {t} 가격 실패 {type(ex).__name__} (건드리지 않음)")
     if BENCH not in prices:
         raise RuntimeError("VOO 가격을 못 받음")
-    timing = {t: timing_ok(closes[t]) for t in closes if t != BENCH}
+    raw = {t: timing_ok(closes[t]) for t in closes if t != BENCH}
     r5n = next(n for n in last["rules"] if n.startswith("S5"))
     r6n = next(n for n in last["rules"] if n.startswith("S6"))
     bdet = {SAME_CO.get(t, t): d for n in (r5n, r6n) for t, d in last["rules"][n].get("detail", {}).items()}
-    apply_conv_floor(timing, [t for t in picks if t in timing], sdet)
-    apply_conv_floor(timing, [t for t in bpicks if t in timing and t not in picks], bdet)
+    timing = apply_conv_floor(dict(raw), [t for t in picks if t in raw], sdet)   # 기본, 타이밍 계좌용
+    timing_b = apply_a_grade(apply_conv_floor(dict(raw), [t for t in bpicks if t in raw], bdet), [t for t in bpicks if t in raw], bdet)   # 버핏 계좌용: A급만
     if m3:
         watch_update(base / "paper" / "watch_momentum.json", last.get("date"), m3, prices, today)
     etf = {t: etf_ok(closes[t]) for t in ETFS if t in closes}
@@ -1065,7 +1120,7 @@ def main(data_dir, today=None):
     out = []
     for label, lname, sname, mode in ACCOUNTS:
         b = mode == "buffett"
-        out.append(_run_account(base, label, lname, sname, mode, bpicks if b else picks, prices, timing, today, now, fx, fx_ref,
+        out.append(_run_account(base, label, lname, sname, mode, bpicks if b else picks, prices, timing_b if b else timing, today, now, fx, fx_ref,
                                 site, b, open_today, etf, bnotes if b else snotes, divs))
     return out
 
