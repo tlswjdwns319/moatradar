@@ -1103,7 +1103,7 @@ def mark_account(ledger, prices, today, now, fx, fx_ref=None, label="", dets=Non
     return s
 
 
-def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, now, fx, fx_ref, site, pin, market_open_today, etf=None, notes=None, divs=None, dets=None):
+def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, now, fx, fx_ref, site, pin, market_open_today, etf=None, notes=None, divs=None, dets=None, grades=None):
     lp = base / "paper" / lname
     ledger = load_or_new(lp, prices, today, fx)
     if ledger is None:
@@ -1111,6 +1111,11 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
     missing = advance_account(ledger, mode, picks, prices, timing, today, now, fx, market_open_today, etf, notes, divs, dets)
     s = mark_account(ledger, prices, today, now, fx, fx_ref, label, dets,
                      load_position_history_seed(lp.parent / "position_history_seed.json"))
+    if grades:   # 보유, 대기 종목의 등급(앱이 종목 옆에 보여준다). 값이 없는 종목은 넣지 않는다
+        names = set(ledger["positions"]) | set(ledger.get("waiting", {}) if isinstance(ledger.get("waiting"), dict) else [])
+        names |= {w.get("ticker") for w in s.get("waiting", []) if isinstance(w, dict)}
+        s["grades"] = {t: grades.get(SAME_CO.get(t, t)) for t in sorted(n for n in names if n) if grades.get(SAME_CO.get(t, t))}
+        s["grade_legend"] = GRADE_LEGEND
     if missing:
         print(f"[paper] {label}: 시세 없는 보유 종목 {missing}, 평가 불완전이라 매매/기록/알림을 건너뜀")
     else:
@@ -1149,6 +1154,22 @@ def conviction(d):
     """(충족 수, 전체 수). 확률이 아니라 규칙 항목을 몇 개 채웠는지 센 값이다."""
     d = d or {}
     return sum(1 for _, f in CONV_CHECKS if f(d)), len(CONV_CHECKS)
+
+
+GRADE_LEGEND = ("등급 = 글자(사업 품질) + 부호(값). 글자는 부채비율 1배 이하, 3년 매출 +5% 이상, 영업이익률 안 줄어듦, 5년 최저 ROIC 10% 이상 "
+                "네 가지 중 몇 개를 채웠는지(4개 A, 3개 B, 2개 이하 C). 부호는 FCF 수익률 6% 이상이면 +(싸다), 아니면 0(안 싸다). "
+                "값이 없는 항목은 못 채운 것으로 센다. 내가 정한 기준이고 검증된 점수가 아니다.")
+
+
+def grade(d):
+    """종목 등급 문자열(A+, A0, B+, B0, C+, C0). 수치가 전혀 없으면 None. 확신 점수(5항목)와 달리 값(FCF 수익률)을 부호로 따로 뺐다."""
+    d = d or {}
+    if all(d.get(k) is None for k in ("roic", "roic5min", "de", "fcfy", "revcagr3", "opm_chg3")):
+        return None
+    from .screen import MIN_FCFY
+    q = sum(1 for _, f in CONV_CHECKS[1:] if f(d))   # CONV_CHECKS[0]은 FCF 수익률, 나머지 4개가 사업 품질
+    fy = d.get("fcfy")
+    return ("A" if q >= 4 else "B" if q == 3 else "C") + ("+" if fy is not None and fy >= MIN_FCFY else "0")
 
 
 def conv_items(d):
@@ -1305,9 +1326,9 @@ def apply_a_grade(timing, tickers, dets, min_fcfy=None, top_floor=None):
                 floor = min(base_floor, top_floor)
         fy = (dets.get(t) or {}).get("fcfy")
         if fy is None:
-            timing[t] = (False, "대기: FCF 수익률 값 없음 (A급 판정 불가)")
+            timing[t] = (False, f"대기: FCF 수익률 값 없음 (등급 {grade(dets.get(t)) or '판정 불가'})")
         elif fy < floor:
-            timing[t] = (False, f"대기: FCF 수익률 {fy * 100:.1f}%가 {floor * 100:.0f}% 미만 (A급 아님)")
+            timing[t] = (False, f"대기: FCF 수익률 {fy * 100:.1f}%가 {floor * 100:.0f}% 미만 (등급 {grade(dets.get(t))})")
     return timing
 
 
@@ -1385,9 +1406,15 @@ def candidate_accounts(last):
     if bad_b:   # 버핏 후보에도 같은 문을 건다. 안 걸면 사자마자 다음 날 강제 매도되는 왕복이 매일 반복된다(백테스트에서 BBY가 245번)
         print(f"[paper] 버핏 후보 중 ROIC 신뢰 불가로 제외: {bad_b}")
         bpicks = [t for t in bpicks if t not in bad_b]
-    return {"base": {"picks": picks, "notes": snotes, "dets": sdet},
-            "timing": {"picks": picks, "notes": snotes, "dets": sdet},
-            "buffett": {"picks": bpicks, "notes": bnotes, "dets": bdet}}
+    allg = {}
+    for src in ((last.get("health") or {}), sdet, bdet):   # 전 종목 상태 + 규칙 상세. 보유/대기 종목이 후보에서 빠져도 등급을 매기려고
+        for t, d in src.items():
+            g = grade(d)
+            if g:
+                allg[SAME_CO.get(t, t)] = g
+    return {"base": {"picks": picks, "notes": snotes, "dets": sdet, "grades": allg},
+            "timing": {"picks": picks, "notes": snotes, "dets": sdet, "grades": allg},
+            "buffett": {"picks": bpicks, "notes": bnotes, "dets": bdet, "grades": allg}}
 
 
 def account_inputs(last, closes, allowed=()):
@@ -1486,7 +1513,7 @@ def main(data_dir, today=None):
         inp = inputs[mode]
         try:   # 한 계좌가 터져도 나머지 계좌와 보고는 계속 간다(장부는 저장 전이면 그대로라 안전)
             out.append(_run_account(base, label, lname, sname, mode, inp["picks"], prices, inp["timing"], today, now, fx, fx_ref,
-                                    site, b, open_today, inp["etf"], inp["notes"], divs, inp["dets"]))
+                                    site, b, open_today, inp["etf"], inp["notes"], divs, inp["dets"], inp.get("grades")))
         except Exception as ex:
             print(f"[paper] {label} 계좌 실패 {type(ex).__name__}: {ex}")
             out.append(f"모의투자 {label}: 이번 실행에서 실패({type(ex).__name__}), 장부는 건드리지 않음")

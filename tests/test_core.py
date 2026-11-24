@@ -2182,3 +2182,16 @@ def test_gold_target_is_hedge_cap_not_one_slot():
     eq = P.equity(led, prices, 1000.0)
     spent = q["qty"] * q["avg_cost"]
     assert abs(spent / eq - P.HEDGE_CAP * P.FIRST_FRAC) < 0.01   # 첫 매수는 15% 목표의 1/3, 칸(5%)의 1/3이 아니다
+
+
+def test_grade_letter_is_quality_and_sign_is_price():
+    from moatradar import paper as P
+    goog = {"roic": 0.235, "roic5min": 0.235, "de": 0.12, "fcfy": 0.017, "revcagr3": 0.125, "opm_chg3": 0.056}
+    assert P.grade(goog) == "A0"                                   # 사업 4/4, 값은 안 쌈
+    assert P.grade(dict(goog, fcfy=0.08)) == "A+"
+    assert P.grade(dict(goog, de=2.0, fcfy=0.08)) == "B+"          # 3/4
+    assert P.grade(dict(goog, de=2.0, revcagr3=0.0)) == "C0"       # 2/4
+    assert P.grade({"roic": None}) is None                          # 수치가 없으면 등급도 없다
+    assert P.grade({"roic": 0.2, "fcfy": None}).endswith("0")       # FCF 값이 없으면 싸다고 안 본다
+    tm = P.apply_a_grade({"GOOG": (True, "")}, ["GOOG"], {"GOOG": goog})
+    assert "등급 A0" in tm["GOOG"][1] and "A급" not in tm["GOOG"][1]
