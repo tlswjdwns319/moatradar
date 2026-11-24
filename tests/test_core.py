@@ -1886,3 +1886,14 @@ def test_screen_capw_return_weights_by_market_cap_and_excludes_junk():
     r1, p1 = screen.capw_return(x1, scored)
     assert abs(r0 - ((900 * .10 + 0 - 500 * .5) / 1500 - screen.COST)) < 1e-9 and p0[0] == "BIG" and "NOCAP" not in p0
     assert abs(r1 - (0.09 - screen.COST)) < 1e-9 and "JUNK" not in p1
+
+
+def test_screen_share_change_adjusts_splits_and_needs_both_points():
+    from moatradar import screen
+    ann = {"shares": [{"filed": "2025-01-10", "val": 100.0, "end": "2024-12-31"},
+                      {"filed": "2026-01-10", "val": 190.0, "end": "2025-12-31"}]}
+    d = "2026-03-01"
+    ch = screen.share_change(ann, [("2025-09-01", 2.0)], d)
+    assert ch is not None and abs(ch - (190.0 / 200.0 - 1)) < 1e-9   # 2대1 분할 반영 후 5퍼센트 감소
+    assert screen.share_change({"shares": [ann["shares"][1]]}, [], d) is None   # 1년 전 값이 없으면 추정 안 함
+    assert any(n.startswith("N1") for n in screen.RULES) and screen.TRIALS == len(screen.RULES)
