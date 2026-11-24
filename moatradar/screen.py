@@ -98,6 +98,12 @@ SLOTS = 8
 BUFFETT = "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY"
 MIN_FCFY = 0.06
 RULES["S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY"] = {"special": True}
+# 사전등록 4차(2026-11-24, 결과를 보기 전): 버핏, 멍거, 학술 팩터를 한 규칙으로 합친 종합 규칙 2개만 추가한다. 새 기준 값은 없고 기존 값을 그대로 쓴다.
+# 근거: Buffett's Alpha와 QMJ(싸고 안전하고 우량, Frazzini 외, Asness 외), Novy-Marx(수익성), Greenblatt(수익률과 가격 순위 합산), 멍거(좋은 회사를 적당한 값에, 오래 버티는 수익성),
+# Faber 추세 필터(12개월 추세가 꺾인 종목은 피한다). S7은 점수표(5년 최저 ROIC, 빚, 도태 아님)를 통과한 종목 중 ROIC, 5년 최저 ROIC, FCF 수익률 3개 합산순위 상위 20.
+RULES["S7 종합: 점수표 통과 중 ROIC, 5년 최저 ROIC, FCF 수익률 합산순위 상위 20"] = {"filter": _scorecard_ok, "combo": ("roic", "roic5min", "fcfy"), "n": 20}
+RULES["S8 종합+추세: S7에 12-1개월 모멘텀 0 초과 조건 추가"] = {"filter": lambda m: _scorecard_ok(m) and m.get("mom") is not None and m["mom"] > 0,
+                                                   "combo": ("roic", "roic5min", "fcfy"), "n": 20}
 VARIANTS = [(n, k) for k in (1, 4) for n in (10, 20, 30, 50)]
 LOOKBACK = 12  # 워크포워드가 성적을 보는 직전 분기 수(3년)
 WF = "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)"
