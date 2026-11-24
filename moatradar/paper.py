@@ -1256,7 +1256,11 @@ def main(data_dir, today=None):
     out = []
     for label, lname, sname, mode in ACCOUNTS:
         b = mode == "buffett"
-        out.append(_run_account(base, label, lname, sname, mode, bpicks if b else picks, prices, timing_b if b else timing, today, now, fx, fx_ref,
-                                site, b, open_today, etf, bnotes if b else snotes, divs, bdet if b else sdet))
+        try:   # 한 계좌가 터져도 나머지 계좌와 보고는 계속 간다(장부는 저장 전이면 그대로라 안전)
+            out.append(_run_account(base, label, lname, sname, mode, bpicks if b else picks, prices, timing_b if b else timing, today, now, fx, fx_ref,
+                                    site, b, open_today, etf, bnotes if b else snotes, divs, bdet if b else sdet))
+        except Exception as ex:
+            print(f"[paper] {label} 계좌 실패 {type(ex).__name__}: {ex}")
+            out.append(f"모의투자 {label}: 이번 실행에서 실패({type(ex).__name__}), 장부는 건드리지 않음")
     return out
 
