@@ -10,6 +10,7 @@ import html.parser
 import json
 import math
 import os
+import re
 import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -216,6 +217,57 @@ def parse_constituents(page):
         if t and t[0] and any(k in t[0][0] for k in ("Symbol", "Ticker")):
             return sorted({r[0].strip().upper().replace(".", "-") for r in t[1:] if r and r[0].strip()})
     raise RuntimeError("위키에서 구성 종목 표를 못 찾음")
+
+
+def _norm_tk(x):
+    return re.sub(r"\[.*?\]", "", x or "").strip().upper().replace(".", "-")
+
+
+def parse_changes(page):
+    """위키 'Selected changes' 표에서 (날짜, 편입 티커, 제외 티커) 목록을 뽑는다. 날짜 칸이 병합돼 빠진 행은 앞 행 날짜를 쓴다."""
+    p = _Table()
+    p.feed(page)
+    for t in p.tables:
+        head = " ".join(" ".join(r) for r in t[:2])
+        if "Added" in head and "Removed" in head:
+            out, prev = [], None
+            for r in t:
+                d = None
+                if r:
+                    try:
+                        d = datetime.strptime(re.sub(r"\[.*?\]", "", r[0]).strip(), "%B %d, %Y").date().isoformat()
+                    except ValueError:
+                        d = None
+                if d is not None and len(r) >= 5:
+                    prev, cells = d, r[1:]
+                elif d is None and len(r) == 5 and prev is not None and r[0] and r[0] not in ("Ticker", "Date"):
+                    cells = r   # 날짜 칸이 앞 행과 병합된 행
+                else:
+                    continue
+                add, rem = _norm_tk(cells[0]), _norm_tk(cells[2]) if len(cells) > 2 else ""
+                if add or rem:
+                    out.append((prev, add, rem))
+            return out
+    raise RuntimeError("위키에서 구성 종목 변경 표를 못 찾음")
+
+
+def members_at(current, changes, date):
+    """현재 명단에서 date 이후의 변경을 거꾸로 되돌려 date 시점 구성 종목을 만든다."""
+    m = set(current)
+    for d, add, rem in sorted(changes, reverse=True):
+        if d <= date:
+            break
+        if add:
+            m.discard(add)
+        if rem:
+            m.add(rem)
+    return m
+
+
+def load_changes(opener=urllib.request.urlopen):
+    url = "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"
+    with opener(urllib.request.Request(url, headers=UA), timeout=30) as r:
+        return parse_changes(r.read().decode("utf-8"))
 
 
 def load_universe(name, opener=urllib.request.urlopen):
@@ -539,7 +591,7 @@ def select(rule, scored):
     return [t for t, _ in ok[:rule["n"]]]
 
 
-def run(universe, annuals, prices, bench, berk=(), open_out=None, insider=None):
+def run(universe, annuals, prices, bench, berk=(), open_out=None, insider=None, members=None):
     """annuals: {티커: 연간 재무}, prices: {티커: (rows, splits)}, bench: SPY rows."""
     dates = rebalance_dates(FIRST, bench[-1][0])
     extended = bool(dates) and dates[-1] < bench[-1][0]
@@ -551,8 +603,9 @@ def run(universe, annuals, prices, bench, berk=(), open_out=None, insider=None):
         if br is None:
             continue
         scored, allr, rets = {}, [], {}
+        mem = members(d0) if members is not None else None   # 그 시점 실제 구성 종목만(미래 편입 종목 배제)
         for t in universe:
-            if t not in prices:
+            if t not in prices or (mem is not None and t not in mem):
                 continue
             rows, spl = prices[t]
             r = hold_return(rows, d0, d1)
@@ -693,8 +746,24 @@ def _cached(kind, t, fn):
     return v
 
 
-def main(data_dir, universe_name="sp500"):
+def main(data_dir, universe_name="sp500", pit=False):
     uni = load_universe(universe_name)
+    members = None
+    if pit:
+        if universe_name != "sp500":
+            raise RuntimeError("시점 보정은 sp500만 지원")
+        changes = load_changes()
+        if len(changes) < 100:
+            raise RuntimeError(f"변경 이력이 너무 적음({len(changes)}건). 위키 표 구조가 바뀐 듯")
+        cur_set = set(uni)
+        removed = {r for d, a, r in changes if r and d >= "2010-01-01"}
+        uni = sorted(cur_set | removed)   # 중간에 빠진 종목도 가격을 받아 후보에 넣는다(받을 수 있는 것만)
+        members = lambda d0, _c=cur_set, _ch=changes: members_at(_c, _ch, d0)
+        for chk in ("2011-01-01", "2016-01-01", "2021-01-01"):   # 표를 잘못 읽었으면 복원 명단 크기가 500에서 크게 벗어난다
+            n_chk = len(members(chk))
+            if not 470 <= n_chk <= 530:
+                raise RuntimeError(f"{chk} 시점 복원 명단이 {n_chk}개. 변경 표를 잘못 읽은 듯")
+        print(f"[screen] 시점 보정: 변경 {len(changes)}건, 현재 {len(cur_set)}개 + 중간 제외 {len(removed - cur_set)}개를 후보 풀에 추가")
     ciks = fundamentals.load_cik_map()
     annuals, prices, miss_f, miss_p = {}, {}, [], []
     from concurrent.futures import ThreadPoolExecutor
@@ -734,11 +803,12 @@ def main(data_dir, universe_name="sp500"):
     except Exception as ex:
         print(f"[screen] 내부자 데이터 실패 {type(ex).__name__}: {ex}")
         ins = None
-    periods = run(uni, annuals, prices, prices["SPY"][0], load_berkshire(data_dir), open_out=cur, insider=ins)
+    periods = run(uni, annuals, prices, prices["SPY"][0], load_berkshire(data_dir), open_out=cur, insider=ins, members=members)
     res = evaluate(periods)
     lines = [f"유니버스 {universe_name} {len(uni)}개, 가격 못 받음 {len(miss_p)}개, 재무 못 받음 {len(miss_f)}개",
              f"시도한 규칙 {TRIALS}개, 접수 {SPLIT} 이전은 탐색, 이후는 검증, 분기 교체, 왕복비용 {COST * 100:.1f}%. "
-             "유니버스는 현재 구성 종목이라 생존편향이 있어 결과가 부풀려진다."]
+             ("시점 보정판: 각 분기 시작일에 실제로 S&P 500에 있던 종목만 후보. 상장폐지로 가격이 없는 종목은 빠져 생존편향이 일부 남는다."
+              if pit else "유니버스는 현재 구성 종목이라 생존편향이 있어 결과가 부풀려진다.")]
     for r in res:
         a, b = r["train"], r["test"]
         lines.append(f"{r['verdict']:6} {r['rule']} | {r['vs']} | {r['horizon']} | 탐색 {fmt(a['mean'])}(표본 {a['periods']}) | 검증 {fmt(b['mean'])} t={fmt(b['t'], False)}(표본 {b['periods']})")
@@ -747,6 +817,6 @@ def main(data_dir, universe_name="sp500"):
         lines.append(f"전체기간 연복리: {name[:30]} {fmt(cagr(periods, name))}")
     out = Path(data_dir) / "out"
     out.mkdir(parents=True, exist_ok=True)
-    (out / f"screen_{universe_name}.json").write_text(json.dumps(
+    (out / (f"screen_{universe_name}_pit.json" if pit else f"screen_{universe_name}.json")).write_text(json.dumps(
         {"summary": res, "periods": periods, "current": cur[0] if cur else None, "miss_price": miss_p, "miss_fund": miss_f}, ensure_ascii=False, indent=1), encoding="utf-8")
     return lines

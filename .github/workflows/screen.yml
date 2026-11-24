@@ -8,6 +8,9 @@ on:
       universe:
         description: "빠르게 보려면 sp500만(기본), 전체는 all"
         default: "sp500"
+      pit:
+        description: "true면 분기마다 그때 실제 S&P 500 구성 종목만 쓰는 보정판만 실행"
+        default: "false"
 
 permissions:
   contents: write
@@ -45,9 +48,14 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           MOATRADAR_CACHE: ${{ github.workspace }}/.cache/moatradar
           UNIVERSE: ${{ github.event.inputs.universe || 'all' }}
+          PIT: ${{ github.event.inputs.pit || 'false' }}
         run: |
-          python -m moatradar screen --universe sp500 | tee screen.log
-          if [ "$UNIVERSE" = "all" ]; then python -m moatradar screen --universe sp1000 | tee -a screen.log; fi
+          if [ "$PIT" = "true" ]; then
+            python -m moatradar screen --universe sp500 --pit | tee screen.log
+          else
+            python -m moatradar screen --universe sp500 | tee screen.log
+            if [ "$UNIVERSE" = "all" ]; then python -m moatradar screen --universe sp1000 | tee -a screen.log; fi
+          fi
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           cat screen.log >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
