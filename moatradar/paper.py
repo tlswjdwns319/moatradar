@@ -854,6 +854,22 @@ def morning_text(label, today, s, queue, extras, comment=None):
     return "\n".join(lines)
 
 
+def preview_reports(base, send, comment=None):
+    """저장된 장부와 요약으로 가장 최근 거래일 보고를 다시 만들어 보낸다(형식 확인용). 장부, 요약, 보고 완료 표시는 건드리지 않는다."""
+    out = []
+    for label, lname, sname in (("기본", "ledger.json", "summary.json"), ("타이밍", "ledger_timing.json", "summary_timing.json"), ("버핏", "ledger_buffett.json", "summary_buffett.json")):
+        lp, sp = base / "paper" / lname, base / "paper" / sname
+        if not (lp.exists() and sp.exists()):
+            continue
+        L, s = json.loads(lp.read_text(encoding="utf-8")), json.loads(sp.read_text(encoding="utf-8"))
+        day = L.get("last_step") or s.get("date") or ""
+        q = [t for t in L.get("trades", []) if t.get("date") == day]
+        txt = morning_text(label, day, s, q, [], comment=comment)
+        send("[형식 미리보기, 이미 보낸 보고를 다시 만든 것]\n\n" + txt)
+        out.append(label)
+    return out
+
+
 def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, now, fx, fx_ref, site, pin, market_open_today, etf=None, notes=None, divs=None):
     lp = base / "paper" / lname
     ledger = load_or_new(lp, prices, today, fx)

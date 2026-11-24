@@ -1800,3 +1800,17 @@ def test_paper_pretty_reason_splits_into_labeled_lines_without_changing_words():
     lines = P._pretty_reason(r)
     assert lines[0].startswith("단계: 1회차") and any(x.startswith("재무: ROIC 27.2%") for x in lines) and any(x.startswith("타이밍: 200일선 대비 +1.0%") for x in lines)
     assert P._pretty_reason("비상금: 쓸 실탄(총자산의 10%까지, 사용자 지시)") == ["비상금: 쓸 실탄(총자산의 10%까지, 사용자 지시)"]
+
+
+def test_paper_preview_resends_last_day_without_touching_files(tmp_path):
+    import json
+    from moatradar import paper
+    d = tmp_path / "paper"; d.mkdir()
+    s = {"equity": 10000.0, "return_pct": 0.0, "bench_return_pct": 0.0, "cash": 9000.0, "waiting": []}
+    L = {"last_step": "2026-11-23", "trades": [{"date": "2026-11-23", "side": "BUY", "ticker": "A", "qty": 1.0, "price": 100.0, "reason": "1회차, 첫 매수"},
+                                              {"date": "2026-11-20", "side": "BUY", "ticker": "B", "qty": 1.0, "price": 50.0, "reason": "x"}]}
+    (d / "ledger.json").write_text(json.dumps(L)); (d / "summary.json").write_text(json.dumps(s))
+    before = (d / "ledger.json").read_text()
+    sent = []
+    assert paper.preview_reports(tmp_path, sent.append) == ["기본"]
+    assert "미리보기" in sent[0] and "밤사이 거래 1건" in sent[0] and (d / "ledger.json").read_text() == before
