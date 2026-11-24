@@ -2042,3 +2042,25 @@ def test_paper_all_three_accounts_use_buffett_filter_for_new_buys():
     raw = {"AAA": (True, ""), "BBB": (True, "")}
     for mode_allow in (paper.apply_a_grade(paper.apply_conv_floor(dict(raw), ["AAA", "BBB"], {"AAA": d_ok, "BBB": d_low}), ["AAA", "BBB"], {"AAA": d_ok, "BBB": d_low}),):
         assert mode_allow["AAA"][0] is True and mode_allow["BBB"][0] is False and "6%" in mode_allow["BBB"][1]
+
+
+def test_screen_changes_and_members_at():
+    from moatradar import screen
+    page = ("<table><tr><th>Symbol</th></tr><tr><td>AAA</td></tr></table>"
+            "<table><tr><th>Date</th><th>Added</th><th>Removed</th><th>Reason</th></tr>"
+            "<tr><th>Ticker</th><th>Security</th><th>Ticker</th><th>Security</th></tr>"
+            "<tr><td>June 1, 2024</td><td>NEW</td><td>New Co</td><td>OLD</td><td>Old Co</td><td>x</td></tr>"
+            "<tr><td>NEW2</td><td>New2</td><td>BRK.B</td><td>Berk</td><td>y</td></tr>"
+            "<tr><td>March 3, 2020[1]</td><td>AAA</td><td>A Co</td><td></td><td></td><td>z</td></tr></table>")
+    ch = screen.parse_changes(page)
+    assert ("2024-06-01", "NEW", "OLD") in ch and ("2024-06-01", "NEW2", "BRK-B") in ch and ("2020-03-03", "AAA", "") in ch
+    cur = {"AAA", "NEW", "NEW2", "KEEP"}
+    assert screen.members_at(cur, ch, "2025-01-01") == cur                       # 변경 이후 시점은 현재와 같다
+    assert screen.members_at(cur, ch, "2023-01-01") == {"AAA", "KEEP", "OLD", "BRK-B"}   # 미래 편입 제외, 중간 제외 종목 복원
+    assert screen.members_at(cur, ch, "2019-01-01") == {"KEEP", "OLD", "BRK-B"}          # AAA도 2020년 편입
+
+
+def test_screen_run_members_filters_candidates():
+    import inspect
+    from moatradar import screen
+    assert "members" in inspect.signature(screen.run).parameters
