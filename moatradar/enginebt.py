@@ -42,9 +42,28 @@ def load_series(tickers, fetch=None):
     return out
 
 
+def splice_tbill(series):
+    """SGOV는 2020년 6월 상장이라 그 전 구간은 같은 종류의 단기 국채 ETF인 BIL(2007년 상장)을 이어 붙여 쓴다(가격과 배당을 SGOV 수준으로 맞춤).
+    이게 없으면 2020년 전 비상금이 이자 0인 현금이 돼서 버핏 계좌가 불리하게 나온다."""
+    s, b = series.get(paper.PARK_CASH), series.get("BIL")
+    if not b or (s and s["d"][0] <= START_DAY):
+        return
+    cut = s["d"][0] if s else "9999-12-31"
+    i = bisect_right(b["d"], cut)            # cut 이전 BIL 봉 개수
+    j = min(i, len(b["d"]) - 1) if s else None
+    k = (s["c"][0] / b["c"][j]) if s and b["c"][j] else 1.0
+    pre = {"d": b["d"][:i], "adj": [x * k for x in b["adj"][:i]], "c": [x * k for x in b["c"][:i]],
+           "div": [(d, a * k) for d, a in b["div"] if d < cut]}
+    if s:
+        for key in ("d", "adj", "c"):
+            pre[key] = pre[key] + s[key]
+        pre["div"] = pre["div"] + list(s["div"])
+    series[paper.PARK_CASH] = pre
+
+
 def needed_tickers(periods):
     """재생에 필요한 모든 티커: 각 분기의 S2, S5, S6 후보와 엔진이 담을 수 있는 ETF, 방어자산, 비상금."""
-    out = set(paper.ETFS) | set(paper.HEDGES) | {paper.BENCH, paper.PARK_CASH}
+    out = set(paper.ETFS) | set(paper.HEDGES) | {paper.BENCH, paper.PARK_CASH, "BIL"}
     for p in periods:
         for name, rr in p["rules"].items():
             if name.startswith(("S2", "S5", "S6")):
@@ -173,6 +192,7 @@ def summarize(res):
         row["stock_sells"] = sum(1 for t in sells if t["ticker"] not in nonstock)
         row["sell_reasons"] = why
         row["closed_stock"] = len(held_days)
+        row["quick_roundtrips"] = sum(1 for c in lg["closed"] if c["ticker"] not in nonstock and c["days"] <= 5)   # 5일 안에 사고판 왕복(0이어야 정상)
         row["median_hold_days"] = held_days[len(held_days) // 2] if held_days else None
         out["accounts"][m] = row
     return out
@@ -193,14 +213,24 @@ BUFFETT_VARIANTS = [("B0 지금(VOO만 -20%, FCF 6%)", ("VOO",), 0.20, None),
                     ("B4 VOO -10% + 5/5는 FCF 4%", ("VOO",), 0.10, 0.04)]
 
 
-def run_buffett_variants(periods, series):
-    keep = (paper.CONV_MIN, screen.MIN_FCFY, paper.BUFFETT_ETFS, paper.BUFFETT_ETF_DIP, paper.BUFFETT_TOP_FCFY)
+# 국채 세트: 버크셔는 쓸 데 없는 현금을 전부 단기 국채에 둔다. 버핏 계좌도 쉬는 현금을 전부 SGOV(2020년 전은 BIL 이어붙임)에 두는 설정을 본다.
+# (이름, 살 수 있는 ETF, ETF 눌림 기준, 5/5 종목 FCF 하한, 비상금(국채) 비중 한도)
+TBILL_VARIANTS = [("T0 비상금 10%(지금)", ("VOO",), 0.20, None, 0.10),
+                  ("T1 쉬는 현금 전부 국채", ("VOO",), 0.20, None, 1.0),
+                  ("T2 T1 + VOO -10%", ("VOO",), 0.10, None, 1.0),
+                  ("T3 T1 + 5/5는 FCF 4%", ("VOO",), 0.20, 0.04, 1.0),
+                  ("T4 T1 + VOO -10% + 5/5는 FCF 4%", ("VOO",), 0.10, 0.04, 1.0)]
+
+
+def run_buffett_variants(periods, series, tbill=False):
+    keep = (paper.CONV_MIN, screen.MIN_FCFY, paper.BUFFETT_ETFS, paper.BUFFETT_ETF_DIP, paper.BUFFETT_TOP_FCFY, paper.DRY_POWDER)
     out = []
     try:
         paper.CONV_MIN, screen.MIN_FCFY = 3, 0.06   # 버핏 계좌 자체는 3/5, 6%를 쓴다. 기본, 타이밍은 account_inputs에서 LOOSE_*를 따로 쓴다
-        for name, etfs, dip, top in BUFFETT_VARIANTS:
+        rows_v = TBILL_VARIANTS if tbill else [(n, a, b, c, paper.DRY_POWDER) for n, a, b, c in BUFFETT_VARIANTS]
+        for name, etfs, dip, top, dry in rows_v:
             paper.BUFFETT_ETFS = tuple(paper.ETFS) if etfs is None else etfs
-            paper.BUFFETT_ETF_DIP, paper.BUFFETT_TOP_FCFY = dip, top
+            paper.BUFFETT_ETF_DIP, paper.BUFFETT_TOP_FCFY, paper.DRY_POWDER = dip, top, dry
             res = simulate(periods, series, modes=("buffett",))
             summ = summarize(res)
             summ["name"] = name
@@ -209,7 +239,7 @@ def run_buffett_variants(periods, series):
                                        "n": round(sum(x["buffett"]["n"] for x in rows) / max(1, len(rows)), 1)}}
             out.append(summ)
     finally:
-        paper.CONV_MIN, screen.MIN_FCFY, paper.BUFFETT_ETFS, paper.BUFFETT_ETF_DIP, paper.BUFFETT_TOP_FCFY = keep
+        paper.CONV_MIN, screen.MIN_FCFY, paper.BUFFETT_ETFS, paper.BUFFETT_ETF_DIP, paper.BUFFETT_TOP_FCFY, paper.DRY_POWDER = keep
     return out
 
 
@@ -239,20 +269,22 @@ def main(data_dir):
     scr = json.loads(src.read_text(encoding="utf-8"))
     periods = scr["periods"]
     series = load_series(needed_tickers(periods))
+    splice_tbill(series)
     print(f"[enginebt] 가격 받은 티커 {len(series)}개, 분기 {len(periods)}개")
     if paper.BENCH not in series:
         raise RuntimeError("VOO 가격을 못 받음")
-    if os.environ.get("ENGINEBT_SET", "").strip() == "buffett":
-        variants = run_buffett_variants(periods, series)
+    sel = os.environ.get("ENGINEBT_SET", "").strip()
+    if sel in ("buffett", "tbill"):
+        variants = run_buffett_variants(periods, series, tbill=(sel == "tbill"))
     else:
         variants = run_variants(periods, series)
     (base / "out").mkdir(parents=True, exist_ok=True)
-    (base / "out" / ("engine_backtest_buffett.json" if os.environ.get("ENGINEBT_SET", "").strip() == "buffett" else "engine_backtest_variants.json")).write_text(json.dumps({"variants": variants, "note": __doc__}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (base / "out" / ({"buffett": "engine_backtest_buffett.json", "tbill": "engine_backtest_tbill.json"}.get(os.environ.get("ENGINEBT_SET", "").strip(), "engine_backtest_variants.json"))).write_text(json.dumps({"variants": variants, "note": __doc__}, ensure_ascii=False, indent=1), encoding="utf-8")
     f = lambda x: "-" if x is None else f"{x * 100:.1f}%"
     lines = []
     for v in variants:
         lines.append(f"[{v['name']}] {v['start']} ~ {v['end']}, 오류 {v['errors']}번")
         for m, r in v["accounts"].items():
-            lines.append(f"  {m} 주식 매수 {r['stock_buys']} 매도 {r['stock_sells']}(청산 {r['closed_stock']}건, 보유 중앙값 {r['median_hold_days']}일) 매도 사유 {r['sell_reasons']}")
+            lines.append(f"  {m} 주식 매수 {r['stock_buys']} 매도 {r['stock_sells']}(청산 {r['closed_stock']}건, 보유 중앙값 {r['median_hold_days']}일) 매도 사유 {r['sell_reasons']}, 5일 내 왕복 {r['quick_roundtrips']}")
             lines.append(f"  {m}: 연 {f(r['cagr'])} (VOO {f(r['voo_cagr'])}) | 2023 전 {f(r.get('cagr_before'))} vs {f(r.get('voo_cagr_before'))} | 후 {f(r.get('cagr_after'))} vs {f(r.get('voo_cagr_after'))} | 낙폭 {f(r['mdd'])} | 평균 현금 {f(v['avg'][m]['cash'])}, 종목 {v['avg'][m]['n']} | 매수 {r['buys']} 매도 {r['sells']}")
     return lines
