@@ -1,22 +1,61 @@
 {
- "generated": "2026-11-23T22:20Z",
+ "generated": "2026-11-24T00:54Z",
  "min_days": 126,
  "t_min": 2.0,
  "accounts": {
   "기본": {
+   "start": "2026-11-23",
+   "end": "2026-11-24",
+   "days": 1,
+   "return": 0.0,
+   "bench_return": 0.0,
+   "excess": 0.0,
+   "daily_excess_mean": 0.0,
+   "daily_excess_sd": 0.0,
+   "t": null,
+   "win_day_rate": 0.0,
+   "mdd": 0.0,
+   "bench_mdd": 0.0,
+   "trades": 3,
+   "turnover": 6.208100426539567e-05,
    "verdict": "판정 보류",
-   "reason": "기록이 2일 미만",
-   "days": 0
+   "reason": "기간 부족(1거래일 < 126). 지금 격차는 우연과 구분이 안 된다"
   },
   "타이밍": {
+   "start": "2026-11-23",
+   "end": "2026-11-24",
+   "days": 1,
+   "return": 0.0,
+   "bench_return": 0.0,
+   "excess": 0.0,
+   "daily_excess_mean": 0.0,
+   "daily_excess_sd": 0.0,
+   "t": null,
+   "win_day_rate": 0.0,
+   "mdd": 0.0,
+   "bench_mdd": 0.0,
+   "trades": 2,
+   "turnover": 2.4820133342267494e-05,
    "verdict": "판정 보류",
-   "reason": "기록이 2일 미만",
-   "days": 0
+   "reason": "기간 부족(1거래일 < 126). 지금 격차는 우연과 구분이 안 된다"
   },
   "버핏": {
+   "start": "2026-11-23",
+   "end": "2026-11-24",
+   "days": 1,
+   "return": 0.0,
+   "bench_return": 0.0,
+   "excess": 0.0,
+   "daily_excess_mean": 0.0,
+   "daily_excess_sd": 0.0,
+   "t": null,
+   "win_day_rate": 0.0,
+   "mdd": 0.0,
+   "bench_mdd": 0.0,
+   "trades": 4,
+   "turnover": 0.0001365782474201098,
    "verdict": "판정 보류",
-   "reason": "기록이 2일 미만",
-   "days": 0
+   "reason": "기간 부족(1거래일 < 126). 지금 격차는 우연과 구분이 안 된다"
   }
  }
 }
