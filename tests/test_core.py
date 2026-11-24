@@ -1872,3 +1872,17 @@ def test_screen_noy_metric_and_value_rules_registered():
     r6 = next(r for n, r in screen.RULES.items() if n.startswith("M6"))
     ok = {"roic": 0.3, "roic5min": 0.2, "noy": 0.05, "fcf5min": 1.0}
     assert r6["filter"](ok) and not r6["filter"]({**ok, "noy": None}) and not r6["filter"]({**ok, "roic5min": 0.05})
+
+
+def test_screen_capw_return_weights_by_market_cap_and_excludes_junk():
+    from moatradar import screen
+    scored = {"BIG": {"mcap": 900.0, "ret": 0.10, "roic": 0.3, "fcf": 1.0, "roic5min": 0.2},
+              "SMALL": {"mcap": 100.0, "ret": 0.00, "roic": 0.3, "fcf": 1.0, "roic5min": 0.2},
+              "JUNK": {"mcap": 500.0, "ret": -0.50, "roic": -0.1, "fcf": -5.0, "roic5min": 0.2},
+              "NOCAP": {"mcap": None, "ret": 0.9, "roic": 0.3, "fcf": 1.0, "roic5min": 0.2}}
+    x0 = next(r for n, r in screen.RULES.items() if n.startswith("X0"))
+    x1 = next(r for n, r in screen.RULES.items() if n.startswith("X1"))
+    r0, p0 = screen.capw_return(x0, scored)
+    r1, p1 = screen.capw_return(x1, scored)
+    assert abs(r0 - ((900 * .10 + 0 - 500 * .5) / 1500 - screen.COST)) < 1e-9 and p0[0] == "BIG" and "NOCAP" not in p0
+    assert abs(r1 - (0.09 - screen.COST)) < 1e-9 and "JUNK" not in p1
