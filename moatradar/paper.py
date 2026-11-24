@@ -18,6 +18,7 @@ DIP = 0.05            # 평단보다 5% 이상 내리면 추가매수 후보(눌
 RISE = 0.05           # 평단보다 5% 이상 오르면 추가매수 후보(상승 확인)
 ADD_FRAC = 0.5        # 추가매수는 남은 목표의 절반, 단 최소 첫 매수 크기
 STOP_ADD_DD = 0.20    # 평단보다 20% 넘게 빠지면 더 안 산다(물타기 중단)
+CONV_MIN = 3          # 타이밍, 버핏 계좌는 근거 충족이 이 값 미만이면 후보여도 대기(사용자 요청으로 무턱대고 사지 않게, 내가 정한 값, 검증 전). 기본 계좌는 비교 기준이라 적용 안 함
 ROIC_CAP = 1.0         # ROIC가 100%를 넘으면 투하자본이 너무 작아 숫자가 부풀려진 것으로 보고 믿지 않는다(내가 정한 상식선, 백테스트 전)
 MAX_HOLD = 25          # 개별 종목 보유 수 상한(계좌가 지저분해지지 않게). ETF, 파킹은 제외
 MAX_BUYS = 6          # 한 종목 최대 매수 횟수(안전장치)
@@ -974,6 +975,35 @@ def buffett_picks(last):
     return out, notes
 
 
+def apply_conv_floor(timing, tickers, dets):
+    """근거 충족이 CONV_MIN 미만인 종목은 타이밍 판정을 대기로 덮는다(타이밍, 버핏 계좌가 이 판정을 쓴다)."""
+    for t in tickers:
+        n, tot = conviction(dets.get(t))
+        if n < CONV_MIN:
+            timing[t] = (False, f"대기: 근거 충족 {n}/{tot} (최소 {CONV_MIN} 필요)")
+    return timing
+
+
+def watch_update(path, snap_date, picks, prices, today):
+    """모멘텀 후보(M3)를 계좌에 안 넣고 지켜보기만 한다. 후보가 바뀐 분기마다 그 시점 가격을 기록하고, 이후 같은 비중 평균 수익률을 VOO와 비교한다.
+    가격 기준(배당 제외, 양쪽 같음). 가격을 못 받은 종목은 빼고 센다."""
+    w = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"snapshots": []}
+    if snap_date and not any(x["date"] == snap_date for x in w["snapshots"]) and BENCH in prices:
+        p0 = {t: prices[t] for t in picks if t in prices}
+        if p0:
+            w["snapshots"].append({"date": snap_date, "taken": today, "picks": p0, "bench_start": prices[BENCH]})
+    for x in w["snapshots"]:
+        r = [prices[t] / p - 1 for t, p in x["picks"].items() if t in prices and p > 0]
+        if r and BENCH in prices:
+            x["ret"] = sum(r) / len(r)
+            x["bench_ret"] = prices[BENCH] / x["bench_start"] - 1
+            x["excess"] = x["ret"] - x["bench_ret"]
+            x["n"] = len(r)
+            x["asof"] = today
+    path.write_text(json.dumps(w, ensure_ascii=False, indent=1), encoding="utf-8")
+    return w
+
+
 def main(data_dir, today=None):
     """엔진 선정 종목으로 모의투자 세 계좌를 돌린다. 기본/타이밍은 S2, 버핏은 S5+S6 + ETF 눌림."""
     from . import screen
@@ -999,8 +1029,10 @@ def main(data_dir, today=None):
         lp = base / "paper" / lname
         if lp.exists():
             held |= set(json.loads(lp.read_text(encoding="utf-8")).get("positions", {}).keys())
+    m3n = next((n for n in last["rules"] if n.startswith("M3")), None)
+    m3 = last["rules"][m3n]["picks"] if m3n else []
     prices, closes, bench_date, divs = {}, {}, None, {}
-    for t in set(picks) | set(bpicks) | set(ETFS) | set(HEDGES) | held | {BENCH, PARK_CASH}:
+    for t in set(picks) | set(bpicks) | set(m3) | set(ETFS) | set(HEDGES) | held | {BENCH, PARK_CASH}:
         try:
             rows, _, dv = screen.fetch_full(t)
             divs[t] = dv
@@ -1013,6 +1045,13 @@ def main(data_dir, today=None):
     if BENCH not in prices:
         raise RuntimeError("VOO 가격을 못 받음")
     timing = {t: timing_ok(closes[t]) for t in closes if t != BENCH}
+    r5n = next(n for n in last["rules"] if n.startswith("S5"))
+    r6n = next(n for n in last["rules"] if n.startswith("S6"))
+    bdet = {SAME_CO.get(t, t): d for n in (r5n, r6n) for t, d in last["rules"][n].get("detail", {}).items()}
+    apply_conv_floor(timing, [t for t in picks if t in timing], sdet)
+    apply_conv_floor(timing, [t for t in bpicks if t in timing and t not in picks], bdet)
+    if m3:
+        watch_update(base / "paper" / "watch_momentum.json", last.get("date"), m3, prices, today)
     etf = {t: etf_ok(closes[t]) for t in ETFS if t in closes}
     from . import hedgetest
     allowed = hedgetest.passed_set(base)   # 과거 시험(hedge_test.json)을 통과한 방어자산만 산다. 파일이 없으면 안 산다
