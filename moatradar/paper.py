@@ -1028,7 +1028,7 @@ def advance_account(ledger, mode, picks, prices, timing, today, now, fx, market_
         ledger["force_sell"] = {t: "ROIC 신뢰 불가(자본 0 이하이거나 100% 초과로 숫자가 부풀려짐)라 정리, 필터 적용 전에 산 종목"
                                 for t, q in ledger["positions"].items() if q.get("kind") != "etf" and (dets or {}).get(t) and not roic_trusted(dets[t])}
         if mode == "base":
-            ledger = step(ledger, picks, prices, today, fx=fx, max_new=MAX_NEW, notes=base_notes(notes, timing), etf=etf, park="voo")
+            ledger = step(ledger, picks, prices, today, allow=timing, fx=fx, max_new=MAX_NEW, notes=base_notes(notes, timing), etf=etf, park="voo")
         elif mode == "timing":
             ledger = step(ledger, picks, prices, today, allow=timing, note=TIMING_NOTE, fx=fx, max_new=MAX_NEW, notes=timing_notes(notes, timing), etf=etf, park="cash")
         else:
@@ -1038,7 +1038,7 @@ def advance_account(ledger, mode, picks, prices, timing, today, now, fx, market_
     elif market_open_today and can_fx and not missing and TRADE_FROM_UTC <= now.hour < TRADE_TO_UTC and ledger.get("last_step") == today:
         # 하루 한 번 정해진 판단 뒤에도 장중에는 계속 확인한다. 가격이 괜찮아져서 살 만해지면 오늘 남은 신규 자리만큼만 산다
         if mode == "base":
-            ledger = step(ledger, picks, prices, today, fx=fx, max_new=MAX_NEW, notes=base_notes(notes, timing), etf=etf, park="voo", buys_only=True)
+            ledger = step(ledger, picks, prices, today, allow=timing, fx=fx, max_new=MAX_NEW, notes=base_notes(notes, timing), etf=etf, park="voo", buys_only=True)
         elif mode == "timing":
             ledger = step(ledger, picks, prices, today, allow=timing, note=TIMING_NOTE, fx=fx, max_new=MAX_NEW, notes=timing_notes(notes, timing), etf=etf, park="cash", buys_only=True)
         else:
@@ -1166,7 +1166,7 @@ def buffett_notes(notes, timing=None):
 def base_notes(notes, timing=None):
     """기본 계좌는 가격 시점을 안 보는 비교 기준이라, 왜 오늘 샀는지(첫 거래일에 선정 종목을 바로 담음)와 참고용 타이밍 수치를 같이 적는다."""
     t0 = timing or {}
-    return {t: f"{n} / 기본 계좌는 시점 판단 없이 선정되면 바로 담는 비교 기준" + (f" (참고, 매수엔 안 씀: {t0[t][1]})" if t in t0 else "") for t, n in (notes or {}).items()}
+    return {t: f"{n} / 기본 계좌는 가격 시점은 안 보고 버핏 필터(확신 점수 3/5 이상, FCF 수익률 6% 이상)만 통과하면 담는다" + (f", {t0[t][1]}" if t in t0 and t0[t][1] else "") for t, n in (notes or {}).items()}
 
 
 def roic_trusted(d):
@@ -1303,7 +1303,10 @@ def account_inputs(last, closes, allowed=()):
     picks, bpicks = candidates["base"]["picks"], candidates["buffett"]["picks"]
     sdet, bdet = candidates["base"]["dets"], candidates["buffett"]["dets"]
     raw = {t: timing_ok(closes[t]) for t in closes if t != BENCH}
-    timing = apply_conv_floor(dict(raw), [t for t in picks if t in raw], sdet)   # 기본, 타이밍 계좌용
+    ab = [t for t in picks if t in raw]
+    # 사용자 결정(2026-11-24): 세 계좌 모두 버핏 필터(확신 점수 3/5 이상 + A급 FCF 수익률 6% 이상)를 새 매수 문으로 쓴다
+    timing = apply_a_grade(apply_conv_floor(dict(raw), ab, sdet), ab, sdet)   # 타이밍 계좌: 가격 추세 + 버핏 필터
+    timing_base = apply_a_grade(apply_conv_floor({t: (True, "") for t in raw}, ab, sdet), ab, sdet)   # 기본 계좌: 가격 추세는 안 보고 버핏 필터만
     nt = {t: (True, "") for t in raw}   # 버핏 계좌는 가격 추세를 안 본다(이동평균과 급락 필터 없음). 확신 점수 하한과 A급 FCF 조건은 그대로
     timing_b = apply_a_grade(apply_conv_floor(nt, [t for t in bpicks if t in raw], bdet), [t for t in bpicks if t in raw], bdet)   # 버핏 계좌용: A급만
     etf = {t: etf_ok(closes[t]) for t in ETFS if t in closes}
@@ -1311,7 +1314,7 @@ def account_inputs(last, closes, allowed=()):
         e = hedge_entry(t, closes[t], allowed) if t in closes else None
         if e is not None:
             etf[t] = e
-    return {mode: {**values, "timing": timing_b if mode == "buffett" else timing, "etf": etf}
+    return {mode: {**values, "timing": timing_b if mode == "buffett" else timing_base if mode == "base" else timing, "etf": etf}
             for mode, values in candidates.items()}
 
 
