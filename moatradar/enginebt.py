@@ -164,6 +164,30 @@ def summarize(res):
     return out
 
 
+# 사전 등록(결과를 보기 전에 고정): 필터를 단계적으로만 푼다. (이름, 근거 충족 최소 점수, FCF 수익률 하한). 하한 -1은 값만 있으면 통과.
+# 5개 전부를 보고하고 최고만 고르지 않는다. 푸는 방향으로 수익이 일관되게 달라지는지 본다.
+# 한계: 버핏 계좌 후보(S5, S6)는 스크린이 이미 FCF 6% 기준으로 뽑아 둬서 이 변형으로는 거의 안 바뀐다. 의미 있는 건 기본, 타이밍 계좌다.
+FILTER_VARIANTS = [("A 현재(점수 3/5, FCF 6%)", 3, 0.06), ("B FCF 하한만 4%", 3, 0.04), ("C 점수 3/5만(FCF 하한 없음)", 3, -1.0),
+                   ("D 점수 2/5만", 2, -1.0), ("E 점수 필터 전부 끔(ROIC 신뢰 필터만)", 0, -1.0)]
+
+
+def run_variants(periods, series, variants=FILTER_VARIANTS):
+    keep = (paper.CONV_MIN, screen.MIN_FCFY)
+    out = []
+    try:
+        for name, cmin, fy in variants:
+            paper.CONV_MIN, screen.MIN_FCFY = cmin, fy
+            res = simulate(periods, series)
+            summ = summarize(res)
+            summ["name"] = name
+            summ["avg"] = {m: {"cash": round(sum(x[m]["cash"] for x in res["monthly"] if "error" not in x and x[m]["cash"] is not None) / max(1, sum(1 for x in res["monthly"] if "error" not in x)), 3),
+                               "n": round(sum(x[m]["n"] for x in res["monthly"] if "error" not in x) / max(1, sum(1 for x in res["monthly"] if "error" not in x)), 1)} for m in MODES}
+            out.append(summ)
+    finally:
+        paper.CONV_MIN, screen.MIN_FCFY = keep
+    return out
+
+
 def main(data_dir):
     base = Path(data_dir)
     src = base / "out" / "screen_sp500_pit.json"
@@ -173,12 +197,13 @@ def main(data_dir):
     print(f"[enginebt] 가격 받은 티커 {len(series)}개, 분기 {len(periods)}개")
     if paper.BENCH not in series:
         raise RuntimeError("VOO 가격을 못 받음")
-    res = simulate(periods, series)
-    summ = summarize(res)
+    variants = run_variants(periods, series)
     (base / "out").mkdir(parents=True, exist_ok=True)
-    (base / "out" / "engine_backtest.json").write_text(json.dumps({"summary": summ, "monthly": res["monthly"], "note": __doc__}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (base / "out" / "engine_backtest_variants.json").write_text(json.dumps({"variants": variants, "note": __doc__}, ensure_ascii=False, indent=1), encoding="utf-8")
     f = lambda x: "-" if x is None else f"{x * 100:.1f}%"
-    lines = [f"엔진 재생 {summ['start']} ~ {summ['end']}, 오류 난 날 {summ['errors']}번"]
-    for m, r in summ["accounts"].items():
-        lines.append(f"{m}: 연 {f(r['cagr'])} (VOO {f(r['voo_cagr'])}) | 2023 전 {f(r.get('cagr_before'))} vs {f(r.get('voo_cagr_before'))} | 2023 후 {f(r.get('cagr_after'))} vs {f(r.get('voo_cagr_after'))} | 최대낙폭 {f(r['mdd'])} (VOO {f(r['voo_mdd'])}) | 매수 {r['buys']} 매도 {r['sells']}")
+    lines = []
+    for v in variants:
+        lines.append(f"[{v['name']}] {v['start']} ~ {v['end']}, 오류 {v['errors']}번")
+        for m, r in v["accounts"].items():
+            lines.append(f"  {m}: 연 {f(r['cagr'])} (VOO {f(r['voo_cagr'])}) | 2023 전 {f(r.get('cagr_before'))} vs {f(r.get('voo_cagr_before'))} | 후 {f(r.get('cagr_after'))} vs {f(r.get('voo_cagr_after'))} | 낙폭 {f(r['mdd'])} | 평균 현금 {f(v['avg'][m]['cash'])}, 종목 {v['avg'][m]['n']} | 매수 {r['buys']} 매도 {r['sells']}")
     return lines
