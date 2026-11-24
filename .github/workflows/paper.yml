@@ -36,6 +36,8 @@ jobs:
         run: python -m moatradar paper
       - name: Evaluate vs VOO (read only)
         run: python -m moatradar evaluate
+      - name: Refresh chart-only market history
+        run: python .github/scripts/update-chart-history.py .
       - name: Commit paper ledger
         run: |
           git config user.name "moatradar-bot"
