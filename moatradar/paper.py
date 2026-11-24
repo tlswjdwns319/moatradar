@@ -19,6 +19,9 @@ GAP_DAYS = 14         # 추가매수 최소 간격
 DIP = 0.05            # 평단보다 5% 이상 내리면 추가매수 후보(눌림목)
 RISE = 0.05           # 평단보다 5% 이상 오르면 추가매수 후보(상승 확인)
 ADD_FRAC = 0.5        # 추가매수는 남은 목표의 절반, 단 최소 첫 매수 크기
+BROKEN_SELL = "loose"    # 버핏 계좌 매도: 사업 악화(느슨한 기준)일 때만. "strict"면 점수표 탈락 기준, None이면 예전 60거래일 탈락 매도
+BUFFETT_ADD_DD = None    # 버핏은 사업이 멀쩡한 채로 값이 빠지면 더 산다(코카콜라 1988, 애플). 사업 악화는 위 매도 문이 막는다
+BROKEN = {"roic": 0.06, "roic5min": 0.05, "de": 2.0, "revcagr3": -0.05, "opm_chg3": -0.06}   # 사업 악화 기준. 내가 정한 값(사 때 기준의 거의 절반), 백테스트 전에 고정
 STOP_ADD_DD = 0.20    # 평단보다 20% 넘게 빠지면 더 안 산다(물타기 중단)
 LOOSE_CONV_MIN = 2   # 기본, 타이밍 계좌의 근거 충족 최소 점수(2026-11-25 완화: 엔진 재생 백테스트에서 3/5와 FCF 6% 문은 현금만 40% 놀게 했다)
 LOOSE_FCFY = -1.0    # 기본, 타이밍 계좌는 FCF 수익률 하한을 두지 않는다(값이 없으면 여전히 대기). 버핏 계좌만 A급 6% 하한 유지
@@ -336,7 +339,7 @@ def new_today(ledger, today):
     return sum(1 for t in ledger["trades"] if t["date"] == today and t["side"] == "BUY" and not str(t.get("reason", "")).startswith(skip))
 
 
-def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=None, etf=None, max_new=None, notes=None, park=False, buys_only=False, n_max=N_MAX, extra_ok=None, hard_cap=None):
+def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=None, etf=None, max_new=None, notes=None, park=False, buys_only=False, n_max=N_MAX, extra_ok=None, hard_cap=None, add_dd=STOP_ADD_DD, sell_only_forced=False):
     """하루치 판단. buys_only면 장중 재확인용: 매도 판정(탈락 일수)과 파킹은 건너뛰고 오늘 남은 신규 매수 자리만 본다. prices에 없는 종목은 건드리지 않는다(가격을 모르면 사지도 팔지도 않는다)."""
     picks = [t for t in picks if t in prices and t not in (ledger.get("force_sell") or {})]   # 강제 정리 대상은 같은 날 다시 사지 않는다
     krw_mode = ledger.get("cash_krw") is not None
@@ -354,7 +357,7 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
             continue
         ledger["dropped"][t] = ledger["dropped"].get(t, 0) + 1
         forced = (ledger.get("force_sell") or {}).get(t)
-        if ledger["dropped"][t] >= DROP_SELL or forced:
+        if forced or (ledger["dropped"][t] >= DROP_SELL and not sell_only_forced):   # 버핏 계좌는 선정에서 빠졌다고 안 판다. 사업이 나빠졌을 때만
             pos = ledger["positions"].pop(t)
             px = prices[t] * (1 - COST)
             proceeds = pos["qty"] * px
@@ -415,7 +418,7 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
                 continue
             chg = px_now / pos["avg_cost"] - 1
             remaining = target - pos["qty"] * pos["avg_cost"]
-            if chg <= -STOP_ADD_DD or remaining < target * 0.05:
+            if (add_dd is not None and chg <= -add_dd) or remaining < target * 0.05:
                 continue
             if chg <= -DIP:
                 why = f"하락 추가매수 (평단 대비 {chg * 100:+.1f}%)"
@@ -1033,13 +1036,18 @@ def advance_account(ledger, mode, picks, prices, timing, today, now, fx, market_
         rebase_bench(ledger, prices, today)   # 첫 거래일에만(거래 0건, 매매 단계 미실행 장부)
         ledger["force_sell"] = {t: "ROIC 신뢰 불가(자본 0 이하이거나 100% 초과로 숫자가 부풀려짐)라 정리, 필터 적용 전에 산 종목"
                                 for t, q in ledger["positions"].items() if q.get("kind") != "etf" and (dets or {}).get(t) and not roic_trusted(dets[t])}
+        if mode == "buffett" and BROKEN_SELL:   # 사업이 나빠진 보유 종목은 정리한다(가격 때문에 선정에서 빠진 건 안 판다)
+            for t, q in ledger["positions"].items():
+                r = q.get("kind") != "etf" and broken_reason((dets or {}).get(SAME_CO.get(t, t)) or (dets or {}).get(t), strict=(BROKEN_SELL == "strict"))
+                if r and t not in ledger["force_sell"]:
+                    ledger["force_sell"][t] = r
         if mode == "base":
             ledger = step(ledger, picks, prices, today, allow=timing, fx=fx, max_new=MAX_NEW, notes=base_notes(notes, timing), etf=etf, park="voo")
         elif mode == "timing":
             ledger = step(ledger, picks, prices, today, allow=timing, note=TIMING_NOTE, fx=fx, max_new=MAX_NEW, notes=timing_notes(notes, timing), etf=etf, park="cash")
         else:
             ledger = step(ledger, picks, prices, today, strategy="BUFFETT", allow=timing, note=BUFFETT_NOTE, fx=fx,
-                          etf=etf, max_new=MAX_NEW, notes=buffett_notes(notes, timing), park=True, n_max=BUFFETT_N, extra_ok=extra, hard_cap=BUFFETT_MAX)
+                          etf=etf, max_new=MAX_NEW, notes=buffett_notes(notes, timing), park=True, n_max=BUFFETT_N, extra_ok=extra, hard_cap=BUFFETT_MAX, add_dd=BUFFETT_ADD_DD, sell_only_forced=bool(BROKEN_SELL))
         ledger["last_step"] = today
     elif market_open_today and can_fx and not missing and TRADE_FROM_UTC <= now.hour < TRADE_TO_UTC and ledger.get("last_step") == today:
         # 하루 한 번 정해진 판단 뒤에도 장중에는 계속 확인한다. 가격이 괜찮아져서 살 만해지면 오늘 남은 신규 자리만큼만 산다
@@ -1049,7 +1057,7 @@ def advance_account(ledger, mode, picks, prices, timing, today, now, fx, market_
             ledger = step(ledger, picks, prices, today, allow=timing, note=TIMING_NOTE, fx=fx, max_new=MAX_NEW, notes=timing_notes(notes, timing), etf=etf, park="cash", buys_only=True)
         else:
             ledger = step(ledger, picks, prices, today, strategy="BUFFETT", allow=timing, note=BUFFETT_NOTE, fx=fx,
-                          etf=etf, max_new=MAX_NEW, notes=buffett_notes(notes, timing), park=True, buys_only=True, n_max=BUFFETT_N, extra_ok=extra, hard_cap=BUFFETT_MAX)
+                          etf=etf, max_new=MAX_NEW, notes=buffett_notes(notes, timing), park=True, buys_only=True, n_max=BUFFETT_N, extra_ok=extra, hard_cap=BUFFETT_MAX, add_dd=BUFFETT_ADD_DD, sell_only_forced=bool(BROKEN_SELL))
     ledger.pop("force_sell", None)
     stamp_prices(ledger, prices, today)  # Include positions bought in this transition.
     ledger.setdefault("report_queue", []).extend(ledger["trades"][n0:])
@@ -1173,6 +1181,24 @@ def base_notes(notes, timing=None):
     """기본 계좌는 가격 시점을 안 보는 비교 기준이라, 왜 오늘 샀는지(첫 거래일에 선정 종목을 바로 담음)와 참고용 타이밍 수치를 같이 적는다."""
     t0 = timing or {}
     return {t: f"{n} / 기본 계좌는 가격 시점은 안 보고 완화한 필터(확신 점수 2/5 이상, FCF 수익률 하한 없음)만 통과하면 담는다" + (f", {t0[t][1]}" if t in t0 and t0[t][1] else "") for t, n in (notes or {}).items()}
+
+
+def broken_reason(d, strict=False):
+    """버핏은 사업이 나빠졌을 때만 판다. 값이 없는 항목은 나빠졌다고 보지 않는다(판 근거가 없다). strict면 살 때 쓴 점수표 기준 그대로."""
+    d = d or {}
+    g = lambda k: d.get(k)
+    if strict:
+        lim = {"roic": 0.12, "roic5min": 0.10, "de": 1.0, "revcagr3": 0.0, "opm_chg3": -0.03}
+    else:
+        lim = BROKEN
+    bad = []
+    if g("roic") is not None and g("roic") < lim["roic"]: bad.append(f"ROIC {g('roic') * 100:.0f}%")
+    if g("roic5min") is not None and g("roic5min") < lim["roic5min"]: bad.append(f"5년 최저 ROIC {g('roic5min') * 100:.0f}%")
+    if d.get("fcf5pos") is False: bad.append("5년 안에 FCF 적자 해가 있음")
+    if g("de") is not None and g("de") > lim["de"]: bad.append(f"부채비율 {g('de'):.1f}배")
+    if g("revcagr3") is not None and g("revcagr3") < lim["revcagr3"]: bad.append(f"3년 매출 {g('revcagr3') * 100:+.0f}%")
+    if g("opm_chg3") is not None and g("opm_chg3") < lim["opm_chg3"]: bad.append(f"영업이익률 {g('opm_chg3') * 100:+.1f}%p")
+    return ("사업 악화: " + ", ".join(bad)) if bad else None
 
 
 def roic_trusted(d):
@@ -1304,7 +1330,8 @@ def candidate_accounts(last):
     snotes = s2_notes(last, name)
     r5n = next(n for n in last["rules"] if n.startswith("S5"))
     r6n = next(n for n in last["rules"] if n.startswith("S6"))
-    bdet = {SAME_CO.get(t, t): d for n in (r5n, r6n) for t, d in last["rules"][n].get("detail", {}).items()}
+    bdet = {SAME_CO.get(t, t): h for t, h in (last.get("health") or {}).items()}   # 전 종목 상태(보유 종목이 후보에서 빠져도 사업 악화를 보려고)
+    bdet.update({SAME_CO.get(t, t): d for n in (r5n, r6n) for t, d in last["rules"][n].get("detail", {}).items()})
     bad_b = [t for t in bpicks if not roic_trusted(bdet.get(SAME_CO.get(t, t)))]
     if bad_b:   # 버핏 후보에도 같은 문을 건다. 안 걸면 사자마자 다음 날 강제 매도되는 왕복이 매일 반복된다(백테스트에서 BBY가 245번)
         print(f"[paper] 버핏 후보 중 ROIC 신뢰 불가로 제외: {bad_b}")
@@ -1332,9 +1359,7 @@ def account_inputs(last, closes, allowed=()):
         if e is not None:
             etf[t] = e
     etf_b = {t: etf_ok(closes[t], BUFFETT_ETF_DIP) for t in BUFFETT_ETFS if t in closes}
-    for t in HEDGES:   # 버핏 계좌도 금 방어는 그대로
-        if t in etf:
-            etf_b[t] = etf[t]
+    # 버핏 계좌에는 금을 안 둔다: 버핏은 2011년 주주 서한에서 금을 "아무것도 만들어내지 못하는 자산"이라고 했다
     return {mode: {**values, "timing": timing_b if mode == "buffett" else timing_base if mode == "base" else timing, "etf": etf_b if mode == "buffett" else etf}
             for mode, values in candidates.items()}
 

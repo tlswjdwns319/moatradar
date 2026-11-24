@@ -222,6 +222,33 @@ TBILL_VARIANTS = [("T0 비상금 10%(지금)", ("VOO",), 0.20, None, 0.10),
                   ("T4 T1 + VOO -10% + 5/5는 FCF 4%", ("VOO",), 0.10, 0.04, 1.0)]
 
 
+# 매도 세트(사전등록, 결과 보기 전): 버핏은 사업이 나빠졌을 때만 판다. 동결한 나머지 설정(VOO -10%, 쉬는 현금 전부 SGOV)은 그대로.
+# (이름, 매도 방식, 물타기 중단 하락폭)
+SELL_VARIANTS = [("U0 예전: 60거래일 탈락 매도 + 20% 넘게 빠지면 물타기 중단", None, 0.20),
+                 ("U1 사업 악화(느슨한 기준) 때만 매도 + 물타기 제한 없음", "loose", None),
+                 ("U2 점수표 탈락(엄격한 기준) 때만 매도 + 물타기 제한 없음", "strict", None),
+                 ("U3 사업 악화(느슨) 때만 매도 + 20% 넘게 빠지면 물타기 중단", "loose", 0.20)]
+
+
+def run_sell_variants(periods, series):
+    keep = (paper.CONV_MIN, screen.MIN_FCFY, paper.BROKEN_SELL, paper.BUFFETT_ADD_DD)
+    out = []
+    try:
+        paper.CONV_MIN, screen.MIN_FCFY = 3, 0.06
+        for name, mode, dd in SELL_VARIANTS:
+            paper.BROKEN_SELL, paper.BUFFETT_ADD_DD = mode, dd
+            res = simulate(periods, series, modes=("buffett",))
+            summ = summarize(res)
+            summ["name"] = name
+            rows = [x for x in res["monthly"] if "error" not in x]
+            summ["avg"] = {"buffett": {"cash": round(sum(x["buffett"]["cash"] for x in rows if x["buffett"]["cash"] is not None) / max(1, len(rows)), 3),
+                                       "n": round(sum(x["buffett"]["n"] for x in rows) / max(1, len(rows)), 1)}}
+            out.append(summ)
+    finally:
+        paper.CONV_MIN, screen.MIN_FCFY, paper.BROKEN_SELL, paper.BUFFETT_ADD_DD = keep
+    return out
+
+
 def run_buffett_variants(periods, series, tbill=False):
     keep = (paper.CONV_MIN, screen.MIN_FCFY, paper.BUFFETT_ETFS, paper.BUFFETT_ETF_DIP, paper.BUFFETT_TOP_FCFY, paper.DRY_POWDER)
     out = []
@@ -274,12 +301,14 @@ def main(data_dir):
     if paper.BENCH not in series:
         raise RuntimeError("VOO 가격을 못 받음")
     sel = os.environ.get("ENGINEBT_SET", "").strip()
-    if sel in ("buffett", "tbill"):
+    if sel == "sell":
+        variants = run_sell_variants(periods, series)
+    elif sel in ("buffett", "tbill"):
         variants = run_buffett_variants(periods, series, tbill=(sel == "tbill"))
     else:
         variants = run_variants(periods, series)
     (base / "out").mkdir(parents=True, exist_ok=True)
-    (base / "out" / ({"buffett": "engine_backtest_buffett.json", "tbill": "engine_backtest_tbill.json"}.get(os.environ.get("ENGINEBT_SET", "").strip(), "engine_backtest_variants.json"))).write_text(json.dumps({"variants": variants, "note": __doc__}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (base / "out" / ({"buffett": "engine_backtest_buffett.json", "tbill": "engine_backtest_tbill.json", "sell": "engine_backtest_sell.json"}.get(os.environ.get("ENGINEBT_SET", "").strip(), "engine_backtest_variants.json"))).write_text(json.dumps({"variants": variants, "note": __doc__}, ensure_ascii=False, indent=1), encoding="utf-8")
     f = lambda x: "-" if x is None else f"{x * 100:.1f}%"
     lines = []
     for v in variants:

@@ -84,6 +84,18 @@ def _scorecard_ok(m):
 DETAIL_KEYS = ("roic", "roic5min", "de", "fcfy", "revcagr3", "opm_chg3")
 
 
+def health_of(scored):
+    """분기마다 전 종목의 사업 상태 수치. 보유 종목이 선정에서 빠져도 사업이 나빠졌는지 보려고 남긴다(값 없으면 None, 추정 안 함)."""
+    out = {}
+    for t, m in scored.items():
+        h = {k: (round(m[k], 4) if isinstance(m.get(k), (int, float)) else None) for k in DETAIL_KEYS}
+        f5 = m.get("fcf5min")
+        h["fcf5pos"] = None if f5 is None else bool(f5 > 0)
+        if any(v is not None for v in h.values()):
+            out[t] = h
+    return out
+
+
 def attach_detail(period, scored, only=None):
     """선정 종목의 근거 수치를 규칙별 detail로 남긴다(매수 이유에 실제 값을 쓰려고). 값이 없으면 None 그대로(추정 안 함).
     티커가 아닌 항목(워크포워드 이름 등)과 빈 규칙은 건너뛴다."""
@@ -680,8 +692,10 @@ def run(universe, annuals, prices, bench, berk=(), open_out=None, insider=None, 
     if all_detail:   # 엔진 재생 백테스트용: 엔진이 쓰는 S2, S5, S6 후보의 근거 수치를 모든 분기에 남긴다(파일이 커지지 않게 이 3개 규칙만)
         for p, sn in zip(periods, snaps):
             attach_detail(p, sn[1], only=("S2", "S5", "S6"))
+            p["health"] = health_of(sn[1])
     if periods:
-        attach_detail(periods[-1], snaps[-1][1])   # 마지막 분기만(파일 크기 때문)
+        attach_detail(periods[-1], snaps[-1][1])
+        periods[-1]["health"] = health_of(snaps[-1][1])   # 마지막 분기만(파일 크기 때문)
     series = {f"V ROIC 상위 {n}, {k}분기마다 교체": variant_series(snaps, n, k) for n, k in VARIANTS}
     for name, ser in series.items():
         for p, x in zip(periods, ser):
