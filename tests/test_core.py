@@ -1917,3 +1917,16 @@ def test_insider_parse_zip_keeps_only_officer_director_open_market_purchases_and
         z.writestr("NONDERIV_TRANS.tsv", "ACCESSION_NUMBER\tTRANS_CODE\tTRANS_SHARES\tTRANS_PRICEPERSHARE\tTRANS_ACQUIRED_DISP_CD\nA1\tP\t10\t5\tA\nA2\tP\t10\t5\tA\nA3\tS\t10\t5\tD\n")
     assert insider.parse_zip(buf.getvalue()) == [("AAPL", "2024-02-05", "111", 50.0)]   # 10퍼센트 주주 매수와 매도는 뺀다
     assert insider.window_stats([("2024-02-05", "111", 50.0), ("2023-01-01", "333", 9.0), ("2024-03-01", "444", 1.0)], "2024-03-01") == (1, 50.0)   # 90일 밖과 당일 이후는 뺀다
+
+
+def test_paper_morning_text_lists_holdings_with_gauges_and_etf_line():
+    from moatradar import paper
+    s, q = _report_inputs()
+    s["positions"] = [{"ticker": "CTAS", "value": 124.0, "value_krw": 167000.0, "pnl_pct": 0.004, "pnl_pct_krw": 0.004, "fill_pct": 0.33},
+                      {"ticker": "SGOV", "value": 743.0, "value_krw": 999000.0, "pnl_pct": 0.0, "fill_pct": 2.0}]
+    s["conv"] = {"CTAS": [4, 5]}
+    t = paper.morning_text("버핏", "d", s, [], [])
+    assert "지금 들고 있는 종목 1개" in t and "확신 점수(지금 기준) 4/5" in t and "\n\U0001F7E9\U0001F7E9\U0001F7E9\U0001F7E9\u2B1C\n" in t
+    assert "넣기로 한 돈 중 채운 비율 33%" in t and "ETF: " in t and "SGOV" in t
+    s["conv"] = {}
+    assert "확신 점수(지금 기준)" not in paper.morning_text("버핏", "d", s, [], [])   # 점수 값이 없으면 지어내지 않는다
