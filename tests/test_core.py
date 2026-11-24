@@ -1838,3 +1838,13 @@ def test_paper_dividend_journal_in_summary_and_report_line():
     assert d and abs(d[0]["total"] - 1.0) < 1e-9 and d[0]["total_krw"] == 1000.0 and d[0]["fx"] == 1000.0
     s = P.summary(led, prices, "2026-11-25", fx_now=1000.0)
     assert s["dividends"][-1]["ticker"] == "SGOV" and abs(s["dividend_total_usd"] - 1.0) < 1e-9 and s["dividend_total_krw"] == 1000.0
+
+
+def test_paper_activity_feed_lists_trades_and_dividends_newest_first():
+    import moatradar.paper as P
+    led = {"trades": [{"date": "2026-11-20", "ticker": "A", "side": "BUY", "qty": 2.0, "price": 10.0, "krw": 26000.0, "fx": 1300.0},
+                      {"date": "2026-11-23", "ticker": "A", "side": "SELL", "qty": 1.0, "price": 12.0, "krw": 15600.0, "fx": 1300.0}],
+           "dividends": [{"date": "2026-11-22", "ticker": "A", "qty": 2.0, "per_share": 0.5, "total": 1.0, "fx": 1300.0, "total_krw": 1300.0}]}
+    f = P.activity_feed(led)
+    assert [r["kind"] for r in f] == ["매도", "배당", "매수"]
+    assert f[0]["usd"] == 12.0 and f[1]["usd"] == 1.0 and f[1]["krw"] == 1300.0 and f[2]["usd"] == -20.0 and f[2]["krw"] == -26000.0

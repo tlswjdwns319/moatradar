@@ -482,6 +482,23 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
     return ledger
 
 
+def activity_feed(ledger, limit=100):
+    """거래 내역 한 목록: 매수, 매도, 배당 입금을 날짜 최신순으로. 금액은 장부 값 그대로(수수료 제외, 부호는 내 현금 기준). 잔액은 원화와 달러가 섞여 있어 넣지 않는다."""
+    rows = []
+    for i, t in enumerate(ledger.get("trades", [])):
+        amt = t["qty"] * t["price"]
+        sign = -1 if t["side"] == "BUY" else 1
+        rows.append({"date": t["date"], "kind": "매수" if t["side"] == "BUY" else "매도", "ticker": t["ticker"], "qty": t["qty"], "price": t["price"],
+                     "usd": sign * amt, "krw": (sign * t["krw"]) if t.get("krw") is not None else None, "fx": t.get("fx"), "fee_usd": amt * COST, "_o": (t["date"], 1, i)})
+    for i, d in enumerate(ledger.get("dividends", [])):
+        rows.append({"date": d["date"], "kind": "배당", "ticker": d["ticker"], "qty": d["qty"], "price": d["per_share"],
+                     "usd": d["total"], "krw": d.get("total_krw"), "fx": d.get("fx"), "fee_usd": 0.0, "_o": (d["date"], 0, i)})
+    rows.sort(key=lambda r: r["_o"], reverse=True)
+    for r in rows:
+        r.pop("_o")
+    return rows[:limit]
+
+
 def summary(ledger, prices, today, fx_now=None):
     fxe = fx_now or ledger.get("last_fx")
     pos = []
@@ -519,6 +536,7 @@ def summary(ledger, prices, today, fx_now=None):
             "recent_trades": ledger["trades"][-20:], "history": ledger.get("history", []),
             "position_history": ledger.get("position_history", {}),
             "dividends": ledger.get("dividends", [])[-50:],   # 배당 일지(최근 50건). 달러와 받은 날 환율 기준 원화
+            "activity": activity_feed(ledger),   # 토스식 거래 내역(매수, 매도, 배당 입금). 최신순
             "dividend_total_usd": sum(d["total"] for d in ledger.get("dividends", [])),
             "dividend_total_krw": sum(d.get("total_krw", 0) for d in ledger.get("dividends", [])),
             "waiting": [{"ticker": k, "reason": v} for k, v in sorted(ledger.get("waiting", {}).items())]}
