@@ -1766,3 +1766,19 @@ def test_paper_watch_momentum_tracks_equal_weight_vs_voo(tmp_path):
     w = P.watch_update(f, "2026-10-01", ["A", "B"], {"VOO": 110.0, "A": 12.0, "B": 20.0}, "2026-11-25")
     x = w["snapshots"][0]
     assert len(w["snapshots"]) == 1 and abs(x["ret"] - 0.10) < 1e-9 and abs(x["bench_ret"] - 0.10) < 1e-9 and abs(x["excess"]) < 1e-9
+
+
+def test_screen_discount_vs_own_needs_three_past_points_and_positive_values():
+    from moatradar import screen
+    def ann(fcf_by_year):
+        return {"op": [], "equity": [], "debt": [], "cash": [],
+                "cfo": [{"end": f"{y}-12-31", "filed": f"{y + 1}-02-01", "val": v + 10} for y, v in fcf_by_year.items()],
+                "capex": [{"end": f"{y}-12-31", "filed": f"{y + 1}-02-01", "val": 10} for y in fcf_by_year],
+                "shares": [{"end": f"{y}-12-31", "filed": f"{y + 1}-02-01", "val": 10} for y in fcf_by_year]}
+    rows = [(screen._plus("2019-01-02", i * 30), 100.0, 100.0) for i in range(100)]
+    a = ann({2018: 100, 2019: 100, 2020: 100, 2021: 100, 2022: 100, 2023: 200})
+    r = screen.discount_vs_own(a, rows, [], "2024-06-01")
+    assert r is not None and r > 1.0   # 같은 가격인데 FCF가 늘어 자기 평균보다 싸다
+    late = [(screen._plus("2023-06-01", i * 30), 100.0, 100.0) for i in range(30)]
+    assert screen.discount_vs_own(a, late, [], "2024-06-01") is None   # 3년 전 가격 이력이 없으면 값을 만들지 않는다
+    assert any(n.startswith("M5") for n in screen.RULES)
