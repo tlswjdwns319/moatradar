@@ -1969,3 +1969,12 @@ def test_paper_buffett_extra_slots_only_for_top_conviction_candidates():
     held = {k for k in L["positions"] if k.startswith("T")}
     assert "T2" in held and "T3" not in held and len(held) == 3          # 만점 후보만 한 칸 더, 나머지는 대기
     assert "T3" in L["waiting"]
+
+
+def test_screen_buffett_step2_conviction_floor_and_extra_slots():
+    from moatradar import screen
+    def mk(c):
+        base = {"roic": 0.3, "roic5min": 0.15, "fcf5min": 1, "de": 0.5, "fcfy": 0.08, "revcagr3": 0.10, "opm_chg3": 0.0, "ret": 0.1}
+        return base if c else base
+    assert screen._conv({"fcfy": 0.08, "de": 0.5, "revcagr3": 0.1, "opm_chg3": 0.0, "roic5min": 0.15}) == 5
+    assert screen._conv({"fcfy": 0.08}) == 1 and screen._conv({}) == 0
