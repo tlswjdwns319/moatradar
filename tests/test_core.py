@@ -2223,3 +2223,15 @@ def test_grade_missing_invalid_and_zero_are_distinct():
     d = P.grade_detail({'de': .5})
     assert d['score'] == 1 and d['grade'] == 'C+'
     assert d['checks'][0]['value'] is None and not d['checks'][0]['passed']
+
+
+def test_etf_timeout_buys_after_waiting_but_not_during_crash_or_for_buffett():
+    from moatradar import paper as P
+    led = {"positions": {}}
+    wait = {"VOO": (False, "대기: 1년 고점 대비 -1.0% (아직 안 쌈, 기준 -5%)"), "QQQ": (False, "대기: 5일 급락 (-8.0%)")}
+    o = P.apply_etf_timeout(led, wait, "2026-11-25")
+    assert o["VOO"][0] is False and led["etf_since"]["VOO"] == "2026-11-25"       # 시계 시작
+    o = P.apply_etf_timeout(led, wait, "2027-05-25")                                # 181일 뒤
+    assert o["VOO"][0] is True and "시한" in o["VOO"][1]
+    assert o["QQQ"][0] is False                                                     # 급락 대기는 시한과 무관
+    assert P.ETF_DIP == 0.05 and P.BUFFETT_ETF_DIP == 0.10

@@ -40,7 +40,8 @@ EXTENDED = 0.15       # 50일선보다 15% 넘게 위면 과열로 보고 대기
 CRASH5 = -0.07        # 최근 5거래일 -7% 이하면 급락 중으로 보고 대기
 MAX_NEW = 2           # 모든 계좌(기본, 타이밍, 버핏)가 하루에 새로 사는 건 최대 2건(확신 없으면 안 산다, 매일 안 사도 된다)
 ETFS = ("VOO", "QQQ", "QQQM", "SCHD", "VTI", "SCHG", "VUG", "VIG", "BRK-B")   # 개별주 말고 담을 수 있는 것. 미국 대형주를 넓게 담는 평범한 ETF만(레버리지, 인버스, 테마, 채권, 원자재 제외). 버크셔 자체 주식도 포함
-ETF_DIP = 0.10        # ETF는 최근 1년 고점보다 10% 이상 싸졌을 때만 첫 매수(미리 정한 규칙, 검증 안 됨)
+ETF_DIP = 0.05        # 기본, 타이밍 계좌 ETF는 1년 고점보다 5% 이상 싸졌을 때 첫 매수. 36개월 과거 시험(etfentry): -10%는 12개월 안 전액 편입이 46%뿐이고 하위 10% 성적이 -24%였다
+ETF_TIMEOUT_DAYS = 180  # 눌림을 이만큼(일) 기다려도 없으면 시장 참여 차원에서 첫 매수(E7, 시험에서 12개월 내 편입 96%, 중앙값 -1.2%로 즉시 매수와 거의 같다). 버핏 계좌는 해당 없음
 ETF_BARS = 252
 BUFFETT_ETF_DIP = 0.10   # VOO는 1년 고점 대비 -10% 눌림에서만. 국채 세트 T2(-10%)가 T1(-20%)보다 연 0.3점 낫고 낙폭 낮음. 2026-11-25 동결
 BUFFETT_TOP_FCFY = None   # 값을 주면 버핏 계좌에서 근거 5/5 종목은 FCF 수익률 하한을 이 값까지 낮춘다(백테스트 후 결정)
@@ -1029,7 +1030,27 @@ def preview_reports(base, send, comment=None, sample=False):
     return out
 
 
+def apply_etf_timeout(ledger, etf, today):
+    """눌림 대기 중인 ETF가 ETF_TIMEOUT_DAYS를 넘기면 매수 허용으로 바꾼다. 급락 대기와 시세 부족은 시한과 무관."""
+    since = ledger.setdefault("etf_since", {})
+    out = dict(etf)
+    for t, (ok, msg) in etf.items():
+        if t in HEDGES:
+            continue
+        if t in ledger["positions"]:
+            since.pop(t, None)
+            continue
+        if ok or "아직 안 쌈" not in msg:
+            continue
+        s0 = since.setdefault(t, today)
+        if _days(s0, today) >= ETF_TIMEOUT_DAYS:
+            out[t] = (True, f"시한 매수: {ETF_TIMEOUT_DAYS}일 기다렸지만 눌림이 없어 시장 참여 차원에서 첫 매수")
+    return out
+
+
 def advance_account(ledger, mode, picks, prices, timing, today, now, fx, market_open_today, etf=None, notes=None, divs=None, dets=None):
+    if etf and mode != "buffett" and ETF_TIMEOUT_DAYS:
+        etf = apply_etf_timeout(ledger, etf, today)
     """Shared live/replay transition. Mutates only the supplied ledger; no I/O or notifications."""
     if mode not in {"base", "timing", "buffett"}:
         raise ValueError("unknown account mode")
