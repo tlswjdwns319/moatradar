@@ -2079,3 +2079,12 @@ def test_screen_added_dates_and_members_pit():
     assert screen.members_pit(cur, added, [], "2025-01-01") == cur
     ch = [("2024-06-01", "", "GONE")]
     assert screen.members_pit(cur, added, ch, "2023-01-01") == {"OLD1", "ODD", "GONE"}
+
+
+def test_enginebt_helpers():
+    from moatradar import enginebt
+    assert abs(enginebt.max_drawdown([100, 120, 90, 130]) - (-0.25)) < 1e-9
+    assert abs(enginebt.cagr(100, 121, "2020-01-01", "2022-01-01") - 0.1) < 0.01
+    p = enginebt._with_empty_rules({"date": "2012-01-01", "rules": {"S2 x": {"picks": ["A"]}}})
+    assert any(n.startswith("S5") for n in p["rules"]) and any(n.startswith("S6") for n in p["rules"])
+    assert p["rules"]["S2 x"]["picks"] == ["A"]
