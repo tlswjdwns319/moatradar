@@ -38,6 +38,11 @@ jobs:
         run: python -m moatradar evaluate
       - name: Refresh chart-only market history
         run: python .github/scripts/update-chart-history.py .
+      - name: Refresh active company and ETF profiles
+        continue-on-error: true
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python .github/scripts/update-stock-profiles.py .
       - name: Commit paper ledger
         run: |
           git config user.name "moatradar-bot"
@@ -51,4 +56,5 @@ jobs:
           MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
           GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: python -m moatradar notify-failure --detail "모의투자 단계에서 중단됨."
+
 

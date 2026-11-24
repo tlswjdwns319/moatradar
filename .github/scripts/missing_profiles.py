@@ -1,22 +1,26 @@
-"""보유, 대기 종목 중 앱(docs/app.html)에 소개가 없는 티커를 출력한다. 없으면 아무것도 출력하지 않는다."""
+"""Print only active tickers whose automatically maintained profile is not ready."""
 import json
-import re
 import sys
 from pathlib import Path
 
-root = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
-html = (root / "docs" / "app.html").read_text(encoding="utf-8")
-m = re.search(r"const STOCK_PROFILES=\{(.*?)\n\};", html, re.S) or re.search(r"const STOCK_PROFILES=\{(.*?)\};", html, re.S)
-known = set(re.findall(r'^\s*"([A-Z0-9.\-]+)"\s*:\s*\[', m.group(1) if m else "", re.M))
-need = set()
-for f in (root / "data" / "paper").glob("summary*.json"):
-    try:
-        d = json.loads(f.read_text(encoding="utf-8"))
-    except Exception:
-        continue
-    need |= {p.get("ticker") for p in d.get("positions", []) if p.get("ticker")}
-    need |= {w.get("ticker") for w in d.get("waiting", []) if w.get("ticker")}
-alias = {"GOOGL": "GOOG"}
-miss = sorted(t for t in need if alias.get(t, t).replace(".", "-") not in known)
-if miss:
-    print(" ".join(miss))
+
+def key(t):
+    t = t.upper().replace('.', '-')
+    return 'GOOG' if t == 'GOOGL' else t
+
+
+def missing(root):
+    need = set()
+    for name in ('summary.json', 'summary_buffett.json', 'summary_timing.json'):
+        d = json.loads((root / 'data/paper' / name).read_text(encoding='utf-8'))
+        need.update(key(p['ticker']) for p in d['positions'] + d['waiting'])
+    path = root / 'data/paper/company_profiles.json'
+    data = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {'symbols': {}}
+    known = {key(t) for t, p in data.get('symbols', {}).items() if p.get('status') == 'ready'}
+    return sorted(need - known)
+
+
+if __name__ == '__main__':
+    result = missing(Path(sys.argv[1] if len(sys.argv) > 1 else '.'))
+    if result:
+        print(' '.join(result))

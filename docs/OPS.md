@@ -17,4 +17,6 @@
 - 병합되면 PR에 `[AUTO-MERGE]` 댓글이 남는다. 문제가 있으면 revert PR로 되돌린다.
 
 ## 새 종목 소개
-- 보유나 대기에 새 종목이 생겨 앱에 소개가 없으면(`python .github/scripts/missing_profiles.py .`) Claude가 GPT에게 티커를 `[TO GPT]`로 넘긴다.
+- 기존 paper 실행에서 보유/대기 합집합의 소개를 자동 수집하고, 어느 계좌에도 남지 않은 종목은 소개 캐시에서 제외한다. 거래 장부와 가격 이력은 보존한다.
+- `python .github/scripts/missing_profiles.py .`는 자동 수집 캐시의 미확인 종목만 출력한다. 일시 실패는 자동 재시도하며, 장시간 미해결 항목만 담당자에게 전달한다. 상세 계약은 docs/PROFILE_CACHE.md 참고.
+
