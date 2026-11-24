@@ -1848,3 +1848,19 @@ def test_paper_activity_feed_lists_trades_and_dividends_newest_first():
     f = P.activity_feed(led)
     assert [r["kind"] for r in f] == ["매도", "배당", "매수"]
     assert f[0]["usd"] == 12.0 and f[1]["usd"] == 1.0 and f[1]["krw"] == 1300.0 and f[2]["usd"] == -20.0 and f[2]["krw"] == -26000.0
+
+
+def test_paper_shadow_tracks_every_rule_picks_without_accounts(tmp_path):
+    import json
+    import moatradar.paper as P
+    last = {"date": "2026-10-01", "rules": {"R1": {"picks": ["A", "B"]}, "R2": {"picks": ["B"]}, "R3": {"picks": []}, "W": {"picks": ["V ROIC", 3]}}}
+    assert P.shadow_tickers(last) == {"A", "B", "V ROIC"}
+    path = tmp_path / "shadow.json"
+    px = {"VOO": 100.0, "A": 10.0, "B": 20.0}
+    P.shadow_update(path, last, px, "2026-10-02", trials=4)
+    px2 = {"VOO": 110.0, "A": 12.0, "B": 20.0}
+    w = P.shadow_update(path, last, px2, "2026-10-05", trials=4)
+    r1 = w["rules"]["R1"]
+    assert len(r1["snapshots"]) == 1 and r1["first_seen"] == "2026-10-02"   # 같은 분기 명단은 한 번만 저장
+    assert abs(r1["snapshots"][0]["ret"] - 0.10) < 1e-9 and abs(r1["snapshots"][0]["excess"] - 0.0) < 1e-9
+    assert "R3" not in w["rules"] and w["trials"] == 4
