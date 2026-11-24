@@ -11,6 +11,7 @@ from pathlib import Path
 
 START_KRW = 10_000_000   # 가상 시드는 1,000만원. 원화 그대로 들고 있다가 사고팔 때만 그날 환율로 바꾼다
 START_CASH = 10_000.0     # 환율을 못 쓰는 테스트용 달러 시드
+BUFFETT_N = 8         # 버핏 계좌만 집중: 8종목(S6 규칙의 SLOTS와 같음), 종목당 목표 비중 12.5%
 N_MAX = 20            # 목표 비중 = 총자산 / N_MAX (5%)
 FIRST_FRAC = 1 / 3    # 첫 매수는 목표 금액의 3분의 1
 GAP_DAYS = 14         # 추가매수 최소 간격
@@ -328,7 +329,7 @@ def new_today(ledger, today):
     return sum(1 for t in ledger["trades"] if t["date"] == today and t["side"] == "BUY" and not str(t.get("reason", "")).startswith(skip))
 
 
-def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=None, etf=None, max_new=None, notes=None, park=False, buys_only=False):
+def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=None, etf=None, max_new=None, notes=None, park=False, buys_only=False, n_max=N_MAX):
     """하루치 판단. buys_only면 장중 재확인용: 매도 판정(탈락 일수)과 파킹은 건너뛰고 오늘 남은 신규 매수 자리만 본다. prices에 없는 종목은 건드리지 않는다(가격을 모르면 사지도 팔지도 않는다)."""
     picks = [t for t in picks if t in prices]
     krw_mode = ledger.get("cash_krw") is not None
@@ -369,7 +370,8 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
             ledger["plans"].pop(t, None)
             ledger["dropped"].pop(t, None)
     eq = equity(ledger, prices, fx)
-    target = eq / N_MAX
+    ledger["n_max"] = n_max   # 계좌마다 목표 종목 수가 달라서 장부에 같이 적는다(요약의 채운 비율 계산용)
+    target = eq / n_max
     waiting = ledger.setdefault("waiting", {})
     etf_given = etf is not None   # 파킹 규칙이 VOO 가격 판단을 쓸지(운영) 옛 동작으로 갈지(테스트) 가른다
     etf = dedupe_etf(etf or {}, set(ledger["positions"]))
@@ -392,8 +394,8 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
                 waiting[t] = wmsg
                 continue
             waiting.pop(t, None)
-        if not is_etf and t not in ledger["positions"] and sum(1 for k, q in ledger["positions"].items() if q.get("kind") != "etf" and k not in (BENCH, PARK_CASH)) >= MAX_HOLD:
-            waiting[t] = f"대기: 개별 종목 보유 {MAX_HOLD}개 상한"
+        if not is_etf and t not in ledger["positions"] and sum(1 for k, q in ledger["positions"].items() if q.get("kind") != "etf" and k not in (BENCH, PARK_CASH)) >= min(MAX_HOLD, n_max):
+            waiting[t] = f"대기: 개별 종목 보유 {min(MAX_HOLD, n_max)}개 상한"
             continue
         plan = ledger["plans"].setdefault(t, {"done": 0, "last": None})
         pos = ledger["positions"].get(t)
@@ -516,7 +518,7 @@ def summary(ledger, prices, today, fx_now=None):
                     **({"park_qty": p["park_qty"]} if p.get("park_qty") else {}),   # 현금 파킹으로 둔 VOO 수량(UI 구분 표시용)
                     "pnl_usd": val - cost, "pnl_pct": val / cost - 1 if cost else None,
                     "tranches": f"{ledger['plans'].get(t, {}).get('done', 0)}회",
-                    "fill_pct": cost / (equity(ledger, prices, fxe) / N_MAX)})
+                    "fill_pct": cost / (equity(ledger, prices, fxe) / ledger.get("n_max", N_MAX))})
         if fx_now and p.get("cost_krw") is not None and cost:   # 산 날 환율 기준: 원화 원가에 주가 등락률만 곱한다
             vk = p["cost_krw"] * val / cost
             pos[-1].update({"value_krw": vk, "cost_krw": p["cost_krw"], "pnl_krw": vk - p["cost_krw"],
@@ -715,7 +717,7 @@ def pin_text(s, url=None, label=None):
 
 ACCOUNTS = [("기본", "ledger.json", "summary.json", "base"), ("타이밍", "ledger_timing.json", "summary_timing.json", "timing"),
             ("버핏", "ledger_buffett.json", "summary_buffett.json", "buffett")]
-BUFFETT_NOTE = "버핏식 선정(점수표 통과, FCF 수익률 6% 이상) + 타이밍 통과"
+BUFFETT_NOTE = "버핏식 선정(점수표 통과, FCF 수익률 6% 이상), 가격 추세는 안 보고 삼(버핏식), 8종목 집중"
 TIMING_NOTE = "엔진 S2 선정 + 타이밍 통과(200일선 위, 과열 아님, 5일 급락 아님)"
 
 
@@ -877,7 +879,7 @@ def morning_text(label, today, s, queue, extras, comment=None):
     lines += ["", f"\U0001F4AC {note or _fallback_total(gap, len(queue))}"]
     if queue:
         lines += ["", f"어젯밤 거래 {len(queue)}건"]
-        tgt = (s["equity"] / N_MAX) if s.get("equity") else None
+        tgt = (s["equity"] / BUFFETT_N if label == "버핏" else s["equity"] / N_MAX) if s.get("equity") else None
         for i, t in enumerate(queue):
             amt = t["qty"] * t["price"]
             won = _man(t["krw"]) if t.get("krw") else f"${amt:,.2f}"
@@ -978,7 +980,7 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
             ledger = step(ledger, picks, prices, today, allow=timing, note=TIMING_NOTE, fx=fx, max_new=MAX_NEW, notes=timing_notes(notes, timing), etf=etf, park="cash")
         else:
             ledger = step(ledger, picks, prices, today, strategy="BUFFETT", allow=timing, note=BUFFETT_NOTE, fx=fx,
-                          etf=etf, max_new=MAX_NEW, notes=buffett_notes(notes, timing), park=True)
+                          etf=etf, max_new=MAX_NEW, notes=buffett_notes(notes, timing), park=True, n_max=BUFFETT_N)
         ledger["last_step"] = today
     elif market_open_today and can_fx and not missing and TRADE_FROM_UTC <= now.hour < TRADE_TO_UTC and ledger.get("last_step") == today:
         # 하루 한 번 정해진 판단 뒤에도 장중에는 계속 확인한다. 가격이 괜찮아져서 살 만해지면 오늘 남은 신규 자리만큼만 산다
@@ -988,7 +990,7 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
             ledger = step(ledger, picks, prices, today, allow=timing, note=TIMING_NOTE, fx=fx, max_new=MAX_NEW, notes=timing_notes(notes, timing), etf=etf, park="cash", buys_only=True)
         else:
             ledger = step(ledger, picks, prices, today, strategy="BUFFETT", allow=timing, note=BUFFETT_NOTE, fx=fx,
-                          etf=etf, max_new=MAX_NEW, notes=buffett_notes(notes, timing), park=True, buys_only=True)
+                          etf=etf, max_new=MAX_NEW, notes=buffett_notes(notes, timing), park=True, buys_only=True, n_max=BUFFETT_N)
     ledger.setdefault("report_queue", []).extend(ledger["trades"][n0:])
     now_iso = now.strftime("%Y-%m-%dT%H:%MZ")
     ledger["position_history"] = record_position_history(
@@ -1235,7 +1237,8 @@ def main(data_dir, today=None):
     r6n = next(n for n in last["rules"] if n.startswith("S6"))
     bdet = {SAME_CO.get(t, t): d for n in (r5n, r6n) for t, d in last["rules"][n].get("detail", {}).items()}
     timing = apply_conv_floor(dict(raw), [t for t in picks if t in raw], sdet)   # 기본, 타이밍 계좌용
-    timing_b = apply_a_grade(apply_conv_floor(dict(raw), [t for t in bpicks if t in raw], bdet), [t for t in bpicks if t in raw], bdet)   # 버핏 계좌용: A급만
+    nt = {t: (True, "") for t in raw}   # 버핏 계좌는 가격 추세를 안 본다(이동평균과 급락 필터 없음). 확신 점수 하한과 A급 FCF 조건은 그대로
+    timing_b = apply_a_grade(apply_conv_floor(nt, [t for t in bpicks if t in raw], bdet), [t for t in bpicks if t in raw], bdet)   # 버핏 계좌용: A급만
     if m3:
         watch_update(base / "paper" / "watch_momentum.json", last.get("date"), m3, prices, today)
     if now.hour >= TRADE_TO_UTC:   # 하루 한 번(아침 실행). 그림자 포트폴리오는 가격 수집이 많아서 장중 반복 실행에서는 안 한다

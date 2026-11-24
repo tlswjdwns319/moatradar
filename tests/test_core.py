@@ -1942,3 +1942,18 @@ def test_paper_why_line_always_explains_trade_from_ledger_reason_only():
     assert "평단 대비 -5.2%" in paper._why_line({"side": "BUY", "ticker": "X", "reason": "2회차, 하락 추가매수 (평단 대비 -5.2%)"})
     s, q = _report_inputs()
     assert "이유:" in paper.morning_text("버핏", "d", s, q, [], comment=None)   # AI 없이도 이유가 나간다
+
+
+def test_paper_buffett_concentration_n_max_sets_target_size_and_hold_cap():
+    from moatradar import paper
+    px = {"VOO": 500.0, "A": 100.0, "B": 100.0, "C": 100.0}
+    L = paper.new_ledger("2026-01-01", px)
+    paper.step(L, ["A"], px, "2026-01-01", n_max=paper.BUFFETT_N)
+    b = [x for x in L["trades"] if x["side"] == "BUY"][0]
+    assert abs(b["qty"] * px["A"] * (1 + paper.COST) / paper.START_CASH - (1 / paper.BUFFETT_N) / 3) < 1e-3   # 목표 12.5%의 3분의 1
+    assert L["n_max"] == paper.BUFFETT_N
+    L2 = paper.new_ledger("2026-01-01", px)
+    paper.step(L2, ["A", "B", "C"], px, "2026-01-01", n_max=2, max_new=3)
+    assert len([k for k in L2["positions"] if k in ("A", "B", "C")]) == 2   # 종목 수 상한이 n_max를 따른다
+    s = paper.summary(L, px, "2026-01-01")
+    assert abs(s["positions"][0]["fill_pct"] - 1 / 3) < 1e-2
