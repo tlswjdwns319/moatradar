@@ -21,6 +21,8 @@ RISE = 0.05           # 평단보다 5% 이상 오르면 추가매수 후보(상
 ADD_FRAC = 0.5        # 추가매수는 남은 목표의 절반, 단 최소 첫 매수 크기
 BROKEN_SELL = "loose"    # 버핏 계좌 매도: 사업 악화(느슨한 기준)일 때만. "strict"면 점수표 탈락 기준, None이면 예전 60거래일 탈락 매도
 BUFFETT_ADD_DD = None    # 버핏은 사업이 멀쩡한 채로 값이 빠지면 더 산다(코카콜라 1988, 애플). 사업 악화는 위 매도 문이 막는다
+BUFFETT_SWAP = True      # 슬롯이 꽉 찼고 보유 종목이 비싸졌는데(FCF 수익률 6% 미만) 만점 후보의 FCF 수익률이 그 두 배 이상(최소 10%)이면 바꾼다(버핏, 멍거: 더 나은 기회, 높은 문턱)
+SWAP_MIN_HOLD = 180      # 산 지 이만큼(일) 안 된 종목은 안 바꾼다(잦은 교체 방지)
 BROKEN = {"roic": 0.06, "roic5min": 0.05, "de": 2.0, "revcagr3": -0.05, "opm_chg3": -0.06}   # 사업 악화 기준. 내가 정한 값(사 때 기준의 거의 절반), 백테스트 전에 고정
 STOP_ADD_DD = 0.20    # 평단보다 20% 넘게 빠지면 더 안 산다(물타기 중단)
 LOOSE_CONV_MIN = 2   # 기본, 타이밍 계좌의 근거 충족 최소 점수(2026-11-25 완화: 엔진 재생 백테스트에서 3/5와 FCF 6% 문은 현금만 40% 놀게 했다)
@@ -1036,6 +1038,10 @@ def advance_account(ledger, mode, picks, prices, timing, today, now, fx, market_
         rebase_bench(ledger, prices, today)   # 첫 거래일에만(거래 0건, 매매 단계 미실행 장부)
         ledger["force_sell"] = {t: "ROIC 신뢰 불가(자본 0 이하이거나 100% 초과로 숫자가 부풀려짐)라 정리, 필터 적용 전에 산 종목"
                                 for t, q in ledger["positions"].items() if q.get("kind") != "etf" and (dets or {}).get(t) and not roic_trusted(dets[t])}
+        if mode == "buffett" and BUFFETT_SWAP:   # 더 좋은 기회로 교체: 하루 한 번만, 슬롯이 꽉 찼을 때만
+            sw = swap_pair(ledger, picks, timing, dets, today)
+            if sw:
+                ledger["force_sell"][sw[0]] = f"더 좋은 기회로 교체: {sw[1]}"
         if mode == "buffett" and BROKEN_SELL:   # 사업이 나빠진 보유 종목은 정리한다(가격 때문에 선정에서 빠진 건 안 판다)
             for t, q in ledger["positions"].items():
                 r = q.get("kind") != "etf" and broken_reason((dets or {}).get(SAME_CO.get(t, t)) or (dets or {}).get(t), strict=(BROKEN_SELL == "strict"))
@@ -1199,6 +1205,38 @@ def broken_reason(d, strict=False):
     if g("revcagr3") is not None and g("revcagr3") < lim["revcagr3"]: bad.append(f"3년 매출 {g('revcagr3') * 100:+.0f}%")
     if g("opm_chg3") is not None and g("opm_chg3") < lim["opm_chg3"]: bad.append(f"영업이익률 {g('opm_chg3') * 100:+.1f}%p")
     return ("사업 악화: " + ", ".join(bad)) if bad else None
+
+
+def swap_pair(ledger, picks, allow, dets, today):
+    """(팔 종목, 사유) 또는 None. 보유 종목이 BUFFETT_N칸을 다 채웠고, 오래 들고 있던 종목의 FCF 수익률이 6% 미만으로 비싸졌고,
+    살 수 있는 만점(5/5) 후보의 FCF 수익률이 그 두 배 이상이면서 10% 이상일 때만."""
+    held = {t: q for t, q in ledger["positions"].items() if q.get("kind") != "etf" and t not in (BENCH, PARK_CASH)}
+    if len(held) < BUFFETT_N:
+        return None
+    best = None
+    for c in picks:
+        d = (dets or {}).get(SAME_CO.get(c, c)) or (dets or {}).get(c)
+        if c in held or not d or d.get("fcfy") is None or conviction(d)[0] != conviction(d)[1] or not (allow or {}).get(c, (False,))[0]:
+            continue
+        if best is None or d["fcfy"] > best[1]:
+            best = (c, d["fcfy"])
+    if not best or best[1] < 0.10:
+        return None
+    worst = None
+    for t, q in held.items():
+        h = (dets or {}).get(SAME_CO.get(t, t)) or (dets or {}).get(t)
+        if not h or h.get("fcfy") is None or h["fcfy"] >= screen_min_fcfy() or _days(q["opened"], today) < SWAP_MIN_HOLD:
+            continue
+        if best[1] >= 2 * max(h["fcfy"], 0.0) and (worst is None or h["fcfy"] < worst[1]):
+            worst = (t, h["fcfy"])
+    if not worst:
+        return None
+    return worst[0], f"{worst[0]} FCF 수익률 {worst[1] * 100:.1f}%로 비싸졌고 {best[0]}는 {best[1] * 100:.1f}%(만점 후보)"
+
+
+def screen_min_fcfy():
+    from . import screen
+    return screen.MIN_FCFY
 
 
 def roic_trusted(d):

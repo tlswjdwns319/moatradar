@@ -230,6 +230,28 @@ SELL_VARIANTS = [("U0 예전: 60거래일 탈락 매도 + 20% 넘게 빠지면 �
                  ("U3 사업 악화(느슨) 때만 매도 + 20% 넘게 빠지면 물타기 중단", "loose", 0.20)]
 
 
+SWAP_VARIANTS = [("S0 교체 없음", False), ("S1 더 좋은 기회로 교체(보유 FCF 6% 미만, 후보 만점에 두 배 이상, 최소 10%)", True)]
+
+
+def run_swap_variants(periods, series):
+    keep = (paper.CONV_MIN, screen.MIN_FCFY, paper.BUFFETT_SWAP)
+    out = []
+    try:
+        paper.CONV_MIN, screen.MIN_FCFY = 3, 0.06
+        for name, on in SWAP_VARIANTS:
+            paper.BUFFETT_SWAP = on
+            res = simulate(periods, series, modes=("buffett",))
+            summ = summarize(res)
+            summ["name"] = name
+            rows = [x for x in res["monthly"] if "error" not in x]
+            summ["avg"] = {"buffett": {"cash": round(sum(x["buffett"]["cash"] for x in rows if x["buffett"]["cash"] is not None) / max(1, len(rows)), 3),
+                                       "n": round(sum(x["buffett"]["n"] for x in rows) / max(1, len(rows)), 1)}}
+            out.append(summ)
+    finally:
+        paper.CONV_MIN, screen.MIN_FCFY, paper.BUFFETT_SWAP = keep
+    return out
+
+
 def run_sell_variants(periods, series):
     keep = (paper.CONV_MIN, screen.MIN_FCFY, paper.BROKEN_SELL, paper.BUFFETT_ADD_DD)
     out = []
@@ -301,14 +323,16 @@ def main(data_dir):
     if paper.BENCH not in series:
         raise RuntimeError("VOO 가격을 못 받음")
     sel = os.environ.get("ENGINEBT_SET", "").strip()
-    if sel == "sell":
+    if sel == "swap":
+        variants = run_swap_variants(periods, series)
+    elif sel == "sell":
         variants = run_sell_variants(periods, series)
     elif sel in ("buffett", "tbill"):
         variants = run_buffett_variants(periods, series, tbill=(sel == "tbill"))
     else:
         variants = run_variants(periods, series)
     (base / "out").mkdir(parents=True, exist_ok=True)
-    (base / "out" / ({"buffett": "engine_backtest_buffett.json", "tbill": "engine_backtest_tbill.json", "sell": "engine_backtest_sell.json"}.get(os.environ.get("ENGINEBT_SET", "").strip(), "engine_backtest_variants.json"))).write_text(json.dumps({"variants": variants, "note": __doc__}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (base / "out" / ({"buffett": "engine_backtest_buffett.json", "tbill": "engine_backtest_tbill.json", "sell": "engine_backtest_sell.json", "swap": "engine_backtest_swap.json"}.get(os.environ.get("ENGINEBT_SET", "").strip(), "engine_backtest_variants.json"))).write_text(json.dumps({"variants": variants, "note": __doc__}, ensure_ascii=False, indent=1), encoding="utf-8")
     f = lambda x: "-" if x is None else f"{x * 100:.1f}%"
     lines = []
     for v in variants:

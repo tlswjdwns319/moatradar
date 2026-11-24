@@ -2142,3 +2142,22 @@ def test_screen_health_of_keeps_all_tickers_without_guessing():
     h = screen.health_of({"AAA": {"roic": 0.2, "roic5min": 0.1, "de": 1.0, "fcfy": 0.05, "revcagr3": 0.0, "opm_chg3": 0.0, "fcf5min": 5.0},
                           "BBB": {"roic": None, "fcf5min": None}})
     assert h["AAA"]["fcf5pos"] is True and "BBB" not in h
+
+
+def test_buffett_swap_needs_full_slots_expensive_holding_and_perfect_candidate():
+    from moatradar import paper as P
+    full = {"roic": 0.3, "roic5min": 0.2, "de": 0.3, "revcagr3": 0.1, "opm_chg3": 0.01, "fcfy": 0.12}
+    led = {"positions": {f"H{i}": {"qty": 1, "avg_cost": 10, "opened": "2025-01-02"} for i in range(P.BUFFETT_N)}}
+    dets = {f"H{i}": dict(full, fcfy=0.08) for i in range(P.BUFFETT_N)}
+    dets["H3"] = dict(full, fcfy=0.03)          # 비싸진 종목
+    dets["NEW"] = full                           # 만점 후보, FCF 12% = 3%의 4배
+    allow = {"NEW": (True, "")}
+    assert P.swap_pair(led, ["NEW"], allow, dets, "2026-11-25")[0] == "H3"
+    led["positions"]["H3"]["opened"] = "2026-10-01"
+    assert P.swap_pair(led, ["NEW"], allow, dets, "2026-11-25") is None     # 산 지 180일 안 됨
+    led["positions"]["H3"]["opened"] = "2025-01-02"
+    dets["NEW"] = dict(full, fcfy=0.09)
+    assert P.swap_pair(led, ["NEW"], allow, dets, "2026-11-25") is None     # 후보가 10% 미만
+    led["positions"].pop("H0")
+    dets["NEW"] = full
+    assert P.swap_pair(led, ["NEW"], allow, dets, "2026-11-25") is None     # 슬롯이 비어 있으면 그냥 사면 된다
