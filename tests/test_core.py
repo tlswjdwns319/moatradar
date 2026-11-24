@@ -2184,14 +2184,42 @@ def test_gold_target_is_hedge_cap_not_one_slot():
     assert abs(spent / eq - P.HEDGE_CAP * P.FIRST_FRAC) < 0.01   # 첫 매수는 15% 목표의 1/3, 칸(5%)의 1/3이 아니다
 
 
-def test_grade_letter_is_quality_and_sign_is_price():
+def test_grade_is_ordered_count_and_does_not_change_buy_gate():
     from moatradar import paper as P
     goog = {"roic": 0.235, "roic5min": 0.235, "de": 0.12, "fcfy": 0.017, "revcagr3": 0.125, "opm_chg3": 0.056}
-    assert P.grade(goog) == "A0"                                   # 사업 4/4, 값은 안 쌈
+    assert P.grade(goog) == "A0"
     assert P.grade(dict(goog, fcfy=0.08)) == "A+"
-    assert P.grade(dict(goog, de=2.0, fcfy=0.08)) == "B+"          # 3/4
-    assert P.grade(dict(goog, de=2.0, revcagr3=0.0)) == "C0"       # 2/4
-    assert P.grade({"roic": None}) is None                          # 수치가 없으면 등급도 없다
-    assert P.grade({"roic": 0.2, "fcfy": None}).endswith("0")       # FCF 값이 없으면 싸다고 안 본다
+    assert P.grade(dict(goog, de=2.0, fcfy=0.08)) == "A0"
+    assert P.grade(dict(goog, de=2.0, revcagr3=0.0)) == "B0"
+    assert P.grade({"roic": 0.2}) is None
     tm = P.apply_a_grade({"GOOG": (True, "")}, ["GOOG"], {"GOOG": goog})
-    assert "등급 A0" in tm["GOOG"][1] and "A급" not in tm["GOOG"][1]
+    assert not tm["GOOG"][0] and "등급 A0" in tm["GOOG"][1]
+
+
+def test_grade_all_32_condition_combinations_are_ordered():
+    from itertools import product
+    from moatradar import paper as P
+    keys = ('fcfy', 'de', 'revcagr3', 'opm_chg3', 'roic5min')
+    good = (.06, 1., .05, 0., .10)
+    bad = (.0599, 1.001, .0499, -.0001, .0999)
+    levels = ('C0', 'C+', 'B0', 'B+', 'A0', 'A+')
+    for bits in product((False, True), repeat=5):
+        d = {key: good[i] if yes else bad[i] for i, (key, yes) in enumerate(zip(keys, bits))}
+        detail = P.grade_detail(d)
+        assert detail['score'] == sum(bits)
+        assert detail['grade'] == levels[sum(bits)]
+        assert [x['passed'] for x in detail['checks']] == list(bits)
+        for i, yes in enumerate(bits):
+            if not yes:
+                assert P.grade_detail(dict(d, **{keys[i]: good[i]}))['score'] == sum(bits) + 1
+
+
+def test_grade_missing_invalid_and_zero_are_distinct():
+    from moatradar import paper as P
+    assert P.grade_detail({}) is None
+    assert P.grade_detail({'fcfy': float('nan'), 'de': float('inf')}) is None
+    assert P.grade_detail({'fcfy': False}) is None
+    assert P.grade({'fcfy': 0}) == 'C0'
+    d = P.grade_detail({'de': .5})
+    assert d['score'] == 1 and d['grade'] == 'C+'
+    assert d['checks'][0]['value'] is None and not d['checks'][0]['passed']

@@ -106,7 +106,7 @@ def replay(doc):
                                   f.get('dividends', {}), i['dets'])
             new_trades[mode].extend(copy.deepcopy(ledger['trades'][n_before:]))
             summary = paper.mark_account(ledger, f['prices'], f['today'], now, f.get('fx'), f.get('fx_ref'),
-                                        label, i['dets'], doc.get('position_history_seed', {}))
+                                        label, i['dets'], doc.get('position_history_seed', {}), i.get('grades'))
             for key in ('cash', 'cash_krw', 'cash_basis_krw'):
                 v = ledger.get(key)
                 if v is not None and (not math.isfinite(v) or v < -1e-6):
@@ -173,7 +173,7 @@ def capture_session(base, snapshot, prices, closes, divs, allowed, now, today, f
              for n, v in snapshot['rules'].items() if n.startswith(('S2 ', 'S5 ', 'S6 '))}
     frame = {'ts': stamp, 'today': today, 'signals_asof': stamp, 'prices_asof': stamp,
              'dividends_asof': stamp, 'hedge_asof': stamp, 'fx_asof': stamp, 'fx': fx, 'fx_ref': fx_ref,
-             'market_open_today': market_open_today, 'snapshot': {'date': snapshot['date'], 'rules': rules},
+             'market_open_today': market_open_today, 'snapshot': {'date': snapshot['date'], 'rules': rules, 'health': snapshot.get('health', {})},
              'prices': prices, 'closes': {t: v[-max(paper.MIN_BARS, paper.ETF_BARS + 1):] for t, v in closes.items()},
              'dividends': divs, 'hedge_allowed': sorted(allowed)}
     validate_frame(frame)
@@ -234,3 +234,4 @@ def main(argv=None):
 
 if __name__ == '__main__':
     raise SystemExit(main())
+
