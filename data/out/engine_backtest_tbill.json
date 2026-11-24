@@ -1,0 +1,195 @@
+{
+ "variants": [
+  {
+   "start": "2011-04-01",
+   "end": "2026-11-23",
+   "errors": 0,
+   "accounts": {
+    "buffett": {
+     "final": 23320.67,
+     "voo_final": 71514.92,
+     "cagr": 0.05561739432249113,
+     "voo_cagr": 0.13397933816355123,
+     "mdd": -0.21648607891598348,
+     "voo_mdd": -0.339930046994226,
+     "trades": 156,
+     "buys": 123,
+     "sells": 33,
+     "cagr_before": 0.04934107164989254,
+     "voo_cagr_before": 0.11521067577782107,
+     "cagr_after": 0.07475801419144434,
+     "voo_cagr_after": 0.19246741969901682,
+     "stock_buys": 113,
+     "stock_sells": 18,
+     "sell_reasons": {
+      "선정 탈락": 18,
+      "파킹 되돌림": 15
+     },
+     "closed_stock": 18,
+     "quick_roundtrips": 0,
+     "median_hold_days": 725
+    }
+   },
+   "name": "T0 비상금 10%(지금)",
+   "avg": {
+    "buffett": {
+     "cash": 0.451,
+     "n": 3.1
+    }
+   }
+  },
+  {
+   "start": "2011-04-01",
+   "end": "2026-11-23",
+   "errors": 0,
+   "accounts": {
+    "buffett": {
+     "final": 24768.15,
+     "voo_final": 71514.92,
+     "cagr": 0.059744632560807975,
+     "voo_cagr": 0.13397933816355123,
+     "mdd": -0.21606368123897113,
+     "voo_mdd": -0.339930046994226,
+     "trades": 228,
+     "buys": 131,
+     "sells": 97,
+     "cagr_before": 0.05054591063062519,
+     "voo_cagr_before": 0.11521067577782107,
+     "cagr_after": 0.08795344258246085,
+     "voo_cagr_after": 0.19246741969901682,
+     "stock_buys": 113,
+     "stock_sells": 18,
+     "sell_reasons": {
+      "파킹 되돌림": 79,
+      "선정 탈락": 18
+     },
+     "closed_stock": 18,
+     "quick_roundtrips": 0,
+     "median_hold_days": 725
+    }
+   },
+   "name": "T1 쉬는 현금 전부 국채",
+   "avg": {
+    "buffett": {
+     "cash": 0.008,
+     "n": 3.1
+    }
+   }
+  },
+  {
+   "start": "2011-04-01",
+   "end": "2026-11-23",
+   "errors": 0,
+   "accounts": {
+    "buffett": {
+     "final": 26127.03,
+     "voo_final": 71514.92,
+     "cagr": 0.06336834038981864,
+     "voo_cagr": 0.13397933816355123,
+     "mdd": -0.1934408786498525,
+     "voo_mdd": -0.339930046994226,
+     "trades": 235,
+     "buys": 137,
+     "sells": 98,
+     "cagr_before": 0.056334277366866026,
+     "voo_cagr_before": 0.11521067577782107,
+     "cagr_after": 0.08484887850374179,
+     "voo_cagr_after": 0.19246741969901682,
+     "stock_buys": 117,
+     "stock_sells": 18,
+     "sell_reasons": {
+      "파킹 되돌림": 80,
+      "선정 탈락": 18
+     },
+     "closed_stock": 18,
+     "quick_roundtrips": 0,
+     "median_hold_days": 725
+    }
+   },
+   "name": "T2 T1 + VOO -10%",
+   "avg": {
+    "buffett": {
+     "cash": 0.007,
+     "n": 3.1
+    }
+   }
+  },
+  {
+   "start": "2011-04-01",
+   "end": "2026-11-23",
+   "errors": 0,
+   "accounts": {
+    "buffett": {
+     "final": 25048.28,
+     "voo_final": 71514.92,
+     "cagr": 0.06050661446430117,
+     "voo_cagr": 0.13397933816355123,
+     "mdd": -0.2136369382692591,
+     "voo_mdd": -0.339930046994226,
+     "trades": 231,
+     "buys": 134,
+     "sells": 97,
+     "cagr_before": 0.050518014597142,
+     "voo_cagr_before": 0.11521067577782107,
+     "cagr_after": 0.09118365137037165,
+     "voo_cagr_after": 0.19246741969901682,
+     "stock_buys": 116,
+     "stock_sells": 18,
+     "sell_reasons": {
+      "파킹 되돌림": 79,
+      "선정 탈락": 18
+     },
+     "closed_stock": 18,
+     "quick_roundtrips": 0,
+     "median_hold_days": 725
+    }
+   },
+   "name": "T3 T1 + 5/5는 FCF 4%",
+   "avg": {
+    "buffett": {
+     "cash": 0.008,
+     "n": 3.1
+    }
+   }
+  },
+  {
+   "start": "2011-04-01",
+   "end": "2026-11-23",
+   "errors": 0,
+   "accounts": {
+    "buffett": {
+     "final": 25824.91,
+     "voo_final": 71514.92,
+     "cagr": 0.0625781987355889,
+     "voo_cagr": 0.13397933816355123,
+     "mdd": -0.19247956130296517,
+     "voo_mdd": -0.339930046994226,
+     "trades": 235,
+     "buys": 138,
+     "sells": 97,
+     "cagr_before": 0.056282196095260195,
+     "voo_cagr_before": 0.11521067577782107,
+     "cagr_after": 0.08177804237222697,
+     "voo_cagr_after": 0.19246741969901682,
+     "stock_buys": 118,
+     "stock_sells": 18,
+     "sell_reasons": {
+      "파킹 되돌림": 79,
+      "선정 탈락": 18
+     },
+     "closed_stock": 18,
+     "quick_roundtrips": 0,
+     "median_hold_days": 725
+    }
+   },
+   "name": "T4 T1 + VOO -10% + 5/5는 FCF 4%",
+   "avg": {
+    "buffett": {
+     "cash": 0.006,
+     "n": 3.1
+    }
+   }
+  }
+ ],
+ "note": "엔진 전체 재생 백테스트: 지금 라이브로 도는 세 계좌(기본, 타이밍, 버핏)를 과거 일봉으로 매일 그대로 돌린다.\n\n종목 선정(분기 첫날 기준 S2, S5, S6 후보와 근거 수치)은 시점 보정 스크린(screen_sp500_pit.json)에서 읽고, 매일의 매수, 매도, 분할 매수,\n타이밍 문, ETF 눌림, 비상금, 배당은 paper.advance_account 와 account_inputs 를 그대로 쓴다(라이브와 같은 코드).\n\n한계(결과를 읽을 때 반드시 같이 본다):\n- 후보 풀에 상장폐지 종목이 없어 생존편향이 일부 남는다(수익이 부풀려질 쪽).\n- 라이브는 분기 중에도 새 공시를 쓰지만 여기는 분기 첫날 기준 후보를 분기 내내 쓴다.\n- SGOV는 2020년 6월 이후에만 있어 그 전에는 비상금이 현금으로 남는다.\n- 시드는 달러(1만 달러), 환율 영향은 없다. 비용은 엔진 규칙 그대로 한쪽 0.1%.\n- 이 시험은 엔진 규칙을 정하는 데 쓰지 않는다. 규칙은 얼려 둔 채 결과만 본다.\n"
+}
