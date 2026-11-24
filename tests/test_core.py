@@ -2124,3 +2124,21 @@ def test_buffett_candidates_drop_untrusted_roic():
     bad = {"roic": 5.2, "de": 0.3, "fcfy": 0.14}
     good = {"roic": 0.2, "de": 0.3, "fcfy": 0.09, "rev_cagr": 0.08, "opm_chg": 0.0, "roic_min5": 0.15}
     assert P.roic_trusted(bad) is False and P.roic_trusted(good) is True
+
+
+def test_buffett_sells_only_when_business_breaks_and_has_no_gold():
+    from moatradar import paper as P
+    ok = {"roic": 0.20, "roic5min": 0.15, "de": 0.5, "revcagr3": 0.05, "opm_chg3": 0.0, "fcf5pos": True, "fcfy": 0.01}
+    assert P.broken_reason(ok) is None                       # 값이 비싸져서(FCF 수익률 1%) 판다는 근거는 없다
+    assert P.broken_reason({"roic": 0.20}) is None            # 값이 없으면 나빠졌다고 보지 않는다
+    assert "ROIC" in P.broken_reason(dict(ok, roic=0.04))
+    assert "FCF" in P.broken_reason(dict(ok, fcf5pos=False))
+    assert P.broken_reason(dict(ok, roic=0.10)) is None and P.broken_reason(dict(ok, roic=0.10), strict=True)   # 느슨/엄격 차이
+    assert P.BUFFETT_ADD_DD is None and P.BROKEN_SELL == "loose"
+
+
+def test_screen_health_of_keeps_all_tickers_without_guessing():
+    from moatradar import screen
+    h = screen.health_of({"AAA": {"roic": 0.2, "roic5min": 0.1, "de": 1.0, "fcfy": 0.05, "revcagr3": 0.0, "opm_chg3": 0.0, "fcf5min": 5.0},
+                          "BBB": {"roic": None, "fcf5min": None}})
+    assert h["AAA"]["fcf5pos"] is True and "BBB" not in h
