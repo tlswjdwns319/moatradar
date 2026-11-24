@@ -872,7 +872,10 @@ def _plain(text):
 _FUND_SET = set(ETFS) | set(HEDGES) | {PARK_CASH, BENCH}
 
 
-def morning_text(label, today, s, queue, extras, comment=None):
+_SPLIT = "\x00"   # 보고를 메시지 여러 개로 나누는 자리 표시
+
+
+def _morning_raw(label, today, s, queue, extras, comment=None):
     """아침 보고. 짧게, 게이지는 남기고, 한 거래는 4줄 안쪽. 해설 한 줄은 AI가 될 때만 거래에 붙는다."""
     import re
     k = s.get("equity_krw")
@@ -890,7 +893,7 @@ def morning_text(label, today, s, queue, extras, comment=None):
                                   f"VOO {s.get('bench_return_krw_pct', s['bench_return_pct']) * 100:+.2f}퍼센트 밤사이 거래 {len(queue)}건")
     lines += ["", f"\U0001F4AC {note or _fallback_total(gap, len(queue))}"]
     if queue:
-        lines += ["", f"어젯밤 거래 {len(queue)}건"]
+        lines += [_SPLIT, f"어젯밤 거래 {len(queue)}건"]
         tgt = (s["equity"] / BUFFETT_N if label == "버핏" else s["equity"] / N_MAX) if s.get("equity") else None
         for i, t in enumerate(queue):
             amt = t["qty"] * t["price"]
@@ -929,7 +932,7 @@ def morning_text(label, today, s, queue, extras, comment=None):
     held = [p for p in s.get("positions", []) if p["ticker"] not in _FUND_SET]
     etfs = [p for p in s.get("positions", []) if p["ticker"] in _FUND_SET]
     if held or etfs:
-        lines += ["", f"지금 들고 있는 종목 {len(held)}개"]
+        lines += [_SPLIT, f"지금 들고 있는 종목 {len(held)}개"]
         for p in held:
             pp = p.get("pnl_pct_krw", p.get("pnl_pct"))
             val = _man(p["value_krw"]) if p.get("value_krw") else f"${p['value']:,.2f}"
@@ -943,11 +946,27 @@ def morning_text(label, today, s, queue, extras, comment=None):
         if etfs:
             lines += ["", "ETF: " + ", ".join(f"{tlabel(p['ticker'])} {_man(p['value_krw']) if p.get('value_krw') else '$' + format(p['value'], ',.2f')}" for p in etfs)]
     if s.get("waiting"):
-        lines += ["", f"조건 미달로 못 산 종목 {len(s['waiting'])}개"]
+        lines += [_SPLIT, f"조건 미달로 못 산 종목 {len(s['waiting'])}개"]
         lines += [f"\u00b7 {tlabel(w['ticker'])}: {_plain(w['reason'].replace('대기: ', ''))}" for w in s["waiting"][:8]]
     if extras:
-        lines += [""] + list(extras)
+        lines += [_SPLIT] + list(extras)
     return "\n".join(lines)
+
+
+def morning_parts(label, today, s, queue, extras, comment=None):
+    """보고를 읽기 좋게 덩어리로 나눈다: 요약, 어젯밤 거래, 보유 종목, 못 산 종목과 알림. 빈 덩어리는 뺀다."""
+    return [p.strip("\n") for p in _morning_raw(label, today, s, queue, extras, comment).split(_SPLIT) if p.strip()]
+
+
+def morning_text(label, today, s, queue, extras, comment=None):
+    """나누기 전 한 덩어리 보고(테스트와 미리보기용)."""
+    return "\n\n".join(morning_parts(label, today, s, queue, extras, comment))
+
+
+def morning_messages(label, today, s, queue, extras, comment=None):
+    """텔레그램에 보낼 메시지들. 첫 덩어리는 계좌 이름이 이미 있고, 나머지는 앞에 [계좌 이름]을 붙여 어느 계좌인지 한눈에 보이게 한다."""
+    parts = morning_parts(label, today, s, queue, extras, comment)
+    return parts[:1] + [f"[{label} 계좌 {today}]\n" + p for p in parts[1:]]
 
 
 def preview_reports(base, send, comment=None, sample=False):
@@ -962,8 +981,10 @@ def preview_reports(base, send, comment=None, sample=False):
         q = [t for t in L.get("trades", []) if t.get("date") == day]
         if sample:   # 화면 확인용 가짜 점수. 첫 매수 사유에 점수 4/5를 붙여 만든 샘플이며 장부 값이 아니다
             q = [dict(t, reason=t["reason"].replace(" + 타이밍 통과(", ", 근거 충족 4/5 + 타이밍 통과(", 1) if " + 타이밍 통과(" in t["reason"] else t["reason"] + ", 근거 충족 4/5") if (i == 0 and t["side"] == "BUY") else t for i, t in enumerate(q)]
-        txt = morning_text(label, day, s, q, [], comment=comment)
-        send(("[샘플 화면, 첫 매수의 확신 점수 4/5는 보여주려고 임의로 붙인 값]" if sample else "[형식 미리보기, 이미 보낸 보고를 다시 만든 것]") + "\n\n" + txt)
+        msgs = morning_messages(label, day, s, q, [], comment=comment)
+        tag = "[샘플 화면, 첫 매수의 확신 점수 4/5는 보여주려고 임의로 붙인 값]" if sample else "[형식 미리보기, 이미 보낸 보고를 다시 만든 것]"
+        for j, m in enumerate(msgs):
+            send((tag + "\n\n" if j == 0 else "") + m)
         out.append(label)
     return out
 
@@ -1053,7 +1074,8 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
     if not missing and now.hour >= TRADE_TO_UTC and ledger.get("reported") != today:   # 아침 보고는 하루 한 번
         try:
             from . import notify
-            notify.send(morning_text(label, today, s, ledger["report_queue"], ledger["report_extra"], comment=notify.ai.comment))
+            for msg in morning_messages(label, today, s, ledger["report_queue"], ledger["report_extra"], comment=notify.ai.comment):
+                notify.send(msg)
             ledger["report_queue"], ledger["report_extra"], ledger["reported"] = [], [], today
         except Exception as ex:
             print(f"[paper] 아침 보고 전송 실패 {type(ex).__name__}: {ex}")
