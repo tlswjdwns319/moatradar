@@ -908,11 +908,275 @@
  "grades": {
   "APH": "A0",
   "CMG": "A0",
-  "EXPE": "C+",
+  "EXPE": "B+",
   "FIX": "A0",
   "IDXX": "A0",
   "NVDA": "A0",
-  "TPR": "B+"
+  "TPR": "A0"
  },
- "grade_legend": "등급 = 글자(사업 품질) + 부호(값). 글자는 부채비율 1배 이하, 3년 매출 +5% 이상, 영업이익률 안 줄어듦, 5년 최저 ROIC 10% 이상 네 가지 중 몇 개를 채웠는지(4개 A, 3개 B, 2개 이하 C). 부호는 FCF 수익률 6% 이상이면 +(싸다), 아니면 0(안 싸다). 값이 없는 항목은 못 채운 것으로 센다. 내가 정한 기준이고 검증된 점수가 아니다."
+ "grade_legend": "종합등급: 5개 A+, 4개 A0, 3개 B+, 2개 B0, 1개 C+, 0개 C0. FCF 수익률 6% 이상, 부채비율 1배 이하, 3년 매출 연평균 5% 이상 성장, 영업이익률 유지 또는 개선, 5년 최저 ROIC 10% 이상을 각 1점으로 센다. 값 없음은 미충족이며 전체 값이 없으면 등급 없음. 최신 채점표 기준이며 매수 당시 등급이 아니다. 검증된 수익률 순위나 매수 추천이 아니다.",
+ "grade_scheme": "checklist5-v2",
+ "grade_details": {
+  "APH": {
+   "grade": "A0",
+   "score": 4,
+   "total": 5,
+   "checks": [
+    {
+     "key": "fcfy",
+     "label": "FCF 수익률 6% 이상",
+     "value": 0.040653428525071963,
+     "passed": false
+    },
+    {
+     "key": "de",
+     "label": "부채비율 1배 이하",
+     "value": 0.2641149324168164,
+     "passed": true
+    },
+    {
+     "key": "revcagr3",
+     "label": "3년 매출 연평균 5% 이상",
+     "value": 0.2230660589034148,
+     "passed": true
+    },
+    {
+     "key": "opm_chg3",
+     "label": "영업이익률 유지 또는 개선",
+     "value": 0.04926195760491306,
+     "passed": true
+    },
+    {
+     "key": "roic5min",
+     "label": "5년 최저 ROIC 10% 이상",
+     "value": 0.19231326973113616,
+     "passed": true
+    }
+   ]
+  },
+  "CMG": {
+   "grade": "A0",
+   "score": 4,
+   "total": 5,
+   "checks": [
+    {
+     "key": "fcfy",
+     "label": "FCF 수익률 6% 이상",
+     "value": 0.033746045137805866,
+     "passed": false
+    },
+    {
+     "key": "de",
+     "label": "부채비율 1배 이하",
+     "value": 0,
+     "passed": true
+    },
+    {
+     "key": "revcagr3",
+     "label": "3년 매출 연평균 5% 이상",
+     "value": 0.11364082990765789,
+     "passed": true
+    },
+    {
+     "key": "opm_chg3",
+     "label": "영업이익률 유지 또는 개선",
+     "value": 0.02793380124702824,
+     "passed": true
+    },
+    {
+     "key": "roic5min",
+     "label": "5년 최저 ROIC 10% 이상",
+     "value": 0.42908567476383264,
+     "passed": true
+    }
+   ]
+  },
+  "EXPE": {
+   "grade": "B+",
+   "score": 3,
+   "total": 5,
+   "checks": [
+    {
+     "key": "fcfy",
+     "label": "FCF 수익률 6% 이상",
+     "value": 0.08950024933508724,
+     "passed": true
+    },
+    {
+     "key": "de",
+     "label": "부채비율 1배 이하",
+     "value": 4.798286604361371,
+     "passed": false
+    },
+    {
+     "key": "revcagr3",
+     "label": "3년 매출 연평균 5% 이상",
+     "value": 0.08087962506974211,
+     "passed": true
+    },
+    {
+     "key": "opm_chg3",
+     "label": "영업이익률 유지 또는 개선",
+     "value": 0.033996480456610384,
+     "passed": true
+    },
+    {
+     "key": "roic5min",
+     "label": "5년 최저 ROIC 10% 이상",
+     "value": 0.02297373358348968,
+     "passed": false
+    }
+   ]
+  },
+  "FIX": {
+   "grade": "A0",
+   "score": 4,
+   "total": 5,
+   "checks": [
+    {
+     "key": "fcfy",
+     "label": "FCF 수익률 6% 이상",
+     "value": 0.017608712261034446,
+     "passed": false
+    },
+    {
+     "key": "de",
+     "label": "부채비율 1배 이하",
+     "value": 0.059305595371398095,
+     "passed": true
+    },
+    {
+     "key": "revcagr3",
+     "label": "3년 매출 연평균 5% 이상",
+     "value": 0.30025058911956903,
+     "passed": true
+    },
+    {
+     "key": "opm_chg3",
+     "label": "영업이익률 유지 또는 개선",
+     "value": 0.08312349091943579,
+     "passed": true
+    },
+    {
+     "key": "roic5min",
+     "label": "5년 최저 ROIC 10% 이상",
+     "value": 0.1311687343601311,
+     "passed": true
+    }
+   ]
+  },
+  "IDXX": {
+   "grade": "A0",
+   "score": 4,
+   "total": 5,
+   "checks": [
+    {
+     "key": "fcfy",
+     "label": "FCF 수익률 6% 이상",
+     "value": 0.024985059866513972,
+     "passed": false
+    },
+    {
+     "key": "de",
+     "label": "부채비율 1배 이하",
+     "value": 0.2803069423308955,
+     "passed": true
+    },
+    {
+     "key": "revcagr3",
+     "label": "3년 매출 연평균 5% 이상",
+     "value": 0.08522326458275908,
+     "passed": true
+    },
+    {
+     "key": "opm_chg3",
+     "label": "영업이익률 유지 또는 개선",
+     "value": 0.049106424974807605,
+     "passed": true
+    },
+    {
+     "key": "roic5min",
+     "label": "5년 최저 ROIC 10% 이상",
+     "value": 0.46309386705457567,
+     "passed": true
+    }
+   ]
+  },
+  "NVDA": {
+   "grade": "A0",
+   "score": 4,
+   "total": 5,
+   "checks": [
+    {
+     "key": "fcfy",
+     "label": "FCF 수익률 6% 이상",
+     "value": 0.01832260939275395,
+     "passed": false
+    },
+    {
+     "key": "de",
+     "label": "부채비율 1배 이하",
+     "value": 0.05383583503398117,
+     "passed": true
+    },
+    {
+     "key": "revcagr3",
+     "label": "3년 매출 연평균 5% 이상",
+     "value": 1.0004509499443963,
+     "passed": true
+    },
+    {
+     "key": "opm_chg3",
+     "label": "영업이익률 유지 또는 개선",
+     "value": 0.44722159645352066,
+     "passed": true
+    },
+    {
+     "key": "roic5min",
+     "label": "5년 최저 ROIC 10% 이상",
+     "value": 0.11248811730996124,
+     "passed": true
+    }
+   ]
+  },
+  "TPR": {
+   "grade": "A0",
+   "score": 4,
+   "total": 5,
+   "checks": [
+    {
+     "key": "fcfy",
+     "label": "FCF 수익률 6% 이상",
+     "value": 0.07495427832719709,
+     "passed": true
+    },
+    {
+     "key": "de",
+     "label": "부채비율 1배 이하",
+     "value": 3.4373645426961423,
+     "passed": false
+    },
+    {
+     "key": "revcagr3",
+     "label": "3년 매출 연평균 5% 이상",
+     "value": 0.06315113223633251,
+     "passed": true
+    },
+    {
+     "key": "opm_chg3",
+     "label": "영업이익률 유지 또는 개선",
+     "value": 0.063162182825687,
+     "passed": true
+    },
+    {
+     "key": "roic5min",
+     "label": "5년 최저 ROIC 10% 이상",
+     "value": 0.15350938802266237,
+     "passed": true
+    }
+   ]
+  }
+ },
+ "grade_source_date": "2026-10-01",
+ "grade_computed_at": "2026-11-24T22:31:56.120972+00:00"
 }
