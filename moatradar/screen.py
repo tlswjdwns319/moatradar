@@ -845,7 +845,7 @@ def main(data_dir, universe_name="sp500", pit=False):
     res = evaluate(periods)
     lines = [f"유니버스 {universe_name} {len(uni)}개, 가격 못 받음 {len(miss_p)}개, 재무 못 받음 {len(miss_f)}개",
              f"시도한 규칙 {TRIALS}개, 접수 {SPLIT} 이전은 탐색, 이후는 검증, 분기 교체, 왕복비용 {COST * 100:.1f}%. "
-             ("시점 보정판: 각 분기 시작일에 실제로 S&P 500에 있던 종목만 후보. 상장폐지로 가격이 없는 종목은 빠져 생존편향이 일부 남는다."
+             + ("시점 보정판: 각 분기 시작일에 실제로 S&P 500에 있던 종목만 후보. 상장폐지로 가격이 없는 종목은 빠져 생존편향이 일부 남는다."
               if pit else "유니버스는 현재 구성 종목이라 생존편향이 있어 결과가 부풀려진다.")]
     for r in res:
         a, b = r["train"], r["test"]
