@@ -1897,3 +1897,23 @@ def test_screen_share_change_adjusts_splits_and_needs_both_points():
     assert ch is not None and abs(ch - (190.0 / 200.0 - 1)) < 1e-9   # 2대1 분할 반영 후 5퍼센트 감소
     assert screen.share_change({"shares": [ann["shares"][1]]}, [], d) is None   # 1년 전 값이 없으면 추정 안 함
     assert any(n.startswith("N1") for n in screen.RULES) and screen.TRIALS == len(screen.RULES)
+
+
+def test_screen_insider_rules_use_cluster_buys_and_min_picks():
+    from moatradar import screen
+    i1 = next(r for n, r in screen.RULES.items() if n.startswith("I1"))
+    m = {"roic": 0.3, "fcf": 1.0, "de": 0.5, "ins_n": 2, "ins_ratio": 0.001}
+    assert i1["filter"](m) and not i1["filter"]({**m, "ins_n": 1}) and not i1["filter"]({**m, "ins_n": None}) and i1["min_n"] == 3
+    assert screen.TRIALS == len(screen.RULES)
+
+
+def test_insider_parse_zip_keeps_only_officer_director_open_market_purchases_and_window():
+    import io, zipfile
+    from moatradar import insider
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("SUBMISSION.tsv", "ACCESSION_NUMBER\tFILING_DATE\tDOCUMENT_TYPE\tISSUERTRADINGSYMBOL\nA1\t05-FEB-2024\t4\taapl\nA2\t06-FEB-2024\t4\tmsft\nA3\t07-FEB-2024\t4\tnvda\n")
+        z.writestr("REPORTINGOWNER.tsv", "ACCESSION_NUMBER\tRPTOWNER_CIK\tRPTOWNER_RELATIONSHIP\nA1\t111\tOfficer\nA2\t222\tTenPercentOwner\nA3\t333\tDirector\n")
+        z.writestr("NONDERIV_TRANS.tsv", "ACCESSION_NUMBER\tTRANS_CODE\tTRANS_SHARES\tTRANS_PRICEPERSHARE\tTRANS_ACQUIRED_DISP_CD\nA1\tP\t10\t5\tA\nA2\tP\t10\t5\tA\nA3\tS\t10\t5\tD\n")
+    assert insider.parse_zip(buf.getvalue()) == [("AAPL", "2024-02-05", "111", 50.0)]   # 10퍼센트 주주 매수와 매도는 뺀다
+    assert insider.window_stats([("2024-02-05", "111", 50.0), ("2023-01-01", "333", 9.0), ("2024-03-01", "444", 1.0)], "2024-03-01") == (1, 50.0)   # 90일 밖과 당일 이후는 뺀다

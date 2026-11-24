@@ -9,6 +9,7 @@
 import html.parser
 import json
 import math
+import os
 import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -137,6 +138,16 @@ RULES["N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+�
     and 0.12 <= m["roic"] <= 1.0 and m["fcf"] > 0,
     "combo": ("roic", "fcfy", "bby"), "n": 20}
 RULES["N3 품질 필터 없이 주식수를 가장 많이 줄인 20"] = {"filter": lambda m: m.get("nsi") is not None, "rank": lambda m: -m["nsi"], "n": 20}
+# 사전등록 8차(2026-11-24): 새 정보 후보 2, 내부자 매수(SEC Form 4 공개시장 매수). 가격과 재무에 없는 정보다(회사 사정을 가장 잘 아는 사람이 자기 돈을 쓴다).
+# 근거: Lakonishok-Lee 2001, Jeng-Metrick-Zeckhauser 2003(내부자 매수 뒤 초과수익), Cohen-Malloy-Pomorski 2012. 기준 값: 최근 90일, 서로 다른 임원 또는 이사 2명 이상(군집 매수), 후보가 3개 미만인 분기는 쓰지 않는다.
+# 순위는 매수 금액을 시총으로 나눈 값(클수록 회사 크기에 비해 큰 베팅). 품질 필터는 M1과 같다.
+RULES["I1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 최근 90일 임원, 이사 2명 이상 공개시장 매수, 매수금액 시총 대비 상위 20"] = {
+    "filter": lambda m: m.get("ins_n") is not None and m["ins_n"] >= 2 and m.get("ins_ratio") is not None
+    and m["roic"] is not None and m["fcf"] is not None and m["de"] is not None and 0.12 <= m["roic"] <= 1.0 and m["fcf"] > 0,
+    "rank": lambda m: m["ins_ratio"], "n": 20, "min_n": 3}
+RULES["I2 품질 필터 없이 최근 90일 임원, 이사 2명 이상 공개시장 매수, 매수금액 시총 대비 상위 20"] = {
+    "filter": lambda m: m.get("ins_n") is not None and m["ins_n"] >= 2 and m.get("ins_ratio") is not None,
+    "rank": lambda m: m["ins_ratio"], "n": 20, "min_n": 3}
 VARIANTS = [(n, k) for k in (1, 4) for n in (10, 20, 30, 50)]
 LOOKBACK = 12  # 워크포워드가 성적을 보는 직전 분기 수(3년)
 WF = "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)"
@@ -478,7 +489,7 @@ def select(rule, scored):
     return [t for t, _ in ok[:rule["n"]]]
 
 
-def run(universe, annuals, prices, bench, berk=(), open_out=None):
+def run(universe, annuals, prices, bench, berk=(), open_out=None, insider=None):
     """annuals: {티커: 연간 재무}, prices: {티커: (rows, splits)}, bench: SPY rows."""
     dates = rebalance_dates(FIRST, bench[-1][0])
     extended = bool(dates) and dates[-1] < bench[-1][0]
@@ -502,6 +513,11 @@ def run(universe, annuals, prices, bench, berk=(), open_out=None):
                 held = held_at(berk, d0)
                 scored[t] = {**metrics(annuals[t], rows, spl, d0), "mom": momentum(rows, d0), "nsi": share_change(annuals[t], spl, d0), "disc": discount_vs_own(annuals[t], rows, spl, d0), "ret": r, "held": (t in held) if held is not None else None}
                 scored[t]["bby"] = -scored[t]["nsi"] if scored[t]["nsi"] is not None else None
+                if insider is not None:   # 공시 제출일 이전 90일의 임원, 이사 공개시장 매수. 데이터를 못 받았으면 None(추정 안 함)
+                    from . import insider as _ins
+                    n_ins, v_ins = _ins.window_stats(insider.get(t), d0)
+                    scored[t]["ins_n"] = n_ins
+                    scored[t]["ins_ratio"] = (v_ins / scored[t]["mcap"]) if scored[t].get("mcap") else None
         row = {"date": d0, "bench": br, "universe": sum(allr) / len(allr) if allr else None,
                "scored": len(scored), "rules": {}}
         hold, bret = buffett_step(hold, scored, br)
@@ -515,7 +531,7 @@ def run(universe, annuals, prices, bench, berk=(), open_out=None):
                     row["rules"][name] = {"n": len(cp), "ret": cr, "picks": cp[:30]}
                 continue
             picks = select(rule, scored)
-            if picks:
+            if picks and len(picks) >= rule.get("min_n", 1):
                 pr = [scored[t]["ret"] for t in picks]
                 row["rules"][name] = {"n": len(picks), "ret": sum(pr) / len(pr) - COST, "picks": picks[:30]}
         periods.append(row)
@@ -657,7 +673,16 @@ def main(data_dir, universe_name="sp500"):
         except Exception:
             miss_f.append(t)
     cur = []
-    periods = run(uni, annuals, prices, prices["SPY"][0], load_berkshire(data_dir), open_out=cur)
+    try:
+        from . import insider as _insm
+        ins, ins_miss = _insm.load(os.environ.get("MOATRADAR_CACHE") or str(Path(data_dir) / "cache"), first_year=2010)
+        print(f"[screen] 내부자 매수 {len(ins)}개 티커, 못 받은 분기 {ins_miss}")
+        if len(ins_miss) > 8:   # 너무 많이 빠지면 규칙 결과가 왜곡되므로 내부자 규칙은 계산하지 않는다
+            ins = None
+    except Exception as ex:
+        print(f"[screen] 내부자 데이터 실패 {type(ex).__name__}: {ex}")
+        ins = None
+    periods = run(uni, annuals, prices, prices["SPY"][0], load_berkshire(data_dir), open_out=cur, insider=ins)
     res = evaluate(periods)
     lines = [f"유니버스 {universe_name} {len(uni)}개, 가격 못 받음 {len(miss_p)}개, 재무 못 받음 {len(miss_f)}개",
              f"시도한 규칙 {TRIALS}개, 접수 {SPLIT} 이전은 탐색, 이후는 검증, 분기 교체, 왕복비용 {COST * 100:.1f}%. "
