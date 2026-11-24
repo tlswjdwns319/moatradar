@@ -27,6 +27,7 @@ def main(argv=None):
     sub.add_parser("buytest", help="ETF 눌림 매수 규칙 vs 바로 매수 과거 시험(Yahoo 필요, EXPERIMENTAL)")
     sub.add_parser("cashtest", help="현금성 자산(SGOV) 위험 회피 규칙 과거 시험(Yahoo 필요, EXPERIMENTAL)")
     sub.add_parser("paper", help="모의투자 하루치 실행(가상 거래만, 진짜 주문 없음)")
+    sub.add_parser("paper-preview", help="가장 최근 거래일 모의투자 보고를 텔레그램으로 다시 보냄(장부 안 건드림)")
     nf = sub.add_parser("notify-failure", help="실패 알림 전송")
     nf.add_argument("--detail", default="")
     args = ap.parse_args(argv)
@@ -45,6 +46,12 @@ def main(argv=None):
         rec = filings[-1]
         notify.send("[MoatRadar 테스트] 가장 최근 공시 알림을 다시 보낸 것(소리 울림)\n\n" + notify.format_new_filing(rec, events))
         notify.send("[MoatRadar 테스트] 매일 오는 점검 메시지(무음)\n\n" + notify.format_heartbeat(filings, events), silent=True)
+        return 0
+
+    if args.cmd == "paper-preview":
+        from pathlib import Path
+        from . import paper
+        print("보냄:", paper.preview_reports(Path(args.data_dir), notify.send, comment=notify.ai.comment))
         return 0
 
     if args.cmd == "backtest":
