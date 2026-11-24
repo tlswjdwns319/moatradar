@@ -38,6 +38,7 @@ ETFS = ("VOO", "QQQ", "QQQM", "SCHD", "VTI", "SCHG", "VUG", "VIG", "BRK-B")   # 
 ETF_DIP = 0.10        # ETF는 최근 1년 고점보다 10% 이상 싸졌을 때만 첫 매수(미리 정한 규칙, 검증 안 됨)
 ETF_BARS = 252
 BUFFETT_ETF_DIP = 0.20   # 버핏 계좌의 VOO 매수 문(2026-11-25, 내가 정한 값, 검증 전): 시장이 진짜 공포(고점 대비 -20%)일 때만. 버핏은 싼 종목이 없으면 ETF가 아니라 현금(국채)에 둔다
+BUFFETT_TOP_FCFY = None   # 값을 주면 버핏 계좌에서 근거 5/5 종목은 FCF 수익률 하한을 이 값까지 낮춘다(백테스트 후 결정)
 BUFFETT_ETFS = ("VOO",)   # 버핏 계좌가 살 수 있는 ETF는 S&P 500 지수 하나뿐(성장, 나스닥 ETF는 안 산다)
 HEDGES = ("GLD",)   # 방어자산(금만, 은은 사용자 지시로 뺌). 배당이 없어서 가격만으로 평가가 맞는 것만 넣는다. 배당/이자가 나오는 채권, 현금성은 배당 장부 반영 뒤에 넣는다
 PARK_CASH = "SGOV"      # 버핏 계좌의 비상금(단기 국채 ETF). 사용자 지시, 과거 시험 전, EXPERIMENTAL
@@ -1216,12 +1217,17 @@ def buffett_picks(last):
     return out, notes
 
 
-def apply_a_grade(timing, tickers, dets, min_fcfy=None):
+def apply_a_grade(timing, tickers, dets, min_fcfy=None, top_floor=None):
     """버핏 계좌 신규 매수는 A급만: 후보 규칙 이름대로 FCF 수익률이 MIN_FCFY 이상이어야 한다(점수표 통과로 보유만 유지되는 종목은 새로 사지 않는다).
     값이 없으면 안 산다(추정 안 함). 이미 가진 종목은 영향 없다."""
     from .screen import MIN_FCFY
-    floor = MIN_FCFY if min_fcfy is None else min_fcfy
+    base_floor = MIN_FCFY if min_fcfy is None else min_fcfy
     for t in tickers:
+        floor = base_floor
+        if top_floor is not None:   # 근거 5개를 다 채운 최상급은 하한을 낮춘다(훌륭한 회사는 적정 가격이면 된다는 멍거의 교훈)
+            n, tot = conviction(dets.get(t))
+            if tot and n >= tot:
+                floor = min(base_floor, top_floor)
         fy = (dets.get(t) or {}).get("fcfy")
         if fy is None:
             timing[t] = (False, "대기: FCF 수익률 값 없음 (A급 판정 불가)")
@@ -1299,6 +1305,10 @@ def candidate_accounts(last):
     r5n = next(n for n in last["rules"] if n.startswith("S5"))
     r6n = next(n for n in last["rules"] if n.startswith("S6"))
     bdet = {SAME_CO.get(t, t): d for n in (r5n, r6n) for t, d in last["rules"][n].get("detail", {}).items()}
+    bad_b = [t for t in bpicks if not roic_trusted(bdet.get(SAME_CO.get(t, t)))]
+    if bad_b:   # 버핏 후보에도 같은 문을 건다. 안 걸면 사자마자 다음 날 강제 매도되는 왕복이 매일 반복된다(백테스트에서 BBY가 245번)
+        print(f"[paper] 버핏 후보 중 ROIC 신뢰 불가로 제외: {bad_b}")
+        bpicks = [t for t in bpicks if t not in bad_b]
     return {"base": {"picks": picks, "notes": snotes, "dets": sdet},
             "timing": {"picks": picks, "notes": snotes, "dets": sdet},
             "buffett": {"picks": bpicks, "notes": bnotes, "dets": bdet}}
@@ -1315,7 +1325,7 @@ def account_inputs(last, closes, allowed=()):
     timing = apply_a_grade(apply_conv_floor(dict(raw), ab, sdet, LOOSE_CONV_MIN), ab, sdet, LOOSE_FCFY)   # 타이밍 계좌: 가격 추세 + 완화한 필터(점수 2/5)
     timing_base = apply_a_grade(apply_conv_floor({t: (True, "") for t in raw}, ab, sdet, LOOSE_CONV_MIN), ab, sdet, LOOSE_FCFY)   # 기본 계좌: 가격 추세는 안 보고 완화한 필터만
     nt = {t: (True, "") for t in raw}   # 버핏 계좌는 가격 추세를 안 본다(이동평균과 급락 필터 없음). 확신 점수 하한과 A급 FCF 조건은 그대로
-    timing_b = apply_a_grade(apply_conv_floor(nt, [t for t in bpicks if t in raw], bdet), [t for t in bpicks if t in raw], bdet)   # 버핏 계좌용: A급만
+    timing_b = apply_a_grade(apply_conv_floor(nt, [t for t in bpicks if t in raw], bdet), [t for t in bpicks if t in raw], bdet, top_floor=BUFFETT_TOP_FCFY)   # 버핏 계좌용: A급만
     etf = {t: etf_ok(closes[t]) for t in ETFS if t in closes}
     for t in HEDGES:   # 방어자산은 추세 규칙, 매매 방식은 ETF와 같다
         e = hedge_entry(t, closes[t], allowed) if t in closes else None

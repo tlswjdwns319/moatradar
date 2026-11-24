@@ -2111,3 +2111,11 @@ def test_buffett_account_only_buys_voo_in_real_fear():
     deep = [100.0] * 200 + [100.0 - i * 0.4 for i in range(60)]      # 약 -24%
     assert P.etf_ok(deep, P.BUFFETT_ETF_DIP)[0] is True
     assert P.BUFFETT_ETFS == ("VOO",)
+
+
+def test_buffett_candidates_drop_untrusted_roic():
+    from moatradar import paper as P
+    # 신뢰 못 하는 ROIC(524%)는 버핏 후보에서도 빠져야 한다. 안 그러면 사자마자 강제 매도되는 왕복이 매일 반복된다
+    bad = {"roic": 5.2, "de": 0.3, "fcfy": 0.14}
+    good = {"roic": 0.2, "de": 0.3, "fcfy": 0.09, "rev_cagr": 0.08, "opm_chg": 0.0, "roic_min5": 0.15}
+    assert P.roic_trusted(bad) is False and P.roic_trusted(good) is True
