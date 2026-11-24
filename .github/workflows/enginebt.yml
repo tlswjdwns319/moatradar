@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       set:
-        description: "buffett면 버핏 계좌 변형 세트, 비우면 필터 변형 세트"
+        description: "buffett 또는 tbill이면 버핏 계좌 변형 세트, 비우면 필터 변형 세트"
         default: ""
       only:
         description: "변형 이름 앞글자만 실행(예: D 또는 A,D). 비우면 전부"
