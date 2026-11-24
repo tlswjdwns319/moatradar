@@ -823,6 +823,9 @@ def _plain(text):
     return text
 
 
+_FUND_SET = set(ETFS) | set(HEDGES) | {PARK_CASH, BENCH}
+
+
 def morning_text(label, today, s, queue, extras, comment=None):
     """아침 보고. 짧게, 게이지는 남기고, 한 거래는 4줄 안쪽. 해설 한 줄은 AI가 될 때만 거래에 붙는다."""
     import re
@@ -876,6 +879,22 @@ def morning_text(label, today, s, queue, extras, comment=None):
                     lines.append(f"\U0001F4AC {note}")
     else:
         lines += ["", "어젯밤엔 거래가 없었다"]
+    held = [p for p in s.get("positions", []) if p["ticker"] not in _FUND_SET]
+    etfs = [p for p in s.get("positions", []) if p["ticker"] in _FUND_SET]
+    if held or etfs:
+        lines += ["", f"지금 들고 있는 종목 {len(held)}개"]
+        for p in held:
+            pp = p.get("pnl_pct_krw", p.get("pnl_pct"))
+            val = _man(p["value_krw"]) if p.get("value_krw") else f"${p['value']:,.2f}"
+            lines += ["", f"{tlabel(p['ticker'])} {val}" + (f" ({pp * 100:+.1f}%)" if pp is not None else "")]
+            cv = (s.get("conv") or {}).get(p["ticker"])
+            if cv:
+                lines += [f"확신 점수(지금 기준) {cv[0]}/{cv[1]}", "\U0001F7E9" * cv[0] + "\u2B1C" * (cv[1] - cv[0])]
+            fp = p.get("fill_pct")
+            if fp is not None:
+                lines += [f"넣기로 한 돈 중 채운 비율 {fp * 100:.0f}%", _bar(fp, "\U0001F7E8", "\U0001F7E8")]
+        if etfs:
+            lines += ["", "ETF: " + ", ".join(f"{tlabel(p['ticker'])} {_man(p['value_krw']) if p.get('value_krw') else '$' + format(p['value'], ',.2f')}" for p in etfs)]
     if s.get("waiting"):
         lines += ["", f"조건 미달로 못 산 종목 {len(s['waiting'])}개"]
         lines += [f"\u00b7 {tlabel(w['ticker'])}: {_plain(w['reason'].replace('대기: ', ''))}" for w in s["waiting"][:8]]
@@ -902,7 +921,7 @@ def preview_reports(base, send, comment=None, sample=False):
     return out
 
 
-def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, now, fx, fx_ref, site, pin, market_open_today, etf=None, notes=None, divs=None):
+def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, now, fx, fx_ref, site, pin, market_open_today, etf=None, notes=None, divs=None, dets=None):
     lp = base / "paper" / lname
     ledger = load_or_new(lp, prices, today, fx)
     if ledger is None:
@@ -944,6 +963,8 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
         load_position_history_seed(lp.parent / "position_history_seed.json"))
     eqv, bv = equity(ledger, prices, fx), bench_value(ledger, prices)
     s = summary(ledger, prices, today, fx if ledger.get("start_krw") else None)
+    if dets:   # 보유 종목의 확신 점수(지금 기준). 최신 스크린 숫자로 다시 센 값이고 값이 없는 종목은 넣지 않는다
+        s["conv"] = {t: list(conviction(dets[t])) for t in ledger["positions"] if dets.get(t)}
     k = (s["equity_krw"], s["bench_equity_krw"]) if "equity_krw" in s else (None, None)   # 그래프도 같은 총자산(원화+달러+주식) 기준
     if not missing:   # 불완전한 평가는 성과 기록, 알림, 고정 메시지에 남기지 않는다(가짜 낙폭 방지)
         ledger["history"] = add_history(ledger.get("history", []), now_iso, eqv, bv, *k,
@@ -1203,6 +1224,6 @@ def main(data_dir, today=None):
     for label, lname, sname, mode in ACCOUNTS:
         b = mode == "buffett"
         out.append(_run_account(base, label, lname, sname, mode, bpicks if b else picks, prices, timing_b if b else timing, today, now, fx, fx_ref,
-                                site, b, open_today, etf, bnotes if b else snotes, divs))
+                                site, b, open_today, etf, bnotes if b else snotes, divs, bdet if b else sdet))
     return out
 
