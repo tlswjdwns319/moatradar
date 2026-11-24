@@ -185,6 +185,34 @@ FILTER_VARIANTS = [("A 현재(점수 3/5, FCF 6%)", 3, 0.06), ("B FCF 하한만 
                    ("D 점수 2/5만", 2, -1.0), ("E 점수 필터 전부 끔(ROIC 신뢰 필터만)", 0, -1.0)]
 
 
+# 버핏 계좌 사전 등록 변형(기본, 타이밍 계좌는 라이브와 같은 D 설정으로 고정하고 버핏 계좌만 본다). (이름, 살 수 있는 ETF, ETF 눌림 기준, 5/5 종목 FCF 하한)
+BUFFETT_VARIANTS = [("B0 지금(VOO만 -20%, FCF 6%)", ("VOO",), 0.20, None),
+                    ("B1 이전(ETF 전부 -10%, FCF 6%)", None, 0.10, None),
+                    ("B2 지금 + 5/5는 FCF 4%", ("VOO",), 0.20, 0.04),
+                    ("B3 VOO만 -10%", ("VOO",), 0.10, None),
+                    ("B4 VOO -10% + 5/5는 FCF 4%", ("VOO",), 0.10, 0.04)]
+
+
+def run_buffett_variants(periods, series):
+    keep = (paper.CONV_MIN, screen.MIN_FCFY, paper.BUFFETT_ETFS, paper.BUFFETT_ETF_DIP, paper.BUFFETT_TOP_FCFY)
+    out = []
+    try:
+        paper.CONV_MIN, screen.MIN_FCFY = 3, 0.06   # 버핏 계좌 자체는 3/5, 6%를 쓴다. 기본, 타이밍은 account_inputs에서 LOOSE_*를 따로 쓴다
+        for name, etfs, dip, top in BUFFETT_VARIANTS:
+            paper.BUFFETT_ETFS = tuple(paper.ETFS) if etfs is None else etfs
+            paper.BUFFETT_ETF_DIP, paper.BUFFETT_TOP_FCFY = dip, top
+            res = simulate(periods, series, modes=("buffett",))
+            summ = summarize(res)
+            summ["name"] = name
+            rows = [x for x in res["monthly"] if "error" not in x]
+            summ["avg"] = {"buffett": {"cash": round(sum(x["buffett"]["cash"] for x in rows if x["buffett"]["cash"] is not None) / max(1, len(rows)), 3),
+                                       "n": round(sum(x["buffett"]["n"] for x in rows) / max(1, len(rows)), 1)}}
+            out.append(summ)
+    finally:
+        paper.CONV_MIN, screen.MIN_FCFY, paper.BUFFETT_ETFS, paper.BUFFETT_ETF_DIP, paper.BUFFETT_TOP_FCFY = keep
+    return out
+
+
 def run_variants(periods, series, variants=FILTER_VARIANTS):
     only = os.environ.get("ENGINEBT_ONLY", "").strip()   # 예: "D"면 이름이 D로 시작하는 변형만(시간 절약)
     if only:
@@ -214,9 +242,12 @@ def main(data_dir):
     print(f"[enginebt] 가격 받은 티커 {len(series)}개, 분기 {len(periods)}개")
     if paper.BENCH not in series:
         raise RuntimeError("VOO 가격을 못 받음")
-    variants = run_variants(periods, series)
+    if os.environ.get("ENGINEBT_SET", "").strip() == "buffett":
+        variants = run_buffett_variants(periods, series)
+    else:
+        variants = run_variants(periods, series)
     (base / "out").mkdir(parents=True, exist_ok=True)
-    (base / "out" / "engine_backtest_variants.json").write_text(json.dumps({"variants": variants, "note": __doc__}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (base / "out" / ("engine_backtest_buffett.json" if os.environ.get("ENGINEBT_SET", "").strip() == "buffett" else "engine_backtest_variants.json")).write_text(json.dumps({"variants": variants, "note": __doc__}, ensure_ascii=False, indent=1), encoding="utf-8")
     f = lambda x: "-" if x is None else f"{x * 100:.1f}%"
     lines = []
     for v in variants:

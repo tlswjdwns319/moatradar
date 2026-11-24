@@ -3,6 +3,9 @@ name: moatradar-enginebt
 on:
   workflow_dispatch:
     inputs:
+      set:
+        description: "buffett면 버핏 계좌 변형 세트, 비우면 필터 변형 세트"
+        default: ""
       only:
         description: "변형 이름 앞글자만 실행(예: D 또는 A,D). 비우면 전부"
         default: ""
@@ -43,6 +46,7 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           MOATRADAR_CACHE: ${{ github.workspace }}/.cache/moatradar
           ENGINEBT_ONLY: ${{ github.event.inputs.only }}
+          ENGINEBT_SET: ${{ github.event.inputs.set }}
         run: |
           set -o pipefail
           python -m moatradar enginebt | tee enginebt.log
