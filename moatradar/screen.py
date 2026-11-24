@@ -54,6 +54,14 @@ RULES = {
         "filter": lambda m: m["roic"] is not None and m["fcf"] is not None and m["de"] is not None and m["fcfy"] is not None
         and m["roic5min"] is not None and 0.12 <= m["roic"] <= 1.0 and m["fcf"] > 0 and m["de"] <= 1.0 and m["roic5min"] >= 0.10,
         "combo": ("roic", "fcfy"), "n": 20},
+    # 사전등록 2차(2026-11-24, M1, M2 결과를 본 뒤 추가하지만 결과로 고른 게 아니라 문헌 근거): 12-1개월 가격 모멘텀 2개만.
+    # 근거: Jegadeesh-Titman 1993. 단 발표 뒤 성과가 줄어든다는 연구(McLean-Pontiff 2016, Hou-Xue-Zhang)가 있어 검증 구간으로만 판정한다.
+    "M3 12-1개월 모멘텀 상위 20": {
+        "filter": lambda m: m.get("mom") is not None, "rank": lambda m: m["mom"], "n": 20},
+    "M4 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 12-1개월 모멘텀 상위 20": {
+        "filter": lambda m: m.get("mom") is not None and m["roic"] is not None and m["fcf"] is not None and m["de"] is not None
+        and m["fcfy"] is not None and 0.12 <= m["roic"] <= 1.0 and m["fcf"] > 0,
+        "rank": lambda m: m["mom"], "n": 20},
 }
 
 
@@ -212,6 +220,16 @@ def price_before(rows, d):
             break
         last = r
     return last
+
+
+def momentum(rows, d):
+    """12-1개월 모멘텀: d 기준 1년 전 종가 대비 한 달 전 종가 수익률(최근 한 달은 뺀다). 두 시점 가격이 1주 안에 없으면 None."""
+    a, b = price_before(rows, _plus(d, -365)), price_before(rows, _plus(d, -30))
+    if not a or not b or a[2] <= 0:
+        return None
+    if a[0] < _plus(d, -375) or b[0] < _plus(d, -40):
+        return None   # 그 시점에 거래 기록이 없던 종목
+    return b[2] / a[2] - 1
 
 
 def entry(rows, d):
@@ -388,7 +406,7 @@ def run(universe, annuals, prices, bench, berk=(), open_out=None):
                 rets[t] = r
             if t in annuals and r is not None:
                 held = held_at(berk, d0)
-                scored[t] = {**metrics(annuals[t], rows, spl, d0), "ret": r, "held": (t in held) if held is not None else None}
+                scored[t] = {**metrics(annuals[t], rows, spl, d0), "mom": momentum(rows, d0), "ret": r, "held": (t in held) if held is not None else None}
         row = {"date": d0, "bench": br, "universe": sum(allr) / len(allr) if allr else None,
                "scored": len(scored), "rules": {}}
         hold, bret = buffett_step(hold, scored, br)

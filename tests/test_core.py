@@ -1737,3 +1737,15 @@ def test_screen_combo_rank_sum_prefers_balanced_quality_and_price_and_rejects_in
     assert "INFLATED" not in picks and "NODEBT" not in picks
     assert picks[0] == "CHEAP_OK"
     assert any(n.startswith("M2") for n in screen.RULES) and screen.TRIALS == len(screen.RULES)
+
+
+def test_screen_momentum_skips_last_month_and_needs_history():
+    from moatradar import screen
+    rows = []
+    for i in range(0, 420, 5):   # 매일 아닌 5일 간격 가짜 이력
+        d = screen._plus("2024-01-01", i)
+        rows.append((d, 100.0 + i, 100.0 + i))
+    m = screen.momentum(rows, "2025-02-01")
+    assert m is not None and m > 0
+    assert screen.momentum(rows[-10:], "2025-02-01") is None   # 1년 전 이력이 없으면 값을 만들지 않는다
+    assert any(n.startswith("M3") for n in screen.RULES) and any(n.startswith("M4") for n in screen.RULES)
