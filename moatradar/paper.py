@@ -723,11 +723,18 @@ BUFFETT_NOTE = "버핏식 선정(점수표 통과, FCF 수익률 6% 이상), 가
 TIMING_NOTE = "엔진 S2 선정 + 타이밍 통과(200일선 위, 과열 아님, 5일 급락 아님)"
 
 
+def ledger_matches_seed(ledger):
+    """Seed compatibility is a ledger property, independent of today's FX availability."""
+    if ledger.get("start_krw") is not None:
+        return ledger["start_krw"] == START_KRW
+    return abs(ledger.get("start_cash", 0) - START_CASH) < 1e-6
+
+
 def load_or_new(lp, prices, today, fx=None):
     """장부를 읽는다. 시드 기준(1,000만원)이 다르면 옛 장부는 보관 파일로 옮기고 새로 시작한다. 환율이 없으면 새 장부는 만들지 않는다(None)."""
     if lp.exists():
         old = json.loads(lp.read_text(encoding="utf-8"))
-        if (old.get("start_krw") == START_KRW) if fx else abs(old.get("start_cash", 0) - START_CASH) < 1e-6:
+        if ledger_matches_seed(old):
             return old
         lp.with_name(f"{lp.stem}_archive_{today}.json").write_text(json.dumps(old, ensure_ascii=False, indent=1), encoding="utf-8")
     if fx is None and not os.environ.get("PAPER_ALLOW_USD_SEED"):
@@ -958,11 +965,10 @@ def preview_reports(base, send, comment=None, sample=False):
     return out
 
 
-def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, now, fx, fx_ref, site, pin, market_open_today, etf=None, notes=None, divs=None, dets=None):
-    lp = base / "paper" / lname
-    ledger = load_or_new(lp, prices, today, fx)
-    if ledger is None:
-        return f"모의투자 {label}: 환율을 못 받아 새 장부 생성을 보류했다(다음 실행에서 다시 시도)"
+def advance_account(ledger, mode, picks, prices, timing, today, now, fx, market_open_today, etf=None, notes=None, divs=None, dets=None):
+    """Shared live/replay transition. Mutates only the supplied ledger; no I/O or notifications."""
+    if mode not in {"base", "timing", "buffett"}:
+        raise ValueError("unknown account mode")
     extra = {t for t, d in (dets or {}).items() if mode == "buffett" and conviction(d)[0] == conviction(d)[1]}   # 8자리 초과를 허용할 만점 후보
     if divs:
         nd0 = len(ledger.get("dividends", []))
@@ -997,11 +1003,18 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
             ledger = step(ledger, picks, prices, today, strategy="BUFFETT", allow=timing, note=BUFFETT_NOTE, fx=fx,
                           etf=etf, max_new=MAX_NEW, notes=buffett_notes(notes, timing), park=True, buys_only=True, n_max=BUFFETT_N, extra_ok=extra, hard_cap=BUFFETT_MAX)
     ledger.pop("force_sell", None)
+    stamp_prices(ledger, prices, today)  # Include positions bought in this transition.
     ledger.setdefault("report_queue", []).extend(ledger["trades"][n0:])
+    return missing
+
+
+def mark_account(ledger, prices, today, now, fx, fx_ref=None, label="", dets=None, seed=None):
+    """Shared live/replay valuation and history, using the same frozen acquisition FX."""
+    missing = unpriced(ledger, prices)
     now_iso = now.strftime("%Y-%m-%dT%H:%MZ")
     ledger["position_history"] = record_position_history(
         ledger.get("position_history", {}), ledger["positions"], prices, now_iso,
-        load_position_history_seed(lp.parent / "position_history_seed.json"))
+        seed)
     eqv, bv = equity(ledger, prices, fx), bench_value(ledger, prices)
     s = summary(ledger, prices, today, fx if ledger.get("start_krw") else None)
     if dets:   # 보유 종목의 확신 점수(지금 기준). 최신 스크린 숫자로 다시 센 값이고 값이 없는 종목은 넣지 않는다
@@ -1013,6 +1026,17 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
                                         bench_div=ledger.get("bench_div", 0.0))
     s["history"] = ledger.get("history", [])
     s["updated"], s["fx_krw"], s["fx_ref_time"], s["account"] = now_iso, fx, fx_ref, label
+    return s
+
+
+def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, now, fx, fx_ref, site, pin, market_open_today, etf=None, notes=None, divs=None, dets=None):
+    lp = base / "paper" / lname
+    ledger = load_or_new(lp, prices, today, fx)
+    if ledger is None:
+        return f"모의투자 {label}: 환율을 못 받아 새 장부 생성을 보류했다(다음 실행에서 다시 시도)"
+    missing = advance_account(ledger, mode, picks, prices, timing, today, now, fx, market_open_today, etf, notes, divs, dets)
+    s = mark_account(ledger, prices, today, now, fx, fx_ref, label, dets,
+                     load_position_history_seed(lp.parent / "position_history_seed.json"))
     if missing:
         print(f"[paper] {label}: 시세 없는 보유 종목 {missing}, 평가 불완전이라 매매/기록/알림을 건너뜀")
     else:
@@ -1198,6 +1222,41 @@ def shadow_update(path, last, prices, today, trials=None):
     return w
 
 
+def candidate_accounts(last):
+    """Shared selection of live candidates from an already available screen snapshot."""
+    name = next(n for n in last["rules"] if n.startswith("S2"))
+    picks = last["rules"][name]["picks"]
+    bpicks, bnotes = buffett_picks(last)
+    sdet = last["rules"][name].get("detail", {})
+    ok_picks = [t for t in picks if roic_trusted(sdet.get(t))]
+    picks = sorted(ok_picks, key=lambda t: -conviction(sdet.get(t))[0])   # 근거 충족이 많은 종목부터 산다(같으면 원래 순서)
+    snotes = s2_notes(last, name)
+    r5n = next(n for n in last["rules"] if n.startswith("S5"))
+    r6n = next(n for n in last["rules"] if n.startswith("S6"))
+    bdet = {SAME_CO.get(t, t): d for n in (r5n, r6n) for t, d in last["rules"][n].get("detail", {}).items()}
+    return {"base": {"picks": picks, "notes": snotes, "dets": sdet},
+            "timing": {"picks": picks, "notes": snotes, "dets": sdet},
+            "buffett": {"picks": bpicks, "notes": bnotes, "dets": bdet}}
+
+
+def account_inputs(last, closes, allowed=()):
+    """Shared live/replay gates, ETF eligibility and account-specific selection."""
+    candidates = candidate_accounts(last)
+    picks, bpicks = candidates["base"]["picks"], candidates["buffett"]["picks"]
+    sdet, bdet = candidates["base"]["dets"], candidates["buffett"]["dets"]
+    raw = {t: timing_ok(closes[t]) for t in closes if t != BENCH}
+    timing = apply_conv_floor(dict(raw), [t for t in picks if t in raw], sdet)   # 기본, 타이밍 계좌용
+    nt = {t: (True, "") for t in raw}   # 버핏 계좌는 가격 추세를 안 본다(이동평균과 급락 필터 없음). 확신 점수 하한과 A급 FCF 조건은 그대로
+    timing_b = apply_a_grade(apply_conv_floor(nt, [t for t in bpicks if t in raw], bdet), [t for t in bpicks if t in raw], bdet)   # 버핏 계좌용: A급만
+    etf = {t: etf_ok(closes[t]) for t in ETFS if t in closes}
+    for t in HEDGES:   # 방어자산은 추세 규칙, 매매 방식은 ETF와 같다
+        e = hedge_entry(t, closes[t], allowed) if t in closes else None
+        if e is not None:
+            etf[t] = e
+    return {mode: {**values, "timing": timing_b if mode == "buffett" else timing, "etf": etf}
+            for mode, values in candidates.items()}
+
+
 def main(data_dir, today=None):
     """엔진 선정 종목으로 모의투자 세 계좌를 돌린다. 기본/타이밍은 S2, 버핏은 S5+S6 + ETF 눌림."""
     from . import screen
@@ -1209,15 +1268,8 @@ def main(data_dir, today=None):
     cur = scr.get("current")
     if cur and cur.get("date", "") > last.get("date", ""):
         last = cur   # 가장 최근 분기 첫날 기준 후보(아직 안 끝난 구간). 없으면 직전 완료 분기
-    name = next(n for n in last["rules"] if n.startswith("S2"))
-    picks = last["rules"][name]["picks"]
-    bpicks, bnotes = buffett_picks(last)
-    sdet = last["rules"][name].get("detail", {})
-    ok_picks = [t for t in picks if roic_trusted(sdet.get(t))]
-    if len(ok_picks) < len(picks):
-        print(f"[paper] S2 후보 중 ROIC 신뢰 불가로 제외: {[t for t in picks if t not in ok_picks]}")
-    picks = sorted(ok_picks, key=lambda t: -conviction(sdet.get(t))[0])   # 근거 충족이 많은 종목부터 산다(같으면 원래 순서)
-    snotes = s2_notes(last, name)
+    candidates = candidate_accounts(last)
+    picks, bpicks = candidates["base"]["picks"], candidates["buffett"]["picks"]
     held = set()
     for _, lname, _, _ in ACCOUNTS:
         lp = base / "paper" / lname
@@ -1238,13 +1290,6 @@ def main(data_dir, today=None):
             print(f"[paper] {t} 가격 실패 {type(ex).__name__} (건드리지 않음)")
     if BENCH not in prices:
         raise RuntimeError("VOO 가격을 못 받음")
-    raw = {t: timing_ok(closes[t]) for t in closes if t != BENCH}
-    r5n = next(n for n in last["rules"] if n.startswith("S5"))
-    r6n = next(n for n in last["rules"] if n.startswith("S6"))
-    bdet = {SAME_CO.get(t, t): d for n in (r5n, r6n) for t, d in last["rules"][n].get("detail", {}).items()}
-    timing = apply_conv_floor(dict(raw), [t for t in picks if t in raw], sdet)   # 기본, 타이밍 계좌용
-    nt = {t: (True, "") for t in raw}   # 버핏 계좌는 가격 추세를 안 본다(이동평균과 급락 필터 없음). 확신 점수 하한과 A급 FCF 조건은 그대로
-    timing_b = apply_a_grade(apply_conv_floor(nt, [t for t in bpicks if t in raw], bdet), [t for t in bpicks if t in raw], bdet)   # 버핏 계좌용: A급만
     if m3:
         watch_update(base / "paper" / "watch_momentum.json", last.get("date"), m3, prices, today)
     if now.hour >= TRADE_TO_UTC:   # 하루 한 번(아침 실행). 그림자 포트폴리오는 가격 수집이 많아서 장중 반복 실행에서는 안 한다
@@ -1252,24 +1297,26 @@ def main(data_dir, today=None):
             shadow_update(base / "paper" / "shadow_rules.json", last, prices, today, trials=len(last.get("rules", {})))
         except Exception as ex:
             print(f"[paper] 그림자 추적 실패 {type(ex).__name__}: {ex}")
-    etf = {t: etf_ok(closes[t]) for t in ETFS if t in closes}
     from . import hedgetest
-    allowed = hedgetest.passed_set(base)   # 과거 시험(hedge_test.json)을 통과한 방어자산만 산다. 파일이 없으면 안 산다
-    for t in HEDGES:   # 방어자산은 추세 규칙, 매매 방식은 ETF와 같다
-        e = hedge_entry(t, closes[t], allowed) if t in closes else None
-        if e is not None:
-            etf[t] = e
+    allowed = hedgetest.passed_set(base)
+    inputs = account_inputs(last, closes, allowed)
     fx, fx_ref = fx_krw()
     site = os.environ.get("MOATRADAR_SITE_URL", "").strip() or None
     open_today = bench_date == today
+    if os.environ.get("MOATRADAR_CAPTURE_REPLAY", "1") == "1":
+        try:
+            from .replay import capture_session
+            capture_session(base, last, prices, closes, divs, allowed, now, today, fx, fx_ref, open_today)
+        except Exception as ex:
+            print(f"[paper] replay input capture failed {type(ex).__name__}: {ex}")
     out = []
     for label, lname, sname, mode in ACCOUNTS:
         b = mode == "buffett"
+        inp = inputs[mode]
         try:   # 한 계좌가 터져도 나머지 계좌와 보고는 계속 간다(장부는 저장 전이면 그대로라 안전)
-            out.append(_run_account(base, label, lname, sname, mode, bpicks if b else picks, prices, timing_b if b else timing, today, now, fx, fx_ref,
-                                    site, b, open_today, etf, bnotes if b else snotes, divs, bdet if b else sdet))
+            out.append(_run_account(base, label, lname, sname, mode, inp["picks"], prices, inp["timing"], today, now, fx, fx_ref,
+                                    site, b, open_today, inp["etf"], inp["notes"], divs, inp["dets"]))
         except Exception as ex:
             print(f"[paper] {label} 계좌 실패 {type(ex).__name__}: {ex}")
             out.append(f"모의투자 {label}: 이번 실행에서 실패({type(ex).__name__}), 장부는 건드리지 않음")
     return out
-
