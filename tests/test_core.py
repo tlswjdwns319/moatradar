@@ -1813,7 +1813,7 @@ def test_paper_preview_resends_last_day_without_touching_files(tmp_path):
     before = (d / "ledger.json").read_text()
     sent = []
     assert paper.preview_reports(tmp_path, sent.append) == ["기본"]
-    assert "미리보기" in sent[0] and "어젯밤 거래 1건" in sent[0] and (d / "ledger.json").read_text() == before
+    assert "미리보기" in sent[0] and any("어젯밤 거래 1건" in m for m in sent) and (d / "ledger.json").read_text() == before
 
 
 def test_paper_morning_text_shows_conviction_score_gauge_from_reason_only():
@@ -1989,3 +1989,18 @@ def test_paper_force_sell_untrusted_roic_holdings_even_if_still_picked():
     L["force_sell"] = {"A": "ROIC 신뢰 불가 테스트"}
     paper.step(L, ["A"], px, "2026-01-02")
     assert "A" not in L["positions"] and L["trades"][-1]["side"] == "SELL" and "신뢰 불가" in L["trades"][-1]["reason"]
+
+
+def test_paper_morning_messages_split_into_readable_chunks_with_account_tag():
+    from moatradar import paper
+    s, q = _report_inputs()
+    s["positions"] = [{"ticker": "CTAS", "value": 124.0, "value_krw": 167000.0, "pnl_pct": 0.004, "pnl_pct_krw": 0.004, "fill_pct": 0.33}]
+    s["waiting"] = [{"ticker": "NVDA", "reason": "대기: 200일 평균가 아래 (-15.7%)"}]
+    msgs = paper.morning_messages("버핏", "2026-11-24", s, q, ["배당 받았다: 테스트"])
+    assert len(msgs) >= 4 and msgs[0].startswith("버핏 계좌") and "어젯밤 거래" not in msgs[0]
+    assert msgs[1].startswith("[버핏 계좌 2026-11-24]") and "어젯밤 거래" in msgs[1]
+    assert any("지금 들고 있는 종목" in m for m in msgs) and any("조건 미달" in m for m in msgs)
+    assert all("\x00" not in m for m in msgs)
+    joined = paper.morning_text("버핏", "2026-11-24", s, q, ["배당 받았다: 테스트"])
+    assert "어젯밤 거래" in joined and "\x00" not in joined
+    assert len(paper.morning_messages("버핏", "d", s, [], [])) >= 1   # 거래 없어도 요약은 나간다
