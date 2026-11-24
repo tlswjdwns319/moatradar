@@ -11,6 +11,7 @@ from pathlib import Path
 
 START_KRW = 10_000_000   # 가상 시드는 1,000만원. 원화 그대로 들고 있다가 사고팔 때만 그날 환율로 바꾼다
 START_CASH = 10_000.0     # 환율을 못 쓰는 테스트용 달러 시드
+BUFFETT_MAX = 12      # 8자리가 차도 확신 점수 만점(5/5)에 A급인 후보는 12종목까지 더 산다(버핏식: 정말 좋은 건 자리를 만든다)
 BUFFETT_N = 8         # 버핏 계좌만 집중: 8종목(S6 규칙의 SLOTS와 같음), 종목당 목표 비중 12.5%
 N_MAX = 20            # 목표 비중 = 총자산 / N_MAX (5%)
 FIRST_FRAC = 1 / 3    # 첫 매수는 목표 금액의 3분의 1
@@ -329,7 +330,7 @@ def new_today(ledger, today):
     return sum(1 for t in ledger["trades"] if t["date"] == today and t["side"] == "BUY" and not str(t.get("reason", "")).startswith(skip))
 
 
-def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=None, etf=None, max_new=None, notes=None, park=False, buys_only=False, n_max=N_MAX):
+def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=None, etf=None, max_new=None, notes=None, park=False, buys_only=False, n_max=N_MAX, extra_ok=None, hard_cap=None):
     """하루치 판단. buys_only면 장중 재확인용: 매도 판정(탈락 일수)과 파킹은 건너뛰고 오늘 남은 신규 매수 자리만 본다. prices에 없는 종목은 건드리지 않는다(가격을 모르면 사지도 팔지도 않는다)."""
     picks = [t for t in picks if t in prices]
     krw_mode = ledger.get("cash_krw") is not None
@@ -394,8 +395,8 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
                 waiting[t] = wmsg
                 continue
             waiting.pop(t, None)
-        if not is_etf and t not in ledger["positions"] and sum(1 for k, q in ledger["positions"].items() if q.get("kind") != "etf" and k not in (BENCH, PARK_CASH)) >= min(MAX_HOLD, n_max):
-            waiting[t] = f"대기: 개별 종목 보유 {min(MAX_HOLD, n_max)}개 상한"
+        if not is_etf and t not in ledger["positions"] and sum(1 for k, q in ledger["positions"].items() if q.get("kind") != "etf" and k not in (BENCH, PARK_CASH)) >= min(MAX_HOLD, hard_cap if (hard_cap and t in (extra_ok or ())) else n_max):
+            waiting[t] = f"대기: 개별 종목 보유 {min(MAX_HOLD, n_max)}개 상한" + (f" (만점 후보만 {hard_cap}개까지)" if hard_cap else "")
             continue
         plan = ledger["plans"].setdefault(t, {"done": 0, "last": None})
         pos = ledger["positions"].get(t)
@@ -961,6 +962,7 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
     ledger = load_or_new(lp, prices, today, fx)
     if ledger is None:
         return f"모의투자 {label}: 환율을 못 받아 새 장부 생성을 보류했다(다음 실행에서 다시 시도)"
+    extra = {t for t, d in (dets or {}).items() if mode == "buffett" and conviction(d)[0] == conviction(d)[1]}   # 8자리 초과를 허용할 만점 후보
     if divs:
         nd0 = len(ledger.get("dividends", []))
         apply_dividends(ledger, divs, fx)
@@ -980,7 +982,7 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
             ledger = step(ledger, picks, prices, today, allow=timing, note=TIMING_NOTE, fx=fx, max_new=MAX_NEW, notes=timing_notes(notes, timing), etf=etf, park="cash")
         else:
             ledger = step(ledger, picks, prices, today, strategy="BUFFETT", allow=timing, note=BUFFETT_NOTE, fx=fx,
-                          etf=etf, max_new=MAX_NEW, notes=buffett_notes(notes, timing), park=True, n_max=BUFFETT_N)
+                          etf=etf, max_new=MAX_NEW, notes=buffett_notes(notes, timing), park=True, n_max=BUFFETT_N, extra_ok=extra, hard_cap=BUFFETT_MAX)
         ledger["last_step"] = today
     elif market_open_today and can_fx and not missing and TRADE_FROM_UTC <= now.hour < TRADE_TO_UTC and ledger.get("last_step") == today:
         # 하루 한 번 정해진 판단 뒤에도 장중에는 계속 확인한다. 가격이 괜찮아져서 살 만해지면 오늘 남은 신규 자리만큼만 산다
@@ -990,7 +992,7 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
             ledger = step(ledger, picks, prices, today, allow=timing, note=TIMING_NOTE, fx=fx, max_new=MAX_NEW, notes=timing_notes(notes, timing), etf=etf, park="cash", buys_only=True)
         else:
             ledger = step(ledger, picks, prices, today, strategy="BUFFETT", allow=timing, note=BUFFETT_NOTE, fx=fx,
-                          etf=etf, max_new=MAX_NEW, notes=buffett_notes(notes, timing), park=True, buys_only=True, n_max=BUFFETT_N)
+                          etf=etf, max_new=MAX_NEW, notes=buffett_notes(notes, timing), park=True, buys_only=True, n_max=BUFFETT_N, extra_ok=extra, hard_cap=BUFFETT_MAX)
     ledger.setdefault("report_queue", []).extend(ledger["trades"][n0:])
     now_iso = now.strftime("%Y-%m-%dT%H:%MZ")
     ledger["position_history"] = record_position_history(
