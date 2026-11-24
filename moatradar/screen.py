@@ -116,6 +116,15 @@ RULES["M7 M6에 도태 아님 조건 추가(3년 매출 연평균 0 이상, 영�
     and m["revcagr3"] is not None and m["opm_chg3"] is not None
     and 0.12 <= m["roic"] <= 1.0 and m["roic5min"] >= 0.10 and m["fcf5min"] > 0 and m["noy"] > 0 and m["revcagr3"] >= 0 and m["opm_chg3"] >= -0.03,
     "combo": ("roic", "noy"), "n": 20}
+# 사전등록 6차(2026-11-24): 뽑기 대신 빼기. 시총 가중 지수에서 확실히 나쁜 회사만 빼는 규칙(큰 승자는 그대로 들고 간다). 기준 값은 0과 기존 10%뿐이다.
+# 근거: QMJ(Asness 외)와 수익성 연구에서 가장 큰 효과는 낮은 품질 회사를 피하는 쪽에 있고, 지수 대비 추적 오차가 작아 시총 가중 지수와 같은 모양이다.
+# X0은 필터 없는 시총 가중 대조군이다. X1, X2의 진짜 효과는 X0 대비로 읽는다(둘 다 같은 비용을 뺀다).
+RULES["X0 대조군: 점수 가능한 종목 전체 시총 가중(필터 없음)"] = {"capw": True, "filter": lambda m: True}
+RULES["X1 시총 가중에서 적자 기업(ROIC 0 미만)과 현금 마이너스 기업(FCF 0 미만) 제외"] = {"capw": True,
+    "filter": lambda m: not (m["roic"] is not None and m["roic"] < 0) and not (m["fcf"] is not None and m["fcf"] < 0)}
+RULES["X2 X1에 5년 최저 ROIC 10% 미만 기업 제외(값이 있고 미달일 때만)"] = {"capw": True,
+    "filter": lambda m: not (m["roic"] is not None and m["roic"] < 0) and not (m["fcf"] is not None and m["fcf"] < 0)
+    and not (m["roic5min"] is not None and m["roic5min"] < 0.10)}
 VARIANTS = [(n, k) for k in (1, 4) for n in (10, 20, 30, 50)]
 LOOKBACK = 12  # 워크포워드가 성적을 보는 직전 분기 수(3년)
 WF = "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)"
@@ -318,6 +327,7 @@ def metrics(annual, rows, splits, d):
     sh = fundamentals.pick(annual.get("shares"), d)
     pb = price_before(rows, d)
     fcfy = noy = None
+    mcap = 0
     if sh and sh > 0 and pb:
         factor = 1.0
         for sd, ratio in splits:
@@ -331,7 +341,7 @@ def metrics(annual, rows, splits, d):
             op = fundamentals.pick(annual.get("op"), d)
             if op is not None:   # 세후 영업이익 수익률(NOPAT 수익률). 이익 기준으로 싼 정도(PER의 역수와 비슷하지만 빚 영향을 덜 받는다)
                 noy = op * (1 - fundamentals.TAX) / mcap
-    return {**f, "fcfy": fcfy, "noy": noy, **history(annual, d)}
+    return {**f, "fcfy": fcfy, "noy": noy, "mcap": mcap if (sh and sh > 0 and pb and mcap > 0) else None, **history(annual, d)}
 
 
 def load_berkshire(data_dir):
@@ -422,6 +432,16 @@ def walk_forward(series, bench):
     return out
 
 
+def capw_return(rule, scored):
+    """시총 가중 규칙의 한 분기 수익률과 편입 종목. 시총을 못 구한 종목은 뺀다. 비용은 다른 규칙과 같게 뺀다."""
+    ok = [(t, m) for t, m in scored.items() if m.get("mcap") and rule["filter"](m)]
+    tot = sum(m["mcap"] for _, m in ok)
+    if not ok or tot <= 0:
+        return None, []
+    ret = sum(m["mcap"] * m["ret"] for _, m in ok) / tot - COST
+    return ret, [t for t, _ in sorted(ok, key=lambda x: -x[1]["mcap"])]
+
+
 def select(rule, scored):
     ok = [(t, m) for t, m in scored.items() if rule["filter"](m)]
     if rule.get("combo"):   # 합산 순위: 항목별로 큰 순서대로 등수를 매겨 더하고, 합이 작은 순서로 뽑는다
@@ -464,6 +484,11 @@ def run(universe, annuals, prices, bench, berk=(), open_out=None):
         row["rules"][BUFFETT] = {"n": len(hold), "ret": bret, "picks": list(hold)}
         for name, rule in RULES.items():
             if rule.get("special"):
+                continue
+            if rule.get("capw"):
+                cr, cp = capw_return(rule, scored)
+                if cr is not None:
+                    row["rules"][name] = {"n": len(cp), "ret": cr, "picks": cp[:30]}
                 continue
             picks = select(rule, scored)
             if picks:

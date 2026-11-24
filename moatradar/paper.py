@@ -1118,7 +1118,7 @@ def watch_update(path, snap_date, picks, prices, today):
 
 def shadow_tickers(last):
     """그림자 추적에 필요한 모든 규칙의 후보 티커. 문자열 티커만."""
-    return {t for rr in last.get("rules", {}).values() for t in rr.get("picks", []) if isinstance(t, str)}
+    return {t for n, rr in last.get("rules", {}).items() if not n.startswith("X") for t in rr.get("picks", []) if isinstance(t, str)}   # X는 시총 가중 규칙이라 동일 비중 추적에서 뺀다
 
 
 def shadow_update(path, last, prices, today, trials=None):
@@ -1127,7 +1127,7 @@ def shadow_update(path, last, prices, today, trials=None):
     w = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"rules": {}}
     for name, rr in last.get("rules", {}).items():
         picks = [t for t in rr.get("picks", []) if isinstance(t, str)]
-        if not picks:
+        if not picks or name.startswith("X"):
             continue
         e = w["rules"].setdefault(name, {"first_seen": today, "snapshots": []})
         _watch_apply(e, last.get("date"), picks, prices, today)
