@@ -1358,8 +1358,8 @@ def test_paper_morning_text_has_gauges_and_ai_line_only_from_facts():
     s, q = _report_inputs()
     seen = []
     t = paper.morning_text("버핏", "2026-11-24", s, q, [], comment=lambda facts: seen.append(facts) or "해설 한 줄이다 게이야")
-    assert "VOO보다 1.20%p 앞서는 중" in t and "\U0001F7E5" not in t   # 게이지 없이 말로
-    assert "이번에 샀다" in t and "결과: 벌었다" in t and t.count("\U0001F4AC 해설 한 줄이다 게이야") == 3   # 계좌 1줄 + 거래 2건
+    assert "VOO보다 1.20%p 앞서는 중" in t and "\U0001F7E5" in t   # 오르면 빨강 게이지
+    assert "이번에 산 만큼" in t and "\U0001F7E8" in t and "결과: 벌었다" in t and t.count("\U0001F4AC 해설 한 줄이다 게이야") == 3   # 계좌 1줄 + 거래 2건
     assert any("ROIC 20.0%" in f for f in seen)   # 해설에 넘기는 건 장부 사실뿐(사유 숫자 포함)
     assert "1회차, 첫 매수" in t and "ROIC(굴린 돈 대비 이익률) 20.0%" in t   # 매수 이유는 숫자와 규칙만, AI가 안 건드림
 
@@ -1372,7 +1372,7 @@ def test_paper_morning_text_always_has_dc_style_line_even_when_ai_is_missing_or_
     boom = paper.morning_text("버핏", "d", s, q, [], comment=lambda f: (_ for _ in ()).throw(RuntimeError("x")))
     none = paper.morning_text("버핏", "d", s, q, [], comment=lambda f: None)
     for txt in (plain, boom, none):
-        assert txt.count("\U0001F4AC") == 1 and "이번에 샀다" in txt   # AI가 안 되면 맨 위 한 줄만(같은 문장 반복 안 함)
+        assert txt.count("\U0001F4AC") == 1 and "이번에 산 만큼" in txt   # AI가 안 되면 맨 위 한 줄만(같은 문장 반복 안 함)
     ai = paper.morning_text("버핏", "d", s, q, [], comment=lambda f: "게이야 이건 AI가 쓴 문장이다 알겠냐")
     assert "이건 AI가 쓴 문장" in ai
     # 정해진 문장에는 숫자가 없다(새 숫자를 만들 수 없다)
