@@ -903,8 +903,8 @@ def test_paper_morning_text_has_reasons_amounts_and_cash():
     q = [{"side": "BUY", "ticker": "A", "qty": 1.5, "price": 100.0, "reason": "1회차, 첫 매수"},
          {"side": "SELL", "ticker": "C", "qty": 2.0, "price": 55.0, "reason": "엔진 선정에서 2회 연속 탈락해서 매도", "pnl_usd": 10.0, "pnl_pct": 0.1}]
     t = paper.morning_text("타이밍", "2026-11-24", s, q, [])
-    assert "왜" in t and "1회차, 첫 매수" in t and "예수금으로 들어온 돈 $110.00" in t and "현금 $9,000.00" in t and "B: 과열" in t
-    assert "거래 없음" in paper.morning_text("기본", "d", s, [], [])
+    assert "왜 샀냐" in t and "1회차, 첫 매수" in t and "왜 팔았냐" in t and "쓸 수 있는 현금: $9,000.00" in t and "B: 과열" in t
+    assert "거래가 없었다" in paper.morning_text("기본", "d", s, [], [])
 
 
 def test_paper_load_or_new_archives_when_seed_changes(tmp_path):
@@ -1358,10 +1358,10 @@ def test_paper_morning_text_has_gauges_and_ai_line_only_from_facts():
     s, q = _report_inputs()
     seen = []
     t = paper.morning_text("버핏", "2026-11-24", s, q, [], comment=lambda facts: seen.append(facts) or "해설 한 줄이다 게이야")
-    assert "VOO 대비(수수료 제외) +1.20%p" in t and "\U0001F7E5" in t   # 오르면 빨강
-    assert "목표 채움" in t and "손익" in t and t.count("\U0001F4AC 해설 한 줄이다 게이야") == 3   # 계좌 1줄 + 거래 2건
+    assert "VOO보다 1.20%p 앞서는 중" in t and "\U0001F7E5" not in t   # 게이지 없이 말로
+    assert "이번에 샀다" in t and "결과: 벌었다" in t and t.count("\U0001F4AC 해설 한 줄이다 게이야") == 3   # 계좌 1줄 + 거래 2건
     assert any("ROIC 20.0%" in f for f in seen)   # 해설에 넘기는 건 장부 사실뿐(사유 숫자 포함)
-    assert "1회차, 첫 매수" in t and "ROIC 20.0%" in t   # 매수 이유는 숫자와 규칙만, AI가 안 건드림
+    assert "1회차, 첫 매수" in t and "ROIC(굴린 돈 대비 이익률) 20.0%" in t   # 매수 이유는 숫자와 규칙만, AI가 안 건드림
 
 
 def test_paper_morning_text_always_has_dc_style_line_even_when_ai_is_missing_or_fails():
@@ -1372,7 +1372,7 @@ def test_paper_morning_text_always_has_dc_style_line_even_when_ai_is_missing_or_
     boom = paper.morning_text("버핏", "d", s, q, [], comment=lambda f: (_ for _ in ()).throw(RuntimeError("x")))
     none = paper.morning_text("버핏", "d", s, q, [], comment=lambda f: None)
     for txt in (plain, boom, none):
-        assert "\U0001F4AC" in txt and "목표 채움" in txt
+        assert txt.count("\U0001F4AC") == 1 and "이번에 샀다" in txt   # AI가 안 되면 맨 위 한 줄만(같은 문장 반복 안 함)
     ai = paper.morning_text("버핏", "d", s, q, [], comment=lambda f: "게이야 이건 AI가 쓴 문장이다 알겠냐")
     assert "이건 AI가 쓴 문장" in ai
     # 정해진 문장에는 숫자가 없다(새 숫자를 만들 수 없다)
@@ -1398,8 +1398,8 @@ def test_paper_morning_text_shows_korean_name_usd_and_krw_separately_without_inv
     s, q = _report_inputs()
     q[0]["ticker"], q[0]["krw"], q[0]["fx"] = "NVDA", 201450.0, 1343.0
     t = paper.morning_text("버핏", "d", s, q, [])
-    assert "매수 엔비디아(NVDA)" in t and "1.5000주 \u00b7 $100.00 \u00b7 $150.00" in t and "(약 20.1만원)" in t
-    assert "매도 C" in t and "2.0000주" in t and "원화 기록 없음" in t   # 한글명이 없으면 티커 그대로, 원화 기록이 없으면 없다고 쓴다(환산 안 함)
+    assert "샀다: 엔비디아(NVDA) 150.00달러 (약 20.1만원)" in t and "1.5000주, 1주에 $100.00" in t
+    assert "팔았다: C" in t and "2.0000주" in t   # 한글명이 없으면 티커 그대로, 원화 기록이 없으면 없다고 쓴다(환산 안 함)
     assert paper.tlabel("ZZZZ") == "ZZZZ"
 
 
@@ -1704,7 +1704,7 @@ def test_paper_conviction_counts_real_criteria_only():
 def test_paper_morning_text_gauge_uses_own_target_for_park_trades():
     import inspect, moatradar.paper as P
     src = inspect.getsource(P)
-    assert "비상금 채움" in src and "오늘 파킹 한도" in src
+    assert "비상금(총자산의" in src and "하루에 총자산의" in src
 
 
 def test_paper_default_does_not_blindly_park_voo_and_releases_old_parking(monkeypatch):
@@ -1813,4 +1813,4 @@ def test_paper_preview_resends_last_day_without_touching_files(tmp_path):
     before = (d / "ledger.json").read_text()
     sent = []
     assert paper.preview_reports(tmp_path, sent.append) == ["기본"]
-    assert "미리보기" in sent[0] and "밤사이 거래 1건" in sent[0] and (d / "ledger.json").read_text() == before
+    assert "미리보기" in sent[0] and "어젯밤 거래 1건" in sent[0] and (d / "ledger.json").read_text() == before
