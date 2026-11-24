@@ -1945,6 +1945,330 @@
    "verdict": "판정불가"
   },
   {
+   "rule": "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20",
+   "vs": "SPY 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 48,
+    "mean": 0.010941801460179897,
+    "t": 2.2775292344304936,
+    "hit": 0.5416666666666666
+   },
+   "test": {
+    "periods": 15,
+    "mean": 0.0024069308386244362,
+    "t": 0.1784669824100961,
+    "hit": 0.6666666666666666
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20",
+   "vs": "SPY 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 12,
+    "mean": 0.04383135670496218,
+    "t": 4.091606183625324,
+    "hit": 0.9166666666666666
+   },
+   "test": {
+    "periods": 3,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20",
+   "vs": "SPY 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 4,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 1,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20",
+   "vs": "유니버스 평균 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 48,
+    "mean": -0.0013104620153708973,
+    "t": -0.2997293851237369,
+    "hit": 0.4791666666666667
+   },
+   "test": {
+    "periods": 15,
+    "mean": 0.0064707275510535196,
+    "t": 0.6216870178569962,
+    "hit": 0.5333333333333333
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20",
+   "vs": "유니버스 평균 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 12,
+    "mean": -0.005609335112741642,
+    "t": -0.44652080215953743,
+    "hit": 0.4166666666666667
+   },
+   "test": {
+    "periods": 3,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20",
+   "vs": "유니버스 평균 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 4,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 1,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20",
+   "vs": "SPY 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 48,
+    "mean": 0.01046960662912278,
+    "t": 2.2315439316203967,
+    "hit": 0.6041666666666666
+   },
+   "test": {
+    "periods": 15,
+    "mean": -0.0059696512672790785,
+    "t": -0.4863782271596415,
+    "hit": 0.5333333333333333
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20",
+   "vs": "SPY 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 12,
+    "mean": 0.03999274969689728,
+    "t": 2.59011704134071,
+    "hit": 0.75
+   },
+   "test": {
+    "periods": 3,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20",
+   "vs": "SPY 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 4,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 1,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20",
+   "vs": "유니버스 평균 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 48,
+    "mean": -0.001782656846428016,
+    "t": -0.399342426762645,
+    "hit": 0.4583333333333333
+   },
+   "test": {
+    "periods": 15,
+    "mean": -0.001905854554849995,
+    "t": -0.15804467317864526,
+    "hit": 0.4666666666666667
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20",
+   "vs": "유니버스 평균 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 12,
+    "mean": -0.009447942120806546,
+    "t": -0.6108211953166328,
+    "hit": 0.3333333333333333
+   },
+   "test": {
+    "periods": 3,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20",
+   "vs": "유니버스 평균 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 4,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 1,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "N3 품질 필터 없이 주식수를 가장 많이 줄인 20",
+   "vs": "SPY 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 48,
+    "mean": 0.005890107771019441,
+    "t": 1.3480414300272467,
+    "hit": 0.5
+   },
+   "test": {
+    "periods": 15,
+    "mean": 0.022414480101147424,
+    "t": 1.8783365725038867,
+    "hit": 0.7333333333333333
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "N3 품질 필터 없이 주식수를 가장 많이 줄인 20",
+   "vs": "SPY 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 12,
+    "mean": 0.026597962221511062,
+    "t": 1.2895836977010389,
+    "hit": 0.5833333333333334
+   },
+   "test": {
+    "periods": 3,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "N3 품질 필터 없이 주식수를 가장 많이 줄인 20",
+   "vs": "SPY 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 4,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 1,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "N3 품질 필터 없이 주식수를 가장 많이 줄인 20",
+   "vs": "유니버스 평균 대비",
+   "horizon": "분기",
+   "train": {
+    "periods": 48,
+    "mean": -0.006362155704531354,
+    "t": -1.4852460190335381,
+    "hit": 0.375
+   },
+   "test": {
+    "periods": 15,
+    "mean": 0.026478276813576507,
+    "t": 2.8982837431265143,
+    "hit": 0.8
+   },
+   "verdict": "PASS"
+  },
+  {
+   "rule": "N3 품질 필터 없이 주식수를 가장 많이 줄인 20",
+   "vs": "유니버스 평균 대비",
+   "horizon": "1년",
+   "train": {
+    "periods": 12,
+    "mean": -0.022842729596192757,
+    "t": -1.0955320240439914,
+    "hit": 0.3333333333333333
+   },
+   "test": {
+    "periods": 3,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
+   "rule": "N3 품질 필터 없이 주식수를 가장 많이 줄인 20",
+   "vs": "유니버스 평균 대비",
+   "horizon": "3년",
+   "train": {
+    "periods": 4,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 1,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "verdict": "판정불가"
+  },
+  {
    "rule": "V ROIC 상위 10, 1분기마다 교체",
    "vs": "SPY 대비",
    "horizon": "분기",
@@ -3565,6 +3889,114 @@
    "verdict": "FAIL"
   },
   {
+   "rule": "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20",
+   "vs": "SPY 대비",
+   "horizon": "홀드아웃2011-13",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 12,
+    "mean": 0.011466500380919753,
+    "t": 1.2884101855765084,
+    "hit": 0.5833333333333334
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20",
+   "vs": "유니버스 평균 대비",
+   "horizon": "홀드아웃2011-13",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 12,
+    "mean": -0.002589836964968354,
+    "t": -0.2582446588165786,
+    "hit": 0.5
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20",
+   "vs": "SPY 대비",
+   "horizon": "홀드아웃2011-13",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 12,
+    "mean": 0.010118855879431744,
+    "t": 1.1633613320444613,
+    "hit": 0.5833333333333334
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20",
+   "vs": "유니버스 평균 대비",
+   "horizon": "홀드아웃2011-13",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 12,
+    "mean": -0.003937481466456365,
+    "t": -0.38787406316031103,
+    "hit": 0.4166666666666667
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "N3 품질 필터 없이 주식수를 가장 많이 줄인 20",
+   "vs": "SPY 대비",
+   "horizon": "홀드아웃2011-13",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 12,
+    "mean": 0.01508342723394133,
+    "t": 1.5417874215267817,
+    "hit": 0.6666666666666666
+   },
+   "verdict": "FAIL"
+  },
+  {
+   "rule": "N3 품질 필터 없이 주식수를 가장 많이 줄인 20",
+   "vs": "유니버스 평균 대비",
+   "horizon": "홀드아웃2011-13",
+   "train": {
+    "periods": 0,
+    "mean": null,
+    "t": null,
+    "hit": null
+   },
+   "test": {
+    "periods": 12,
+    "mean": 0.0010270898880532211,
+    "t": 0.09642681073470305,
+    "hit": 0.5
+   },
+   "verdict": "FAIL"
+  },
+  {
    "rule": "V ROIC 상위 10, 1분기마다 교체",
    "vs": "SPY 대비",
    "horizon": "홀드아웃2011-13",
@@ -4099,6 +4531,43 @@
       "FCX"
      ]
     },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 3,
+     "ret": 0.09111963960883811,
+     "picks": [
+      "TEL",
+      "DE",
+      "SBUX"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 3,
+     "ret": 0.09111963960883811,
+     "picks": [
+      "TEL",
+      "SBUX",
+      "DE"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 13,
+     "ret": 0.08720408446950915,
+     "picks": [
+      "COR",
+      "HPQ",
+      "TEL",
+      "QCOM",
+      "DE",
+      "ROK",
+      "AMAT",
+      "APD",
+      "AAPL",
+      "SBUX",
+      "JCI",
+      "ADI",
+      "A"
+     ]
+    },
     "V ROIC 상위 10, 1분기마다 교체": {
      "n": 0,
      "ret": 0.05606605772621488,
@@ -4403,6 +4872,66 @@
       "OXY",
       "AMZN",
       "MCD"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 11,
+     "ret": 0.07744048838697043,
+     "picks": [
+      "BIIB",
+      "AMGN",
+      "WMT",
+      "TEL",
+      "SPGI",
+      "KO",
+      "MA",
+      "DE",
+      "FSLR",
+      "SBUX",
+      "MMM"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 11,
+     "ret": 0.07744048838697043,
+     "picks": [
+      "SPGI",
+      "BIIB",
+      "AMGN",
+      "WMT",
+      "TEL",
+      "MA",
+      "MMM",
+      "KO",
+      "SBUX",
+      "FSLR",
+      "DE"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.06912094215172745,
+     "picks": [
+      "SHW",
+      "OKE",
+      "WEC",
+      "MSI",
+      "NOC",
+      "TRV",
+      "BIIB",
+      "NRG",
+      "VRSN",
+      "NFLX",
+      "ZBH",
+      "GILD",
+      "VZ",
+      "AIZ",
+      "AMGN",
+      "WMT",
+      "COR",
+      "CVS",
+      "TJX",
+      "TXN"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -4712,6 +5241,68 @@
       "HPQ",
       "OXY",
       "ABT"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 12,
+     "ret": -0.1680219650893346,
+     "picks": [
+      "BIIB",
+      "AMGN",
+      "WMT",
+      "MCK",
+      "TEL",
+      "SPGI",
+      "KO",
+      "MA",
+      "DE",
+      "FSLR",
+      "SBUX",
+      "MMM"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 12,
+     "ret": -0.1680219650893346,
+     "picks": [
+      "SPGI",
+      "MCK",
+      "WMT",
+      "AMGN",
+      "BIIB",
+      "TEL",
+      "MMM",
+      "KO",
+      "MA",
+      "SBUX",
+      "FSLR",
+      "DE"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.1511133254555649,
+     "picks": [
+      "SHW",
+      "OKE",
+      "WEC",
+      "MSI",
+      "NOC",
+      "TRV",
+      "BIIB",
+      "NRG",
+      "VRSN",
+      "NFLX",
+      "ZBH",
+      "GILD",
+      "VZ",
+      "AIZ",
+      "AMGN",
+      "WMT",
+      "COR",
+      "CVS",
+      "TJX",
+      "TXN"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -5027,6 +5618,72 @@
       "BAC"
      ]
     },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 14,
+     "ret": 0.14812982832647098,
+     "picks": [
+      "BIIB",
+      "AMGN",
+      "WMT",
+      "MSFT",
+      "MCK",
+      "TEL",
+      "SPGI",
+      "KO",
+      "MA",
+      "DE",
+      "PH",
+      "FSLR",
+      "SBUX",
+      "MMM"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 14,
+     "ret": 0.14812982832647098,
+     "picks": [
+      "MSFT",
+      "SPGI",
+      "MCK",
+      "BIIB",
+      "WMT",
+      "AMGN",
+      "PH",
+      "TEL",
+      "MMM",
+      "SBUX",
+      "MA",
+      "KO",
+      "DE",
+      "FSLR"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.15391687207831578,
+     "picks": [
+      "SHW",
+      "OKE",
+      "WEC",
+      "MSI",
+      "NOC",
+      "TRV",
+      "BIIB",
+      "NRG",
+      "VRSN",
+      "NFLX",
+      "ZBH",
+      "GILD",
+      "AIZ",
+      "AMGN",
+      "WMT",
+      "COR",
+      "CVS",
+      "TJX",
+      "CSCO",
+      "TPR"
+     ]
+    },
     "V ROIC 상위 10, 1분기마다 교체": {
      "n": 0,
      "ret": 0.1710514956654056,
@@ -5337,6 +5994,76 @@
       "OXY",
       "UPS",
       "HD"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 16,
+     "ret": 0.10979986135911758,
+     "picks": [
+      "BIIB",
+      "AMGN",
+      "WMT",
+      "TEL",
+      "MSFT",
+      "MCK",
+      "DE",
+      "SPGI",
+      "NDSN",
+      "KO",
+      "MA",
+      "SBUX",
+      "PH",
+      "FSLR",
+      "MMM",
+      "BEN"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 16,
+     "ret": 0.10979986135911758,
+     "picks": [
+      "MSFT",
+      "SPGI",
+      "MCK",
+      "NDSN",
+      "AMGN",
+      "TEL",
+      "WMT",
+      "BIIB",
+      "BEN",
+      "PH",
+      "MMM",
+      "SBUX",
+      "DE",
+      "MA",
+      "KO",
+      "FSLR"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.09295863843814918,
+     "picks": [
+      "SHW",
+      "OKE",
+      "WEC",
+      "MSI",
+      "NOC",
+      "TRV",
+      "FICO",
+      "BIIB",
+      "AZO",
+      "HPQ",
+      "NRG",
+      "VRSN",
+      "NFLX",
+      "ZBH",
+      "GILD",
+      "AIZ",
+      "BDX",
+      "AMGN",
+      "WMT",
+      "CVS"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -5654,6 +6381,84 @@
       "CMCSA",
       "UPS",
       "HD"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.003432946887563813,
+     "picks": [
+      "MAR",
+      "DGX",
+      "LMT",
+      "WMT",
+      "JBHT",
+      "PM",
+      "PPG",
+      "BIIB",
+      "TEL",
+      "MSFT",
+      "MCK",
+      "WSM",
+      "SPGI",
+      "ALB",
+      "SYK",
+      "IDXX",
+      "CMI",
+      "DE",
+      "EBAY",
+      "HUM"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": -0.008331621300750795,
+     "picks": [
+      "LMT",
+      "MSFT",
+      "SPGI",
+      "PM",
+      "PPG",
+      "MCK",
+      "HUM",
+      "DGX",
+      "CF",
+      "MAR",
+      "TEL",
+      "WMT",
+      "MO",
+      "ALB",
+      "JBHT",
+      "MMM",
+      "NDSN",
+      "BIIB",
+      "CMI",
+      "GPC"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.03984166881487504,
+     "picks": [
+      "NTRS",
+      "FITB",
+      "DOV",
+      "WMB",
+      "FICO",
+      "TRV",
+      "FIS",
+      "NOC",
+      "AIZ",
+      "ACGL",
+      "ELV",
+      "AZO",
+      "KR",
+      "HPQ",
+      "MAR",
+      "DGX",
+      "GILD",
+      "AMP",
+      "KDP",
+      "ZBRA"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -5974,6 +6779,84 @@
       "COP"
      ]
     },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.035181852368134564,
+     "picks": [
+      "MAR",
+      "DGX",
+      "LMT",
+      "WMT",
+      "JBHT",
+      "MCK",
+      "PM",
+      "PPG",
+      "BIIB",
+      "TEL",
+      "MSFT",
+      "WSM",
+      "SPGI",
+      "ALB",
+      "SYK",
+      "IDXX",
+      "CMI",
+      "BF-B",
+      "DE",
+      "EBAY"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.03107425557636735,
+     "picks": [
+      "LMT",
+      "SPGI",
+      "MSFT",
+      "PM",
+      "MCK",
+      "PPG",
+      "HUM",
+      "DGX",
+      "MAR",
+      "CF",
+      "TEL",
+      "ALB",
+      "WMT",
+      "CMI",
+      "JBHT",
+      "MMM",
+      "MO",
+      "BEN",
+      "NDSN",
+      "BIIB"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.030632100747054372,
+     "picks": [
+      "NTRS",
+      "FITB",
+      "DOV",
+      "C",
+      "OKE",
+      "DLTR",
+      "COP",
+      "WMB",
+      "FICO",
+      "TRV",
+      "FIS",
+      "NOC",
+      "AIZ",
+      "ELV",
+      "BBY",
+      "AZO",
+      "KR",
+      "HPQ",
+      "MAR",
+      "DGX"
+     ]
+    },
     "V ROIC 상위 10, 1분기마다 교체": {
      "n": 0,
      "ret": 0.06843928013630553,
@@ -6292,6 +7175,84 @@
       "KO",
       "COP",
       "AMGN"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.043239372164623556,
+     "picks": [
+      "KO",
+      "BF-B",
+      "MAR",
+      "DGX",
+      "LMT",
+      "PH",
+      "WMT",
+      "JBHT",
+      "MCK",
+      "PM",
+      "PPG",
+      "BIIB",
+      "TEL",
+      "CSCO",
+      "WSM",
+      "SPGI",
+      "ALB",
+      "SYK",
+      "MOS",
+      "IDXX"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.05062278617461483,
+     "picks": [
+      "LMT",
+      "PH",
+      "SPGI",
+      "PM",
+      "MCK",
+      "KO",
+      "PPG",
+      "BF-B",
+      "MSFT",
+      "HUM",
+      "ALB",
+      "DGX",
+      "MAR",
+      "CSCO",
+      "TEL",
+      "CF",
+      "JBHT",
+      "CMI",
+      "CAH",
+      "MO"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.020105302172637084,
+     "picks": [
+      "NTRS",
+      "FITB",
+      "DOV",
+      "C",
+      "CME",
+      "OKE",
+      "KO",
+      "DLTR",
+      "BF-B",
+      "AME",
+      "ODFL",
+      "COP",
+      "WMB",
+      "FICO",
+      "TRV",
+      "FIS",
+      "NOC",
+      "AIZ",
+      "ELV",
+      "BBY"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -6618,6 +7579,84 @@
       "KO",
       "COP",
       "AMGN"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.05972350239452858,
+     "picks": [
+      "KO",
+      "BF-B",
+      "DGX",
+      "FICO",
+      "LMT",
+      "PH",
+      "WMT",
+      "DE",
+      "NDSN",
+      "JBHT",
+      "MCK",
+      "PM",
+      "MAR",
+      "PPG",
+      "BIIB",
+      "BEN",
+      "CSCO",
+      "WSM",
+      "SPGI",
+      "ALB"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.043392074629281505,
+     "picks": [
+      "LMT",
+      "PH",
+      "PM",
+      "KO",
+      "SPGI",
+      "MCK",
+      "BF-B",
+      "MSFT",
+      "HUM",
+      "DGX",
+      "FICO",
+      "PPG",
+      "BEN",
+      "NDSN",
+      "CF",
+      "ALB",
+      "CSCO",
+      "JBHT",
+      "MO",
+      "WMT"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.0951847419498916,
+     "picks": [
+      "NTRS",
+      "FITB",
+      "DOV",
+      "C",
+      "CME",
+      "JCI",
+      "EXPE",
+      "NKE",
+      "OKE",
+      "KO",
+      "DLTR",
+      "BF-B",
+      "AME",
+      "ODFL",
+      "COP",
+      "WMB",
+      "TRV",
+      "FIS",
+      "NOC",
+      "AIZ"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -6949,6 +7988,84 @@
       "AMGN",
       "GILD",
       "AXP"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.014721734854989224,
+     "picks": [
+      "GPC",
+      "BF-B",
+      "TT",
+      "FICO",
+      "CF",
+      "SPGI",
+      "BALL",
+      "PH",
+      "DE",
+      "NDSN",
+      "MCK",
+      "MPC",
+      "IDXX",
+      "BEN",
+      "LMT",
+      "CSCO",
+      "PPG",
+      "HUM",
+      "MOS",
+      "WMT"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.03139058098634349,
+     "picks": [
+      "GPC",
+      "MPC",
+      "CF",
+      "PH",
+      "SPGI",
+      "MCK",
+      "BF-B",
+      "PPG",
+      "NDSN",
+      "MO",
+      "MSFT",
+      "BALL",
+      "FICO",
+      "HUM",
+      "BEN",
+      "MMM",
+      "TT",
+      "CAH",
+      "CSCO",
+      "MOS"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.06479722746386592,
+     "picks": [
+      "MRK",
+      "COP",
+      "EG",
+      "GPC",
+      "MPWR",
+      "JCI",
+      "NKE",
+      "ABT",
+      "TRMB",
+      "BF-B",
+      "AIG",
+      "WYNN",
+      "AMGN",
+      "UAL",
+      "MGM",
+      "AIZ",
+      "MSI",
+      "BBY",
+      "ELV",
+      "GL"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -7283,6 +8400,84 @@
       "RTX",
       "GILD",
       "GS"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.10316952027480908,
+     "picks": [
+      "GPC",
+      "TT",
+      "FICO",
+      "CF",
+      "SPGI",
+      "BALL",
+      "PH",
+      "WSM",
+      "DE",
+      "GEN",
+      "NDSN",
+      "MCK",
+      "NTAP",
+      "MPC",
+      "IDXX",
+      "BEN",
+      "LMT",
+      "CSCO",
+      "PPG",
+      "HUM"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.08139123335841632,
+     "picks": [
+      "GPC",
+      "MPC",
+      "CF",
+      "PH",
+      "SPGI",
+      "GEN",
+      "BALL",
+      "MCK",
+      "PPG",
+      "NDSN",
+      "FICO",
+      "BEN",
+      "MO",
+      "MSFT",
+      "HUM",
+      "MMM",
+      "NTAP",
+      "MOS",
+      "TT",
+      "CSCO"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.13890777853920336,
+     "picks": [
+      "MRK",
+      "COP",
+      "EG",
+      "GPC",
+      "MPWR",
+      "CRM",
+      "JCI",
+      "NKE",
+      "ABT",
+      "CL",
+      "AOS",
+      "WAB",
+      "TRMB",
+      "AIG",
+      "WYNN",
+      "AMGN",
+      "UAL",
+      "MGM",
+      "AIZ",
+      "MSI"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -7622,6 +8817,84 @@
       "BA"
      ]
     },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.10228681939659975,
+     "picks": [
+      "GPC",
+      "BEN",
+      "TT",
+      "FICO",
+      "CF",
+      "SPGI",
+      "BALL",
+      "WSM",
+      "DE",
+      "GEN",
+      "NDSN",
+      "MCK",
+      "NTAP",
+      "CTAS",
+      "MPC",
+      "IDXX",
+      "LMT",
+      "TPR",
+      "PPG",
+      "HUM"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.10917881112399211,
+     "picks": [
+      "BEN",
+      "GPC",
+      "MPC",
+      "TPR",
+      "CF",
+      "SPGI",
+      "GEN",
+      "MCK",
+      "BALL",
+      "NDSN",
+      "MO",
+      "PPG",
+      "FICO",
+      "HUM",
+      "PH",
+      "MSFT",
+      "MMM",
+      "NTAP",
+      "WMT",
+      "TT"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.0948881356545284,
+     "picks": [
+      "MRK",
+      "COP",
+      "EG",
+      "GPC",
+      "MPWR",
+      "CRM",
+      "BEN",
+      "DUK",
+      "JCI",
+      "ABT",
+      "CL",
+      "WST",
+      "TSCO",
+      "AOS",
+      "WAB",
+      "DVA",
+      "TRMB",
+      "AIG",
+      "WYNN",
+      "AMGN"
+     ]
+    },
     "V ROIC 상위 10, 1분기마다 교체": {
      "n": 0,
      "ret": 0.10831846946713268,
@@ -7956,6 +9229,84 @@
       "MA",
       "BA",
       "AXP"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.031895639352496216,
+     "picks": [
+      "GPC",
+      "TT",
+      "CF",
+      "SPGI",
+      "BALL",
+      "WSM",
+      "GEN",
+      "MCK",
+      "NTAP",
+      "CTAS",
+      "MPC",
+      "IDXX",
+      "LMT",
+      "DE",
+      "TPR",
+      "PPG",
+      "HUM",
+      "WMT",
+      "MOS",
+      "MMM"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.01055504525708091,
+     "picks": [
+      "GPC",
+      "MPC",
+      "TPR",
+      "CF",
+      "GEN",
+      "SPGI",
+      "MCK",
+      "BEN",
+      "BALL",
+      "MO",
+      "PPG",
+      "HUM",
+      "MSFT",
+      "NTAP",
+      "PH",
+      "WMT",
+      "TT",
+      "MMM",
+      "WSM",
+      "VRSK"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.03410299548776567,
+     "picks": [
+      "MRK",
+      "COP",
+      "EG",
+      "GPC",
+      "MPWR",
+      "CRM",
+      "DUK",
+      "FISV",
+      "ABT",
+      "CL",
+      "WST",
+      "TSCO",
+      "AOS",
+      "WAB",
+      "DVA",
+      "TRMB",
+      "TT",
+      "AIG",
+      "WYNN",
+      "AMGN"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -8320,6 +9671,84 @@
       "MCD"
      ]
     },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.036261901176974184,
+     "picks": [
+      "ALB",
+      "CF",
+      "PPG",
+      "LH",
+      "BALL",
+      "WSM",
+      "BBY",
+      "GL",
+      "GEN",
+      "MCK",
+      "DGX",
+      "NTAP",
+      "CTAS",
+      "IDXX",
+      "MA",
+      "WMT",
+      "DE",
+      "TPR",
+      "HUM",
+      "MOS"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.055650153901596874,
+     "picks": [
+      "TPR",
+      "GEN",
+      "PPG",
+      "ALB",
+      "BEN",
+      "CF",
+      "GL",
+      "LH",
+      "MCK",
+      "MSFT",
+      "PH",
+      "CL",
+      "CNC",
+      "NTAP",
+      "BALL",
+      "HUM",
+      "MO",
+      "BBY",
+      "GD",
+      "DGX"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.03427348189474779,
+     "picks": [
+      "ROL",
+      "GRMN",
+      "CTSH",
+      "LDOS",
+      "TT",
+      "DOV",
+      "LOW",
+      "STX",
+      "OKE",
+      "VLO",
+      "ORLY",
+      "NOC",
+      "ITW",
+      "MSI",
+      "AIZ",
+      "ALB",
+      "CF",
+      "COR",
+      "KR",
+      "PFE"
+     ]
+    },
     "V ROIC 상위 10, 1분기마다 교체": {
      "n": 0,
      "ret": 0.00724370564075294,
@@ -8676,6 +10105,84 @@
       "RTX",
       "MCD",
       "MMM"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.022469789131170176,
+     "picks": [
+      "ALB",
+      "CF",
+      "PPG",
+      "LH",
+      "BALL",
+      "NTAP",
+      "BBY",
+      "GL",
+      "DGX",
+      "CTAS",
+      "IDXX",
+      "MA",
+      "WMT",
+      "DE",
+      "TPR",
+      "HUM",
+      "MCK",
+      "WSM",
+      "MOS",
+      "UPS"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.004533636421036581,
+     "picks": [
+      "TPR",
+      "NTAP",
+      "PPG",
+      "ALB",
+      "BEN",
+      "CF",
+      "GL",
+      "LH",
+      "MSFT",
+      "PH",
+      "CNC",
+      "GEN",
+      "BALL",
+      "MA",
+      "DGX",
+      "MO",
+      "HUM",
+      "GD",
+      "BBY",
+      "MCK"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.049224207342082084,
+     "picks": [
+      "ROL",
+      "GRMN",
+      "AAPL",
+      "UNP",
+      "CTSH",
+      "EOG",
+      "LDOS",
+      "TT",
+      "DOV",
+      "STX",
+      "OKE",
+      "ORLY",
+      "NOC",
+      "ITW",
+      "MSI",
+      "AIZ",
+      "ALB",
+      "CF",
+      "COR",
+      "PFE"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -9043,6 +10550,84 @@
       "AMGN",
       "MMM",
       "BA"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.11803884565556962,
+     "picks": [
+      "GL",
+      "ALB",
+      "CF",
+      "PPG",
+      "LH",
+      "BALL",
+      "NTAP",
+      "BBY",
+      "DGX",
+      "IDXX",
+      "MA",
+      "WMT",
+      "DE",
+      "GIS",
+      "HUM",
+      "MCK",
+      "CTAS",
+      "WSM",
+      "UPS",
+      "TEL"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.09767228348649418,
+     "picks": [
+      "NTAP",
+      "TPR",
+      "ALB",
+      "GL",
+      "PPG",
+      "LH",
+      "CAH",
+      "CF",
+      "GEN",
+      "RMD",
+      "GIS",
+      "PH",
+      "CNC",
+      "MSFT",
+      "BEN",
+      "HUM",
+      "BALL",
+      "MCK",
+      "MO",
+      "DGX"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.0928377933652901,
+     "picks": [
+      "ROL",
+      "GRMN",
+      "CPRT",
+      "AAPL",
+      "LDOS",
+      "UNP",
+      "CTSH",
+      "EOG",
+      "GL",
+      "TT",
+      "DOV",
+      "OKE",
+      "ORLY",
+      "NOC",
+      "ITW",
+      "STX",
+      "MSI",
+      "AIZ",
+      "ALB",
+      "CF"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -9433,6 +11018,84 @@
       "AMGN",
       "CVS",
       "MMM"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.02841627707174245,
+     "picks": [
+      "GL",
+      "ALB",
+      "CF",
+      "FICO",
+      "PPG",
+      "DE",
+      "LH",
+      "BALL",
+      "NTAP",
+      "BBY",
+      "DGX",
+      "IDXX",
+      "MA",
+      "WMT",
+      "GIS",
+      "HUM",
+      "MCK",
+      "CTAS",
+      "WSM",
+      "UPS"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.03669326050690629,
+     "picks": [
+      "NTAP",
+      "TPR",
+      "BEN",
+      "ALB",
+      "GL",
+      "LH",
+      "PPG",
+      "CF",
+      "CAH",
+      "GEN",
+      "GIS",
+      "RMD",
+      "FICO",
+      "PH",
+      "MSFT",
+      "HUM",
+      "DGX",
+      "GD",
+      "MCK",
+      "MO"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.001916647844380572,
+     "picks": [
+      "ROL",
+      "GRMN",
+      "CPRT",
+      "LDOS",
+      "UNP",
+      "APH",
+      "CTSH",
+      "EOG",
+      "GL",
+      "A",
+      "DOV",
+      "ADP",
+      "OKE",
+      "ORLY",
+      "NOC",
+      "ITW",
+      "STX",
+      "MSI",
+      "AIZ",
+      "ALB"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -9867,6 +11530,84 @@
       "BA",
       "MMM",
       "SLB"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.010007831690221193,
+     "picks": [
+      "FICO",
+      "TT",
+      "IDXX",
+      "DE",
+      "TJX",
+      "LH",
+      "NTAP",
+      "EBAY",
+      "IP",
+      "MMM",
+      "BALL",
+      "MA",
+      "PPG",
+      "UNH",
+      "GD",
+      "GIS",
+      "IVZ",
+      "GILD",
+      "MCK",
+      "CTAS"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.010203856457818218,
+     "picks": [
+      "GILD",
+      "NTAP",
+      "GD",
+      "TPR",
+      "BEN",
+      "TJX",
+      "IP",
+      "MA",
+      "MMM",
+      "CNC",
+      "UNH",
+      "BALL",
+      "CL",
+      "GEN",
+      "GPC",
+      "GIS",
+      "MSFT",
+      "CAH",
+      "FICO",
+      "EBAY"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.004100788166330901,
+     "picks": [
+      "CPRT",
+      "ROL",
+      "A",
+      "CF",
+      "ADP",
+      "LDOS",
+      "ITW",
+      "VRSN",
+      "MPC",
+      "NOC",
+      "MSI",
+      "STX",
+      "HIG",
+      "NVR",
+      "TRV",
+      "IBM",
+      "FICO",
+      "TT",
+      "BAC",
+      "PSX"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -10307,6 +12048,84 @@
       "BMY",
       "ABBV",
       "QCOM"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.08595012832655521,
+     "picks": [
+      "IDXX",
+      "PPG",
+      "FICO",
+      "TT",
+      "NTAP",
+      "DE",
+      "LH",
+      "EBAY",
+      "IP",
+      "MMM",
+      "BALL",
+      "MA",
+      "UNH",
+      "WSM",
+      "GD",
+      "TJX",
+      "GIS",
+      "IVZ",
+      "GILD",
+      "CTAS"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": -0.09805359977528562,
+     "picks": [
+      "NTAP",
+      "TPR",
+      "GILD",
+      "BEN",
+      "GD",
+      "PPG",
+      "IDXX",
+      "IP",
+      "TJX",
+      "MA",
+      "MMM",
+      "UNH",
+      "BALL",
+      "CL",
+      "CNC",
+      "GPC",
+      "WSM",
+      "CAH",
+      "WMT",
+      "GIS"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.023255125801265097,
+     "picks": [
+      "CPRT",
+      "CF",
+      "MPC",
+      "IDXX",
+      "PPG",
+      "ROST",
+      "SBUX",
+      "ROL",
+      "A",
+      "ADP",
+      "LDOS",
+      "ITW",
+      "VRSN",
+      "NOC",
+      "MSI",
+      "STX",
+      "HIG",
+      "NVR",
+      "TRV",
+      "IBM"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -10754,6 +12573,84 @@
       "NKE",
       "BMY",
       "BA"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.02815365972284386,
+     "picks": [
+      "EBAY",
+      "IDXX",
+      "PPG",
+      "MAS",
+      "FICO",
+      "TT",
+      "NTAP",
+      "GPN",
+      "DE",
+      "LH",
+      "MMM",
+      "BALL",
+      "PH",
+      "GIS",
+      "MA",
+      "UNH",
+      "WSM",
+      "IP",
+      "GD",
+      "CTAS"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.03143839552134059,
+     "picks": [
+      "NTAP",
+      "GILD",
+      "CAH",
+      "BEN",
+      "PPG",
+      "PH",
+      "EBAY",
+      "GD",
+      "MAS",
+      "MMM",
+      "TPR",
+      "CNC",
+      "IDXX",
+      "IP",
+      "BALL",
+      "MA",
+      "TJX",
+      "UNH",
+      "WSM",
+      "CL"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.08039264436230815,
+     "picks": [
+      "NFLX",
+      "CF",
+      "NI",
+      "EBAY",
+      "MPC",
+      "IDXX",
+      "KR",
+      "PPG",
+      "ROST",
+      "SBUX",
+      "BAX",
+      "ROL",
+      "A",
+      "ADP",
+      "MAS",
+      "LDOS",
+      "ITW",
+      "VRSN",
+      "NOC",
+      "MSI"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -11205,6 +13102,84 @@
       "BMY",
       "BA",
       "MMM"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.06048124632394578,
+     "picks": [
+      "COR",
+      "EBAY",
+      "GPN",
+      "IDXX",
+      "PPG",
+      "MAS",
+      "TT",
+      "NTAP",
+      "LH",
+      "AAPL",
+      "NDSN",
+      "MMM",
+      "BALL",
+      "PH",
+      "GIS",
+      "MA",
+      "UNH",
+      "WSM",
+      "IP",
+      "GD"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.0457135013223532,
+     "picks": [
+      "COR",
+      "NTAP",
+      "AAPL",
+      "GILD",
+      "BEN",
+      "CAH",
+      "PH",
+      "PPG",
+      "GD",
+      "EBAY",
+      "WSM",
+      "GPN",
+      "IP",
+      "MAS",
+      "MMM",
+      "IDXX",
+      "MA",
+      "TJX",
+      "TPR",
+      "CNC"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.02559224145377479,
+     "picks": [
+      "COR",
+      "NFLX",
+      "CF",
+      "NI",
+      "EBAY",
+      "HPQ",
+      "MPC",
+      "GPN",
+      "IDXX",
+      "EW",
+      "KR",
+      "PPG",
+      "ROST",
+      "NKE",
+      "BAX",
+      "ROL",
+      "DRI",
+      "MAS",
+      "LDOS",
+      "ITW"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -11660,6 +13635,84 @@
       "SLB"
      ]
     },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.01136001680593656,
+     "picks": [
+      "COR",
+      "EBAY",
+      "GPN",
+      "HRL",
+      "NTAP",
+      "GILD",
+      "BIIB",
+      "WSM",
+      "AAPL",
+      "MDLZ",
+      "NDSN",
+      "GL",
+      "SWK",
+      "GD",
+      "PH",
+      "GIS",
+      "MMM",
+      "KDP",
+      "CTAS",
+      "INTC"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": -0.01019184718411058,
+     "picks": [
+      "GILD",
+      "COR",
+      "NTAP",
+      "AAPL",
+      "CAH",
+      "BEN",
+      "WSM",
+      "BIIB",
+      "EBAY",
+      "PH",
+      "GD",
+      "GPN",
+      "GL",
+      "IP",
+      "GPC",
+      "KDP",
+      "TJX",
+      "INTC",
+      "MMM",
+      "TPR"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.006367513291644068,
+     "picks": [
+      "COR",
+      "NI",
+      "EBAY",
+      "HPQ",
+      "GPN",
+      "NKE",
+      "HRL",
+      "BAX",
+      "MSI",
+      "MOS",
+      "MAS",
+      "AIG",
+      "DRI",
+      "PWR",
+      "NOC",
+      "MSCI",
+      "ITW",
+      "TRV",
+      "DE",
+      "URI"
+     ]
+    },
     "V ROIC 상위 10, 1분기마다 교체": {
      "n": 0,
      "ret": -0.03779585390805169,
@@ -12106,6 +14159,84 @@
       "MDT",
       "BMY",
       "MMM"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.08698631152935274,
+     "picks": [
+      "COR",
+      "EBAY",
+      "GPN",
+      "HRL",
+      "GILD",
+      "NTAP",
+      "BIIB",
+      "AAPL",
+      "GIS",
+      "MDLZ",
+      "NDSN",
+      "GL",
+      "SWK",
+      "GD",
+      "PH",
+      "BF-B",
+      "MMM",
+      "KDP",
+      "CTAS",
+      "WSM"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.0857777483732625,
+     "picks": [
+      "GILD",
+      "AAPL",
+      "NTAP",
+      "COR",
+      "CAH",
+      "BEN",
+      "BIIB",
+      "EBAY",
+      "WSM",
+      "PH",
+      "GD",
+      "GPC",
+      "GL",
+      "IP",
+      "KDP",
+      "TJX",
+      "HRL",
+      "GIS",
+      "GPN",
+      "INTC"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.06497405026783871,
+     "picks": [
+      "COR",
+      "NI",
+      "EBAY",
+      "HPQ",
+      "GPN",
+      "NKE",
+      "LNT",
+      "HRL",
+      "MSI",
+      "MOS",
+      "AIG",
+      "DRI",
+      "PWR",
+      "NOC",
+      "MSCI",
+      "ITW",
+      "TRV",
+      "DE",
+      "URI",
+      "MAR"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -12566,6 +14697,84 @@
       "ABBV"
      ]
     },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.02356069262297461,
+     "picks": [
+      "COR",
+      "BF-B",
+      "HRL",
+      "GILD",
+      "NTAP",
+      "BIIB",
+      "CTAS",
+      "PH",
+      "AAPL",
+      "MDLZ",
+      "NDSN",
+      "GL",
+      "SWK",
+      "GD",
+      "MMM",
+      "KDP",
+      "WSM",
+      "INTC",
+      "HUM",
+      "EBAY"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.013379088618760639,
+     "picks": [
+      "GILD",
+      "NTAP",
+      "COR",
+      "AAPL",
+      "BEN",
+      "BF-B",
+      "WSM",
+      "CAH",
+      "BIIB",
+      "PH",
+      "GD",
+      "GPC",
+      "TJX",
+      "KDP",
+      "IP",
+      "GL",
+      "EBAY",
+      "HRL",
+      "INTC",
+      "MCK"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.08550935933296851,
+     "picks": [
+      "COR",
+      "HPQ",
+      "BF-B",
+      "CHD",
+      "LNT",
+      "HRL",
+      "DHR",
+      "MSI",
+      "MOS",
+      "AIG",
+      "PWR",
+      "DRI",
+      "NOC",
+      "STX",
+      "MSCI",
+      "ITW",
+      "TRV",
+      "DE",
+      "URI",
+      "MAR"
+     ]
+    },
     "V ROIC 상위 10, 1분기마다 교체": {
      "n": 0,
      "ret": 0.0006641581352220373,
@@ -13018,6 +15227,84 @@
       "GILD",
       "BA",
       "SLB"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.07278436939168055,
+     "picks": [
+      "BF-B",
+      "AMAT",
+      "GILD",
+      "NTAP",
+      "BIIB",
+      "CTAS",
+      "NDSN",
+      "PH",
+      "BEN",
+      "AAPL",
+      "MDLZ",
+      "GL",
+      "SWK",
+      "GD",
+      "MMM",
+      "KDP",
+      "WSM",
+      "INTC",
+      "HUM",
+      "EBAY"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.06525294660129562,
+     "picks": [
+      "GILD",
+      "NTAP",
+      "BEN",
+      "AAPL",
+      "BF-B",
+      "AMAT",
+      "WSM",
+      "CAH",
+      "BIIB",
+      "PH",
+      "GPC",
+      "TJX",
+      "GD",
+      "MCK",
+      "KDP",
+      "GL",
+      "EBAY",
+      "IP",
+      "CNC",
+      "INTC"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.06602106375338403,
+     "picks": [
+      "ICE",
+      "MNST",
+      "BF-B",
+      "CHD",
+      "AOS",
+      "LNT",
+      "YUM",
+      "DHR",
+      "MSI",
+      "MOS",
+      "AIG",
+      "MU",
+      "PWR",
+      "TEL",
+      "NOC",
+      "AMAT",
+      "STX",
+      "QCOM",
+      "MSCI",
+      "ITW"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -13478,6 +15765,84 @@
       "SLB"
      ]
     },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.04728032410361251,
+     "picks": [
+      "BF-B",
+      "YUM",
+      "GILD",
+      "MSCI",
+      "AMAT",
+      "BBY",
+      "NTAP",
+      "CTAS",
+      "NDSN",
+      "PH",
+      "CMI",
+      "BEN",
+      "AAPL",
+      "GD",
+      "WMT",
+      "BKNG",
+      "SWK",
+      "MMM",
+      "KDP",
+      "WSM"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.04752554208045913,
+     "picks": [
+      "GILD",
+      "NTAP",
+      "BEN",
+      "BF-B",
+      "BBY",
+      "YUM",
+      "AAPL",
+      "MSCI",
+      "WSM",
+      "AMAT",
+      "CAH",
+      "GPC",
+      "BIIB",
+      "CMI",
+      "WMT",
+      "GD",
+      "TJX",
+      "MCK",
+      "MMM",
+      "PH"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.04783939716617485,
+     "picks": [
+      "HWM",
+      "BF-B",
+      "CMCSA",
+      "LNT",
+      "YUM",
+      "HLT",
+      "DHR",
+      "NSC",
+      "PWR",
+      "AIG",
+      "GLW",
+      "L",
+      "MSI",
+      "UAL",
+      "MU",
+      "GILD",
+      "AIZ",
+      "TEL",
+      "DPZ",
+      "MCD"
+     ]
+    },
     "V ROIC 상위 10, 1분기마다 교체": {
      "n": 0,
      "ret": 0.02141340481745937,
@@ -13932,6 +16297,84 @@
       "HON"
      ]
     },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.06742293292226824,
+     "picks": [
+      "YUM",
+      "GILD",
+      "MSCI",
+      "AMAT",
+      "BBY",
+      "CTAS",
+      "NDSN",
+      "PH",
+      "NTAP",
+      "LOW",
+      "CMI",
+      "BEN",
+      "AAPL",
+      "GD",
+      "BF-B",
+      "MCK",
+      "WMT",
+      "BKNG",
+      "SWK",
+      "MMM"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.052721749569089184,
+     "picks": [
+      "GILD",
+      "MCK",
+      "NTAP",
+      "BEN",
+      "AAPL",
+      "BBY",
+      "YUM",
+      "WSM",
+      "MSCI",
+      "LOW",
+      "AMAT",
+      "CAH",
+      "TJX",
+      "GPC",
+      "BIIB",
+      "CMI",
+      "GD",
+      "PH",
+      "WMT",
+      "KDP"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.05102759755948438,
+     "picks": [
+      "HWM",
+      "CPRT",
+      "CMCSA",
+      "BALL",
+      "YUM",
+      "HLT",
+      "HPE",
+      "DHR",
+      "NSC",
+      "PWR",
+      "AIG",
+      "GLW",
+      "L",
+      "MSI",
+      "UAL",
+      "MU",
+      "GILD",
+      "AIZ",
+      "TEL",
+      "DPZ"
+     ]
+    },
     "V ROIC 상위 10, 1분기마다 교체": {
      "n": 0,
      "ret": 0.0290731177794033,
@@ -14379,6 +16822,84 @@
       "GILD",
       "HON",
       "MDT"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.08014763997187642,
+     "picks": [
+      "YUM",
+      "GILD",
+      "MSCI",
+      "AMAT",
+      "BBY",
+      "NDSN",
+      "NTAP",
+      "LOW",
+      "CMI",
+      "BEN",
+      "AAPL",
+      "GD",
+      "MCK",
+      "WMT",
+      "CAH",
+      "BKNG",
+      "SWK",
+      "MMM",
+      "KDP",
+      "WSM"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.07309409021687954,
+     "picks": [
+      "GILD",
+      "MCK",
+      "BEN",
+      "NTAP",
+      "BBY",
+      "YUM",
+      "AAPL",
+      "WSM",
+      "LOW",
+      "CAH",
+      "MSCI",
+      "AMAT",
+      "GPC",
+      "TJX",
+      "WMT",
+      "CMI",
+      "GD",
+      "BIIB",
+      "KDP",
+      "GIS"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.036231487698511367,
+     "picks": [
+      "HWM",
+      "CMCSA",
+      "HSIC",
+      "HPE",
+      "BALL",
+      "YUM",
+      "HLT",
+      "NSC",
+      "PWR",
+      "AIG",
+      "GLW",
+      "L",
+      "MSI",
+      "MET",
+      "UAL",
+      "MU",
+      "GILD",
+      "AIZ",
+      "TEL",
+      "DPZ"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -14829,6 +17350,84 @@
       "HON",
       "MDT",
       "GS"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.008564126060522492,
+     "picks": [
+      "GILD",
+      "YUM",
+      "MSCI",
+      "BBY",
+      "NTAP",
+      "LOW",
+      "CMI",
+      "GD",
+      "AAPL",
+      "MCK",
+      "BEN",
+      "WMT",
+      "CAH",
+      "TEL",
+      "BKNG",
+      "SWK",
+      "MMM",
+      "KDP",
+      "AMAT",
+      "WSM"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": -0.023314049277633135,
+     "picks": [
+      "GILD",
+      "MCK",
+      "NTAP",
+      "AAPL",
+      "BBY",
+      "BEN",
+      "CAH",
+      "WSM",
+      "AMAT",
+      "YUM",
+      "LOW",
+      "MSCI",
+      "TJX",
+      "WMT",
+      "CMI",
+      "GD",
+      "GPC",
+      "BIIB",
+      "KDP",
+      "MMM"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.03275737480763739,
+     "picks": [
+      "JBL",
+      "ISRG",
+      "HWM",
+      "CMCSA",
+      "HSIC",
+      "HPE",
+      "BALL",
+      "HLT",
+      "NSC",
+      "PWR",
+      "APTV",
+      "AIG",
+      "GLW",
+      "L",
+      "MSI",
+      "MET",
+      "UAL",
+      "GILD",
+      "AIZ",
+      "DPZ"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -15294,6 +17893,84 @@
       "MDT"
      ]
     },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.0502214729265104,
+     "picks": [
+      "YUM",
+      "ORLY",
+      "NTAP",
+      "LOW",
+      "AAPL",
+      "MCK",
+      "BEN",
+      "TSCO",
+      "WSM",
+      "PPG",
+      "HUM",
+      "WMT",
+      "CAH",
+      "TEL",
+      "GILD",
+      "AMAT",
+      "NVDA",
+      "AMGN",
+      "BIIB",
+      "GIS"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.040533346345161904,
+     "picks": [
+      "MCK",
+      "HUM",
+      "NTAP",
+      "WSM",
+      "GILD",
+      "AAPL",
+      "BEN",
+      "YUM",
+      "TSCO",
+      "CAH",
+      "AMAT",
+      "LOW",
+      "BIIB",
+      "GIS",
+      "WMT",
+      "CMI",
+      "PPG",
+      "AMGN",
+      "NVDA",
+      "OMC"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.02532309216949171,
+     "picks": [
+      "JBL",
+      "UDR",
+      "FISV",
+      "AFL",
+      "BRO",
+      "BX",
+      "HPE",
+      "GLW",
+      "APTV",
+      "MET",
+      "AIG",
+      "YUM",
+      "AIZ",
+      "PHM",
+      "COF",
+      "UAL",
+      "GEN",
+      "EBAY",
+      "ORLY",
+      "DVA"
+     ]
+    },
     "V ROIC 상위 10, 1분기마다 교체": {
      "n": 0,
      "ret": 0.0615013267167822,
@@ -15755,6 +18432,84 @@
       "MMM",
       "GE",
       "MDT"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.1041050676792726,
+     "picks": [
+      "YUM",
+      "ORLY",
+      "BBY",
+      "LOW",
+      "AAPL",
+      "BEN",
+      "TSCO",
+      "WSM",
+      "PPG",
+      "HUM",
+      "WMT",
+      "CAH",
+      "TEL",
+      "GILD",
+      "AMAT",
+      "TJX",
+      "NVDA",
+      "AMGN",
+      "BIIB",
+      "OMC"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.10841811835071527,
+     "picks": [
+      "HUM",
+      "BEN",
+      "GILD",
+      "LOW",
+      "CAH",
+      "AAPL",
+      "WSM",
+      "YUM",
+      "AMAT",
+      "BBY",
+      "TSCO",
+      "BIIB",
+      "CMI",
+      "WMT",
+      "GIS",
+      "PPG",
+      "TJX",
+      "AMGN",
+      "GPC",
+      "NVDA"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.06942149059821383,
+     "picks": [
+      "JBL",
+      "UDR",
+      "ACGL",
+      "FISV",
+      "AFL",
+      "BRO",
+      "BX",
+      "PNR",
+      "HPE",
+      "GLW",
+      "DOV",
+      "APTV",
+      "MET",
+      "AIG",
+      "YUM",
+      "AIZ",
+      "PHM",
+      "COF",
+      "UAL",
+      "EBAY"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -16220,6 +18975,84 @@
       "MMM",
       "HON",
       "PM"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.14488916537661625,
+     "picks": [
+      "YUM",
+      "ORLY",
+      "BBY",
+      "LOW",
+      "AAPL",
+      "BEN",
+      "TSCO",
+      "WSM",
+      "PPG",
+      "HUM",
+      "WMT",
+      "TEL",
+      "GILD",
+      "AMAT",
+      "TJX",
+      "NVDA",
+      "LHX",
+      "AMGN",
+      "BIIB",
+      "OMC"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": -0.13144298113567227,
+     "picks": [
+      "HUM",
+      "BEN",
+      "GILD",
+      "AMAT",
+      "WSM",
+      "LOW",
+      "YUM",
+      "AAPL",
+      "TSCO",
+      "BBY",
+      "CMI",
+      "BIIB",
+      "GIS",
+      "PPG",
+      "WMT",
+      "KDP",
+      "TJX",
+      "AMGN",
+      "NVDA",
+      "OMC"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.11881104586582847,
+     "picks": [
+      "JBL",
+      "UDR",
+      "ACGL",
+      "FISV",
+      "AFL",
+      "BRO",
+      "BX",
+      "PNR",
+      "GLW",
+      "DOV",
+      "APTV",
+      "AIG",
+      "YUM",
+      "AIZ",
+      "PHM",
+      "COF",
+      "UAL",
+      "EBAY",
+      "ORLY",
+      "DVA"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -16709,6 +19542,84 @@
       "IBM"
      ]
     },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.1515013216938077,
+     "picks": [
+      "TJX",
+      "YUM",
+      "ORLY",
+      "AMAT",
+      "BBY",
+      "AAPL",
+      "LOW",
+      "SBUX",
+      "TSCO",
+      "FICO",
+      "WSM",
+      "BEN",
+      "PPG",
+      "HUM",
+      "WMT",
+      "GILD",
+      "NVDA",
+      "LHX",
+      "AMGN",
+      "BIIB"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.1473035722872238,
+     "picks": [
+      "AMAT",
+      "AAPL",
+      "BEN",
+      "SBUX",
+      "TJX",
+      "GILD",
+      "HUM",
+      "WSM",
+      "LOW",
+      "YUM",
+      "BBY",
+      "NVDA",
+      "BIIB",
+      "CMI",
+      "GIS",
+      "KDP",
+      "TSCO",
+      "PPG",
+      "WMT",
+      "GD"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.14372362636672403,
+     "picks": [
+      "UDR",
+      "ACGL",
+      "FISV",
+      "AFL",
+      "TJX",
+      "BRO",
+      "BX",
+      "EQT",
+      "ROL",
+      "PNR",
+      "GLW",
+      "DOV",
+      "CIEN",
+      "HPE",
+      "AIG",
+      "YUM",
+      "AIZ",
+      "PHM",
+      "COF",
+      "UAL"
+     ]
+    },
     "V ROIC 상위 10, 1분기마다 교체": {
      "n": 0,
      "ret": 0.20421787964405283,
@@ -17194,6 +20105,84 @@
       "AVGO",
       "IBM",
       "MMM"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.037557757534373064,
+     "picks": [
+      "TJX",
+      "BBY",
+      "AMGN",
+      "EBAY",
+      "ORLY",
+      "MO",
+      "BIIB",
+      "AMAT",
+      "HUM",
+      "PPG",
+      "AAPL",
+      "LOW",
+      "SBUX",
+      "TER",
+      "FICO",
+      "BKNG",
+      "BEN",
+      "TSCO",
+      "TT",
+      "INTC"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.03957537880688039,
+     "picks": [
+      "BEN",
+      "AMAT",
+      "SBUX",
+      "BIIB",
+      "AAPL",
+      "MO",
+      "BBY",
+      "AMGN",
+      "TJX",
+      "CMI",
+      "BKNG",
+      "LOW",
+      "GILD",
+      "HUM",
+      "EBAY",
+      "TSCO",
+      "GIS",
+      "WSM",
+      "KDP",
+      "PPG"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.004923590298883775,
+     "picks": [
+      "PCAR",
+      "TJX",
+      "PNR",
+      "EQT",
+      "HSIC",
+      "DOV",
+      "CIEN",
+      "HPE",
+      "BBY",
+      "DVA",
+      "AMGN",
+      "DPZ",
+      "UAL",
+      "NRG",
+      "PSX",
+      "CFG",
+      "EBAY",
+      "ORLY",
+      "RF",
+      "TXT"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -17682,6 +20671,84 @@
       "AVGO"
      ]
     },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.0051502647176327335,
+     "picks": [
+      "FAST",
+      "AMGN",
+      "BBY",
+      "EBAY",
+      "ORLY",
+      "MO",
+      "BIIB",
+      "AMAT",
+      "HUM",
+      "PPG",
+      "AAPL",
+      "SBUX",
+      "TER",
+      "WSM",
+      "FICO",
+      "BKNG",
+      "BEN",
+      "TSCO",
+      "LOW",
+      "TT"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": -0.01801766488883181,
+     "picks": [
+      "BEN",
+      "BIIB",
+      "MO",
+      "AMAT",
+      "SBUX",
+      "AAPL",
+      "WSM",
+      "AMGN",
+      "BBY",
+      "FAST",
+      "LOW",
+      "BKNG",
+      "CMI",
+      "GILD",
+      "TJX",
+      "HUM",
+      "TSCO",
+      "EBAY",
+      "MMM",
+      "ORLY"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.020922235224010308,
+     "picks": [
+      "PCAR",
+      "FAST",
+      "WRB",
+      "EQT",
+      "HSIC",
+      "CIEN",
+      "HPE",
+      "ORCL",
+      "DVA",
+      "AMGN",
+      "DPZ",
+      "UAL",
+      "NRG",
+      "KR",
+      "PSX",
+      "BBY",
+      "CFG",
+      "EBAY",
+      "ORLY",
+      "RF"
+     ]
+    },
     "V ROIC 상위 10, 1분기마다 교체": {
      "n": 0,
      "ret": -0.01292693973925585,
@@ -18165,6 +21232,84 @@
       "PYPL"
      ]
     },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.15870332797339923,
+     "picks": [
+      "FAST",
+      "AMGN",
+      "BBY",
+      "EBAY",
+      "ORLY",
+      "MO",
+      "BIIB",
+      "AMAT",
+      "HUM",
+      "PPG",
+      "AAPL",
+      "SBUX",
+      "TER",
+      "CAH",
+      "WSM",
+      "FICO",
+      "BKNG",
+      "BEN",
+      "TSCO",
+      "LOW"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.14967171311414007,
+     "picks": [
+      "BEN",
+      "MO",
+      "BIIB",
+      "SBUX",
+      "CAH",
+      "AMAT",
+      "WSM",
+      "AAPL",
+      "AMGN",
+      "BBY",
+      "FAST",
+      "LOW",
+      "CMI",
+      "BKNG",
+      "GILD",
+      "TJX",
+      "TSCO",
+      "HUM",
+      "PH",
+      "EBAY"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.13525341681605432,
+     "picks": [
+      "PCAR",
+      "FAST",
+      "WRB",
+      "EQT",
+      "HSIC",
+      "ECHO",
+      "CIEN",
+      "HPE",
+      "ORCL",
+      "LRCX",
+      "DVA",
+      "AMGN",
+      "DPZ",
+      "UAL",
+      "NRG",
+      "KR",
+      "CSCO",
+      "PSX",
+      "BBY",
+      "CFG"
+     ]
+    },
     "V ROIC 상위 10, 1분기마다 교체": {
      "n": 0,
      "ret": 0.11281960708308007,
@@ -18639,6 +21784,84 @@
       "NVDA",
       "ACN",
       "ABBV"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.26129442381756773,
+     "picks": [
+      "FAST",
+      "AMGN",
+      "JBL",
+      "BBY",
+      "EBAY",
+      "ORLY",
+      "AMAT",
+      "AAPL",
+      "MO",
+      "BIIB",
+      "HUM",
+      "PPG",
+      "TER",
+      "CAH",
+      "WSM",
+      "BKNG",
+      "TSCO",
+      "TEL",
+      "LOW",
+      "TT"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": -0.2386172388296485,
+     "picks": [
+      "MO",
+      "BIIB",
+      "WSM",
+      "CAH",
+      "FAST",
+      "AMGN",
+      "BBY",
+      "AAPL",
+      "LOW",
+      "AMAT",
+      "CMI",
+      "BKNG",
+      "GILD",
+      "TSCO",
+      "EBAY",
+      "PH",
+      "MMM",
+      "HUM",
+      "FIX",
+      "JBL"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.24151291418234008,
+     "picks": [
+      "PCAR",
+      "FDS",
+      "FAST",
+      "WRB",
+      "HSIC",
+      "ECHO",
+      "QCOM",
+      "ORCL",
+      "SBUX",
+      "LRCX",
+      "DVA",
+      "AMGN",
+      "JBL",
+      "DPZ",
+      "UAL",
+      "NRG",
+      "KR",
+      "CSCO",
+      "PSX",
+      "BBY"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -19147,6 +22370,84 @@
       "ABBV"
      ]
     },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.386125653001293,
+     "picks": [
+      "TT",
+      "EBAY",
+      "BIIB",
+      "BKNG",
+      "JBL",
+      "AMGN",
+      "WSM",
+      "AMAT",
+      "LOW",
+      "AAPL",
+      "TER",
+      "CF",
+      "ORLY",
+      "LDOS",
+      "INTC",
+      "BBY",
+      "CAH",
+      "CMI",
+      "MGM",
+      "ETN"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.38275383991542944,
+     "picks": [
+      "BIIB",
+      "BKNG",
+      "BBY",
+      "CAH",
+      "EBAY",
+      "CMI",
+      "WSM",
+      "AAPL",
+      "AMAT",
+      "AMGN",
+      "HUM",
+      "LOW",
+      "PH",
+      "PPG",
+      "MO",
+      "UNH",
+      "TSCO",
+      "TT",
+      "CF",
+      "LDOS"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.26036342123777667,
+     "picks": [
+      "HST",
+      "FDS",
+      "WRB",
+      "DD",
+      "BX",
+      "ODFL",
+      "TT",
+      "CHTR",
+      "DVN",
+      "MTD",
+      "ECHO",
+      "QCOM",
+      "WAT",
+      "EBAY",
+      "NRG",
+      "HIG",
+      "ORCL",
+      "SBUX",
+      "LRCX",
+      "BIIB"
+     ]
+    },
     "V ROIC 상위 10, 1분기마다 교체": {
      "n": 0,
      "ret": 0.4047556833611433,
@@ -19643,6 +22944,84 @@
       "AMGN",
       "ACN",
       "AVGO"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.09878156791462715,
+     "picks": [
+      "EW",
+      "TT",
+      "EBAY",
+      "BIIB",
+      "BKNG",
+      "JBL",
+      "AMGN",
+      "AMAT",
+      "MCK",
+      "AAPL",
+      "TER",
+      "CF",
+      "ORLY",
+      "LDOS",
+      "INTC",
+      "BBY",
+      "CAH",
+      "LOW",
+      "CMI",
+      "MGM"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.10520395614299669,
+     "picks": [
+      "BIIB",
+      "BKNG",
+      "CAH",
+      "BBY",
+      "MCK",
+      "EW",
+      "CMI",
+      "EBAY",
+      "AMAT",
+      "AAPL",
+      "AMGN",
+      "HUM",
+      "LDOS",
+      "WSM",
+      "MO",
+      "TJX",
+      "PPG",
+      "TT",
+      "LOW",
+      "PH"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.06801053752759875,
+     "picks": [
+      "HST",
+      "FDS",
+      "WRB",
+      "DD",
+      "EW",
+      "BX",
+      "ODFL",
+      "RTX",
+      "TT",
+      "CHTR",
+      "DVN",
+      "MTD",
+      "ECHO",
+      "QCOM",
+      "WAT",
+      "EBAY",
+      "NRG",
+      "HIG",
+      "ORCL",
+      "SBUX"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -20144,6 +23523,84 @@
       "ABBV"
      ]
     },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.12160688640105086,
+     "picks": [
+      "AAPL",
+      "EW",
+      "TT",
+      "EBAY",
+      "BIIB",
+      "BKNG",
+      "JBL",
+      "AMGN",
+      "AMAT",
+      "MCK",
+      "TER",
+      "CF",
+      "ORLY",
+      "LDOS",
+      "INTC",
+      "BBY",
+      "LOW",
+      "CMI",
+      "MGM",
+      "WSM"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.08695879534236746,
+     "picks": [
+      "AAPL",
+      "BIIB",
+      "BKNG",
+      "MCK",
+      "BBY",
+      "CMI",
+      "EBAY",
+      "EW",
+      "AMAT",
+      "AMGN",
+      "HUM",
+      "LDOS",
+      "MO",
+      "WSM",
+      "INTC",
+      "TJX",
+      "UNH",
+      "CF",
+      "PPG",
+      "LOW"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.20956649780327705,
+     "picks": [
+      "HST",
+      "FDS",
+      "WRB",
+      "TSLA",
+      "AAPL",
+      "DD",
+      "EW",
+      "BX",
+      "ODFL",
+      "RTX",
+      "TT",
+      "CHTR",
+      "DVN",
+      "MTD",
+      "QCOM",
+      "WAT",
+      "EBAY",
+      "NRG",
+      "HIG",
+      "ORCL"
+     ]
+    },
     "V ROIC 상위 10, 1분기마다 교체": {
      "n": 0,
      "ret": 0.1137847028422172,
@@ -20627,6 +24084,84 @@
       "HON"
      ]
     },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.1718457080654375,
+     "picks": [
+      "EW",
+      "TT",
+      "EBAY",
+      "BIIB",
+      "BKNG",
+      "AMGN",
+      "MCK",
+      "TER",
+      "CF",
+      "AAPL",
+      "ORLY",
+      "LDOS",
+      "INTC",
+      "BBY",
+      "LOW",
+      "CMI",
+      "MGM",
+      "WSM",
+      "ETN",
+      "OMC"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.16690264425207363,
+     "picks": [
+      "BIIB",
+      "BKNG",
+      "MCK",
+      "BBY",
+      "CMI",
+      "EW",
+      "EBAY",
+      "AMGN",
+      "AAPL",
+      "HUM",
+      "INTC",
+      "MO",
+      "LDOS",
+      "WSM",
+      "AMAT",
+      "UNH",
+      "TJX",
+      "LOW",
+      "CF",
+      "PPG"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.10756326033734494,
+     "picks": [
+      "HST",
+      "WRB",
+      "TSLA",
+      "NEE",
+      "DD",
+      "EW",
+      "MKC",
+      "BX",
+      "ODFL",
+      "ROL",
+      "RTX",
+      "TT",
+      "CHTR",
+      "DVN",
+      "MTD",
+      "FTV",
+      "WAT",
+      "EBAY",
+      "JCI",
+      "NRG"
+     ]
+    },
     "V ROIC 상위 10, 1분기마다 교체": {
      "n": 0,
      "ret": 0.04944498248220134,
@@ -21088,6 +24623,84 @@
       "ACN"
      ]
     },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.03902250366362766,
+     "picks": [
+      "EBAY",
+      "BIIB",
+      "MAS",
+      "MCK",
+      "AAPL",
+      "INTC",
+      "CMI",
+      "ORLY",
+      "ETN",
+      "CTSH",
+      "AMGN",
+      "AON",
+      "LEN",
+      "AMAT",
+      "CTAS",
+      "OMC",
+      "JBL",
+      "SHW",
+      "FICO",
+      "HUM"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.043065951187429126,
+     "picks": [
+      "MCK",
+      "OMC",
+      "BIIB",
+      "MAS",
+      "HUM",
+      "CMI",
+      "ORLY",
+      "AAPL",
+      "EBAY",
+      "AMGN",
+      "CTSH",
+      "MO",
+      "INTC",
+      "AON",
+      "MCO",
+      "FIX",
+      "SHW",
+      "UNH",
+      "AMAT",
+      "CL"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.07443225873829343,
+     "picks": [
+      "EXE",
+      "APH",
+      "DVA",
+      "EBAY",
+      "GLW",
+      "JCI",
+      "BIIB",
+      "SYF",
+      "ORCL",
+      "FTV",
+      "NTAP",
+      "MAS",
+      "MCK",
+      "L",
+      "C",
+      "STX",
+      "BAC",
+      "HPQ",
+      "LRCX",
+      "WFC"
+     ]
+    },
     "V ROIC 상위 10, 1분기마다 교체": {
      "n": 0,
      "ret": 0.0525212786984061,
@@ -21545,6 +25158,84 @@
       "MRK",
       "CVX",
       "ACN"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.028332318702030408,
+     "picks": [
+      "SHW",
+      "EBAY",
+      "BIIB",
+      "MAS",
+      "AAPL",
+      "INTC",
+      "CMI",
+      "ORLY",
+      "ETN",
+      "CTSH",
+      "AMGN",
+      "AON",
+      "LEN",
+      "AMAT",
+      "CTAS",
+      "OMC",
+      "JBL",
+      "FICO",
+      "HUM",
+      "ZBRA"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": -0.029454949797729522,
+     "picks": [
+      "SHW",
+      "OMC",
+      "MAS",
+      "BIIB",
+      "HUM",
+      "CMI",
+      "ORLY",
+      "AAPL",
+      "MO",
+      "AMGN",
+      "CTSH",
+      "INTC",
+      "EBAY",
+      "AON",
+      "FIX",
+      "CL",
+      "MCO",
+      "UNH",
+      "AMAT",
+      "LEN"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.0023000397805319943,
+     "picks": [
+      "EXE",
+      "CSGP",
+      "CSX",
+      "SHW",
+      "APH",
+      "DVA",
+      "EBAY",
+      "GLW",
+      "JCI",
+      "BIIB",
+      "SYF",
+      "MCK",
+      "FTV",
+      "MAS",
+      "ORCL",
+      "L",
+      "C",
+      "STX",
+      "BAC",
+      "HPQ"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -22010,6 +25701,84 @@
       "MRK"
      ]
     },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.11387514465815267,
+     "picks": [
+      "NVDA",
+      "SHW",
+      "EBAY",
+      "BIIB",
+      "MAS",
+      "INTC",
+      "CMI",
+      "ORLY",
+      "ETN",
+      "CTSH",
+      "AMGN",
+      "AON",
+      "LEN",
+      "AMAT",
+      "OMC",
+      "JBL",
+      "JKHY",
+      "FICO",
+      "HUM",
+      "ZBRA"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.10023249035968215,
+     "picks": [
+      "OMC",
+      "MAS",
+      "SHW",
+      "HUM",
+      "BIIB",
+      "CMI",
+      "ORLY",
+      "MO",
+      "CAH",
+      "AMGN",
+      "INTC",
+      "CTSH",
+      "EBAY",
+      "FIX",
+      "CL",
+      "UNH",
+      "MCO",
+      "JKHY",
+      "AMAT",
+      "AON"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.09819265749177102,
+     "picks": [
+      "EXE",
+      "CSGP",
+      "NVDA",
+      "CSX",
+      "SHW",
+      "APH",
+      "RJF",
+      "DVA",
+      "EBAY",
+      "GLW",
+      "JCI",
+      "BIIB",
+      "SYF",
+      "MCK",
+      "FTV",
+      "DTE",
+      "MAS",
+      "ORCL",
+      "L",
+      "STX"
+     ]
+    },
     "V ROIC 상위 10, 1분기마다 교체": {
      "n": 0,
      "ret": 0.1294318618544668,
@@ -22469,6 +26238,84 @@
       "WFC"
      ]
     },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.08964706431859958,
+     "picks": [
+      "NVDA",
+      "SHW",
+      "EBAY",
+      "BIIB",
+      "MAS",
+      "INTC",
+      "CMI",
+      "ORLY",
+      "ETN",
+      "CTSH",
+      "AMGN",
+      "AON",
+      "LEN",
+      "OMC",
+      "JBL",
+      "SWKS",
+      "JKHY",
+      "HUM",
+      "ZBRA",
+      "ADBE"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": -0.019634229028789037,
+     "picks": [
+      "OMC",
+      "BIIB",
+      "MAS",
+      "SHW",
+      "CMI",
+      "HUM",
+      "ORLY",
+      "MO",
+      "AMGN",
+      "CAH",
+      "INTC",
+      "EBAY",
+      "CTSH",
+      "CL",
+      "JKHY",
+      "FIX",
+      "MCO",
+      "COR",
+      "AON",
+      "UNH"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.05421345049684913,
+     "picks": [
+      "EXE",
+      "CSGP",
+      "ANET",
+      "NVDA",
+      "CSX",
+      "SHW",
+      "ISRG",
+      "APH",
+      "MCHP",
+      "DVA",
+      "EBAY",
+      "GLW",
+      "HPQ",
+      "BIIB",
+      "SYF",
+      "MCK",
+      "DTE",
+      "MAS",
+      "ORCL",
+      "L"
+     ]
+    },
     "V ROIC 상위 10, 1분기마다 교체": {
      "n": 0,
      "ret": -0.12321305849878858,
@@ -22920,6 +26767,84 @@
       "WFC",
       "T",
       "LIN"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.10248944893753738,
+     "picks": [
+      "EBAY",
+      "DVA",
+      "DGX",
+      "LHX",
+      "NOC",
+      "DLTR",
+      "UNP",
+      "NSC",
+      "SHW",
+      "AON",
+      "CDW",
+      "AMGN",
+      "NXPI",
+      "BIIB",
+      "GWW",
+      "HUM",
+      "STLD",
+      "CTSH",
+      "CMI",
+      "JBL"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": -0.1253743117596203,
+     "picks": [
+      "STLD",
+      "DGX",
+      "LMT",
+      "OMC",
+      "CMI",
+      "CL",
+      "DVA",
+      "CAH",
+      "LYB",
+      "AMGN",
+      "BIIB",
+      "AMAT",
+      "CTSH",
+      "CSCO",
+      "EBAY",
+      "UNH",
+      "GWW",
+      "SWKS",
+      "TER",
+      "GILD"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.12084297191392386,
+     "picks": [
+      "BRO",
+      "MCHP",
+      "WRB",
+      "EXC",
+      "DD",
+      "DTE",
+      "HPQ",
+      "EBAY",
+      "MCK",
+      "DVA",
+      "CHTR",
+      "ORCL",
+      "STX",
+      "CI",
+      "L",
+      "ECHO",
+      "LOW",
+      "GEN",
+      "ORLY",
+      "IP"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -23388,6 +27313,84 @@
       "WFC",
       "PM",
       "INTC"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.008569755996802094,
+     "picks": [
+      "AMZN",
+      "DXCM",
+      "EBAY",
+      "DVA",
+      "DGX",
+      "LHX",
+      "NOC",
+      "DLTR",
+      "UNP",
+      "NSC",
+      "AON",
+      "CDW",
+      "AMGN",
+      "NXPI",
+      "BIIB",
+      "GWW",
+      "HUM",
+      "STLD",
+      "CTSH",
+      "CMI"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.015823169278265742,
+     "picks": [
+      "STLD",
+      "DGX",
+      "OMC",
+      "LMT",
+      "DVA",
+      "CMI",
+      "LYB",
+      "CAH",
+      "AMAT",
+      "CL",
+      "CTSH",
+      "AMZN",
+      "BIIB",
+      "CSCO",
+      "SWKS",
+      "EBAY",
+      "AMGN",
+      "TER",
+      "GWW",
+      "KEYS"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.06933919441088585,
+     "picks": [
+      "BRO",
+      "AMZN",
+      "FTNT",
+      "DXCM",
+      "WRB",
+      "EXC",
+      "DD",
+      "T",
+      "DTE",
+      "HPQ",
+      "EBAY",
+      "DVA",
+      "CHTR",
+      "ORCL",
+      "STX",
+      "CI",
+      "L",
+      "ECHO",
+      "LOW",
+      "ORLY"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -23859,6 +27862,84 @@
       "NKE"
      ]
     },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.039039661836330515,
+     "picks": [
+      "AMZN",
+      "DXCM",
+      "TSLA",
+      "EBAY",
+      "DVA",
+      "DGX",
+      "LHX",
+      "TPR",
+      "NOC",
+      "DLTR",
+      "UNP",
+      "NSC",
+      "AON",
+      "CDW",
+      "AMGN",
+      "NXPI",
+      "JKHY",
+      "BIIB",
+      "GWW",
+      "HUM"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.10591976838564306,
+     "picks": [
+      "TPR",
+      "STLD",
+      "DGX",
+      "LMT",
+      "OMC",
+      "DVA",
+      "LYB",
+      "CSCO",
+      "CL",
+      "AMAT",
+      "CMI",
+      "CTSH",
+      "AMZN",
+      "EBAY",
+      "SWKS",
+      "ADBE",
+      "AMGN",
+      "TER",
+      "BIIB",
+      "JKHY"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.049699938216242724,
+     "picks": [
+      "BRO",
+      "AMZN",
+      "GE",
+      "FTNT",
+      "DXCM",
+      "NDAQ",
+      "PANW",
+      "TSLA",
+      "WRB",
+      "EXC",
+      "DD",
+      "T",
+      "HPQ",
+      "EBAY",
+      "DVA",
+      "CHTR",
+      "STX",
+      "ORCL",
+      "CI",
+      "L"
+     ]
+    },
     "V ROIC 상위 10, 1분기마다 교체": {
      "n": 0,
      "ret": 0.13799539615027154,
@@ -24328,6 +28409,84 @@
       "DIS",
       "SCHW",
       "PM"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.0885563575782039,
+     "picks": [
+      "AMZN",
+      "DXCM",
+      "TSLA",
+      "CPRT",
+      "EBAY",
+      "DVA",
+      "DGX",
+      "LHX",
+      "JBL",
+      "AMAT",
+      "TPR",
+      "NOC",
+      "DLTR",
+      "UNP",
+      "NSC",
+      "AON",
+      "CDW",
+      "AMGN",
+      "NXPI",
+      "JKHY"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.12492860626121724,
+     "picks": [
+      "TPR",
+      "AMAT",
+      "STLD",
+      "DGX",
+      "CPRT",
+      "LMT",
+      "DVA",
+      "TSLA",
+      "OMC",
+      "CTSH",
+      "LYB",
+      "CL",
+      "CSCO",
+      "AMZN",
+      "EBAY",
+      "AVGO",
+      "CMI",
+      "JKHY",
+      "AMGN",
+      "TER"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.1350444248389962,
+     "picks": [
+      "BRO",
+      "AMZN",
+      "GE",
+      "FTNT",
+      "TECH",
+      "DXCM",
+      "NDAQ",
+      "PANW",
+      "TSLA",
+      "CPRT",
+      "WRB",
+      "EXC",
+      "DD",
+      "T",
+      "HPQ",
+      "EBAY",
+      "DVA",
+      "FICO",
+      "AZO",
+      "CHTR"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -24806,6 +28965,84 @@
       "BMY",
       "T",
       "WFC"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.03718710975849334,
+     "picks": [
+      "CPRT",
+      "MPC",
+      "MGM",
+      "STLD",
+      "WSM",
+      "BBY",
+      "EBAY",
+      "TER",
+      "MOS",
+      "CPAY",
+      "AMGN",
+      "CF",
+      "JBL",
+      "NSC",
+      "CHRW",
+      "UNP",
+      "LMT",
+      "AMAT",
+      "TPR",
+      "NXPI"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.0058904235044823575,
+     "picks": [
+      "MPC",
+      "WSM",
+      "CF",
+      "STLD",
+      "VLO",
+      "BBY",
+      "CHRW",
+      "MOS",
+      "TPR",
+      "LMT",
+      "AMGN",
+      "OMC",
+      "AMAT",
+      "CPRT",
+      "EBAY",
+      "ADSK",
+      "NXPI",
+      "TER",
+      "JKHY",
+      "MMM"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.07807128704705621,
+     "picks": [
+      "GRMN",
+      "DLR",
+      "TECH",
+      "PANW",
+      "MNST",
+      "CPRT",
+      "GE",
+      "T",
+      "MPC",
+      "MGM",
+      "SYF",
+      "CHTR",
+      "HPQ",
+      "WTW",
+      "DVA",
+      "VST",
+      "UHS",
+      "COF",
+      "APA",
+      "STLD"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -25289,6 +29526,84 @@
       "MS",
       "LOW",
       "HON"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.013174427486973898,
+     "picks": [
+      "CPRT",
+      "MPC",
+      "MGM",
+      "STLD",
+      "WSM",
+      "BBY",
+      "EBAY",
+      "TER",
+      "MOS",
+      "CPAY",
+      "AMGN",
+      "CF",
+      "JBL",
+      "NSC",
+      "CHRW",
+      "UNP",
+      "LMT",
+      "AMAT",
+      "TPR",
+      "FLEX"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": -0.012240297916790242,
+     "picks": [
+      "MPC",
+      "WSM",
+      "CF",
+      "STLD",
+      "VLO",
+      "BBY",
+      "CHRW",
+      "MOS",
+      "NTAP",
+      "TPR",
+      "LMT",
+      "AMGN",
+      "OMC",
+      "AMAT",
+      "EBAY",
+      "CPRT",
+      "ADSK",
+      "NXPI",
+      "TER",
+      "JKHY"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.02839246992675141,
+     "picks": [
+      "GRMN",
+      "DLR",
+      "TECH",
+      "PANW",
+      "MNST",
+      "CPRT",
+      "GE",
+      "MPC",
+      "MGM",
+      "SYF",
+      "CHTR",
+      "HPQ",
+      "WTW",
+      "DVA",
+      "VST",
+      "UHS",
+      "COF",
+      "APA",
+      "STLD",
+      "HCA"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -25779,6 +30094,84 @@
       "MS"
      ]
     },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.1202411540992959,
+     "picks": [
+      "MPC",
+      "MGM",
+      "TPR",
+      "STLD",
+      "WSM",
+      "BBY",
+      "EBAY",
+      "TER",
+      "MOS",
+      "CPAY",
+      "AMGN",
+      "CF",
+      "JBL",
+      "NSC",
+      "CHRW",
+      "UNP",
+      "LMT",
+      "AMAT",
+      "FLEX",
+      "NXPI"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.10413016010276702,
+     "picks": [
+      "MPC",
+      "CF",
+      "STLD",
+      "WSM",
+      "BBY",
+      "TPR",
+      "VLO",
+      "CHRW",
+      "MOS",
+      "NTAP",
+      "OMC",
+      "LMT",
+      "AMGN",
+      "AMAT",
+      "CSCO",
+      "EBAY",
+      "ADSK",
+      "NXPI",
+      "MMM",
+      "TER"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.1572581318951416,
+     "picks": [
+      "GRMN",
+      "DLR",
+      "MNST",
+      "SRE",
+      "GE",
+      "LH",
+      "MPC",
+      "MGM",
+      "SYF",
+      "CHTR",
+      "HPQ",
+      "WTW",
+      "DVA",
+      "VST",
+      "UHS",
+      "COF",
+      "APA",
+      "TPR",
+      "STLD",
+      "HCA"
+     ]
+    },
     "V ROIC 상위 10, 1분기마다 교체": {
      "n": 0,
      "ret": 0.0902293770564963,
@@ -26265,6 +30658,84 @@
       "AMGN",
       "IBM",
       "COP"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.1083313054082169,
+     "picks": [
+      "MPC",
+      "MGM",
+      "DHR",
+      "TPR",
+      "STLD",
+      "WSM",
+      "BBY",
+      "EBAY",
+      "TER",
+      "MOS",
+      "CPAY",
+      "JBL",
+      "AMGN",
+      "CF",
+      "NSC",
+      "CHRW",
+      "UNP",
+      "LMT",
+      "FLEX",
+      "NXPI"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.1285594945085088,
+     "picks": [
+      "MPC",
+      "CF",
+      "STLD",
+      "WSM",
+      "BBY",
+      "COR",
+      "VLO",
+      "TPR",
+      "CHRW",
+      "MOS",
+      "NTAP",
+      "OMC",
+      "AMAT",
+      "LMT",
+      "JBL",
+      "AMGN",
+      "CSCO",
+      "DE",
+      "AAPL",
+      "EBAY"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.14255249585582833,
+     "picks": [
+      "GRMN",
+      "DLR",
+      "MNST",
+      "SRE",
+      "TSN",
+      "GE",
+      "LH",
+      "MPC",
+      "MGM",
+      "SYF",
+      "CHTR",
+      "WTW",
+      "DVA",
+      "VST",
+      "UHS",
+      "COF",
+      "DHR",
+      "APA",
+      "TPR",
+      "STLD"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -26755,6 +31226,84 @@
       "NOW",
       "MS",
       "COP"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.014245033759880241,
+     "picks": [
+      "FLEX",
+      "MPC",
+      "MGM",
+      "VST",
+      "VLO",
+      "TPR",
+      "STLD",
+      "VRSK",
+      "EXPE",
+      "JBL",
+      "CHRW",
+      "CF",
+      "LMT",
+      "FISV",
+      "EBAY",
+      "PYPL",
+      "DE",
+      "NTAP",
+      "AMAT",
+      "PKG"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": -0.03150097279971452,
+     "picks": [
+      "MPC",
+      "VLO",
+      "COR",
+      "TPR",
+      "OMC",
+      "STLD",
+      "EXPE",
+      "MGM",
+      "CF",
+      "LMT",
+      "AMAT",
+      "NTAP",
+      "AAPL",
+      "CSCO",
+      "JBL",
+      "BBY",
+      "DE",
+      "UNH",
+      "HUM",
+      "PYPL"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.008822535025287901,
+     "picks": [
+      "MCD",
+      "COO",
+      "TPL",
+      "ODFL",
+      "FLEX",
+      "TSN",
+      "MPC",
+      "LH",
+      "MGM",
+      "SYF",
+      "STT",
+      "VST",
+      "VLO",
+      "TPR",
+      "DHR",
+      "DD",
+      "STLD",
+      "BKNG",
+      "EXPD",
+      "MRNA"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -27253,6 +31802,84 @@
       "MS",
       "PFE",
       "IBM"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.09572378855783623,
+     "picks": [
+      "CMG",
+      "NVDA",
+      "APH",
+      "MPC",
+      "MGM",
+      "VST",
+      "VLO",
+      "TPR",
+      "STLD",
+      "VRSK",
+      "EXPE",
+      "JBL",
+      "CHRW",
+      "CF",
+      "LMT",
+      "FISV",
+      "EBAY",
+      "PYPL",
+      "DE",
+      "AMAT"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.046573613206548736,
+     "picks": [
+      "CMG",
+      "MPC",
+      "NVDA",
+      "VLO",
+      "COR",
+      "TPR",
+      "OMC",
+      "EXPE",
+      "NTAP",
+      "STLD",
+      "MGM",
+      "CF",
+      "LMT",
+      "JBL",
+      "CSCO",
+      "DE",
+      "AMAT",
+      "BBY",
+      "APH",
+      "AAPL"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.09825261287622719,
+     "picks": [
+      "MCD",
+      "CMG",
+      "NVDA",
+      "COO",
+      "TPL",
+      "ODFL",
+      "APH",
+      "FLEX",
+      "TSN",
+      "MPC",
+      "GE",
+      "MMM",
+      "LH",
+      "MGM",
+      "SYF",
+      "STT",
+      "VST",
+      "VLO",
+      "TPR",
+      "DHR"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -27754,6 +32381,84 @@
       "AMGN",
       "CMCSA",
       "MS"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.03543113074320507,
+     "picks": [
+      "CMG",
+      "NVDA",
+      "AVGO",
+      "CTAS",
+      "APH",
+      "MPC",
+      "MGM",
+      "VST",
+      "VLO",
+      "STLD",
+      "VRSK",
+      "EXPE",
+      "JBL",
+      "CHRW",
+      "CF",
+      "LMT",
+      "FISV",
+      "EBAY",
+      "PYPL",
+      "DE"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.022243672169460993,
+     "picks": [
+      "CMG",
+      "MPC",
+      "NVDA",
+      "VLO",
+      "AVGO",
+      "COR",
+      "CTAS",
+      "NTAP",
+      "STLD",
+      "MGM",
+      "OMC",
+      "EXPE",
+      "TPR",
+      "CF",
+      "LMT",
+      "AMAT",
+      "JBL",
+      "DE",
+      "APH",
+      "ABNB"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.06212579677151106,
+     "picks": [
+      "MCD",
+      "CMG",
+      "NVDA",
+      "AVGO",
+      "DECK",
+      "CTAS",
+      "COO",
+      "TPL",
+      "WSM",
+      "ODFL",
+      "APH",
+      "WRB",
+      "FLEX",
+      "TSN",
+      "MPC",
+      "GE",
+      "MMM",
+      "J",
+      "MGM",
+      "SYF"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -28263,6 +32968,84 @@
       "GE",
       "BKNG",
       "PLTR"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.016806490522188952,
+     "picks": [
+      "CMG",
+      "NVDA",
+      "SMCI",
+      "TSCO",
+      "CTAS",
+      "ANET",
+      "APH",
+      "MPC",
+      "MGM",
+      "VST",
+      "VLO",
+      "STLD",
+      "JBL",
+      "VRSK",
+      "EXPE",
+      "CHRW",
+      "DE",
+      "CF",
+      "LMT",
+      "FISV"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": -0.020440533100524717,
+     "picks": [
+      "CMG",
+      "TSCO",
+      "MPC",
+      "NVDA",
+      "SMCI",
+      "VLO",
+      "CTAS",
+      "JBL",
+      "STLD",
+      "OMC",
+      "ANET",
+      "MGM",
+      "NTAP",
+      "COR",
+      "CF",
+      "EXPE",
+      "TPR",
+      "LMT",
+      "HUM",
+      "ABNB"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.009764057347192821,
+     "picks": [
+      "MCD",
+      "CMG",
+      "LRCX",
+      "NVDA",
+      "SMCI",
+      "DECK",
+      "TSCO",
+      "CTAS",
+      "ANET",
+      "TPL",
+      "WSM",
+      "ODFL",
+      "APH",
+      "ETR",
+      "PANW",
+      "WRB",
+      "FLEX",
+      "MPC",
+      "GE",
+      "MMM"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -28783,6 +33566,84 @@
       "VZ"
      ]
     },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.13383563914022414,
+     "picks": [
+      "CTAS",
+      "CVNA",
+      "MPC",
+      "MMM",
+      "MGM",
+      "JBL",
+      "EXPE",
+      "GL",
+      "CF",
+      "DVA",
+      "PYPL",
+      "VST",
+      "EBAY",
+      "DE",
+      "FISV",
+      "CRH",
+      "LMT",
+      "MNST",
+      "APP",
+      "GIS"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.11135363855488696,
+     "picks": [
+      "MPC",
+      "NTAP",
+      "JBL",
+      "EXPE",
+      "CTAS",
+      "DVA",
+      "ABNB",
+      "COR",
+      "CF",
+      "OMC",
+      "MGM",
+      "TPR",
+      "PYPL",
+      "BBY",
+      "ADBE",
+      "LMT",
+      "AMAT",
+      "GL",
+      "LDOS",
+      "AAPL"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.1587483795639325,
+     "picks": [
+      "LRCX",
+      "DECK",
+      "CTAS",
+      "PANW",
+      "CVNA",
+      "WDC",
+      "GE",
+      "GM",
+      "J",
+      "MPC",
+      "MMM",
+      "APTV",
+      "AIG",
+      "MGM",
+      "FOX",
+      "FOXA",
+      "TWLO",
+      "ADM",
+      "VLO",
+      "FIS"
+     ]
+    },
     "V ROIC 상위 10, 1분기마다 교체": {
      "n": 0,
      "ret": 0.13177396660421556,
@@ -29293,6 +34154,84 @@
       "MRK",
       "BKNG",
       "ISRG"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.08467491832374349,
+     "picks": [
+      "CTAS",
+      "FAST",
+      "CVNA",
+      "MPC",
+      "MGM",
+      "JBL",
+      "EXPE",
+      "GL",
+      "CF",
+      "DVA",
+      "PYPL",
+      "VST",
+      "EBAY",
+      "DE",
+      "FISV",
+      "CRH",
+      "LMT",
+      "MNST",
+      "APP",
+      "GIS"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.05522734368128264,
+     "picks": [
+      "MPC",
+      "EXPE",
+      "CTAS",
+      "DVA",
+      "ABNB",
+      "NTAP",
+      "COR",
+      "FAST",
+      "JBL",
+      "OMC",
+      "CF",
+      "MGM",
+      "BBY",
+      "LMT",
+      "TPR",
+      "PYPL",
+      "ADBE",
+      "AAPL",
+      "ROST",
+      "GL"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.15116280192332127,
+     "picks": [
+      "ORLY",
+      "LRCX",
+      "CTAS",
+      "IBKR",
+      "FAST",
+      "PANW",
+      "CVNA",
+      "FTV",
+      "WDC",
+      "J",
+      "GM",
+      "MPC",
+      "APTV",
+      "AIG",
+      "MGM",
+      "FOX",
+      "FOXA",
+      "TWLO",
+      "ADM",
+      "VLO"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -29807,6 +34746,84 @@
       "APP",
       "CAT",
       "MRK"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.008520411298589669,
+     "picks": [
+      "FAST",
+      "CVNA",
+      "WDC",
+      "MPC",
+      "MGM",
+      "JBL",
+      "EXPE",
+      "GL",
+      "CF",
+      "DVA",
+      "PYPL",
+      "VST",
+      "EBAY",
+      "DE",
+      "FISV",
+      "CRH",
+      "LMT",
+      "TPR",
+      "MNST",
+      "APP"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": -0.012051117978847057,
+     "picks": [
+      "MPC",
+      "EXPE",
+      "ABNB",
+      "DVA",
+      "JBL",
+      "COR",
+      "NTAP",
+      "CF",
+      "OMC",
+      "ADBE",
+      "MGM",
+      "FAST",
+      "PYPL",
+      "BBY",
+      "LMT",
+      "GL",
+      "CL",
+      "UNH",
+      "AAPL",
+      "GIS"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.061102881225741784,
+     "picks": [
+      "ORLY",
+      "IBKR",
+      "FAST",
+      "CVNA",
+      "FTV",
+      "GM",
+      "WDC",
+      "MPC",
+      "APTV",
+      "AIG",
+      "MGM",
+      "TWLO",
+      "ADM",
+      "VLO",
+      "FIS",
+      "JBL",
+      "FLEX",
+      "EXPE",
+      "STT",
+      "LEN"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -30329,6 +35346,84 @@
       "MRK",
       "PM",
       "APP"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.09140708730467735,
+     "picks": [
+      "NFLX",
+      "FAST",
+      "CVNA",
+      "WDC",
+      "MPC",
+      "MGM",
+      "JBL",
+      "EXPE",
+      "HON",
+      "GL",
+      "CF",
+      "DVA",
+      "PYPL",
+      "VST",
+      "EBAY",
+      "FISV",
+      "CRH",
+      "LMT",
+      "TPR",
+      "MNST"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.027044878896526403,
+     "picks": [
+      "MPC",
+      "NFLX",
+      "JBL",
+      "DVA",
+      "EXPE",
+      "ABNB",
+      "NTAP",
+      "FAST",
+      "COR",
+      "CF",
+      "ADBE",
+      "OMC",
+      "BBY",
+      "PYPL",
+      "MGM",
+      "LMT",
+      "FISV",
+      "CL",
+      "GIS",
+      "UNH"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.052129167972050736,
+     "picks": [
+      "ORLY",
+      "NFLX",
+      "NOW",
+      "IBKR",
+      "DD",
+      "FAST",
+      "CVNA",
+      "FTV",
+      "GM",
+      "WDC",
+      "MPC",
+      "APTV",
+      "AIG",
+      "MGM",
+      "JBL",
+      "TWLO",
+      "ADM",
+      "VLO",
+      "FIS",
+      "FLEX"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -30858,6 +35953,84 @@
       "MS",
       "WFC",
       "PM"
+     ]
+    },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.041663319315644744,
+     "picks": [
+      "JBL",
+      "MPC",
+      "CF",
+      "GL",
+      "HON",
+      "PYPL",
+      "EBAY",
+      "FISV",
+      "UHS",
+      "ADBE",
+      "JBHT",
+      "TPR",
+      "DLTR",
+      "LDOS",
+      "EXPE",
+      "SPGI",
+      "J",
+      "ROST",
+      "GIS",
+      "ABNB"
+     ]
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.0591935444852806,
+     "picks": [
+      "EXPE",
+      "ADBE",
+      "MPC",
+      "LDOS",
+      "ABNB",
+      "BBY",
+      "CF",
+      "PYPL",
+      "DLTR",
+      "NTAP",
+      "COR",
+      "JBL",
+      "FISV",
+      "ROST",
+      "GIS",
+      "LMT",
+      "CMG",
+      "CL",
+      "CDW",
+      "AAPL"
+     ]
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.12567746414211428,
+     "picks": [
+      "DD",
+      "FTV",
+      "BDX",
+      "GM",
+      "LUV",
+      "DVA",
+      "CMCSA",
+      "JBL",
+      "MGM",
+      "BALL",
+      "MPC",
+      "CF",
+      "KR",
+      "AIG",
+      "HCA",
+      "FLEX",
+      "APTV",
+      "GL",
+      "HON",
+      "NVR"
      ]
     },
     "V ROIC 상위 10, 1분기마다 교체": {
@@ -34371,6 +39544,570 @@
       }
      }
     },
+    "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": 0.036065062964513096,
+     "picks": [
+      "CVNA",
+      "JBL",
+      "MPC",
+      "CF",
+      "GL",
+      "PYPL",
+      "EBAY",
+      "FISV",
+      "UHS",
+      "ADBE",
+      "JBHT",
+      "TPR",
+      "DLTR",
+      "LDOS",
+      "EXPE",
+      "SPGI",
+      "NTAP",
+      "ABNB",
+      "PPG",
+      "TEL"
+     ],
+     "detail": {
+      "CVNA": {
+       "roic": 0.2463511273209549,
+       "roic5min": null,
+       "de": 1.4292356873002035,
+       "fcfy": 0.06022255082476509,
+       "revcagr3": 0.1431413679257303,
+       "opm_chg3": null
+      },
+      "JBL": {
+       "roic": 0.378815415821501,
+       "roic5min": 0.24178996228604585,
+       "de": 1.9068076668869796,
+       "fcfy": 0.027415375764169716,
+       "revcagr3": -0.03802902514729234,
+       "opm_chg3": -0.0019476474717002243
+      },
+      "MPC": {
+       "roic": 0.3866294787792928,
+       "roic5min": 0.14029074089369786,
+       "de": 0.19053944784567403,
+       "fcfy": 0.06093179287408951,
+       "revcagr3": -0.09232974945771899,
+       "opm_chg3": -0.05850440051697546
+      },
+      "CF": {
+       "roic": 0.23396858099407675,
+       "roic5min": 0.1798591732950841,
+       "de": 0.6645307978503514,
+       "fcfy": 0.10262092038792997,
+       "revcagr3": -0.1412477014500929,
+       "opm_chg3": -0.15780277294670286
+      },
+      "GL": {
+       "roic": 0.13249837850623167,
+       "roic5min": 0.06648854441158035,
+       "de": 0.27274875769489365,
+       "fcfy": 0.08503621277857237,
+       "revcagr3": 0.04752508399217992,
+       "opm_chg3": 0.02106704232813228
+      },
+      "PYPL": {
+       "roic": 0.2158849238532937,
+       "roic5min": 0.13228147501636484,
+       "de": 0.49303909952606634,
+       "fcfy": 0.13311565177567966,
+       "revcagr3": 0.06426945232818149,
+       "opm_chg3": 0.043398915494068574
+      },
+      "EBAY": {
+       "roic": 0.17182443404336614,
+       "roic5min": 0.1263921859545005,
+       "de": 1.6730227518959913,
+       "fcfy": 0.027419262318591178,
+       "revcagr3": 0.042572293921697035,
+       "opm_chg3": -0.03478319054123036
+      },
+      "FISV": {
+       "roic": 0.16284793083900226,
+       "roic5min": 0.054203376615587606,
+       "de": 0.12523263027295287,
+       "fcfy": 0.15964528470327954,
+       "revcagr3": 0.06113528837230442,
+       "opm_chg3": 0.06366595013702053
+      },
+      "UHS": {
+       "roic": 0.13248103577413517,
+       "roic5min": 0.07461204128388563,
+       "de": 0.6532005038076955,
+       "fcfy": 0.08860280156022088,
+       "revcagr3": 0.09025656499826118,
+       "opm_chg3": 0.03993498757128813
+      },
+      "ADBE": {
+       "roic": 0.5545670053217223,
+       "roic5min": 0.3040315733616344,
+       "de": 0.5342854684676933,
+       "fcfy": 0.11253828431763,
+       "revcagr3": 0.10522339932516123,
+       "opm_chg3": 0.01991620500331709
+      },
+      "JBHT": {
+       "roic": 0.15101190122375402,
+       "roic5min": 0.13278832578193658,
+       "de": 0.27424311061307094,
+       "fcfy": 0.0335145525464777,
+       "revcagr3": 0.0,
+       "opm_chg3": -0.2343952245045624
+      },
+      "TPR": {
+       "roic": 0.15350938802266237,
+       "roic5min": 0.15350938802266237,
+       "de": 2.7720913965959433,
+       "fcfy": 0.033586585123548465,
+       "revcagr3": 0.016008836697691153,
+       "opm_chg3": -0.11670423877243526
+      },
+      "DLTR": {
+       "roic": 0.23879991954359275,
+       "roic5min": -0.06928459893579988,
+       "de": 0.6476071266877946,
+       "fcfy": 0.07483973908758866,
+       "revcagr3": -0.11851835970079172,
+       "opm_chg3": 0.0062598166568012675
+      },
+      "LDOS": {
+       "roic": 0.32408286325617586,
+       "roic5min": 0.10313012402774858,
+       "de": 0.2711554109031733,
+       "fcfy": 0.12169339693325941,
+       "revcagr3": 0.061885287231115305,
+       "opm_chg3": 0.04712972044592914
+      },
+      "EXPE": {
+       "roic": 0.7274064960629921,
+       "roic5min": 0.02297373358348968,
+       "de": 4.798286604361371,
+       "fcfy": 0.09211655426005122,
+       "revcagr3": 0.08087962506974211,
+       "opm_chg3": 0.033996480456610384
+      },
+      "SPGI": {
+       "roic": 0.1204996468095126,
+       "roic5min": null,
+       "de": 0.4204709737526906,
+       "fcfy": 0.04492755191866209,
+       "revcagr3": 0.11107613003386319,
+       "opm_chg3": -0.019773896836783933
+      },
+      "NTAP": {
+       "roic": 0.7479977375565611,
+       "roic5min": null,
+       "de": 1.840858623242043,
+       "fcfy": 0.06008340522573384,
+       "revcagr3": 0.028668334111952687,
+       "opm_chg3": 0.08172027732350362
+      },
+      "ABNB": {
+       "roic": 0.5522835943940643,
+       "roic5min": 0.36439380127620785,
+       "de": 0.24393218685205512,
+       "fcfy": 0.05183322960971574,
+       "revcagr3": 0.13378255972989694,
+       "opm_chg3": -0.006723193119599791
+      },
+      "PPG": {
+       "roic": 0.16162523900573614,
+       "roic5min": 0.13127024167955081,
+       "de": 0.9189019015237375,
+       "fcfy": 0.042221881369341824,
+       "revcagr3": -0.03474971528826443,
+       "opm_chg3": 0.052822994338488125
+      },
+      "TEL": {
+       "roic": 0.20573317112733172,
+       "roic5min": 0.1526467628312647,
+       "de": 0.4173187271778821,
+       "fcfy": 0.05313414289722381,
+       "revcagr3": 0.019694347779123156,
+       "opm_chg3": 0.01673845399862517
+      }
+     }
+    },
+    "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+     "n": 20,
+     "ret": 0.08580932496278339,
+     "picks": [
+      "ADBE",
+      "EXPE",
+      "LDOS",
+      "NTAP",
+      "MPC",
+      "CF",
+      "BBY",
+      "PYPL",
+      "ABNB",
+      "CVNA",
+      "COR",
+      "DLTR",
+      "FISV",
+      "LMT",
+      "JBL",
+      "VRSK",
+      "CMG",
+      "TEL",
+      "CL",
+      "CTSH"
+     ],
+     "detail": {
+      "ADBE": {
+       "roic": 0.5545670053217223,
+       "roic5min": 0.3040315733616344,
+       "de": 0.5342854684676933,
+       "fcfy": 0.11253828431763,
+       "revcagr3": 0.10522339932516123,
+       "opm_chg3": 0.01991620500331709
+      },
+      "EXPE": {
+       "roic": 0.7274064960629921,
+       "roic5min": 0.02297373358348968,
+       "de": 4.798286604361371,
+       "fcfy": 0.09211655426005122,
+       "revcagr3": 0.08087962506974211,
+       "opm_chg3": 0.033996480456610384
+      },
+      "LDOS": {
+       "roic": 0.32408286325617586,
+       "roic5min": 0.10313012402774858,
+       "de": 0.2711554109031733,
+       "fcfy": 0.12169339693325941,
+       "revcagr3": 0.061885287231115305,
+       "opm_chg3": 0.04712972044592914
+      },
+      "NTAP": {
+       "roic": 0.7479977375565611,
+       "roic5min": null,
+       "de": 1.840858623242043,
+       "fcfy": 0.06008340522573384,
+       "revcagr3": 0.028668334111952687,
+       "opm_chg3": 0.08172027732350362
+      },
+      "MPC": {
+       "roic": 0.3866294787792928,
+       "roic5min": 0.14029074089369786,
+       "de": 0.19053944784567403,
+       "fcfy": 0.06093179287408951,
+       "revcagr3": -0.09232974945771899,
+       "opm_chg3": -0.05850440051697546
+      },
+      "CF": {
+       "roic": 0.23396858099407675,
+       "roic5min": 0.1798591732950841,
+       "de": 0.6645307978503514,
+       "fcfy": 0.10262092038792997,
+       "revcagr3": -0.1412477014500929,
+       "opm_chg3": -0.15780277294670286
+      },
+      "BBY": {
+       "roic": 0.4610546218487395,
+       "roic5min": 0.4181963087248322,
+       "de": 0.3893387314439946,
+       "fcfy": 0.07816506009110016,
+       "revcagr3": -0.0343345487205291,
+       "opm_chg3": -0.005454030104097729
+      },
+      "PYPL": {
+       "roic": 0.2158849238532937,
+       "roic5min": 0.13228147501636484,
+       "de": 0.49303909952606634,
+       "fcfy": 0.13311565177567966,
+       "revcagr3": 0.06426945232818149,
+       "opm_chg3": 0.043398915494068574
+      },
+      "ABNB": {
+       "roic": 0.5522835943940643,
+       "roic5min": 0.36439380127620785,
+       "de": 0.24393218685205512,
+       "fcfy": 0.05183322960971574,
+       "revcagr3": 0.13378255972989694,
+       "opm_chg3": -0.006723193119599791
+      },
+      "CVNA": {
+       "roic": 0.2463511273209549,
+       "roic5min": null,
+       "de": 1.4292356873002035,
+       "fcfy": 0.06022255082476509,
+       "revcagr3": 0.1431413679257303,
+       "opm_chg3": null
+      },
+      "COR": {
+       "roic": 0.43148640853882286,
+       "roic5min": 0.42654991266327474,
+       "de": 5.080024190676642,
+       "fcfy": 0.05805652849418203,
+       "revcagr3": 0.1043399050694318,
+       "opm_chg3": -0.0017379954268774561
+      },
+      "DLTR": {
+       "roic": 0.23879991954359275,
+       "roic5min": -0.06928459893579988,
+       "de": 0.6476071266877946,
+       "fcfy": 0.07483973908758866,
+       "revcagr3": -0.11851835970079172,
+       "opm_chg3": 0.0062598166568012675
+      },
+      "FISV": {
+       "roic": 0.16284793083900226,
+       "roic5min": 0.054203376615587606,
+       "de": 0.12523263027295287,
+       "fcfy": 0.15964528470327954,
+       "revcagr3": 0.06113528837230442,
+       "opm_chg3": 0.06366595013702053
+      },
+      "LMT": {
+       "roic": 0.251337037037037,
+       "roic5min": 0.22969610281923714,
+       "de": 3.228686207409612,
+       "fcfy": 0.06401370126645116,
+       "revcagr3": 0.043838941337237536,
+       "opm_chg3": -0.023501447919112572
+      },
+      "JBL": {
+       "roic": 0.378815415821501,
+       "roic5min": 0.24178996228604585,
+       "de": 1.9068076668869796,
+       "fcfy": 0.027415375764169716,
+       "revcagr3": -0.03802902514729234,
+       "opm_chg3": -0.0019476474717002243
+      },
+      "VRSK": {
+       "roic": 0.3655548669214613,
+       "roic5min": 0.13488659829001484,
+       "de": 15.44822006472492,
+       "fcfy": 0.047393421340070026,
+       "revcagr3": 0.07160288137517012,
+       "opm_chg3": -0.1259081438292879
+      },
+      "CMG": {
+       "roic": 0.6166299148972889,
+       "roic5min": 0.42908567476383264,
+       "de": 0.0,
+       "fcfy": 0.0317113578793849,
+       "revcagr3": 0.11364082990765789,
+       "opm_chg3": 0.02793380124702824
+      },
+      "TEL": {
+       "roic": 0.20573317112733172,
+       "roic5min": 0.1526467628312647,
+       "de": 0.4173187271778821,
+       "fcfy": 0.05313414289722381,
+       "revcagr3": 0.019694347779123156,
+       "opm_chg3": 0.01673845399862517
+      },
+      "CL": {
+       "roic": 0.39541862225586677,
+       "roic5min": 0.382185618729097,
+       "de": 145.16666666666666,
+       "fcfy": 0.04709416860076677,
+       "revcagr3": 0.042934601917500315,
+       "opm_chg3": 0.0011845220637141385
+      },
+      "CTSH": {
+       "roic": 0.19311237738026543,
+       "roic5min": 0.17673706196333255,
+       "de": 0.04995004995004995,
+       "fcfy": 0.1370190686542737,
+       "revcagr3": 0.028031282502597676,
+       "opm_chg3": 0.007786040625446605
+      }
+     }
+    },
+    "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+     "n": 20,
+     "ret": -0.05466263274842285,
+     "picks": [
+      "BKNG",
+      "KLAC",
+      "CVNA",
+      "BDX",
+      "FDX",
+      "GM",
+      "LUV",
+      "DVA",
+      "CMCSA",
+      "JBL",
+      "MGM",
+      "BALL",
+      "MPC",
+      "CF",
+      "AIG",
+      "KR",
+      "HCA",
+      "APTV",
+      "GL",
+      "NVR"
+     ],
+     "detail": {
+      "BKNG": {
+       "roic": null,
+       "roic5min": null,
+       "de": null,
+       "fcfy": 1.5619908909866695,
+       "revcagr3": 0.1634869878187224,
+       "opm_chg3": 0.029322560675816123
+      },
+      "KLAC": {
+       "roic": 0.01608428391247525,
+       "roic5min": 0.01608428391247525,
+       "de": 1.2539831512430706,
+       "fcfy": 0.09284509092220707,
+       "revcagr3": 0.09685534331651668,
+       "opm_chg3": -0.004548993495473677
+      },
+      "CVNA": {
+       "roic": 0.2463511273209549,
+       "roic5min": null,
+       "de": 1.4292356873002035,
+       "fcfy": 0.06022255082476509,
+       "revcagr3": 0.1431413679257303,
+       "opm_chg3": null
+      },
+      "BDX": {
+       "roic": 0.04808614585791834,
+       "roic5min": 0.04263229203947032,
+       "de": 0.6940133910988578,
+       "fcfy": 0.0890287217296104,
+       "revcagr3": 0.04992975699544888,
+       "opm_chg3": -0.00284661681720505
+      },
+      "FDX": {
+       "roic": 0.09704103976831249,
+       "roic5min": 0.09704103976831249,
+       "de": 0.7088053002778372,
+       "fcfy": null,
+       "revcagr3": -0.020322071995889424,
+       "opm_chg3": -0.007448887389569399
+      },
+      "GM": {
+       "roic": null,
+       "roic5min": null,
+       "de": null,
+       "fcfy": 0.23419028324655147,
+       "revcagr3": 0.05272694779360543,
+       "opm_chg3": -0.05432591701780139
+      },
+      "LUV": {
+       "roic": 0.034933360884388885,
+       "roic5min": null,
+       "de": 0.6175917804786367,
+       "fcfy": 0.013766731424876241,
+       "revcagr3": 0.056251281802036646,
+       "opm_chg3": -0.02745457263862281
+      },
+      "DVA": {
+       "roic": 0.22498260848722546,
+       "roic5min": 0.11791099186171945,
+       "de": null,
+       "fcfy": 0.0776310011224609,
+       "revcagr3": 0.055264367135682946,
+       "opm_chg3": 0.03445343960544374
+      },
+      "CMCSA": {
+       "roic": null,
+       "roic5min": null,
+       "de": null,
+       "fcfy": 0.24043459741365591,
+       "revcagr3": 0.006220134237919117,
+       "opm_chg3": 0.05147126811424729
+      },
+      "JBL": {
+       "roic": 0.378815415821501,
+       "roic5min": 0.24178996228604585,
+       "de": 1.9068076668869796,
+       "fcfy": 0.027415375764169716,
+       "revcagr3": -0.03802902514729234,
+       "opm_chg3": -0.0019476474717002243
+      },
+      "MGM": {
+       "roic": 0.11996339583790608,
+       "roic5min": 0.11996339583790608,
+       "de": 2.5639316075405043,
+       "fcfy": 0.1101685212958819,
+       "revcagr3": 0.10136235579297104,
+       "opm_chg3": -0.0525241077791527
+      },
+      "BALL": {
+       "roic": 0.08380583333333333,
+       "roic5min": 0.07876488095238095,
+       "de": 1.4371887105700056,
+       "fcfy": 0.04575900750585301,
+       "revcagr3": 0.0,
+       "opm_chg3": 0.021477975973789587
+      },
+      "MPC": {
+       "roic": 0.3866294787792928,
+       "roic5min": 0.14029074089369786,
+       "de": 0.19053944784567403,
+       "fcfy": 0.06093179287408951,
+       "revcagr3": -0.09232974945771899,
+       "opm_chg3": -0.05850440051697546
+      },
+      "CF": {
+       "roic": 0.23396858099407675,
+       "roic5min": 0.1798591732950841,
+       "de": 0.6645307978503514,
+       "fcfy": 0.10262092038792997,
+       "revcagr3": -0.1412477014500929,
+       "opm_chg3": -0.15780277294670286
+      },
+      "AIG": {
+       "roic": null,
+       "roic5min": null,
+       "de": 0.22341330610855878,
+       "fcfy": null,
+       "revcagr3": -0.2200707889508252,
+       "opm_chg3": null
+      },
+      "KR": {
+       "roic": 0.08084795321637427,
+       "roic5min": 0.08084795321637427,
+       "de": 2.6784207862324956,
+       "fcfy": null,
+       "revcagr3": -0.0013868956327633963,
+       "opm_chg3": -0.015028628734913311
+      },
+      "HCA": {
+       "roic": null,
+       "roic5min": null,
+       "de": null,
+       "fcfy": 0.08237600229842591,
+       "revcagr3": 0.07868780037013456,
+       "opm_chg3": null
+      },
+      "APTV": {
+       "roic": 0.02236991138650143,
+       "roic5min": null,
+       "de": 0.8312153796024764,
+       "fcfy": 0.10108035047281823,
+       "revcagr3": 0.6381608236210006,
+       "opm_chg3": -0.07399221018963995
+      },
+      "GL": {
+       "roic": 0.13249837850623167,
+       "roic5min": 0.06648854441158035,
+       "de": 0.27274875769489365,
+       "fcfy": 0.08503621277857237,
+       "revcagr3": 0.04752508399217992,
+       "opm_chg3": 0.02106704232813228
+      },
+      "NVR": {
+       "roic": null,
+       "roic5min": null,
+       "de": 0.15527434435682036,
+       "fcfy": 0.05245137162464247,
+       "revcagr3": -0.006453190419072108,
+       "opm_chg3": null
+      }
+     }
+    },
     "V ROIC 상위 10, 1분기마다 교체": {
      "n": 0,
      "ret": 0.010502841772166005,
@@ -37853,6 +43590,570 @@
       "fcfy": null,
       "revcagr3": 0.015185146415588768,
       "opm_chg3": -0.02587286326088606
+     }
+    }
+   },
+   "N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20": {
+    "n": 20,
+    "ret": -0.01796910754245859,
+    "picks": [
+     "CVNA",
+     "MNST",
+     "APH",
+     "JBL",
+     "MPC",
+     "CF",
+     "SPGI",
+     "GL",
+     "PYPL",
+     "EBAY",
+     "FISV",
+     "TPR",
+     "UHS",
+     "ADBE",
+     "JBHT",
+     "DLTR",
+     "LDOS",
+     "EXPE",
+     "NTAP",
+     "ABNB"
+    ],
+    "detail": {
+     "CVNA": {
+      "roic": 0.2463511273209549,
+      "roic5min": null,
+      "de": 1.4292356873002035,
+      "fcfy": 0.06338100765718786,
+      "revcagr3": 0.1431413679257303,
+      "opm_chg3": null
+     },
+     "MNST": {
+      "roic": 0.29224871719045825,
+      "roic5min": null,
+      "de": 0.04530483487737258,
+      "fcfy": 0.04798060229405499,
+      "revcagr3": 0.09536818669323455,
+      "opm_chg3": 0.04058464801441325
+     },
+     "APH": {
+      "roic": 0.7958994695370036,
+      "roic5min": 0.19231326973113616,
+      "de": 0.2641149324168164,
+      "fcfy": 0.040653428525071963,
+      "revcagr3": 0.2230660589034148,
+      "opm_chg3": 0.04926195760491306
+     },
+     "JBL": {
+      "roic": 0.378815415821501,
+      "roic5min": 0.24178996228604585,
+      "de": 1.9068076668869796,
+      "fcfy": 0.036840549014930404,
+      "revcagr3": -0.03802902514729234,
+      "opm_chg3": -0.0019476474717002243
+     },
+     "MPC": {
+      "roic": 0.3866294787792928,
+      "roic5min": 0.14029074089369786,
+      "de": 0.19053944784567403,
+      "fcfy": 0.039397174759835674,
+      "revcagr3": -0.09232974945771899,
+      "opm_chg3": -0.05850440051697546
+     },
+     "CF": {
+      "roic": 0.23396858099407675,
+      "roic5min": 0.1798591732950841,
+      "de": 0.6645307978503514,
+      "fcfy": 0.09643872703755967,
+      "revcagr3": -0.1412477014500929,
+      "opm_chg3": -0.15780277294670286
+     },
+     "SPGI": {
+      "roic": 0.1204996468095126,
+      "roic5min": null,
+      "de": 0.4204709737526906,
+      "fcfy": 0.04638424799321292,
+      "revcagr3": 0.11107613003386319,
+      "opm_chg3": -0.019773896836783933
+     },
+     "GL": {
+      "roic": 0.13249837850623167,
+      "roic5min": 0.06648854441158035,
+      "de": 0.27274875769489365,
+      "fcfy": 0.09172514600843555,
+      "revcagr3": 0.04752508399217992,
+      "opm_chg3": 0.02106704232813228
+     },
+     "PYPL": {
+      "roic": 0.2158849238532937,
+      "roic5min": 0.13228147501636484,
+      "de": 0.49303909952606634,
+      "fcfy": 0.10942193066569986,
+      "revcagr3": 0.06426945232818149,
+      "opm_chg3": 0.043398915494068574
+     },
+     "EBAY": {
+      "roic": 0.17182443404336614,
+      "roic5min": 0.1263921859545005,
+      "de": 1.6730227518959913,
+      "fcfy": 0.028892998358586806,
+      "revcagr3": 0.042572293921697035,
+      "opm_chg3": -0.03478319054123036
+     },
+     "FISV": {
+      "roic": 0.16284793083900226,
+      "roic5min": 0.054203376615587606,
+      "de": 0.12523263027295287,
+      "fcfy": 0.1733200761399532,
+      "revcagr3": 0.06113528837230442,
+      "opm_chg3": 0.06366595013702053
+     },
+     "TPR": {
+      "roic": 0.721415760351078,
+      "roic5min": 0.15350938802266237,
+      "de": 3.4373645426961423,
+      "fcfy": 0.07495427832719709,
+      "revcagr3": 0.06315113223633251,
+      "opm_chg3": 0.063162182825687
+     },
+     "UHS": {
+      "roic": 0.13248103577413517,
+      "roic5min": 0.07461204128388563,
+      "de": 0.6532005038076955,
+      "fcfy": 0.07560169399516346,
+      "revcagr3": 0.09025656499826118,
+      "opm_chg3": 0.03993498757128813
+     },
+     "ADBE": {
+      "roic": 0.5545670053217223,
+      "roic5min": 0.3040315733616344,
+      "de": 0.5342854684676933,
+      "fcfy": 0.09615987037113702,
+      "revcagr3": 0.10522339932516123,
+      "opm_chg3": 0.01991620500331709
+     },
+     "JBHT": {
+      "roic": 0.15101190122375402,
+      "roic5min": 0.13278832578193658,
+      "de": 0.27424311061307094,
+      "fcfy": 0.04329442787741584,
+      "revcagr3": 0.0,
+      "opm_chg3": -0.2343952245045624
+     },
+     "DLTR": {
+      "roic": 0.23879991954359275,
+      "roic5min": -0.06928459893579988,
+      "de": 0.6476071266877946,
+      "fcfy": 0.07938840975927654,
+      "revcagr3": -0.11851835970079172,
+      "opm_chg3": 0.0062598166568012675
+     },
+     "LDOS": {
+      "roic": 0.32408286325617586,
+      "roic5min": 0.10313012402774858,
+      "de": 0.2711554109031733,
+      "fcfy": 0.10285454356428578,
+      "revcagr3": 0.061885287231115305,
+      "opm_chg3": 0.04712972044592914
+     },
+     "EXPE": {
+      "roic": 0.7274064960629921,
+      "roic5min": 0.02297373358348968,
+      "de": 4.798286604361371,
+      "fcfy": 0.08950024933508724,
+      "revcagr3": 0.08087962506974211,
+      "opm_chg3": 0.033996480456610384
+     },
+     "NTAP": {
+      "roic": 0.7479977375565611,
+      "roic5min": null,
+      "de": 1.840858623242043,
+      "fcfy": 0.044261744962113915,
+      "revcagr3": 0.028668334111952687,
+      "opm_chg3": 0.08172027732350362
+     },
+     "ABNB": {
+      "roic": 0.5522835943940643,
+      "roic5min": 0.36439380127620785,
+      "de": 0.24393218685205512,
+      "fcfy": 0.04617077967830267,
+      "revcagr3": 0.13378255972989694,
+      "opm_chg3": -0.006723193119599791
+     }
+    }
+   },
+   "N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20": {
+    "n": 20,
+    "ret": -0.0047749199056588126,
+    "picks": [
+     "TPR",
+     "EXPE",
+     "ADBE",
+     "LDOS",
+     "APH",
+     "CF",
+     "BBY",
+     "CVNA",
+     "PYPL",
+     "COR",
+     "NTAP",
+     "DLTR",
+     "MNST",
+     "ABNB",
+     "MPC",
+     "JBL",
+     "FISV",
+     "INTU",
+     "LMT",
+     "CMG"
+    ],
+    "detail": {
+     "TPR": {
+      "roic": 0.721415760351078,
+      "roic5min": 0.15350938802266237,
+      "de": 3.4373645426961423,
+      "fcfy": 0.07495427832719709,
+      "revcagr3": 0.06315113223633251,
+      "opm_chg3": 0.063162182825687
+     },
+     "EXPE": {
+      "roic": 0.7274064960629921,
+      "roic5min": 0.02297373358348968,
+      "de": 4.798286604361371,
+      "fcfy": 0.08950024933508724,
+      "revcagr3": 0.08087962506974211,
+      "opm_chg3": 0.033996480456610384
+     },
+     "ADBE": {
+      "roic": 0.5545670053217223,
+      "roic5min": 0.3040315733616344,
+      "de": 0.5342854684676933,
+      "fcfy": 0.09615987037113702,
+      "revcagr3": 0.10522339932516123,
+      "opm_chg3": 0.01991620500331709
+     },
+     "LDOS": {
+      "roic": 0.32408286325617586,
+      "roic5min": 0.10313012402774858,
+      "de": 0.2711554109031733,
+      "fcfy": 0.10285454356428578,
+      "revcagr3": 0.061885287231115305,
+      "opm_chg3": 0.04712972044592914
+     },
+     "APH": {
+      "roic": 0.7958994695370036,
+      "roic5min": 0.19231326973113616,
+      "de": 0.2641149324168164,
+      "fcfy": 0.040653428525071963,
+      "revcagr3": 0.2230660589034148,
+      "opm_chg3": 0.04926195760491306
+     },
+     "CF": {
+      "roic": 0.23396858099407675,
+      "roic5min": 0.1798591732950841,
+      "de": 0.6645307978503514,
+      "fcfy": 0.09643872703755967,
+      "revcagr3": -0.1412477014500929,
+      "opm_chg3": -0.15780277294670286
+     },
+     "BBY": {
+      "roic": 0.4610546218487395,
+      "roic5min": 0.4181963087248322,
+      "de": 0.3893387314439946,
+      "fcfy": 0.0672162816026224,
+      "revcagr3": -0.0343345487205291,
+      "opm_chg3": -0.005454030104097729
+     },
+     "CVNA": {
+      "roic": 0.2463511273209549,
+      "roic5min": null,
+      "de": 1.4292356873002035,
+      "fcfy": 0.06338100765718786,
+      "revcagr3": 0.1431413679257303,
+      "opm_chg3": null
+     },
+     "PYPL": {
+      "roic": 0.2158849238532937,
+      "roic5min": 0.13228147501636484,
+      "de": 0.49303909952606634,
+      "fcfy": 0.10942193066569986,
+      "revcagr3": 0.06426945232818149,
+      "opm_chg3": 0.043398915494068574
+     },
+     "COR": {
+      "roic": 0.43148640853882286,
+      "roic5min": 0.42654991266327474,
+      "de": 5.080024190676642,
+      "fcfy": 0.05471719257655854,
+      "revcagr3": 0.1043399050694318,
+      "opm_chg3": -0.0017379954268774561
+     },
+     "NTAP": {
+      "roic": 0.7479977375565611,
+      "roic5min": null,
+      "de": 1.840858623242043,
+      "fcfy": 0.044261744962113915,
+      "revcagr3": 0.028668334111952687,
+      "opm_chg3": 0.08172027732350362
+     },
+     "DLTR": {
+      "roic": 0.23879991954359275,
+      "roic5min": -0.06928459893579988,
+      "de": 0.6476071266877946,
+      "fcfy": 0.07938840975927654,
+      "revcagr3": -0.11851835970079172,
+      "opm_chg3": 0.0062598166568012675
+     },
+     "MNST": {
+      "roic": 0.29224871719045825,
+      "roic5min": null,
+      "de": 0.04530483487737258,
+      "fcfy": 0.04798060229405499,
+      "revcagr3": 0.09536818669323455,
+      "opm_chg3": 0.04058464801441325
+     },
+     "ABNB": {
+      "roic": 0.5522835943940643,
+      "roic5min": 0.36439380127620785,
+      "de": 0.24393218685205512,
+      "fcfy": 0.04617077967830267,
+      "revcagr3": 0.13378255972989694,
+      "opm_chg3": -0.006723193119599791
+     },
+     "MPC": {
+      "roic": 0.3866294787792928,
+      "roic5min": 0.14029074089369786,
+      "de": 0.19053944784567403,
+      "fcfy": 0.039397174759835674,
+      "revcagr3": -0.09232974945771899,
+      "opm_chg3": -0.05850440051697546
+     },
+     "JBL": {
+      "roic": 0.378815415821501,
+      "roic5min": 0.24178996228604585,
+      "de": 1.9068076668869796,
+      "fcfy": 0.036840549014930404,
+      "revcagr3": -0.03802902514729234,
+      "opm_chg3": -0.0019476474717002243
+     },
+     "FISV": {
+      "roic": 0.16284793083900226,
+      "roic5min": 0.054203376615587606,
+      "de": 0.12523263027295287,
+      "fcfy": 0.1733200761399532,
+      "revcagr3": 0.06113528837230442,
+      "opm_chg3": 0.06366595013702053
+     },
+     "INTU": {
+      "roic": 0.21171251594097285,
+      "roic5min": 0.09879322924266744,
+      "de": 0.403801600673968,
+      "fcfy": 0.11343211780608435,
+      "revcagr3": 0.14286998540558393,
+      "opm_chg3": 0.0557271318251259
+     },
+     "LMT": {
+      "roic": 0.251337037037037,
+      "roic5min": 0.22969610281923714,
+      "de": 3.228686207409612,
+      "fcfy": 0.0640400975949222,
+      "revcagr3": 0.043838941337237536,
+      "opm_chg3": -0.023501447919112572
+     },
+     "CMG": {
+      "roic": 0.6166299148972889,
+      "roic5min": 0.42908567476383264,
+      "de": 0.0,
+      "fcfy": 0.033746045137805866,
+      "revcagr3": 0.11364082990765789,
+      "opm_chg3": 0.02793380124702824
+     }
+    }
+   },
+   "N3 품질 필터 없이 주식수를 가장 많이 줄인 20": {
+    "n": 20,
+    "ret": 0.013304893937531927,
+    "picks": [
+     "BKNG",
+     "CRWD",
+     "CVNA",
+     "MNST",
+     "APH",
+     "BDX",
+     "FDX",
+     "GM",
+     "LUV",
+     "DVA",
+     "CMCSA",
+     "JBL",
+     "MGM",
+     "BALL",
+     "MPC",
+     "CF",
+     "SPGI",
+     "AIG",
+     "KR",
+     "HCA"
+    ],
+    "detail": {
+     "BKNG": {
+      "roic": null,
+      "roic5min": null,
+      "de": null,
+      "fcfy": 1.7089758684628302,
+      "revcagr3": 0.1634869878187224,
+      "opm_chg3": 0.029322560675816123
+     },
+     "CRWD": {
+      "roic": null,
+      "roic5min": null,
+      "de": 0.16833905776139862,
+      "fcfy": 0.019750393111268805,
+      "revcagr3": null,
+      "opm_chg3": null
+     },
+     "CVNA": {
+      "roic": 0.2463511273209549,
+      "roic5min": null,
+      "de": 1.4292356873002035,
+      "fcfy": 0.06338100765718786,
+      "revcagr3": 0.1431413679257303,
+      "opm_chg3": null
+     },
+     "MNST": {
+      "roic": 0.29224871719045825,
+      "roic5min": null,
+      "de": 0.04530483487737258,
+      "fcfy": 0.04798060229405499,
+      "revcagr3": 0.09536818669323455,
+      "opm_chg3": 0.04058464801441325
+     },
+     "APH": {
+      "roic": 0.7958994695370036,
+      "roic5min": 0.19231326973113616,
+      "de": 0.2641149324168164,
+      "fcfy": 0.040653428525071963,
+      "revcagr3": 0.2230660589034148,
+      "opm_chg3": 0.04926195760491306
+     },
+     "BDX": {
+      "roic": 0.04808614585791834,
+      "roic5min": 0.04263229203947032,
+      "de": 0.6940133910988578,
+      "fcfy": 0.07526657330926481,
+      "revcagr3": 0.04992975699544888,
+      "opm_chg3": -0.00284661681720505
+     },
+     "FDX": {
+      "roic": 0.1032703213610586,
+      "roic5min": 0.09704103976831249,
+      "de": 0.7411445002685879,
+      "fcfy": null,
+      "revcagr3": 0.016601213758559163,
+      "opm_chg3": 0.0031913090602595853
+     },
+     "GM": {
+      "roic": null,
+      "roic5min": null,
+      "de": null,
+      "fcfy": 0.23443360339557667,
+      "revcagr3": 0.05272694779360543,
+      "opm_chg3": -0.05432591701780139
+     },
+     "LUV": {
+      "roic": 0.034933360884388885,
+      "roic5min": null,
+      "de": 0.6175917804786367,
+      "fcfy": 0.017000127642544494,
+      "revcagr3": 0.056251281802036646,
+      "opm_chg3": -0.02745457263862281
+     },
+     "DVA": {
+      "roic": 0.22498260848722546,
+      "roic5min": 0.11791099186171945,
+      "de": null,
+      "fcfy": 0.09873853749625738,
+      "revcagr3": 0.055264367135682946,
+      "opm_chg3": 0.03445343960544374
+     },
+     "CMCSA": {
+      "roic": null,
+      "roic5min": null,
+      "de": null,
+      "fcfy": 0.27126236769215,
+      "revcagr3": 0.006220134237919117,
+      "opm_chg3": 0.05147126811424729
+     },
+     "JBL": {
+      "roic": 0.378815415821501,
+      "roic5min": 0.24178996228604585,
+      "de": 1.9068076668869796,
+      "fcfy": 0.036840549014930404,
+      "revcagr3": -0.03802902514729234,
+      "opm_chg3": -0.0019476474717002243
+     },
+     "MGM": {
+      "roic": 0.11996339583790608,
+      "roic5min": 0.11996339583790608,
+      "de": 2.5639316075405043,
+      "fcfy": 0.1696346951327071,
+      "revcagr3": 0.10136235579297104,
+      "opm_chg3": -0.0525241077791527
+     },
+     "BALL": {
+      "roic": 0.08380583333333333,
+      "roic5min": 0.07876488095238095,
+      "de": 1.4371887105700056,
+      "fcfy": 0.050961310019570986,
+      "revcagr3": 0.0,
+      "opm_chg3": 0.021477975973789587
+     },
+     "MPC": {
+      "roic": 0.3866294787792928,
+      "roic5min": 0.14029074089369786,
+      "de": 0.19053944784567403,
+      "fcfy": 0.039397174759835674,
+      "revcagr3": -0.09232974945771899,
+      "opm_chg3": -0.05850440051697546
+     },
+     "CF": {
+      "roic": 0.23396858099407675,
+      "roic5min": 0.1798591732950841,
+      "de": 0.6645307978503514,
+      "fcfy": 0.09643872703755967,
+      "revcagr3": -0.1412477014500929,
+      "opm_chg3": -0.15780277294670286
+     },
+     "SPGI": {
+      "roic": 0.1204996468095126,
+      "roic5min": null,
+      "de": 0.4204709737526906,
+      "fcfy": 0.04638424799321292,
+      "revcagr3": 0.11107613003386319,
+      "opm_chg3": -0.019773896836783933
+     },
+     "AIG": {
+      "roic": null,
+      "roic5min": null,
+      "de": 0.22341330610855878,
+      "fcfy": null,
+      "revcagr3": -0.2200707889508252,
+      "opm_chg3": null
+     },
+     "KR": {
+      "roic": 0.08084795321637427,
+      "roic5min": 0.08084795321637427,
+      "de": 2.6784207862324956,
+      "fcfy": null,
+      "revcagr3": -0.0013868956327633963,
+      "opm_chg3": -0.015028628734913311
+     },
+     "HCA": {
+      "roic": null,
+      "roic5min": null,
+      "de": null,
+      "fcfy": 0.07526264582134269,
+      "revcagr3": 0.07868780037013456,
+      "opm_chg3": null
      }
     }
    }
