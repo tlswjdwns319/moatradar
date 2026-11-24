@@ -903,7 +903,7 @@ def test_paper_morning_text_has_reasons_amounts_and_cash():
     q = [{"side": "BUY", "ticker": "A", "qty": 1.5, "price": 100.0, "reason": "1회차, 첫 매수"},
          {"side": "SELL", "ticker": "C", "qty": 2.0, "price": 55.0, "reason": "엔진 선정에서 2회 연속 탈락해서 매도", "pnl_usd": 10.0, "pnl_pct": 0.1}]
     t = paper.morning_text("타이밍", "2026-11-24", s, q, [])
-    assert "왜: 1회차, 첫 매수" in t and "예수금으로 들어온 돈 $110.00" in t and "예수금 $9,000.00" in t and "B(과열" in t
+    assert "왜" in t and "1회차, 첫 매수" in t and "예수금으로 들어온 돈 $110.00" in t and "현금 $9,000.00" in t and "B: 과열" in t
     assert "거래 없음" in paper.morning_text("기본", "d", s, [], [])
 
 
@@ -1361,7 +1361,7 @@ def test_paper_morning_text_has_gauges_and_ai_line_only_from_facts():
     assert "VOO 대비(수수료 제외) +1.20%p" in t and "\U0001F7E5" in t   # 오르면 빨강
     assert "목표 채움" in t and "손익" in t and t.count("\U0001F4AC 해설 한 줄이다 게이야") == 3   # 계좌 1줄 + 거래 2건
     assert any("ROIC 20.0%" in f for f in seen)   # 해설에 넘기는 건 장부 사실뿐(사유 숫자 포함)
-    assert "왜: 1회차, 첫 매수, ROIC 20.0%" in t   # 매수 이유 문장 자체는 숫자와 규칙만, AI가 안 건드림
+    assert "1회차, 첫 매수" in t and "ROIC 20.0%" in t   # 매수 이유는 숫자와 규칙만, AI가 안 건드림
 
 
 def test_paper_morning_text_always_has_dc_style_line_even_when_ai_is_missing_or_fails():
@@ -1398,8 +1398,8 @@ def test_paper_morning_text_shows_korean_name_usd_and_krw_separately_without_inv
     s, q = _report_inputs()
     q[0]["ticker"], q[0]["krw"], q[0]["fx"] = "NVDA", 201450.0, 1343.0
     t = paper.morning_text("버핏", "d", s, q, [])
-    assert "매수 엔비디아(NVDA) 1.5000주 @ $100.00" in t and "금액 $150.00" in t and "원화 약 201,450원 (거래일 환율 1,343.00)" in t
-    assert "매도 C 2.0000주" in t and "원화 기록 없음" in t   # 한글명이 없으면 티커 그대로, 원화 기록이 없으면 없다고 쓴다(환산 안 함)
+    assert "매수 엔비디아(NVDA)" in t and "1.5000주 \u00b7 $100.00 \u00b7 $150.00" in t and "(약 20.1만원)" in t
+    assert "매도 C" in t and "2.0000주" in t and "원화 기록 없음" in t   # 한글명이 없으면 티커 그대로, 원화 기록이 없으면 없다고 쓴다(환산 안 함)
     assert paper.tlabel("ZZZZ") == "ZZZZ"
 
 
@@ -1782,3 +1782,21 @@ def test_screen_discount_vs_own_needs_three_past_points_and_positive_values():
     late = [(screen._plus("2023-06-01", i * 30), 100.0, 100.0) for i in range(30)]
     assert screen.discount_vs_own(a, late, [], "2024-06-01") is None   # 3년 전 가격 이력이 없으면 값을 만들지 않는다
     assert any(n.startswith("M5") for n in screen.RULES)
+
+
+def test_paper_a_grade_blocks_buffett_buys_below_min_fcf_yield_or_missing():
+    import moatradar.paper as P
+    timing = {"A": (True, "ok"), "B": (True, "ok"), "C": (True, "ok")}
+    dets = {"A": {"fcfy": 0.07}, "B": {"fcfy": 0.025}, "C": {}}
+    P.apply_a_grade(timing, ["A", "B", "C"], dets)
+    assert timing["A"][0] is True
+    assert timing["B"][0] is False and "A급 아님" in timing["B"][1]
+    assert timing["C"][0] is False and "값 없음" in timing["C"][1]
+
+
+def test_paper_pretty_reason_splits_into_labeled_lines_without_changing_words():
+    import moatradar.paper as P
+    r = "1회차, 첫 매수 (목표의 33%), S6 선정(점수표 통과): ROIC 27.2%, FCF 수익률 6.5%, 근거 충족 4/5 + 타이밍 통과(종가가 200일선 대비 +1.0%, 50일선 대비 +2.0%)"
+    lines = P._pretty_reason(r)
+    assert lines[0].startswith("단계: 1회차") and any(x.startswith("재무: ROIC 27.2%") for x in lines) and any(x.startswith("타이밍: 200일선 대비 +1.0%") for x in lines)
+    assert P._pretty_reason("비상금: 쓸 실탄(총자산의 10%까지, 사용자 지시)") == ["비상금: 쓸 실탄(총자산의 10%까지, 사용자 지시)"]
