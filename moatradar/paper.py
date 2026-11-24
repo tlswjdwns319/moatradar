@@ -723,10 +723,13 @@ BUFFETT_NOTE = "버핏식 선정(점수표 통과, FCF 수익률 6% 이상), 가
 TIMING_NOTE = "엔진 S2 선정 + 타이밍 통과(200일선 위, 과열 아님, 5일 급락 아님)"
 
 
-def ledger_matches_seed(ledger):
-    """Seed compatibility is a ledger property, independent of today's FX availability."""
+def ledger_matches_seed(ledger, fx=None):
+    """시드 호환 판정. 원화 시드가 적힌 장부는 환율 유무와 상관없이 그 값으로 판단한다(환율 장애 때 정상 장부를 보관하지 않게).
+    원화 시드가 없는 옛 달러 장부는 환율이 있으면 옛 동작대로 호환 불가(보관 후 원화 장부로 새로 시작), 없으면 달러 시드로 비교한다."""
     if ledger.get("start_krw") is not None:
         return ledger["start_krw"] == START_KRW
+    if fx:
+        return False
     return abs(ledger.get("start_cash", 0) - START_CASH) < 1e-6
 
 
@@ -734,7 +737,7 @@ def load_or_new(lp, prices, today, fx=None):
     """장부를 읽는다. 시드 기준(1,000만원)이 다르면 옛 장부는 보관 파일로 옮기고 새로 시작한다. 환율이 없으면 새 장부는 만들지 않는다(None)."""
     if lp.exists():
         old = json.loads(lp.read_text(encoding="utf-8"))
-        if ledger_matches_seed(old):
+        if ledger_matches_seed(old, fx):
             return old
         lp.with_name(f"{lp.stem}_archive_{today}.json").write_text(json.dumps(old, ensure_ascii=False, indent=1), encoding="utf-8")
     if fx is None and not os.environ.get("PAPER_ALLOW_USD_SEED"):
@@ -1229,6 +1232,8 @@ def candidate_accounts(last):
     bpicks, bnotes = buffett_picks(last)
     sdet = last["rules"][name].get("detail", {})
     ok_picks = [t for t in picks if roic_trusted(sdet.get(t))]
+    if len(ok_picks) < len(picks):
+        print(f"[paper] S2 후보 중 ROIC 신뢰 불가로 제외: {[t for t in picks if t not in ok_picks]}")
     picks = sorted(ok_picks, key=lambda t: -conviction(sdet.get(t))[0])   # 근거 충족이 많은 종목부터 산다(같으면 원래 순서)
     snotes = s2_notes(last, name)
     r5n = next(n for n in last["rules"] if n.startswith("S5"))

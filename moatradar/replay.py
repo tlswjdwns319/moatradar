@@ -95,7 +95,7 @@ def replay(doc):
         inputs = paper.account_inputs(f['snapshot'], f['closes'], f.get('hedge_allowed', []))
         for mode, label in MODES.items():
             ledger = ledgers.get(mode)
-            if ledger is None or not paper.ledger_matches_seed(ledger):
+            if ledger is None or not paper.ledger_matches_seed(ledger, f.get('fx')):
                 if f.get('fx') is None and not doc.get('allow_usd_seed', False):
                     continue  # Live also defers a new KRW ledger when FX is missing.
                 ledger = ledgers[mode] = paper.new_ledger(f['today'], f['prices'], f['fx'])
@@ -125,6 +125,39 @@ def replay(doc):
                          for m, s in latest.items()}}
 
 
+def compact_frame(frame, base):
+    """저장 용량을 줄인다. 같은 날 파일의 첫 프레임(base)과 오늘 값 하나만 다른 종목은 마지막 값만 적고, 이력이 달라졌거나 새 종목은 전체를 적는다."""
+    if base is None:
+        return frame
+    last, full = {}, {}
+    for t, v in frame['closes'].items():
+        b = base.get(t)
+        if b is not None and len(b) == len(v) and b[:-1] == v[:-1]:
+            last[t] = v[-1]
+        else:
+            full[t] = v
+    out = {k: v for k, v in frame.items() if k != 'closes'}
+    out['closes_delta'] = {'last': last, 'full': full}
+    return out
+
+
+def expand_frame(stored, base):
+    """compact_frame의 반대. 저장한 모양을 운영 때 입력과 같은 전체 종가 목록으로 되돌린다."""
+    if 'closes_delta' not in stored:
+        return stored
+    d = stored['closes_delta']
+    closes = {t: base[t][:-1] + [x] for t, x in d['last'].items()}
+    closes.update(d['full'])
+    out = {k: v for k, v in stored.items() if k != 'closes_delta'}
+    out['closes'] = closes
+    return out
+
+
+def expand_all(frames):
+    base = frames[0]['closes'] if frames else None
+    return [expand_frame(f, base) for f in frames]
+
+
 def capture_session(base, snapshot, prices, closes, divs, allowed, now, today, fx, fx_ref, market_open_today):
     """Archive already fetched inputs. First header holds existing ledgers.
 
@@ -144,7 +177,7 @@ def capture_session(base, snapshot, prices, closes, divs, allowed, now, today, f
              'prices': prices, 'closes': {t: v[-max(paper.MIN_BARS, paper.ETF_BARS + 1):] for t, v in closes.items()},
              'dividends': divs, 'hedge_allowed': sorted(allowed)}
     validate_frame(frame)
-    header = None
+    header, base_closes = None, None
     if not path.exists():
         ledgers = {}
         for _, lname, _, mode in paper.ACCOUNTS:
@@ -159,7 +192,8 @@ def capture_session(base, snapshot, prices, closes, divs, allowed, now, today, f
             old = [json.loads(line) for line in stream]
         if old[0]['engine_digest'] != digest:
             raise ValueError('archive revision mismatch')
-        last = old[-1]
+        base_closes = old[1]['closes'] if len(old) > 1 else None
+        last = expand_all(old[1:])[-1] if len(old) > 1 else old[-1]
         if last.get('ts') == stamp:
             if last != frame:
                 raise ValueError('conflicting session timestamp')
@@ -167,7 +201,7 @@ def capture_session(base, snapshot, prices, closes, divs, allowed, now, today, f
         if timestamp(last['ts']) >= now.astimezone(timezone.utc):
             raise ValueError('archive timestamps out of order')
     with gzip.open(path, 'at', encoding='utf-8') as stream:
-        for item in ([header, frame] if header else [frame]):
+        for item in ([header, frame] if header else [compact_frame(frame, base_closes)]):
             stream.write(json.dumps(item, ensure_ascii=False, allow_nan=False, separators=(',', ':')) + '\n')
     return path
 
@@ -179,7 +213,7 @@ def load_document(path):
             items = [json.loads(line) for line in stream]
         if len(items) < 2:
             raise ValueError('archive has no sessions')
-        return {**items[0], 'frames': items[1:]}
+        return {**items[0], 'frames': expand_all(items[1:])}
     return json.loads(path.read_text(encoding='utf-8'))
 
 

@@ -213,3 +213,32 @@ def test_drop_count_is_per_session_day_not_per_intraday_poll():
     after=replay.replay(doc(frames))['accounts']['base']['ledger']
     assert 'A' not in after['positions']
     assert len([t for t in after['trades'] if t['ticker']=='A' and t['side']=='SELL'])==1
+
+
+def test_capture_compacts_same_day_closes_and_roundtrips(tmp_path):
+    import json as _json
+    f = frame()
+    now = replay.timestamp(f['ts'])
+    args = lambda ts, closes: (tmp_path, f['snapshot'], f['prices'], closes, f['dividends'], [], ts, f['today'], f['fx'], f['fx_ref'], True)
+    path = replay.capture_session(*args(now, f['closes']))
+    later = {t: v[:-1] + [v[-1] * 1.01] for t, v in f['closes'].items()}
+    later['NEW'] = [10.0, 11.0, 12.0]   # 새 종목은 전체를 적는다
+    path2 = replay.capture_session(*args(now.replace(minute=now.minute + 1 if now.minute < 59 else 0, hour=now.hour + (1 if now.minute >= 59 else 0)), later))
+    assert path2 == path
+    with gzip.open(path, 'rt') as stream:
+        lines = [_json.loads(x) for x in stream.readlines()]
+    assert 'closes' in lines[1] and 'closes_delta' in lines[2] and 'closes' not in lines[2]
+    d = lines[2]['closes_delta']
+    assert set(d['full']) == {'NEW'} and set(d['last']) == set(f['closes'])   # 기존 종목은 마지막 값 하나만 저장
+    doc = replay.load_document(path)
+    assert doc['frames'][1]['closes'] == later and doc['frames'][0]['closes'] == f['closes']   # 되살리면 운영 입력과 같다
+    assert len(_json.dumps(lines[2])) < len(_json.dumps(lines[1])) / 2
+
+
+def test_legacy_usd_ledger_with_fx_is_archived_like_before_but_krw_ledger_survives_fx_outage():
+    from moatradar import paper
+    legacy = {"start_cash": paper.START_CASH}
+    assert paper.ledger_matches_seed(legacy, None) and not paper.ledger_matches_seed(legacy, 1400.0)
+    krw = {"start_krw": paper.START_KRW}
+    assert paper.ledger_matches_seed(krw, None) and paper.ledger_matches_seed(krw, 1400.0)
+    assert not paper.ledger_matches_seed({"start_krw": paper.START_KRW + 1}, None)
