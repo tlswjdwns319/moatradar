@@ -1957,3 +1957,15 @@ def test_paper_buffett_concentration_n_max_sets_target_size_and_hold_cap():
     assert len([k for k in L2["positions"] if k in ("A", "B", "C")]) == 2   # 종목 수 상한이 n_max를 따른다
     s = paper.summary(L, px, "2026-01-01")
     assert abs(s["positions"][0]["fill_pct"] - 1 / 3) < 1e-2
+
+
+def test_paper_buffett_extra_slots_only_for_top_conviction_candidates():
+    from moatradar import paper
+    names = [f"T{i}" for i in range(4)]
+    px = {"VOO": 500.0, **{n: 100.0 for n in names}}
+    L = paper.new_ledger("2026-01-01", px)
+    paper.step(L, names[:2], px, "2026-01-01", n_max=2, max_new=2)           # 자리 2개를 채운다
+    paper.step(L, names, px, "2026-01-20", n_max=2, max_new=3, extra_ok={"T2"}, hard_cap=3)
+    held = {k for k in L["positions"] if k.startswith("T")}
+    assert "T2" in held and "T3" not in held and len(held) == 3          # 만점 후보만 한 칸 더, 나머지는 대기
+    assert "T3" in L["waiting"]
