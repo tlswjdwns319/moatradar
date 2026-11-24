@@ -104,6 +104,18 @@ RULES["S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 
 RULES["S7 종합: 점수표 통과 중 ROIC, 5년 최저 ROIC, FCF 수익률 합산순위 상위 20"] = {"filter": _scorecard_ok, "combo": ("roic", "roic5min", "fcfy"), "n": 20}
 RULES["S8 종합+추세: S7에 12-1개월 모멘텀 0 초과 조건 추가"] = {"filter": lambda m: _scorecard_ok(m) and m.get("mom") is not None and m["mom"] > 0,
                                                    "combo": ("roic", "roic5min", "fcfy"), "n": 20}
+# 사전등록 5차(2026-11-24, 사용자가 애플처럼 지수를 이긴 우량 대형주를 규칙이 못 잡는지 물은 뒤, S2, S4, S6 결과를 본 상태에서 추가. 아래 기준은 기존 값 그대로이고 새로 튜닝하지 않는다):
+# 문제: S4, S6, S7은 부채비율 1배 이하와 FCF 수익률 순위 때문에 대형 우량주(애플 등)를 거의 못 뽑는다. 싸다의 기준을 이익 쪽으로 넓힌 규칙 2개를 시험한다.
+# 근거: Greenblatt 마법공식(ROIC순위+이익수익률순위), Novy-Marx(수익성+가치), 버핏(굴린 돈 대비 이익이 꾸준한 회사를 이익 기준으로 적당한 값에).
+RULES["M6 마법공식식: ROIC 12~100%와 5년 최저 ROIC 10%+ 중 ROIC순위+세후영업이익 수익률순위 상위 20"] = {
+    "filter": lambda m: m["roic"] is not None and m["roic5min"] is not None and m["noy"] is not None and m["fcf5min"] is not None
+    and 0.12 <= m["roic"] <= 1.0 and m["roic5min"] >= 0.10 and m["fcf5min"] > 0 and m["noy"] > 0,
+    "combo": ("roic", "noy"), "n": 20}
+RULES["M7 M6에 도태 아님 조건 추가(3년 매출 연평균 0 이상, 영업이익률 3%p 넘게 안 떨어짐)"] = {
+    "filter": lambda m: m["roic"] is not None and m["roic5min"] is not None and m["noy"] is not None and m["fcf5min"] is not None
+    and m["revcagr3"] is not None and m["opm_chg3"] is not None
+    and 0.12 <= m["roic"] <= 1.0 and m["roic5min"] >= 0.10 and m["fcf5min"] > 0 and m["noy"] > 0 and m["revcagr3"] >= 0 and m["opm_chg3"] >= -0.03,
+    "combo": ("roic", "noy"), "n": 20}
 VARIANTS = [(n, k) for k in (1, 4) for n in (10, 20, 30, 50)]
 LOOKBACK = 12  # 워크포워드가 성적을 보는 직전 분기 수(3년)
 WF = "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)"
@@ -305,8 +317,8 @@ def metrics(annual, rows, splits, d):
     f = fundamentals.features(annual, d)
     sh = fundamentals.pick(annual.get("shares"), d)
     pb = price_before(rows, d)
-    fcfy = None
-    if sh and sh > 0 and pb and f["fcf"] is not None:
+    fcfy = noy = None
+    if sh and sh > 0 and pb:
         factor = 1.0
         for sd, ratio in splits:
             if sd >= d:  # d 이후 분할은 공시 당시 주식수에 곱해 지금 기준으로 맞춘다
@@ -314,8 +326,12 @@ def metrics(annual, rows, splits, d):
         # pb[2]는 오늘 기준 분할 반영 종가. 공시 주식수는 당시 기준이라 factor를 곱한다.
         mcap = pb[2] * sh * factor
         if mcap > 0:
-            fcfy = f["fcf"] / mcap
-    return {**f, "fcfy": fcfy, **history(annual, d)}
+            if f["fcf"] is not None:
+                fcfy = f["fcf"] / mcap
+            op = fundamentals.pick(annual.get("op"), d)
+            if op is not None:   # 세후 영업이익 수익률(NOPAT 수익률). 이익 기준으로 싼 정도(PER의 역수와 비슷하지만 빚 영향을 덜 받는다)
+                noy = op * (1 - fundamentals.TAX) / mcap
+    return {**f, "fcfy": fcfy, "noy": noy, **history(annual, d)}
 
 
 def load_berkshire(data_dir):
