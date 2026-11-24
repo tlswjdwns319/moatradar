@@ -99,6 +99,10 @@ SLOTS = 8
 BUFFETT = "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY"
 MIN_FCFY = 0.06
 RULES["S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY"] = {"special": True}
+RULES["S10 기본/타이밍 선정 조건 근사(S2에 ROIC 신뢰 필터, 확신 3/5 이상, FCF 수익률 6% 이상; 계좌 재생 아님)"] = {
+    "filter": lambda m: m["roic"] is not None and m["fcf"] is not None and m["roic"] >= 0.12 and m["fcf"] > 0
+    and m["roic"] <= 1.0 and m["de"] is not None and m["fcfy"] is not None and m["fcfy"] >= MIN_FCFY and _conv(m) >= 3,
+    "rank": lambda m: m["roic"], "n": 20}   # 사전등록 11차(2026-11-24): 새 기준값 없음, 세 계좌에 버핏 필터를 넣은 사용자 결정을 근사 백테스트(타이밍 계좌의 가격 추세와 분할 매수는 반영 안 됨)
 RULES["S9 버핏 선정 조건 근사(S6에 확신 3/5 이상, 만점 후보 12종목, 빈칸 SPY; 계좌 재생 아님)"] = {"special": True}   # 사전등록 10차(2026-11-24): 새 기준값 없음, 계좌 규칙을 그대로 백테스트
 # 사전등록 4차(2026-11-24, 결과를 보기 전): 버핏, 멍거, 학술 팩터를 한 규칙으로 합친 종합 규칙 2개만 추가한다. 새 기준 값은 없고 기존 값을 그대로 쓴다.
 # 근거: Buffett's Alpha와 QMJ(싸고 안전하고 우량, Frazzini 외, Asness 외), Novy-Marx(수익성), Greenblatt(수익률과 가격 순위 합산), 멍거(좋은 회사를 적당한 값에, 오래 버티는 수익성),
