@@ -133,6 +133,16 @@ RULES["X3 시총 가중에서 12-1개월 모멘텀 0 미만(쇠퇴 중인 종목
 RULES["X4 X1(적자, 현금 마이너스 제외)에 X3(모멘텀 0 미만 제외)을 함께"] = {"capw": True,
     "filter": lambda m: not (m["roic"] is not None and m["roic"] < 0) and not (m["fcf"] is not None and m["fcf"] < 0)
     and not (m.get("mom") is not None and m["mom"] < 0)}
+# 사전등록 9차(2026-11-24): 품질 + 고성장. 가치 규칙이 놓치는 쪽(싸지 않지만 질 좋고 빠르게 크는 회사)을 연도와 종목 전체에 같은 기준으로 돌린다.
+# 특정 종목을 정답으로 두고 짠 규칙이 아니다. 기준값은 ROIC 20%, 3년 매출 연평균 20%, FCF 흑자 세 개뿐이고 순위는 3년 매출 성장률이다. G2는 G1에 12-1개월 모멘텀 0 초과를 더했다.
+# 근거: Novy-Marx 2013(수익성 프리미엄), Asness 외 QMJ(성장과 품질을 함께 본 우량주). 성장주는 최근 구간 결과가 한쪽으로 기울기 쉬워 해석은 보수적으로 한다(M3처럼).
+RULES["G1 품질 + 고성장(ROIC 20%+, 3년 매출 연평균 20%+, FCF 흑자) 중 매출 성장률 상위 20"] = {
+    "filter": lambda m: m["roic"] is not None and 0.20 <= m["roic"] <= 1.0 and m["fcf"] is not None and m["fcf"] > 0
+    and m["revcagr3"] is not None and m["revcagr3"] >= 0.20, "rank": lambda m: m["revcagr3"], "n": 20}
+RULES["G2 G1에 12-1개월 모멘텀 0 초과 추가"] = {
+    "filter": lambda m: m["roic"] is not None and 0.20 <= m["roic"] <= 1.0 and m["fcf"] is not None and m["fcf"] > 0
+    and m["revcagr3"] is not None and m["revcagr3"] >= 0.20 and m.get("mom") is not None and m["mom"] > 0,
+    "rank": lambda m: m["revcagr3"], "n": 20}
 # 사전등록 7차(2026-11-24): 새 정보 후보 1, 주식수 변화(자사주 매입 대 신주 발행). 공개 재무에 이미 있는 값이지만 가격 지표와 다른 정보다.
 # 근거: Pontiff-Woodgate 2008(순 주식 발행이 많은 회사는 이후 수익률이 낮고 줄이는 회사는 높다), Ikenberry 외 1995(자사주 매입 공시 뒤 초과수익).
 # 새 기준 값은 없고 품질 필터는 M1과 같다. bby는 주식수 변화율에 마이너스를 붙인 값(클수록 많이 줄였다).
