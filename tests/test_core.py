@@ -1824,3 +1824,17 @@ def test_paper_morning_text_shows_conviction_score_gauge_from_reason_only():
     assert "엔진 확신 점수: 좋은 재무 조건 5개 중 4개 통과" in t and "\U0001F7E9\U0001F7E9\U0001F7E9\U0001F7E9\u2B1C 4/5점" in t
     q[0]["reason"] = "1회차, 첫 매수"
     assert "엔진 확신 점수" not in paper.morning_text("버핏", "d", s, q, [])   # 사유에 점수가 없으면 지어내지 않는다
+
+
+def test_paper_dividend_journal_in_summary_and_report_line():
+    import moatradar.paper as P
+    prices = {"VOO": 100.0, "SGOV": 100.0}
+    led = P.new_ledger("2026-11-20", prices, 1000.0)
+    led["positions"]["SGOV"] = {"qty": 2.0, "avg_cost": 100.0, "cost_krw": 200000.0, "kind": "etf"}
+    led["trades"].append({"date": "2026-11-20", "ticker": "SGOV", "side": "BUY", "qty": 2.0, "price": 100.0, "reason": "x"})
+    n0 = len(led.get("dividends", []))
+    P.apply_dividends(led, {"SGOV": [("2026-11-25", 0.5)]}, 1000.0)
+    d = led["dividends"][n0:]
+    assert d and abs(d[0]["total"] - 1.0) < 1e-9 and d[0]["total_krw"] == 1000.0 and d[0]["fx"] == 1000.0
+    s = P.summary(led, prices, "2026-11-25", fx_now=1000.0)
+    assert s["dividends"][-1]["ticker"] == "SGOV" and abs(s["dividend_total_usd"] - 1.0) < 1e-9 and s["dividend_total_krw"] == 1000.0

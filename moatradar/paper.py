@@ -144,7 +144,7 @@ def apply_dividends(ledger, divs, fx=None):
             ledger["cash"] += total
             if krw_mode:
                 ledger["cash_basis_krw"] = ledger.get("cash_basis_krw", 0.0) + total * fx   # 받은 날 환율로 원화 기준 고정
-            ledger.setdefault("dividends", []).append({"date": d, "ticker": t, "qty": q, "per_share": amt, "total": total})
+            ledger.setdefault("dividends", []).append({"date": d, "ticker": t, "qty": q, "per_share": amt, "total": total, **({"fx": fx, "total_krw": total * fx} if krw_mode else {})})
             done.append(key)
             n += 1
     return n
@@ -518,6 +518,9 @@ def summary(ledger, prices, today, fx_now=None):
             "realized_pnl_usd": sum(c["pnl_usd"] for c in closed),
             "recent_trades": ledger["trades"][-20:], "history": ledger.get("history", []),
             "position_history": ledger.get("position_history", {}),
+            "dividends": ledger.get("dividends", [])[-50:],   # 배당 일지(최근 50건). 달러와 받은 날 환율 기준 원화
+            "dividend_total_usd": sum(d["total"] for d in ledger.get("dividends", [])),
+            "dividend_total_krw": sum(d.get("total_krw", 0) for d in ledger.get("dividends", [])),
             "waiting": [{"ticker": k, "reason": v} for k, v in sorted(ledger.get("waiting", {}).items())]}
     fu, fk = fees_paid(ledger)
     bf = bench_fee(ledger)
@@ -738,20 +741,20 @@ def _safe_comment(comment, facts):
 def _fallback_total(gap, n):
     """재미나이가 실패해도 한 줄은 나간다. 이미 계산된 부호와 건수로만 말하고 새 숫자는 안 만든다."""
     if gap is None:
-        return "게이야 격차 계산이 아직 안 된다, 숫자 나올 때까지 조용히 해라"
+        return "격차 숫자가 아직 없다 게이야, 기다려라"
     if gap > 0:
-        return "VOO 앞서고 있다 근데 아직 초반이다, 벌써 좋아하면 능지가 처참한 거다"
+        return "VOO 이기는 중이다 게이야, 근데 초반 며칠 차이는 운빨이다"
     if gap < 0:
-        return "VOO한테 밀리는 중이다 게이야, 변명하지 말고 규칙이 맞는지 숫자부터 봐라"
-    return "VOO랑 똑같다, 이긴 것도 진 것도 아니니까 호들갑 떨지 마라"
+        return "VOO한테 지는 중이다 게이야, 몇 주는 원래 이러니 숫자만 봐라"
+    return "VOO랑 똑같다 게이야, 아직 이긴 것도 진 것도 아니다"
 
 
 def _fallback_trade(side, pnl_pct=None):
     if side == "BUY":
-        return "규칙이 시킨 매수다 게이야, 기분으로 산 거 아니니까 떨지 마라"
+        return "규칙 통과해서 산 거다 게이야, 기분매매 아니다"
     if pnl_pct is not None and pnl_pct > 0:
-        return "먹고 나왔다, 근데 운일 수도 있으니까 어깨에 힘 빼라 게이야"
-    return "손해 보고 팔았다 게이야, 규칙대로 잘랐으니 미련 갖지 마라"
+        return "먹고 나왔다 게이야, 운일 수도 있으니 까불지 마라"
+    return "규칙대로 손절했다 게이야, 미련 버려라"
 
 
 def _man(krw):
@@ -892,7 +895,11 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
     if ledger is None:
         return f"모의투자 {label}: 환율을 못 받아 새 장부 생성을 보류했다(다음 실행에서 다시 시도)"
     if divs:
+        nd0 = len(ledger.get("dividends", []))
         apply_dividends(ledger, divs, fx)
+        for dv in ledger.get("dividends", [])[nd0:]:   # 새로 받은 배당은 아침 보고에 한 줄씩 적는다
+            ledger.setdefault("report_extra", []).append(f"배당 받았다: {tlabel(dv['ticker'])} ${dv['total']:,.2f}" + (f" (약 {dv['total_krw']:,.0f}원)" if dv.get("total_krw") else "")
+                                                         + f", {dv['qty']:.4f}주 x 주당 ${dv['per_share']:.4f}, 배당락일 {dv['date']}")
     stamp_prices(ledger, prices, today)
     missing = unpriced(ledger, prices)   # 시세도 마지막 검증가도 없는 보유 종목이 있으면 총자산을 못 구하니 매매와 기록을 멈춘다
     n0 = len(ledger["trades"])
