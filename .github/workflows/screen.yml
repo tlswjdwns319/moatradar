@@ -50,6 +50,7 @@ jobs:
           UNIVERSE: ${{ github.event.inputs.universe || 'all' }}
           PIT: ${{ github.event.inputs.pit || 'false' }}
         run: |
+          set -o pipefail
           if [ "$PIT" = "true" ]; then
             python -m moatradar screen --universe sp500 --pit | tee screen.log
           else
