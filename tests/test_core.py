@@ -1864,3 +1864,11 @@ def test_paper_shadow_tracks_every_rule_picks_without_accounts(tmp_path):
     assert len(r1["snapshots"]) == 1 and r1["first_seen"] == "2026-10-02"   # 같은 분기 명단은 한 번만 저장
     assert abs(r1["snapshots"][0]["ret"] - 0.10) < 1e-9 and abs(r1["snapshots"][0]["excess"] - 0.0) < 1e-9
     assert "R3" not in w["rules"] and w["trials"] == 4
+
+
+def test_screen_noy_metric_and_value_rules_registered():
+    from moatradar import screen
+    assert any(n.startswith("M6") for n in screen.RULES) and any(n.startswith("M7") for n in screen.RULES) and screen.TRIALS == len(screen.RULES)
+    r6 = next(r for n, r in screen.RULES.items() if n.startswith("M6"))
+    ok = {"roic": 0.3, "roic5min": 0.2, "noy": 0.05, "fcf5min": 1.0}
+    assert r6["filter"](ok) and not r6["filter"]({**ok, "noy": None}) and not r6["filter"]({**ok, "roic5min": 0.05})
