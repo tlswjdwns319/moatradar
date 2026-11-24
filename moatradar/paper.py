@@ -856,18 +856,18 @@ def morning_text(label, today, s, queue, extras, comment=None):
             if t["side"] == "BUY":
                 if s.get("equity") and rs.startswith("비상금"):
                     f = amt / (s["equity"] * DRY_POWDER)
-                    lines.append(f"비상금 목표(총자산 {DRY_POWDER * 100:.0f}%) {_bar(f, '\U0001F7E8', '\U0001F7E8')} {f * 100:.0f}%")
+                    lines += [f"비상금 모으기: 목표(총자산의 {DRY_POWDER * 100:.0f}%) 중 얼마나 모았나", f"{_bar(f, '\U0001F7E8', '\U0001F7E8')}", f"{f * 100:.0f}%" + (" (다 모음)" if f >= 0.995 else "")]
                 elif s.get("equity") and rs.startswith("현금 파킹"):
                     f = amt / (s["equity"] * PARK_DAILY)
-                    lines.append(f"오늘 파킹 한도 {_bar(f, '\U0001F7E8', '\U0001F7E8')} {f * 100:.0f}%")
+                    lines += [f"VOO 임시 보관: 하루 한도(총자산의 {PARK_DAILY * 100:.0f}%) 중 얼마나 썼나", f"{_bar(f, '\U0001F7E8', '\U0001F7E8')}", f"{f * 100:.0f}%"]
                 else:
                     mc = re.search(r"근거 충족 (\d)/(\d)", rs)
                     if mc:   # 엔진이 매긴 확신 점수. 장부 사유에 적힌 숫자만 쓴다
                         n, m = int(mc.group(1)), int(mc.group(2))
-                        lines.append(f"확신 점수 {'\U0001F7E9' * n}{'\u2B1C' * (m - n)} {n}/{m}")
+                        lines += [f"엔진 확신 점수 {n}/{m} (재무 조건 {m}개 중 {n}개 통과)", f"{'\U0001F7E9' * n}{'\u2B1C' * (m - n)}"]
             else:
                 pp = t.get("pnl_pct", 0)
-                lines.append(f"{'벌었다' if pp > 0 else '잃었다' if pp < 0 else '본전'} ${t.get('pnl_usd', 0):+,.2f} ({pp * 100:+.1f}%) {_bar(pp * 2, '\U0001F7E5', '\U0001F7E6')}")
+                lines += [f"{'벌었다' if pp > 0 else '잃었다' if pp < 0 else '본전'} ${t.get('pnl_usd', 0):+,.2f} ({pp * 100:+.1f}%)", f"{_bar(pp * 2, '\U0001F7E5', '\U0001F7E6')}"]
             lines += [f"\u00b7 {_plain(x)}" for x in why]
             if i < 3 and comment:   # AI가 될 때만 붙인다
                 note = _safe_comment(comment, f"{t['ticker']} {t['qty']:.2f}주 {'매수' if t['side'] == 'BUY' else '매도'} 체결가 {t['price']:.2f}달러 "
@@ -884,7 +884,7 @@ def morning_text(label, today, s, queue, extras, comment=None):
     return "\n".join(lines)
 
 
-def preview_reports(base, send, comment=None):
+def preview_reports(base, send, comment=None, sample=False):
     """저장된 장부와 요약으로 가장 최근 거래일 보고를 다시 만들어 보낸다(형식 확인용). 장부, 요약, 보고 완료 표시는 건드리지 않는다."""
     out = []
     for label, lname, sname in (("기본", "ledger.json", "summary.json"), ("타이밍", "ledger_timing.json", "summary_timing.json"), ("버핏", "ledger_buffett.json", "summary_buffett.json")):
@@ -894,8 +894,10 @@ def preview_reports(base, send, comment=None):
         L, s = json.loads(lp.read_text(encoding="utf-8")), json.loads(sp.read_text(encoding="utf-8"))
         day = L.get("last_step") or s.get("date") or ""
         q = [t for t in L.get("trades", []) if t.get("date") == day]
+        if sample:   # 화면 확인용 가짜 점수. 첫 매수 사유에 점수 4/5를 붙여 만든 샘플이며 장부 값이 아니다
+            q = [dict(t, reason=t["reason"].replace(" + 타이밍 통과(", ", 근거 충족 4/5 + 타이밍 통과(", 1) if " + 타이밍 통과(" in t["reason"] else t["reason"] + ", 근거 충족 4/5") if (i == 0 and t["side"] == "BUY") else t for i, t in enumerate(q)]
         txt = morning_text(label, day, s, q, [], comment=comment)
-        send("[형식 미리보기, 이미 보낸 보고를 다시 만든 것]\n\n" + txt)
+        send(("[샘플 화면, 첫 매수의 확신 점수 4/5는 보여주려고 임의로 붙인 값]" if sample else "[형식 미리보기, 이미 보낸 보고를 다시 만든 것]") + "\n\n" + txt)
         out.append(label)
     return out
 

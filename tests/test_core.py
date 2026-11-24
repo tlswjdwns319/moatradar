@@ -1704,7 +1704,7 @@ def test_paper_conviction_counts_real_criteria_only():
 def test_paper_morning_text_gauge_uses_own_target_for_park_trades():
     import inspect, moatradar.paper as P
     src = inspect.getsource(P)
-    assert "비상금 목표(총자산" in src and "오늘 파킹 한도" in src
+    assert "비상금 모으기: 목표(총자산" in src and "VOO 임시 보관" in src
 
 
 def test_paper_default_does_not_blindly_park_voo_and_releases_old_parking(monkeypatch):
@@ -1821,7 +1821,7 @@ def test_paper_morning_text_shows_conviction_score_gauge_from_reason_only():
     s, q = _report_inputs()
     q[0]["reason"] = "1회차, 첫 매수, ROIC 20.0%, 근거 충족 4/5"
     t = paper.morning_text("버핏", "d", s, q, [])
-    assert "확신 점수 \U0001F7E9\U0001F7E9\U0001F7E9\U0001F7E9\u2B1C 4/5" in t
+    assert "엔진 확신 점수 4/5" in t and "\n\U0001F7E9\U0001F7E9\U0001F7E9\U0001F7E9\u2B1C\n" in t   # 게이지는 한 줄에 혼자(안 잘리게)
     q[0]["reason"] = "1회차, 첫 매수"
     assert "확신 점수" not in paper.morning_text("버핏", "d", s, q, [])   # 사유에 점수가 없으면 지어내지 않는다
 
