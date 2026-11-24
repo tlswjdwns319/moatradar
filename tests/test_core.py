@@ -1930,3 +1930,15 @@ def test_paper_morning_text_lists_holdings_with_gauges_and_etf_line():
     assert "넣기로 한 돈 중 채운 비율 33%" in t and "ETF: " in t and "SGOV" in t
     s["conv"] = {}
     assert "확신 점수(지금 기준)" not in paper.morning_text("버핏", "d", s, [], [])   # 점수 값이 없으면 지어내지 않는다
+
+
+def test_paper_why_line_always_explains_trade_from_ledger_reason_only():
+    from moatradar import paper
+    b = paper._why_line({"side": "BUY", "ticker": "CTAS", "reason": "1회차, 첫 매수 (목표의 33%), S6 선정(점수표 통과): ROIC 27.2%, FCF 수익률 2.5%, 부채비율 0.52배"})
+    assert "S6" in b and "FCF 수익률 2.5%" in b and "ROIC 27.2%" in b and "첫 매수" in b
+    assert "실탄" in paper._why_line({"side": "BUY", "ticker": "SGOV", "reason": "비상금: x"})
+    assert "임시" in paper._why_line({"side": "SELL", "ticker": "VOO", "reason": "이유 없는 VOO 적립은 안 한다"})
+    assert "정리" in paper._why_line({"side": "SELL", "ticker": "X", "reason": "엔진 선정에서 60거래일 연속 탈락해서 매도"})
+    assert "평단 대비 -5.2%" in paper._why_line({"side": "BUY", "ticker": "X", "reason": "2회차, 하락 추가매수 (평단 대비 -5.2%)"})
+    s, q = _report_inputs()
+    assert "이유:" in paper.morning_text("버핏", "d", s, q, [], comment=None)   # AI 없이도 이유가 나간다
