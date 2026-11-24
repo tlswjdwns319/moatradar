@@ -126,6 +126,13 @@ RULES["X1 시총 가중에서 적자 기업(ROIC 0 미만)과 현금 마이너�
 RULES["X2 X1에 5년 최저 ROIC 10% 미만 기업 제외(값이 있고 미달일 때만)"] = {"capw": True,
     "filter": lambda m: not (m["roic"] is not None and m["roic"] < 0) and not (m["fcf"] is not None and m["fcf"] < 0)
     and not (m["roic5min"] is not None and m["roic5min"] < 0.10)}
+# 사전등록 8차(2026-11-24): 쇠퇴 기업 빼기. 시총 가중 지수에서 12-1개월 모멘텀이 0 미만인 종목(1년 넘게 내리막)만 뺀다. 기준값은 0 하나뿐이다.
+# 근거: Faber 2007의 추세 필터와 Jegadeesh-Titman 1993(약세 종목은 이후에도 약한 경향). 업종 분류 데이터가 없어 개별 종목 추세로 쇠퇴 기업을 근사한다. X0 대비로 읽는다.
+RULES["X3 시총 가중에서 12-1개월 모멘텀 0 미만(쇠퇴 중인 종목) 제외"] = {"capw": True,
+    "filter": lambda m: not (m.get("mom") is not None and m["mom"] < 0)}
+RULES["X4 X1(적자, 현금 마이너스 제외)에 X3(모멘텀 0 미만 제외)을 함께"] = {"capw": True,
+    "filter": lambda m: not (m["roic"] is not None and m["roic"] < 0) and not (m["fcf"] is not None and m["fcf"] < 0)
+    and not (m.get("mom") is not None and m["mom"] < 0)}
 # 사전등록 7차(2026-11-24): 새 정보 후보 1, 주식수 변화(자사주 매입 대 신주 발행). 공개 재무에 이미 있는 값이지만 가격 지표와 다른 정보다.
 # 근거: Pontiff-Woodgate 2008(순 주식 발행이 많은 회사는 이후 수익률이 낮고 줄이는 회사는 높다), Ikenberry 외 1995(자사주 매입 공시 뒤 초과수익).
 # 새 기준 값은 없고 품질 필터는 M1과 같다. bby는 주식수 변화율에 마이너스를 붙인 값(클수록 많이 줄였다).
