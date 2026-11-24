@@ -332,7 +332,7 @@ def new_today(ledger, today):
 
 def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=None, etf=None, max_new=None, notes=None, park=False, buys_only=False, n_max=N_MAX, extra_ok=None, hard_cap=None):
     """하루치 판단. buys_only면 장중 재확인용: 매도 판정(탈락 일수)과 파킹은 건너뛰고 오늘 남은 신규 매수 자리만 본다. prices에 없는 종목은 건드리지 않는다(가격을 모르면 사지도 팔지도 않는다)."""
-    picks = [t for t in picks if t in prices]
+    picks = [t for t in picks if t in prices and t not in (ledger.get("force_sell") or {})]   # 강제 정리 대상은 같은 날 다시 사지 않는다
     krw_mode = ledger.get("cash_krw") is not None
     if krw_mode and not fx:
         return ledger   # 환율을 모르면 환전을 못 하니 매매 안 한다
@@ -343,11 +343,12 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
             continue
         if ledger["positions"][t].get("kind") == "etf":
             continue   # ETF는 선정 탈락으로 안 판다(장기 보유)
-        if t in picks:
+        if t in picks and t not in (ledger.get("force_sell") or {}):
             ledger["dropped"][t] = 0
             continue
         ledger["dropped"][t] = ledger["dropped"].get(t, 0) + 1
-        if ledger["dropped"][t] >= DROP_SELL:
+        forced = (ledger.get("force_sell") or {}).get(t)
+        if ledger["dropped"][t] >= DROP_SELL or forced:
             pos = ledger["positions"].pop(t)
             px = prices[t] * (1 - COST)
             proceeds = pos["qty"] * px
@@ -366,7 +367,7 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
                                      "days": _days(pos["opened"], today), "closed": today,
                                      **({"pnl_krw": krw["pnl_krw"]} if krw else {})})
             ledger["trades"].append({"date": today, "ticker": t, "side": "SELL", "qty": pos["qty"], "price": px,
-                                     "reason": f"엔진 선정에서 {DROP_SELL}거래일 연속 탈락해서 매도", "strategy": strategy,
+                                     "reason": forced or f"엔진 선정에서 {DROP_SELL}거래일 연속 탈락해서 매도", "strategy": strategy,
                                      "pnl_usd": pnl, "pnl_pct": px / pos["avg_cost"] - 1, **krw})
             ledger["plans"].pop(t, None)
             ledger["dropped"].pop(t, None)
@@ -976,6 +977,8 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
     can_fx = fx is not None or ledger.get("start_krw") is None   # 원화 장부는 환율이 있어야 거래한다(그날 환율로 원가를 잡기 때문)
     if market_open_today and can_fx and not missing and TRADE_FROM_UTC <= now.hour < TRADE_TO_UTC and ledger.get("last_step") != today:
         rebase_bench(ledger, prices, today)   # 첫 거래일에만(거래 0건, 매매 단계 미실행 장부)
+        ledger["force_sell"] = {t: "ROIC 신뢰 불가(자본 0 이하이거나 100% 초과로 숫자가 부풀려짐)라 정리, 필터 적용 전에 산 종목"
+                                for t, q in ledger["positions"].items() if q.get("kind") != "etf" and (dets or {}).get(t) and not roic_trusted(dets[t])}
         if mode == "base":
             ledger = step(ledger, picks, prices, today, fx=fx, max_new=MAX_NEW, notes=base_notes(notes, timing), etf=etf, park="voo")
         elif mode == "timing":
@@ -993,6 +996,7 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
         else:
             ledger = step(ledger, picks, prices, today, strategy="BUFFETT", allow=timing, note=BUFFETT_NOTE, fx=fx,
                           etf=etf, max_new=MAX_NEW, notes=buffett_notes(notes, timing), park=True, buys_only=True, n_max=BUFFETT_N, extra_ok=extra, hard_cap=BUFFETT_MAX)
+    ledger.pop("force_sell", None)
     ledger.setdefault("report_queue", []).extend(ledger["trades"][n0:])
     now_iso = now.strftime("%Y-%m-%dT%H:%MZ")
     ledger["position_history"] = record_position_history(

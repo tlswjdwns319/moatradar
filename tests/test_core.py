@@ -1978,3 +1978,14 @@ def test_screen_buffett_step2_conviction_floor_and_extra_slots():
         return base if c else base
     assert screen._conv({"fcfy": 0.08, "de": 0.5, "revcagr3": 0.1, "opm_chg3": 0.0, "roic5min": 0.15}) == 5
     assert screen._conv({"fcfy": 0.08}) == 1 and screen._conv({}) == 0
+
+
+def test_paper_force_sell_untrusted_roic_holdings_even_if_still_picked():
+    from moatradar import paper
+    px = {"VOO": 500.0, "A": 100.0}
+    L = paper.new_ledger("2026-01-01", px)
+    paper.step(L, ["A"], px, "2026-01-01")
+    assert "A" in L["positions"]
+    L["force_sell"] = {"A": "ROIC 신뢰 불가 테스트"}
+    paper.step(L, ["A"], px, "2026-01-02")
+    assert "A" not in L["positions"] and L["trades"][-1]["side"] == "SELL" and "신뢰 불가" in L["trades"][-1]["reason"]
