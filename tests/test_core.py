@@ -2101,3 +2101,13 @@ def test_loose_filter_for_base_and_timing_only():
     assert t["AAA"][0] is False and "6%" in t["AAA"][1]   # 버핏 계좌(기본 하한)는 여전히 막는다
     t = P.apply_a_grade({"AAA": (True, "")}, ["AAA"], {"AAA": {"fcfy": None}}, P.LOOSE_FCFY)
     assert t["AAA"][0] is False                     # 값이 없으면 완화 문에서도 대기
+
+
+def test_buffett_account_only_buys_voo_in_real_fear():
+    from moatradar import paper as P
+    closes = [100.0] * 200 + [100.0 - i * 0.2 for i in range(60)]   # 1년 고점 대비 약 -12%
+    assert P.etf_ok(closes)[0] is True                               # 기본 -10% 문은 통과
+    assert P.etf_ok(closes, P.BUFFETT_ETF_DIP)[0] is False           # 버핏 -20% 문은 아직 대기
+    deep = [100.0] * 200 + [100.0 - i * 0.4 for i in range(60)]      # 약 -24%
+    assert P.etf_ok(deep, P.BUFFETT_ETF_DIP)[0] is True
+    assert P.BUFFETT_ETFS == ("VOO",)
