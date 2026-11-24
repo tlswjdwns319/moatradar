@@ -62,6 +62,11 @@ RULES = {
         "filter": lambda m: m.get("mom") is not None and m["roic"] is not None and m["fcf"] is not None and m["de"] is not None
         and m["fcfy"] is not None and 0.12 <= m["roic"] <= 1.0 and m["fcf"] > 0,
         "rank": lambda m: m["mom"], "n": 20},
+    # 사전등록 3차(2026-11-24): 할인 가격 찾기. 근거: 그레이엄, 버핏의 안전마진(좋은 회사를 평소보다 싸게). 새 기준 값을 튜닝하지 않고 품질 필터는 M1과 같다.
+    "M5 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 자기 3년 평균보다 FCF 수익률이 가장 높은 20(싸진 정도)": {
+        "filter": lambda m: m.get("disc") is not None and m["roic"] is not None and m["fcf"] is not None and m["de"] is not None
+        and m["fcfy"] is not None and 0.12 <= m["roic"] <= 1.0 and m["fcf"] > 0,
+        "rank": lambda m: m["disc"], "n": 20},
 }
 
 
@@ -220,6 +225,30 @@ def price_before(rows, d):
             break
         last = r
     return last
+
+
+def fcfy_at(annual, rows, splits, d):
+    """d 시점 FCF 수익률(그 시점에 알 수 있는 재무와 직전 종가만). 못 구하면 None."""
+    sh = fundamentals.pick(annual.get("shares"), d)
+    pb = price_before(rows, d)
+    f = fundamentals.features(annual, d)
+    if not (sh and sh > 0 and pb and f["fcf"] is not None):
+        return None
+    factor = 1.0
+    for sd, ratio in splits:
+        if sd >= d:
+            factor *= ratio
+    mcap = pb[2] * sh * factor
+    return f["fcf"] / mcap if mcap > 0 else None
+
+
+def discount_vs_own(annual, rows, splits, d):
+    """지금 FCF 수익률 / 최근 3년(1, 2, 3년 전 같은 날) FCF 수익률의 중앙값. 클수록 자기 역사 대비 싸다. 세 시점 중 하나라도 없거나 0 이하면 None."""
+    now = fcfy_at(annual, rows, splits, d)
+    past = [fcfy_at(annual, rows, splits, _plus(d, -365 * k)) for k in (1, 2, 3)]
+    if now is None or now <= 0 or any(x is None or x <= 0 for x in past):
+        return None
+    return now / sorted(past)[1]
 
 
 def momentum(rows, d):
@@ -406,7 +435,7 @@ def run(universe, annuals, prices, bench, berk=(), open_out=None):
                 rets[t] = r
             if t in annuals and r is not None:
                 held = held_at(berk, d0)
-                scored[t] = {**metrics(annuals[t], rows, spl, d0), "mom": momentum(rows, d0), "ret": r, "held": (t in held) if held is not None else None}
+                scored[t] = {**metrics(annuals[t], rows, spl, d0), "mom": momentum(rows, d0), "disc": discount_vs_own(annuals[t], rows, spl, d0), "ret": r, "held": (t in held) if held is not None else None}
         row = {"date": d0, "bench": br, "universe": sum(allr) / len(allr) if allr else None,
                "scored": len(scored), "rules": {}}
         hold, bret = buffett_step(hold, scored, br)
