@@ -32,8 +32,8 @@ RULES = {"G0 금 15% 상시": lambda g, s: True,
          "G4 주식이 1년 고점 대비 -10% 이상 빠졌을 때만": lambda g, s: s[-1] <= 0.90 * max(s[-LOOK:])}
 
 
-def fetch_rows(ticker):
-    p1 = int(datetime.strptime(START, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp())
+def fetch_rows(ticker, start=None):
+    p1 = int(datetime.strptime(start or START, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp())
     import time
     url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?period1={p1}&period2={int(time.time()) + 86400}&interval=1d&events=div%7Csplit")
     with urllib.request.urlopen(urllib.request.Request(url, headers=screen.UA), timeout=30) as r:
