@@ -2064,3 +2064,18 @@ def test_screen_run_members_filters_candidates():
     import inspect
     from moatradar import screen
     assert "members" in inspect.signature(screen.run).parameters
+
+
+def test_screen_added_dates_and_members_pit():
+    from moatradar import screen
+    page = ("<table><tr><th>Symbol</th><th>Security</th><th>Date added</th></tr>"
+            "<tr><td>OLD1</td><td>a</td><td>1957-03-04</td></tr>"
+            "<tr><td>NEW1</td><td>b</td><td>2024-03-18</td></tr>"
+            "<tr><td>ODD</td><td>c</td><td></td></tr></table>")
+    added = screen.parse_added_dates(page)
+    assert added == {"OLD1": "1957-03-04", "NEW1": "2024-03-18", "ODD": ""}
+    cur = {"OLD1", "NEW1", "ODD"}
+    assert screen.members_pit(cur, added, [], "2023-01-01") == {"OLD1", "ODD"}
+    assert screen.members_pit(cur, added, [], "2025-01-01") == cur
+    ch = [("2024-06-01", "", "GONE")]
+    assert screen.members_pit(cur, added, ch, "2023-01-01") == {"OLD1", "ODD", "GONE"}

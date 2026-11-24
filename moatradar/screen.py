@@ -219,6 +219,34 @@ def parse_constituents(page):
     raise RuntimeError("위키에서 구성 종목 표를 못 찾음")
 
 
+def parse_added_dates(page):
+    """위키 현재 구성 종목 표의 'Date added' 열. 반환 {티커: 'YYYY-MM-DD'}(날짜를 못 읽은 종목은 빈 문자열 = 항상 구성원으로 취급)."""
+    p = _Table()
+    p.feed(page)
+    for t in p.tables:
+        if t and t[0] and any(k in t[0][0] for k in ("Symbol", "Ticker")):
+            head = t[0]
+            idx = next((i for i, h in enumerate(head) if "Date added" in h), None)
+            if idx is None:
+                raise RuntimeError("위키 구성 종목 표에 'Date added' 열이 없음")
+            out = {}
+            for r in t[1:]:
+                if r and r[0].strip() and len(r) > idx:
+                    m = re.search(r"\d{4}-\d{2}-\d{2}", r[idx])
+                    out[_norm_tk(r[0])] = m.group(0) if m else ""
+            return out
+    raise RuntimeError("위키에서 구성 종목 표를 못 찾음")
+
+
+def members_pit(current, added, changes, date):
+    """date 시점 구성 종목 추정. 현재 구성원 중 편입일이 date 이후인 종목은 뺀다(미래 편입 배제).
+    변경 이력을 읽었으면 date 이후 제외된 종목도 되살린다."""
+    m = {t for t in current if (added.get(t) or "") <= date}
+    if changes:
+        m |= members_at(current, changes, date) - set(current)
+    return m
+
+
 def _norm_tk(x):
     return re.sub(r"\[.*?\]", "", x or "").strip().upper().replace(".", "-")
 
@@ -248,7 +276,8 @@ def parse_changes(page):
                 if add or rem:
                     out.append((prev, add, rem))
             return out
-    raise RuntimeError("위키에서 구성 종목 변경 표를 못 찾음")
+    heads = [" | ".join(c[:6] for c in (t[0] if t else []))[:90] for t in p.tables[:6]]
+    raise RuntimeError(f"위키에서 구성 종목 변경 표를 못 찾음(읽은 표 {len(p.tables)}개, 머리글 {heads})")
 
 
 def members_at(current, changes, date):
@@ -752,18 +781,27 @@ def main(data_dir, universe_name="sp500", pit=False):
     if pit:
         if universe_name != "sp500":
             raise RuntimeError("시점 보정은 sp500만 지원")
-        changes = load_changes()
-        if len(changes) < 100:
-            raise RuntimeError(f"변경 이력이 너무 적음({len(changes)}건). 위키 표 구조가 바뀐 듯")
+        with urllib.request.urlopen(urllib.request.Request(WIKI["sp500"][0], headers=UA), timeout=30) as r:
+            page = r.read().decode("utf-8")
+        added = parse_added_dates(page)
         cur_set = set(uni)
-        removed = {r for d, a, r in changes if r and d >= "2010-01-01"}
-        uni = sorted(cur_set | removed)   # 중간에 빠진 종목도 가격을 받아 후보에 넣는다(받을 수 있는 것만)
-        members = lambda d0, _c=cur_set, _ch=changes: members_at(_c, _ch, d0)
-        for chk in ("2011-01-01", "2016-01-01", "2021-01-01"):   # 표를 잘못 읽었으면 복원 명단 크기가 500에서 크게 벗어난다
+        try:
+            changes = parse_changes(page)
+            if len(changes) < 100:
+                raise RuntimeError(f"변경 이력이 너무 적음({len(changes)}건)")
+        except Exception as ex:   # 변경 표를 못 읽어도 편입일만으로 '미래 편입 배제'는 된다. 제외 종목 복원은 못 한다
+            print(f"[screen] 변경 이력 못 읽음, 편입일만 사용: {ex}")
+            changes = []
+        removed = {r for d, a_, r in changes if r and d >= "2010-01-01"} - cur_set
+        uni = sorted(cur_set | removed)
+        members = lambda d0, _c=cur_set, _a=added, _ch=changes: members_pit(_c, _a, _ch, d0)
+        lo, hi = (470, 530) if changes else (250, 530)
+        for chk in ("2011-01-01", "2016-01-01", "2021-01-01"):   # 표를 잘못 읽었으면 복원 명단 크기가 이상해진다
             n_chk = len(members(chk))
-            if not 470 <= n_chk <= 530:
-                raise RuntimeError(f"{chk} 시점 복원 명단이 {n_chk}개. 변경 표를 잘못 읽은 듯")
-        print(f"[screen] 시점 보정: 변경 {len(changes)}건, 현재 {len(cur_set)}개 + 중간 제외 {len(removed - cur_set)}개를 후보 풀에 추가")
+            print(f"[screen] {chk} 시점 복원 명단 {n_chk}개")
+            if not lo <= n_chk <= hi:
+                raise RuntimeError(f"{chk} 시점 복원 명단이 {n_chk}개. 표를 잘못 읽은 듯")
+        print(f"[screen] 시점 보정: 편입일 {sum(1 for v in added.values() if v)}개, 변경 {len(changes)}건, 중간 제외 {len(removed)}개 추가")
     ciks = fundamentals.load_cik_map()
     annuals, prices, miss_f, miss_p = {}, {}, [], []
     from concurrent.futures import ThreadPoolExecutor
