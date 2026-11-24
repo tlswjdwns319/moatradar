@@ -872,6 +872,21 @@ def _plain(text):
 _FUND_SET = set(ETFS) | set(HEDGES) | {PARK_CASH, BENCH}
 
 
+import re
+
+
+def _conv_lines(tk, s, rs=""):
+    """종목마다 확신 점수 게이지를 빠짐없이 낸다. 사유에 적힌 점수가 있으면 그것, 없으면 지금 기준 점수, 둘 다 없으면 값이 없다고 적는다(지어내지 않는다)."""
+    mc = re.search(r"근거 충족 (\d)/(\d)", rs or "")
+    if mc:
+        n, m = int(mc.group(1)), int(mc.group(2))
+        return [f"엔진 확신 점수 {n}/{m} (재무 조건 {m}개 중 {n}개 통과)", "\U0001F7E9" * n + "\u2B1C" * (m - n)]
+    cv = (s.get("conv") or {}).get(tk)
+    if cv:
+        return [f"엔진 확신 점수 {cv[0]}/{cv[1]} (지금 기준으로 다시 센 값)", "\U0001F7E9" * cv[0] + "\u2B1C" * (cv[1] - cv[0])]
+    return ["엔진 확신 점수 값 없음 (지금 후보 명단에 없어서 못 셈)"]
+
+
 _SPLIT = "\x00"   # 보고를 메시지 여러 개로 나누는 자리 표시
 
 
@@ -912,11 +927,8 @@ def _morning_raw(label, today, s, queue, extras, comment=None):
                 elif s.get("equity") and rs.startswith("현금 파킹"):
                     f = amt / (s["equity"] * PARK_DAILY)
                     lines += [f"VOO 임시 보관: 하루 한도(총자산의 {PARK_DAILY * 100:.0f}%) 중 얼마나 썼나", f"{_bar(f, '\U0001F7E8', '\U0001F7E8')}", f"{f * 100:.0f}%"]
-                else:
-                    mc = re.search(r"근거 충족 (\d)/(\d)", rs)
-                    if mc:   # 엔진이 매긴 확신 점수. 장부 사유에 적힌 숫자만 쓴다
-                        n, m = int(mc.group(1)), int(mc.group(2))
-                        lines += [f"엔진 확신 점수 {n}/{m} (재무 조건 {m}개 중 {n}개 통과)", f"{'\U0001F7E9' * n}{'\u2B1C' * (m - n)}"]
+                elif t["ticker"] not in _FUND_SET:
+                    lines += _conv_lines(t["ticker"], s, rs)
             else:
                 pp = t.get("pnl_pct", 0)
                 lines += [f"{'벌었다' if pp > 0 else '잃었다' if pp < 0 else '본전'} ${t.get('pnl_usd', 0):+,.2f} ({pp * 100:+.1f}%)", f"{_bar(pp * 2, '\U0001F7E5', '\U0001F7E6')}"]
@@ -937,12 +949,9 @@ def _morning_raw(label, today, s, queue, extras, comment=None):
             pp = p.get("pnl_pct_krw", p.get("pnl_pct"))
             val = _man(p["value_krw"]) if p.get("value_krw") else f"${p['value']:,.2f}"
             lines += ["", f"{tlabel(p['ticker'])} {val}" + (f" ({pp * 100:+.1f}%)" if pp is not None else "")]
-            cv = (s.get("conv") or {}).get(p["ticker"])
-            if cv:
-                lines += [f"확신 점수(지금 기준) {cv[0]}/{cv[1]}", "\U0001F7E9" * cv[0] + "\u2B1C" * (cv[1] - cv[0])]
+            lines += _conv_lines(p["ticker"], s)
             fp = p.get("fill_pct")
-            if fp is not None:
-                lines += [f"넣기로 한 돈 중 채운 비율 {fp * 100:.0f}%", _bar(fp, "\U0001F7E8", "\U0001F7E8")]
+            lines += [f"넣기로 한 돈 중 채운 비율 {fp * 100:.0f}%", _bar(fp, "\U0001F7E8", "\U0001F7E8")] if fp is not None else ["채운 비율 값 없음"]
         if etfs:
             lines += ["", "ETF: " + ", ".join(f"{tlabel(p['ticker'])} {_man(p['value_krw']) if p.get('value_krw') else '$' + format(p['value'], ',.2f')}" for p in etfs)]
     if s.get("waiting"):

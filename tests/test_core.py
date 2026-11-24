@@ -1823,7 +1823,11 @@ def test_paper_morning_text_shows_conviction_score_gauge_from_reason_only():
     t = paper.morning_text("버핏", "d", s, q, [])
     assert "엔진 확신 점수 4/5" in t and "\n\U0001F7E9\U0001F7E9\U0001F7E9\U0001F7E9\u2B1C\n" in t   # 게이지는 한 줄에 혼자(안 잘리게)
     q[0]["reason"] = "1회차, 첫 매수"
-    assert "확신 점수" not in paper.morning_text("버핏", "d", s, q, [])   # 사유에 점수가 없으면 지어내지 않는다
+    t2 = paper.morning_text("버핏", "d", s, q, [])   # 사유에 점수가 없고 지금 점수도 없으면 값 없음이라고 적는다(지어내지 않음)
+    assert "확신 점수 값 없음" in t2 and "\U0001F7E9" not in t2
+    s["conv"] = {q[0]["ticker"]: [3, 5]}
+    t3 = paper.morning_text("버핏", "d", s, q, [])   # 지금 점수가 있으면 그 값으로 게이지를 낸다
+    assert "엔진 확신 점수 3/5 (지금 기준으로 다시 센 값)" in t3
 
 
 def test_paper_dividend_journal_in_summary_and_report_line():
@@ -1926,7 +1930,7 @@ def test_paper_morning_text_lists_holdings_with_gauges_and_etf_line():
                       {"ticker": "SGOV", "value": 743.0, "value_krw": 999000.0, "pnl_pct": 0.0, "fill_pct": 2.0}]
     s["conv"] = {"CTAS": [4, 5]}
     t = paper.morning_text("버핏", "d", s, [], [])
-    assert "지금 들고 있는 종목 1개" in t and "확신 점수(지금 기준) 4/5" in t and "\n\U0001F7E9\U0001F7E9\U0001F7E9\U0001F7E9\u2B1C\n" in t
+    assert "지금 들고 있는 종목 1개" in t and "엔진 확신 점수 4/5 (지금 기준으로 다시 센 값)" in t and "\n\U0001F7E9\U0001F7E9\U0001F7E9\U0001F7E9\u2B1C\n" in t
     assert "넣기로 한 돈 중 채운 비율 33%" in t and "ETF: " in t and "SGOV" in t
     s["conv"] = {}
     assert "확신 점수(지금 기준)" not in paper.morning_text("버핏", "d", s, [], [])   # 점수 값이 없으면 지어내지 않는다
@@ -2004,3 +2008,14 @@ def test_paper_morning_messages_split_into_readable_chunks_with_account_tag():
     joined = paper.morning_text("버핏", "2026-11-24", s, q, ["배당 받았다: 테스트"])
     assert "어젯밤 거래" in joined and "\x00" not in joined
     assert len(paper.morning_messages("버핏", "d", s, [], [])) >= 1   # 거래 없어도 요약은 나간다
+
+
+def test_paper_every_bought_stock_gets_a_conviction_gauge_line_in_trades_and_holdings():
+    from moatradar import paper
+    s, q = _report_inputs()
+    q.append(dict(q[0], ticker="ZZZ", reason="1회차, 첫 매수"))
+    s["positions"] = [{"ticker": q[0]["ticker"], "value": 100.0, "value_krw": 130000.0, "pnl_pct": 0.0, "fill_pct": 0.3},
+                      {"ticker": "ZZZ", "value": 100.0, "value_krw": 130000.0, "pnl_pct": 0.0}]
+    t = paper.morning_text("버핏", "d", s, q, [])
+    assert t.count("엔진 확신 점수") == 4   # 거래 두 건과 보유 두 종목, 하나도 빠지지 않는다
+    assert "채운 비율 값 없음" in t
