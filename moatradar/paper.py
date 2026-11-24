@@ -91,11 +91,21 @@ def etf_ok(closes, dip=None):
     return True, f"ETF 눌림 (1년 고점 대비 {dd * 100:+.1f}%)"
 
 
-def hedge_entry(t, closes, passed):
+def gold_krw_ok(krw_closes, look=252):
+    """금은 원화(KRX 금현물 대용) 가격의 12개월 수익률이 0을 넘을 때만 산다. 2005~2026 원화 시험(goldkrw)에서 연 12.6%, 낙폭 -26%로
+    주식만(12.2%, -30%)보다 낫고, 금이 크게 오른 해 시작일에 92%가 켜져 있었다. 다만 2016년 이후 구간은 주식만보다 낮아(15.0 대 15.6)
+    미리 정한 통과 조건은 못 채웠다. 사용자 허용으로 쓴다."""
+    if len(krw_closes) <= look:
+        return False, "원화 금값 자료 부족"
+    r = krw_closes[-1] / krw_closes[-1 - look] - 1
+    return r > 0, f"원화 금값 12개월 {r * 100:+.1f}% (0 초과여야 매수)"
+
+
+def hedge_entry(t, closes, passed, krw=None):
     """방어자산 매수 판단 항목. 시험 통과 자산이거나 사용자가 허용한 자산만 판단하고, 나머지는 None(사지 않는다)."""
     if t not in passed and t not in HEDGE_OVERRIDE:
         return None
-    ok, msg = hedge_ok(closes)
+    ok, msg = gold_krw_ok(krw) if krw else hedge_ok(closes)
     if ok and t not in passed:
         msg += ", 과거 시험은 탈락(VOO 수익률 미달)이나 사용자 지시로 허용"
     return ok, msg
@@ -1393,7 +1403,7 @@ def account_inputs(last, closes, allowed=()):
     timing_b = apply_a_grade(apply_conv_floor(nt, [t for t in bpicks if t in raw], bdet), [t for t in bpicks if t in raw], bdet, top_floor=BUFFETT_TOP_FCFY)   # 버핏 계좌용: A급만
     etf = {t: etf_ok(closes[t]) for t in ETFS if t in closes}
     for t in HEDGES:   # 방어자산은 추세 규칙, 매매 방식은 ETF와 같다
-        e = hedge_entry(t, closes[t], allowed) if t in closes else None
+        e = hedge_entry(t, closes[t], allowed, closes.get(t + "@KRW")) if t in closes else None
         if e is not None:
             etf[t] = e
     etf_b = {t: etf_ok(closes[t], BUFFETT_ETF_DIP) for t in BUFFETT_ETFS if t in closes}
@@ -1423,9 +1433,12 @@ def main(data_dir, today=None):
     m3n = next((n for n in last["rules"] if n.startswith("M3")), None)
     m3 = last["rules"][m3n]["picks"] if m3n else []
     prices, closes, bench_date, divs = {}, {}, None, {}
+    gold_rows = {}
     for t in set(picks) | set(bpicks) | set(m3) | set(ETFS) | set(HEDGES) | held | {BENCH, PARK_CASH} | (shadow_tickers(last) if now.hour >= TRADE_TO_UTC else set()):
         try:
             rows, _, dv = screen.fetch_full(t)
+            if t in HEDGES:
+                gold_rows[t] = rows
             divs[t] = dv
             prices[t] = rows[-1][2]
             closes[t] = [r[2] for r in rows]
@@ -1435,6 +1448,18 @@ def main(data_dir, today=None):
             print(f"[paper] {t} 가격 실패 {type(ex).__name__} (건드리지 않음)")
     if BENCH not in prices:
         raise RuntimeError("VOO 가격을 못 받음")
+    if gold_rows:   # 금 신호는 원화 가격(금 시세 x 원달러)으로 본다. 환율을 못 받으면 달러 기준 예전 규칙으로 돌아간다
+        try:
+            fxd = {r[0]: r[2] for r in screen.fetch_full("KRW=X")[0]}
+            for t, rows in gold_rows.items():
+                last_fx, ser = None, []
+                for d, _a, c in rows:
+                    last_fx = fxd.get(d, last_fx)
+                    if last_fx is not None:
+                        ser.append(c * last_fx)
+                closes[t + "@KRW"] = ser
+        except Exception as ex:
+            print(f"[paper] 환율 시세 실패 {type(ex).__name__}: 금은 달러 기준 규칙으로 판단")
     if m3:
         watch_update(base / "paper" / "watch_momentum.json", last.get("date"), m3, prices, today)
     if now.hour >= TRADE_TO_UTC:   # 하루 한 번(아침 실행). 그림자 포트폴리오는 가격 수집이 많아서 장중 반복 실행에서는 안 한다

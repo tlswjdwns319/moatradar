@@ -2161,3 +2161,13 @@ def test_buffett_swap_needs_full_slots_expensive_holding_and_perfect_candidate()
     led["positions"].pop("H0")
     dets["NEW"] = full
     assert P.swap_pair(led, ["NEW"], allow, dets, "2026-11-25") is None     # 슬롯이 비어 있으면 그냥 사면 된다
+
+
+def test_gold_signal_uses_krw_momentum_and_falls_back_to_usd_rule():
+    from moatradar import paper as P
+    up = [100.0 + i * 0.1 for i in range(300)]
+    down = [200.0 - i * 0.1 for i in range(300)]
+    assert P.gold_krw_ok(up)[0] is True and P.gold_krw_ok(down)[0] is False
+    assert P.gold_krw_ok(up[:100])[0] is False                       # 자료 부족이면 안 산다
+    assert P.hedge_entry("GLD", [100.0] * 300, set(), krw=down)[0] is False   # 달러 가격이 멀쩡해도 원화 금값이 꺾이면 대기
+    assert P.hedge_entry("GLD", [100.0] * 300, set()) is not None             # 원화 자료가 없으면 예전 규칙
