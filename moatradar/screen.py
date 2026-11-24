@@ -125,6 +125,18 @@ RULES["X1 시총 가중에서 적자 기업(ROIC 0 미만)과 현금 마이너�
 RULES["X2 X1에 5년 최저 ROIC 10% 미만 기업 제외(값이 있고 미달일 때만)"] = {"capw": True,
     "filter": lambda m: not (m["roic"] is not None and m["roic"] < 0) and not (m["fcf"] is not None and m["fcf"] < 0)
     and not (m["roic5min"] is not None and m["roic5min"] < 0.10)}
+# 사전등록 7차(2026-11-24): 새 정보 후보 1, 주식수 변화(자사주 매입 대 신주 발행). 공개 재무에 이미 있는 값이지만 가격 지표와 다른 정보다.
+# 근거: Pontiff-Woodgate 2008(순 주식 발행이 많은 회사는 이후 수익률이 낮고 줄이는 회사는 높다), Ikenberry 외 1995(자사주 매입 공시 뒤 초과수익).
+# 새 기준 값은 없고 품질 필터는 M1과 같다. bby는 주식수 변화율에 마이너스를 붙인 값(클수록 많이 줄였다).
+RULES["N1 품질 필터(ROIC 12~100%, FCF 흑자, 부채비율 계산 가능) 중 주식수를 가장 많이 줄인 20"] = {
+    "filter": lambda m: m["roic"] is not None and m["fcf"] is not None and m["de"] is not None and m.get("nsi") is not None
+    and 0.12 <= m["roic"] <= 1.0 and m["fcf"] > 0,
+    "rank": lambda m: -m["nsi"], "n": 20}
+RULES["N2 N1에 FCF 수익률 있는 종목 중 ROIC순위+FCF수익률순위+주식수감소순위 합산 상위 20"] = {
+    "filter": lambda m: m["roic"] is not None and m["fcf"] is not None and m["de"] is not None and m.get("nsi") is not None and m["fcfy"] is not None
+    and 0.12 <= m["roic"] <= 1.0 and m["fcf"] > 0,
+    "combo": ("roic", "fcfy", "bby"), "n": 20}
+RULES["N3 품질 필터 없이 주식수를 가장 많이 줄인 20"] = {"filter": lambda m: m.get("nsi") is not None, "rank": lambda m: -m["nsi"], "n": 20}
 VARIANTS = [(n, k) for k in (1, 4) for n in (10, 20, 30, 50)]
 LOOKBACK = 12  # 워크포워드가 성적을 보는 직전 분기 수(3년)
 WF = "W1 워크포워드(변형 8개 중 직전 3년 최고를 매년 선택)"
@@ -276,6 +288,17 @@ def discount_vs_own(annual, rows, splits, d):
     if now is None or now <= 0 or any(x is None or x <= 0 for x in past):
         return None
     return now / sorted(past)[1]
+
+
+def share_change(annual, splits, d):
+    """최근 1년 희석 주식수 변화율(음수면 자사주 매입으로 줄었다). d 시점에 알 수 있는 값만 쓰고, 그사이 분할은 비율로 맞춘다. 없으면 None."""
+    now, prev = fundamentals.pick(annual.get("shares"), d), fundamentals.pick(annual.get("shares"), _plus(d, -365))
+    if not (now and prev and now > 0 and prev > 0):
+        return None
+    for sd, ratio in splits:
+        if _plus(d, -365) <= sd < d:
+            prev *= ratio
+    return now / prev - 1
 
 
 def momentum(rows, d):
@@ -477,7 +500,8 @@ def run(universe, annuals, prices, bench, berk=(), open_out=None):
                 rets[t] = r
             if t in annuals and r is not None:
                 held = held_at(berk, d0)
-                scored[t] = {**metrics(annuals[t], rows, spl, d0), "mom": momentum(rows, d0), "disc": discount_vs_own(annuals[t], rows, spl, d0), "ret": r, "held": (t in held) if held is not None else None}
+                scored[t] = {**metrics(annuals[t], rows, spl, d0), "mom": momentum(rows, d0), "nsi": share_change(annuals[t], spl, d0), "disc": discount_vs_own(annuals[t], rows, spl, d0), "ret": r, "held": (t in held) if held is not None else None}
+                scored[t]["bby"] = -scored[t]["nsi"] if scored[t]["nsi"] is not None else None
         row = {"date": d0, "bench": br, "universe": sum(allr) / len(allr) if allr else None,
                "scored": len(scored), "rules": {}}
         hold, bret = buffett_step(hold, scored, br)
