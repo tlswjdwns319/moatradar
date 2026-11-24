@@ -20,6 +20,8 @@ DIP = 0.05            # 평단보다 5% 이상 내리면 추가매수 후보(눌
 RISE = 0.05           # 평단보다 5% 이상 오르면 추가매수 후보(상승 확인)
 ADD_FRAC = 0.5        # 추가매수는 남은 목표의 절반, 단 최소 첫 매수 크기
 STOP_ADD_DD = 0.20    # 평단보다 20% 넘게 빠지면 더 안 산다(물타기 중단)
+LOOSE_CONV_MIN = 2   # 기본, 타이밍 계좌의 근거 충족 최소 점수(2026-11-25 완화: 엔진 재생 백테스트에서 3/5와 FCF 6% 문은 현금만 40% 놀게 했다)
+LOOSE_FCFY = -1.0    # 기본, 타이밍 계좌는 FCF 수익률 하한을 두지 않는다(값이 없으면 여전히 대기). 버핏 계좌만 A급 6% 하한 유지
 CONV_MIN = 3          # 타이밍, 버핏 계좌는 근거 충족이 이 값 미만이면 후보여도 대기(사용자 요청으로 무턱대고 사지 않게, 내가 정한 값, 검증 전). 기본 계좌는 비교 기준이라 적용 안 함
 ROIC_CAP = 1.0         # ROIC가 100%를 넘으면 투하자본이 너무 작아 숫자가 부풀려진 것으로 보고 믿지 않는다(내가 정한 상식선, 백테스트 전)
 MAX_HOLD = 25          # 개별 종목 보유 수 상한(계좌가 지저분해지지 않게). ETF, 파킹은 제외
@@ -1166,7 +1168,7 @@ def buffett_notes(notes, timing=None):
 def base_notes(notes, timing=None):
     """기본 계좌는 가격 시점을 안 보는 비교 기준이라, 왜 오늘 샀는지(첫 거래일에 선정 종목을 바로 담음)와 참고용 타이밍 수치를 같이 적는다."""
     t0 = timing or {}
-    return {t: f"{n} / 기본 계좌는 가격 시점은 안 보고 버핏 필터(확신 점수 3/5 이상, FCF 수익률 6% 이상)만 통과하면 담는다" + (f", {t0[t][1]}" if t in t0 and t0[t][1] else "") for t, n in (notes or {}).items()}
+    return {t: f"{n} / 기본 계좌는 가격 시점은 안 보고 완화한 필터(확신 점수 2/5 이상, FCF 수익률 하한 없음)만 통과하면 담는다" + (f", {t0[t][1]}" if t in t0 and t0[t][1] else "") for t, n in (notes or {}).items()}
 
 
 def roic_trusted(d):
@@ -1211,25 +1213,27 @@ def buffett_picks(last):
     return out, notes
 
 
-def apply_a_grade(timing, tickers, dets):
+def apply_a_grade(timing, tickers, dets, min_fcfy=None):
     """버핏 계좌 신규 매수는 A급만: 후보 규칙 이름대로 FCF 수익률이 MIN_FCFY 이상이어야 한다(점수표 통과로 보유만 유지되는 종목은 새로 사지 않는다).
     값이 없으면 안 산다(추정 안 함). 이미 가진 종목은 영향 없다."""
     from .screen import MIN_FCFY
+    floor = MIN_FCFY if min_fcfy is None else min_fcfy
     for t in tickers:
         fy = (dets.get(t) or {}).get("fcfy")
         if fy is None:
             timing[t] = (False, "대기: FCF 수익률 값 없음 (A급 판정 불가)")
-        elif fy < MIN_FCFY:
-            timing[t] = (False, f"대기: FCF 수익률 {fy * 100:.1f}%가 {MIN_FCFY * 100:.0f}% 미만 (A급 아님)")
+        elif fy < floor:
+            timing[t] = (False, f"대기: FCF 수익률 {fy * 100:.1f}%가 {floor * 100:.0f}% 미만 (A급 아님)")
     return timing
 
 
-def apply_conv_floor(timing, tickers, dets):
+def apply_conv_floor(timing, tickers, dets, cmin=None):
     """근거 충족이 CONV_MIN 미만인 종목은 타이밍 판정을 대기로 덮는다(타이밍, 버핏 계좌가 이 판정을 쓴다)."""
     for t in tickers:
         n, tot = conviction(dets.get(t))
-        if n < CONV_MIN:
-            timing[t] = (False, f"대기: 근거 충족 {n}/{tot} (최소 {CONV_MIN} 필요)")
+        need = CONV_MIN if cmin is None else cmin
+        if n < need:
+            timing[t] = (False, f"대기: 근거 충족 {n}/{tot} (최소 {need} 필요)")
     return timing
 
 
@@ -1305,8 +1309,8 @@ def account_inputs(last, closes, allowed=()):
     raw = {t: timing_ok(closes[t]) for t in closes if t != BENCH}
     ab = [t for t in picks if t in raw]
     # 사용자 결정(2026-11-24): 세 계좌 모두 버핏 필터(확신 점수 3/5 이상 + A급 FCF 수익률 6% 이상)를 새 매수 문으로 쓴다
-    timing = apply_a_grade(apply_conv_floor(dict(raw), ab, sdet), ab, sdet)   # 타이밍 계좌: 가격 추세 + 버핏 필터
-    timing_base = apply_a_grade(apply_conv_floor({t: (True, "") for t in raw}, ab, sdet), ab, sdet)   # 기본 계좌: 가격 추세는 안 보고 버핏 필터만
+    timing = apply_a_grade(apply_conv_floor(dict(raw), ab, sdet, LOOSE_CONV_MIN), ab, sdet, LOOSE_FCFY)   # 타이밍 계좌: 가격 추세 + 완화한 필터(점수 2/5)
+    timing_base = apply_a_grade(apply_conv_floor({t: (True, "") for t in raw}, ab, sdet, LOOSE_CONV_MIN), ab, sdet, LOOSE_FCFY)   # 기본 계좌: 가격 추세는 안 보고 완화한 필터만
     nt = {t: (True, "") for t in raw}   # 버핏 계좌는 가격 추세를 안 본다(이동평균과 급락 필터 없음). 확신 점수 하한과 A급 FCF 조건은 그대로
     timing_b = apply_a_grade(apply_conv_floor(nt, [t for t in bpicks if t in raw], bdet), [t for t in bpicks if t in raw], bdet)   # 버핏 계좌용: A급만
     etf = {t: etf_ok(closes[t]) for t in ETFS if t in closes}

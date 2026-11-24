@@ -1576,7 +1576,7 @@ def test_paper_trade_reasons_carry_real_timing_numbers_and_why_today():
     notes = {"AAA": "엔진 S2 선정: ROIC 50%", "BBB": "엔진 S2 선정: ROIC 40%"}
     assert msg in P.timing_notes(notes, timing)["AAA"]                       # 타이밍 계좌: 오늘 산 근거 수치
     b = P.base_notes(notes, timing)
-    assert "가격 시점은 안 보고 버핏 필터" in b["AAA"] and "200일선 아래" in b["BBB"]   # 기본 계좌: 가격은 안 보고 버핏 필터만, 사유가 있으면 같이 적는다
+    assert "가격 시점은 안 보고 완화한 필터" in b["AAA"] and "200일선 아래" in b["BBB"]   # 기본 계좌: 가격은 안 보고 버핏 필터만, 사유가 있으면 같이 적는다
     bf = P.buffett_notes({"AAA": "S6 선정: ROIC 30% + 타이밍 통과"}, timing)
     assert msg in bf["AAA"]
 
@@ -2088,3 +2088,16 @@ def test_enginebt_helpers():
     p = enginebt._with_empty_rules({"date": "2012-01-01", "rules": {"S2 x": {"picks": ["A"]}}})
     assert any(n.startswith("S5") for n in p["rules"]) and any(n.startswith("S6") for n in p["rules"])
     assert p["rules"]["S2 x"]["picks"] == ["A"]
+
+
+def test_loose_filter_for_base_and_timing_only():
+    from moatradar import paper as P
+    dets = {"AAA": {"fcfy": 0.02, "de": 0.5, "rev_cagr": 0.1, "opm_chg": 0.01, "roic_min5": 0.15, "roic": 0.2}}
+    # 완화 문(점수 2/5, FCF 하한 없음)과 버핏 계좌 문(점수 3/5, FCF 6%)이 서로 다른 값을 쓴다
+    assert P.LOOSE_CONV_MIN == 2 and P.LOOSE_FCFY < 0 and P.CONV_MIN == 3
+    t = P.apply_a_grade({"AAA": (True, "")}, ["AAA"], dets, P.LOOSE_FCFY)
+    assert t["AAA"][0] is True                      # FCF 2%여도 완화 문은 통과
+    t = P.apply_a_grade({"AAA": (True, "")}, ["AAA"], dets)
+    assert t["AAA"][0] is False and "6%" in t["AAA"][1]   # 버핏 계좌(기본 하한)는 여전히 막는다
+    t = P.apply_a_grade({"AAA": (True, "")}, ["AAA"], {"AAA": {"fcfy": None}}, P.LOOSE_FCFY)
+    assert t["AAA"][0] is False                     # 값이 없으면 완화 문에서도 대기
