@@ -1509,8 +1509,9 @@ def test_evaluate_uses_last_record_per_day_and_counts_turnover_and_mdd():
     assert r["days"] == 2 and r["mdd"] < 0 and r["trades"] == 1 and r["turnover"] > 0
 
 
-def test_paper_buffett_keeps_small_tbill_reserve_and_parks_rest_in_voo_immediately():
+def test_paper_buffett_keeps_small_tbill_reserve_and_parks_rest_in_voo_immediately(monkeypatch):
     P, fx, prices, led = _cost_probe()
+    monkeypatch.setattr(P, "DRY_POWDER", 0.10)   # 비상금 10% 구조를 보는 테스트(동결값은 1.0)
     prices = dict(prices, SGOV=100.0)
     a = P.step(led, [], prices, "2026-11-23", "buffett", None, "", fx, etf={"VOO": (False, "대기")}, park=True)   # VOO가 안 싸 보여도 바로 담는다
     eq = P.equity(a, prices, fx)
@@ -1709,6 +1710,7 @@ def test_paper_morning_text_gauge_uses_own_target_for_park_trades():
 
 def test_paper_default_does_not_blindly_park_voo_and_releases_old_parking(monkeypatch):
     import moatradar.paper as P
+    monkeypatch.setattr(P, "DRY_POWDER", 0.10)   # 비상금 10% 구조를 보는 테스트(동결값은 1.0)
     prices = {"VOO": 100.0, "SGOV": 100.0}
     led = P.new_ledger("2026-11-24", prices, 1000.0)
     monkeypatch.setattr(P, "PARK_VOO", True)
@@ -2106,8 +2108,11 @@ def test_loose_filter_for_base_and_timing_only():
 def test_buffett_account_only_buys_voo_in_real_fear():
     from moatradar import paper as P
     closes = [100.0] * 200 + [100.0 - i * 0.2 for i in range(60)]   # 1년 고점 대비 약 -12%
-    assert P.etf_ok(closes)[0] is True                               # 기본 -10% 문은 통과
-    assert P.etf_ok(closes, P.BUFFETT_ETF_DIP)[0] is False           # 버핏 -20% 문은 아직 대기
+    assert P.BUFFETT_ETF_DIP == 0.10                                 # 동결값(국채 세트 T2)
+    assert P.etf_ok(closes, P.BUFFETT_ETF_DIP)[0] is True           # -12%면 통과
+    assert P.etf_ok(closes, 0.20)[0] is False                        # 예전 -20% 문이면 대기
+    shallow = [100.0] * 200 + [100.0 - i * 0.1 for i in range(60)]   # 약 -6%
+    assert P.etf_ok(shallow, P.BUFFETT_ETF_DIP)[0] is False
     deep = [100.0] * 200 + [100.0 - i * 0.4 for i in range(60)]      # 약 -24%
     assert P.etf_ok(deep, P.BUFFETT_ETF_DIP)[0] is True
     assert P.BUFFETT_ETFS == ("VOO",)
