@@ -99,7 +99,7 @@ SLOTS = 8
 BUFFETT = "S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY"
 MIN_FCFY = 0.06
 RULES["S6 버핏식 집중 8종목, 점수표 통과 + FCF 수익률 6% 이상, 탈락 때만 매도, 빈칸은 SPY"] = {"special": True}
-RULES["S9 버핏 계좌 그대로(S6에 확신 3/5 이상, 만점 후보는 12종목까지, 빈칸은 SPY)"] = {"special": True}   # 사전등록 10차(2026-11-24): 새 기준값 없음, 계좌 규칙을 그대로 백테스트
+RULES["S9 버핏 선정 조건 근사(S6에 확신 3/5 이상, 만점 후보 12종목, 빈칸 SPY; 계좌 재생 아님)"] = {"special": True}   # 사전등록 10차(2026-11-24): 새 기준값 없음, 계좌 규칙을 그대로 백테스트
 # 사전등록 4차(2026-11-24, 결과를 보기 전): 버핏, 멍거, 학술 팩터를 한 규칙으로 합친 종합 규칙 2개만 추가한다. 새 기준 값은 없고 기존 값을 그대로 쓴다.
 # 근거: Buffett's Alpha와 QMJ(싸고 안전하고 우량, Frazzini 외, Asness 외), Novy-Marx(수익성), Greenblatt(수익률과 가격 순위 합산), 멍거(좋은 회사를 적당한 값에, 오래 버티는 수익성),
 # Faber 추세 필터(12개월 추세가 꺾인 종목은 피한다). S7은 점수표(5년 최저 ROIC, 빚, 도태 아님)를 통과한 종목 중 ROIC, 5년 최저 ROIC, FCF 수익률 3개 합산순위 상위 20.
@@ -442,7 +442,7 @@ def buffett_step(hold, scored, br):
     return new, ret
 
 
-BUFFETT2 = "S9 버핏 계좌 그대로(S6에 확신 3/5 이상, 만점 후보는 12종목까지, 빈칸은 SPY)"
+BUFFETT2 = "S9 버핏 선정 조건 근사(S6에 확신 3/5 이상, 만점 후보 12종목, 빈칸 SPY; 계좌 재생 아님)"
 EXTRA_MAX = 12
 
 
@@ -454,7 +454,7 @@ def _conv(m):
 
 
 def buffett_step2(hold, scored, br):
-    """지금 버핏 계좌 규칙. 점수표를 계속 통과하는 보유는 유지, 기본 8자리는 확신 3/5 이상 후보로, 8자리가 차도 확신 5/5 후보는 12종목까지 더한다."""
+    """분기 선정 조건 근사. 실제 계좌 재생은 replay를 사용한다. 점수표를 계속 통과하는 보유는 유지, 기본 8자리는 확신 3/5 이상 후보로, 8자리가 차도 확신 5/5 후보는 12종목까지 더한다."""
     keep = [t for t in hold if t in scored and _scorecard_ok(scored[t])]
     ok = sorted((t for t, m in scored.items() if t not in keep and _scorecard_ok(m) and m["fcfy"] >= MIN_FCFY and _conv(m) >= 3),
                 key=lambda t: -scored[t]["fcfy"])
