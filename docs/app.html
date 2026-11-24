@@ -51,6 +51,7 @@ button{cursor:pointer;font:inherit}button:focus-visible,[role=button]:focus-visi
 .info-details{margin:12px 0;color:var(--sub);font-size:12px;line-height:1.6}.info-details>summary{cursor:pointer;width:fit-content;padding:6px 0;font-size:12px}.info-details>div{padding:8px 0;line-height:1.7}.compare-head{margin:16px 0 4px}.compare-head .info-details{margin:0}.compare-head .info-details>summary{padding:4px 0}.chart-legend-short{display:flex;gap:16px;font-size:12px;color:var(--sub);padding:10px 4px 0}.chart-legend-short i{display:inline-block;width:16px;border-top:2px solid var(--dn);vertical-align:middle;margin-right:5px}.chart-legend-short i.bench{border-color:#8b95a1;border-top-style:dashed}
 .cash-cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:18px 0}.cash-card{appearance:none;text-align:left;background:var(--card);color:var(--tx);border:0;border-radius:18px;padding:18px 16px;min-width:0;cursor:pointer;font:inherit}.cash-card span{display:block;color:var(--sub);font-size:14px;margin-bottom:10px}.cash-card strong{display:block;font-size:clamp(18px,5.2vw,24px);overflow-wrap:anywhere}.cash-card:focus-visible{outline:2px solid var(--dn)}.cash-card .cash-hint{font-size:11px;margin:10px 0 0}.cash-page-balance{font-size:36px;font-weight:700;margin:12px 0 24px}.cash-page-heading{margin:24px 0 10px;color:var(--sub);font-size:14px}
 .stock-name{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.grade-tag{display:inline-flex;align-items:center;flex:none;border:1px solid #555063;background:#302c3b;color:#d8c9f2;border-radius:6px;padding:2px 6px;font-size:12px;font-weight:700;line-height:1.4;letter-spacing:0}.grade-table{width:100%;border-collapse:collapse;font-size:12px}.grade-table th,.grade-table td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}.grade-table th{color:var(--tx);font-weight:600}.grade-guide summary{color:#c9ced6}.grade-criteria{padding:12px 6px;line-height:1.9}
+.company-profile{border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:22px 0 6px}.company-profile .profile-type{display:inline-block;font-size:11px;color:#b5bdd0;background:#30303b;border-radius:5px;padding:3px 7px;margin-bottom:10px}.company-profile h3{font-size:19px;line-height:1.4;margin:0 0 8px;overflow-wrap:anywhere}.company-profile .profile-lead{color:#dce0e6;font-size:15px;line-height:1.7;margin:0 0 18px;word-break:keep-all;overflow-wrap:anywhere}.profile-item{margin-top:14px}.profile-item dt{font-size:12px;color:var(--sub);margin-bottom:5px}.profile-item dd{font-size:14px;line-height:1.7;margin:0;word-break:keep-all;overflow-wrap:anywhere}.company-profile dl{margin:0}.profile-source{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:14px;margin-top:18px;font-size:11px;color:var(--sub)}.profile-source a{color:#b9c9e8;text-underline-offset:3px;padding:4px 0}
 </style></head><body>
 <div class="app" id="app"></div>
 <div class="nav"><div id="tabs"></div></div>
@@ -248,6 +249,281 @@ function bindStock(p){const plot=document.getElementById('stock-plot');if(!plot)
  document.getElementById('stock-line').setAttribute('x1',x);document.getElementById('stock-line').setAttribute('x2',x);document.getElementById('stock-dot').setAttribute('cx',x);document.getElementById('stock-dot').setAttribute('cy',Y(a(q)));document.getElementById('stock-dot').setAttribute('fill',q.market?pastColor:color);plot.setAttribute('aria-valuemin',1);plot.setAttribute('aria-valuemax',h.length);plot.setAttribute('aria-valuenow',index+1);plot.setAttribute('aria-valuetext',date+' '+pair.main+' '+text)};
  const pick=e=>{const r=plot.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;let best=0;h.forEach((q,i)=>{if(Math.abs(X(i)-x)<Math.abs(X(best)-x))best=i});select(best)};
  plot.onpointerdown=e=>{if(e.pointerType==='mouse'&&e.button!==0)return;drag=true;plot.setPointerCapture(e.pointerId);pick(e)};plot.onpointermove=e=>{if(drag)pick(e)};plot.onpointerup=e=>{if(drag)pick(e);drag=false};plot.onpointercancel=plot.onlostpointercapture=()=>{drag=false};plot.onkeydown=e=>{const i={ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:h.length-1}[e.key];if(i===undefined)return;e.preventDefault();select(i)};select(index,false)}
+// 공식 기업/운용사 자료 기반 소개. 장부, 등급 및 시세와 독립된 정적 정보.
+const STOCK_PROFILES={
+ "CTAS": [
+  "신타스",
+  "기업",
+  "작업복 대여와 정기 세탁, 사업장 관리 서비스를 제공하는 기업.",
+  "작업복, 매트, 청소용품, 응급처치용품",
+  "기업 고객의 정기 대여 및 관리 서비스 요금",
+  "물품 공급부터 회수, 세탁, 교체까지 정기 방문 방식으로 운영.",
+  "https://www.cintas.com/uniform-work-apparel/uniform-rental/"
+ ],
+ "LDOS": [
+  "레이도스",
+  "기업",
+  "정부와 기업에 국방, 정보기술, 의료 관련 기술 서비스를 제공하는 기업.",
+  "국방 시스템, 사이버 보안, 디지털 인프라, 의료 서비스",
+  "정부 및 기업 고객의 프로젝트와 서비스 계약",
+  "장비뿐 아니라 소프트웨어와 시스템 운영 서비스도 제공.",
+  "https://www.leidos.com/company"
+ ],
+ "PYPL": [
+  "페이팔",
+  "기업",
+  "온라인 쇼핑 결제와 개인 간 송금을 연결하는 결제 플랫폼 기업.",
+  "PayPal, Venmo, 판매자 결제 처리",
+  "판매자 결제 처리와 관련 서비스 수수료",
+  "소비자 결제와 판매자 결제 시스템을 함께 운영.",
+  "https://about.pypl.com/who-we-are/history-and-facts/"
+ ],
+ "TSCO": [
+  "트랙터 서플라이",
+  "기업",
+  "농촌 생활과 반려동물 관리에 필요한 물품을 판매하는 유통기업.",
+  "사료, 반려동물용품, 공구, 농장 관리용품",
+  "매장 및 온라인 상품 판매",
+  "농장과 주택 관리에 쓰이는 생활용품 중심의 전문 소매점.",
+  "https://corporate.tractorsupply.com/company-overview/company-profile/default.aspx"
+ ],
+ "EXPE": [
+  "익스피디아 그룹",
+  "기업",
+  "숙박과 항공권, 여행상품의 예약을 연결하는 온라인 여행기업.",
+  "Expedia, Hotels.com, Vrbo",
+  "숙박과 여행 예약 중개 및 관련 서비스 수익",
+  "호텔부터 휴가용 주택까지 다양한 숙박 예약 플랫폼 운영.",
+  "https://www.sec.gov/Archives/edgar/data/1324424/000132442426000008/expe-20251231.htm"
+ ],
+ "TPR": [
+  "태피스트리",
+  "기업",
+  "Coach와 Kate Spade 브랜드를 운영하는 패션기업.",
+  "가방, 지갑, 신발, 패션 액세서리",
+  "직영 매장, 온라인 및 도매 상품 판매",
+  "브랜드와 디자인을 기반으로 한 패션잡화 사업.",
+  "https://www.tapestry.com/company/"
+ ],
+ "AAPL": [
+  "애플",
+  "기업",
+  "아이폰과 맥 등 기기, 소프트웨어와 디지털 서비스를 제공하는 기업.",
+  "iPhone, Mac, iPad, 웨어러블, 디지털 서비스",
+  "기기 판매와 앱, 구독 등 서비스 수익",
+  "기기와 운영체제, 서비스를 하나의 생태계로 연결.",
+  "https://www.apple.com/business/"
+ ],
+ "APH": [
+  "암페놀",
+  "기업",
+  "전자기기의 부품을 연결하는 커넥터와 센서를 만드는 기업.",
+  "커넥터, 케이블, 안테나, 센서",
+  "전자 부품과 연결 솔루션 판매",
+  "자동차, 통신, 산업장비, 항공 등 다양한 분야에 공급.",
+  "https://www.amphenol.com/"
+ ],
+ "CMG": [
+  "치폴레 멕시칸 그릴",
+  "기업",
+  "부리토와 보울 등 멕시코식 메뉴를 판매하는 외식기업.",
+  "부리토, 보울, 타코, 디지털 주문",
+  "매장과 온라인 주문을 통한 음식 판매",
+  "고객이 재료를 선택하는 조립형 메뉴와 직접 운영 매장 중심.",
+  "https://ir.chipotle.com/"
+ ],
+ "FIX": [
+  "컴포트 시스템즈 USA",
+  "기업",
+  "건물의 냉난방과 전기, 배관 설비를 시공하고 관리하는 기업.",
+  "냉난방, 전기, 배관, 제어 시스템",
+  "설비 시공과 유지보수 계약",
+  "상업용과 산업용 건물의 설비 공사 및 서비스 제공.",
+  "https://comfortsystemsusa.com/company-profile/"
+ ],
+ "IDXX": [
+  "아이덱스 래버러토리스",
+  "기업",
+  "동물병원에서 사용하는 진단 장비와 검사 서비스를 제공하는 기업.",
+  "반려동물 진단, 검사실 서비스, 병원 소프트웨어",
+  "장비와 검사 소모품 판매, 검사 및 소프트웨어 서비스",
+  "장비 설치 이후에도 검사 소모품과 서비스가 계속 사용되는 구조.",
+  "https://ir.idexx.com/company-information"
+ ],
+ "NTAP": [
+  "넷앱",
+  "기업",
+  "기업이 데이터를 저장하고 관리하도록 돕는 정보기술 기업.",
+  "데이터 저장장치, 관리 소프트웨어, 클라우드 서비스",
+  "장비 판매와 소프트웨어, 지원 서비스",
+  "자체 서버와 클라우드를 함께 사용하는 환경의 데이터 관리 지원.",
+  "https://www.netapp.com/company/"
+ ],
+ "NVDA": [
+  "엔비디아",
+  "기업",
+  "AI 학습과 그래픽 처리를 위한 고성능 반도체와 시스템을 설계하는 기업.",
+  "GPU, 데이터센터 시스템, 네트워크, 소프트웨어",
+  "반도체와 시스템 판매, 관련 소프트웨어 및 서비스",
+  "반도체와 개발 도구를 함께 제공하는 가속 컴퓨팅 사업.",
+  "https://www.nvidia.com/en-us/about-nvidia/"
+ ],
+ "PM": [
+  "필립 모리스 인터내셔널",
+  "기업",
+  "일반 담배와 비연소 니코틴 제품을 판매하는 기업.",
+  "일반 담배, IQOS, ZYN",
+  "담배와 니코틴 제품 판매",
+  "일반 담배와 함께 가열식 제품 및 니코틴 파우치 사업 운영.",
+  "https://www.pmi.com/our-business"
+ ],
+ "ROST": [
+  "로스 스토어스",
+  "기업",
+  "의류와 생활용품을 할인 판매하는 유통기업.",
+  "Ross Dress for Less, dd’s DISCOUNTS",
+  "할인 매장을 통한 의류와 생활용품 판매",
+  "브랜드 상품을 확보해 할인 가격으로 판매하는 전문 소매점.",
+  "https://investors.rossstores.com/company-tear-sheet"
+ ],
+ "TJX": [
+  "TJX 컴퍼니스",
+  "기업",
+  "브랜드 의류와 생활용품을 할인 판매하는 글로벌 유통기업.",
+  "TJ Maxx, Marshalls, HomeGoods 등",
+  "의류, 액세서리와 생활용품 판매",
+  "입고 상품이 자주 바뀌는 할인 매장 운영.",
+  "https://www.tjx.com/company/about-tjx"
+ ],
+ "GOOG": [
+  "알파벳",
+  "기업",
+  "구글 검색과 유튜브, 클라우드 서비스를 운영하는 기업.",
+  "Google 검색, YouTube, Google Cloud",
+  "검색과 동영상 광고, 클라우드 및 구독 서비스",
+  "여러 인터넷 서비스와 기업용 클라우드 사업 보유.",
+  "https://about.google/"
+ ],
+ "HUM": [
+  "휴매나",
+  "기업",
+  "건강보험과 의료 서비스를 제공하는 미국 헬스케어 기업.",
+  "Medicare 관련 건강보험, 의료 서비스",
+  "건강보험 계약과 의료 서비스 수익",
+  "보험 가입자의 의료 이용과 진료비가 사업 운영에 중요한 요소.",
+  "https://www.humana.com/about"
+ ],
+ "BRK-B": [
+  "버크셔 해서웨이",
+  "기업",
+  "보험을 중심으로 여러 사업과 주식 투자를 함께 보유하는 지주회사.",
+  "보험, 철도, 에너지, 제조업, 주식 투자",
+  "자회사 영업이익과 투자 수익",
+  "여러 자회사의 사업과 투자 자산을 함께 보유하는 구조.",
+  "https://www.berkshirehathaway.com/"
+ ],
+ "VOO": [
+  "뱅가드 S&P 500 ETF",
+  "ETF",
+  "미국 대형주를 대표하는 S&P 500 지수를 추종하는 ETF.",
+  "S&P 500 구성 기업",
+  "지수 구성에 맞춰 미국 대형주에 분산 투자",
+  "한 종목 매수로 여러 업종의 미국 대형주에 투자.",
+  "https://investor.vanguard.com/investment-products/etfs/profile/voo"
+ ],
+ "SPY": [
+  "SPDR S&P 500 ETF",
+  "ETF",
+  "미국 대형주를 대표하는 S&P 500 지수를 추종하는 ETF.",
+  "S&P 500 구성 기업",
+  "지수 수익률을 따르도록 주식 포트폴리오 운용",
+  "여러 업종의 미국 대형주에 분산 투자.",
+  "https://www.ssga.com/us/en/individual/etfs/state-street-spdr-sp-500-etf-trust-spy"
+ ],
+ "QQQM": [
+  "인베스코 나스닥 100 ETF",
+  "ETF",
+  "나스닥 100 지수에 투자하는 주식형 ETF.",
+  "나스닥 상장 대형 비금융 기업",
+  "나스닥 100 지수 추종",
+  "기술기업 비중이 크며, 소비재와 헬스케어 기업 등도 포함.",
+  "https://www.invesco.com/us/en/financial-products/etfs/invesco-nasdaq-100-etf.html"
+ ],
+ "QQQ": [
+  "인베스코 QQQ",
+  "ETF",
+  "나스닥 100 지수를 추종하는 주식형 ETF.",
+  "나스닥 상장 대형 비금융 기업",
+  "나스닥 100 지수 추종",
+  "QQQM과 같은 지수를 추종하며 상품 구조와 보수는 별도.",
+  "https://www.invesco.com/us/en/financial-products/etfs/invesco-qqq-trust-series-1.html"
+ ],
+ "SCHG": [
+  "슈왑 미국 대형 성장주 ETF",
+  "ETF",
+  "미국 대형 성장주에 분산 투자하는 ETF.",
+  "성장 특성을 가진 미국 대형 기업",
+  "대형 성장주 지수 추종",
+  "성장주 중심으로 구성되며 시장 전체와 업종 비중에 차이 있음.",
+  "https://www.schwabassetmanagement.com/products/schg"
+ ],
+ "SCHD": [
+  "슈왑 미국 배당주 ETF",
+  "ETF",
+  "배당 이력과 재무 지표를 기준으로 미국 주식을 선별하는 ETF.",
+  "Dow Jones U.S. Dividend 100 지수 구성 기업",
+  "배당과 재무 지표를 반영한 지수 추종",
+  "배당 수익률뿐 아니라 배당 이력과 기업 재무 지표도 반영.",
+  "https://www.schwabassetmanagement.com/products/schd"
+ ],
+ "SGOV": [
+  "아이셰어즈 초단기 미국 국채 ETF",
+  "ETF",
+  "만기 0~3개월의 미국 국채에 투자하는 ETF.",
+  "초단기 미국 국채",
+  "국채 이자를 반영하며 월 단위 분배",
+  "단기 금리 변화에 따라 이자 수익이 달라지는 현금성 운용 상품.",
+  "https://www.ishares.com/us/literature/fact-sheet/sgov-ishares-0-3-month-treasury-bond-etf-fund-fact-sheet-en-us.pdf"
+ ],
+ "VTI": [
+  "뱅가드 미국 전체 주식시장 ETF",
+  "ETF",
+  "미국 주식시장 전반에 폭넓게 투자하는 ETF.",
+  "미국 대형주, 중형주, 소형주",
+  "미국 전체 주식시장 지수 추종",
+  "대형주에 더해 중소형주까지 포함하는 주식형 상품.",
+  "https://investor.vanguard.com/investment-products/etfs/profile/vti"
+ ],
+ "VUG": [
+  "뱅가드 성장주 ETF",
+  "ETF",
+  "미국 대형 성장주에 분산 투자하는 ETF.",
+  "성장 특성을 가진 미국 대형 기업",
+  "미국 성장주 지수 추종",
+  "성장주 중심의 구성으로 업종과 종목 비중이 시장 전체와 다름.",
+  "https://investor.vanguard.com/investment-products/etfs/profile/vug"
+ ],
+ "VIG": [
+  "뱅가드 배당성장 ETF",
+  "ETF",
+  "배당을 꾸준히 늘려 온 미국 기업에 투자하는 ETF.",
+  "지속적인 배당 증가 이력이 있는 미국 기업",
+  "배당성장 지수 추종",
+  "현재 배당률보다 배당을 늘려 온 이력에 초점을 둔 상품.",
+  "https://investor.vanguard.com/investment-products/etfs/profile/vig"
+ ],
+ "GLD": [
+  "SPDR 골드 셰어즈",
+  "금 신탁",
+  "금 실물을 보유해 금 가격의 움직임을 반영하는 상장 상품.",
+  "보관된 금 실물",
+  "금 실물 가치에서 신탁 비용을 차감한 가격 반영",
+  "주요 수익 요인은 금 가격 변동. 정기 이자 수익 없음.",
+  "https://www.spdrgoldshares.com/usa/gld/"
+ ]
+};
+function stockProfile(p){const key=String(p.ticker||'').toUpperCase().replaceAll('.','-'),profile=STOCK_PROFILES[key==='GOOGL'?'GOOG':key];if(!profile)return '<section class="company-profile" aria-label="종목 소개"><h3>'+esc(p.ticker)+'</h3><p class="profile-lead">종목 소개 준비 중</p></section>';const [name,type,lead,business,model,feature,source]=profile,etf=type!=='기업';return '<section class="company-profile" aria-label="'+esc(p.ticker)+' 종목 소개"><span class="profile-type">'+type+'</span><h3>'+esc(name)+'</h3><p class="profile-lead">'+esc(lead)+'</p><dl>'+[[etf?'투자 대상':'주요 사업',business],[etf?'운용 방식':'수익 구조',model],['주요 특징',feature]].map(([label,text])=>'<div class="profile-item"><dt>'+label+'</dt><dd>'+esc(text)+'</dd></div>').join('')+'</dl><div class="profile-source"><span>소개 확인 2026.11.25</span><a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">공식 자료 보기</a></div></section>'}
+
 function stockTrades(p){const trades=(D.recent_trades||[]).filter(x=>x.ticker===p.ticker);return '<div class="sh">매수와 매도 기록</div>'+([...trades].reverse().map(t=>'<div class="kv"><span>'+esc(t.ts?new Date(t.ts).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+' KST':t.date+' (시각 미기록)')+'<br>'+esc(t.side==='BUY'?'매수':'매도')+' '+Number(t.qty).toFixed(4)+'주</span><b>$'+Number(t.price).toFixed(2)+'<br><small>기록 단가</small></b></div><div class="chart-meta">'+esc(t.reason||'')+'</div>').join('')||'<div class="empty">최근 거래 기록 없음.</div>')+'<div class="chart-meta">최근 장부 기준. 시각 미기록 거래는 날짜만 표시.</div>'}
 function hideHoldings(){document.getElementById('sheet').classList.remove('show');document.body?.classList.remove('holding-open')}
 function closeHoldings(){hideHoldings();if(history.state?.moatSheet)history.back()}
@@ -255,7 +531,7 @@ function det(t,remember=true){const p=D.positions.find(x=>x.ticker===t);if(!p)re
  document.getElementById("sh").innerHTML=`<div class="nm stock-name" style="font-size:20px">${esc(p.ticker)}${gradeBadge(p.ticker)}</div>${priceHero(p)}<div class="dlt ${cl(v.pnl)}" style="font-size:16px">${v.fmt(v.pnl,1)} (${pc(v.pct||0)})</div>
  ${finite(p.park_qty)&&p.park_qty>0?`<div class="note">이 중 ${esc(p.ticker)} 파킹 ${p.park_qty.toFixed(4)}주. 다른 종목 매수 시 사용하는 파킹 보유분.</div>`:""}${p.stale?`<div class="note">최신 가격 대신 ${esc(p.price_date||"이전")} 확인 가격 기준 평가 중.</div>`:""}\n <div class="sm" style="margin-top:16px">분할매수 ${p.tranches}, 목표 비중 ${(fill*100).toFixed(0)}% 채움</div><div class="bar" style="margin:8px 0 6px"><div class="seg" style="width:${fill*100}%;background:#3182f6"></div></div>
  <div class="kv"><span>보유 수량</span><b>${p.qty.toFixed(4)}주</b></div><div class="kv"><span>평균 단가</span><b>${K()&&p.cost_krw!=null?won(p.cost_krw/p.qty):m(p.avg_cost)}</b></div><div class="kv"><span>평가 금액</span><b>${v.fmt(v.value)}</b></div><div class="kv"><span>평가 손익</span><b class="${cl(v.pnl)}">${v.fmt(v.pnl,1)}</b></div>
- ${stockTrades(p)}<button class="btn" onclick="closeHoldings()">닫기</button>`;
+ ${stockTrades(p)}${stockProfile(p)}<button class="btn" onclick="closeHoldings()">닫기</button>`;
  document.getElementById("sheet").classList.add("show");document.body?.classList.add('holding-open');if(typeof window!=='undefined')window.getSelection()?.removeAllRanges()}
 document.getElementById("sheet").onclick=e=>{if(e.target.id==="sheet")closeHoldings()};
 document.getElementById('sheet').oncontextmenu=document.getElementById('sheet').ondragstart=document.getElementById('sheet').onselectstart=e=>{e.preventDefault();return false};
@@ -291,6 +567,7 @@ function wait(){document.getElementById('app').innerHTML='<div class="hd"><b>Moa
 if(document.addEventListener)document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!loading)live()});
 live();setInterval(()=>{if(!loading&&!document.hidden)live()},60000);
 </script></body></html>
+
 
 
 
