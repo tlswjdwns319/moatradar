@@ -1,7 +1,11 @@
 name: moatradar-paper-preview
 
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      sample:
+        description: "true면 점수 게이지 샘플 화면(임의 점수)"
+        default: "false"
 
 permissions:
   contents: read
@@ -20,4 +24,4 @@ jobs:
           MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
           MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python -m moatradar paper-preview
+        run: python -m moatradar paper-preview ${{ github.event.inputs.sample == 'true' && '--sample' || '' }}
