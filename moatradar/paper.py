@@ -423,14 +423,15 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
         plan = ledger["plans"].setdefault(t, {"done": 0, "last": None})
         pos = ledger["positions"].get(t)
         px_now = prices[t]
+        tgt = eq * HEDGE_CAP if t in HEDGES else target   # 금 목표는 백테스트(goldkrw)와 같은 총자산의 15%
         if pos is None:
-            spend, why = target * FIRST_FRAC, f"첫 매수 (목표의 {FIRST_FRAC * 100:.0f}%)"
+            spend, why = tgt * FIRST_FRAC, f"첫 매수 (목표의 {FIRST_FRAC * 100:.0f}%)"
         else:
             if plan["done"] >= MAX_BUYS or (plan["last"] and _days(plan["last"], today) < GAP_DAYS):
                 continue
             chg = px_now / pos["avg_cost"] - 1
-            remaining = target - pos["qty"] * pos["avg_cost"]
-            if (add_dd is not None and chg <= -add_dd) or remaining < target * 0.05:
+            remaining = tgt - pos["qty"] * pos["avg_cost"]
+            if (add_dd is not None and chg <= -add_dd) or remaining < tgt * 0.05:
                 continue
             if chg <= -DIP:
                 why = f"하락 추가매수 (평단 대비 {chg * 100:+.1f}%)"
@@ -438,7 +439,7 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
                 why = f"상승 확인 추가매수 (평단 대비 {chg * 100:+.1f}%)"
             else:
                 continue
-            spend = min(max(target * FIRST_FRAC, remaining * ADD_FRAC), remaining)
+            spend = min(max(tgt * FIRST_FRAC, remaining * ADD_FRAC), remaining)
         if park and spend > cash_usd(ledger, fx):
             park_sell(ledger, spend - cash_usd(ledger, fx), prices, today, fx, strategy, tk=PARK_CASH)   # 단기 국채 파킹분부터 팔아 자금 마련
             if t != BENCH and spend > cash_usd(ledger, fx):

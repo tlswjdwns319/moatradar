@@ -2171,3 +2171,14 @@ def test_gold_signal_uses_krw_momentum_and_falls_back_to_usd_rule():
     assert P.gold_krw_ok(up[:100])[0] is False                       # 자료 부족이면 안 산다
     assert P.hedge_entry("GLD", [100.0] * 300, set(), krw=down)[0] is False   # 달러 가격이 멀쩡해도 원화 금값이 꺾이면 대기
     assert P.hedge_entry("GLD", [100.0] * 300, set()) is not None             # 원화 자료가 없으면 예전 규칙
+
+
+def test_gold_target_is_hedge_cap_not_one_slot():
+    from moatradar import paper as P
+    prices = {"VOO": 100.0, "GLD": 100.0}
+    led = P.new_ledger("2026-11-24", prices, 1000.0)
+    P.step(led, [], prices, "2026-11-24", fx=1000.0, etf={"GLD": (True, "원화 금값 통과")})
+    q = led["positions"]["GLD"]
+    eq = P.equity(led, prices, 1000.0)
+    spent = q["qty"] * q["avg_cost"]
+    assert abs(spent / eq - P.HEDGE_CAP * P.FIRST_FRAC) < 0.01   # 첫 매수는 15% 목표의 1/3, 칸(5%)의 1/3이 아니다
