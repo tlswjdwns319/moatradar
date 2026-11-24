@@ -37,6 +37,8 @@ MAX_NEW = 2           # 모든 계좌(기본, 타이밍, 버핏)가 하루에 �
 ETFS = ("VOO", "QQQ", "QQQM", "SCHD", "VTI", "SCHG", "VUG", "VIG", "BRK-B")   # 개별주 말고 담을 수 있는 것. 미국 대형주를 넓게 담는 평범한 ETF만(레버리지, 인버스, 테마, 채권, 원자재 제외). 버크셔 자체 주식도 포함
 ETF_DIP = 0.10        # ETF는 최근 1년 고점보다 10% 이상 싸졌을 때만 첫 매수(미리 정한 규칙, 검증 안 됨)
 ETF_BARS = 252
+BUFFETT_ETF_DIP = 0.20   # 버핏 계좌의 VOO 매수 문(2026-11-25, 내가 정한 값, 검증 전): 시장이 진짜 공포(고점 대비 -20%)일 때만. 버핏은 싼 종목이 없으면 ETF가 아니라 현금(국채)에 둔다
+BUFFETT_ETFS = ("VOO",)   # 버핏 계좌가 살 수 있는 ETF는 S&P 500 지수 하나뿐(성장, 나스닥 ETF는 안 산다)
 HEDGES = ("GLD",)   # 방어자산(금만, 은은 사용자 지시로 뺌). 배당이 없어서 가격만으로 평가가 맞는 것만 넣는다. 배당/이자가 나오는 채권, 현금성은 배당 장부 반영 뒤에 넣는다
 PARK_CASH = "SGOV"      # 버핏 계좌의 비상금(단기 국채 ETF). 사용자 지시, 과거 시험 전, EXPERIMENTAL
 DRY_POWDER = 0.10       # 비상금은 총자산의 10%까지만(내가 정한 임시 값, 시험으로 정한 숫자 아님). 눌림 대기만 하면 38%는 못 사서 VOO에 졌다(buy_test)
@@ -68,15 +70,16 @@ def timing_ok(closes):
     return True, f"타이밍 통과(종가가 200일선 대비 {(last / ma200 - 1) * 100:+.1f}%, 50일선 대비 {(last / ma50 - 1) * 100:+.1f}%, 최근 5일 {r5 * 100:+.1f}%)"
 
 
-def etf_ok(closes):
-    """ETF 눌림 규칙(미리 정함, 결과 보고 고치지 않음): 1년 고점 대비 -10% 이하이고, 5일 급락 중이 아닐 때만 산다."""
+def etf_ok(closes, dip=None):
+    """ETF 눌림 규칙(미리 정함, 결과 보고 고치지 않음): 1년 고점 대비 -10% 이하(버핏 계좌는 -20%)이고, 5일 급락 중이 아닐 때만 산다."""
+    dip = ETF_DIP if dip is None else dip
     if len(closes) < ETF_BARS + 1:
         return False, "대기: 시세 이력 부족"
     hi = max(closes[-ETF_BARS:])
     dd = closes[-1] / hi - 1
     r5 = closes[-1] / closes[-6] - 1
-    if dd > -ETF_DIP:
-        return False, f"대기: 1년 고점 대비 {dd * 100:+.1f}% (아직 안 쌈, 기준 -{ETF_DIP * 100:.0f}%)"
+    if dd > -dip:
+        return False, f"대기: 1년 고점 대비 {dd * 100:+.1f}% (아직 안 쌈, 기준 -{dip * 100:.0f}%)"
     if r5 <= CRASH5:
         return False, f"대기: 5일 급락 ({r5 * 100:+.1f}%)"
     return True, f"ETF 눌림 (1년 고점 대비 {dd * 100:+.1f}%)"
@@ -1318,12 +1321,16 @@ def account_inputs(last, closes, allowed=()):
         e = hedge_entry(t, closes[t], allowed) if t in closes else None
         if e is not None:
             etf[t] = e
-    return {mode: {**values, "timing": timing_b if mode == "buffett" else timing_base if mode == "base" else timing, "etf": etf}
+    etf_b = {t: etf_ok(closes[t], BUFFETT_ETF_DIP) for t in BUFFETT_ETFS if t in closes}
+    for t in HEDGES:   # 버핏 계좌도 금 방어는 그대로
+        if t in etf:
+            etf_b[t] = etf[t]
+    return {mode: {**values, "timing": timing_b if mode == "buffett" else timing_base if mode == "base" else timing, "etf": etf_b if mode == "buffett" else etf}
             for mode, values in candidates.items()}
 
 
 def main(data_dir, today=None):
-    """엔진 선정 종목으로 모의투자 세 계좌를 돌린다. 기본/타이밍은 S2, 버핏은 S5+S6 + ETF 눌림."""
+    """엔진 선정 종목으로 모의투자 세 계좌를 돌린다. 기본/타이밍은 S2, 버핏은 S5+S6 + VOO(고점 대비 -20% 공포 때만)."""
     from . import screen
     base = Path(data_dir)
     now = datetime.now(timezone.utc)
