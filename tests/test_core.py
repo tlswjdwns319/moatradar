@@ -1792,7 +1792,7 @@ def test_paper_a_grade_blocks_buffett_buys_below_min_fcf_yield_or_missing():
     dets = {"A": {"fcfy": 0.07}, "B": {"fcfy": 0.025}, "C": {}}
     P.apply_a_grade(timing, ["A", "B", "C"], dets)
     assert timing["A"][0] is True
-    assert timing["B"][0] is False and "A급 아님" in timing["B"][1]
+    assert timing["B"][0] is False and "6% 미만" in timing["B"][1] and "등급" in timing["B"][1]
     assert timing["C"][0] is False and "값 없음" in timing["C"][1]
 
 
