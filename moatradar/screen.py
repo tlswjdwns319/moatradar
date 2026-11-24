@@ -84,10 +84,12 @@ def _scorecard_ok(m):
 DETAIL_KEYS = ("roic", "roic5min", "de", "fcfy", "revcagr3", "opm_chg3")
 
 
-def attach_detail(period, scored):
+def attach_detail(period, scored, only=None):
     """선정 종목의 근거 수치를 규칙별 detail로 남긴다(매수 이유에 실제 값을 쓰려고). 값이 없으면 None 그대로(추정 안 함).
     티커가 아닌 항목(워크포워드 이름 등)과 빈 규칙은 건너뛴다."""
-    for rr in period["rules"].values():
+    for name, rr in period["rules"].items():
+        if only is not None and not name.startswith(only):
+            continue
         det = {t: {k: scored[t].get(k) for k in DETAIL_KEYS} for t in rr.get("picks", []) if t in scored}
         if det:
             rr["detail"] = det
@@ -620,7 +622,7 @@ def select(rule, scored):
     return [t for t, _ in ok[:rule["n"]]]
 
 
-def run(universe, annuals, prices, bench, berk=(), open_out=None, insider=None, members=None):
+def run(universe, annuals, prices, bench, berk=(), open_out=None, insider=None, members=None, all_detail=False):
     """annuals: {티커: 연간 재무}, prices: {티커: (rows, splits)}, bench: SPY rows."""
     dates = rebalance_dates(FIRST, bench[-1][0])
     extended = bool(dates) and dates[-1] < bench[-1][0]
@@ -675,6 +677,9 @@ def run(universe, annuals, prices, bench, berk=(), open_out=None, insider=None, 
         attach_detail(open_row, open_snap[1])
         if open_out is not None:
             open_out.append(open_row)
+    if all_detail:   # 엔진 재생 백테스트용: 엔진이 쓰는 S2, S5, S6 후보의 근거 수치를 모든 분기에 남긴다(파일이 커지지 않게 이 3개 규칙만)
+        for p, sn in zip(periods, snaps):
+            attach_detail(p, sn[1], only=("S2", "S5", "S6"))
     if periods:
         attach_detail(periods[-1], snaps[-1][1])   # 마지막 분기만(파일 크기 때문)
     series = {f"V ROIC 상위 {n}, {k}분기마다 교체": variant_series(snaps, n, k) for n, k in VARIANTS}
@@ -841,7 +846,7 @@ def main(data_dir, universe_name="sp500", pit=False):
     except Exception as ex:
         print(f"[screen] 내부자 데이터 실패 {type(ex).__name__}: {ex}")
         ins = None
-    periods = run(uni, annuals, prices, prices["SPY"][0], load_berkshire(data_dir), open_out=cur, insider=ins, members=members)
+    periods = run(uni, annuals, prices, prices["SPY"][0], load_berkshire(data_dir), open_out=cur, insider=ins, members=members, all_detail=pit)
     res = evaluate(periods)
     lines = [f"유니버스 {universe_name} {len(uni)}개, 가격 못 받음 {len(miss_p)}개, 재무 못 받음 {len(miss_f)}개",
              f"시도한 규칙 {TRIALS}개, 접수 {SPLIT} 이전은 탐색, 이후는 검증, 분기 교체, 왕복비용 {COST * 100:.1f}%. "
