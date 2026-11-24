@@ -1576,7 +1576,7 @@ def test_paper_trade_reasons_carry_real_timing_numbers_and_why_today():
     notes = {"AAA": "엔진 S2 선정: ROIC 50%", "BBB": "엔진 S2 선정: ROIC 40%"}
     assert msg in P.timing_notes(notes, timing)["AAA"]                       # 타이밍 계좌: 오늘 산 근거 수치
     b = P.base_notes(notes, timing)
-    assert "시점 판단 없이" in b["AAA"] and "매수엔 안 씀" in b["BBB"] and "200일선 아래" in b["BBB"]   # 기본 계좌: 왜 바로 샀는지와 참고 수치
+    assert "가격 시점은 안 보고 버핏 필터" in b["AAA"] and "200일선 아래" in b["BBB"]   # 기본 계좌: 가격은 안 보고 버핏 필터만, 사유가 있으면 같이 적는다
     bf = P.buffett_notes({"AAA": "S6 선정: ROIC 30% + 타이밍 통과"}, timing)
     assert msg in bf["AAA"]
 
@@ -2032,3 +2032,13 @@ def test_paper_conviction_gauge_has_ten_cells_and_lists_filter_values():
     t = paper.morning_text("버핏", "d", s, q, [])
     assert "\n" + "\U0001F7E9" * 6 + "\u2B1C" * 4 + "\n" in t   # 3/5가 10칸 중 6칸
     assert "통과: FCF 수익률 6.1%, 부채비율 0.52배, 3년 매출 성장 +9.6%" in t and "미달: 영업이익률 변화 -1.0%p, 5년 최저 ROIC 값 없음" in t
+
+
+def test_paper_all_three_accounts_use_buffett_filter_for_new_buys():
+    from moatradar import paper
+    last = {"rules": {}}
+    d_ok = {"roic": 0.3, "de": 0.5, "fcfy": 0.08, "revcagr3": 0.1, "opm_chg3": 0.0, "roic5min": 0.15}
+    d_low = dict(d_ok, fcfy=0.03)   # FCF 수익률 6% 미만이라 A급 아님
+    raw = {"AAA": (True, ""), "BBB": (True, "")}
+    for mode_allow in (paper.apply_a_grade(paper.apply_conv_floor(dict(raw), ["AAA", "BBB"], {"AAA": d_ok, "BBB": d_low}), ["AAA", "BBB"], {"AAA": d_ok, "BBB": d_low}),):
+        assert mode_allow["AAA"][0] is True and mode_allow["BBB"][0] is False and "6%" in mode_allow["BBB"][1]
