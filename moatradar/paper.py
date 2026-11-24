@@ -839,8 +839,13 @@ def morning_text(label, today, s, queue, extras, comment=None):
                     lines.append(f"   하루에 총자산의 {PARK_DAILY * 100:.0f}%씩만 넣는다는 한도 중 얼마나 썼나")
                     lines.append(f"   {_bar(f, '\U0001F7E8', '\U0001F7E8')} {f * 100:.0f}%")
                 elif tgt:
-                    lines.append(f"   이 종목에 넣기로 한 돈(총자산의 {100 / N_MAX:.0f}%) 중 이번에 산 만큼")
-                    lines.append(f"   {_bar(amt / tgt, '\U0001F7E8', '\U0001F7E8')} {amt / tgt * 100:.0f}%")
+                    import re as _re
+                    mc = _re.search(r"근거 충족 (\d)/(\d)", rs)
+                    if mc:   # 엔진이 매긴 확신 점수(재무 기준 5개 중 통과 개수). 장부 사유에 적힌 숫자만 쓴다
+                        n, m = int(mc.group(1)), int(mc.group(2))
+                        lines.append(f"   엔진 확신 점수: 좋은 재무 조건 {m}개 중 {n}개 통과")
+                        lines.append(f"   {'\U0001F7E9' * n}{'\u2B1C' * (m - n)} {n}/{m}점")
+                    lines.append(f"   넣기로 한 돈(총자산의 {100 / N_MAX:.0f}%) 중 이번에 산 비율: {amt / tgt * 100:.0f}% (나머지는 가격 보고 나눠 산다)")
                 lines.append("   왜 샀냐")
             else:
                 pp = t.get("pnl_pct", 0)
