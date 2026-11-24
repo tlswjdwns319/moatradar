@@ -529,13 +529,21 @@ def main(data_dir, universe_name="sp500"):
     uni = load_universe(universe_name)
     ciks = fundamentals.load_cik_map()
     annuals, prices, miss_f, miss_p = {}, {}, [], []
-    for t in uni + ["SPY"]:
+    from concurrent.futures import ThreadPoolExecutor
+
+    def _get_price(t):
         try:
-            prices[t] = _cached("p", t, lambda t=t: fetch(t))
-        except Exception as ex:
-            miss_p.append(t)
-            continue
-        time.sleep(0.15)
+            v = _cached("p", t, lambda: fetch(t))
+            time.sleep(0.1)
+            return t, v
+        except Exception:
+            return t, None
+    with ThreadPoolExecutor(max_workers=4) as ex:   # 가격 수집만 4개씩 동시에(SEC 재무는 요청 간격 제한이 있어 그대로 한 줄로)
+        for t, v in ex.map(_get_price, uni + ["SPY"]):
+            if v is None:
+                miss_p.append(t)
+            else:
+                prices[t] = v
     if "SPY" not in prices:
         raise RuntimeError("SPY 가격을 못 받음")
     for t in uni:
