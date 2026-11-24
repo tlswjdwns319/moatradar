@@ -1081,7 +1081,7 @@ def advance_account(ledger, mode, picks, prices, timing, today, now, fx, market_
     return missing
 
 
-def mark_account(ledger, prices, today, now, fx, fx_ref=None, label="", dets=None, seed=None):
+def mark_account(ledger, prices, today, now, fx, fx_ref=None, label="", dets=None, seed=None, grades=None):
     """Shared live/replay valuation and history, using the same frozen acquisition FX."""
     missing = unpriced(ledger, prices)
     now_iso = now.strftime("%Y-%m-%dT%H:%MZ")
@@ -1100,6 +1100,13 @@ def mark_account(ledger, prices, today, now, fx, fx_ref=None, label="", dets=Non
                                         bench_div=ledger.get("bench_div", 0.0))
     s["history"] = ledger.get("history", [])
     s["updated"], s["fx_krw"], s["fx_ref_time"], s["account"] = now_iso, fx, fx_ref, label
+    if grades is not None:
+        names = set(ledger["positions"]) | {w["ticker"] for w in s.get("waiting", [])}
+        details = {t: grades[SAME_CO.get(t, t)] for t in sorted(names) if grades.get(SAME_CO.get(t, t))}
+        s["grade_scheme"] = GRADE_SCHEME
+        s["grades"] = {t: v["grade"] for t, v in details.items()}
+        s["grade_details"] = details
+        s["grade_legend"] = GRADE_LEGEND
     return s
 
 
@@ -1110,12 +1117,7 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
         return f"모의투자 {label}: 환율을 못 받아 새 장부 생성을 보류했다(다음 실행에서 다시 시도)"
     missing = advance_account(ledger, mode, picks, prices, timing, today, now, fx, market_open_today, etf, notes, divs, dets)
     s = mark_account(ledger, prices, today, now, fx, fx_ref, label, dets,
-                     load_position_history_seed(lp.parent / "position_history_seed.json"))
-    if grades:   # 보유, 대기 종목의 등급(앱이 종목 옆에 보여준다). 값이 없는 종목은 넣지 않는다
-        names = set(ledger["positions"]) | set(ledger.get("waiting", {}) if isinstance(ledger.get("waiting"), dict) else [])
-        names |= {w.get("ticker") for w in s.get("waiting", []) if isinstance(w, dict)}
-        s["grades"] = {t: grades.get(SAME_CO.get(t, t)) for t in sorted(n for n in names if n) if grades.get(SAME_CO.get(t, t))}
-        s["grade_legend"] = GRADE_LEGEND
+                     load_position_history_seed(lp.parent / "position_history_seed.json"), grades)
     if missing:
         print(f"[paper] {label}: 시세 없는 보유 종목 {missing}, 평가 불완전이라 매매/기록/알림을 건너뜀")
     else:
@@ -1156,20 +1158,37 @@ def conviction(d):
     return sum(1 for _, f in CONV_CHECKS if f(d)), len(CONV_CHECKS)
 
 
-GRADE_LEGEND = ("등급 = 글자(사업 품질) + 부호(값). 글자는 부채비율 1배 이하, 3년 매출 +5% 이상, 영업이익률 안 줄어듦, 5년 최저 ROIC 10% 이상 "
-                "네 가지 중 몇 개를 채웠는지(4개 A, 3개 B, 2개 이하 C). 부호는 FCF 수익률 6% 이상이면 +(싸다), 아니면 0(안 싸다). "
-                "값이 없는 항목은 못 채운 것으로 센다. 내가 정한 기준이고 검증된 점수가 아니다.")
+GRADE_SCHEME = "checklist5-v2"
+GRADE_LEVELS = ("C0", "C+", "B0", "B+", "A0", "A+")
+GRADE_LEGEND = ("종합등급: 5개 A+, 4개 A0, 3개 B+, 2개 B0, 1개 C+, 0개 C0. "
+                "FCF 수익률 6% 이상, 부채비율 1배 이하, 3년 매출 연평균 5% 이상 성장, 영업이익률 유지 또는 개선, "
+                "5년 최저 ROIC 10% 이상을 각 1점으로 센다. 값 없음은 미충족이며 전체 값이 없으면 등급 없음. "
+                "최신 채점표 기준이며 매수 당시 등급이 아니다. 검증된 수익률 순위나 매수 추천이 아니다.")
+
+
+def grade_detail(d):
+    """표시용 종합 채점표. 매매 판단의 conviction이나 FCF 하한은 바꾸지 않는다."""
+    d = d or {}
+    checks = (("fcfy", "FCF 수익률 6% 이상", lambda v: v >= 0.06),
+              ("de", "부채비율 1배 이하", lambda v: v <= 1.0),
+              ("revcagr3", "3년 매출 연평균 5% 이상", lambda v: v >= 0.05),
+              ("opm_chg3", "영업이익률 유지 또는 개선", lambda v: v >= 0),
+              ("roic5min", "5년 최저 ROIC 10% 이상", lambda v: v >= 0.10))
+    items = []
+    for key, label, rule in checks:
+        v = d.get(key)
+        available = isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+        items.append({"key": key, "label": label, "value": v if available else None,
+                      "passed": bool(available and rule(v))})
+    if all(item["value"] is None for item in items):
+        return None
+    score = sum(item["passed"] for item in items)
+    return {"grade": GRADE_LEVELS[score], "score": score, "total": 5, "checks": items}
 
 
 def grade(d):
-    """종목 등급 문자열(A+, A0, B+, B0, C+, C0). 수치가 전혀 없으면 None. 확신 점수(5항목)와 달리 값(FCF 수익률)을 부호로 따로 뺐다."""
-    d = d or {}
-    if all(d.get(k) is None for k in ("roic", "roic5min", "de", "fcfy", "revcagr3", "opm_chg3")):
-        return None
-    from .screen import MIN_FCFY
-    q = sum(1 for _, f in CONV_CHECKS[1:] if f(d))   # CONV_CHECKS[0]은 FCF 수익률, 나머지 4개가 사업 품질
-    fy = d.get("fcfy")
-    return ("A" if q >= 4 else "B" if q == 3 else "C") + ("+" if fy is not None and fy >= MIN_FCFY else "0")
+    detail = grade_detail(d)
+    return detail["grade"] if detail else None
 
 
 def conv_items(d):
@@ -1409,7 +1428,7 @@ def candidate_accounts(last):
     allg = {}
     for src in ((last.get("health") or {}), sdet, bdet):   # 전 종목 상태 + 규칙 상세. 보유/대기 종목이 후보에서 빠져도 등급을 매기려고
         for t, d in src.items():
-            g = grade(d)
+            g = grade_detail(d)
             if g:
                 allg[SAME_CO.get(t, t)] = g
     return {"base": {"picks": picks, "notes": snotes, "dets": sdet, "grades": allg},
@@ -1518,3 +1537,4 @@ def main(data_dir, today=None):
             print(f"[paper] {label} 계좌 실패 {type(ex).__name__}: {ex}")
             out.append(f"모의투자 {label}: 이번 실행에서 실패({type(ex).__name__}), 장부는 건드리지 않음")
     return out
+

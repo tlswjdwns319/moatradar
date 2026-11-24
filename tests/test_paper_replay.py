@@ -58,7 +58,7 @@ def test_three_accounts_match_live_wrapper(tmp_path):
             i = inputs[mode]
             paper._run_account(tmp_path, label, lname, sname, mode, i['picks'], f['prices'], i['timing'],
                                f['today'], now, f['fx'], f['fx_ref'], None, False,
-                               f['market_open_today'], i['etf'], i['notes'], f['dividends'], i['dets'])
+                               f['market_open_today'], i['etf'], i['notes'], f['dividends'], i['dets'], i['grades'])
     for label, lname, sname, mode in paper.ACCOUNTS:
         expected = json.loads((tmp_path/'paper'/sname).read_text())
         assert result['accounts'][mode]['summary'] == expected
@@ -242,3 +242,30 @@ def test_legacy_usd_ledger_with_fx_is_archived_like_before_but_krw_ledger_surviv
     krw = {"start_krw": paper.START_KRW}
     assert paper.ledger_matches_seed(krw, None) and paper.ledger_matches_seed(krw, 1400.0)
     assert not paper.ledger_matches_seed({"start_krw": paper.START_KRW + 1}, None)
+
+
+
+def test_capture_health_and_grade_summary_match_actual_account(tmp_path):
+    f = frame(tickers=('A',))
+    initial = replay.replay(doc([f]))['accounts']['buffett']['ledger']
+    folder = tmp_path / 'paper'; folder.mkdir()
+    (folder / 'ledger_buffett.json').write_text(json.dumps(initial))
+    f = frame('2026-11-24T15:30:00Z', tickers=('B',))
+    f['prices']['A'] = 100.; f['closes']['A'] = [100.] * 253
+    f['snapshot']['health'] = {'A': {'roic': .02, 'roic5min': .02, 'de': .3, 'fcfy': .08,
+                                      'revcagr3': .08, 'opm_chg3': .01, 'fcf5pos': True}}
+    path = replay.capture_session(tmp_path, f['snapshot'], f['prices'], f['closes'], {}, [],
+                                  replay.timestamp(f['ts']), f['today'], f['fx'], f['fx_ref'], True)
+    saved = replay.load_document(path)
+    assert saved['frames'][0]['snapshot']['health'] == f['snapshot']['health']
+    result = replay.replay(saved)['accounts']['buffett']
+    assert 'A' not in result['ledger']['positions']
+    i = paper.account_inputs(f['snapshot'], f['closes'])['buffett']
+    paper._run_account(tmp_path, '버핏', 'ledger_buffett.json', 'summary_buffett.json', 'buffett',
+                       i['picks'], f['prices'], i['timing'], f['today'], replay.timestamp(f['ts']),
+                       f['fx'], f['fx_ref'], None, False, True, i['etf'], i['notes'], {}, i['dets'], i['grades'])
+    actual = json.loads((folder / 'summary_buffett.json').read_text())
+    assert result['summary'] == actual
+    assert actual['grade_scheme'] == 'checklist5-v2'
+    assert all(d['grade'] == actual['grades'][t] and d['score'] == sum(c['passed'] for c in d['checks'])
+               for t, d in actual['grade_details'].items())
