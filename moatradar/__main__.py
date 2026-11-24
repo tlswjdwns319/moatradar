@@ -89,6 +89,7 @@ def main(argv=None):
     if args.cmd == "goldkrw":
         from . import goldkrw
         print("\n".join(goldkrw.main(args.data_dir)))
+        return 0
     if args.cmd == "hedgetest":
         from . import hedgetest
         print("\n".join(hedgetest.main(args.data_dir)))
