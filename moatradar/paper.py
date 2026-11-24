@@ -775,6 +775,38 @@ def _fallback_trade(side, pnl_pct=None):
     return "규칙대로 손절했다 게이야, 미련 버려라"
 
 
+def _why_line(t):
+    """거래마다 왜 샀는지, 왜 팔았는지 한 줄. 장부 사유에 적힌 규칙 이름과 숫자만 옮기고 새 숫자는 안 만든다. AI가 죽어도 항상 나간다."""
+    import re
+    rs, tk = str(t.get("reason", "")), t.get("ticker", "")
+    if rs.startswith("비상금"):
+        return "싸게 나올 때 쓸 실탄 쟁이는 거다 게이야, 종목 산 거 아니다"
+    if rs.startswith("현금 파킹") or rs.startswith("분할 투입"):
+        return "놀고 있는 현금 잠깐 맡겨둔 거다 게이야, 종목 산 거 아니다"
+    if rs.startswith("이유 없는") or rs.startswith("종목 매수 자금"):
+        return "임시로 맡겨둔 걸 현금으로 빼는 거다 게이야, 손익 아니다"
+    if "연속 탈락" in rs:
+        return "엔진 후보에서 계속 빠져서 정리했다 게이야, 감정 없다"
+    if t.get("side") == "SELL":
+        return "규칙이 팔라 해서 팔았다 게이야"
+    m = re.search(r"\b(S\d)\b", rs)
+    rule = m.group(1) if m else None
+    nums = []
+    for k in ("FCF 수익률", "ROIC"):
+        mm = re.search(k + r" (-?[\d.,]+%)", rs)
+        if mm:
+            nums.append(f"{k} {mm.group(1)}")
+    tail = (", " + " / ".join(nums)) if nums else ""
+    if "하락 추가매수" in rs:
+        mm = re.search(r"평단 대비 ([+-][\d.]+%)", rs)
+        return f"평단보다 싸져서 규칙대로 더 담았다 게이야" + (f", 평단 대비 {mm.group(1)}" if mm else "")
+    if "상승 확인 추가매수" in rs:
+        mm = re.search(r"평단 대비 ([+-][\d.]+%)", rs)
+        return f"올라서 맞았다 확인되니 더 담았다 게이야" + (f", 평단 대비 {mm.group(1)}" if mm else "")
+    first = "첫 매수 " if "첫 매수" in rs else ""
+    return f"{first}{rule + ' ' if rule else ''}규칙 통과해서 산 거다 게이야{tail}"
+
+
 def _man(krw):
     return f"{krw / 10000:,.1f}만원"
 
@@ -872,7 +904,8 @@ def morning_text(label, today, s, queue, extras, comment=None):
                 pp = t.get("pnl_pct", 0)
                 lines += [f"{'벌었다' if pp > 0 else '잃었다' if pp < 0 else '본전'} ${t.get('pnl_usd', 0):+,.2f} ({pp * 100:+.1f}%)", f"{_bar(pp * 2, '\U0001F7E5', '\U0001F7E6')}"]
             lines += [f"\u00b7 {_plain(x)}" for x in why]
-            if i < 3 and comment:   # AI가 될 때만 붙인다
+            lines.append(f"\U0001F4CC 이유: {_why_line(t)}")   # 장부 사유에서 옮긴 한 줄. 항상 나간다
+            if i < 3 and comment:   # AI 조롱 한마디는 되는 날만 덧붙인다
                 note = _safe_comment(comment, f"{t['ticker']} {t['qty']:.2f}주 {'매수' if t['side'] == 'BUY' else '매도'} 체결가 {t['price']:.2f}달러 "
                                               f"금액 {amt:.2f}달러 사유 {t['reason']}")
                 if note:
