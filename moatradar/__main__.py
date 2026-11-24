@@ -22,6 +22,7 @@ def main(argv=None):
     sc = sub.add_parser("screen", help="버크셔식 스크리너 백테스트(위키 유니버스, SEC, Yahoo 필요)")
     sc.add_argument("--universe", default="sp500", choices=["sp500", "sp1000"])
     sc.add_argument("--pit", action="store_true", help="각 분기 시작일의 실제 S&P 500 구성 종목만 후보로(생존편향 보정, sp500만)")
+    sub.add_parser("enginebt", help="지금 엔진 세 계좌를 과거 일봉으로 매일 그대로 재생(screen --pit 결과 필요)")
     sub.add_parser("hedgetest", help="금/은을 사도 되는지 과거 시세로 시험(Yahoo 필요)")
     sub.add_parser("bars", help="VOO, QQQ 최근 일봉을 출력(시세 이상 점검용, 읽기만)")
     sub.add_parser("evaluate", help="모의투자 장부로 VOO 초과 증거를 평가(읽기만, 규칙 안 바꿈)")
@@ -72,6 +73,11 @@ def main(argv=None):
     if args.cmd == "strategies":
         from . import strategies
         print("\n".join(strategies.main(args.data_dir)))
+        return 0
+
+    if args.cmd == "enginebt":
+        from . import enginebt
+        print("\n".join(enginebt.main(args.data_dir)))
         return 0
 
     if args.cmd == "screen":
