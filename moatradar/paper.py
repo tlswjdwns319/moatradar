@@ -1271,7 +1271,7 @@ def advance_account(ledger, mode, picks, prices, timing, today, now, fx, market_
     return missing
 
 
-def mark_account(ledger, prices, today, now, fx, fx_ref=None, label="", dets=None, seed=None, grades=None, holds=None, sells_on_warning=False, mode=None):
+def mark_account(ledger, prices, today, now, fx, fx_ref=None, label="", dets=None, seed=None, grades=None, holds=None, sells_on_warning=False, mode=None, swap_ctx=None):
     """Shared live/replay valuation and history, using the same frozen acquisition FX."""
     missing = unpriced(ledger, prices)
     now_iso = now.strftime("%Y-%m-%dT%H:%MZ")
@@ -1312,10 +1312,11 @@ def mark_account(ledger, prices, today, now, fx, fx_ref=None, label="", dets=Non
                 hg[t]["add_wait"] = waits[t]
         s["hold_scheme"], s["hold_legend"], s["hold_grades"] = HOLD_SCHEME, HOLD_LEGEND, hg
         ss = {}
+        sw = swap_pair(ledger, swap_ctx[0], swap_ctx[1], dets, today) if (mode == "buffett" and BUFFETT_SWAP and swap_ctx) else None   # 읽기만 한다(장부를 안 바꿈)
         for p in s.get("positions", []):
             t = p["ticker"]
             if t not in _FUND_SET:
-                ss[t] = sell_state(mode, ledger, t, (dets or {}).get(SAME_CO.get(t, t)) or (dets or {}).get(t))
+                ss[t] = sell_state(mode, ledger, t, (dets or {}).get(SAME_CO.get(t, t)) or (dets or {}).get(t), sw)
         s["sell_states"], s["sell_legend"] = ss, SELL_LEGEND
         s["hold_sells_on_warning"] = bool(sells_on_warning)   # 실제로 이 사유로 파는 계좌는 버핏뿐. 기본, 타이밍은 이 기준으로 안 팔고 선정 탈락(60거래일 연속)으로 판다
     return s
@@ -1328,7 +1329,7 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
         return f"모의투자 {label}: 환율을 못 받아 새 장부 생성을 보류했다(다음 실행에서 다시 시도)"
     missing = advance_account(ledger, mode, picks, prices, timing, today, now, fx, market_open_today, etf, notes, divs, dets)
     s = mark_account(ledger, prices, today, now, fx, fx_ref, label, dets,
-                     load_position_history_seed(lp.parent / "position_history_seed.json"), grades, holds, mode == "buffett" and bool(BROKEN_SELL), mode)
+                     load_position_history_seed(lp.parent / "position_history_seed.json"), grades, holds, mode == "buffett" and bool(BROKEN_SELL), mode, (picks, timing))
     if missing:
         print(f"[paper] {label}: 시세 없는 보유 종목 {missing}, 평가 불완전이라 매매/기록/알림을 건너뜀")
     else:
@@ -1435,13 +1436,13 @@ def hold_grade_detail(d, basis=None):
 
 SELL_WATCH_FROM = 45   # 기본, 타이밍: 선정에서 빠진 지 45~59거래일이면 D 관찰(60일째에 매도 조건 충족). 표시용이며 조기 매도는 없다
 BROKEN_MARGIN = {"roic": 0.02, "roic5min": 0.02, "de": 0.5, "revcagr3": 0.03, "opm_chg3": 0.02}   # 버핏 D 관찰: 사업 악화 기준(BROKEN)에서 이만큼 안쪽까지 다가온 상태. 미리 정한 표시용 폭이며 백테스트 값이 아니다
-SELL_LEGEND = ("매도 상태 배지(사업 보유등급과 별개): D 관찰은 매도 조건에 가까워진 상태, F 매도 대기는 해당 계좌의 실제 매도 조건이 충족된 상태. "
+SELL_LEGEND = ("매도 상태 배지(사업 보유등급과 별개): D 관찰은 매도 조건에 가까워진 상태, F 매도 대기는 현재 장부와 최신 자료로 평가했을 때 해당 계좌의 실제 매도 조건이 충족된 상태(장 밖에도 같은 규칙으로 계산하고 실제 처리는 다음 매매일). "
                "기본, 타이밍은 선정 제외 45~59/60거래일이 D, 60일이나 ROIC 신뢰 불가 강제 정리가 F. "
-               "버핏은 사업 악화 기준에 미리 정한 폭(ROIC 2%p, 5년 최저 ROIC 2%p, 부채비율 0.5배, 매출 3%p, 이익률 2%p) 안으로 다가오면 D, 기준을 넘거나 교체 대상이면 F. "
+               "버핏은 사업 악화 기준이나 교체 규칙(swap_pair)이 충족되면 F, 사업 악화 기준에 미리 정한 폭(ROIC 2%p, 5년 최저 ROIC 2%p, 부채비율 0.5배, 매출 3%p, 이익률 2%p) 안으로 다가오면 D. "
                "표시용이며 D는 조기 매도를 실행하지 않는다. 매도가 끝나면 거래 목록에서 매도 완료로 본다.")
 
 
-def sell_state(mode, ledger, t, d):
+def sell_state(mode, ledger, t, d, swap=None):
     """보유 주식 한 종목의 매도 상태. 반환 {state: None|"D"|"F", label, reasons, dropped, drop_limit, watch_from}.
     F는 엔진이 실제로 쓰는 조건과 같다: 장부의 강제 정리 표시, ROIC 신뢰 불가(필터 전 매수), 기본/타이밍은 선정 제외 60거래일, 버핏은 사업 악화 기준."""
     reasons, state = [], None
@@ -1451,6 +1452,8 @@ def sell_state(mode, ledger, t, d):
         state, reasons = "F", [forced]
     elif d and not roic_trusted(d):
         state, reasons = "F", ["ROIC 신뢰 불가라 다음 매매일에 정리"]
+    elif mode == "buffett" and swap and swap[0] == t:   # 교체 대상은 실행 때만 force_sell에 들어가므로 같은 규칙(swap_pair)을 읽기만 해서 다시 평가한다
+        state, reasons = "F", [f"더 좋은 기회로 교체 대상: {swap[1]}"]
     elif mode == "buffett":
         r = broken_reason(d) if BROKEN_SELL else None
         if r:

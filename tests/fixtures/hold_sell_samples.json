@@ -268,7 +268,7 @@
     "ticker": "OLD"
    }
   ],
-  "sell_legend": "매도 상태 배지(사업 보유등급과 별개): D 관찰은 매도 조건에 가까워진 상태, F 매도 대기는 해당 계좌의 실제 매도 조건이 충족된 상태. 기본, 타이밍은 선정 제외 45~59/60거래일이 D, 60일이나 ROIC 신뢰 불가 강제 정리가 F. 버핏은 사업 악화 기준에 미리 정한 폭(ROIC 2%p, 5년 최저 ROIC 2%p, 부채비율 0.5배, 매출 3%p, 이익률 2%p) 안으로 다가오면 D, 기준을 넘거나 교체 대상이면 F. 표시용이며 D는 조기 매도를 실행하지 않는다. 매도가 끝나면 거래 목록에서 매도 완료로 본다.",
+  "sell_legend": "매도 상태 배지(사업 보유등급과 별개): D 관찰은 매도 조건에 가까워진 상태, F 매도 대기는 현재 장부와 최신 자료로 평가했을 때 해당 계좌의 실제 매도 조건이 충족된 상태(장 밖에도 같은 규칙으로 계산하고 실제 처리는 다음 매매일). 기본, 타이밍은 선정 제외 45~59/60거래일이 D, 60일이나 ROIC 신뢰 불가 강제 정리가 F. 버핏은 사업 악화 기준이나 교체 규칙(swap_pair)이 충족되면 F, 사업 악화 기준에 미리 정한 폭(ROIC 2%p, 5년 최저 ROIC 2%p, 부채비율 0.5배, 매출 3%p, 이익률 2%p) 안으로 다가오면 D. 표시용이며 D는 조기 매도를 실행하지 않는다. 매도가 끝나면 거래 목록에서 매도 완료로 본다.",
   "sell_states": {
    "DDD": {
     "drop_limit": 60,
@@ -550,7 +550,7 @@
     "ticker": "OLD2"
    }
   ],
-  "sell_legend": "매도 상태 배지(사업 보유등급과 별개): D 관찰은 매도 조건에 가까워진 상태, F 매도 대기는 해당 계좌의 실제 매도 조건이 충족된 상태. 기본, 타이밍은 선정 제외 45~59/60거래일이 D, 60일이나 ROIC 신뢰 불가 강제 정리가 F. 버핏은 사업 악화 기준에 미리 정한 폭(ROIC 2%p, 5년 최저 ROIC 2%p, 부채비율 0.5배, 매출 3%p, 이익률 2%p) 안으로 다가오면 D, 기준을 넘거나 교체 대상이면 F. 표시용이며 D는 조기 매도를 실행하지 않는다. 매도가 끝나면 거래 목록에서 매도 완료로 본다.",
+  "sell_legend": "매도 상태 배지(사업 보유등급과 별개): D 관찰은 매도 조건에 가까워진 상태, F 매도 대기는 현재 장부와 최신 자료로 평가했을 때 해당 계좌의 실제 매도 조건이 충족된 상태(장 밖에도 같은 규칙으로 계산하고 실제 처리는 다음 매매일). 기본, 타이밍은 선정 제외 45~59/60거래일이 D, 60일이나 ROIC 신뢰 불가 강제 정리가 F. 버핏은 사업 악화 기준이나 교체 규칙(swap_pair)이 충족되면 F, 사업 악화 기준에 미리 정한 폭(ROIC 2%p, 5년 최저 ROIC 2%p, 부채비율 0.5배, 매출 3%p, 이익률 2%p) 안으로 다가오면 D. 표시용이며 D는 조기 매도를 실행하지 않는다. 매도가 끝나면 거래 목록에서 매도 완료로 본다.",
   "sell_states": {
    "BCC": {
     "drop_limit": null,
@@ -591,6 +591,78 @@
     "watch_from": null
    },
    "BOK": {
+    "drop_limit": null,
+    "dropped": null,
+    "label": null,
+    "reasons": [],
+    "state": null,
+    "watch_from": null
+   }
+  }
+ },
+ "buffett_swap_offhours": {
+  "recent_trades": [],
+  "sell_legend": "매도 상태 배지(사업 보유등급과 별개): D 관찰은 매도 조건에 가까워진 상태, F 매도 대기는 현재 장부와 최신 자료로 평가했을 때 해당 계좌의 실제 매도 조건이 충족된 상태(장 밖에도 같은 규칙으로 계산하고 실제 처리는 다음 매매일). 기본, 타이밍은 선정 제외 45~59/60거래일이 D, 60일이나 ROIC 신뢰 불가 강제 정리가 F. 버핏은 사업 악화 기준이나 교체 규칙(swap_pair)이 충족되면 F, 사업 악화 기준에 미리 정한 폭(ROIC 2%p, 5년 최저 ROIC 2%p, 부채비율 0.5배, 매출 3%p, 이익률 2%p) 안으로 다가오면 D. 표시용이며 D는 조기 매도를 실행하지 않는다. 매도가 끝나면 거래 목록에서 매도 완료로 본다.",
+  "sell_states": {
+   "H0": {
+    "drop_limit": null,
+    "dropped": null,
+    "label": "F 매도 대기",
+    "reasons": [
+     "더 좋은 기회로 교체 대상: H0 FCF 수익률 3.0%로 비싸졌고 NEW는 12.0%(만점 후보)"
+    ],
+    "state": "F",
+    "watch_from": null
+   },
+   "H1": {
+    "drop_limit": null,
+    "dropped": null,
+    "label": null,
+    "reasons": [],
+    "state": null,
+    "watch_from": null
+   },
+   "H2": {
+    "drop_limit": null,
+    "dropped": null,
+    "label": null,
+    "reasons": [],
+    "state": null,
+    "watch_from": null
+   },
+   "H3": {
+    "drop_limit": null,
+    "dropped": null,
+    "label": null,
+    "reasons": [],
+    "state": null,
+    "watch_from": null
+   },
+   "H4": {
+    "drop_limit": null,
+    "dropped": null,
+    "label": null,
+    "reasons": [],
+    "state": null,
+    "watch_from": null
+   },
+   "H5": {
+    "drop_limit": null,
+    "dropped": null,
+    "label": null,
+    "reasons": [],
+    "state": null,
+    "watch_from": null
+   },
+   "H6": {
+    "drop_limit": null,
+    "dropped": null,
+    "label": null,
+    "reasons": [],
+    "state": null,
+    "watch_from": null
+   },
+   "H7": {
     "drop_limit": null,
     "dropped": null,
     "label": null,
