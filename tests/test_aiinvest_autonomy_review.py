@@ -18,7 +18,7 @@ def cfg(**kw):
     return c
 
 
-def test_default_is_draft_only_and_config_must_be_user_approved_with_sane_limits():
+def test_default_is_draft_only_and_config_must_be_user_approved_with_sane_limits(tmp_path):
     assert AU.mode(None, "gpt") == "draft_only" and AU.mode({}, "gpt") == "draft_only"
     assert AU.validate_config(cfg()) == [] and AU.mode(cfg(), "gpt") == "autonomous" and AU.mode(cfg(), "claude") == "draft_only"
     assert AU.mode(cfg(kill_switch=True), "gpt") == "draft_only"                       # 비상 정지
@@ -31,7 +31,7 @@ def test_default_is_draft_only_and_config_must_be_user_approved_with_sane_limits
     assert AU.validate_config(nolim)
     j = cfg()
     j["accounts"]["joint"] = {"autonomous": True, "limits": {"max_order_weight": 0.05, "max_orders_per_day": 1, "markets": ["US"]}}
-    assert AU.mode(j, "joint") == "draft_only"                                          # 독립 인증 전에는 파일에 적혀도 자율 아님
+    assert AU.mode(j, "joint", str(tmp_path / "none")) == "draft_only"                 # 서명 인증(키 등록과 사용자 보관 확인) 전에는 파일에 적혀도 자율 아님
 
 
 def test_gate_caps_weight_market_and_daily_orders_and_skips_everything_in_draft_only():
@@ -151,3 +151,38 @@ def test_export_and_evidence_read_authored_files_from_the_separate_ai_folder(tmp
     json.dump(bad, open(authored / "reviews" / "claude" / "bad.json", "w"))
     out = C.build_community(str(data), NOW, KN, {"claude": L.new_ledger("claude")}, authored=str(authored))
     assert len(out["reviews"]) == 1 and out["rejected_files"][0]["file"].endswith("bad.json")   # 깨진 판단 기록은 UI에 안 실리고 사유가 남는다
+
+
+def test_joint_account_needs_verified_keys_and_engine_rechecks_both_signatures(tmp_path):
+    import os
+    from moatradar.aiinvest import decision as D, joint as J, sign as S
+    ai = tmp_path / "ai"
+    (ai / "joint").mkdir(parents=True)
+    j = cfg()
+    j["accounts"]["joint"] = {"autonomous": True, "limits": {"max_order_weight": 0.1, "max_orders_per_day": 2, "markets": ["US"]}}
+    assert AU.mode(j, "joint", str(ai)) == "draft_only"
+    (gpriv, gpub), (cpriv, cpub) = S.generate(), S.generate()
+    keys = {"keys": {"gpt": {"public": gpub, "fingerprint": S.fingerprint(gpub)}, "claude": {"public": cpub, "fingerprint": S.fingerprint(cpub)}},
+            "custody_attested_by": "user", "custody_attested_at": ISO, "custody_note": "GPT 비밀키는 GPT 환경에, Claude 비밀키는 Claude 환경에만 있다고 확인함"}
+    json.dump(keys, open(ai / "joint" / "KEYS.json", "w"))
+    assert AU.mode(j, "joint", str(ai)) == "autonomous"
+    t = {"proposal_id": "p-1", "proposer": "claude", "created_at": "2026-11-26T02:00:00+00:00",
+         "order": {"ticker": "NVDA", "market": "US", "currency": "USD", "action": "buy", "target_weight": 0.05, "order_type": "next_open", "expires_at": "2026-11-28T02:00:00+00:00", "strategy_version": "joint-v0"},
+         "analyses": {w: {"analysis_id": f"{w}-a", "hash": "h" * 64, "locked_at": "2026-11-26T01:00:00+00:00"} for w in ("gpt", "claude")},
+         "messages": [{"n": 1, "author": "gpt", "kind": "rebuttal", "at": "2026-11-26T02:10:00+00:00", "text": "gpt 반박: 근거가 약하다"},
+                      {"n": 2, "author": "claude", "kind": "rebuttal", "at": "2026-11-26T02:11:00+00:00", "text": "claude 반박: 밸류에이션이 높다"}], "votes": [], "status": "consensus"}
+    t["votes"] = [J.sign_vote(t, "gpt", "support", "지지 이유 gpt", "2026-11-26T02:30:00+00:00", gpriv), J.sign_vote(t, "claude", "support", "지지 이유 claude", "2026-11-26T02:31:00+00:00", cpriv)]
+    d, err = J.make_joint_decision(t, NOW, str(ai))
+    assert err == []
+    led = L.new_ledger("joint")
+    ok, sk = AU.make_gate(j, str(ai))("joint", [d], led, NOW)
+    assert ok == [d] and sk == []
+    forged = json.loads(json.dumps(d))
+    forged["approvals"][1]["signature"] = d["approvals"][0]["signature"]               # 손으로 만든 결정 파일: 서명을 베껴 붙임
+    ok, sk = AU.make_gate(j, str(ai))("joint", [forged], led, NOW)
+    assert ok == [] and "서명 검증 실패" in sk[0]["reason"]
+    nosig = json.loads(json.dumps(d))
+    for a in nosig["approvals"]:
+        del a["signature"]
+    assert AU.make_gate(j, str(ai))("joint", [nosig], led, NOW)[0] == []
+    assert 'joint.auth_status("ai")["verified"]' in inspect.getsource(RUN.exec_main)       # 인증 전에는 공동 장부 자체가 만들어지지 않는다

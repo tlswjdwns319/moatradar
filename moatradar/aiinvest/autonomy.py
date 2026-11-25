@@ -51,19 +51,35 @@ def validate_config(cfg):
     return err
 
 
-def mode(cfg, account):
-    """자율 모드는 설정이 유효하고, 비상 정지가 꺼져 있고, 그 계좌가 명시적으로 autonomous true일 때만."""
+def mode(cfg, account, ai_dir="ai"):
+    """자율 모드는 설정이 유효하고, 비상 정지가 꺼져 있고, 그 계좌가 명시적으로 autonomous true일 때만.
+    공동 계좌는 추가로 서명 인증(KEYS.json 등록과 사용자의 보관 분리 확인)이 검증되어야 한다."""
     if not cfg or validate_config(cfg) or cfg.get("kill_switch"):
         return "draft_only"
-    if account == "joint" and not J.INDEPENDENT_AUTH_IMPLEMENTED:
+    if account == "joint" and not J.auth_status(ai_dir)["verified"]:
         return "draft_only"
     return "autonomous" if (cfg["accounts"].get(account) or {}).get("autonomous") is True else "draft_only"
 
 
-def make_gate(cfg):
+def joint_signature_errors(d, keys):
+    """공동 결정은 체결 직전에 두 AI의 서명을 다시 검증한다. 손으로 만든 결정 파일은 두 비밀키 없이는 통과할 수 없다."""
+    from . import sign as S
+    h = D.decision_hash(d)
+    err = []
+    got = {a.get("author"): a for a in d.get("approvals", []) if isinstance(a, dict)}
+    for who in ("gpt", "claude"):
+        a = got.get(who)
+        pub = ((keys or {}).get("keys") or {}).get(who, {}).get("public")
+        if not a or not pub or a.get("decision_hash") != h or not isinstance(a.get("signature"), str) or not S.verify(
+                pub, S.message(d.get("thesis_id"), h, who, "support", a.get("approved_at")), a["signature"]):
+            err.append(f"{who} 서명 검증 실패")
+    return err
+
+
+def make_gate(cfg, ai_dir="ai"):
     """execute.run에 넘기는 게이트. gate(account, decisions, ledger, now) -> (실행 가능, 보류 목록)."""
     def gate(account, decisions, ledger, now):
-        if mode(cfg, account) != "autonomous":
+        if mode(cfg, account, ai_dir) != "autonomous":
             return [], [{"decision_id": d.get("decision_id"), "reason": "초안 전용: 정식 운영 승인 전이라 체결하지 않음"} for d in decisions]
         lim = cfg["accounts"][account]["limits"]
         today = now.strftime("%Y-%m-%d")
@@ -73,7 +89,9 @@ def make_gate(cfg):
             did = d.get("decision_id")
             already = did in ledger.get("received", {})                    # 이미 접수된 결정은 한도 재심사 없이 계속 진행
             why = None
-            if d.get("market") not in lim["markets"]:
+            if account == "joint" and joint_signature_errors(d, J.load_keys(ai_dir)):
+                why = "공동 승인 서명 검증 실패: " + ", ".join(joint_signature_errors(d, J.load_keys(ai_dir)))
+            elif d.get("market") not in lim["markets"]:
                 why = "허용 시장 밖"
             elif d.get("action") == "buy":
                 w = d.get("target_weight")

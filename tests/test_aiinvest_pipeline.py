@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from moatradar.aiinvest import analysis as A, community as C, decision as D, evidence as E, joint as J, learning as LN, ledger as L, rules as R
+from moatradar.aiinvest import analysis as A, sign as S, community as C, decision as D, evidence as E, joint as J, learning as LN, ledger as L, rules as R
 
 NOW = datetime(2026, 11, 26, 3, 0, tzinfo=timezone.utc)
 ISO = NOW.isoformat()
@@ -56,6 +56,12 @@ def test_collect_survives_one_failed_source_and_reports_it(tmp_path):
 
 
 # ---------- 규칙: 결정 생성과 청산 ----------
+def relock(a):
+    """내용을 고친 뒤 다시 잠그고, 상대 AI가 새 해시를 다시 교차검증한 상태로 만든다(테스트용)."""
+    a["hash"] = A.lock_hash(a)
+    a["cross_checks"] = [{"author": "gpt", "verdict": "approve", "analyzed_hash": a["hash"], "at": ISO}]
+
+
 def approved(**kw):
     sid = E.source_id("filing", "ADBE", "k")
     a = {"analysis_id": "claude-2026-11-26-first", "author": "claude", "account_id": "claude", "model_id": "m", "created_at": ISO, "status": "approved_for_decision",
@@ -65,6 +71,7 @@ def approved(**kw):
                         "vs_voo_case": "v", "kill_rules": [{"type": "price_below", "value": 300}, {"type": "loss_from_cost_pct", "value": 25}, {"type": "horizon_expired", "value": 180}]}]}
     a.update(kw)
     a["hash"] = A.lock_hash(a)
+    a["cross_checks"] = [{"author": "gpt", "verdict": "approve", "analyzed_hash": a["hash"], "at": ISO}]
     return a, {sid: {"source_id": sid, "kind": "filing"}}
 
 
@@ -79,12 +86,12 @@ def test_entry_decisions_are_valid_deterministic_and_gated():
     assert R.entry_decisions(a, NOW, {})[0] == []                                         # 증거 팩에 없는 근거
     no_rules = copy.deepcopy(a)
     del no_rules["satellite"][0]["kill_rules"]
-    no_rules["hash"] = A.lock_hash(no_rules)
+    relock(no_rules)
     ds2, e2 = R.entry_decisions(no_rules, NOW, known)
     assert ds2 == [] and any("kill_rules" in x for x in e2)                              # 청산 규칙 없는 위성은 거부
     kr = copy.deepcopy(a)
     kr["core"]["ticker"] = "069500.KS"
-    kr["hash"] = A.lock_hash(kr)
+    relock(kr)
     d = R.entry_decisions(kr, NOW, known)[0][0]
     assert d["market"] == "KR" and d["currency"] == "KRW" and d["decision_id"].startswith("claude-")
 
@@ -97,7 +104,7 @@ def test_news_title_alone_cannot_justify_a_satellite():
     assert ds == [] and any("뉴스 제목만으로는" in e for e in err)                       # 뉴스는 링크 확인 대상이지 근거가 아니다
     both = dict(news_only, **{"src-fin": {"source_id": "src-fin", "kind": "financial"}})
     a["satellite"][0]["evidence"].append({"claim": "c2", "source_id": "src-fin", "verified": True})
-    a["hash"] = A.lock_hash(a)
+    relock(a)
     assert R.entry_decisions(a, NOW, both)[1] == []
 
 
@@ -179,23 +186,73 @@ def test_joint_requires_both_locked_analyses_rebuttals_and_same_hash(tmp_path):
     assert J.validate_thread(thread(messages=[msg(1, "gpt"), msg(2, "claude")], votes=[dict(vote("gpt"), reason="")]), NOW)
 
 
-def test_joint_decision_is_blocked_until_independent_auth_is_verified(tmp_path, monkeypatch):
+def keyfile(tmp_path, gpt_pub, claude_pub, **kw):
     import os
+    k = {"keys": {"gpt": {"public": gpt_pub, "fingerprint": S.fingerprint(gpt_pub), "registered_at": ISO},
+                  "claude": {"public": claude_pub, "fingerprint": S.fingerprint(claude_pub), "registered_at": ISO}},
+         "custody_attested_by": "user", "custody_attested_at": ISO, "custody_note": "GPT 비밀키는 GPT 실행 환경에, Claude 비밀키는 Claude 샌드박스에만 있고 서로 못 본다"}
+    k.update(kw)
+    os.makedirs(os.path.join(str(tmp_path), "joint"), exist_ok=True)
+    json.dump(k, open(os.path.join(str(tmp_path), "joint", "KEYS.json"), "w"))
+    return k
+
+
+def signed_thread(gpt_priv, claude_priv, **kw):
+    t = thread(messages=[msg(1, "gpt"), msg(2, "claude")], status="consensus", **kw)
+    t["votes"] = [J.sign_vote(t, "gpt", "support", "gpt 지지 이유", "2026-11-26T02:30:00+00:00", gpt_priv),
+                  J.sign_vote(t, "claude", "support", "claude 지지 이유", "2026-11-26T02:31:00+00:00", claude_priv)]
+    return t
+
+
+def test_ed25519_signatures_bind_proposal_order_author_stance_and_time():
+    priv, pub = S.generate()
+    m = S.message("p1", "h" * 64, "gpt", "support", "2026-11-26T02:30:00+00:00")
+    sig = S.sign(priv, m)
+    assert S.verify(pub, m, sig)
+    for other in (S.message("p2", "h" * 64, "gpt", "support", "2026-11-26T02:30:00+00:00"), S.message("p1", "x" * 64, "gpt", "support", "2026-11-26T02:30:00+00:00"),
+                  S.message("p1", "h" * 64, "claude", "support", "2026-11-26T02:30:00+00:00"), S.message("p1", "h" * 64, "gpt", "oppose", "2026-11-26T02:30:00+00:00"),
+                  S.message("p1", "h" * 64, "gpt", "support", "2026-11-26T02:31:00+00:00")):
+        assert not S.verify(pub, other, sig)                                           # 다른 제안, 다른 주문, 다른 작성자, 다른 입장, 다른 시각으로 재사용 불가
+    assert not S.verify(S.generate()[1], m, sig) and not S.verify(pub, m, "AAAA") and not S.verify("not-base64", m, sig)
+
+
+def test_key_registry_needs_two_distinct_keys_and_user_custody_attestation(tmp_path):
+    (_, gp), (_, cp) = S.generate(), S.generate()
+    ok = keyfile(tmp_path, gp, cp)
+    assert S.validate_keys(ok) == []
+    assert S.validate_keys(keyfile(tmp_path, gp, gp))                                  # 같은 공개키 = 독립성 없음
+    assert S.validate_keys(dict(ok, custody_attested_by="claude")) and S.validate_keys(dict(ok, custody_note="짧음"))
+    assert S.validate_keys({"keys": {"gpt": ok["keys"]["gpt"]}})
+    bad = json.loads(json.dumps(ok))
+    bad["keys"]["gpt"]["fingerprint"] = "0" * 16
+    assert S.validate_keys(bad)
+    p = tmp_path / "k.key"
+    S.write_private_key(str(p), "secret")
+    assert oct(p.stat().st_mode & 0o777) == "0o600"
+    with pytest.raises(FileExistsError):
+        S.write_private_key(str(p), "again")                                           # 기존 비밀키를 덮어쓰지 않는다
+
+
+def test_joint_decision_needs_registered_attested_keys_and_valid_signatures(tmp_path):
     root = str(tmp_path)
-    ok = thread(messages=[msg(1, "gpt"), msg(2, "claude")], votes=[vote("gpt"), vote("claude")], status="consensus")
-    d, err = J.make_joint_decision(ok, NOW, root)
-    assert d is None and "독립 인증" in err[0]
-    os.makedirs(os.path.join(root, "joint"))
-    json.dump({"verified": True, "method": "자체 선언", "verified_at": ISO}, open(os.path.join(root, "joint", "AUTH.json"), "w"))
-    d, err = J.make_joint_decision(ok, NOW, root)
-    assert d is None and not J.auth_status(root)["verified"]                           # 같은 계정이 쓸 수 있는 파일 플래그로는 절대 안 열린다
-    monkeypatch.setattr(J, "INDEPENDENT_AUTH_IMPLEMENTED", True)                       # 구현됐다고 가정한 하류 경로만 시험
-    for bad in ({"verified": "true"}, {"verified": True}, {"verified": True, "method": "x"}):
-        json.dump(bad, open(os.path.join(root, "joint", "AUTH.json"), "w"))
-        assert not J.auth_status(root)["verified"]
-    json.dump({"verified": True, "method": "test", "verified_at": ISO}, open(os.path.join(root, "joint", "AUTH.json"), "w"))
-    d, err = J.make_joint_decision(ok, NOW, root)
-    assert err == [] and d["state"] == "approved" and D.validate_decision(d, NOW) == [] and {a["author"] for a in d["approvals"]} == {"gpt", "claude"}
+    (gpriv, gpub), (cpriv, cpub) = S.generate(), S.generate()
+    t = signed_thread(gpriv, cpriv)
+    d, err = J.make_joint_decision(t, NOW, root)
+    assert d is None and "KEYS.json 없음" in err[0]                                    # 키 등록 전에는 합의가 나도 결정 없음
+    keyfile(tmp_path, gpub, cpub, custody_attested_by="gpt")
+    assert J.make_joint_decision(t, NOW, root)[0] is None and not J.auth_status(root)["verified"]       # 사용자 보관 확인이 없으면 불가
+    keyfile(tmp_path, gpub, cpub)
+    d, err = J.make_joint_decision(t, NOW, root)
+    assert err == [] and d["state"] == "approved" and D.validate_decision(d, NOW) == [] and J.auth_status(root)["method"] == "ed25519"
+    unsigned = dict(t, votes=[{k: v for k, v in x.items() if k != "signature"} for x in t["votes"]])
+    assert any("서명 없음" in e for e in J.make_joint_decision(unsigned, NOW, root)[1])
+    forged = signed_thread(gpriv, S.generate()[0])                                     # Claude 표를 다른 키로 서명(예: GPT가 대신 서명)
+    assert any("서명 검증 실패" in e for e in J.make_joint_decision(forged, NOW, root)[1])
+    swapped = signed_thread(cpriv, gpriv)                                              # 서로 키를 바꿔 서명해도 불가
+    assert J.make_joint_decision(swapped, NOW, root)[0] is None
+    changed = json.loads(json.dumps(t))
+    changed["order"]["target_weight"] = 0.5                                            # 서명 뒤에 주문을 바꾸면 해시가 달라져 서명이 무효
+    assert J.make_joint_decision(changed, NOW, root)[0] is None
     assert J.make_joint_decision(thread(), NOW, root)[0] is None
     old = thread(messages=[msg(1, "gpt")])
     assert J.append_only_errors(old, dict(old, messages=[dict(msg(1, "gpt"), text="바꿈")]))
@@ -358,3 +415,19 @@ def test_news_time_is_utc_regardless_of_runner_timezone(monkeypatch):
     finally:
         monkeypatch.delenv("TZ")
         time.tzset()
+
+
+def test_approved_analysis_needs_the_other_ais_cross_check_of_this_exact_hash():
+    a, known = approved()
+    assert A.validate_analysis(a) == [] and R.entry_decisions(a, NOW, known)[1] == []
+    for bad in ([], [{"author": "claude", "verdict": "approve", "analyzed_hash": a["hash"], "at": ISO}],           # 자기 자신의 검증
+                [{"author": "gpt", "verdict": "reject", "analyzed_hash": a["hash"], "at": ISO}],
+                [{"author": "gpt", "verdict": "approve", "analyzed_hash": "0" * 64, "at": ISO}]):                    # 다른 버전의 해시
+        b = dict(a, cross_checks=bad)
+        assert any("교차검증" in e for e in A.validate_analysis(b)) and R.entry_decisions(b, NOW, known)[0] == []
+    c = copy.deepcopy(a)
+    c["satellite"][0]["thesis"] = "교차검증 뒤에 몰래 바꿈"
+    assert R.entry_decisions(c, NOW, known)[0] == []                                                                  # 내용이 바뀌면 해시 불일치
+    d = dict(a)
+    d["cross_checks"] = a["cross_checks"] + [{"author": "gpt", "verdict": "approve", "analyzed_hash": a["hash"], "at": ISO, "note": "추가"}]
+    assert A.lock_hash(d) == a["hash"]                                                                               # 교차검증 추가는 잠금 해시를 안 바꾼다

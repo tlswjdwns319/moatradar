@@ -150,7 +150,9 @@ def exec_main():
     from . import autonomy
     root = os.environ.get("AIROOT", "data/ai")
     gate = autonomy.make_gate(autonomy.load(os.environ.get("AI_AUTONOMY", "ai/AUTONOMY.json")))   # 승인 파일이 없으면 모든 계좌가 초안 전용
-    summ, fills = execute.run(root, ["gpt", "claude"], datetime.now(timezone.utc), gate=gate)
+    from . import joint
+    accounts = ["gpt", "claude"] + (["joint"] if joint.auth_status("ai")["verified"] else [])      # 공동 계좌는 서명 인증이 검증된 뒤에만 장부가 생긴다
+    summ, fills = execute.run(root, accounts, datetime.now(timezone.utc), gate=gate)
     print(f"체결 {len(fills)}건")
     print(json.dumps(summ, ensure_ascii=False, indent=1)[:3000])
     return 0

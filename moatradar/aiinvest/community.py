@@ -161,11 +161,13 @@ def build_community(root, now, known=None, ledgers=None, authored=None):
         if fn == "AUTH.json":
             continue
         e = ["JSON 오류"] if t is None else J.validate_thread(t, now)
+        if not e and J.auth_status(authored)["verified"]:
+            e = J.vote_signature_errors(t, J.load_keys(authored))               # 인증이 켜진 뒤에는 서명 없는 투표가 있는 스레드는 싣지 않는다
         if e:
             rejected.append({"file": "joint/" + fn, "errors": e[:3]})
         else:
             threads.append({"proposal_id": t["proposal_id"], "status": t["status"], "order": t["order"], "analyses": t["analyses"],
-                            "message_count": len(t["messages"]), "votes": t["votes"], "dissent": J.dissent_summary(t)})
+                            "message_count": len(t["messages"]), "votes": [{k: v for k, v in x.items() if k != "signature"} | {"signed": bool(x.get("signature"))} for x in t["votes"]], "dissent": J.dissent_summary(t)})
     analyses = []
     for fn, a in _load(os.path.join(authored, "analysis", "claude")) + _load(os.path.join(authored, "analysis", "gpt")):
         e = ["JSON 오류"] if a is None else A.validate_analysis(a)

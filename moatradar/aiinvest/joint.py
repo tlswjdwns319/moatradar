@@ -8,6 +8,7 @@ import os
 from datetime import timedelta
 
 from . import decision as D
+from . import sign as S
 
 AUTHORS = ("gpt", "claude")
 MSG_KINDS = ("rebuttal", "reply", "concession")
@@ -17,22 +18,49 @@ ORDER_KEYS = ("ticker", "market", "currency", "action", "order_type", "expires_a
 MAX_TEXT = 4000
 
 
-# 독립 인증(별도 키로 주문 해시 서명 검증, 또는 별도 봇 신원)이 코드로 구현되기 전까지 항상 False다.
-# AUTH.json 같은 파일 플래그는 같은 GitHub 계정이 쓸 수 있어서 인증이 아니다. 구현 후 이 상수를 바꾸는 것 자체가 코드 변경(PR 검토 대상)이다.
-INDEPENDENT_AUTH_IMPLEMENTED = False
+# 독립 인증: 각 AI가 자기 Ed25519 비밀키로 투표에 서명한다. 비밀키는 저장소 밖에 있고, 공개키 등록(ai/joint/KEYS.json)과
+# 비밀키 보관 분리 확인은 사용자의 병합으로만 들어간다. 파일 플래그나 author 필드는 인증이 아니다.
+# 남는 신뢰: 두 비밀키를 서로 다른 주체가 따로 보관한다는 사용자의 확인(custody_note). 코드가 증명할 수 있는 건 서명의 유효성까지다.
+INDEPENDENT_AUTH_IMPLEMENTED = True
 
 
-def auth_status(root):
-    if not INDEPENDENT_AUTH_IMPLEMENTED:
-        return {"verified": False, "reason": "독립 인증 방식(별도 키 서명 또는 별도 봇 신원)이 구현되지 않음. 파일 플래그는 인증이 아님"}
-    p = os.path.join(root, "joint", "AUTH.json")
+def load_keys(authored_root):
     try:
-        a = json.load(open(p, encoding="utf-8"))
+        return json.load(open(os.path.join(authored_root, "joint", "KEYS.json"), encoding="utf-8"))
     except (OSError, ValueError):
-        return {"verified": False, "reason": "AUTH.json 없음 또는 읽기 실패"}
-    if a.get("verified") is not True or not a.get("method") or not a.get("verified_at"):
-        return {"verified": False, "reason": "verified, method, verified_at이 모두 있어야 함"}
-    return {"verified": True, "method": a["method"], "verified_at": a["verified_at"]}
+        return None
+
+
+def auth_status(authored_root):
+    if not INDEPENDENT_AUTH_IMPLEMENTED:
+        return {"verified": False, "reason": "독립 인증 방식이 구현되지 않음"}
+    keys = load_keys(authored_root)
+    if keys is None:
+        return {"verified": False, "reason": "ai/joint/KEYS.json 없음(공개키 등록과 보관 분리 확인 필요)"}
+    e = S.validate_keys(keys)
+    if e:
+        return {"verified": False, "reason": "KEYS.json 검증 실패: " + e[0]}
+    return {"verified": True, "method": "ed25519", "fingerprints": {w: k["fingerprint"] for w, k in keys["keys"].items()}, "attested_at": keys["custody_attested_at"]}
+
+
+def vote_signature_errors(t, keys):
+    """모든 투표 서명 검증(키가 있을 때). 서명이 없거나 다른 키로 만든 투표는 오류."""
+    err = []
+    h = D.decision_hash(order_decision(t, None))
+    for n, v in enumerate(t.get("votes", []), 1):
+        pub = ((keys or {}).get("keys") or {}).get(v.get("author"), {}).get("public")
+        if not pub or not isinstance(v.get("signature"), str):
+            err.append(f"투표 {n}: 서명 없음")
+        elif v.get("decision_hash") != h or not S.verify(pub, S.message(t["proposal_id"], h, v["author"], v["stance"], v["at"]), v["signature"]):
+            err.append(f"투표 {n}: 서명 검증 실패")
+    return err
+
+
+def sign_vote(t, author, stance, reason, at, private_b64):
+    """투표 하나를 서명해서 만든다(추가는 호출자가 한다)."""
+    h = D.decision_hash(order_decision(t, None))
+    return {"author": author, "stance": stance, "at": at, "decision_hash": h, "reason": reason,
+            "signature": S.sign(private_b64, S.message(t["proposal_id"], h, author, stance, at))}
 
 
 def order_decision(t, now):
@@ -163,11 +191,11 @@ def consensus(t, now):
 
 
 def make_joint_decision(t, now, root):
-    """합의가 났고 인증이 검증됐을 때만 승인된 공동 결정을 돌려준다. 반환 (decision|None, errors)."""
+    """합의가 났고 독립 인증(서명)이 검증됐을 때만 승인된 공동 결정을 돌려준다. root는 ai/ 폴더. 반환 (decision|None, errors)."""
     a = auth_status(root)
     if not a["verified"]:
         return None, ["공동 계좌 작성자 독립 인증이 검증되지 않아 결정을 만들지 않는다: " + a["reason"]]
-    e = validate_thread(t, now)
+    e = validate_thread(t, now) + vote_signature_errors(t, load_keys(root))
     if e:
         return None, e
     if not consensus(t, now):
@@ -177,7 +205,7 @@ def make_joint_decision(t, now, root):
     latest = {}
     for v in t["votes"]:
         latest[v["author"]] = v
-    d["approvals"] = [{"author": w, "decision_hash": h, "approved_at": latest[w]["at"]} for w in AUTHORS]
+    d["approvals"] = [{"author": w, "decision_hash": h, "approved_at": latest[w]["at"], "signature": latest[w]["signature"]} for w in AUTHORS]
     d["state"] = "approved"
     e = D.validate_decision(d, now)
     return (d, []) if not e else (None, e)
