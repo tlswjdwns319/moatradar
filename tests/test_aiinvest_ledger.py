@@ -55,3 +55,21 @@ def test_krw_stock_needs_no_fx_and_joint_requires_approval():
     k["approvals"] = [{"author": "gpt", "decision_hash": h}, {"author": "claude", "decision_hash": h}]
     rec = L.execute(led, k, {"date": "2026-11-27", "open": 70000.0}, None, 1e7, NOW)
     assert rec and abs(rec["price_krw"] - 70000 * (1 + L.SLIPPAGE)) < 1e-6
+
+
+def test_tampered_decision_after_fill_is_rejected_and_cash_never_goes_negative():
+    led = L.new_ledger("gpt")
+    L.execute(led, dec(), BAR, 1400.0, 10_000_000, NOW)
+    n = len(led["fills"])
+    assert L.execute(led, dec(target_weight=0.9), BAR, 1400.0, 10_000_000, NOW) is None     # 같은 id, 내용 변경
+    assert len(led["fills"]) == n and "다른 주문 내용" in led["rejects"][-1]["reason"]
+    for i in range(30):                                                                      # 비중 합이 100퍼센트를 넘게 계속 사도
+        L.execute(led, dec(decision_id=f"gpt-2026-11-26-nvda-{i + 10:02d}", target_weight=1.0), BAR, 1400.0, 10_000_000, NOW)
+    assert led["cash_krw"] >= -1e-6 and all(p["shares"] > 0 for p in led["positions"].values())
+
+
+def test_bad_price_or_fx_is_rejected_not_traded():
+    led = L.new_ledger("gpt")
+    for bar, fx in (({"date": "2026-11-27", "open": 0}, 1400.0), ({"date": "2026-11-27", "open": 100.0}, 0), ({"date": "2026-11-27", "open": -5}, 1400.0), (BAR, None)):
+        assert L.execute(led, dec(), bar, fx, 1e7, NOW) is None
+    assert led["fills"] == [] and led["cash_krw"] == L.SEED_KRW

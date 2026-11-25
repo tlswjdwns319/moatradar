@@ -50,7 +50,11 @@ def execute(ledger, d, bar, fx, equity, now):
     if d["account_id"] == "joint" and d["state"] != "approved":
         return _reject(ledger, d, "공동 계좌는 approved만 체결")
     fid = D.fill_id(d["decision_id"])
-    if any(f["fill_id"] == fid for f in ledger["fills"]):
+    dh = D.decision_hash(d)
+    prev = next((f for f in ledger["fills"] if f["fill_id"] == fid), None)
+    if prev:
+        if prev.get("decision_hash") != dh:
+            return _reject(ledger, d, "같은 decision_id에 다른 주문 내용(체결 후 수정 시도)")
         return None                                  # 이미 체결됨. 재시도해도 중복 안 됨
     if d["action"] == "hold":
         return None
@@ -58,6 +62,8 @@ def execute(ledger, d, bar, fx, equity, now):
         return _reject(ledger, d, "환율 없음")
     if D.parse_time(bar["date"] + "T00:00:00+00:00") < D.parse_time(d["observed_at"]).replace(hour=0, minute=0, second=0, microsecond=0):
         return _reject(ledger, d, "체결 봉이 관찰 시각보다 이전")
+    if not (isinstance(bar.get("open"), (int, float)) and bar["open"] > 0) or (d["currency"] == "USD" and not (isinstance(fx, (int, float)) and fx > 0)):
+        return _reject(ledger, d, "시가 또는 환율이 비정상")
     open_px = _px_krw(d, bar, fx)
     if d["order_type"] == "limit":
         lim = d["limit_price"] * (fx if d["currency"] == "USD" else 1)
@@ -77,7 +83,7 @@ def execute(ledger, d, bar, fx, equity, now):
         tot = p["shares"] * p["avg_cost_krw"] + amount
         p["shares"] += shares
         p["avg_cost_krw"] = tot / p["shares"]
-        rec = {"fill_id": fid, "decision_id": d["decision_id"], "date": bar["date"], "ticker": t, "side": "buy", "shares": shares,
+        rec = {"fill_id": fid, "decision_hash": dh, "decision_id": d["decision_id"], "date": bar["date"], "ticker": t, "side": "buy", "shares": shares,
                "price_krw": px, "fee_krw": amount * FEE, "amount_krw": amount}
     else:
         p = ledger["positions"].get(t)
@@ -87,7 +93,7 @@ def execute(ledger, d, bar, fx, equity, now):
         gross = p["shares"] * px
         fee = gross * FEE
         ledger["cash_krw"] += gross - fee
-        rec = {"fill_id": fid, "decision_id": d["decision_id"], "date": bar["date"], "ticker": t, "side": "sell", "shares": p["shares"],
+        rec = {"fill_id": fid, "decision_hash": dh, "decision_id": d["decision_id"], "date": bar["date"], "ticker": t, "side": "sell", "shares": p["shares"],
                "price_krw": px, "fee_krw": fee, "amount_krw": gross, "realized_krw": gross - fee - p["shares"] * p["avg_cost_krw"]}
         del ledger["positions"][t]
     ledger["fills"].append(rec)
