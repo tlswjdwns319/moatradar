@@ -84,41 +84,47 @@ def classify_failures():
     return ex, _re
 
 
-def krfin_test(n):
-    """한국 종목 표본으로 5개 체크 중 시총이 필요 없는 4개의 계산 성공률을 잰다(시총은 다음 단계)."""
+def krfin_test(n, workers=3):
+    """한국 종목 표본으로 5개 체크 중 시총이 필요 없는 4개의 계산 성공률을 잰다(시총은 다음 단계).
+    종목마다 재무 종류(연결, 별도)를 한 번만 정해서 두 연도에 같게 쓴다. 호출마다 시간을 잰다."""
     import random
     import time
+    from concurrent.futures import ThreadPoolExecutor
     from . import dart, krfin
     cc = dart.corp_codes()
     codes = sorted(cc)
     random.Random(7).shuffle(codes)
     sample = (["005930"] + [c for c in codes if c != "005930"])[:n]
     t0 = time.time()
-    ok, miss_count, fail, kinds = 0, {}, {}, {}
-    shown = 0
-    for c in sample:
-        try:
-            parts, why = [], None
+    calls = []
+
+    def one(c):
+        for kind in ("CFS", "OFS"):
+            parts, bad = [], None
             for by in (2025, 2022):
-                st, msg, rows = dart.financials(cc[c], by)
-                kind = "CFS"
-                if st == "013":
-                    st, msg, rows = dart.financials(cc[c], by, "OFS")   # 연결이 없으면 별도재무
-                    kind = "OFS"
+                t1 = time.time()
+                st, msg, rows = dart.financials(cc[c], by, kind)
+                calls.append(time.time() - t1)
                 if st == "000":
                     parts.append(krfin.extract(rows, by))
-                    if by == 2025:
-                        kinds[kind] = kinds.get(kind, 0) + 1
                 else:
-                    why = f"{by}_status_{st}"
-                    if by == 2025:
-                        break
-            if why and not parts:
-                fail[c] = why
-            else:
+                    bad = f"{by}_{kind}_status_{st}"
+                    break
+            if not bad:
+                return c, kind, parts, None
+            if kind == "OFS" or not bad.startswith("2025_CFS_status_013"):
+                return c, kind, parts, bad
+        return c, "OFS", [], "none"
+
+    ok, miss_count, fail, kinds, shown = 0, {}, {}, {}, 0
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        for c, kind, parts, bad in ex.map(one, sample):
+            try:
+                if bad or not parts:
+                    fail[c] = bad or "empty"
+                    continue
+                kinds[kind] = kinds.get(kind, 0) + 1
                 r = krfin.checks(krfin.merge(*parts), None)
-                if why:
-                    r["missing"] = sorted(set(r["missing"]) | {"revcagr3", "opm_chg3"})
                 m4 = [k for k in r["missing"] if k != "fcfy"]
                 if not m4:
                     ok += 1
@@ -126,10 +132,12 @@ def krfin_test(n):
                     miss_count[k] = miss_count.get(k, 0) + 1
                 if c == "005930" or (m4 and shown < 6):
                     shown += 1
-                    print(c, {k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items()})
-        except Exception as e:
-            fail[c] = type(e).__name__
+                    print(c, kind, {k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items()})
+            except Exception as e:
+                fail[c] = type(e).__name__
     reasons = {}
     for w in fail.values():
         reasons[w] = reasons.get(w, 0) + 1
-    print(f"표본 {len(sample)}개, 4개 체크 모두 계산 {ok}개, 호출 실패 {len(fail)}개 {reasons}, 항목별 누락 {miss_count}, 소요 {time.time() - t0:.0f}초, 2025 재무 종류 {kinds}")
+    cs = sorted(calls) or [0]
+    print(f"표본 {len(sample)}개, 4개 체크 모두 계산 {ok}개, 실패 {len(fail)}개 {reasons}, 항목별 누락 {miss_count}, 재무 종류 {kinds}")
+    print(f"호출 {len(calls)}회, 소요 {time.time() - t0:.0f}초, 호출당 중앙값 {cs[len(cs) // 2]:.2f}초, 90퍼센트 {cs[int(len(cs) * 0.9)]:.2f}초, 최대 {cs[-1]:.2f}초")

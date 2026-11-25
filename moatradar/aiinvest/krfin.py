@@ -83,7 +83,7 @@ def checks(years, price_cap=None):
             inv = d["equity"] + d["debt"] - d["cash"]
             if inv > 0:
                 roics.append(d["op"] * (1 - TAX) / inv)
-    if len(roics) >= 3:
+    if len(roics) >= 5:
         res["roic5min"] = min(roics)
     else:
         res["roic5min"] = None

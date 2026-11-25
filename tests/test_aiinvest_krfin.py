@@ -18,6 +18,8 @@ def test_extract_maps_three_years_and_checks_compute():
     assert abs(c["de"] - 0.5) < 1e-9
     assert abs(c["revcagr3"] - ((1331 / 1000) ** (1 / 3) - 1)) < 1e-9     # 2025 vs 2022
     assert c["opm_chg3"] > 0 and c["roic5min"] is not None and not c["missing"]
+    y3 = {k: v for k, v in y.items() if k >= 2023}
+    assert K.checks(y3, 2000)["roic5min"] is None                      # 5년 미만이면 계산 안 함
 
 
 def test_missing_data_is_reported_not_guessed():
