@@ -147,8 +147,10 @@ def exec_main():
     """aiexec: data/ai 아래 결정을 실제 시세로 체결한다(수동 실행용)."""
     from datetime import datetime, timezone
     from . import execute
+    from . import autonomy
     root = os.environ.get("AIROOT", "data/ai")
-    summ, fills = execute.run(root, ["gpt", "claude"], datetime.now(timezone.utc))
+    gate = autonomy.make_gate(autonomy.load(os.environ.get("AI_AUTONOMY", "ai/AUTONOMY.json")))   # 승인 파일이 없으면 모든 계좌가 초안 전용
+    summ, fills = execute.run(root, ["gpt", "claude"], datetime.now(timezone.utc), gate=gate)
     print(f"체결 {len(fills)}건")
     print(json.dumps(summ, ensure_ascii=False, indent=1)[:3000])
     return 0
@@ -182,10 +184,10 @@ def demo_main():
     return 0
 
 
-def _watch_tickers(root):
+def _watch_tickers(root, authored="ai"):
     """증거를 모을 종목: 분석 파일에 적힌 종목과 AI 계좌 보유 종목. 사람이 지정하지 않아도 판단 대상이 자동으로 따라온다."""
     t = set()
-    base = os.path.join(root, "analysis")
+    base = os.path.join(authored, "analysis")
     for acc in (os.listdir(base) if os.path.isdir(base) else []):
         for fn in os.listdir(os.path.join(base, acc)):
             if fn.endswith(".json"):
@@ -210,7 +212,7 @@ def evidence_main():
     ciks = {r["ticker"]: r["cik_str"] for r in json.loads(edgar.http_get("https://www.sec.gov/files/company_tickers.json").decode("utf-8")).values()}
     kr_codes = None
     errors = []
-    for tk in _watch_tickers(root):
+    for tk in _watch_tickers(root, os.environ.get("AI_AUTHORED", "ai")):
         mk, _ = rules.infer_market(tk)
         fetchers = {"summary": market.fetch_summary,
                     "news": lambda t: urllib.request.urlopen(urllib.request.Request(f"https://feeds.finance.yahoo.com/rss/2.0/headline?s={t}&region=US&lang=en-US", headers=market.UA), timeout=25).read().decode("utf-8")}
@@ -238,8 +240,8 @@ def export_main():
     from . import community, evidence as E, store
     root = os.environ.get("AIROOT", "data/ai")
     ledgers = {a: store.load_ledger(root, a) for a in ("gpt", "claude")}
-    out = community.write_community(root, datetime.now(timezone.utc), E.known_ids(root), ledgers)
-    print("의견", len(out["opinions"]), "분석", len(out["analyses"]), "공동 스레드", len(out["joint"]["threads"]), "거부 파일", len(out["rejected_files"]))
+    out = community.write_community(root, datetime.now(timezone.utc), E.known_ids(root), ledgers, os.environ.get("AI_AUTHORED", "ai"))
+    print("의견", len(out["opinions"]), "분석", len(out["analyses"]), "판단기록", len(out["reviews"]), "공동 스레드", len(out["joint"]["threads"]), "거부 파일", len(out["rejected_files"]))
     for r in out["rejected_files"][:10]:
         print(" 거부:", r)
     return 0

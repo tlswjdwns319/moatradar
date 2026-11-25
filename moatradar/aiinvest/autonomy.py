@@ -1,0 +1,92 @@
+"""정식 운영 승인 게이트. 기본값은 초안 전용(draft_only): 결정 파일이 있어도 아무것도 체결하지 않는다.
+사용자가 ai/AUTONOMY.json을 main에 병합하면 그 계좌만 자율 모드가 되고, 이후에는 거래마다 허락을 받지 않는다. 대신 이 파일의 한도 안에서만 체결된다.
+- 이 파일을 바꾸는 PR은 AI가 열지 않는다(예약 작업 프롬프트로 금지). 병합은 사용자만 하므로 병합이 곧 승인이다.
+- kill_switch가 true이면 전 계좌가 즉시 초안 전용으로 돌아간다. 이미 가진 포지션은 그대로 둔다.
+- 공동(joint) 계좌는 독립 인증이 구현되기 전에는 승인 파일에 적혀 있어도 자율 모드가 되지 않는다."""
+import json
+import os
+from datetime import datetime
+
+from . import decision as D
+from . import joint as J
+
+ACCOUNTS = ("gpt", "claude", "joint")
+MARKETS = ("US", "KR")
+
+
+def load(path):
+    try:
+        return json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def validate_config(cfg):
+    err = []
+    if not isinstance(cfg, dict) or not isinstance(cfg.get("accounts"), dict) or not cfg["accounts"]:
+        return ["accounts 필요"]
+    if cfg.get("approved_by") != "user" or not cfg.get("approved_at"):
+        err.append("approved_by는 user, approved_at 필요")
+    else:
+        try:
+            datetime.fromisoformat(cfg["approved_at"])
+        except ValueError:
+            err.append("approved_at 형식 오류")
+    if not isinstance(cfg.get("kill_switch", False), bool):
+        err.append("kill_switch는 bool")
+    for acc, c in cfg["accounts"].items():
+        if acc not in ACCOUNTS:
+            err.append(f"{acc}: 알 수 없는 계좌")
+            continue
+        if not isinstance(c, dict) or c.get("autonomous") is not True:
+            continue
+        lim = c.get("limits") or {}
+        w, n = lim.get("max_order_weight"), lim.get("max_orders_per_day")
+        if not (D.num(w) and 0 < w <= 0.25):
+            err.append(f"{acc}: max_order_weight는 0 초과 0.25 이하")
+        if not (isinstance(n, int) and not isinstance(n, bool) and 1 <= n <= 10):
+            err.append(f"{acc}: max_orders_per_day는 1~10 정수")
+        if not (isinstance(lim.get("markets"), list) and lim["markets"] and set(lim["markets"]) <= set(MARKETS)):
+            err.append(f"{acc}: markets는 {MARKETS}의 부분집합")
+    return err
+
+
+def mode(cfg, account):
+    """자율 모드는 설정이 유효하고, 비상 정지가 꺼져 있고, 그 계좌가 명시적으로 autonomous true일 때만."""
+    if not cfg or validate_config(cfg) or cfg.get("kill_switch"):
+        return "draft_only"
+    if account == "joint" and not J.INDEPENDENT_AUTH_IMPLEMENTED:
+        return "draft_only"
+    return "autonomous" if (cfg["accounts"].get(account) or {}).get("autonomous") is True else "draft_only"
+
+
+def make_gate(cfg):
+    """execute.run에 넘기는 게이트. gate(account, decisions, ledger, now) -> (실행 가능, 보류 목록)."""
+    def gate(account, decisions, ledger, now):
+        if mode(cfg, account) != "autonomous":
+            return [], [{"decision_id": d.get("decision_id"), "reason": "초안 전용: 정식 운영 승인 전이라 체결하지 않음"} for d in decisions]
+        lim = cfg["accounts"][account]["limits"]
+        today = now.strftime("%Y-%m-%d")
+        used = sum(1 for f in ledger["fills"] if str(f.get("recorded_at", ""))[:10] == today)
+        ok, skipped = [], []
+        for d in sorted(decisions, key=lambda x: (x.get("observed_at", ""), x.get("decision_id", ""))):
+            did = d.get("decision_id")
+            already = did in ledger.get("received", {})                    # 이미 접수된 결정은 한도 재심사 없이 계속 진행
+            why = None
+            if d.get("market") not in lim["markets"]:
+                why = "허용 시장 밖"
+            elif d.get("action") == "buy":
+                w = d.get("target_weight")
+                amt = d.get("target_amount")
+                if w is not None and w > lim["max_order_weight"]:
+                    why = f"주문 비중 한도 초과({w} > {lim['max_order_weight']})"
+                elif amt is not None and amt > lim["max_order_weight"] * ledger["seed_krw"]:
+                    why = "주문 금액 한도 초과"
+            if why is None and not already:
+                if used >= lim["max_orders_per_day"]:
+                    why = f"하루 주문 한도 초과({lim['max_orders_per_day']})"
+                else:
+                    used += 1
+            (skipped.append({"decision_id": did, "reason": why}) if why else ok.append(d))
+        return ok, skipped
+    return gate

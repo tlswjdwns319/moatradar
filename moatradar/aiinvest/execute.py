@@ -94,16 +94,20 @@ def benchmarks(since, fetch):
     return out
 
 
-def run(root, accounts, now, fetch=yahoo_daily, fetch_events=yahoo_events, received_at=None):
+def run(root, accounts, now, fetch=yahoo_daily, fetch_events=yahoo_events, received_at=None, gate=None):
     """root 아래 decisions를 읽어 체결하고 ledgers와 summary.json을 쓴다. 반환: (summary, 체결 목록).
-    received_at(d): 엔진이 결정을 처음 접수한 시각. 기본은 지금이다. 시험과 재현에서만 바꾼다."""
+    received_at(d): 엔진이 결정을 처음 접수한 시각. 기본은 지금이다. 시험과 재현에서만 바꾼다.
+    gate(account, decisions, ledger, now) -> (실행 가능, 보류 목록): 정식 운영 승인 게이트. 운영(exec_main)은 항상 넘긴다. 보류된 결정은 접수 기록도 남기지 않으므로 승인 뒤에야 접수된다."""
     received_at = received_at or (lambda d: now.isoformat())
     series, fx_days = {}, None
-    ledgers, all_fills, marks_all = {}, [], {}
+    ledgers, all_fills, marks_all, skipped_all = {}, [], {}, {}
     for a in accounts:
         led = store.load_ledger(root, a)
         led.setdefault("received", {})
         decs = store.load_decisions(root, a)
+        if gate is not None:
+            decs, held = gate(a, decs, led, now)
+            skipped_all[a] = held
         plan, runnable = {}, []
         for d in decs:
             t, did = d.get("ticker"), d.get("decision_id")
@@ -189,6 +193,8 @@ def run(root, accounts, now, fetch=yahoo_daily, fetch_events=yahoo_events, recei
         ledgers[a] = new
         all_fills += done
     summ = store.summary(ledgers, marks_all)
+    for a, v in summ["accounts"].items():
+        v["skipped_decisions"] = skipped_all.get(a, [])
     firsts = {a: min(f["date"] for f in led["fills"]) for a, led in ledgers.items() if led["fills"]}
     if firsts:
         age = (now.date() - datetime.fromisoformat(min(firsts.values())).date()).days

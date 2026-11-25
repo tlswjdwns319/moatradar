@@ -9,6 +9,7 @@ from datetime import datetime
 from . import analysis as A
 from . import joint as J
 from . import learning as L
+from . import review as RV
 
 ACCOUNTS = ("base", "timing", "buffett", "gpt", "claude", "joint")
 LABELS = {"base": "기본 엔진", "timing": "타이밍 엔진", "buffett": "버핏 엔진", "gpt": "GPT 독립", "claude": "Claude 독립", "joint": "공동"}
@@ -142,19 +143,21 @@ def _load(dirpath):
     return out
 
 
-def build_community(root, now, known=None, ledgers=None):
-    """UI에 줄 전체 묶음. 검증 실패 파일은 싣지 않고 rejected_files에 사유를 남긴다."""
+def build_community(root, now, known=None, ledgers=None, authored=None):
+    """UI에 줄 전체 묶음. 검증 실패 파일은 싣지 않고 rejected_files에 사유를 남긴다.
+    root는 봇이 쓰는 데이터 폴더(data/ai), authored는 사람과 AI가 쓰는 판단 파일 폴더(ai/: analysis, reviews, lessons, community, chat, joint). 기본은 같은 폴더."""
+    authored = authored or root
     rejected = []
     ops = []
-    for fn, o in _load(os.path.join(root, "community", "opinions")):
+    for fn, o in _load(os.path.join(authored, "community", "opinions")):
         e = ["JSON 오류"] if o is None else validate_opinion(o, known)
         (rejected.append({"file": "opinions/" + fn, "errors": e[:3]}) if e else ops.append(o))
     chats = []
-    for fn, c in _load(os.path.join(root, "chat")):
+    for fn, c in _load(os.path.join(authored, "chat")):
         e = ["JSON 오류"] if c is None else validate_chat(c)
         (rejected.append({"file": "chat/" + fn, "errors": e[:3]}) if e else chats.append(c))
     threads = []
-    for fn, t in _load(os.path.join(root, "joint")):
+    for fn, t in _load(os.path.join(authored, "joint")):
         if fn == "AUTH.json":
             continue
         e = ["JSON 오류"] if t is None else J.validate_thread(t, now)
@@ -164,7 +167,7 @@ def build_community(root, now, known=None, ledgers=None):
             threads.append({"proposal_id": t["proposal_id"], "status": t["status"], "order": t["order"], "analyses": t["analyses"],
                             "message_count": len(t["messages"]), "votes": t["votes"], "dissent": J.dissent_summary(t)})
     analyses = []
-    for fn, a in _load(os.path.join(root, "analysis", "claude")) + _load(os.path.join(root, "analysis", "gpt")):
+    for fn, a in _load(os.path.join(authored, "analysis", "claude")) + _load(os.path.join(authored, "analysis", "gpt")):
         e = ["JSON 오류"] if a is None else A.validate_analysis(a)
         if e:
             rejected.append({"file": "analysis/" + fn, "errors": e[:3]})
@@ -174,21 +177,27 @@ def build_community(root, now, known=None, ledgers=None):
                              "horizon_days": s["horizon_days"], "verified_evidence": sum(1 for x in s["evidence"] if x.get("verified"))} for s in a["satellite"]],
                              "limits": a["limits"]})
     lessons = []
-    for fn, l in _load(os.path.join(root, "lessons", "claude")) + _load(os.path.join(root, "lessons", "gpt")):
+    for fn, l in _load(os.path.join(authored, "lessons", "claude")) + _load(os.path.join(authored, "lessons", "gpt")):
         if l is None:
             rejected.append({"file": "lessons/" + fn, "errors": ["JSON 오류"]})
             continue
         e = L.validate_lesson(l, (ledgers or {}).get(l.get("account_id"), {"fills": []}))
         (rejected.append({"file": "lessons/" + fn, "errors": e[:3]}) if e else lessons.append(l))
+    reviews = []
+    for acc in ("claude", "gpt"):
+        for fn, r in _load(os.path.join(authored, "reviews", acc)):
+            e = ["JSON 오류"] if r is None else RV.validate_review(r, known) + (RV.coverage_errors(r, ledgers[acc], lessons) if ledgers and acc in ledgers else [])
+            (rejected.append({"file": f"reviews/{acc}/{fn}", "errors": e[:3]}) if e else reviews.append(r))
+    reviews.sort(key=lambda x: (x["as_of"], x["created_at"]), reverse=True)
     ops.sort(key=lambda x: x["created_at"], reverse=True)
     return {"generated_at": now.isoformat(), "accounts": [{"id": a, "label": LABELS[a], "kind": "existing" if a in ("base", "timing", "buffett") else ("joint" if a == "joint" else "ai")} for a in ACCOUNTS],
             "opinions": ops[:200], "ratings": ratings(ops), "chats": [dict(c, messages=c["messages"][-50:]) for c in chats][-20:],
-            "joint": {"auth": J.auth_status(root), "threads": threads}, "analyses": analyses,
+            "joint": {"auth": J.auth_status(authored), "threads": threads}, "analyses": analyses, "reviews": reviews[:30],
             "lessons": {"digest": L.lessons_digest(lessons), "recent": lessons[-30:]}, "rejected_files": rejected}
 
 
-def write_community(root, now, known=None, ledgers=None):
-    out = build_community(root, now, known, ledgers)
+def write_community(root, now, known=None, ledgers=None, authored=None):
+    out = build_community(root, now, known, ledgers, authored)
     p = os.path.join(root, "community.json")
     os.makedirs(root, exist_ok=True)
     tmp = p + ".tmp"
