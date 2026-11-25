@@ -24,6 +24,19 @@ def _add(date, days):
     return (datetime.fromisoformat(date) + timedelta(days=days)).date().isoformat()
 
 
+def price_feats(s, d):
+    """분기 시작일 기준 가격 지표 3개(그날까지의 가격만 쓴다): 12-1개월 모멘텀, 52주 고점 대비, 200일선 대비."""
+    i = bisect_right(s["d"], d) - 1
+    if i < 260:
+        return None
+    a = s["adj"]
+    j = bisect_right(s["d"], _add(d, -30)) - 1
+    k = bisect_right(s["d"], _add(d, -365)) - 1
+    if j < 0 or k < 0 or a[k] <= 0:
+        return None
+    return {"mom": a[j] / a[k] - 1, "dd": a[i] / max(a[i - 251:i + 1]) - 1, "ma": a[i] / (sum(a[i - 199:i + 1]) / 200) - 1}
+
+
 def collect_rows(periods, series, horizons=(91, 365)):
     """분기마다 모든 종목: (날짜, 티커, 등급, 점수, 탈락 체크 목록, 수익률{h})."""
     voo = series.get(paper.BENCH)
@@ -43,6 +56,7 @@ def collect_rows(periods, series, horizons=(91, 365)):
             if not p0:
                 continue
             rets = {}
+            feats = price_feats(s, d)
             for hz in horizons:
                 e = _add(d, hz)
                 p1 = _px(s, e)
@@ -51,7 +65,8 @@ def collect_rows(periods, series, horizons=(91, 365)):
                     rets[hz] = (p1 / p0 - 1, v1 / v0 - 1)
             if rets:
                 rows.append({"date": d, "t": t, "grade": g["grade"], "score": g["score"],
-                             "fail": [c["key"] for c in g["checks"] if not c["passed"]], "rets": rets})
+                             "fail": [c["key"] for c in g["checks"] if not c["passed"]], "rets": rets,
+                             "feats": dict(feats or {}, fcfy=h["fcfy"], biz=g["score"] - (1 if "fcfy" not in [c["key"] for c in g["checks"] if not c["passed"]] else 0))})
     return rows
 
 
@@ -103,6 +118,36 @@ def format_report(rows, hzs=(91, 365)):
     return L
 
 
+def price_report(rows, hzs=(91, 365), nb=5):
+    """가격 지표 후보를 분기마다 종목끼리 순위를 매겨 5분위로 나눈 뒤 분위별 이후 수익률(VOO 대비)을 본다. 어느 쪽이 좋은지(낮은 값, 높은 값)는 결과로 본다."""
+    names = {"fcfy": "FCF 수익률(높을수록 쌈)", "mom": "12-1개월 모멘텀", "dd": "52주 고점 대비(낮을수록 많이 빠짐)", "ma": "200일선 대비"}
+    by_date = {}
+    for r in rows:
+        by_date.setdefault(r["date"], []).append(r)
+    L = ["== 가격 지표 5분위(1분위=값 낮음, 5분위=값 높음), 같은 분기 종목끼리 순위, 사업 4개 체크 통과 수 무관 =="]
+    for hz in hzs:
+        L.append(f"-- 이후 {hz}일, VOO 대비 평균/중앙 %p, 이긴 비율 (전체 | 2023 전 | 2023 후) --")
+        for f, nm in names.items():
+            bk = {q: {"all": [], "pre": [], "post": []} for q in range(nb)}
+            for d, rs in by_date.items():
+                rs = [r for r in rs if hz in r["rets"] and r["feats"].get(f) is not None]
+                if len(rs) < 20:
+                    continue
+                rs.sort(key=lambda r: r["feats"][f])
+                for i, r in enumerate(rs):
+                    q = min(nb - 1, i * nb // len(rs))
+                    for key in ("all", "pre" if d < SPLIT else "post"):
+                        bk[q][key].append(r["rets"][hz])
+            L.append(nm)
+            for q in range(nb):
+                cells = []
+                for key in ("all", "pre", "post"):
+                    v = _stat(bk[q][key])
+                    cells.append("-" if not v else f"{v['ex_avg'] * 100:+5.1f}/{v['ex_med'] * 100:+5.1f} {v['win'] * 100:3.0f}%")
+                L.append(f"  {q + 1}분위: " + " | ".join(cells))
+    return L
+
+
 def main(data_dir):
     base = Path(data_dir)
     scr = json.loads((base / "out" / "screen_sp500_pit.json").read_text(encoding="utf-8"))
@@ -114,6 +159,6 @@ def main(data_dir):
     series = enginebt.load_series(tick)
     print(f"[gradetest] 가격 받은 티커 {len(series)}/{len(tick)}개, 분기 {len(periods)}개")
     rows = collect_rows(periods, series)
-    for line in format_report(rows):
+    for line in price_report(rows) + format_report(rows):
         print(line)
     return 0

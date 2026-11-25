@@ -24,3 +24,16 @@ def test_grade_forward_returns_split_by_grade():
     assert s["by_grade"]["A+"]["ex_avg"] > 0 > s["by_grade"]["A0"]["ex_avg"]
     assert s["score4_fail"]["fcfy"]["n"] == s["by_grade"]["A0"]["n"]
     assert any("A+" in line for line in gradetest.format_report(rows))
+
+
+def test_price_report_buckets_by_period_rank():
+    ok = dict(fcfy=.07, de=.5, revcagr3=.1, opm_chg3=.01, roic5min=.15)
+    names = [f"T{i}" for i in range(25)]
+    periods = [{"date": f"{y}-{m:02d}-01", "health": {n: dict(ok, fcfy=0.01 + i * 0.004) for i, n in enumerate(names)}}
+               for y in range(2012, 2014) for m in (1, 7)]
+    series = {"VOO": _mk(.0003)}
+    series.update({n: _mk(.0001 + i * .00004) for i, n in enumerate(names)})   # 값이 높을수록 더 오르게 만든 가짜 시세
+    rows = gradetest.collect_rows(periods, series)
+    out = "\n".join(gradetest.price_report(rows))
+    assert "FCF 수익률" in out and "5분위" in out
+    assert rows and set(rows[0]["feats"]) >= {"mom", "dd", "ma", "fcfy"}
