@@ -1,6 +1,7 @@
 """투자 결정 데이터 계약 검증기(단계 1 초안). 자연어 댓글이 아니라 이 구조의 JSON만 실행 대상이다.
 이 모듈은 검증만 한다. 장부를 쓰지 않고 체결하지 않는다."""
 import hashlib
+import math
 import json
 import re
 from datetime import datetime, timedelta
@@ -16,6 +17,11 @@ ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{5,63}$")
 # 주문 조건 필드. 이 중 하나라도 바뀌면 해시가 달라져 기존 승인은 무효가 된다(근거 문구는 포함하지 않는다).
 ORDER_FIELDS = ("account_id", "ticker", "market", "currency", "action", "target_weight", "target_amount",
                 "order_type", "limit_price", "expires_at", "strategy_version")
+
+
+def num(x):
+    """유한한 숫자만 통과. bool, nan, inf는 거부한다(isinstance만으로는 True와 inf가 통과함)."""
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
 
 
 def parse_time(s):
@@ -61,15 +67,15 @@ def validate_decision(d, now):
         err.append("order_type 오류")
     if d["state"] not in STATES:
         err.append("state 오류")
-    if d["order_type"] == "limit" and not (isinstance(d.get("limit_price"), (int, float)) and d["limit_price"] > 0):
+    if d["order_type"] == "limit" and not (num(d.get("limit_price")) and d["limit_price"] > 0):
         err.append("limit 주문에는 양수 limit_price 필요")
     if d["action"] == "buy":
         w, a = d.get("target_weight"), d.get("target_amount")
         if (w is None) == (a is None):
             err.append("buy는 target_weight 또는 target_amount 중 하나만")
-        if w is not None and not (isinstance(w, (int, float)) and 0 < w <= 1):
+        if w is not None and not (num(w) and 0 < w <= 1):
             err.append("target_weight는 0 초과 1 이하")
-        if a is not None and not (isinstance(a, (int, float)) and a > 0):
+        if a is not None and not (num(a) and a > 0):
             err.append("target_amount는 양수")
     if not isinstance(d.get("source_ids", []), list):
         err.append("source_ids는 목록")

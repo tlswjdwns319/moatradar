@@ -173,10 +173,10 @@ def demo_main():
     for sym in ("VOO", "KRW=X", "069500.KS"):
         dd = execute.yahoo_daily(sym)
         print("원본", sym, {k: v for k, v in sorted(dd.items())[-6:]})
-    summ, fills = execute.run(root, ["claude"], now)
+    summ, fills = execute.run(root, ["claude"], now, received_at=lambda d: d["observed_at"])      # 데모는 관찰 시각에 접수된 것으로 가정
     print(f"데모 체결 {len(fills)}건")
     for f in fills:
-        print(f["ticker"], f["side"], f["date"], f"가격(원) {f['price_krw']:.1f}", f"금액(원) {f['amount_krw']:.0f}", f"수수료(원) {f['fee_krw']:.0f}")
+        print(f["ticker"], f["side"], f["date"], f["effective_at"], f"가격(원) {f['price_krw']:.1f}", f"금액(원) {f['amount_krw']:.0f}", f"수수료(원) {f['fee_krw']:.0f}")
     print("벤치마크:", json.dumps(summ.get("benchmarks"), ensure_ascii=False))
     print("계좌 요약:", {k: {kk: vv for kk, vv in v.items() if kk in ("equity_krw", "return_pct", "vs_voo_pp", "fills", "rejects")} for k, v in summ["accounts"].items()})
     return 0
