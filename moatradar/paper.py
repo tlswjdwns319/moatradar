@@ -1142,7 +1142,14 @@ def _morning_raw(label, today, s, queue, extras, comment=None):
             g = (s.get("grades") or {}).get(p["ticker"])
             fp = p.get("fill_pct")
             cv = (s.get("conv") or {}).get(p["ticker"])
-            if g:
+            hg = (s.get("hold_grades") or {}).get(p["ticker"])
+            if hg is not None:
+                hs = hg.get("grade") or "미평가"
+                lines.append(f"보유 {hs}" + (f" \u00b7 매수 {g}" if g else ""))
+                if hg.get("warning"):
+                    lines.append(f"경고: 매도 조건 {hg['warning']}" if s.get("hold_sells_on_warning")
+                                 else f"참고: {hg['warning']} (이 계좌는 이 사유로 팔지 않는다)")
+            elif g:
                 lines.append(f"등급 {g}")
             if cv:
                 lines.append(_conv_gauge(cv[0], cv[1]))
@@ -1261,7 +1268,7 @@ def advance_account(ledger, mode, picks, prices, timing, today, now, fx, market_
     return missing
 
 
-def mark_account(ledger, prices, today, now, fx, fx_ref=None, label="", dets=None, seed=None, grades=None):
+def mark_account(ledger, prices, today, now, fx, fx_ref=None, label="", dets=None, seed=None, grades=None, holds=None, sells_on_warning=False):
     """Shared live/replay valuation and history, using the same frozen acquisition FX."""
     missing = unpriced(ledger, prices)
     now_iso = now.strftime("%Y-%m-%dT%H:%MZ")
@@ -1287,17 +1294,32 @@ def mark_account(ledger, prices, today, now, fx, fx_ref=None, label="", dets=Non
         s["grades"] = {t: v["grade"] for t, v in details.items()}
         s["grade_details"] = details
         s["grade_legend"] = GRADE_LEGEND
+    if holds is not None:   # 보유 종목 표시용 보유등급. 매수등급(grades)과 따로 두고 매매에는 안 쓴다
+        waits = {w["ticker"]: w["reason"] for w in s.get("waiting", [])}
+        hg = {}
+        for p in s.get("positions", []):
+            t = p["ticker"]
+            if t == PARK_CASH:
+                hg[t] = {"grade": None, "label": "현금 대기용"}
+            elif t in _FUND_SET:
+                hg[t] = {"grade": None, "label": "보유평가 미정"}   # ETF, 금은 보유 평가 기준을 따로 설계한 뒤에 채운다
+            else:
+                hg[t] = dict(holds.get(SAME_CO.get(t, t)) or {"grade": None, "unrated": True, "label": "미평가"})
+            if t in waits:
+                hg[t]["add_wait"] = waits[t]
+        s["hold_scheme"], s["hold_legend"], s["hold_grades"] = HOLD_SCHEME, HOLD_LEGEND, hg
+        s["hold_sells_on_warning"] = bool(sells_on_warning)   # 실제로 이 사유로 파는 계좌는 버핏뿐. 기본, 타이밍은 경고만 보여준다
     return s
 
 
-def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, now, fx, fx_ref, site, pin, market_open_today, etf=None, notes=None, divs=None, dets=None, grades=None):
+def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, now, fx, fx_ref, site, pin, market_open_today, etf=None, notes=None, divs=None, dets=None, grades=None, holds=None):
     lp = base / "paper" / lname
     ledger = load_or_new(lp, prices, today, fx)
     if ledger is None:
         return f"모의투자 {label}: 환율을 못 받아 새 장부 생성을 보류했다(다음 실행에서 다시 시도)"
     missing = advance_account(ledger, mode, picks, prices, timing, today, now, fx, market_open_today, etf, notes, divs, dets)
     s = mark_account(ledger, prices, today, now, fx, fx_ref, label, dets,
-                     load_position_history_seed(lp.parent / "position_history_seed.json"), grades)
+                     load_position_history_seed(lp.parent / "position_history_seed.json"), grades, holds, mode == "buffett" and bool(BROKEN_SELL))
     if missing:
         print(f"[paper] {label}: 시세 없는 보유 종목 {missing}, 평가 불완전이라 매매/기록/알림을 건너뜀")
     else:
@@ -1369,6 +1391,37 @@ def grade_detail(d):
 def grade(d):
     detail = grade_detail(d)
     return detail["grade"] if detail else None
+
+
+HOLD_SCHEME = "hold-quality4-v1"
+HOLD_LEVELS = ("C+", "B0", "B+", "A0", "A+")   # 충족 0~4개
+HOLD_LEGEND = ("보유등급: 사업 품질 4개(부채비율 1배 이하, 3년 매출 연평균 5% 이상, 영업이익률 감소 없음, 5년 최저 ROIC 10% 이상) 중 "
+               "충족 개수로 4개 A+, 3개 A0, 2개 B+, 1개 B0, 0개 C+. 기존 매도 조건이 하나라도 걸리면 C0와 경고가 우선한다. "
+               "필수 자료가 비면 미평가이며, 매도 조건이 확인되면 자료 누락과 관계없이 경고한다. 가격은 보지 않는다. "
+               "표시용이며 매매 판단은 바꾸지 않는다. 사업 건전성 체크일 뿐 수익률이나 보유 안전을 보증하지 않는다.")
+
+
+def hold_grade_detail(d, basis=None):
+    """보유 종목 표시용 사업 품질 등급. 매수등급(grade_detail)과 따로 센다. 값이 하나도 없고 경고도 없으면 None."""
+    d = d or {}
+    fin = bool(d.get("fin"))
+    checks = (("de", "부채비율 1배 이하", lambda v: v <= 1.0),
+              ("revcagr3", "3년 플로트 연평균 5% 이상" if d.get("fin") == "float" else "3년 매출 연평균 5% 이상", lambda v: v >= 0.05),
+              ("opm_chg3", "순이익률 감소 없음" if fin else "영업이익률 감소 없음", lambda v: v >= 0),
+              ("roic5min", "5년 최저 ROE 10% 이상" if fin else "5년 최저 ROIC 10% 이상", lambda v: v >= 0.10))
+    items = []
+    for key, label, rule in checks:
+        v = d.get(key)
+        ok = isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+        items.append({"key": key, "label": label, "value": v if ok else None, "passed": bool(ok and rule(v))})
+    warn = broken_reason(d)
+    missing = [i["key"] for i in items if i["value"] is None]
+    if warn is None and len(missing) == len(items):
+        return None
+    score = sum(i["passed"] for i in items)
+    grade = "C0" if warn else (None if missing else HOLD_LEVELS[score])
+    return {"grade": grade, "score": score, "total": len(items), "checks": items, "warning": warn,
+            "unrated": grade is None, "missing": missing, "basis_date": basis}
 
 
 CONV_CRITERIA = ("5% 이상", "1배 이하", "연 +5% 이상", "줄지 않음", "10% 이상")   # CONV_CHECKS 순서와 같다
@@ -1611,15 +1664,18 @@ def candidate_accounts(last):
     if bad_b:   # 버핏 후보에도 같은 문을 건다. 안 걸면 사자마자 다음 날 강제 매도되는 왕복이 매일 반복된다(백테스트에서 BBY가 245번)
         print(f"[paper] 버핏 후보 중 ROIC 신뢰 불가로 제외: {bad_b}")
         bpicks = [t for t in bpicks if t not in bad_b]
-    allg = {}
+    allg, allh = {}, {}
     for src in ((last.get("health") or {}), sdet, bdet):   # 전 종목 상태 + 규칙 상세. 보유/대기 종목이 후보에서 빠져도 등급을 매기려고
         for t, d in src.items():
             g = grade_detail(d)
             if g:
                 allg[SAME_CO.get(t, t)] = g
-    return {"base": {"picks": picks, "notes": snotes, "dets": sdet, "grades": allg},
-            "timing": {"picks": picks, "notes": snotes, "dets": sdet, "grades": allg},
-            "buffett": {"picks": bpicks, "notes": bnotes, "dets": bdet, "grades": allg}}
+            h = hold_grade_detail(d, last.get("date"))
+            if h:
+                allh[SAME_CO.get(t, t)] = h
+    return {"base": {"picks": picks, "notes": snotes, "dets": sdet, "grades": allg, "holds": allh},
+            "timing": {"picks": picks, "notes": snotes, "dets": sdet, "grades": allg, "holds": allh},
+            "buffett": {"picks": bpicks, "notes": bnotes, "dets": bdet, "grades": allg, "holds": allh}}
 
 
 def account_inputs(last, closes, allowed=()):
@@ -1718,7 +1774,7 @@ def main(data_dir, today=None):
         inp = inputs[mode]
         try:   # 한 계좌가 터져도 나머지 계좌와 보고는 계속 간다(장부는 저장 전이면 그대로라 안전)
             out.append(_run_account(base, label, lname, sname, mode, inp["picks"], prices, inp["timing"], today, now, fx, fx_ref,
-                                    site, b, open_today, inp["etf"], inp["notes"], divs, inp["dets"], inp.get("grades")))
+                                    site, b, open_today, inp["etf"], inp["notes"], divs, inp["dets"], inp.get("grades"), inp.get("holds")))
         except Exception as ex:
             print(f"[paper] {label} 계좌 실패 {type(ex).__name__}: {ex}")
             out.append(f"모의투자 {label}: 이번 실행에서 실패({type(ex).__name__}), 장부는 건드리지 않음")

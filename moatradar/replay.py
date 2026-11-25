@@ -106,7 +106,7 @@ def replay(doc):
                                   f.get('dividends', {}), i['dets'])
             new_trades[mode].extend(copy.deepcopy(ledger['trades'][n_before:]))
             summary = paper.mark_account(ledger, f['prices'], f['today'], now, f.get('fx'), f.get('fx_ref'),
-                                        label, i['dets'], doc.get('position_history_seed', {}), i.get('grades'))
+                                        label, i['dets'], doc.get('position_history_seed', {}), i.get('grades'), i.get('holds'), mode == 'buffett' and bool(paper.BROKEN_SELL))
             for key in ('cash', 'cash_krw', 'cash_basis_krw'):
                 v = ledger.get(key)
                 if v is not None and (not math.isfinite(v) or v < -1e-6):

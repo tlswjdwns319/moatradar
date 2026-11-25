@@ -58,7 +58,7 @@ def test_three_accounts_match_live_wrapper(tmp_path):
             i = inputs[mode]
             paper._run_account(tmp_path, label, lname, sname, mode, i['picks'], f['prices'], i['timing'],
                                f['today'], now, f['fx'], f['fx_ref'], None, False,
-                               f['market_open_today'], i['etf'], i['notes'], f['dividends'], i['dets'], i['grades'])
+                               f['market_open_today'], i['etf'], i['notes'], f['dividends'], i['dets'], i['grades'], i['holds'])
     for label, lname, sname, mode in paper.ACCOUNTS:
         expected = json.loads((tmp_path/'paper'/sname).read_text())
         assert result['accounts'][mode]['summary'] == expected
@@ -263,7 +263,7 @@ def test_capture_health_and_grade_summary_match_actual_account(tmp_path):
     i = paper.account_inputs(f['snapshot'], f['closes'])['buffett']
     paper._run_account(tmp_path, '버핏', 'ledger_buffett.json', 'summary_buffett.json', 'buffett',
                        i['picks'], f['prices'], i['timing'], f['today'], replay.timestamp(f['ts']),
-                       f['fx'], f['fx_ref'], None, False, True, i['etf'], i['notes'], {}, i['dets'], i['grades'])
+                       f['fx'], f['fx_ref'], None, False, True, i['etf'], i['notes'], {}, i['dets'], i['grades'], i['holds'])
     actual = json.loads((folder / 'summary_buffett.json').read_text())
     assert result['summary'] == actual
     assert actual['grade_scheme'] == 'checklist5-v2'
