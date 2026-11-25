@@ -15,9 +15,10 @@ LABELS = {"base": "기본 엔진", "timing": "타이밍 엔진", "buffett": "버
 AUTHORS = ("gpt", "claude")
 KINDS = ("trade", "holding", "strategy", "reply")
 STANCES = ("agree", "disagree", "neutral")
-HOLD = ("keep", "trim", "exit")
-BUY = ("A", "B", "C", "D")
-EXIT_RANK = {"keep": 0, "trim": 1, "exit": 2}
+GRADES = ("A+", "A0", "B+", "B0", "C+", "C0", "D", "F")        # 사용자 요구 등급. hold_grade와 buy_grade 모두 이 척도 또는 null
+HOLD_ACTIONS = ("keep", "trim", "exit")
+MARKETS = ("US", "KR")
+DISSENT_STEPS = 3                                                 # 등급 차이가 이 칸 이상이면 이견
 
 
 def body_hash(o):
@@ -48,14 +49,17 @@ def validate_opinion(o, known=None):
         datetime.fromisoformat(o["created_at"])
     except ValueError:
         err.append("created_at 형식 오류")
-    graded = o.get("hold_grade") is not None or o.get("buy_grade") is not None
-    if o.get("hold_grade") is not None and o["hold_grade"] not in HOLD:
-        err.append(f"hold_grade는 {HOLD}")
-    if o.get("buy_grade") is not None and o["buy_grade"] not in BUY:
-        err.append(f"buy_grade는 {BUY}")
+    graded = any(o.get(k) is not None for k in ("hold_grade", "buy_grade", "hold_action"))
+    for k in ("hold_grade", "buy_grade"):
+        if o.get(k) is not None and o[k] not in GRADES:
+            err.append(f"{k}는 {GRADES} 또는 null")
+    if o.get("hold_action") is not None and o["hold_action"] not in HOLD_ACTIONS:
+        err.append(f"hold_action은 {HOLD_ACTIONS}")
     if graded:
         if not o.get("ticker"):
             err.append("등급에는 ticker 필요")
+        if o.get("market") not in MARKETS:
+            err.append("등급에는 market(US, KR) 필요(같은 코드의 다른 시장 종목과 구분)")
         if not o.get("source_ids"):
             err.append("등급에는 근거 source_ids가 1개 이상 필요")
         if not (isinstance(o.get("disconfirming"), str) and len(o["disconfirming"].strip()) >= 10):
@@ -64,26 +68,32 @@ def validate_opinion(o, known=None):
         miss = sorted(s for s in o["source_ids"] if s not in known)
         if miss:
             err.append(f"증거 팩에 없는 source_id: {miss[:3]}")
+        elif graded and not any((known.get(x) or {}).get("kind") in ("market", "financial", "filing") for x in o["source_ids"]):
+            err.append("뉴스 제목만으로는 등급 근거가 안 됨(시세, 재무, 공시 중 하나 이상 필요)")
     if o["hash"] != body_hash(o):
         err.append("해시 불일치(잠금 후 수정 의심)")
     return err
 
 
 def ratings(opinions):
-    """종목별로 각 AI의 가장 최근 등급 의견. dissent는 두 AI가 같은 종목에 크게 다르게 본 경우."""
+    """계좌별, 시장+종목별로 각 AI의 가장 최근 등급 의견: ratings[account_id]["US:NVDA"][author]. 같은 종목도 계좌마다 보유 판단이 다를 수 있다.
+    dissent는 두 AI가 같은 계좌의 같은 종목에서 등급을 DISSENT_STEPS칸 이상 다르게 보거나 keep과 exit으로 갈린 경우."""
     latest = {}
     for o in sorted(opinions, key=lambda x: x["created_at"]):
-        if o.get("ticker") and (o.get("hold_grade") or o.get("buy_grade")):
-            latest.setdefault(o["ticker"], {})[o["author"]] = {"hold_grade": o.get("hold_grade"), "buy_grade": o.get("buy_grade"), "at": o["created_at"], "opinion_id": o["opinion_id"]}
-    for t, r in latest.items():
-        d = False
-        if set(r) == set(AUTHORS):
-            g, c = r["gpt"], r["claude"]
-            if g["buy_grade"] and c["buy_grade"] and abs(BUY.index(g["buy_grade"]) - BUY.index(c["buy_grade"])) >= 2:
-                d = True
-            if g["hold_grade"] and c["hold_grade"] and abs(EXIT_RANK[g["hold_grade"]] - EXIT_RANK[c["hold_grade"]]) >= 2:
-                d = True
-        r["dissent"] = d
+        if o.get("ticker") and o.get("market") and any(o.get(k) for k in ("hold_grade", "buy_grade", "hold_action")):
+            latest.setdefault(o["account_id"], {}).setdefault(f"{o['market']}:{o['ticker']}", {})[o["author"]] = {
+                "hold_grade": o.get("hold_grade"), "buy_grade": o.get("buy_grade"), "hold_action": o.get("hold_action"), "at": o["created_at"], "opinion_id": o["opinion_id"]}
+    for acc in latest.values():
+        for r in acc.values():
+            d = False
+            if set(r) == set(AUTHORS):
+                g, c = r["gpt"], r["claude"]
+                for k in ("hold_grade", "buy_grade"):
+                    if g[k] and c[k] and abs(GRADES.index(g[k]) - GRADES.index(c[k])) >= DISSENT_STEPS:
+                        d = True
+                if {g["hold_action"], c["hold_action"]} == {"keep", "exit"}:
+                    d = True
+            r["dissent"] = d
     return latest
 
 

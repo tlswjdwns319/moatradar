@@ -28,6 +28,7 @@ jobs:
       - name: Collect evidence packs (읽기 전용 수집, data/ai/evidence 아래만 씀)
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python -m moatradar aievidence
       - name: Commit evidence
         run: |

@@ -11,7 +11,6 @@ from datetime import timezone
 from email.utils import parsedate_to_datetime
 
 KINDS = ("market", "financial", "filing", "news")
-SEC_UA = {"User-Agent": "moatradar research contact@example.com"}
 
 
 def source_id(kind, ticker, key):
@@ -183,6 +182,11 @@ def known_ids(root):
 
 def missing_sources(source_ids, known):
     return sorted(s for s in set(source_ids) if s not in known)
+
+
+def has_primary_evidence(source_ids, known):
+    """뉴스 제목은 분석 근거가 아니라 링크 확인 대상이다. 근거에는 시세, 재무, 공시 중 하나 이상이 있어야 한다(뉴스만으로는 불가)."""
+    return any((known.get(s) or {}).get("kind") in ("market", "financial", "filing") for s in source_ids)
 
 
 def collect(ticker, market, fetchers, now):

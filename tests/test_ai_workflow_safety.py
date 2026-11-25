@@ -7,7 +7,7 @@ W = (pathlib.Path(__file__).resolve().parents[1] / ".github" / "workflows" / "ai
 def test_ai_exec_is_isolated_from_the_existing_engine():
     assert "group: moatradar-ai-exec" in W and "group: moatradar-collect" not in W      # 기존 엔진 실행 대기열을 막지 않는다
     adds = re.findall(r"git add (\S+)", W)
-    assert adds == ["data/ai"]                                                           # data/paper는 절대 안 건드린다
+    assert adds == ["data/ai", "data/ai"]                                                           # data/paper는 절대 안 건드린다
     assert "data/paper" not in W.replace("data/paper는", "")
     assert "python -m pytest -q" in W and W.index("pytest") < W.index("moatradar aiexec")   # 테스트가 먼저
     assert "failure()" in W and "push-data.sh" in W
@@ -21,8 +21,13 @@ def test_evidence_workflow_is_manual_only_isolated_and_writes_only_data_ai():
     assert "group: moatradar-ai-evidence" in E and "moatradar-collect" not in E
     assert re.findall(r"git add (\S+)", E) == ["data/ai"]
     assert E.index("pytest") < E.index("moatradar aievidence")
-    assert "DART_API_KEY: ${{ secrets.DART_API_KEY }}" in E and "echo" not in E.split("env:")[1].split("run:")[0]   # 키는 Secrets에서만
+    assert "SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}" in E and "DART_API_KEY: ${{ secrets.DART_API_KEY }}" in E and "echo" not in E.split("env:")[1].split("run:")[0]   # 키는 Secrets에서만
 
 
-def test_exec_workflow_exports_ui_data_before_commit():
-    assert W.index("moatradar aiexec") < W.index("moatradar aiexport") < W.index("git add data/ai")
+def test_export_runs_after_ledger_commit_and_cannot_block_it():
+    commit_ledgers = W.index('git commit -m "data: ai accounts"')
+    export = W.index("moatradar aiexport")
+    assert W.index("moatradar aiexec") < commit_ledgers < export                       # 장부 커밋과 푸시가 먼저
+    block = W[W.index("name: Export community"):W.index("name: Notify export failure")]
+    assert "continue-on-error: true" in block and "id: export" in block                 # 내보내기 실패가 장부 단계를 막지 않는다
+    assert "steps.export.outcome == 'failure'" in W                                      # 실패는 조용히 넘기지 않고 알린다

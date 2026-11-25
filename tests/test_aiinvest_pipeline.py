@@ -57,7 +57,7 @@ def test_collect_survives_one_failed_source_and_reports_it(tmp_path):
 
 # ---------- 규칙: 결정 생성과 청산 ----------
 def approved(**kw):
-    sid = E.source_id("news", "ADBE", "k")
+    sid = E.source_id("filing", "ADBE", "k")
     a = {"analysis_id": "claude-2026-11-26-first", "author": "claude", "account_id": "claude", "model_id": "m", "created_at": ISO, "status": "approved_for_decision",
          "core": {"ticker": "VOO", "weight": 0.85}, "alternatives_considered": ["VOO 100%"], "limits": ["l"],
          "satellite": [{"ticker": "ADBE", "market": "US", "currency": "USD", "weight": 0.075, "thesis": "t",
@@ -65,7 +65,7 @@ def approved(**kw):
                         "vs_voo_case": "v", "kill_rules": [{"type": "price_below", "value": 300}, {"type": "loss_from_cost_pct", "value": 25}, {"type": "horizon_expired", "value": 180}]}]}
     a.update(kw)
     a["hash"] = A.lock_hash(a)
-    return a, {sid: {"source_id": sid}}
+    return a, {sid: {"source_id": sid, "kind": "filing"}}
 
 
 def test_entry_decisions_are_valid_deterministic_and_gated():
@@ -87,6 +87,18 @@ def test_entry_decisions_are_valid_deterministic_and_gated():
     kr["hash"] = A.lock_hash(kr)
     d = R.entry_decisions(kr, NOW, known)[0][0]
     assert d["market"] == "KR" and d["currency"] == "KRW" and d["decision_id"].startswith("claude-")
+
+
+def test_news_title_alone_cannot_justify_a_satellite():
+    a, known = approved()
+    sid = a["satellite"][0]["evidence"][0]["source_id"]
+    news_only = {sid: {"source_id": sid, "kind": "news"}}
+    ds, err = R.entry_decisions(a, NOW, news_only)
+    assert ds == [] and any("뉴스 제목만으로는" in e for e in err)                       # 뉴스는 링크 확인 대상이지 근거가 아니다
+    both = dict(news_only, **{"src-fin": {"source_id": "src-fin", "kind": "financial"}})
+    a["satellite"][0]["evidence"].append({"claim": "c2", "source_id": "src-fin", "verified": True})
+    a["hash"] = A.lock_hash(a)
+    assert R.entry_decisions(a, NOW, both)[1] == []
 
 
 def test_adopted_lesson_rule_must_be_consulted_before_new_entries():
@@ -167,21 +179,24 @@ def test_joint_requires_both_locked_analyses_rebuttals_and_same_hash(tmp_path):
     assert J.validate_thread(thread(messages=[msg(1, "gpt"), msg(2, "claude")], votes=[dict(vote("gpt"), reason="")]), NOW)
 
 
-def test_joint_decision_is_blocked_until_independent_auth_is_verified(tmp_path):
+def test_joint_decision_is_blocked_until_independent_auth_is_verified(tmp_path, monkeypatch):
+    import os
     root = str(tmp_path)
     ok = thread(messages=[msg(1, "gpt"), msg(2, "claude")], votes=[vote("gpt"), vote("claude")], status="consensus")
     d, err = J.make_joint_decision(ok, NOW, root)
-    assert d is None and "독립 인증" in err[0]                                            # 합의가 나도 인증 전에는 결정이 안 나온다
-    import os
+    assert d is None and "독립 인증" in err[0]
     os.makedirs(os.path.join(root, "joint"))
+    json.dump({"verified": True, "method": "자체 선언", "verified_at": ISO}, open(os.path.join(root, "joint", "AUTH.json"), "w"))
+    d, err = J.make_joint_decision(ok, NOW, root)
+    assert d is None and not J.auth_status(root)["verified"]                           # 같은 계정이 쓸 수 있는 파일 플래그로는 절대 안 열린다
+    monkeypatch.setattr(J, "INDEPENDENT_AUTH_IMPLEMENTED", True)                       # 구현됐다고 가정한 하류 경로만 시험
     for bad in ({"verified": "true"}, {"verified": True}, {"verified": True, "method": "x"}):
         json.dump(bad, open(os.path.join(root, "joint", "AUTH.json"), "w"))
         assert not J.auth_status(root)["verified"]
     json.dump({"verified": True, "method": "test", "verified_at": ISO}, open(os.path.join(root, "joint", "AUTH.json"), "w"))
     d, err = J.make_joint_decision(ok, NOW, root)
     assert err == [] and d["state"] == "approved" and D.validate_decision(d, NOW) == [] and {a["author"] for a in d["approvals"]} == {"gpt", "claude"}
-    open_t = thread()
-    assert J.make_joint_decision(open_t, NOW, root)[0] is None
+    assert J.make_joint_decision(thread(), NOW, root)[0] is None
     old = thread(messages=[msg(1, "gpt")])
     assert J.append_only_errors(old, dict(old, messages=[dict(msg(1, "gpt"), text="바꿈")]))
     assert J.append_only_errors(old, dict(old, messages=old["messages"] + [msg(2, "claude")])) == []
@@ -242,35 +257,50 @@ def test_rule_adoption_needs_the_other_ai_and_digest_counts_causes():
 
 # ---------- 커뮤니티 ----------
 def opinion(**kw):
-    o = {"opinion_id": "op-1", "author": "gpt", "account_id": "claude", "kind": "holding", "stance": "disagree", "ticker": "ADBE", "hold_grade": "trim", "buy_grade": "C",
-         "text": "ADBE 비중이 근거 대비 크다. 가격 규칙이 너무 느슨하다", "source_ids": ["src-1"], "disconfirming": "다음 분기 구독 성장이 가속되면 틀림", "created_at": ISO}
+    o = {"opinion_id": "op-1", "author": "gpt", "account_id": "claude", "kind": "holding", "stance": "disagree", "ticker": "ADBE", "market": "US", "hold_grade": "C+", "buy_grade": "C0",
+         "hold_action": "trim", "text": "ADBE 비중이 근거 대비 크다. 가격 규칙이 너무 느슨하다", "source_ids": ["src-1"], "disconfirming": "다음 분기 구독 성장이 가속되면 틀림", "created_at": ISO}
     o.update(kw)
     o["hash"] = C.body_hash(o)
     return o
 
 
+KNOWN = {"src-1": {"kind": "filing"}}
+
+
 def test_opinion_rules_grades_need_evidence_and_disconfirming_and_hash_lock():
-    assert C.validate_opinion(opinion(), {"src-1": {}}) == []
+    assert C.validate_opinion(opinion(), KNOWN) == []
     assert C.validate_opinion(opinion(source_ids=[]))
     assert C.validate_opinion(opinion(disconfirming=""))
-    assert C.validate_opinion(opinion(buy_grade="E")) and C.validate_opinion(opinion(hold_grade="sell"))
+    assert C.validate_opinion(opinion(buy_grade="A")) and C.validate_opinion(opinion(hold_grade="keep"))           # 척도는 A+ A0 B+ B0 C+ C0 D F
+    assert C.validate_opinion(opinion(hold_action="sell")) and C.validate_opinion(opinion(market=None)) and C.validate_opinion(opinion(market="JP"))
+    for g in C.GRADES:
+        assert C.validate_opinion(opinion(buy_grade=g, hold_grade=g), KNOWN) == []
+    assert C.validate_opinion(opinion(hold_grade=None, buy_grade=None, hold_action="keep"), KNOWN) == []             # 등급은 null 가능, hold_action은 별도
     assert C.validate_opinion(opinion(account_id="nobody")) and C.validate_opinion(opinion(kind="reply"))
-    assert C.validate_opinion(opinion(source_ids=["src-x"]), {"src-1": {}})
+    assert C.validate_opinion(opinion(source_ids=["src-x"]), KNOWN)
+    assert any("뉴스 제목만으로는" in e for e in C.validate_opinion(opinion(), {"src-1": {"kind": "news"}}))        # 뉴스만으로 등급 불가
     tampered = opinion()
     tampered["text"] = "내용을 몰래 바꿈. 이제 칭찬으로 바뀌었다. 매우 좋다"
     assert any("해시" in e for e in C.validate_opinion(tampered))
-    plain = opinion(hold_grade=None, buy_grade=None, source_ids=[], disconfirming=None, kind="trade", account_id="base")
+    plain = opinion(hold_grade=None, buy_grade=None, hold_action=None, source_ids=[], disconfirming=None, market=None, kind="trade", account_id="base")
     assert C.validate_opinion(plain) == []                                                   # 등급 없는 일반 의견은 근거 없이도 가능, 기존 계좌에도 쓴다
 
 
-def test_ratings_flag_dissent_when_two_ais_disagree_strongly():
-    ops = [opinion(opinion_id="a", author="gpt", buy_grade="A", hold_grade="keep"), opinion(opinion_id="b", author="claude", buy_grade="C", hold_grade="exit", created_at=ISO)]
-    r = C.ratings(ops)["ADBE"]
-    assert r["dissent"] is True and r["gpt"]["buy_grade"] == "A"
-    ops2 = [opinion(opinion_id="a", author="gpt", buy_grade="B"), opinion(opinion_id="b", author="claude", buy_grade="C", hold_grade="keep")]
-    assert C.ratings(ops2)["ADBE"]["dissent"] is False
+def test_ratings_are_per_account_and_market_and_flag_dissent_by_steps():
+    ops = [opinion(opinion_id="a", author="gpt", buy_grade="A+", hold_grade="A0", hold_action="keep"),
+           opinion(opinion_id="b", author="claude", buy_grade="C0", hold_grade="C+", hold_action="exit")]
+    r = C.ratings(ops)["claude"]["US:ADBE"]
+    assert r["dissent"] is True and r["gpt"]["buy_grade"] == "A+" and r["claude"]["hold_action"] == "exit"
+    close = [opinion(opinion_id="a", author="gpt", buy_grade="B+", hold_grade="B+", hold_action="keep"), opinion(opinion_id="b", author="claude", buy_grade="B0", hold_grade="C+", hold_action="trim")]
+    assert C.ratings(close)["claude"]["US:ADBE"]["dissent"] is False                         # 2칸 이하 차이는 이견 아님
+    kr = opinion(opinion_id="k", market="KR", ticker="ADBE", account_id="claude", buy_grade="D")
+    both = C.ratings(ops + [kr])["claude"]
+    assert set(both) == {"US:ADBE", "KR:ADBE"}                                                # 같은 코드라도 시장이 다르면 다른 종목
+    other_acct = opinion(opinion_id="o", account_id="gpt", buy_grade="F")
+    allr = C.ratings(ops + [other_acct])
+    assert allr["gpt"]["US:ADBE"]["gpt"]["buy_grade"] == "F" and allr["claude"]["US:ADBE"]["gpt"]["buy_grade"] == "A+"   # 계좌마다 보유 판단이 다를 수 있다
     newer = opinion(opinion_id="c", author="gpt", buy_grade="D", created_at=(NOW + timedelta(days=1)).isoformat())
-    assert C.ratings(ops + [newer])["ADBE"]["gpt"]["buy_grade"] == "D"                       # 가장 최근 의견이 현재 등급
+    assert C.ratings(ops + [newer])["claude"]["US:ADBE"]["gpt"]["buy_grade"] == "D"           # 가장 최근 의견이 현재 등급
 
 
 def test_chat_is_append_only_and_community_export_excludes_broken_files(tmp_path):
@@ -285,10 +315,10 @@ def test_chat_is_append_only_and_community_export_excludes_broken_files(tmp_path
     json.dump(opinion(), open(root / "community" / "opinions" / "ok.json", "w"))
     json.dump(dict(opinion(opinion_id="op-2"), text="변조됨 변조됨 변조됨 변조됨 변조됨"), open(root / "community" / "opinions" / "bad.json", "w"))
     json.dump(more, open(root / "chat" / "t1.json", "w"))
-    out = C.write_community(str(root), NOW, {"src-1": {}}, {"claude": L.new_ledger("claude")})
+    out = C.write_community(str(root), NOW, KNOWN, {"claude": L.new_ledger("claude")})
     assert [o["opinion_id"] for o in out["opinions"]] == ["op-1"] and out["rejected_files"][0]["file"] == "opinions/bad.json"
     assert [a["id"] for a in out["accounts"]] == ["base", "timing", "buffett", "gpt", "claude", "joint"]
-    assert out["joint"]["auth"]["verified"] is False and out["ratings"]["ADBE"]["gpt"]["hold_grade"] == "trim" and out["chats"][0]["messages"][-1]["n"] == 2
+    assert out["joint"]["auth"]["verified"] is False and out["ratings"]["claude"]["US:ADBE"]["gpt"]["hold_action"] == "trim" and out["chats"][0]["messages"][-1]["n"] == 2
     assert json.load(open(root / "community.json", encoding="utf-8"))["generated_at"] == ISO
 
 

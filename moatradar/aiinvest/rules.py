@@ -58,6 +58,8 @@ def entry_decisions(a, now, known, lessons=None, existing_ids=()):
         errs.append(f"증거 팩에 없는 source_id: {miss[:5]}")
     for n, s in enumerate(a.get("satellite", [])):
         errs += [f"위성 {n}: {e}" for e in validate_kill_rules(s.get("kill_rules"))]
+        if not E.has_primary_evidence([e["source_id"] for e in s.get("evidence", [])], known):
+            errs.append(f"위성 {n}: 뉴스 제목만으로는 근거가 안 됨(시세, 재무, 공시 중 하나 이상 필요)")
     if errs:
         return [], errs
     out = []

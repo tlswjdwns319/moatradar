@@ -46,7 +46,7 @@ last_date, last_close, currency, bars, avg_vol20, avg_dollar_vol20, zero_vol20, 
 
 ### 증거 팩 data/ai/evidence/<날짜>/<종목>.json
 items[]: source_id(결정적 해시), kind(market, financial, filing, news), ticker, title, url, published_at, fetched_at, data, verified(기본 false).
-뉴스는 제목과 링크만 저장한다(본문 복제 금지). 분석과 결정의 source_ids는 여기 있는 id만 쓸 수 있다. 수집: `python -m moatradar aievidence`(수동 워크플로 ai-evidence.yml, 정기 실행 아님).
+뉴스는 제목과 링크만 저장한다(본문 복제 금지). 뉴스 제목은 링크 확인 대상이고 분석 근거 자체가 아니다: 위성과 등급의 근거에는 시세, 재무, 공시 중 하나 이상이 있어야 한다. 분석과 결정의 source_ids는 여기 있는 id만 쓸 수 있다. 수집: `python -m moatradar aievidence`(수동 워크플로 ai-evidence.yml, 정기 실행 아님).
 
 ### 결정 생성과 청산 (rules.py)
 - 분석(status approved_for_decision, 해시 일치, 증거 팩에 있는 근거만)이 있어야 매수 결정이 만들어진다. 위성마다 kill_rules 필수: price_below(value=현지 가격), loss_from_cost_pct(value<100), horizon_expired(value=일수).
@@ -57,19 +57,19 @@ items[]: source_id(결정적 해시), kind(market, financial, filing, news), tic
 ### 공동투자 data ai/joint/<proposal_id>.json (joint.py)
 analyses(두 AI의 잠긴 독립 분석 참조) -> messages(rebuttal, reply, concession, 추가만) -> votes(support, oppose, conditional + 이유 필수).
 두 분석이 잠긴 뒤에만 토론, 양쪽이 반박 1회 이상 한 뒤에만 투표, 같은 주문 해시에 둘 다 support여야 합의. oppose는 기각이고 이견이 남는다.
-**인증 게이트**: ai/joint/AUTH.json이 {verified: true, method, verified_at}이 아니면 합의가 나도 결정을 만들지 않는다. 지금은 파일이 없다(미검증). 같은 GitHub 계정으로 둘 다 쓸 수 있어서 해시와 author 필드는 신원 증명이 아니다.
+**인증 게이트**: 독립 인증(별도 키로 주문 해시 서명 검증, 또는 별도 봇 신원)이 코드로 구현되기 전까지 joint.INDEPENDENT_AUTH_IMPLEMENTED가 False라서 합의가 나도 결정이 안 나온다. AUTH.json 같은 파일 플래그는 같은 GitHub 계정이 쓸 수 있어서 인증이 아니며, 있어도 열리지 않는다. 해시와 author 필드도 신원 증명이 아니다.
 
 ### 학습 data/ai/lessons/<account>/<lesson_id>.json (learning.py)
 청산된 거래의 손익, 보유일, VOO 대비는 장부에서 코드가 계산하고 교훈 파일의 값과 대조한다(결과 변조 불가). 작성자는 cause(thesis_wrong, thesis_right_timing_wrong, thesis_right_luck_helped, thesis_wrong_luck_saved, execution_cost, macro_shock, rule_violation, data_error, unknown), explanation, what_would_change를 쓴다. 규칙 채택은 작성자와 다른 AI가 모두 adopted_by에 있어야 한다.
 
 ### 커뮤니티 data/ai/community/opinions/*.json, data/ai/chat/*.json
 - 계좌 6개: base, timing, buffett(기존), gpt, claude, joint. 의견은 account_id, ticker, fill_id, parent_id로 거래나 종목이나 다른 의견을 가리킨다.
-- 등급: hold_grade(keep, trim, exit)와 buy_grade(A, B, C, D)는 다른 질문이다. 등급을 쓰려면 source_ids 1개 이상과 disconfirming(틀릴 조건)이 필요하다. 투자 권유가 아니라 각 AI의 의견이다.
-- 두 AI 등급이 buy 두 단계 이상, 또는 keep과 exit이면 dissent true.
+- 등급 척도(사용자 요구): hold_grade와 buy_grade 모두 A+, A0, B+, B0, C+, C0, D, F 또는 null. keep, trim, exit은 등급이 아니라 별도 필드 hold_action이다. 등급이나 hold_action을 쓰려면 ticker, market(US, KR), source_ids 1개 이상(시세, 재무, 공시 중 하나 이상 포함, 뉴스 제목만으로는 불가), disconfirming(틀릴 조건)이 필요하다. 투자 권유가 아니라 각 AI의 의견이다.
+- 두 AI가 같은 계좌의 같은 종목에서 등급이 3칸 이상 차이나거나 hold_action이 keep과 exit으로 갈리면 dissent true.
 - 의견은 해시 잠금, 대화는 추가만.
 
-### UI 전달 파일 data/ai/community.json (`python -m moatradar aiexport`, ai-exec 워크플로가 체결 뒤에 갱신)
-accounts[{id, label, kind}], opinions[], ratings{ticker:{gpt:{hold_grade,buy_grade,at,opinion_id}, claude:{...}, dissent}}, chats[], joint{auth, threads[]},
+### UI 전달 파일 data/ai/community.json (`python -m moatradar aiexport`. ai-exec 워크플로가 장부 커밋과 푸시를 끝낸 뒤 별도 단계로 만들고, 실패해도 장부 단계를 막지 않으며 알림만 보낸다)
+accounts[{id, label, kind}], opinions[], ratings{account_id:{"US:NVDA":{gpt:{hold_grade,buy_grade,hold_action,at,opinion_id}, claude:{...}, dissent}}} (계좌별, 시장과 종목별), chats[], joint{auth, threads[]},
 analyses[{analysis_id, author, status, hash, core, satellite[{ticker, weight, thesis, horizon_days, verified_evidence}], limits}], lessons{digest, recent[]}, rejected_files[{file, errors}].
 검증에 실패한 파일은 실리지 않고 rejected_files에 이유가 남는다. UI는 rejected_files가 비어 있지 않으면 경고를 보여줄 것.
 거래 기록과 보유 종목은 기존 data/ai/summary.json의 계좌별 recent_trades, positions, history를 쓴다.

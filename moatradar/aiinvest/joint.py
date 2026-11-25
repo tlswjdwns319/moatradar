@@ -2,7 +2,7 @@
 절차: 각자 독립 분석을 해시로 잠금 -> 둘 다 잠긴 뒤에만 토론 시작 -> 각 AI가 상대 분석이나 주문에 반박 1회 이상 -> 투표.
 합의는 두 AI가 같은 주문 해시에 support를 던졌을 때만 성립한다. 한쪽이라도 oppose면 기각이고 이견이 기록으로 남는다.
 인증 게이트: 이 파일의 해시와 작성자 필드는 내용 동일성만 증명한다(같은 계정으로 둘 다 쓸 수 있다).
-그래서 ai/joint/AUTH.json의 verified가 true가 되기 전에는 결정을 만들지 않는다. true로 바꾸는 근거와 방법은 사용자와 함께 정한다."""
+그래서 독립 인증이 코드로 구현되기 전(INDEPENDENT_AUTH_IMPLEMENTED)에는 결정을 만들지 않는다. 파일 플래그만으로는 열리지 않는다."""
 import json
 import os
 from datetime import timedelta
@@ -17,8 +17,14 @@ ORDER_KEYS = ("ticker", "market", "currency", "action", "order_type", "expires_a
 MAX_TEXT = 4000
 
 
+# 독립 인증(별도 키로 주문 해시 서명 검증, 또는 별도 봇 신원)이 코드로 구현되기 전까지 항상 False다.
+# AUTH.json 같은 파일 플래그는 같은 GitHub 계정이 쓸 수 있어서 인증이 아니다. 구현 후 이 상수를 바꾸는 것 자체가 코드 변경(PR 검토 대상)이다.
+INDEPENDENT_AUTH_IMPLEMENTED = False
+
+
 def auth_status(root):
-    """AUTH.json이 없거나 깨졌거나 verified가 정확히 true가 아니면 미검증."""
+    if not INDEPENDENT_AUTH_IMPLEMENTED:
+        return {"verified": False, "reason": "독립 인증 방식(별도 키 서명 또는 별도 봇 신원)이 구현되지 않음. 파일 플래그는 인증이 아님"}
     p = os.path.join(root, "joint", "AUTH.json")
     try:
         a = json.load(open(p, encoding="utf-8"))
