@@ -880,7 +880,7 @@ def _pretty_reason(reason):
     return out or [str(reason)]
 
 
-_SHORT = (("ROIC ", "굴린돈이익률 "), ("FCF 수익률 ", "번현금/몸값 "), ("부채비율 ", "빚 "), ("3년 매출 연평균 ", "매출성장(3년) "),
+_SHORT = (("ROIC ", "굴린돈이익률 "), ("부채비율 ", "빚 "), ("3년 매출 연평균 ", "매출성장(3년) "),
           ("200일선 대비 ", "200일평균 "), ("50일선 대비 ", "50일평균 "), ("200일선", "200일 평균가"), ("50일선", "50일 평균가"),
           ("근거 충족 ", "점수 "), ("최근 5일 ", "5일 "))
 
@@ -919,6 +919,59 @@ def _conv_lines(tk, s, rs=""):
     return ["엔진 확신 점수 값 없음 (지금 후보 명단에 없어서 못 셈)"]
 
 
+def _stock_trade_lines(t, s, tgt, rs, amt, won):
+    """종목 거래 한 건을 3줄로. 첫 줄 무엇을, 둘째 줄 몇 주와 단계, 셋째 줄 이유. 새 숫자는 안 만들고 장부 사유와 요약에 있는 것만 옮긴다."""
+    tk = t["ticker"]
+    out = [f"{'\U0001F7E2 샀다' if t['side'] == 'BUY' else '\U0001F534 팔았다'} {tlabel(tk)} {won}"]
+    if t["side"] == "SELL":
+        pp = t.get("pnl_pct", 0)
+        out.append(f"{t['qty']:.2f}주 \u00b7 " + ("벌었다" if pp > 0 else "잃었다" if pp < 0 else "본전") + f" {pp * 100:+.1f}% (${t.get('pnl_usd', 0):+,.2f})")
+        out.append(f"이유: {_sell_why(rs)}")
+        return out
+    fx = (t["krw"] / amt) if t.get("krw") and amt else None
+    mt = re.match(r"(\d+)회차", rs)
+    n = int(mt.group(1)) if mt else 1
+    if "첫 매수" in rs:
+        goal = (_man(tgt * fx) if fx else f"${tgt:,.0f}") if tgt else None
+        step = f"첫 매수: 이 종목에 넣을 목표 {goal} 중 1/3만 먼저 샀다" if goal else "첫 매수: 목표 금액 중 1/3만 먼저 샀다"
+    elif "하락 추가매수" in rs:
+        step = f"{n}회차 추가 매수: 평단보다 싸져서"
+    elif "상승 확인 추가매수" in rs:
+        step = f"{n}회차 추가 매수: 올라서 맞는 걸 확인하고"
+    else:
+        step = f"{n}회차 매수"
+    out.append(f"{t['qty']:.2f}주 \u00b7 1주 ${t['price']:,.2f}")
+    out.append(step)
+    if "추가매수" in rs:
+        return out
+    mc = re.search(r"근거 충족 (\d)/(\d)", rs)
+    mf = re.search(r"FCF 수익률 (-?[\d.]+%)(?! 이상)", rs)   # "6% 이상" 기준 문구는 건너뛰고 실제 값을 잡는다
+    why = []
+    if mc:
+        why.append(f"사업 점수 {mc.group(1)}/{mc.group(2)}")
+    if mf:
+        why.append(f"FCF 수익률 {mf.group(1)}(높을수록 쌈)")
+    g = (s.get("grades") or {}).get(tk)
+    if g:
+        why.append(f"등급 {g}")
+    if "타이밍 통과" in rs:
+        why.append("가격 흐름도 통과")
+    out.append("이유: " + (", ".join(why) if why else _why_line(t)))
+    return out
+
+
+def _sell_why(rs):
+    if "사업 악화" in rs:
+        return rs.split(":", 1)[-1].strip() if ":" in rs else "사업이 나빠져서"
+    if "교체" in rs:
+        return rs.split(":", 1)[-1].strip() if ":" in rs else "더 좋은 기회로 교체"
+    if "연속 탈락" in rs:
+        return "후보 명단에서 오래 빠져서 정리"
+    if "ROIC" in rs or "신뢰" in rs:
+        return "ROIC 자료를 믿을 수 없어서 정리"
+    return rs[:60]
+
+
 _SPLIT = "\x00"   # 보고를 메시지 여러 개로 나누는 자리 표시
 
 
@@ -950,22 +1003,25 @@ def _morning_raw(label, today, s, queue, extras, comment=None):
             head = next((x[4:] for x in why if x.startswith("단계: ")), "")
             why = [x for x in why if not x.startswith("단계: ")]
             lines.append("")
-            lines.append(f"{'\U0001F7E2 샀다' if t['side'] == 'BUY' else '\U0001F534 팔았다'} {tlabel(t['ticker'])} {won}")
-            lines.append(f"{t['qty']:.4f}주 \u00b7 1주 ${t['price']:,.2f}" + (f" \u00b7 {head}" if head else ""))
-            if t["side"] == "BUY":
-                if s.get("equity") and rs.startswith("비상금"):
-                    f = amt / (s["equity"] * DRY_POWDER)
-                    lines += [f"비상금 모으기: 목표(총자산의 {DRY_POWDER * 100:.0f}%) 중 얼마나 모았나", f"{_bar(f, '\U0001F7E8', '\U0001F7E8')}", f"{f * 100:.0f}%" + (" (다 모음)" if f >= 0.995 else "")]
-                elif s.get("equity") and rs.startswith("현금 파킹"):
-                    f = amt / (s["equity"] * PARK_DAILY)
-                    lines += [f"VOO 임시 보관: 하루 한도(총자산의 {PARK_DAILY * 100:.0f}%) 중 얼마나 썼나", f"{_bar(f, '\U0001F7E8', '\U0001F7E8')}", f"{f * 100:.0f}%"]
-                elif t["ticker"] not in _FUND_SET:
-                    lines += _conv_lines(t["ticker"], s, rs)
+            if t["ticker"] not in _FUND_SET:   # 종목 거래는 읽기 쉬운 짧은 형식(게이지와 재무 나열 없음)
+                lines += _stock_trade_lines(t, s, tgt, rs, amt, won)
             else:
-                pp = t.get("pnl_pct", 0)
-                lines += [f"{'벌었다' if pp > 0 else '잃었다' if pp < 0 else '본전'} ${t.get('pnl_usd', 0):+,.2f} ({pp * 100:+.1f}%)", f"{_bar(pp * 2, '\U0001F7E5', '\U0001F7E6')}"]
-            lines += [f"\u00b7 {_plain(x)}" for x in why]
-            lines.append(f"\U0001F4CC 이유: {_why_line(t)}")   # 장부 사유에서 옮긴 한 줄. 항상 나간다
+                lines.append(f"{'\U0001F7E2 샀다' if t['side'] == 'BUY' else '\U0001F534 팔았다'} {tlabel(t['ticker'])} {won}")
+                lines.append(f"{t['qty']:.4f}주 \u00b7 1주 ${t['price']:,.2f}" + (f" \u00b7 {head}" if head else ""))
+                if t["side"] == "BUY":
+                    if s.get("equity") and rs.startswith("비상금"):
+                        f = amt / (s["equity"] * DRY_POWDER)
+                        lines += [f"비상금 모으기: 목표(총자산의 {DRY_POWDER * 100:.0f}%) 중 얼마나 모았나", f"{_bar(f, '\U0001F7E8', '\U0001F7E8')}", f"{f * 100:.0f}%" + (" (다 모음)" if f >= 0.995 else "")]
+                    elif s.get("equity") and rs.startswith("현금 파킹"):
+                        f = amt / (s["equity"] * PARK_DAILY)
+                        lines += [f"VOO 임시 보관: 하루 한도(총자산의 {PARK_DAILY * 100:.0f}%) 중 얼마나 썼나", f"{_bar(f, '\U0001F7E8', '\U0001F7E8')}", f"{f * 100:.0f}%"]
+                    elif t["ticker"] not in _FUND_SET:
+                        lines += _conv_lines(t["ticker"], s, rs)
+                else:
+                    pp = t.get("pnl_pct", 0)
+                    lines += [f"{'벌었다' if pp > 0 else '잃었다' if pp < 0 else '본전'} ${t.get('pnl_usd', 0):+,.2f} ({pp * 100:+.1f}%)", f"{_bar(pp * 2, '\U0001F7E5', '\U0001F7E6')}"]
+                lines += [f"\u00b7 {_plain(x)}" for x in why]
+                lines.append(f"\U0001F4CC 이유: {_why_line(t)}")   # 장부 사유에서 옮긴 한 줄. 항상 나간다
             if i < 3 and comment:   # AI 조롱 한마디는 되는 날만 덧붙인다
                 note = _safe_comment(comment, f"{t['ticker']} {t['qty']:.2f}주 {'매수' if t['side'] == 'BUY' else '매도'} 체결가 {t['price']:.2f}달러 "
                                               f"금액 {amt:.2f}달러 사유 {t['reason']}")
@@ -981,9 +1037,11 @@ def _morning_raw(label, today, s, queue, extras, comment=None):
             pp = p.get("pnl_pct_krw", p.get("pnl_pct"))
             val = _man(p["value_krw"]) if p.get("value_krw") else f"${p['value']:,.2f}"
             lines += ["", f"{tlabel(p['ticker'])} {val}" + (f" ({pp * 100:+.1f}%)" if pp is not None else "")]
-            lines += _conv_lines(p["ticker"], s)
+            g = (s.get("grades") or {}).get(p["ticker"])
             fp = p.get("fill_pct")
-            lines += [f"넣기로 한 돈 중 채운 비율 {fp * 100:.0f}%", _bar(fp, "\U0001F7E8", "\U0001F7E8")] if fp is not None else ["채운 비율 값 없음"]
+            bits = ([f"등급 {g}"] if g else []) + ([f"목표의 {fp * 100:.0f}%만 샀음" + (" (더 살 예정)" if fp < 0.95 else "")] if fp is not None else [])
+            if bits:
+                lines.append(" \u00b7 ".join(bits))
         if etfs:
             lines += ["", "ETF: " + ", ".join(f"{tlabel(p['ticker'])} {_man(p['value_krw']) if p.get('value_krw') else '$' + format(p['value'], ',.2f')}" for p in etfs)]
     if s.get("waiting"):
