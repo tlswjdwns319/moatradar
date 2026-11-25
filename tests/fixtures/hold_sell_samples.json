@@ -1,0 +1,675 @@
+{
+ "_note": "표본 데이터. D 관찰, F 매도 대기, 배지 없음, 자료 누락(미평가), ETF와 금과 SGOV 라벨, 매도 완료(recent_trades의 SELL)를 포함한다. D 경계 폭은 검증된 투자 기준이 아닌 표시용 설정이다.",
+ "base": {
+  "account": "base",
+  "date": "2026-11-25",
+  "grade_scheme": "checklist5-v2",
+  "grades": {
+   "DDD": "A+",
+   "FFF": "A+",
+   "MDE": "A0",
+   "MMM": "A0",
+   "NNN": "A+",
+   "ZZZ": "A+"
+  },
+  "hold_grades": {
+   "DDD": {
+    "basis_date": "2026-10-01",
+    "checks": [
+     {
+      "key": "de",
+      "label": "부채비율 1배 이하",
+      "passed": true,
+      "value": 0.5
+     },
+     {
+      "key": "revcagr3",
+      "label": "3년 매출 연평균 5% 이상",
+      "passed": true,
+      "value": 0.1
+     },
+     {
+      "key": "opm_chg3",
+      "label": "영업이익률 감소 없음",
+      "passed": true,
+      "value": 0.0
+     },
+     {
+      "key": "roic5min",
+      "label": "5년 최저 ROIC 10% 이상",
+      "passed": true,
+      "value": 0.15
+     }
+    ],
+    "grade": "A+",
+    "missing": [],
+    "score": 4,
+    "total": 4,
+    "unrated": false,
+    "warning": null
+   },
+   "FFF": {
+    "basis_date": "2026-10-01",
+    "checks": [
+     {
+      "key": "de",
+      "label": "부채비율 1배 이하",
+      "passed": true,
+      "value": 0.5
+     },
+     {
+      "key": "revcagr3",
+      "label": "3년 매출 연평균 5% 이상",
+      "passed": true,
+      "value": 0.1
+     },
+     {
+      "key": "opm_chg3",
+      "label": "영업이익률 감소 없음",
+      "passed": true,
+      "value": 0.0
+     },
+     {
+      "key": "roic5min",
+      "label": "5년 최저 ROIC 10% 이상",
+      "passed": true,
+      "value": 0.15
+     }
+    ],
+    "grade": "A+",
+    "missing": [],
+    "score": 4,
+    "total": 4,
+    "unrated": false,
+    "warning": null
+   },
+   "GLD": {
+    "grade": null,
+    "label": "보유평가 미정"
+   },
+   "MDE": {
+    "basis_date": "2026-10-01",
+    "checks": [
+     {
+      "key": "de",
+      "label": "부채비율 1배 이하",
+      "passed": false,
+      "value": null
+     },
+     {
+      "key": "revcagr3",
+      "label": "3년 매출 연평균 5% 이상",
+      "passed": true,
+      "value": 0.1
+     },
+     {
+      "key": "opm_chg3",
+      "label": "영업이익률 감소 없음",
+      "passed": true,
+      "value": 0.0
+     },
+     {
+      "key": "roic5min",
+      "label": "5년 최저 ROIC 10% 이상",
+      "passed": true,
+      "value": 0.15
+     }
+    ],
+    "grade": null,
+    "missing": [
+     "de"
+    ],
+    "score": 3,
+    "total": 4,
+    "unrated": true,
+    "warning": null
+   },
+   "MMM": {
+    "basis_date": "2026-10-01",
+    "checks": [
+     {
+      "key": "de",
+      "label": "부채비율 1배 이하",
+      "passed": true,
+      "value": 0.5
+     },
+     {
+      "key": "revcagr3",
+      "label": "3년 매출 연평균 5% 이상",
+      "passed": true,
+      "value": 0.1
+     },
+     {
+      "key": "opm_chg3",
+      "label": "영업이익률 감소 없음",
+      "passed": true,
+      "value": 0.0
+     },
+     {
+      "key": "roic5min",
+      "label": "5년 최저 ROIC 10% 이상",
+      "passed": false,
+      "value": null
+     }
+    ],
+    "grade": null,
+    "missing": [
+     "roic5min"
+    ],
+    "score": 3,
+    "total": 4,
+    "unrated": true,
+    "warning": null
+   },
+   "NNN": {
+    "add_wait": "대기: 추가매수 간격(14일)",
+    "basis_date": "2026-10-01",
+    "checks": [
+     {
+      "key": "de",
+      "label": "부채비율 1배 이하",
+      "passed": true,
+      "value": 0.5
+     },
+     {
+      "key": "revcagr3",
+      "label": "3년 매출 연평균 5% 이상",
+      "passed": true,
+      "value": 0.1
+     },
+     {
+      "key": "opm_chg3",
+      "label": "영업이익률 감소 없음",
+      "passed": true,
+      "value": 0.0
+     },
+     {
+      "key": "roic5min",
+      "label": "5년 최저 ROIC 10% 이상",
+      "passed": true,
+      "value": 0.15
+     }
+    ],
+    "grade": "A+",
+    "missing": [],
+    "score": 4,
+    "total": 4,
+    "unrated": false,
+    "warning": null
+   },
+   "SGOV": {
+    "grade": null,
+    "label": "현금 대기용"
+   },
+   "VOO": {
+    "grade": null,
+    "label": "보유평가 미정"
+   },
+   "ZZZ": {
+    "basis_date": "2026-10-01",
+    "checks": [
+     {
+      "key": "de",
+      "label": "부채비율 1배 이하",
+      "passed": true,
+      "value": 0.5
+     },
+     {
+      "key": "revcagr3",
+      "label": "3년 매출 연평균 5% 이상",
+      "passed": true,
+      "value": 0.1
+     },
+     {
+      "key": "opm_chg3",
+      "label": "영업이익률 감소 없음",
+      "passed": true,
+      "value": 0.0
+     },
+     {
+      "key": "roic5min",
+      "label": "5년 최저 ROIC 10% 이상",
+      "passed": true,
+      "value": 0.15
+     }
+    ],
+    "grade": "A+",
+    "missing": [],
+    "score": 4,
+    "total": 4,
+    "unrated": false,
+    "warning": null
+   }
+  },
+  "hold_legend": "보유등급: 사업 품질 4개(부채비율 1배 이하, 3년 매출 연평균 5% 이상, 영업이익률 감소 없음, 5년 최저 ROIC 10% 이상) 중 충족 개수로 4개 A+, 3개 A0, 2개 B+, 1개 B0, 0개 C+. 기존 매도 조건이 하나라도 걸리면 C0와 경고가 우선한다. 필수 자료가 비면 미평가이며, 매도 조건이 확인되면 자료 누락과 관계없이 경고한다. 가격은 보지 않는다. 표시용이며 매매 판단은 바꾸지 않는다. 사업 건전성 체크일 뿐 수익률이나 보유 안전을 보증하지 않는다.",
+  "hold_scheme": "hold-quality4-v1",
+  "hold_sells_on_warning": false,
+  "positions": [
+   "DDD",
+   "FFF",
+   "GLD",
+   "MDE",
+   "MMM",
+   "NNN",
+   "SGOV",
+   "VOO",
+   "ZZZ"
+  ],
+  "recent_trades": [
+   {
+    "date": "2026-11-25",
+    "pnl_pct": 0.05,
+    "pnl_usd": 0.5,
+    "price": 10.0,
+    "qty": 1.0,
+    "reason": "엔진 선정에서 60거래일 연속 탈락해서 매도",
+    "side": "SELL",
+    "strategy": "",
+    "ticker": "OLD"
+   }
+  ],
+  "sell_legend": "매도 상태 배지(사업 보유등급과 별개): D 관찰은 매도 조건에 가까워진 상태, F 매도 대기는 현재 장부와 최신 자료로 평가했을 때 해당 계좌의 실제 매도 조건이 충족된 상태(장 밖에도 같은 규칙으로 계산하고 실제 처리는 다음 매매일). 기본, 타이밍은 선정 제외 45~59/60거래일이 D, 60일이나 ROIC 신뢰 불가 강제 정리가 F. 버핏은 사업 악화 기준이나 교체 규칙(swap_pair)이 충족되면 F, 사업 악화 기준에 미리 정한 폭(ROIC 2%p, 5년 최저 ROIC 2%p, 부채비율 0.5배, 매출 3%p, 이익률 2%p) 안으로 다가오면 D. 표시용이며 D는 조기 매도를 실행하지 않는다. 매도가 끝나면 거래 목록에서 매도 완료로 본다.",
+  "sell_states": {
+   "DDD": {
+    "drop_limit": 60,
+    "dropped": 48,
+    "label": "D 관찰",
+    "reasons": [
+     "선정 제외 48/60거래일"
+    ],
+    "state": "D",
+    "watch_from": 45
+   },
+   "FFF": {
+    "drop_limit": 60,
+    "dropped": 60,
+    "label": "F 매도 대기",
+    "reasons": [
+     "선정 제외 60/60거래일"
+    ],
+    "state": "F",
+    "watch_from": 45
+   },
+   "MDE": {
+    "drop_limit": 60,
+    "dropped": 0,
+    "label": "F 매도 대기",
+    "reasons": [
+     "ROIC 신뢰 불가라 다음 매매일에 정리"
+    ],
+    "state": "F",
+    "watch_from": 45
+   },
+   "MMM": {
+    "drop_limit": 60,
+    "dropped": 0,
+    "label": null,
+    "reasons": [],
+    "state": null,
+    "watch_from": 45
+   },
+   "NNN": {
+    "drop_limit": 60,
+    "dropped": 3,
+    "label": null,
+    "reasons": [],
+    "state": null,
+    "watch_from": 45
+   },
+   "ZZZ": {
+    "drop_limit": 60,
+    "dropped": 0,
+    "label": "F 매도 대기",
+    "reasons": [
+     "ROIC 신뢰 불가라 다음 매매일에 정리"
+    ],
+    "state": "F",
+    "watch_from": 45
+   }
+  }
+ },
+ "buffett": {
+  "account": "buffett",
+  "date": "2026-11-25",
+  "grade_scheme": "checklist5-v2",
+  "grades": {
+   "BDD": "A0",
+   "BFF": "A0",
+   "BMM": "A0",
+   "BOK": "A+"
+  },
+  "hold_grades": {
+   "BCC": {
+    "basis_date": "2026-10-01",
+    "checks": [
+     {
+      "key": "de",
+      "label": "부채비율 1배 이하",
+      "passed": false,
+      "value": null
+     },
+     {
+      "key": "revcagr3",
+      "label": "3년 매출 연평균 5% 이상",
+      "passed": false,
+      "value": null
+     },
+     {
+      "key": "opm_chg3",
+      "label": "영업이익률 감소 없음",
+      "passed": false,
+      "value": null
+     },
+     {
+      "key": "roic5min",
+      "label": "5년 최저 ROIC 10% 이상",
+      "passed": false,
+      "value": null
+     }
+    ],
+    "grade": "C0",
+    "missing": [
+     "de",
+     "revcagr3",
+     "opm_chg3",
+     "roic5min"
+    ],
+    "score": 0,
+    "total": 4,
+    "unrated": false,
+    "warning": "사업 악화: ROIC 3%"
+   },
+   "BDD": {
+    "basis_date": "2026-10-01",
+    "checks": [
+     {
+      "key": "de",
+      "label": "부채비율 1배 이하",
+      "passed": false,
+      "value": 1.8
+     },
+     {
+      "key": "revcagr3",
+      "label": "3년 매출 연평균 5% 이상",
+      "passed": true,
+      "value": 0.1
+     },
+     {
+      "key": "opm_chg3",
+      "label": "영업이익률 감소 없음",
+      "passed": true,
+      "value": 0.0
+     },
+     {
+      "key": "roic5min",
+      "label": "5년 최저 ROIC 10% 이상",
+      "passed": true,
+      "value": 0.15
+     }
+    ],
+    "grade": "A0",
+    "missing": [],
+    "score": 3,
+    "total": 4,
+    "unrated": false,
+    "warning": null
+   },
+   "BFF": {
+    "basis_date": "2026-10-01",
+    "checks": [
+     {
+      "key": "de",
+      "label": "부채비율 1배 이하",
+      "passed": false,
+      "value": 2.5
+     },
+     {
+      "key": "revcagr3",
+      "label": "3년 매출 연평균 5% 이상",
+      "passed": true,
+      "value": 0.1
+     },
+     {
+      "key": "opm_chg3",
+      "label": "영업이익률 감소 없음",
+      "passed": true,
+      "value": 0.0
+     },
+     {
+      "key": "roic5min",
+      "label": "5년 최저 ROIC 10% 이상",
+      "passed": true,
+      "value": 0.15
+     }
+    ],
+    "grade": "C0",
+    "missing": [],
+    "score": 3,
+    "total": 4,
+    "unrated": false,
+    "warning": "사업 악화: 부채비율 2.5배"
+   },
+   "BMM": {
+    "basis_date": "2026-10-01",
+    "checks": [
+     {
+      "key": "de",
+      "label": "부채비율 1배 이하",
+      "passed": true,
+      "value": 0.5
+     },
+     {
+      "key": "revcagr3",
+      "label": "3년 매출 연평균 5% 이상",
+      "passed": true,
+      "value": 0.1
+     },
+     {
+      "key": "opm_chg3",
+      "label": "영업이익률 감소 없음",
+      "passed": true,
+      "value": 0.0
+     },
+     {
+      "key": "roic5min",
+      "label": "5년 최저 ROIC 10% 이상",
+      "passed": false,
+      "value": null
+     }
+    ],
+    "grade": null,
+    "missing": [
+     "roic5min"
+    ],
+    "score": 3,
+    "total": 4,
+    "unrated": true,
+    "warning": null
+   },
+   "BOK": {
+    "basis_date": "2026-10-01",
+    "checks": [
+     {
+      "key": "de",
+      "label": "부채비율 1배 이하",
+      "passed": true,
+      "value": 0.5
+     },
+     {
+      "key": "revcagr3",
+      "label": "3년 매출 연평균 5% 이상",
+      "passed": true,
+      "value": 0.1
+     },
+     {
+      "key": "opm_chg3",
+      "label": "영업이익률 감소 없음",
+      "passed": true,
+      "value": 0.0
+     },
+     {
+      "key": "roic5min",
+      "label": "5년 최저 ROIC 10% 이상",
+      "passed": true,
+      "value": 0.15
+     }
+    ],
+    "grade": "A+",
+    "missing": [],
+    "score": 4,
+    "total": 4,
+    "unrated": false,
+    "warning": null
+   },
+   "VOO": {
+    "grade": null,
+    "label": "보유평가 미정"
+   }
+  },
+  "hold_legend": "보유등급: 사업 품질 4개(부채비율 1배 이하, 3년 매출 연평균 5% 이상, 영업이익률 감소 없음, 5년 최저 ROIC 10% 이상) 중 충족 개수로 4개 A+, 3개 A0, 2개 B+, 1개 B0, 0개 C+. 기존 매도 조건이 하나라도 걸리면 C0와 경고가 우선한다. 필수 자료가 비면 미평가이며, 매도 조건이 확인되면 자료 누락과 관계없이 경고한다. 가격은 보지 않는다. 표시용이며 매매 판단은 바꾸지 않는다. 사업 건전성 체크일 뿐 수익률이나 보유 안전을 보증하지 않는다.",
+  "hold_scheme": "hold-quality4-v1",
+  "hold_sells_on_warning": true,
+  "positions": [
+   "BCC",
+   "BDD",
+   "BFF",
+   "BMM",
+   "BOK",
+   "VOO"
+  ],
+  "recent_trades": [
+   {
+    "date": "2026-11-25",
+    "pnl_pct": 0.05,
+    "pnl_usd": 0.5,
+    "price": 10.0,
+    "qty": 1.0,
+    "reason": "사업 악화: ROIC 3%",
+    "side": "SELL",
+    "strategy": "",
+    "ticker": "OLD2"
+   }
+  ],
+  "sell_legend": "매도 상태 배지(사업 보유등급과 별개): D 관찰은 매도 조건에 가까워진 상태, F 매도 대기는 현재 장부와 최신 자료로 평가했을 때 해당 계좌의 실제 매도 조건이 충족된 상태(장 밖에도 같은 규칙으로 계산하고 실제 처리는 다음 매매일). 기본, 타이밍은 선정 제외 45~59/60거래일이 D, 60일이나 ROIC 신뢰 불가 강제 정리가 F. 버핏은 사업 악화 기준이나 교체 규칙(swap_pair)이 충족되면 F, 사업 악화 기준에 미리 정한 폭(ROIC 2%p, 5년 최저 ROIC 2%p, 부채비율 0.5배, 매출 3%p, 이익률 2%p) 안으로 다가오면 D. 표시용이며 D는 조기 매도를 실행하지 않는다. 매도가 끝나면 거래 목록에서 매도 완료로 본다.",
+  "sell_states": {
+   "BCC": {
+    "drop_limit": null,
+    "dropped": null,
+    "label": "F 매도 대기",
+    "reasons": [
+     "ROIC 신뢰 불가라 다음 매매일에 정리"
+    ],
+    "state": "F",
+    "watch_from": null
+   },
+   "BDD": {
+    "drop_limit": null,
+    "dropped": null,
+    "label": "D 관찰",
+    "reasons": [
+     "부채비율 1.8배 (기준 2.0배)"
+    ],
+    "state": "D",
+    "watch_from": null
+   },
+   "BFF": {
+    "drop_limit": null,
+    "dropped": null,
+    "label": "F 매도 대기",
+    "reasons": [
+     "사업 악화: 부채비율 2.5배"
+    ],
+    "state": "F",
+    "watch_from": null
+   },
+   "BMM": {
+    "drop_limit": null,
+    "dropped": null,
+    "label": null,
+    "reasons": [],
+    "state": null,
+    "watch_from": null
+   },
+   "BOK": {
+    "drop_limit": null,
+    "dropped": null,
+    "label": null,
+    "reasons": [],
+    "state": null,
+    "watch_from": null
+   }
+  }
+ },
+ "buffett_swap_offhours": {
+  "recent_trades": [],
+  "sell_legend": "매도 상태 배지(사업 보유등급과 별개): D 관찰은 매도 조건에 가까워진 상태, F 매도 대기는 현재 장부와 최신 자료로 평가했을 때 해당 계좌의 실제 매도 조건이 충족된 상태(장 밖에도 같은 규칙으로 계산하고 실제 처리는 다음 매매일). 기본, 타이밍은 선정 제외 45~59/60거래일이 D, 60일이나 ROIC 신뢰 불가 강제 정리가 F. 버핏은 사업 악화 기준이나 교체 규칙(swap_pair)이 충족되면 F, 사업 악화 기준에 미리 정한 폭(ROIC 2%p, 5년 최저 ROIC 2%p, 부채비율 0.5배, 매출 3%p, 이익률 2%p) 안으로 다가오면 D. 표시용이며 D는 조기 매도를 실행하지 않는다. 매도가 끝나면 거래 목록에서 매도 완료로 본다.",
+  "sell_states": {
+   "H0": {
+    "drop_limit": null,
+    "dropped": null,
+    "label": "F 매도 대기",
+    "reasons": [
+     "더 좋은 기회로 교체 대상: H0 FCF 수익률 3.0%로 비싸졌고 NEW는 12.0%(만점 후보)"
+    ],
+    "state": "F",
+    "watch_from": null
+   },
+   "H1": {
+    "drop_limit": null,
+    "dropped": null,
+    "label": null,
+    "reasons": [],
+    "state": null,
+    "watch_from": null
+   },
+   "H2": {
+    "drop_limit": null,
+    "dropped": null,
+    "label": null,
+    "reasons": [],
+    "state": null,
+    "watch_from": null
+   },
+   "H3": {
+    "drop_limit": null,
+    "dropped": null,
+    "label": null,
+    "reasons": [],
+    "state": null,
+    "watch_from": null
+   },
+   "H4": {
+    "drop_limit": null,
+    "dropped": null,
+    "label": null,
+    "reasons": [],
+    "state": null,
+    "watch_from": null
+   },
+   "H5": {
+    "drop_limit": null,
+    "dropped": null,
+    "label": null,
+    "reasons": [],
+    "state": null,
+    "watch_from": null
+   },
+   "H6": {
+    "drop_limit": null,
+    "dropped": null,
+    "label": null,
+    "reasons": [],
+    "state": null,
+    "watch_from": null
+   },
+   "H7": {
+    "drop_limit": null,
+    "dropped": null,
+    "label": null,
+    "reasons": [],
+    "state": null,
+    "watch_from": null
+   }
+  }
+ }
+}

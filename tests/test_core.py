@@ -2376,3 +2376,128 @@ def test_yearly_returns_by_calendar_year():
     assert abs(r["2021"] - 0.20) < 1e-9          # 전년 마지막 값 기준
     assert abs(r["2022"] - (99.0 / 132.0 - 1)) < 1e-9   # 덜 찬 해도 마지막 날까지
     assert enginebt.yearly_returns(["2020-01-02"], [100.0]) == {"2020": 0.0}
+
+
+def _hold_d(**kw):
+    d = {"roic": 0.20, "roic5min": 0.15, "de": 0.5, "revcagr3": 0.10, "opm_chg3": 0.01, "fcf5pos": True, "fcfy": 0.03}
+    d.update(kw)
+    return d
+
+
+def test_hold_grade_counts_four_quality_checks_without_price():
+    from moatradar import paper as P
+    h = P.hold_grade_detail(_hold_d(fcfy=-0.5), "2026-10-01")   # 가격(FCF 수익률)은 안 본다
+    assert h["grade"] == "A+" and h["score"] == 4 and h["total"] == 4 and h["warning"] is None and h["basis_date"] == "2026-10-01"
+    assert [c["key"] for c in h["checks"]] == ["de", "revcagr3", "opm_chg3", "roic5min"]
+    assert P.hold_grade_detail(_hold_d(de=1.5))["grade"] == "A0"
+    assert P.hold_grade_detail(_hold_d(de=1.5, revcagr3=0.01))["grade"] == "B+"
+    assert P.hold_grade_detail(_hold_d(de=1.5, revcagr3=0.01, opm_chg3=-0.01))["grade"] == "B0"
+    assert P.hold_grade_detail(_hold_d(de=1.5, revcagr3=0.01, opm_chg3=-0.01, roic5min=0.08))["grade"] == "C+"
+
+
+def test_hold_grade_sell_condition_overrides_count_and_missing_data_is_unrated():
+    from moatradar import paper as P
+    w = P.hold_grade_detail(_hold_d(roic=0.03))   # ROIC 6% 미만 = 기존 매도 조건
+    assert w["grade"] == "C0" and "ROIC" in w["warning"] and w["score"] == 4   # 개수는 4개여도 경고가 우선
+    w2 = P.hold_grade_detail({"roic": 0.03, "de": None})   # 자료가 비어도 확인된 매도 조건은 경고한다
+    assert w2["grade"] == "C0" and w2["warning"] and w2["missing"]
+    u = P.hold_grade_detail(_hold_d(de=None))
+    assert u["grade"] is None and u["unrated"] and u["warning"] is None and "de" in u["missing"]
+    assert P.hold_grade_detail({}) is None and P.hold_grade_detail(None) is None
+    f = P.hold_grade_detail(_hold_d(fin="float"))
+    assert any("플로트" in c["label"] for c in f["checks"])
+
+
+def test_mark_account_adds_hold_grades_and_labels_for_etf_gold_cash():
+    from moatradar import paper as P
+    prices = {"AAA": 10.0, "VOO": 100.0, "GLD": 200.0, "SGOV": 100.0}
+    led = P.new_ledger("2026-11-01", prices, None)
+    for t, q, kind in (("AAA", 1.0, None), ("VOO", 1.0, "etf"), ("GLD", 1.0, "etf"), ("SGOV", 1.0, "etf")):
+        led["positions"][t] = {"qty": q, "avg_cost": prices[t], "kind": kind, "first": "2026-11-02", "last": "2026-11-02"}
+    from datetime import datetime, timezone
+    now = datetime(2026, 11, 25, 12, 0, tzinfo=timezone.utc)
+    holds = {"AAA": P.hold_grade_detail(_hold_d(), "2026-10-01")}
+    led["waiting"] = {"AAA": "대기: 추가매수 간격"}
+    s = P.mark_account(led, prices, "2026-11-25", now, 1300.0, None, "t", None, None, None, holds)
+    hg = s["hold_grades"]
+    assert hg["AAA"]["grade"] == "A+" and hg["AAA"]["add_wait"] == "대기: 추가매수 간격"
+    assert hg["VOO"]["label"] == "보유평가 미정" and hg["GLD"]["label"] == "보유평가 미정" and hg["SGOV"]["label"] == "현금 대기용"
+    assert s["hold_scheme"] == P.HOLD_SCHEME and "표시용" in s["hold_legend"]
+    s2 = P.mark_account(led, prices, "2026-11-25", now, 1300.0, None, "t", None, None, None, None)
+    assert "hold_grades" not in s2   # 보유등급 자료가 없으면 필드를 안 만든다
+
+
+def test_paper_morning_text_shows_hold_and_buy_grade_and_warning():
+    from moatradar import paper
+    s, q = _report_inputs()
+    s["positions"] = [{"ticker": "CTAS", "value": 124.0, "value_krw": 167000.0, "pnl_pct": 0.004, "pnl_pct_krw": 0.004, "fill_pct": 0.33}]
+    s["grades"] = {"CTAS": "B0"}
+    s["hold_grades"] = {"CTAS": {"grade": "A+", "warning": None}}
+    t = paper.morning_text("버핏", "d", s, [], [])
+    assert "보유 A+ · 매수 B0" in t and "경고" not in t
+    s["hold_grades"] = {"CTAS": {"grade": "C0", "warning": "사업 악화: ROIC 3%"}}
+    s["hold_sells_on_warning"] = True   # 버핏 계좌: 실제로 이 사유로 판다
+    t = paper.morning_text("버핏", "d", s, [], [])
+    assert "보유 C0 · 매수 B0" in t and "경고: 매도 조건 사업 악화: ROIC 3%" in t
+    s["hold_sells_on_warning"] = False   # 기본, 타이밍 계좌는 이 사유로 안 판다: 경고라고 쓰면 거짓이 된다
+    t = paper.morning_text("기본", "d", s, [], [])
+    assert "참고: 사업 악화: ROIC 3% (이 계좌는 이 기준으로는 안 팔고, 선정에서 60일 연속 빠지면 판다)" in t and "경고: 매도 조건" not in t
+    s["hold_grades"] = {"CTAS": {"grade": None, "unrated": True}}
+    assert "보유 미평가 · 매수 B0" in paper.morning_text("버핏", "d", s, [], [])
+
+
+def test_sell_state_base_timing_uses_drop_counter_and_forced_rules(monkeypatch):
+    from moatradar import paper as P
+    monkeypatch.setattr(P, "DROP_SELL", 60)   # 다른 테스트가 바꿔 둔 값에 기대지 않는다
+    monkeypatch.setattr(P, "SELL_WATCH_FROM", 45)
+    good = {"roic": 0.2, "de": 0.5}
+    led = {"dropped": {"AAA": 48}, "force_sell": {}}
+    r = P.sell_state("base", led, "AAA", good)
+    assert r["state"] == "D" and r["label"] == "D 관찰" and r["reasons"] == ["선정 제외 48/60거래일"] and r["watch_from"] == 45
+    assert P.sell_state("base", {"dropped": {"AAA": 44}}, "AAA", good)["state"] is None    # 45일 전은 배지 없음
+    assert P.sell_state("timing", {"dropped": {"AAA": 59}}, "AAA", good)["state"] == "D"
+    r = P.sell_state("base", {"dropped": {"AAA": 60}}, "AAA", good)
+    assert r["state"] == "F" and r["label"] == "F 매도 대기"
+    r = P.sell_state("base", {"dropped": {"AAA": 3}}, "AAA", {"roic": 5.0, "de": 0.5})   # ROIC 신뢰 불가는 D 없이 바로 F
+    assert r["state"] == "F" and "신뢰 불가" in r["reasons"][0]
+    r = P.sell_state("timing", {"dropped": {}, "force_sell": {"AAA": "강제 정리"}}, "AAA", good)
+    assert r["state"] == "F" and r["reasons"] == ["강제 정리"]
+    assert P.sell_state("base", {"dropped": {"AAA": 50}}, "AAA", {"roic": 0.03, "de": 5.0})["state"] == "D"   # 사업 악화 기준은 기본, 타이밍의 매도 조건이 아니다
+
+
+def test_sell_state_buffett_d_margin_and_f_follow_broken_rules():
+    from moatradar import paper as P
+    ok = {"roic": 0.20, "roic5min": 0.15, "de": 0.5, "revcagr3": 0.10, "opm_chg3": 0.0, "fcf5pos": True}
+    led = {"dropped": {"AAA": 99}, "force_sell": {}}   # 버핏은 선정 탈락 일수를 매도에 안 쓴다
+    assert P.sell_state("buffett", led, "AAA", ok)["state"] is None
+    d = P.sell_state("buffett", led, "AAA", dict(ok, de=1.8))   # 기준 2.0배, 폭 0.5 안쪽
+    assert d["state"] == "D" and "부채비율 1.8배" in d["reasons"][0] and d["dropped"] is None
+    assert P.sell_state("buffett", led, "AAA", dict(ok, roic=0.07))["state"] == "D"
+    assert P.sell_state("buffett", led, "AAA", dict(ok, roic=0.09))["state"] is None    # 폭 밖
+    f = P.sell_state("buffett", led, "AAA", dict(ok, de=2.5))
+    assert f["state"] == "F" and "사업 악화" in f["reasons"][0]
+    f = P.sell_state("buffett", {"dropped": {}, "force_sell": {"AAA": "더 좋은 기회로 교체: X"}}, "AAA", ok)
+    assert f["state"] == "F" and "교체" in f["reasons"][0]
+
+
+def test_mark_account_and_report_show_sell_state_badges(monkeypatch):
+    from moatradar import paper
+    monkeypatch.setattr(paper, "DROP_SELL", 60)
+    monkeypatch.setattr(paper, "SELL_WATCH_FROM", 45)
+    from datetime import datetime, timezone
+    P = paper
+    prices = {"AAA": 10.0, "VOO": 100.0}
+    led = P.new_ledger("2026-11-01", prices, None)
+    led["positions"]["AAA"] = {"qty": 1.0, "avg_cost": 10.0, "kind": None, "first": "2026-11-02", "last": "2026-11-02", "opened": "2026-11-02"}
+    led["dropped"]["AAA"] = 48
+    now = datetime(2026, 11, 25, 12, 0, tzinfo=timezone.utc)
+    dets = {"AAA": {"roic": 0.2, "de": 0.5}}
+    holds = {"AAA": P.hold_grade_detail(_hold_d(revcagr3=0.01), "2026-10-01")}
+    s = P.mark_account(led, prices, "2026-11-25", now, 1300.0, None, "t", dets, None, {}, holds, False, "base")
+    assert s["sell_states"]["AAA"]["state"] == "D" and "sell_legend" in s and "VOO" not in s["sell_states"]
+    s["grades"] = {"AAA": "A0"}
+    s2, _ = _report_inputs()
+    s2["positions"] = s["positions"] if s["positions"] else [{"ticker": "AAA", "value": 10.0, "pnl_pct": 0.0}]
+    s2.update({"grades": {"AAA": "A0"}, "hold_grades": s["hold_grades"], "sell_states": s["sell_states"], "hold_sells_on_warning": False})
+    t = P.morning_text("기본", "d", s2, [], [])
+    assert "보유 A0 · 매수 A0 · D 관찰" in t and "관찰: 선정 제외 48/60거래일" in t
