@@ -1,0 +1,44 @@
+name: moatradar-ai-exec
+
+# AI 계좌(GPT, Claude, 공동) 결정 체결과 장부, 요약 갱신. 기존 3계좌 엔진(paper.yml)과 실행 그룹, 데이터 경로가 분리되어 있다.
+on:
+  schedule:
+    - cron: "10 7 * * 1-5"    # 16:10 KST, 한국 장 마감 후 (한국 종목 체결과 평가)
+    - cron: "40 22 * * 1-5"   # 월~금 22:40 UTC = 화~토 07:40 KST, 미국 장 마감 후 (미국 종목 체결과 평가). 결정 생성은 이 워크플로가 아니라 별도 자동화로 분리
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: moatradar-ai-exec
+  cancel-in-progress: false
+
+jobs:
+  aiexec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test deps
+        run: pip install -r requirements-dev.txt
+      - name: Offline tests
+        run: python -m pytest -q
+      - name: AI execute (가상 거래만, data/ai 아래만 씀)
+        run: python -m moatradar aiexec
+      - name: Commit AI ledgers
+        run: |
+          git config user.name "moatradar-bot"
+          git config user.email "moatradar-bot@users.noreply.github.com"
+          git add data/ai
+          if git diff --cached --quiet; then echo "변경 없음"; else git commit -m "data: ai accounts"; bash .github/scripts/push-data.sh; fi
+      - name: Notify failure
+        if: failure()
+        env:
+          MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
+          MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python -m moatradar notify-failure --detail "AI 계좌 체결 단계에서 중단됨."
