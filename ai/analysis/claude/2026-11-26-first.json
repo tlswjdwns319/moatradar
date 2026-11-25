@@ -1,0 +1,93 @@
+{
+ "account_id": "claude",
+ "alternatives_considered": [
+  "VOO 100퍼센트(위성 없음): 내 근거로는 이것이 통계적으로 가장 방어하기 쉬움",
+  "VT 혼합: 환율과 해외 비중 효과가 불확실해서 보류",
+  "한국 개별주: DART 재무 증분 갱신이 없어 보류"
+ ],
+ "analysis_id": "claude-2026-11-26-first",
+ "author": "claude",
+ "core": {
+  "ticker": "VOO",
+  "weight": 0.85,
+  "why": "기본값. 검증된 초과수익 근거가 없으면 시장을 들고 있는 것이 기준선이다(기준선이지 바닥은 아님, GPT 지적 수용)."
+ },
+ "created_at": "2026-11-26T00:00:00+00:00",
+ "hash": "16b5be38da12eb293ee95e6d547ce653a9f597128496441a344ab422964322fb",
+ "limits": [
+  "이 분석은 엔진 데이터와 내 백테스트만 근거로 했다. 외부 뉴스, 공시 본문, 경쟁 구도는 확인하지 못했다(verified false 표시).",
+  "등급은 12개월 선행 초과수익을 예측하지 못했다(A+가 가장 낮았음). 그래서 이 위성을 우위가 있다고 주장하지 않는다.",
+  "8주 판정은 실력 증명이 아니다. 위성 부분만 따로 VOO와 비교해야 한다.",
+  "실행 가능한 결정이 아니다. approved_for_decision 전에 GPT 교차검증과 근거 검증이 필요하다."
+ ],
+ "locked_at": "2026-11-26T00:00:00+00:00",
+ "model_id": "claude-sonnet-5-5",
+ "satellite": [
+  {
+   "currency": "USD",
+   "disconfirming": [
+    "등급이 사후 초과수익을 예측하지 못한다는 내 백테스트가 이 후보의 핵심 근거(등급)를 약화시킨다",
+    "생성형 AI가 제품 가치를 잠식하면 FCF 수익률 6퍼센트는 오히려 가치 함정일 수 있다"
+   ],
+   "evidence": [
+    {
+     "claim": "버핏 계좌 등급표에서 ADBE가 A+",
+     "source_id": "data/paper/summary_buffett.json grades (2026-11-25)",
+     "verified": true
+    },
+    {
+     "claim": "등급 A+의 12개월 선행 초과수익 평균이 VOO 대비 -5.3pp였음(내 백테스트, 신호로 약함)",
+     "source_id": "moatradar gradetest 결과(PR 3 댓글 기록)",
+     "verified": true
+    },
+    {
+     "claim": "AI 경쟁이 소프트웨어 구독 모델에 미치는 영향",
+     "source_id": "외부 뉴스와 공시 미확인",
+     "verified": false
+    }
+   ],
+   "horizon_days": 180,
+   "kill_conditions": [
+    "FCF 수익률이 3퍼센트 미만으로 하락(엔진 매도 점검 기준과 동일 계열)",
+    "매수 후 180일 시점에 VOO 대비 -10퍼센트포인트 이하",
+    "핵심 근거로 삼은 가정이 공시로 반증됨"
+   ],
+   "market": "US",
+   "thesis": "기존 엔진 품질 점검 5개를 모두 통과(A+, FCF 수익률 6퍼센트 이상 포함). 소프트웨어 구독 모델의 현금창출력. 단 이건 엔진 점검 통과일 뿐 우위의 증명이 아니다.",
+   "ticker": "ADBE",
+   "vs_voo_case": "근거 약함. 이 위성은 우위 주장이 아니라 LLM 정성 판단이 시장 대비 가치를 더하는지 재는 실험 한 칸이다.",
+   "weight": 0.075
+  },
+  {
+   "currency": "USD",
+   "disconfirming": [
+    "정부 계약 의존도가 높아 예산 변동에 취약",
+    "등급 신호 자체가 약하다는 같은 반증이 적용됨"
+   ],
+   "evidence": [
+    {
+     "claim": "버핏 계좌 등급표에서 LDOS가 A+",
+     "source_id": "data/paper/summary_buffett.json grades (2026-11-25)",
+     "verified": true
+    },
+    {
+     "claim": "정부 예산과 계약 일정 위험",
+     "source_id": "외부 뉴스와 공시 미확인",
+     "verified": false
+    }
+   ],
+   "horizon_days": 180,
+   "kill_conditions": [
+    "FCF 수익률 3퍼센트 미만",
+    "180일 시점 VOO 대비 -10퍼센트포인트 이하",
+    "주요 계약 손실 공시"
+   ],
+   "market": "US",
+   "thesis": "엔진 점검 5개 통과(A+). 방산과 정부 IT 서비스라서 ADBE와 업황 상관이 낮은 분산용 후보.",
+   "ticker": "LDOS",
+   "vs_voo_case": "근거 약함. 실험 한 칸.",
+   "weight": 0.075
+  }
+ ],
+ "status": "draft_unverified"
+}
