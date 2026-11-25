@@ -37,3 +37,12 @@ def test_price_report_buckets_by_period_rank():
     out = "\n".join(gradetest.price_report(rows))
     assert "FCF 수익률" in out and "5분위" in out
     assert rows and set(rows[0]["feats"]) >= {"mom", "dd", "ma", "fcfy"}
+
+
+def test_six_report_scores_price_agreement():
+    ok = dict(fcfy=.07, de=.5, revcagr3=.1, opm_chg3=.01, roic5min=.15)
+    periods = [{"date": f"{y}-{m:02d}-01", "health": {"A": ok, "B": dict(ok, fcfy=.02)}} for y in range(2012, 2015) for m in (1, 7)]
+    rows = gradetest.collect_rows(periods, {"VOO": _mk(.0003), "A": _mk(.0006), "B": _mk(.0001)})
+    assert all(r["feats"]["biz"] == 4 for r in rows)
+    out = "\n".join(gradetest.six_report(rows))
+    assert "총점 6/6" in out and "FCF 통과 x 낙폭" in out

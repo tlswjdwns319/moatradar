@@ -148,6 +148,28 @@ def price_report(rows, hzs=(91, 365), nb=5):
     return L
 
 
+def six_report(rows, hzs=(91, 365), dips=(0.10, 0.20)):
+    """6개 체크 시험(사전등록): 사업 4개(부채, 성장, 이익률, 5년 최저 ROIC) + 가격 2개(FCF 수익률 6% 이상, 52주 고점 대비 dip 이상 빠짐).
+    가격 2개는 합의 점수: 둘 다 통과 2점, 하나만 1점, 둘 다 탈락 0점. 총점 0~6별, 가격 2x2별 수익률을 본다."""
+    L = []
+    for dip in dips:
+        for hz in hzs:
+            def pick(f):
+                return [r["rets"][hz] for r in rows if hz in r["rets"] and r["feats"].get("dd") is not None and f(r)]
+            def ps(r):
+                return (r["feats"]["fcfy"] >= 0.06) + (r["feats"]["dd"] <= -dip)
+            L.append(f"== 6개 체크, 52주 고점 대비 {dip * 100:.0f}% 이상 빠짐, 이후 {hz}일 (VOO 대비) ==")
+            for tot in range(6, -1, -1):
+                L.append(f"총점 {tot}/6: " + _f(_stat(pick(lambda r, t=tot: r["feats"]["biz"] + ps(r) == t))))
+            for a in (True, False):
+                for b in (True, False):
+                    L.append(f"FCF {'통과' if a else '탈락'} x 낙폭 {'통과' if b else '탈락'}: " + _f(_stat(pick(lambda r, a=a, b=b: (r["feats"]["fcfy"] >= 0.06) == a and (r["feats"]["dd"] <= -dip) == b))))
+            for ph, nm in (("pre", "2023 전"), ("post", "2023 후")):
+                for tot in (6, 5, 4, 0, 1, 2):
+                    L.append(f"{nm} 총점 {tot}/6: " + _f(_stat(pick(lambda r, t=tot, ph=ph: (r["date"] < SPLIT) == (ph == "pre") and r["feats"]["biz"] + ps(r) == t))))
+    return L
+
+
 def main(data_dir):
     base = Path(data_dir)
     scr = json.loads((base / "out" / "screen_sp500_pit.json").read_text(encoding="utf-8"))
@@ -159,6 +181,6 @@ def main(data_dir):
     series = enginebt.load_series(tick)
     print(f"[gradetest] 가격 받은 티커 {len(series)}/{len(tick)}개, 분기 {len(periods)}개")
     rows = collect_rows(periods, series)
-    for line in price_report(rows) + format_report(rows):
+    for line in six_report(rows) + price_report(rows):
         print(line)
     return 0
