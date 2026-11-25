@@ -4,8 +4,8 @@ import json
 
 REQUIRED = ("analysis_id", "author", "account_id", "model_id", "created_at", "status", "core", "satellite", "alternatives_considered", "limits")
 SAT_REQUIRED = ("ticker", "market", "currency", "weight", "thesis", "evidence", "disconfirming", "kill_conditions", "horizon_days", "vs_voo_case")
-MAX_SAT_EACH = 0.10
-MAX_SAT_TOTAL = 0.30
+# 위성 상한은 계좌별 정책이다. Claude 자체 전략에만 걸고, GPT와 공동 계좌에 공통 강제하려면 별도 합의가 필요하다.
+POLICY = {"claude": {"max_each": 0.10, "max_total": 0.30}}
 STATUSES = ("draft_unverified", "cross_checked", "approved_for_decision")
 
 
@@ -14,10 +14,12 @@ def lock_hash(a):
     return hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
-def validate_analysis(a):
+def validate_analysis(a, policy=None):
     err = []
     if not isinstance(a, dict):
         return ["객체가 아님"]
+    pol = (policy if policy is not None else POLICY).get(a.get("account_id"), {})
+    max_each, max_total = pol.get("max_each", 1.0), pol.get("max_total", 1.0)
     for k in REQUIRED:
         if a.get(k) in (None, ""):
             err.append(f"필수 필드 없음: {k}")
@@ -38,13 +40,13 @@ def validate_analysis(a):
         w = s.get("weight")
         if isinstance(w, (int, float)):
             total += w
-            if not 0 < w <= MAX_SAT_EACH:
-                err.append(f"위성 {i}: 비중은 0 초과 {MAX_SAT_EACH} 이하")
+            if not 0 < w <= max_each:
+                err.append(f"위성 {i}: 비중은 0 초과 {max_each} 이하")
         for e in s.get("evidence") or []:
             if not isinstance(e, dict) or "claim" not in e or "source_id" not in e or not isinstance(e.get("verified"), bool):
                 err.append(f"위성 {i}: 근거는 claim, source_id, verified(bool) 필요")
-    if total > MAX_SAT_TOTAL + 1e-9:
-        err.append(f"위성 합계 {MAX_SAT_TOTAL} 초과")
+    if total > max_total + 1e-9:
+        err.append(f"위성 합계 {max_total} 초과")
     if isinstance(core, dict) and isinstance(core.get("weight"), (int, float)) and core["weight"] + total > 1 + 1e-9:
         err.append("core와 위성 합이 1 초과")
     if a["status"] == "approved_for_decision":

@@ -116,3 +116,35 @@ def test_effective_time_must_not_precede_observation_or_receipt():
     ok = dict(BAR, effective_at="2026-11-26T14:30:00+00:00", received_at="2026-11-26T02:30:00+00:00")
     rec = L.execute(led, dec(), ok, 1400.0, 1e7, NOW)
     assert rec["effective_at"] == ok["effective_at"] and rec["received_at"] == ok["received_at"] and rec["market"] == "US" and rec["recorded_at"]
+
+
+def test_bool_inf_nan_are_rejected_everywhere():
+    for bad in (True, float("inf"), float("nan")):
+        assert D.validate_decision(dec(target_weight=bad), NOW)
+        assert D.validate_decision(dec(order_type="limit", limit_price=bad), NOW)
+        assert D.validate_decision(dec(target_weight=None, target_amount=bad), NOW)
+    led = L.new_ledger("gpt")
+    assert L.execute(led, dec(), {"date": "2026-11-27", "open": float("inf")}, 1400.0, 1e7, NOW) is None
+    assert L.execute(led, dec(), BAR, float("inf"), 1e7, NOW) is None and led["fills"] == []
+
+
+def test_dividend_entitlement_uses_shares_held_before_ex_date_and_covers_sold_and_later_buys():
+    led = L.new_ledger("gpt")
+    L.execute(led, dec(), dict(BAR, date="2026-11-27"), 1400.0, 10_000_000, NOW)
+    sh1 = led["positions"]["NVDA"]["shares"]
+    # 배당락일(12-05) 이후 추가 매수는 그 배당 권리가 없다
+    later = dec(decision_id="gpt-2026-12-06-nvda-02", observed_at="2026-12-06T02:00:00+00:00", expires_at="2026-12-08T02:00:00+00:00")
+    L.execute(led, later, {"date": "2026-12-07", "open": 100.0}, 1400.0, 10_000_000, datetime(2026, 12, 6, 3, 0, tzinfo=timezone.utc))
+    assert led["positions"]["NVDA"]["shares"] > sh1
+    L.apply_corporate_actions(led, "NVDA", {}, {"2026-12-05": 1.0}, {"2026-12-05": 1400.0}, "2026-12-10")
+    assert abs(led["receivables"][0]["amount_krw"] - sh1 * 1.0 * 1400.0) < 1e-6
+    # 배당락 후 전량 매도해도(포지션이 사라져도) 권리 당시 수량으로 계산, 미래 이벤트는 무시
+    led2 = L.new_ledger("gpt")
+    L.execute(led2, dec(), dict(BAR, date="2026-11-27"), 1400.0, 10_000_000, NOW)
+    s = dec(decision_id="gpt-2026-12-06-nvda-03", action="sell", target_weight=None, observed_at="2026-12-06T02:00:00+00:00", expires_at="2026-12-08T02:00:00+00:00")
+    L.execute(led2, s, {"date": "2026-12-07", "open": 110.0}, 1400.0, 10_000_000, datetime(2026, 12, 6, 3, 0, tzinfo=timezone.utc))
+    assert "NVDA" not in led2["positions"]
+    L.apply_corporate_actions(led2, "NVDA", {}, {"2026-12-05": 1.0, "2027-03-01": 1.0}, {"2026-12-05": 1400.0, "2027-03-01": 1400.0}, "2026-12-10")
+    assert len(led2["receivables"]) == 1 and abs(led2["receivables"][0]["amount_krw"] - sh1 * 1400.0) < 1e-6
+    eq, _ = L.equity_krw(led2, {})
+    assert abs(eq - (led2["cash_krw"] + led2["receivables"][0]["amount_krw"])) < 1e-6          # 받을 배당도 평가액에 포함

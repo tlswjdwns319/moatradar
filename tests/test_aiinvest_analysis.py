@@ -43,3 +43,13 @@ def test_committed_analysis_files_are_valid_and_locked():
         a = json.load(open(f, encoding="utf-8"))
         assert A.validate_analysis(a) == [] and a["hash"] == A.lock_hash(a), f
         assert a["status"] != "approved_for_decision" or all(e["verified"] for s in a["satellite"] for e in s["evidence"])
+
+
+def test_satellite_caps_are_account_policy_not_global():
+    a = base(account_id="gpt", author="gpt", core={"ticker": "VOO", "weight": 0.7})
+    a["satellite"][0]["weight"] = 0.2
+    assert A.validate_analysis(a) == []                          # GPT 계좌에는 Claude 정책 상한을 강제하지 않는다
+    assert A.validate_analysis(a, {"gpt": {"max_each": 0.1, "max_total": 0.3}})
+    c = base(core={"ticker": "VOO", "weight": 0.7})
+    c["satellite"][0]["weight"] = 0.2
+    assert A.validate_analysis(c)                                # Claude 계좌에는 적용

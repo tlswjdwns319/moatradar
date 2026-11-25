@@ -142,3 +142,25 @@ def test_total_return_benchmark_includes_dividend_effect_and_ledger_cannot_be_re
         assert False
     except ValueError:
         pass
+
+
+def test_zero_volume_day_is_skipped_to_next_normal_day_and_benchmark_never_uses_nearest_fx():
+    days = {"2026-11-26": (500.0, 505.0, 0, 505.0), "2026-11-27": (510.0, 515.0, 100, 515.0)}
+    b = E.first_bar_after(days, datetime(2026, 11, 26, 2, 0, tzinfo=timezone.utc), "US")
+    assert b["date"] == "2026-11-27"                                 # 거래량 0 봉에 갇히지 않고 다음 정상 거래일로 진행
+
+    def nofx(sym):
+        return {"2026-11-27": (1400, 1410)} if sym == "KRW=X" else {"2026-11-26": (500.0, 505.0, 10, 505.0), "2026-11-30": (520.0, 530.0, 10, 530.0)}
+    bm = E.benchmarks("2026-11-26", nofx)
+    assert bm["VOO"] is None and bm["VT"] is None                  # 체결 전 환율이 없으면 가까운(미래) 환율로 대체하지 않는다
+
+
+def test_summary_exposes_recent_trades_with_four_times_history_and_per_account_benchmark(tmp_path):
+    root = str(tmp_path)
+    put(root, dec())
+    summ, _ = E.run(root, ["claude"], NOW, fetch=fake, fetch_events=noev, received_at=asobs)
+    a = summ["accounts"]["claude"]
+    t = a["recent_trades"][0]
+    assert all(t[k] for k in ("observed_at", "received_at", "effective_at", "recorded_at", "fill_id")) and t["market"] == "US" and t["currency"] == "USD"
+    assert a["benchmarks"]["since"] == "2026-11-26" and summ["history"][-1]["date"] == "2026-11-30"
+    assert os.path.exists(os.path.join(root, "history.json"))

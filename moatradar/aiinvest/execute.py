@@ -9,9 +9,9 @@ from . import decision as D, ledger as L, store
 UA = {"User-Agent": "Mozilla/5.0 moatradar-ai-exec"}
 
 
-def yahoo_daily(symbol, opener=urllib.request.urlopen):
+def yahoo_daily(symbol, opener=urllib.request.urlopen, rng="3mo"):
     """최근 3개월 일봉 {날짜: (open, close, volume, adjclose)}. 실패하면 예외."""
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=3mo&interval=1d"
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range={rng}&interval=1d"
     with opener(urllib.request.Request(url, headers=UA), timeout=25) as r:
         j = json.loads(r.read().decode("utf-8"))
     res = j["chart"]["result"][0]
@@ -51,6 +51,8 @@ def first_bar_after(days, floor, market="US"):
     for day in sorted(days):
         if open_utc(market, day) >= floor:
             t = days[day]
+            if len(t) > 2 and t[2] == 0:
+                continue                                  # 거래량 0 봉(거래정지 의심)은 건너뛰고 다음 정상 거래일로 간다
             return {"date": day, "open": t[0], "volume": t[2] if len(t) > 2 else None, "effective_at": open_utc(market, day).isoformat()}
     return None
 
@@ -77,8 +79,9 @@ def benchmarks(since, fetch):
             days = [x for x in sorted(d) if x >= since]
             if not days or not fx:
                 raise ValueError("no data")
-            fx0 = fx[min(fx, key=lambda k: abs((datetime.fromisoformat(k) - datetime.fromisoformat(days[0])).days))]
-            fx0 = fx_before(fx, days[0]) or fx0[1]
+            fx0 = fx_before(fx, days[0])
+            if not fx0:
+                raise ValueError("체결 전 환율 없음")           # 가까운 날짜 환율로 대체하지 않는다(미래값이 섞일 수 있음)
             p0 = d[days[0]][0] * fx0       # 계좌 체결과 같은 기준: 그날 시가, 체결 전 알 수 있던 환율
             t0, t1 = d[days[0]], d[days[-1]]
             div_factor = 1.0
@@ -150,10 +153,12 @@ def run(root, accounts, now, fetch=yahoo_daily, fetch_events=yahoo_events, recei
                     px *= fx_days[sorted(fx_days)[-1]][1]
                 marks[t] = px
         new, done = L.run_decisions(led, runnable, plan, marks, now)
-        for t in list(new["positions"]):                  # 분할과 배당 반영 후 현금 정산
+        held = sorted({f["ticker"] for f in new["fills"]} | set(new["positions"]))   # 이미 판 종목도 보유 중 받은 배당락이 있을 수 있다
+        for t in held:                                    # 분할과 배당 반영 후 현금 정산
             try:
                 sp, dv = fetch_events(t)
-                if new["positions"][t]["currency"] == "USD" and dv:
+                cur = (new["positions"].get(t) or {}).get("currency") or next((f.get("currency") for f in new["fills"] if f["ticker"] == t), None)
+                if cur == "USD" and dv:
                     if fx_days is None:
                         fx_days = fetch("KRW=X")
                     fxd = {k: v[1] for k, v in fx_days.items()}
@@ -161,7 +166,9 @@ def run(root, accounts, now, fetch=yahoo_daily, fetch_events=yahoo_events, recei
                     fxd = {}
                 L.apply_corporate_actions(new, t, sp, dv, fxd, now.strftime("%Y-%m-%d"))
             except Exception as e:
-                new["rejects"].append({"decision_id": None, "reason": f"분할 배당 조회 실패 {t} {type(e).__name__}"})
+                r = {"decision_id": None, "reason": f"분할 배당 조회 실패 {t} {type(e).__name__}"}
+                if r not in new["rejects"]:
+                    new["rejects"].append(r)
         L.settle_receivables(new, now.strftime("%Y-%m-%d"))
         for t, pos in new["positions"].items():          # 이번 실행에서 새로 산 종목도 최신 종가로 평가
             if t not in marks:
@@ -182,14 +189,20 @@ def run(root, accounts, now, fetch=yahoo_daily, fetch_events=yahoo_events, recei
         ledgers[a] = new
         all_fills += done
     summ = store.summary(ledgers, marks_all)
-    firsts = sorted(f["date"] for led in ledgers.values() for f in led["fills"])
+    firsts = {a: min(f["date"] for f in led["fills"]) for a, led in ledgers.items() if led["fills"]}
     if firsts:
-        summ["benchmarks"] = benchmarks(firsts[0], fetch)
+        age = (now.date() - datetime.fromisoformat(min(firsts.values())).date()).days
+        rng = "3mo" if age <= 80 else ("1y" if age <= 350 else "5y")       # 장기 보유일수록 기준일이 조회 범위 밖으로 사라지지 않게 범위를 늘린다
+        bf = (lambda sym: yahoo_daily(sym, rng=rng)) if fetch is yahoo_daily else fetch
+        summ["benchmarks"] = benchmarks(min(firsts.values()), bf)           # 전체 공통 가장 이른 체결일 기준(참고용)
         for a, v in summ["accounts"].items():
-            v["vs_voo_pp"] = None
-            vb = summ["benchmarks"].get("VOO")
-            if vb and ledgers[a]["fills"]:
-                v["vs_voo_pp"] = round(v["return_pct"] - vb["return_pct"], 2)
+            v["vs_voo_pp"], v["benchmarks"] = None, None
+            if a in firsts:
+                v["benchmarks"] = benchmarks(firsts[a], bf)                   # 계좌별 첫 체결일 기준
+                vb = v["benchmarks"].get("VOO")
+                if vb:
+                    v["vs_voo_pp"] = round(v["return_pct"] - vb["return_pct"], 2)
+    summ["history"] = store.append_history(root, now.strftime("%Y-%m-%d"), summ)
     os.makedirs(root, exist_ok=True)
     with open(os.path.join(root, "summary.json"), "w", encoding="utf-8") as f:
         json.dump(dict(summ, generated_at=now.isoformat()), f, ensure_ascii=False, indent=1, sort_keys=True)
