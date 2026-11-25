@@ -1145,8 +1145,11 @@ def _morning_raw(label, today, s, queue, extras, comment=None):
             hg = (s.get("hold_grades") or {}).get(p["ticker"])
             if hg is not None:
                 hs = hg.get("grade") or "미평가"
-                lines.append(f"보유 {hs}" + (f" \u00b7 매수 {g}" if g else ""))
-                if hg.get("warning"):
+                ss = (s.get("sell_states") or {}).get(p["ticker"]) or {}
+                lines.append(f"보유 {hs}" + (f" \u00b7 매수 {g}" if g else "") + (f" \u00b7 {ss['label']}" if ss.get("label") else ""))
+                if ss.get("state"):
+                    lines.append(("매도 조건 충족: " if ss["state"] == "F" else "관찰: ") + ", ".join(ss.get("reasons") or []))
+                if hg.get("warning") and ss.get("state") != "F":
                     lines.append(f"경고: 매도 조건 {hg['warning']}" if s.get("hold_sells_on_warning")
                                  else f"참고: {hg['warning']} (이 계좌는 이 기준으로는 안 팔고, 선정에서 60일 연속 빠지면 판다)")
             elif g:
@@ -1268,7 +1271,7 @@ def advance_account(ledger, mode, picks, prices, timing, today, now, fx, market_
     return missing
 
 
-def mark_account(ledger, prices, today, now, fx, fx_ref=None, label="", dets=None, seed=None, grades=None, holds=None, sells_on_warning=False):
+def mark_account(ledger, prices, today, now, fx, fx_ref=None, label="", dets=None, seed=None, grades=None, holds=None, sells_on_warning=False, mode=None):
     """Shared live/replay valuation and history, using the same frozen acquisition FX."""
     missing = unpriced(ledger, prices)
     now_iso = now.strftime("%Y-%m-%dT%H:%MZ")
@@ -1308,6 +1311,12 @@ def mark_account(ledger, prices, today, now, fx, fx_ref=None, label="", dets=Non
             if t in waits:
                 hg[t]["add_wait"] = waits[t]
         s["hold_scheme"], s["hold_legend"], s["hold_grades"] = HOLD_SCHEME, HOLD_LEGEND, hg
+        ss = {}
+        for p in s.get("positions", []):
+            t = p["ticker"]
+            if t not in _FUND_SET:
+                ss[t] = sell_state(mode, ledger, t, (dets or {}).get(SAME_CO.get(t, t)) or (dets or {}).get(t))
+        s["sell_states"], s["sell_legend"] = ss, SELL_LEGEND
         s["hold_sells_on_warning"] = bool(sells_on_warning)   # 실제로 이 사유로 파는 계좌는 버핏뿐. 기본, 타이밍은 이 기준으로 안 팔고 선정 탈락(60거래일 연속)으로 판다
     return s
 
@@ -1319,7 +1328,7 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
         return f"모의투자 {label}: 환율을 못 받아 새 장부 생성을 보류했다(다음 실행에서 다시 시도)"
     missing = advance_account(ledger, mode, picks, prices, timing, today, now, fx, market_open_today, etf, notes, divs, dets)
     s = mark_account(ledger, prices, today, now, fx, fx_ref, label, dets,
-                     load_position_history_seed(lp.parent / "position_history_seed.json"), grades, holds, mode == "buffett" and bool(BROKEN_SELL))
+                     load_position_history_seed(lp.parent / "position_history_seed.json"), grades, holds, mode == "buffett" and bool(BROKEN_SELL), mode)
     if missing:
         print(f"[paper] {label}: 시세 없는 보유 종목 {missing}, 평가 불완전이라 매매/기록/알림을 건너뜀")
     else:
@@ -1422,6 +1431,46 @@ def hold_grade_detail(d, basis=None):
     grade = "C0" if warn else (None if missing else HOLD_LEVELS[score])
     return {"grade": grade, "score": score, "total": len(items), "checks": items, "warning": warn,
             "unrated": grade is None, "missing": missing, "basis_date": basis}
+
+
+SELL_WATCH_FROM = 45   # 기본, 타이밍: 선정에서 빠진 지 45~59거래일이면 D 관찰(60일째에 매도 조건 충족). 표시용이며 조기 매도는 없다
+BROKEN_MARGIN = {"roic": 0.02, "roic5min": 0.02, "de": 0.5, "revcagr3": 0.03, "opm_chg3": 0.02}   # 버핏 D 관찰: 사업 악화 기준(BROKEN)에서 이만큼 안쪽까지 다가온 상태. 미리 정한 표시용 폭이며 백테스트 값이 아니다
+SELL_LEGEND = ("매도 상태 배지(사업 보유등급과 별개): D 관찰은 매도 조건에 가까워진 상태, F 매도 대기는 해당 계좌의 실제 매도 조건이 충족된 상태. "
+               "기본, 타이밍은 선정 제외 45~59/60거래일이 D, 60일이나 ROIC 신뢰 불가 강제 정리가 F. "
+               "버핏은 사업 악화 기준에 미리 정한 폭(ROIC 2%p, 5년 최저 ROIC 2%p, 부채비율 0.5배, 매출 3%p, 이익률 2%p) 안으로 다가오면 D, 기준을 넘거나 교체 대상이면 F. "
+               "표시용이며 D는 조기 매도를 실행하지 않는다. 매도가 끝나면 거래 목록에서 매도 완료로 본다.")
+
+
+def sell_state(mode, ledger, t, d):
+    """보유 주식 한 종목의 매도 상태. 반환 {state: None|"D"|"F", label, reasons, dropped, drop_limit, watch_from}.
+    F는 엔진이 실제로 쓰는 조건과 같다: 장부의 강제 정리 표시, ROIC 신뢰 불가(필터 전 매수), 기본/타이밍은 선정 제외 60거래일, 버핏은 사업 악화 기준."""
+    reasons, state = [], None
+    forced = (ledger.get("force_sell") or {}).get(t)
+    dropped = ledger.get("dropped", {}).get(t, 0)
+    if forced:
+        state, reasons = "F", [forced]
+    elif d and not roic_trusted(d):
+        state, reasons = "F", ["ROIC 신뢰 불가라 다음 매매일에 정리"]
+    elif mode == "buffett":
+        r = broken_reason(d) if BROKEN_SELL else None
+        if r:
+            state, reasons = "F", [r]
+        elif d:
+            m, g, near = BROKEN_MARGIN, d.get, []
+            if g("roic") is not None and BROKEN["roic"] <= g("roic") < BROKEN["roic"] + m["roic"]: near.append(f"ROIC {g('roic') * 100:.1f}% (기준 {BROKEN['roic'] * 100:.0f}%)")
+            if g("roic5min") is not None and BROKEN["roic5min"] <= g("roic5min") < BROKEN["roic5min"] + m["roic5min"]: near.append(f"5년 최저 ROIC {g('roic5min') * 100:.1f}% (기준 {BROKEN['roic5min'] * 100:.0f}%)")
+            if g("de") is not None and BROKEN["de"] - m["de"] < g("de") <= BROKEN["de"]: near.append(f"부채비율 {g('de'):.1f}배 (기준 {BROKEN['de']:.1f}배)")
+            if g("revcagr3") is not None and BROKEN["revcagr3"] <= g("revcagr3") < BROKEN["revcagr3"] + m["revcagr3"]: near.append(f"3년 매출 {g('revcagr3') * 100:+.1f}% (기준 {BROKEN['revcagr3'] * 100:+.0f}%)")
+            if g("opm_chg3") is not None and BROKEN["opm_chg3"] <= g("opm_chg3") < BROKEN["opm_chg3"] + m["opm_chg3"]: near.append(f"이익률 {g('opm_chg3') * 100:+.1f}%p (기준 {BROKEN['opm_chg3'] * 100:+.0f}%p)")
+            if near:
+                state, reasons = "D", near
+    else:
+        if dropped >= DROP_SELL:
+            state, reasons = "F", [f"선정 제외 {dropped}/{DROP_SELL}거래일"]
+        elif dropped >= SELL_WATCH_FROM:
+            state, reasons = "D", [f"선정 제외 {dropped}/{DROP_SELL}거래일"]
+    return {"state": state, "label": {"D": "D 관찰", "F": "F 매도 대기"}.get(state), "reasons": reasons,
+            "dropped": dropped if mode != "buffett" else None, "drop_limit": DROP_SELL if mode != "buffett" else None, "watch_from": SELL_WATCH_FROM if mode != "buffett" else None}
 
 
 CONV_CRITERIA = ("5% 이상", "1배 이하", "연 +5% 이상", "줄지 않음", "10% 이상")   # CONV_CHECKS 순서와 같다
