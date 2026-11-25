@@ -34,9 +34,19 @@ jobs:
           MOATRADAR_SITE_URL: ${{ secrets.MOATRADAR_SITE_URL || 'https://moatradar.pages.dev' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m moatradar paper
+      - name: Commit trades first (ledger must not be lost if later steps fail)
+        run: |
+          git config user.name "moatradar-bot"
+          git config user.email "moatradar-bot@users.noreply.github.com"
+          git add data/paper
+          if git diff --cached --quiet; then echo "변경 없음"; else git commit -m "data: paper trading"; bash .github/scripts/push-data.sh; fi
       - name: Evaluate vs VOO (read only)
+        id: evaluate
+        continue-on-error: true
         run: python -m moatradar evaluate
       - name: Refresh chart-only market history
+        id: chart
+        continue-on-error: true
         run: python .github/scripts/update-chart-history.py .
       - name: Refresh active company and ETF profiles
         continue-on-error: true
@@ -50,11 +60,11 @@ jobs:
           git add data/paper
           if git diff --cached --quiet; then echo "변경 없음"; else git commit -m "data: paper trading"; bash .github/scripts/push-data.sh; fi
       - name: Notify failure
-        if: failure()
+        if: failure() || steps.evaluate.outcome == 'failure' || steps.chart.outcome == 'failure'
         env:
           MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
           MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
           GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: python -m moatradar notify-failure --detail "모의투자 단계에서 중단됨."
+        run: python -m moatradar notify-failure --detail "모의투자 실행 또는 평가, 차트 갱신 단계에서 실패함(거래 장부는 이미 저장됨, 평가나 차트만 다음 실행에서 다시 만든다)."
 
 
