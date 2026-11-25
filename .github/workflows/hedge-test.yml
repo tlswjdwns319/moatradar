@@ -1,17 +1,13 @@
-name: moatradar-hedge-test
+name: moatradar-gold-dip
 
 on:
   workflow_dispatch: {}
 
 permissions:
-  contents: write
-
-concurrency:
-  group: moatradar-collect
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  hedgetest:
+  fin:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -19,39 +15,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install test deps
-        run: pip install -r requirements-dev.txt
-      - name: Offline tests
-        run: python -m pytest -q
-      - name: Hedge asset test
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+      - name: gold dip study
         run: |
-          python -m moatradar hedgetest | tee hedge.log
+          set -o pipefail
+          python -m moatradar golddip | tee golddip.log
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          cat hedge.log >> "$GITHUB_STEP_SUMMARY"
+          cat golddip.log >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-      - name: Recent bars (price sanity check)
-        run: python -m moatradar bars
-      - name: Cash asset test (EXPERIMENTAL)
-        run: |
-          python -m moatradar cashtest | tee cash.log
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          cat cash.log >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-      - name: Buy timing test (EXPERIMENTAL)
-        run: |
-          python -m moatradar buytest | tee buy.log
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          cat buy.log >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-      - name: Commit result
-        run: |
-          git config user.name "moatradar-bot"
-          git config user.email "moatradar-bot@users.noreply.github.com"
-          git add data
-          if git diff --cached --quiet; then
-            echo "변경 없음"
-          else
-            git commit -m "data: hedge test"
-            bash .github/scripts/push-data.sh
-          fi
-

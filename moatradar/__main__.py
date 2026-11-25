@@ -24,6 +24,7 @@ def main(argv=None):
     sc.add_argument("--pit", action="store_true", help="각 분기 시작일의 실제 S&P 500 구성 종목만 후보로(생존편향 보정, sp500만)")
     sub.add_parser("enginebt", help="지금 엔진 세 계좌를 과거 일봉으로 매일 그대로 재생(screen --pit 결과 필요)")
     sub.add_parser("etfentry", help="ETF 편입 규칙 시험(Yahoo 필요)")
+    sub.add_parser("golddip", help="금 눌림 깊이별 이후 수익 분포(임시 연구)")
     sub.add_parser("goldkrw", help="금을 원화 기준(KRX 금현물 대용)으로 시험(Yahoo 필요)")
     sub.add_parser("hedgetest", help="금/은을 사도 되는지 과거 시세로 시험(Yahoo 필요)")
     sub.add_parser("bars", help="VOO, QQQ 최근 일봉을 출력(시세 이상 점검용, 읽기만)")
@@ -90,6 +91,10 @@ def main(argv=None):
     if args.cmd == "etfentry":
         from . import etfentry
         print("\n".join(etfentry.main(args.data_dir)))
+        return 0
+    if args.cmd == "golddip":
+        from . import golddip
+        print("\n".join(golddip.main(args.data_dir)))
         return 0
     if args.cmd == "goldkrw":
         from . import goldkrw
