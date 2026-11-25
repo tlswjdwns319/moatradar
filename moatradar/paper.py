@@ -942,32 +942,82 @@ def _stock_trade_lines(t, s, tgt, rs, amt, won):
         step = f"{n}회차 매수"
     out.append(f"{t['qty']:.2f}주 \u00b7 1주 ${t['price']:,.2f}")
     out.append(step)
-    fp = next((p.get("fill_pct") for p in s.get("positions", []) if p["ticker"] == tk), None)
-    if fp is None and "첫 매수" in rs:
-        fp = 1 / 3
-    if fp is not None:
-        k = max(0, min(10, round(fp * 10)))
-        out.append("\U0001F7E9" * k + "\u2B1C" * (10 - k) + f" 목표의 {fp * 100:.0f}% 채움")
     if "추가매수" in rs:
         return out
     items = (s.get("conv_items") or {}).get(tk)
-    g = (s.get("grades") or {}).get(tk)
-    tail = ([f"등급 {g}"] if g else []) + (["가격 흐름도 통과"] if "타이밍 통과" in rs else [])
     if items:
         n = sum(1 for _, _, ok in items if ok)
-        out.append(f"이유: 재무 {len(items)}개 중 {n}개 통과" + (f" ({', '.join(tail)})" if tail else ""))
-        out += [f"\u00b7 {'통과' if ok else '미달'} {nm} {val} (기준 {crit})" for (nm, val, ok), crit in zip(items, CONV_CRITERIA)]
+        out.append(_conv_gauge(n, len(items)))
+        good, bad = _dc_reasons(tk, s, items)
+        out += ["이유:"] + [f"\u00b7 {x}" for x in good] + [f"\u00b7 (찜찜) {x}" for x in bad]
+        g = (s.get("grades") or {}).get(tk)
+        extra = ([f"등급 {g}"] if g else []) + (["가격 흐름도 통과"] if "타이밍 통과" in rs else [])
+        if extra:
+            out.append(" \u00b7 ".join(extra))
+        out.append("\U0001F4AC " + _dc_bubble(tk, s, items, good))
         return out
     mc = re.search(r"근거 충족 (\d)/(\d)", rs)
     mf = re.search(r"FCF 수익률 (-?[\d.]+%)(?! 이상)", rs)   # "6% 이상" 기준 문구는 건너뛰고 실제 값을 잡는다
     why = []
     if mc:
         why.append(f"사업 점수 {mc.group(1)}/{mc.group(2)}")
+        out.append(_conv_gauge(int(mc.group(1)), int(mc.group(2))))
     if mf:
         why.append(f"FCF 수익률 {mf.group(1)}(높을수록 쌈)")
-    why += tail
+    g = (s.get("grades") or {}).get(tk)
+    if g:
+        why.append(f"등급 {g}")
+    if "타이밍 통과" in rs:
+        why.append("가격 흐름도 통과")
     out.append("이유: " + (", ".join(why) if why else _why_line(t)))
     return out
+
+
+def _conv_gauge(n, m):
+    k = n * 10 // m if m else 0
+    return "확신 " + "\U0001F7E9" * k + "\u2B1C" * (10 - k) + f" {n}/{m}"
+
+
+def _dc_reasons(tk, s, items):
+    """재무 5항목의 실제 값으로 이유를 쓴다. 값 크기에 따라 말이 달라지고, 통과는 이유로, 미달은 찜찜한 점으로 나눈다. 새 숫자는 안 만든다."""
+    vals = {c["key"]: c.get("value") for c in ((s.get("grade_details") or {}).get(tk) or {}).get("checks", [])}
+    pc = lambda v: f"{v * 100:.1f}%"
+    pp = lambda v: f"{v * 100:+.1f}%p"
+    good, bad = [], []
+    for (key, ok) in zip(("fcfy", "de", "revcagr3", "opm_chg3", "roic5min"), (i[2] for i in items)):
+        v = vals.get(key)
+        if v is None:
+            bad.append({"fcfy": "현금 수익률 값 없음", "de": "빚 값 없음", "revcagr3": "매출 성장 값 없음",
+                        "opm_chg3": "이익률 변화 값 없음", "roic5min": "5년치 ROIC 자료 없음"}[key])
+            continue
+        if key == "fcfy":
+            (good if ok else bad).append((f"번 현금이 시총의 {pc(v)}다. 헐값 수준" if v >= 0.12 else f"번 현금이 시총의 {pc(v)}라 싼 편" if v >= 0.08
+                                          else f"번 현금이 시총의 {pc(v)}, 비싼 값은 아님") if ok else f"번 현금이 시총의 {pc(v)}뿐이라 싸진 않음")
+        elif key == "de":
+            (good if ok else bad).append((f"빚 {v:.2f}배, 사실상 무차입" if v <= 0.3 else f"빚 {v:.2f}배, 감당 가능") if ok else f"빚 {v:.2f}배, 좀 무겁다")
+        elif key == "revcagr3":
+            (good if ok else bad).append((f"3년 매출 연 {pc(v)}씩 폭주 중" if v >= 0.15 else f"3년 매출 연 {pc(v)}씩 꾸준히 큼") if ok else f"3년 매출 연 {pc(v)}라 성장은 약함")
+        elif key == "opm_chg3":
+            (good if ok else bad).append((f"이익률 {pp(v)} 올랐다" if v >= 0.02 else "이익률 안 깎임") if ok else f"이익률 {pp(v)} 깎임")
+        else:
+            (good if ok else bad).append((f"5년 최저 ROIC도 {pc(v)}, 해자 확실" if v >= 0.20 else f"5년 최저 ROIC {pc(v)}, 꾸준히 번다") if ok else f"5년 최저 ROIC {pc(v)}로 들쭉날쭉")
+    return good, bad
+
+
+def _dc_bubble(tk, s, items, good):
+    """말풍선 한 줄: 값이 싼지(첫 항목)로 말이 갈린다. 싸면 얼마나 싼지, 안 싸면 안 싸다고 먼저 말하고 사업이 괜찮은 점을 붙인다. 끝말은 종목마다 다르다."""
+    vals = {c["key"]: c.get("value") for c in ((s.get("grade_details") or {}).get(tk) or {}).get("checks", [])}
+    cheap, fy = items[0][2], vals.get("fcfy")
+    quality = next((x for x in good if x.startswith(("5년 최저", "3년 매출", "빚", "이익률"))), None)
+    n = sum(1 for _, _, ok in items if ok)
+    seed = sum(map(ord, tk))
+    if cheap and fy is not None:
+        end = ("싸게 주워 담는다 게이야", "이 값이면 안 살 이유가 없다", "나눠서 담는다 게이야")[seed % 3]
+        return f"번 현금이 시총의 {fy * 100:.1f}%나 된다. " + (f"{quality}. " if quality else "") + end
+    if fy is not None:
+        end = ("그래서 1/3만 찔러본다", "값은 눈감고 사업 보고 조금만 담는다")[seed % 2]
+        return f"값이 싸진 않다(번 현금 {fy * 100:.1f}%). " + (f"{quality}. " if quality else "") + end
+    return "현금 수익률 값이 없어서 사업 점수만 보고 1/3만 담는다"
 
 
 def _sell_why(rs):
@@ -1049,12 +1099,11 @@ def _morning_raw(label, today, s, queue, extras, comment=None):
             lines += ["", f"{tlabel(p['ticker'])} {val}" + (f" ({pp * 100:+.1f}%)" if pp is not None else "")]
             g = (s.get("grades") or {}).get(p["ticker"])
             fp = p.get("fill_pct")
-            bits = ([f"등급 {g}"] if g else []) + ([f"목표의 {fp * 100:.0f}%만 샀음" + (" (더 살 예정)" if fp < 0.95 else "")] if fp is not None else [])
-            if bits:
-                lines.append(" \u00b7 ".join(bits))
-            if fp is not None:
-                k = max(0, min(10, round(fp * 10)))
-                lines.append("\U0001F7E9" * k + "\u2B1C" * (10 - k))
+            cv = (s.get("conv") or {}).get(p["ticker"])
+            if g:
+                lines.append(f"등급 {g}")
+            if cv:
+                lines.append(_conv_gauge(cv[0], cv[1]))
         if etfs:
             lines += ["", "ETF: " + ", ".join(f"{tlabel(p['ticker'])} {_man(p['value_krw']) if p.get('value_krw') else '$' + format(p['value'], ',.2f')}" for p in etfs)]
     if s.get("waiting"):
