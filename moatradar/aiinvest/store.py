@@ -59,7 +59,7 @@ def append_history(root, date, summ):
     """일별 자산 기록(추가만, 같은 날짜는 마지막 값으로 갱신). UI 그래프용. 반환: 기록 목록."""
     p = os.path.join(root, "history.json")
     pts = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else []
-    pt = {"date": date, "accounts": {a: {"equity_krw": v["equity_krw"], "return_pct": v["return_pct"]} for a, v in summ["accounts"].items()},
+    pt = {"date": date, "accounts": {a: {"equity_krw": v["equity_krw"], "return_pct": v["return_pct"], "valuation_complete": not v.get("marks_missing")} for a, v in summ["accounts"].items()},
           "voo_return_pct": ((summ.get("benchmarks") or {}).get("VOO") or {}).get("return_pct")}
     if pts and pts[-1]["date"] == date:
         pts[-1] = pt

@@ -203,6 +203,9 @@ def run(root, accounts, now, fetch=yahoo_daily, fetch_events=yahoo_events, recei
                 if vb:
                     v["vs_voo_pp"] = round(v["return_pct"] - vb["return_pct"], 2)
     summ["history"] = store.append_history(root, now.strftime("%Y-%m-%d"), summ)
+    for a, v in summ["accounts"].items():                 # UI 계약: 계좌별 history [{date, equity_krw, return_pct, valuation_complete}]
+        v["history"] = [{"date": h["date"], "equity_krw": h["accounts"][a]["equity_krw"], "return_pct": h["accounts"][a]["return_pct"],
+                         "valuation_complete": h["accounts"][a].get("valuation_complete", True)} for h in summ["history"] if a in h["accounts"]]
     os.makedirs(root, exist_ok=True)
     with open(os.path.join(root, "summary.json"), "w", encoding="utf-8") as f:
         json.dump(dict(summ, generated_at=now.isoformat()), f, ensure_ascii=False, indent=1, sort_keys=True)

@@ -164,3 +164,25 @@ def test_summary_exposes_recent_trades_with_four_times_history_and_per_account_b
     assert all(t[k] for k in ("observed_at", "received_at", "effective_at", "recorded_at", "fill_id")) and t["market"] == "US" and t["currency"] == "USD"
     assert a["benchmarks"]["since"] == "2026-11-26" and summ["history"][-1]["date"] == "2026-11-30"
     assert os.path.exists(os.path.join(root, "history.json"))
+
+
+def test_holiday_has_no_bar_so_fill_moves_to_next_trading_day_both_markets():
+    # 미국 추수감사절 2026-11-26 휴장: 봉이 없으므로 다음 거래일(11-27)로 이월
+    us = {"2026-11-25": (500.0, 505.0, 10, 505.0), "2026-11-27": (510.0, 515.0, 10, 515.0)}
+    b = E.first_bar_after(us, datetime(2026, 11, 25, 22, 0, tzinfo=timezone.utc), "US")
+    assert b["date"] == "2026-11-27"
+    # 한국 2026-09-25 추석 연휴 가정: 봉 없는 날은 건너뛰고 다음 봉 사용, 개장 시각은 KST 09:00
+    kr = {"2026-09-24": (70000.0, 70500.0, 10, 70500.0), "2026-09-29": (71000.0, 71500.0, 10, 71500.0)}
+    b = E.first_bar_after(kr, datetime(2026, 9, 24, 8, 0, tzinfo=timezone.utc), "KR")
+    assert b["date"] == "2026-09-29" and b["effective_at"].startswith("2026-09-29T00:00:00")
+    # 결정이 개장 이후에 접수되면 그날 시가는 못 쓰고 다음 날로 간다
+    late = E.first_bar_after({"2026-11-27": (510.0, 515.0, 10, 515.0), "2026-11-30": (520.0, 525.0, 10, 525.0)}, datetime(2026, 11, 27, 15, 0, tzinfo=timezone.utc), "US")
+    assert late["date"] == "2026-11-30"
+
+
+def test_per_account_history_matches_ui_contract(tmp_path):
+    root = str(tmp_path)
+    put(root, dec())
+    summ, _ = E.run(root, ["claude"], NOW, fetch=fake, fetch_events=noev, received_at=asobs)
+    h = summ["accounts"]["claude"]["history"]
+    assert h and set(h[-1]) >= {"date", "equity_krw", "return_pct", "valuation_complete"} and h[-1]["valuation_complete"] is True
