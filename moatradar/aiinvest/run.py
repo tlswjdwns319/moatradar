@@ -141,3 +141,36 @@ def krfin_test(n, workers=3):
     cs = sorted(calls) or [0]
     print(f"표본 {len(sample)}개, 4개 체크 모두 계산 {ok}개, 실패 {len(fail)}개 {reasons}, 항목별 누락 {miss_count}, 재무 종류 {kinds}")
     print(f"호출 {len(calls)}회, 소요 {time.time() - t0:.0f}초, 호출당 중앙값 {cs[len(cs) // 2]:.2f}초, 90퍼센트 {cs[int(len(cs) * 0.9)]:.2f}초, 최대 {cs[-1]:.2f}초")
+
+
+def exec_main():
+    """aiexec: data/ai 아래 결정을 실제 시세로 체결한다(수동 실행용)."""
+    from datetime import datetime, timezone
+    from . import execute
+    root = os.environ.get("AIROOT", "data/ai")
+    summ, fills = execute.run(root, ["gpt", "claude"], datetime.now(timezone.utc))
+    print(f"체결 {len(fills)}건")
+    print(json.dumps(summ, ensure_ascii=False, indent=1)[:3000])
+    return 0
+
+
+def demo_main():
+    """aidemo: 임시 폴더에 시험 결정(Claude 계좌 VOO 50퍼센트, KODEX200 20퍼센트)을 만들어 끝까지 돌린다. 레포에 쓰지 않는다."""
+    import tempfile
+    from datetime import datetime, timedelta, timezone
+    from . import execute
+    now = datetime.now(timezone.utc)
+    root = tempfile.mkdtemp()
+    obs = (now - timedelta(days=6)).replace(hour=2, minute=0, second=0, microsecond=0)
+    for did, tk, mk, cur, w in (("claude-demo-voo-0001", "VOO", "US", "USD", 0.5), ("claude-demo-kodex200-0001", "069500.KS", "KR", "KRW", 0.2)):
+        d = {"decision_id": did, "account_id": "claude", "author": "claude", "model_id": "demo", "strategy_version": "demo", "ticker": tk, "market": mk,
+             "currency": cur, "action": "buy", "target_weight": w, "order_type": "next_open", "observed_at": obs.isoformat(),
+             "expires_at": (obs + timedelta(days=7)).isoformat(), "rationale": "end to end demo", "source_ids": [], "state": "proposed"}
+        os.makedirs(os.path.join(root, "decisions", "claude"), exist_ok=True)
+        json.dump(d, open(os.path.join(root, "decisions", "claude", did + ".json"), "w", encoding="utf-8"))
+    summ, fills = execute.run(root, ["claude"], now)
+    print(f"데모 체결 {len(fills)}건")
+    for f in fills:
+        print(f["ticker"], f["side"], f["date"], f"가격(원) {f['price_krw']:.1f}", f"금액(원) {f['amount_krw']:.0f}", f"수수료(원) {f['fee_krw']:.0f}")
+    print(json.dumps(summ, ensure_ascii=False, indent=1)[:2500])
+    return 0

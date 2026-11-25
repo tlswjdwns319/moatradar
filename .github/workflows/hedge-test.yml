@@ -23,6 +23,8 @@ jobs:
         run: pip install -r requirements-dev.txt finance-datareader
       - name: Offline tests
         run: python -m pytest -q
+      - name: AI end-to-end demo (temp folder, no repo writes)
+        run: python -m moatradar aidemo 2>&1 | tee -a $GITHUB_STEP_SUMMARY
       - name: AI data layer full-universe test (read only)
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
