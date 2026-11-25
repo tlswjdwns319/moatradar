@@ -903,7 +903,7 @@ def test_paper_morning_text_has_reasons_amounts_and_cash():
     q = [{"side": "BUY", "ticker": "A", "qty": 1.5, "price": 100.0, "reason": "1회차, 첫 매수"},
          {"side": "SELL", "ticker": "C", "qty": 2.0, "price": 55.0, "reason": "엔진 선정에서 2회 연속 탈락해서 매도", "pnl_usd": 10.0, "pnl_pct": 0.1}]
     t = paper.morning_text("타이밍", "2026-11-24", s, q, [])
-    assert "샀다 A" in t and "팔았다 C" in t and "현금 $9,000.00" in t and "B: 과열" in t
+    assert "샀다 A" in t and "팔았다 C" in t and "현금 $9,000.00" in t and "B: 과열" not in t
     assert "거래가 없었다" in paper.morning_text("기본", "d", s, [], [])
 
 def test_paper_load_or_new_archives_when_seed_changes(tmp_path):
@@ -1703,7 +1703,7 @@ def test_paper_conviction_counts_real_criteria_only():
 def test_paper_morning_text_gauge_uses_own_target_for_park_trades():
     import inspect, moatradar.paper as P
     src = inspect.getsource(P)
-    assert "비상금 모으기: 목표(총자산" in src and "VOO 임시 보관" in src
+    assert "쉬는 현금 보관용 단기 국채" in src and "쉬는 현금 임시 보관" in src
 
 
 def test_paper_default_does_not_blindly_park_voo_and_releases_old_parking(monkeypatch):
@@ -1999,7 +1999,7 @@ def test_paper_morning_messages_split_into_readable_chunks_with_account_tag():
     msgs = paper.morning_messages("버핏", "2026-11-24", s, q, ["배당 받았다: 테스트"])
     assert len(msgs) >= 4 and msgs[0].startswith("버핏 계좌") and "어젯밤 거래" not in msgs[0]
     assert msgs[1].startswith("[버핏 계좌 2026-11-24]") and "어젯밤 거래" in msgs[1]
-    assert any("지금 들고 있는 종목" in m for m in msgs) and any("조건 미달" in m for m in msgs)
+    assert any("지금 들고 있는 종목" in m for m in msgs) and not any("조건 미달" in m for m in msgs)   # 대기, 못 산 종목은 앱에서 본다
     assert all("\x00" not in m for m in msgs)
     joined = paper.morning_text("버핏", "2026-11-24", s, q, ["배당 받았다: 테스트"])
     assert "어젯밤 거래" in joined and "\x00" not in joined
@@ -2263,3 +2263,20 @@ def test_paper_sell_reason_gauge_from_ledger_reason_only(monkeypatch):
     dr = paper._sell_lines("엔진 선정에서 60거래일 연속 탈락해서 매도")
     assert dr[0].endswith("60/60거래일")
     assert paper._sell_lines("ROIC 신뢰 불가라 정리")[0].startswith("이유:")
+
+
+def test_paper_etf_and_gold_trades_show_reason_gauge_and_no_waiting_list():
+    from moatradar import paper
+    s, _ = _report_inputs()
+    s["waiting"] = [{"ticker": "NVDA", "reason": "대기: 200일 평균가 아래"}]
+    q = [{"side": "BUY", "ticker": "QQQM", "qty": 0.47, "price": 262.9, "krw": 167000.0,
+          "reason": "1회차, 첫 매수 (목표의 33%), 엔진 S2 선정 + 타이밍 통과(200일선 위, 과열 아님, 5일 급락 아님), ETF 눌림 (1년 고점 대비 -16.0%)"},
+         {"side": "BUY", "ticker": "GLD", "qty": 0.3, "price": 300.0, "krw": 150000.0, "reason": "1회차, 첫 매수 (목표의 33%), 원화 금값 12개월 +21.0% (0 초과여야 매수)"},
+         {"side": "SELL", "ticker": "VOO", "qty": 0.5, "price": 650.0, "krw": 500000.0, "pnl_usd": -5.0, "pnl_pct": -0.01,
+          "reason": "이유 없는 VOO 적립은 안 한다(사용자 지시): 파킹한 VOO를 현금으로 되돌림"}]
+    t = paper.morning_text("기본", "d", s, q, [])
+    assert "눌림 " in t and "1년 고점에서 -16.0% (기준 -5%부터 삼)" in t and "· 200일선 위" in t and "· 과열 아님" in t
+    assert "금 추세 " in t and "원화 금값 12개월 +21.0%" in t
+    assert "임시로 맡겨둔 VOO를 현금으로 회수 (손익 아님)" in t
+    assert "조건 미달" not in t and "NVDA" not in t   # 대기, 못 산 종목은 앱에서만 본다
+    assert "(기준 -10%부터 삼)" in paper.morning_text("버핏", "d", s, q[:1], [])

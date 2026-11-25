@@ -964,6 +964,38 @@ def _stock_trade_lines(t, s, tgt, rs, amt, won):
     return out
 
 
+def _fund_trade_lines(t, rs, won, label):
+    """ETF, 금, 임시 보관 거래: 왜 샀는지 게이지(눌림 깊이, 금값 오름폭), 통과한 조건, 말풍선. 장부 사유에 있는 숫자만 옮긴다."""
+    tk = t["ticker"]
+    out = [f"{'\U0001F7E2 샀다' if t['side'] == 'BUY' else '\U0001F534 팔았다'} {tlabel(tk)} {won}"]
+    g = lambda k: "\U0001F7E9" * k + "\u2B1C" * (10 - k)
+    if t["side"] == "SELL":
+        if "파킹한 VOO" in rs:
+            return out + ["이유: 임시로 맡겨둔 VOO를 현금으로 회수 (손익 아님)"]
+        return out + ["이유: " + rs[:70]]
+    if rs.startswith("비상금"):
+        return out + ["이유: 쉬는 현금 보관용 단기 국채 (비상금)"]
+    if rs.startswith("현금 파킹"):
+        return out + ["이유: 쉬는 현금 임시 보관"]
+    md = re.search(r"1년 고점 대비 (-?[\d.]+)%", rs)
+    mg = re.search(r"원화 금값 12개월 ([+-]?[\d.]+)%", rs)
+    mt = re.search(r"타이밍 통과\(([^)]*)\)", rs)
+    conds = [x.strip() for x in mt.group(1).split(", ")] if mt else []
+    if md:
+        dd = abs(float(md.group(1)))
+        th = 10.0 if label == "버핏" else 5.0
+        out += [f"눌림 {g(max(0, min(10, round(dd / th * 5))))} 1년 고점에서 -{dd:.1f}% (기준 -{th:.0f}%부터 삼)", "이유:", f"\u00b7 고점 대비 -{dd:.1f}% 빠져서 싸졌다"]
+        out += [f"\u00b7 {x}" for x in conds]
+        out.append(f"\U0001F4AC 고점에서 -{dd:.1f}% 빠졌다. 시장에 참여하려고 나눠서 담는다 게이야")
+        return out
+    if mg:
+        r = float(mg.group(1))
+        out += [f"금 추세 {g(max(0, min(10, round(r / 3))))} 원화 금값 12개월 {r:+.1f}% (0 넘으면 삼)", "이유:", f"\u00b7 원화 기준 1년 {r:+.1f}% 올라 추세가 살아 있다",
+                "\U0001F4AC 금이 원화로 오르는 중이라 일부만 담는다. 헤지용이다 게이야"]
+        return out
+    return out + ["이유: " + _why_line(t)]
+
+
 def _conv_gauge(n, m):
     k = n * 10 // m if m else 0
     return "확신 " + "\U0001F7E9" * k + "\u2B1C" * (10 - k) + f" {n}/{m}"
@@ -1089,22 +1121,7 @@ def _morning_raw(label, today, s, queue, extras, comment=None):
             if t["ticker"] not in _FUND_SET:   # 종목 거래는 읽기 쉬운 짧은 형식(게이지와 재무 나열 없음)
                 lines += _stock_trade_lines(t, s, tgt, rs, amt, won)
             else:
-                lines.append(f"{'\U0001F7E2 샀다' if t['side'] == 'BUY' else '\U0001F534 팔았다'} {tlabel(t['ticker'])} {won}")
-                lines.append(f"{t['qty']:.4f}주 \u00b7 1주 ${t['price']:,.2f}" + (f" \u00b7 {head}" if head else ""))
-                if t["side"] == "BUY":
-                    if s.get("equity") and rs.startswith("비상금"):
-                        f = amt / (s["equity"] * DRY_POWDER)
-                        lines += [f"비상금 모으기: 목표(총자산의 {DRY_POWDER * 100:.0f}%) 중 얼마나 모았나", f"{_bar(f, '\U0001F7E8', '\U0001F7E8')}", f"{f * 100:.0f}%" + (" (다 모음)" if f >= 0.995 else "")]
-                    elif s.get("equity") and rs.startswith("현금 파킹"):
-                        f = amt / (s["equity"] * PARK_DAILY)
-                        lines += [f"VOO 임시 보관: 하루 한도(총자산의 {PARK_DAILY * 100:.0f}%) 중 얼마나 썼나", f"{_bar(f, '\U0001F7E8', '\U0001F7E8')}", f"{f * 100:.0f}%"]
-                    elif t["ticker"] not in _FUND_SET:
-                        lines += _conv_lines(t["ticker"], s, rs)
-                else:
-                    pp = t.get("pnl_pct", 0)
-                    lines += [f"{'벌었다' if pp > 0 else '잃었다' if pp < 0 else '본전'} ${t.get('pnl_usd', 0):+,.2f} ({pp * 100:+.1f}%)", f"{_bar(pp * 2, '\U0001F7E5', '\U0001F7E6')}"]
-                lines += [f"\u00b7 {_plain(x)}" for x in why]
-                lines.append(f"\U0001F4CC 이유: {_why_line(t)}")   # 장부 사유에서 옮긴 한 줄. 항상 나간다
+                lines += _fund_trade_lines(t, rs, won, label)
             if i < 3 and comment:   # AI 조롱 한마디는 되는 날만 덧붙인다
                 note = _safe_comment(comment, f"{t['ticker']} {t['qty']:.2f}주 {'매수' if t['side'] == 'BUY' else '매도'} 체결가 {t['price']:.2f}달러 "
                                               f"금액 {amt:.2f}달러 사유 {t['reason']}")
@@ -1129,9 +1146,6 @@ def _morning_raw(label, today, s, queue, extras, comment=None):
                 lines.append(_conv_gauge(cv[0], cv[1]))
         if etfs:
             lines += ["", "ETF: " + ", ".join(f"{tlabel(p['ticker'])} {_man(p['value_krw']) if p.get('value_krw') else '$' + format(p['value'], ',.2f')}" for p in etfs)]
-    if s.get("waiting"):
-        lines += [_SPLIT, f"조건 미달로 못 산 종목 {len(s['waiting'])}개"]
-        lines += [f"\u00b7 {tlabel(w['ticker'])}: {_plain(w['reason'].replace('대기: ', ''))}" for w in s["waiting"][:8]]
     if extras:
         lines += [_SPLIT] + list(extras)
     return "\n".join(lines)
