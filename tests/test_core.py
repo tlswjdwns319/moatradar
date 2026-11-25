@@ -1816,13 +1816,13 @@ def test_paper_preview_resends_last_day_without_touching_files(tmp_path):
     assert "미리보기" in sent[0] and any("어젯밤 거래 1건" in m for m in sent) and (d / "ledger.json").read_text() == before
 
 
-def test_paper_morning_text_shows_business_score_from_reason_only_without_gauge():
+def test_paper_morning_text_shows_business_score_from_reason_only():
     from moatradar import paper
     s, q = _report_inputs()
     q[0]["reason"] = "1회차, 첫 매수, ROIC 20.0%, FCF 수익률 10.9%, 근거 충족 4/5"
     s["grades"] = {q[0]["ticker"]: "A+"}
     t = paper.morning_text("버핏", "d", s, q, [])
-    assert "이유: 사업 점수 4/5, FCF 수익률 10.9%(높을수록 쌈), 등급 A+" in t and "\U0001F7E9" not in t   # 게이지, 재무 나열 없음
+    assert "이유: 사업 점수 4/5, FCF 수익률 10.9%(높을수록 쌈), 등급 A+" in t and "목표의 33% 채움" in t   # 항목 값이 없을 땐 사유의 점수만, 목표 채움 게이지는 붙는다
     q[0]["reason"] = "1회차, 첫 매수"
     t2 = paper.morning_text("버핏", "d", s, q, [])   # 사유에 점수가 없으면 점수를 지어내지 않는다
     assert "사업 점수" not in t2
@@ -1928,7 +1928,7 @@ def test_paper_morning_text_lists_holdings_with_grade_fill_and_etf_line():
     s["grades"] = {"CTAS": "A0"}
     t = paper.morning_text("버핏", "d", s, [], [])
     assert "지금 들고 있는 종목 1개" in t and "등급 A0 \u00b7 목표의 33%만 샀음 (더 살 예정)" in t
-    assert "ETF: " in t and "SGOV" in t and "\U0001F7E9" not in t
+    assert "ETF: " in t and "SGOV" in t and "\U0001F7E9\U0001F7E9\U0001F7E9\u2B1C" in t   # 목표 33% 게이지
     s["grades"] = {}
     assert "등급" not in paper.morning_text("버핏", "d", s, [], [])   # 등급이 없으면 지어내지 않는다
 
@@ -2013,7 +2013,7 @@ def test_paper_every_trade_gets_a_reason_line():
     t = paper.morning_text("버핏", "d", s, q, [])
     assert t.count("이유: ") == 3   # 매수 두 건과 매도 한 건, 하나도 빠지지 않는다
 
-def test_paper_conv_items_still_list_filter_values_and_report_has_no_gauge_cells():
+def test_paper_buy_reason_lists_each_check_with_value_and_criterion():
     from moatradar import paper
     d = {"fcfy": 0.061, "de": 0.52, "revcagr3": 0.096, "opm_chg3": -0.01, "roic5min": None}
     it = paper.conv_items(d)
@@ -2022,7 +2022,9 @@ def test_paper_conv_items_still_list_filter_values_and_report_has_no_gauge_cells
     tk = q[0]["ticker"]
     s["conv"] = {tk: [3, 5]}; s["conv_items"] = {tk: [list(x) for x in it]}
     t = paper.morning_text("버핏", "d", s, q, [])
-    assert "\U0001F7E9" not in t and "통과:" not in t and "미달:" not in t   # 텔레그램은 읽기 쉽게 게이지와 항목 나열을 뺐다
+    assert "이유: 재무 5개 중 3개 통과" in t
+    assert "\u00b7 통과 FCF 수익률 6.1% (기준 5% 이상)" in t and "\u00b7 미달 영업이익률 변화 -1.0%p (기준 줄지 않음)" in t
+    assert "\u00b7 미달 5년 최저 ROIC 값 없음 (기준 10% 이상)" in t   # 값이 없으면 없다고 적고 미달로 센다
 
 def test_paper_all_three_accounts_use_buffett_filter_for_new_buys():
     from moatradar import paper
