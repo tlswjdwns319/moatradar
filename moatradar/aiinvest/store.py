@@ -17,6 +17,12 @@ def load_ledger(root, account):
 def save_ledger(root, led):
     os.makedirs(os.path.join(root, "ledgers"), exist_ok=True)
     p = os.path.join(root, "ledgers", led["account_id"] + ".json")
+    if os.path.exists(p):                                # 장부는 추가만 된다. 시드 변경, 체결 기록 감소(리셋, 되돌리기)는 거부한다.
+        old = json.load(open(p, encoding="utf-8"))
+        if old.get("seed_krw") != led.get("seed_krw") or len(led.get("fills", [])) < len(old.get("fills", [])):
+            raise ValueError("장부 리셋 또는 되돌리기 시도 거부: " + led["account_id"])
+        if [f["fill_id"] for f in old.get("fills", [])] != [f["fill_id"] for f in led["fills"][:len(old.get("fills", []))]]:
+            raise ValueError("기존 체결 기록 변경 거부: " + led["account_id"])
     tmp = p + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(led, f, ensure_ascii=False, indent=1, sort_keys=True)

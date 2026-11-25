@@ -10,16 +10,17 @@ UA = {"User-Agent": "Mozilla/5.0 moatradar-ai-exec"}
 
 
 def yahoo_daily(symbol, opener=urllib.request.urlopen):
-    """최근 3개월 일봉 {날짜: (open, close)}. 실패하면 예외."""
+    """최근 3개월 일봉 {날짜: (open, close, volume, adjclose)}. 실패하면 예외."""
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=3mo&interval=1d"
     with opener(urllib.request.Request(url, headers=UA), timeout=25) as r:
         j = json.loads(r.read().decode("utf-8"))
     res = j["chart"]["result"][0]
     q = res["indicators"]["quote"][0]
+    adj = ((res["indicators"].get("adjclose") or [{}])[0].get("adjclose")) or [None] * len(res["timestamp"])
     out = {}
-    for t, o, c in zip(res["timestamp"], q["open"], q["close"]):
+    for t, o, c, v, a in zip(res["timestamp"], q["open"], q["close"], q.get("volume") or [None] * len(adj), adj):
         if o is not None and c is not None:
-            out[datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%d")] = (o, c)
+            out[datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%d")] = (o, c, v, a if a is not None else c)
     return out
 
 
@@ -34,13 +35,30 @@ def yahoo_events(symbol, opener=urllib.request.urlopen):
     return sp, dv
 
 
-def first_bar_after(days, observed_at):
-    """관찰일 다음 거래일의 봉. 관찰일 당일 시가는 이미 지난 정보일 수 있어 쓰지 않는다."""
-    obs = D.parse_time(observed_at).date()
+OPEN_TIME = {"US": ("America/New_York", 9, 30), "KR": ("Asia/Seoul", 9, 0)}
+
+
+def open_utc(market, day):
+    """거래소 공식 개장 시각(UTC). 일봉 시가 체결은 실제 주문이 아니라 이 시각 기준의 모의 체결이다."""
+    from zoneinfo import ZoneInfo
+    tz, h, m = OPEN_TIME[market]
+    d = datetime.fromisoformat(day)
+    return d.replace(hour=h, minute=m, tzinfo=ZoneInfo(tz)).astimezone(timezone.utc)
+
+
+def first_bar_after(days, floor, market="US"):
+    """개장 시각이 floor(관찰 시각과 접수 시각 중 늦은 쪽) 이후인 첫 거래일 봉. 이미 지난 시가는 쓰지 않는다."""
     for day in sorted(days):
-        if datetime.fromisoformat(day).date() > obs:
-            return {"date": day, "open": days[day][0]}
+        if open_utc(market, day) >= floor:
+            t = days[day]
+            return {"date": day, "open": t[0], "volume": t[2] if len(t) > 2 else None, "effective_at": open_utc(market, day).isoformat()}
     return None
+
+
+def fx_before(fx_days, day):
+    """체결일 이전에 이미 알 수 있던 가장 최근 환율 종가. 체결일 장 마감 후 종가는 쓰지 않는다."""
+    prior = [d for d in fx_days if d < day]
+    return fx_days[max(prior)][1] if prior else None
 
 
 BENCH = ("VOO", "VT")
@@ -59,42 +77,63 @@ def benchmarks(since, fetch):
             days = [x for x in sorted(d) if x >= since]
             if not days or not fx:
                 raise ValueError("no data")
-            fx0 = fx.get(days[0]) or fx[min(fx, key=lambda k: abs((datetime.fromisoformat(k) - datetime.fromisoformat(days[0])).days))]
-            p0 = d[days[0]][0] * fx0[1]       # 계좌 체결과 같은 기준: 그날 시가, 그날 환율 종가
-            p1 = d[days[-1]][1] * fx[sorted(fx)[-1]][1]
+            fx0 = fx[min(fx, key=lambda k: abs((datetime.fromisoformat(k) - datetime.fromisoformat(days[0])).days))]
+            fx0 = fx_before(fx, days[0]) or fx0[1]
+            p0 = d[days[0]][0] * fx0       # 계좌 체결과 같은 기준: 그날 시가, 체결 전 알 수 있던 환율
+            t0, t1 = d[days[0]], d[days[-1]]
+            div_factor = 1.0
+            if len(t0) > 3 and len(t1) > 3 and t0[1] and t1[1]:
+                div_factor = (t1[3] / t1[1]) / (t0[3] / t0[1])   # 기간 중 배당 재투자 효과(총수익). 분모, 분자 모두 소급 조정값이라 비율만 쓴다
+            p1 = d[days[-1]][1] * div_factor * fx[sorted(fx)[-1]][1]
             out[b] = {"return_pct": round((p1 / p0 - 1) * 100, 2), "from": days[0], "to": days[-1]}
         except Exception:
             out[b] = None
     return out
 
 
-def run(root, accounts, now, fetch=yahoo_daily, fetch_events=yahoo_events):
-    """root 아래 decisions를 읽어 체결하고 ledgers와 summary.json을 쓴다. 반환: (summary, 체결 목록)."""
+def run(root, accounts, now, fetch=yahoo_daily, fetch_events=yahoo_events, received_at=None):
+    """root 아래 decisions를 읽어 체결하고 ledgers와 summary.json을 쓴다. 반환: (summary, 체결 목록).
+    received_at(d): 엔진이 결정을 처음 접수한 시각. 기본은 지금이다. 시험과 재현에서만 바꾼다."""
+    received_at = received_at or (lambda d: now.isoformat())
     series, fx_days = {}, None
     ledgers, all_fills, marks_all = {}, [], {}
     for a in accounts:
         led = store.load_ledger(root, a)
+        led.setdefault("received", {})
         decs = store.load_decisions(root, a)
-        bars, fx_by_date = {}, {}
+        plan, runnable = {}, []
         for d in decs:
-            t = d.get("ticker")
-            if not t:
+            t, did = d.get("ticker"), d.get("decision_id")
+            if not t or not did or D.validate_decision(d, now):
+                runnable.append(d)                         # 검증 실패는 체결 단계에서 거부 사유가 기록된다
                 continue
+            h = D.decision_hash(d)
+            rec = led["received"].get(did)
+            if rec is None:
+                rec = led["received"][did] = {"at": received_at(d), "hash": h}
+            elif rec["hash"] != h and not any(f["decision_id"] == did for f in led["fills"]):
+                if {"decision_id": did, "reason": "접수 후 내용이 바뀐 결정"} not in led["rejects"]:
+                    led["rejects"].append({"decision_id": did, "reason": "접수 후 내용이 바뀐 결정"})
+                continue
+            runnable.append(d)
             if t not in series:
                 try:
                     series[t] = fetch(t)
                 except Exception as e:
                     series[t] = None
-                    led["rejects"].append({"decision_id": d.get("decision_id"), "reason": "시세 실패 " + type(e).__name__})
+                    r = {"decision_id": did, "reason": "시세 실패 " + type(e).__name__}
+                    if r not in led["rejects"]:
+                        led["rejects"].append(r)
             if series[t]:
-                b = first_bar_after(series[t], d["observed_at"])
-                if b and datetime.fromisoformat(b["date"]).date() <= now.date():
-                    bars[t] = b
-                    if d.get("currency") == "USD":
+                floor = max(D.parse_time(d["observed_at"]), D.parse_time(rec["at"]))
+                b = first_bar_after(series[t], floor, d["market"])
+                if b and D.parse_time(b["effective_at"]) <= now:       # 개장 시각이 이미 지난 봉만
+                    fx = None
+                    if d["currency"] == "USD":
                         if fx_days is None:
                             fx_days = fetch("KRW=X")
-                        if b["date"] in fx_days:
-                            fx_by_date[b["date"]] = fx_days[b["date"]][1]
+                        fx = fx_before(fx_days, b["date"])
+                    plan[did] = (dict(b, received_at=rec["at"]), fx)
         marks = {}
         for t in led["positions"]:
             if t not in series:
@@ -110,7 +149,7 @@ def run(root, accounts, now, fetch=yahoo_daily, fetch_events=yahoo_events):
                         fx_days = fetch("KRW=X")
                     px *= fx_days[sorted(fx_days)[-1]][1]
                 marks[t] = px
-        new, done = L.run_decisions(led, decs, bars, fx_by_date, marks, now)
+        new, done = L.run_decisions(led, runnable, plan, marks, now)
         for t in list(new["positions"]):                  # 분할과 배당 반영 후 현금 정산
             try:
                 sp, dv = fetch_events(t)

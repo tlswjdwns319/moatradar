@@ -98,3 +98,21 @@ def test_dividend_is_receivable_at_ex_date_and_cash_only_after_assumed_pay_date(
     assert abs(led["cash_krw"] - (cash0 + sh * 0.5 * 1400.0)) < 1e-6 and led["dividends"][0]["pay_date_is_assumed"] is True
     L.apply_corporate_actions(led, "NVDA", {}, {"2026-12-05": 0.5}, {"2026-12-05": 1400.0}, "2026-12-27")
     assert led["receivables"] == []                                                                 # 이미 정산된 배당은 다시 안 생김
+
+
+def test_limit_fill_never_exceeds_limit_even_with_slippage_and_halt_waits():
+    led = L.new_ledger("gpt")
+    lim = 100.02                                                       # 시가 100.0에 슬리피지를 붙이면 100.05로 한도를 넘는 경우
+    rec = L.execute(led, dec(order_type="limit", limit_price=lim), BAR, 1.0, 10_000_000, NOW)
+    assert rec and rec["price_krw"] <= lim * 1.0 + 1e-9
+    led2 = L.new_ledger("gpt")
+    assert L.execute(led2, dec(), dict(BAR, volume=0), 1400.0, 1e7, NOW) is None and led2["rejects"] == [] and led2["fills"] == []   # 거래정지는 기록 없이 대기
+
+
+def test_effective_time_must_not_precede_observation_or_receipt():
+    led = L.new_ledger("gpt")
+    bar = dict(BAR, effective_at="2026-11-26T01:00:00+00:00", received_at="2026-11-26T02:30:00+00:00")      # 접수보다 이른 개장
+    assert L.execute(led, dec(), bar, 1400.0, 1e7, NOW) is None and "이전" in led["rejects"][-1]["reason"]
+    ok = dict(BAR, effective_at="2026-11-26T14:30:00+00:00", received_at="2026-11-26T02:30:00+00:00")
+    rec = L.execute(led, dec(), ok, 1400.0, 1e7, NOW)
+    assert rec["effective_at"] == ok["effective_at"] and rec["received_at"] == ok["received_at"] and rec["market"] == "US" and rec["recorded_at"]

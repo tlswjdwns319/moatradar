@@ -21,39 +21,44 @@ def dec(**kw):
     return d
 
 
+def asobs(d):
+    return d["observed_at"]      # 시험에서는 관찰 시각에 접수된 것으로 본다
+
+
 def noev(sym):
     return {}, {}
 
 
 def fake(sym):
     if sym == "KRW=X":
-        return {"2026-11-26": (1390, 1395), "2026-11-27": (1400, 1410), "2026-11-30": (1410, 1420)}
+        return {"2026-11-25": (1380, 1385), "2026-11-26": (1390, 1395), "2026-11-27": (1400, 1410), "2026-11-30": (1410, 1420)}
     return {"2026-11-26": (500.0, 505.0), "2026-11-27": (510.0, 515.0), "2026-11-30": (520.0, 530.0)}
 
 
 def test_end_to_end_decision_to_ledger_and_summary(tmp_path):
     root = str(tmp_path)
     put(root, dec())
-    summ, fills = E.run(root, ["claude"], NOW, fetch=fake, fetch_events=noev)
-    assert len(fills) == 1 and fills[0]["date"] == "2026-11-27"                 # 관찰 다음 거래일 시가
-    assert abs(fills[0]["price_krw"] - 510.0 * 1410 * 1.0005) < 1e-6           # 환율은 체결일 종가 한 출처
+    summ, fills = E.run(root, ["claude"], NOW, fetch=fake, fetch_events=noev, received_at=asobs)
+    assert len(fills) == 1 and fills[0]["date"] == "2026-11-26"                 # 관찰 시각 이후 첫 개장(미국 11-26 09:30 뉴욕) 시가
+    assert fills[0]["effective_at"].startswith("2026-11-26T14:30") and fills[0]["received_at"] and fills[0]["recorded_at"]
+    assert abs(fills[0]["price_krw"] - 500.0 * 1385 * 1.0005) < 1e-6           # 환율은 체결일 이전에 알 수 있던 종가(11-25), 당일 장후 종가 아님
     a = summ["accounts"]["claude"]
     assert abs(a["positions"][0]["value_krw"] - round(a["positions"][0]["shares"] * 530.0 * 1420.0)) <= 1      # 최신 종가와 환율로 평가
     assert a["marks_missing"] == [] and a["return_pct"] > 0
     assert a["fills"] == 1 and a["positions"][0]["market"] == "US" and os.path.exists(os.path.join(root, "summary.json"))
     b = summ["benchmarks"]
-    assert b["since"] == "2026-11-27" and b["VOO"]["from"] == "2026-11-27" and b["VOO"]["to"] == "2026-11-30"
-    assert abs(b["VOO"]["return_pct"] - round((530.0 * 1420 / (510.0 * 1410) - 1) * 100, 2)) < 1e-9
+    assert b["since"] == "2026-11-26" and b["VOO"]["from"] == "2026-11-26" and b["VOO"]["to"] == "2026-11-30"
+    assert abs(b["VOO"]["return_pct"] - round((530.0 * 1420 / (500.0 * 1385) - 1) * 100, 2)) < 1e-9
     assert a["vs_voo_pp"] is not None
-    summ2, fills2 = E.run(root, ["claude"], NOW, fetch=fake, fetch_events=noev)                   # 다시 돌려도 중복 체결 없음
+    summ2, fills2 = E.run(root, ["claude"], NOW, fetch=fake, fetch_events=noev, received_at=asobs)                   # 다시 돌려도 중복 체결 없음
     assert fills2 == [] and summ2["accounts"]["claude"]["fills"] == 1
 
 
 def test_future_bar_is_not_used_and_failed_quote_is_recorded(tmp_path):
     root = str(tmp_path)
     put(root, dec())
-    early = datetime(2026, 11, 26, 20, 0, tzinfo=timezone.utc)                  # 다음 거래일이 아직 안 옴
-    _, fills = E.run(root, ["claude"], early, fetch=fake, fetch_events=noev)
+    early = datetime(2026, 11, 26, 3, 0, tzinfo=timezone.utc)                   # 아직 개장 전
+    _, fills = E.run(root, ["claude"], early, fetch=fake, fetch_events=noev, received_at=asobs)
     assert fills == []
 
     def boom(sym):
@@ -71,8 +76,69 @@ def test_split_and_dividend_flow_through_run(tmp_path):
     def ev(sym):
         return {"2026-11-30": 2.0}, {"2026-11-30": 1.5}      # 매수 다음날 이후 분할과 배당
 
-    summ, _ = E.run(root, ["claude"], NOW, fetch=fake, fetch_events=ev)
+    summ, _ = E.run(root, ["claude"], NOW, fetch=fake, fetch_events=ev, received_at=asobs)
     led = S.load_ledger(root, "claude")
     assert led["splits"][0]["ratio"] == 2.0 and len(led["receivables"]) == 1 and led["dividends"] == []   # 배당은 받을 돈, 현금은 아직
     sh = led["positions"]["VOO"]["shares"]
     assert abs(led["receivables"][0]["amount_krw"] - sh * 1.5 * 1420.0) < 1e-6                              # 분할 후 수량 x 조정 주당 배당 x 환율
+
+
+def test_decision_waits_for_open_after_receipt_and_is_not_filled_with_past_open(tmp_path):
+    root = str(tmp_path)
+    put(root, dec())
+    # 접수가 11-27 새벽에 이루어졌으면 11-26 시가는 이미 지난 가격이다 -> 11-27 시가로 체결
+    _, fills = E.run(root, ["claude"], NOW, fetch=fake, fetch_events=noev, received_at=lambda d: "2026-11-27T03:00:00+00:00")
+    assert fills[0]["date"] == "2026-11-27" and fills[0]["received_at"] == "2026-11-27T03:00:00+00:00"
+    assert abs(fills[0]["price_krw"] - 510.0 * 1395 * 1.0005) < 1e-6        # 11-27 이전 마지막 환율 종가는 11-26(1395)
+
+
+def test_content_changed_after_receipt_before_fill_is_rejected(tmp_path):
+    root = str(tmp_path)
+    put(root, dec())
+    early = datetime(2026, 11, 26, 3, 0, tzinfo=timezone.utc)
+    E.run(root, ["claude"], early, fetch=fake, fetch_events=noev, received_at=asobs)       # 접수만 되고 개장 전이라 대기
+    put(root, dec(target_weight=0.9))                                                          # 접수 후 내용 변경
+    _, fills = E.run(root, ["claude"], NOW, fetch=fake, fetch_events=noev, received_at=asobs)
+    assert fills == [] and S.load_ledger(root, "claude")["rejects"] == [{"decision_id": "claude-2026-11-26-voo-01", "reason": "접수 후 내용이 바뀐 결정"}]
+
+
+def test_halted_bar_waits_and_repeated_rejects_are_not_duplicated(tmp_path):
+    root = str(tmp_path)
+    put(root, dec())
+
+    def halted(sym):
+        d = fake(sym)
+        return {k: (v[0], v[1], 0, v[1]) for k, v in d.items()} if sym != "KRW=X" else d
+    _, fills = E.run(root, ["claude"], NOW, fetch=halted, fetch_events=noev, received_at=asobs)
+    assert fills == []                                                                         # 거래량 0, 체결 안 함
+    put(root, dec(decision_id="claude-2026-11-26-voo-02", expires_at="2026-11-27T02:00:00+00:00"))   # 이미 만료된 결정
+    for _ in range(3):
+        E.run(root, ["claude"], NOW, fetch=fake, fetch_events=noev, received_at=asobs)
+    rej = [r for r in S.load_ledger(root, "claude")["rejects"] if r["decision_id"] == "claude-2026-11-26-voo-02"]
+    assert len(rej) == 1
+
+
+def test_total_return_benchmark_includes_dividend_effect_and_ledger_cannot_be_reset(tmp_path):
+    def withdiv(sym):
+        d = fake(sym)
+        if sym == "KRW=X":
+            return d
+        return {"2026-11-26": (500.0, 505.0, 10, 505.0), "2026-11-27": (510.0, 515.0, 10, 513.0), "2026-11-30": (520.0, 530.0, 10, 524.0)}
+    b = E.benchmarks("2026-11-26", withdiv)
+    plain = (530.0 * 1420 / (500.0 * 1385) - 1) * 100
+    assert b["VOO"]["return_pct"] != round(plain, 2)                                           # 조정종가 비율이 반영됨
+    root = str(tmp_path)
+    put(root, dec())
+    E.run(root, ["claude"], NOW, fetch=fake, fetch_events=noev, received_at=asobs)
+    led = S.load_ledger(root, "claude")
+    reset = dict(led, fills=[], cash_krw=10_000_000.0, positions={})
+    try:
+        S.save_ledger(root, reset)
+        assert False
+    except ValueError as e:
+        assert "리셋" in str(e)
+    try:
+        S.save_ledger(root, dict(led, seed_krw=20_000_000))
+        assert False
+    except ValueError:
+        pass

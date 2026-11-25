@@ -11,7 +11,7 @@ SLIPPAGE = 0.0005    # 불리한 쪽으로 붙는 체결 오차
 
 
 def new_ledger(account_id, seed=SEED_KRW):
-    return {"account_id": account_id, "seed_krw": seed, "cash_krw": float(seed), "positions": {}, "fills": [], "rejects": [], "receivables": [], "dividends": [], "splits": []}
+    return {"account_id": account_id, "seed_krw": seed, "cash_krw": float(seed), "positions": {}, "fills": [], "rejects": [], "receivables": [], "dividends": [], "splits": [], "received": {}}
 
 
 def equity_krw(ledger, marks):
@@ -33,7 +33,9 @@ def _px_krw(d, bar, fx):
 
 
 def _reject(ledger, d, why):
-    ledger["rejects"].append({"decision_id": d.get("decision_id"), "reason": why})
+    rec = {"decision_id": d.get("decision_id"), "reason": why}
+    if rec not in ledger["rejects"]:                      # 같은 거부는 한 번만 남긴다(실행마다 쌓이지 않게)
+        ledger["rejects"].append(rec)
     return None
 
 
@@ -60,11 +62,19 @@ def execute(ledger, d, bar, fx, equity, now):
         return None
     if d["currency"] == "USD" and not fx:
         return _reject(ledger, d, "환율 없음")
-    if D.parse_time(bar["date"] + "T00:00:00+00:00") < D.parse_time(d["observed_at"]).replace(hour=0, minute=0, second=0, microsecond=0):
+    eff = bar.get("effective_at")                        # 모의 체결 기준 시각(거래소 개장 시각, 시간대 포함)
+    if eff:
+        floor = max([D.parse_time(d["observed_at"])] + ([D.parse_time(bar["received_at"])] if bar.get("received_at") else []))
+        if D.parse_time(eff) < floor:
+            return _reject(ledger, d, "체결 시각이 관찰 또는 접수 시각보다 이전")
+    elif D.parse_time(bar["date"] + "T00:00:00+00:00") < D.parse_time(d["observed_at"]).replace(hour=0, minute=0, second=0, microsecond=0):
         return _reject(ledger, d, "체결 봉이 관찰 시각보다 이전")
+    if bar.get("volume") == 0:
+        return None                                      # 거래정지 의심: 체결하지 않고 다음 실행에서 다시 본다
     if not (isinstance(bar.get("open"), (int, float)) and bar["open"] > 0) or (d["currency"] == "USD" and not (isinstance(fx, (int, float)) and fx > 0)):
         return _reject(ledger, d, "시가 또는 환율이 비정상")
     open_px = _px_krw(d, bar, fx)
+    lim = None
     if d["order_type"] == "limit":
         lim = d["limit_price"] * (fx if d["currency"] == "USD" else 1)
         if (d["action"] == "buy" and open_px > lim) or (d["action"] == "sell" and open_px < lim):
@@ -72,6 +82,8 @@ def execute(ledger, d, bar, fx, equity, now):
     t = d["ticker"]
     if d["action"] == "buy":
         px = open_px * (1 + SLIPPAGE)
+        if lim is not None:
+            px = min(px, lim)                            # 슬리피지를 붙여도 지정가 한도를 넘지 않는다
         want = d["target_amount"] if d.get("target_amount") is not None else d["target_weight"] * equity
         amount = min(want, ledger["cash_krw"] / (1 + FEE))
         if amount < 1000:
@@ -83,38 +95,43 @@ def execute(ledger, d, bar, fx, equity, now):
         tot = p["shares"] * p["avg_cost_krw"] + amount
         p["shares"] += shares
         p["avg_cost_krw"] = tot / p["shares"]
-        rec = {"fill_id": fid, "decision_hash": dh, "decision_id": d["decision_id"], "date": bar["date"], "ticker": t, "side": "buy", "shares": shares,
+        rec = {"fill_id": fid, "decision_hash": dh, "observed_at": d["observed_at"], "received_at": bar.get("received_at"), "effective_at": bar.get("effective_at"), "recorded_at": now.isoformat(), "market": d["market"],  "decision_id": d["decision_id"], "date": bar["date"], "ticker": t, "side": "buy", "shares": shares,
                "price_krw": px, "fee_krw": amount * FEE, "amount_krw": amount}
     else:
         p = ledger["positions"].get(t)
         if not p or p["shares"] <= 0:
             return _reject(ledger, d, "보유 없음")
         px = open_px * (1 - SLIPPAGE)
+        if lim is not None:
+            px = max(px, lim)
         gross = p["shares"] * px
         fee = gross * FEE
         ledger["cash_krw"] += gross - fee
-        rec = {"fill_id": fid, "decision_hash": dh, "decision_id": d["decision_id"], "date": bar["date"], "ticker": t, "side": "sell", "shares": p["shares"],
+        rec = {"fill_id": fid, "decision_hash": dh, "observed_at": d["observed_at"], "received_at": bar.get("received_at"), "effective_at": bar.get("effective_at"), "recorded_at": now.isoformat(), "market": d["market"],  "decision_id": d["decision_id"], "date": bar["date"], "ticker": t, "side": "sell", "shares": p["shares"],
                "price_krw": px, "fee_krw": fee, "amount_krw": gross, "realized_krw": gross - fee - p["shares"] * p["avg_cost_krw"]}
         del ledger["positions"][t]
     ledger["fills"].append(rec)
     return rec
 
 
-def run_decisions(ledger, decisions, bars, fx_by_date, marks, now):
-    """결정 목록을 순서대로 체결한다. bars: {ticker: {"date","open"}}. 원본 ledger는 복사해서 돌려준다."""
+def run_decisions(ledger, decisions, plan, marks, now):
+    """결정 목록을 순서대로 체결한다. plan: {decision_id: (bar, fx)}. 원본 ledger는 복사해서 돌려준다.
+    체결 봉이 아직 없는 결정(다음 개장 전, 휴장)은 기록 없이 다음 실행으로 넘어간다."""
     out = copy.deepcopy(ledger)
     done = []
     for d in sorted(decisions, key=lambda x: (x.get("observed_at", ""), x.get("decision_id", ""))):
-        bar = bars.get(d.get("ticker"))
-        if not bar:
-            _reject(out, d, "체결 봉 없음")
+        errs = D.validate_decision(d, now) if isinstance(d, dict) else ["객체 아님"]
+        item = plan.get(d.get("decision_id")) if isinstance(d, dict) else None
+        if not item:
+            if errs and not any(f["decision_id"] == d.get("decision_id") for f in out["fills"]):
+                _reject(out, d if isinstance(d, dict) else {}, "; ".join(errs))      # 만료, 형식 오류는 한 번만 기록
             continue
+        bar, fx = item
         eq, _ = equity_krw(out, marks)
-        rec = execute(out, d, bar, fx_by_date.get(bar["date"]), eq, now)
+        rec = execute(out, d, bar, fx, eq, now)
         if rec:
             done.append(rec)
     return out, done
-
 
 DIV_PAY_LAG_DAYS = 21     # 가정: 야후에는 지급일이 없다. 배당락일 + 21일에 현금이 들어온다고 보고, 장부에 가정이라고 표시한다.
 
