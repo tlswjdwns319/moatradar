@@ -1,0 +1,61 @@
+{
+ "accounts": {
+  "claude": {
+   "cash_krw": 10000000,
+   "equity_krw": 10000000,
+   "fills": 0,
+   "history": [
+    {
+     "date": "2026-11-25",
+     "equity_krw": 10000000,
+     "return_pct": 0.0,
+     "valuation_complete": true
+    }
+   ],
+   "marks_missing": [],
+   "positions": [],
+   "receivables_krw": 0,
+   "recent_trades": [],
+   "rejects": 0,
+   "return_pct": 0.0
+  },
+  "gpt": {
+   "cash_krw": 10000000,
+   "equity_krw": 10000000,
+   "fills": 0,
+   "history": [
+    {
+     "date": "2026-11-25",
+     "equity_krw": 10000000,
+     "return_pct": 0.0,
+     "valuation_complete": true
+    }
+   ],
+   "marks_missing": [],
+   "positions": [],
+   "receivables_krw": 0,
+   "recent_trades": [],
+   "rejects": 0,
+   "return_pct": 0.0
+  }
+ },
+ "generated_at": "2026-11-25T23:26:54.655177+00:00",
+ "history": [
+  {
+   "accounts": {
+    "claude": {
+     "equity_krw": 10000000,
+     "return_pct": 0.0,
+     "valuation_complete": true
+    },
+    "gpt": {
+     "equity_krw": 10000000,
+     "return_pct": 0.0,
+     "valuation_complete": true
+    }
+   },
+   "date": "2026-11-25",
+   "voo_return_pct": null
+  }
+ ]
+}
