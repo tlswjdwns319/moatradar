@@ -75,6 +75,20 @@ def run(root, accounts, now, fetch=yahoo_daily):
                     px *= fx_days[sorted(fx_days)[-1]][1]
                 marks[t] = px
         new, done = L.run_decisions(led, decs, bars, fx_by_date, marks, now)
+        for t, pos in new["positions"].items():          # 이번 실행에서 새로 산 종목도 최신 종가로 평가
+            if t not in marks:
+                if t not in series:
+                    try:
+                        series[t] = fetch(t)
+                    except Exception:
+                        series[t] = None
+                if series.get(t):
+                    px = series[t][sorted(series[t])[-1]][1]
+                    if pos["currency"] == "USD":
+                        if fx_days is None:
+                            fx_days = fetch("KRW=X")
+                        px *= fx_days[sorted(fx_days)[-1]][1]
+                    marks[t] = px
         marks_all.update(marks)
         store.save_ledger(root, new)
         ledgers[a] = new
