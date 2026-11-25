@@ -2354,3 +2354,14 @@ def test_insurer_uses_float_growth_in_place_of_revenue_growth():
     assert _paper.grade_detail({"fin": "float", "revcagr3": 0.1})["checks"][2]["label"].startswith("3년 플로트")
     assert "3년 플로트 연평균 +10.0%" in _paper.numbers_note({"fin": "float", "revcagr3": 0.10})
     assert screen.metrics(_fin_annual(), px, [], "2026-06-01")["fin"] is True   # 플로트 항목이 없으면 매출 성장으로
+
+
+def test_fin_report_lists_financials_pass_and_blank_cells():
+    from moatradar import screen
+    h = {"PGR": {"roic": 0.3, "roic5min": 0.15, "de": 0.1, "fcfy": 0.07, "revcagr3": 0.1, "opm_chg3": 0.0, "fcf5pos": True, "fin": "float"},
+         "CB": {"roic": 0.13, "roic5min": 0.08, "de": 0.2, "fcfy": None, "revcagr3": 0.05, "opm_chg3": 0.0, "fcf5pos": True, "fin": True},
+         "AAPL": {"roic": 0.5, "fin": None}}
+    out = screen.fin_report(h)
+    assert "금융 방식으로 점수 매긴 종목 2개" in out[0] and "통과 1개 ['PGR']" in out[0]
+    assert any(x.strip().startswith("CB:") and "'fcfy'" in x for x in out)   # 빈칸을 그대로 보여준다
+    assert screen.fin_report(None)[0].startswith("금융주 점검")

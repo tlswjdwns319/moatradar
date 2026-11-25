@@ -98,6 +98,25 @@ def health_of(scored):
     return out
 
 
+FIN_WATCH = ("PGR", "CB", "AIG", "TRV", "ALL", "MET")
+
+
+def fin_report(health):
+    """금융주(보험, 은행) 점검 로그: 값과 못 채운 칸, 점수표 통과 여부. 백테스트 로그로 종목별 결과를 확인하려고 찍는다."""
+    fin = {t: h for t, h in (health or {}).items() if h.get("fin")}
+    rows = [t for t in FIN_WATCH if t in (health or {})] + sorted(t for t in fin if t not in FIN_WATCH)[:0]
+    ok = [t for t, h in fin.items() if all(h.get(k) is not None for k in ("roic", "roic5min", "de", "revcagr3", "opm_chg3", "fcfy"))
+          and h["roic"] >= 0.12 and h["roic5min"] >= 0.10 and h["de"] <= 1.0 and h["revcagr3"] >= 0 and h["opm_chg3"] >= -0.03
+          and h.get("fcf5pos") is not False and h["fcfy"] >= 0.06]
+    out = [f"금융주 점검: 금융 방식으로 점수 매긴 종목 {len(fin)}개, 버핏 점수표와 6% 수익률 문까지 통과 {len(ok)}개 {sorted(ok)}"]
+    for t in rows:
+        h = health[t]
+        miss = [k for k in ("roic", "roic5min", "de", "revcagr3", "opm_chg3", "fcfy") if h.get(k) is None]
+        out.append(f"  {t}: 금융방식={h.get('fin')} ROE={h.get('roic')} 5년최저={h.get('roic5min')} 순이익수익률={h.get('fcfy')} 부채={h.get('de')} "
+                   f"성장={h.get('revcagr3')} 이익률변화={h.get('opm_chg3')} 빈칸={miss}")
+    return out
+
+
 def attach_detail(period, scored, only=None):
     """선정 종목의 근거 수치를 규칙별 detail로 남긴다(매수 이유에 실제 값을 쓰려고). 값이 없으면 None 그대로(추정 안 함).
     티커가 아닌 항목(워크포워드 이름 등)과 빈 규칙은 건너뛴다."""
@@ -714,6 +733,7 @@ def run(universe, annuals, prices, bench, berk=(), open_out=None, insider=None, 
     if extended and periods and periods[-1]["date"] == dates[-2]:
         open_row, open_snap = periods.pop(), snaps.pop()
         attach_detail(open_row, open_snap[1])
+        open_row["health"] = health_of(open_snap[1])   # 지금 분기 기준 전 종목 사업 상태(보유 종목이 후보에서 빠져도 사업 악화를 보려고)
         if open_out is not None:
             open_out.append(open_row)
     if all_detail:   # 엔진 재생 백테스트용: 엔진이 쓰는 S2, S5, S6 후보의 근거 수치를 모든 분기에 남긴다(파일이 커지지 않게 이 3개 규칙만)
@@ -893,6 +913,7 @@ def main(data_dir, universe_name="sp500", pit=False):
              f"시도한 규칙 {TRIALS}개, 접수 {SPLIT} 이전은 탐색, 이후는 검증, 분기 교체, 왕복비용 {COST * 100:.1f}%. "
              + ("시점 보정판: 각 분기 시작일에 실제로 S&P 500에 있던 종목만 후보. 상장폐지로 가격이 없는 종목은 빠져 생존편향이 일부 남는다."
               if pit else "유니버스는 현재 구성 종목이라 생존편향이 있어 결과가 부풀려진다.")]
+    lines += fin_report(cur[0].get("health") if cur else None)
     for r in res:
         a, b = r["train"], r["test"]
         lines.append(f"{r['verdict']:6} {r['rule']} | {r['vs']} | {r['horizon']} | 탐색 {fmt(a['mean'])}(표본 {a['periods']}) | 검증 {fmt(b['mean'])} t={fmt(b['t'], False)}(표본 {b['periods']})")
