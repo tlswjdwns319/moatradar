@@ -22,6 +22,7 @@ TAGS = {
     "capex": ["PaymentsToAcquirePropertyPlantAndEquipment"],
     "shares": ["WeightedAverageNumberOfDilutedSharesOutstanding"],
     "ni": ["NetIncomeLoss"],
+    "fdebt": ["LongTermDebt", "LongTermDebtNoncurrent", "DebtInstrumentCarryingAmount", "SeniorLongTermNotes", "NotesPayable"],   # 금융주 전용 부채 태그(일반 기업 판정에는 안 쓴다)
     "rev": ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet"],
 }
 MERGE = {"rev"}  # 회계기준 변경으로 연도마다 태그가 바뀌는 항목은 태그를 합친다
