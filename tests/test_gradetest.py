@@ -46,3 +46,13 @@ def test_six_report_scores_price_agreement():
     assert all(r["feats"]["biz"] == 4 for r in rows)
     out = "\n".join(gradetest.six_report(rows))
     assert "총점 6/6" in out and "FCF 통과 x 낙폭" in out
+
+
+def test_dip_gate_only_blocks_when_set_and_not_deep_enough():
+    from moatradar import paper
+    closes = {"A": [100.0] * 300 + [85.0], "B": [100.0] * 301}
+    t = {"A": (True, ""), "B": (True, "")}
+    assert paper.apply_dip_gate(dict(t), ["A", "B"], closes, None) == t          # 꺼져 있으면 그대로
+    out = paper.apply_dip_gate(dict(t), ["A", "B"], closes, 0.10)
+    assert out["A"][0] is True and out["B"][0] is False and "52주" in out["B"][1]
+    assert paper.apply_dip_gate(dict(t), ["A"], closes, 0.20)["A"][0] is False   # -15%는 20% 문을 못 넘는다

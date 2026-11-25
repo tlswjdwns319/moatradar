@@ -1642,6 +1642,23 @@ def apply_a_grade(timing, tickers, dets, min_fcfy=None, top_floor=None):
     return timing
 
 
+DIP_GATE = None   # 시험용(None이면 꺼짐). 값이 있으면 새 매수는 52주 고점보다 이만큼 이상 빠진 종목만. 백테스트 변형에서만 켠다.
+
+
+def apply_dip_gate(timing, tickers, closes, dip=None):
+    """새 매수 문: 종가가 52주 고점 대비 dip 이상 빠졌을 때만 통과. dip이 None이면 아무것도 안 한다(라이브 기본)."""
+    if dip is None:
+        return timing
+    for t in tickers:
+        c = closes.get(t)
+        if not c or len(c) < 200:
+            continue
+        dd = c[-1] / max(c[-252:]) - 1
+        if dd > -dip:
+            timing[t] = (False, f"대기: 52주 고점 대비 {dd * 100:+.1f}% (-{dip * 100:.0f}% 이상 빠져야 함)")
+    return timing
+
+
 def apply_conv_floor(timing, tickers, dets, cmin=None):
     """근거 충족이 CONV_MIN 미만인 종목은 타이밍 판정을 대기로 덮는다(타이밍, 버핏 계좌가 이 판정을 쓴다)."""
     for t in tickers:
@@ -1742,6 +1759,9 @@ def account_inputs(last, closes, allowed=()):
     timing_base = apply_a_grade(apply_conv_floor({t: (True, "") for t in raw}, ab, sdet, LOOSE_CONV_MIN), ab, sdet, LOOSE_FCFY)   # 기본 계좌: 가격 추세는 안 보고 완화한 필터만
     nt = {t: (True, "") for t in raw}   # 버핏 계좌는 가격 추세를 안 본다(이동평균과 급락 필터 없음). 확신 점수 하한과 A급 FCF 조건은 그대로
     timing_b = apply_a_grade(apply_conv_floor(nt, [t for t in bpicks if t in raw], bdet), [t for t in bpicks if t in raw], bdet, top_floor=BUFFETT_TOP_FCFY)   # 버핏 계좌용: A급만
+    timing = apply_dip_gate(timing, ab, closes, DIP_GATE)
+    timing_base = apply_dip_gate(timing_base, ab, closes, DIP_GATE)
+    timing_b = apply_dip_gate(timing_b, [t for t in bpicks if t in raw], closes, DIP_GATE)
     etf = {t: etf_ok(closes[t]) for t in ETFS if t in closes}
     for t in HEDGES:   # 방어자산은 추세 규칙, 매매 방식은 ETF와 같다
         e = hedge_entry(t, closes[t], allowed, closes.get(t + "@KRW")) if t in closes else None

@@ -357,6 +357,30 @@ def run_gate_variants(periods, series):
     return out
 
 
+# 사전 등록(결과를 보기 전에 고정): 6개 체크 시험에서 가격 쪽은 FCF 수익률이 아니라 52주 고점 대비 낙폭만 갈렸다. 그 낙폭을 새 매수 문으로 넣으면 엔진 전체 결과가 나아지는지 본다.
+# 채택 규칙: 2023 전과 후 둘 다 지금(D0)보다 나아야 하고 낙폭(MDD)이 3%p 넘게 나빠지면 안 된다. (이름, 낙폭 문, 기본/타이밍 FCF 하한, 버핏 FCF 하한)
+DIP_VARIANTS = [("D0 지금", None, -1.0, 0.06), ("D1 낙폭 10% 문 추가", 0.10, -1.0, 0.06), ("D2 낙폭 20% 문 추가", 0.20, -1.0, 0.06),
+                ("D3 FCF 문 빼고 낙폭 20%(버핏은 S6 후보 FCF 6%가 미리 걸려 있어 S5에만 적용)", 0.20, -1.0, -1.0)]
+
+
+def run_dip_variants(periods, series):
+    keep = (paper.DIP_GATE, paper.LOOSE_FCFY, screen.MIN_FCFY)
+    out = []
+    try:
+        for name, dip, lf, bf in DIP_VARIANTS:
+            paper.DIP_GATE, paper.LOOSE_FCFY, screen.MIN_FCFY = dip, lf, bf
+            res = simulate(periods, series)
+            summ = summarize(res)
+            summ["name"] = name
+            rows = [x for x in res["monthly"] if "error" not in x]
+            summ["avg"] = {m: {"cash": round(sum(x[m]["cash"] for x in rows if x[m]["cash"] is not None) / max(1, len(rows)), 3),
+                               "n": round(sum(x[m]["n"] for x in rows) / max(1, len(rows)), 1)} for m in MODES}
+            out.append(summ)
+    finally:
+        paper.DIP_GATE, paper.LOOSE_FCFY, screen.MIN_FCFY = keep
+    return out
+
+
 def main(data_dir):
     base = Path(data_dir)
     src = base / "out" / "screen_sp500_pit.json"
@@ -370,6 +394,8 @@ def main(data_dir):
     sel = os.environ.get("ENGINEBT_SET", "").strip()
     if sel == "swap":
         variants = run_swap_variants(periods, series)
+    elif sel == "dip":
+        variants = run_dip_variants(periods, series)
     elif sel == "gate":
         variants = run_gate_variants(periods, series)
     elif sel == "sell":
@@ -379,7 +405,7 @@ def main(data_dir):
     else:
         variants = run_variants(periods, series)
     (base / "out").mkdir(parents=True, exist_ok=True)
-    (base / "out" / ({"buffett": "engine_backtest_buffett.json", "tbill": "engine_backtest_tbill.json", "sell": "engine_backtest_sell.json", "swap": "engine_backtest_swap.json", "gate": "engine_backtest_gate.json"}.get(os.environ.get("ENGINEBT_SET", "").strip(), "engine_backtest_variants.json"))).write_text(json.dumps({"variants": variants, "note": __doc__}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (base / "out" / ({"buffett": "engine_backtest_buffett.json", "tbill": "engine_backtest_tbill.json", "sell": "engine_backtest_sell.json", "swap": "engine_backtest_swap.json", "gate": "engine_backtest_gate.json", "dip": "engine_backtest_dip.json"}.get(os.environ.get("ENGINEBT_SET", "").strip(), "engine_backtest_variants.json"))).write_text(json.dumps({"variants": variants, "note": __doc__}, ensure_ascii=False, indent=1), encoding="utf-8")
     f = lambda x: "-" if x is None else f"{x * 100:.1f}%"
     lines = []
     for v in variants:

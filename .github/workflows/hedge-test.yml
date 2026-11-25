@@ -23,9 +23,11 @@ jobs:
         run: pip install -r requirements-dev.txt
       - name: Offline tests
         run: python -m pytest -q
-      - name: Grade test
+      - name: Dip gate test
+        env:
+          ENGINEBT_SET: dip
         run: |
-          python -m moatradar gradetest | tee grade.log
+          python -m moatradar enginebt | tee dip.log
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          cat grade.log >> "$GITHUB_STEP_SUMMARY"
+          cat dip.log >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
