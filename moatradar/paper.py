@@ -922,26 +922,17 @@ def _conv_lines(tk, s, rs=""):
 def _stock_trade_lines(t, s, tgt, rs, amt, won):
     """종목 거래 한 건을 3줄로. 첫 줄 무엇을, 둘째 줄 몇 주와 단계, 셋째 줄 이유. 새 숫자는 안 만들고 장부 사유와 요약에 있는 것만 옮긴다."""
     tk = t["ticker"]
-    out = [f"{'\U0001F7E2 샀다' if t['side'] == 'BUY' else '\U0001F534 팔았다'} {tlabel(tk)} {won}"]
+    pp = t.get("pnl_pct")
+    out = [f"{'\U0001F7E2 샀다' if t['side'] == 'BUY' else '\U0001F534 팔았다'} {tlabel(tk)} {won}"
+           + (f" ({pp * 100:+.1f}%)" if t["side"] == "SELL" and pp is not None else "")]
     if t["side"] == "SELL":
-        pp = t.get("pnl_pct", 0)
-        out.append(f"{t['qty']:.2f}주 \u00b7 " + ("벌었다" if pp > 0 else "잃었다" if pp < 0 else "본전") + f" {pp * 100:+.1f}% (${t.get('pnl_usd', 0):+,.2f})")
-        out.append(f"이유: {_sell_why(rs)}")
-        return out
-    fx = (t["krw"] / amt) if t.get("krw") and amt else None
+        return out + _sell_lines(rs)
     mt = re.match(r"(\d+)회차", rs)
     n = int(mt.group(1)) if mt else 1
-    if "첫 매수" in rs:
-        goal = (_man(tgt * fx) if fx else f"${tgt:,.0f}") if tgt else None
-        step = f"첫 매수: 이 종목에 넣을 목표 {goal} 중 1/3만 먼저 샀다" if goal else "첫 매수: 목표 금액 중 1/3만 먼저 샀다"
-    elif "하락 추가매수" in rs:
-        step = f"{n}회차 추가 매수: 평단보다 싸져서"
+    if "하락 추가매수" in rs:
+        out.append(f"{n}회차 추가 매수: 평단보다 싸져서")
     elif "상승 확인 추가매수" in rs:
-        step = f"{n}회차 추가 매수: 올라서 맞는 걸 확인하고"
-    else:
-        step = f"{n}회차 매수"
-    out.append(f"{t['qty']:.2f}주 \u00b7 1주 ${t['price']:,.2f}")
-    out.append(step)
+        out.append(f"{n}회차 추가 매수: 올라서 맞는 걸 확인하고")
     if "추가매수" in rs:
         return out
     items = (s.get("conv_items") or {}).get(tk)
@@ -1018,6 +1009,38 @@ def _dc_bubble(tk, s, items, good):
         end = ("그래서 1/3만 찔러본다", "값은 눈감고 사업 보고 조금만 담는다")[seed % 2]
         return f"값이 싸진 않다(번 현금 {fy * 100:.1f}%). " + (f"{quality}. " if quality else "") + end
     return "현금 수익률 값이 없어서 사업 점수만 보고 1/3만 담는다"
+
+
+_BROKEN_LIMIT = (("5년 최저 ROIC", "5% 미만"), ("5년 안에 FCF", "적자 해가 있으면"), ("ROIC", "6% 미만"), ("부채비율", "2배 초과"),
+                 ("3년 매출", "-5% 미만"), ("영업이익률", "-6%p 미만"))
+
+
+def _sell_lines(rs):
+    """왜 팔았는지: 게이지 한 줄, 실제 값과 기준, 말풍선. 장부 사유에 있는 숫자만 옮긴다."""
+    red = lambda k: "\U0001F7E5" * k + "\u2B1C" * (10 - k)
+    if "사업 악화" in rs:
+        bad = [x.strip() for x in rs.split(":", 1)[-1].split(", ") if x.strip()]
+        out = ["악화 " + red(min(10, round(len(bad) * 10 / 6))) + f" {len(bad)}/6", "이유:"]
+        for x in bad:
+            lim = next((l for k, l in _BROKEN_LIMIT if x.startswith(k)), None)
+            out.append(f"\u00b7 {x}" + (f" (기준 {lim}이면 악화)" if lim else ""))
+        out.append("\U0001F4AC " + ("사업이 기준선 밑으로 꺾였다. 들고 있을 이유 없어서 정리한다 게이야", "버틸 근거가 사라졌다. 미련 없이 던진다")[len(bad) % 2])
+        return out
+    if "교체" in rs:
+        m = re.search(r"(\S+) FCF 수익률 (-?[\d.]+)%로 비싸졌고 (\S+)는 ([\d.]+)%", rs)
+        if m:
+            old, new = float(m.group(2)), float(m.group(4))
+            ratio = new / old if old > 0 else None
+            k = 10 if ratio is None else max(0, min(10, round(ratio / 2 * 10)))
+            return [("교체 " + "\U0001F7E5" * k + "\u2B1C" * (10 - k) + (f" {ratio:.1f}배 (2배 넘으면 갈아탄다)" if ratio else " 비교 불가")), "이유:",
+                    f"\u00b7 {m.group(1)}는 FCF 수익률 {old:.1f}%로 비싸졌다", f"\u00b7 {m.group(3)}는 {new:.1f}%(만점 후보)",
+                    "\U0001F4AC 같은 돈이면 훨씬 싼 놈이 따로 있다. 갈아탄다 게이야"]
+        return ["이유: " + _sell_why(rs)]
+    if "연속 탈락" in rs:
+        m = re.search(r"(\d+)(?:거래일|회) 연속 탈락", rs)
+        d = int(m.group(1)) if m else DROP_SELL
+        return [f"탈락 {red(min(10, round(d * 10 / DROP_SELL)))} {d}/{DROP_SELL}거래일", "이유:", f"\u00b7 엔진 후보 명단에서 {d}번 연속 빠졌다", "\U0001F4AC 계속 후보에서 밀렸다. 정리한다"]
+    return ["이유: " + _sell_why(rs)]
 
 
 def _sell_why(rs):
