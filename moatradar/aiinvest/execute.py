@@ -36,7 +36,7 @@ BENCH = ("VOO", "VT")
 
 
 def benchmarks(since, fetch):
-    """기준일 종가 대비 최신 종가의 원화 수익률. 미국 ETF라 환율 변동까지 포함한다. 실패한 지표는 None."""
+    """기준일 시가(계좌 체결과 같은 기준, 수수료와 슬리피지는 제외) 대비 최신 종가의 원화 수익률. 환율 변동까지 포함한다. 최신 봉이 장중이면 장중 가격이다. 실패한 지표는 None."""
     out = {"since": since}
     try:
         fx = fetch("KRW=X")
@@ -49,7 +49,7 @@ def benchmarks(since, fetch):
             if not days or not fx:
                 raise ValueError("no data")
             fx0 = fx.get(days[0]) or fx[min(fx, key=lambda k: abs((datetime.fromisoformat(k) - datetime.fromisoformat(days[0])).days))]
-            p0 = d[days[0]][1] * fx0[1]
+            p0 = d[days[0]][0] * fx0[1]       # 계좌 체결과 같은 기준: 그날 시가, 그날 환율 종가
             p1 = d[days[-1]][1] * fx[sorted(fx)[-1]][1]
             out[b] = {"return_pct": round((p1 / p0 - 1) * 100, 2), "from": days[0], "to": days[-1]}
         except Exception:
