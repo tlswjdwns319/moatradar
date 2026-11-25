@@ -903,7 +903,7 @@ def test_paper_morning_text_has_reasons_amounts_and_cash():
     q = [{"side": "BUY", "ticker": "A", "qty": 1.5, "price": 100.0, "reason": "1회차, 첫 매수"},
          {"side": "SELL", "ticker": "C", "qty": 2.0, "price": 55.0, "reason": "엔진 선정에서 2회 연속 탈락해서 매도", "pnl_usd": 10.0, "pnl_pct": 0.1}]
     t = paper.morning_text("타이밍", "2026-11-24", s, q, [])
-    assert "샀다 A" in t and "첫 매수" in t and "1/3만 먼저" in t and "팔았다 C" in t and "현금 $9,000.00" in t and "B: 과열" in t
+    assert "샀다 A" in t and "팔았다 C" in t and "현금 $9,000.00" in t and "B: 과열" in t
     assert "거래가 없었다" in paper.morning_text("기본", "d", s, [], [])
 
 def test_paper_load_or_new_archives_when_seed_changes(tmp_path):
@@ -1358,9 +1358,9 @@ def test_paper_morning_text_has_gauges_and_ai_line_only_from_facts():
     seen = []
     t = paper.morning_text("버핏", "2026-11-24", s, q, [], comment=lambda facts: seen.append(facts) or "해설 한 줄이다 게이야")
     assert "VOO보다 1.20%p 앞섬" in t and "\U0001F7E5" in t   # 오르면 빨강 게이지(총 격차 한 줄만 남김)
-    assert "벌었다 +10.0%" in t and t.count("\U0001F4AC 해설 한 줄이다 게이야") == 3   # 계좌 1줄 + 거래 2건
+    assert "팔았다 C $110.00 (+10.0%)" in t and t.count("\U0001F4AC 해설 한 줄이다 게이야") == 3   # 계좌 1줄 + 거래 2건
     assert any("ROIC 20.0%" in f for f in seen)   # 해설에 넘기는 건 장부 사실뿐(사유 숫자 포함)
-    assert "첫 매수" in t and "이유:" in t
+    assert "이유:" in t
 
 def test_paper_morning_text_always_has_dc_style_line_even_when_ai_is_missing_or_fails():
     import re
@@ -1370,7 +1370,7 @@ def test_paper_morning_text_always_has_dc_style_line_even_when_ai_is_missing_or_
     boom = paper.morning_text("버핏", "d", s, q, [], comment=lambda f: (_ for _ in ()).throw(RuntimeError("x")))
     none = paper.morning_text("버핏", "d", s, q, [], comment=lambda f: None)
     for txt in (plain, boom, none):
-        assert txt.count("\U0001F4AC") == 1 and "샀다 A" in txt   # AI가 안 되면 맨 위 한 줄만(같은 문장 반복 안 함)
+        assert txt.count("\U0001F4AC") == 2 and "샀다 A" in txt   # AI가 안 되면 맨 위 한 줄과 매도 사유 말풍선만(같은 문장 반복 안 함)
     ai = paper.morning_text("버핏", "d", s, q, [], comment=lambda f: "게이야 이건 AI가 쓴 문장이다 알겠냐")
     assert "이건 AI가 쓴 문장" in ai
     # 정해진 문장에는 숫자가 없다(새 숫자를 만들 수 없다)
@@ -1396,9 +1396,9 @@ def test_paper_morning_text_shows_korean_name_usd_and_krw_separately_without_inv
     s, q = _report_inputs()
     q[0]["ticker"], q[0]["krw"], q[0]["fx"] = "NVDA", 201450.0, 1343.0
     t = paper.morning_text("버핏", "d", s, q, [])
-    assert "샀다 엔비디아(NVDA) 20.1만원" in t and "1.50주 \u00b7 1주 $100.00" in t
-    assert "팔았다 C" in t and "2.00주" in t   # 한글명이 없으면 티커 그대로, 원화 기록이 없으면 없다고 쓴다(환산 안 함)
-    assert "목표 " in t and "만원 중 1/3" in t   # 첫 매수가 목표의 1/3이라는 걸 금액으로 보여준다
+    assert "샀다 엔비디아(NVDA) 20.1만원" in t
+    assert "팔았다 C" in t   # 한글명이 없으면 티커 그대로, 원화 기록이 없으면 없다고 쓴다(환산 안 함)
+    assert "1/3만" not in t and "주 \u00b7 1주" not in t   # 뭘 얼마나 샀는지 세부는 뺀다(엔진이 알아서 산다)
     assert paper.tlabel("ZZZZ") == "ZZZZ"
 
 def test_paper_base_and_timing_accounts_can_buy_etf_when_rule_ok(monkeypatch):
@@ -1822,7 +1822,7 @@ def test_paper_morning_text_shows_business_score_from_reason_only():
     q[0]["reason"] = "1회차, 첫 매수, ROIC 20.0%, FCF 수익률 10.9%, 근거 충족 4/5"
     s["grades"] = {q[0]["ticker"]: "A+"}
     t = paper.morning_text("버핏", "d", s, q, [])
-    assert "이유: 사업 점수 4/5, FCF 수익률 10.9%(높을수록 쌈), 등급 A+" in t and "목표의 33% 채움" in t   # 항목 값이 없을 땐 사유의 점수만, 목표 채움 게이지는 붙는다
+    assert "이유: 사업 점수 4/5, FCF 수익률 10.9%(높을수록 쌈), 등급 A+" in t and "확신 " in t and "4/5" in t   # 항목 값이 없을 땐 사유의 점수와 확신 게이지만
     q[0]["reason"] = "1회차, 첫 매수"
     t2 = paper.morning_text("버핏", "d", s, q, [])   # 사유에 점수가 없으면 점수를 지어내지 않는다
     assert "사업 점수" not in t2
@@ -1927,8 +1927,8 @@ def test_paper_morning_text_lists_holdings_with_grade_fill_and_etf_line():
                       {"ticker": "SGOV", "value": 743.0, "value_krw": 999000.0, "pnl_pct": 0.0, "fill_pct": 2.0}]
     s["grades"] = {"CTAS": "A0"}
     t = paper.morning_text("버핏", "d", s, [], [])
-    assert "지금 들고 있는 종목 1개" in t and "등급 A0 \u00b7 목표의 33%만 샀음 (더 살 예정)" in t
-    assert "ETF: " in t and "SGOV" in t and "\U0001F7E9\U0001F7E9\U0001F7E9\u2B1C" in t   # 목표 33% 게이지
+    assert "지금 들고 있는 종목 1개" in t and "등급 A0" in t and "목표의" not in t   # 목표 채움은 안 적는다
+    assert "ETF: " in t and "SGOV" in t
     s["grades"] = {}
     assert "등급" not in paper.morning_text("버핏", "d", s, [], [])   # 등급이 없으면 지어내지 않는다
 
@@ -2011,20 +2011,29 @@ def test_paper_every_trade_gets_a_reason_line():
     s, q = _report_inputs()
     q.append(dict(q[0], ticker="ZZZ", reason="1회차, 첫 매수"))
     t = paper.morning_text("버핏", "d", s, q, [])
-    assert t.count("이유: ") == 3   # 매수 두 건과 매도 한 건, 하나도 빠지지 않는다
+    assert t.count("이유:") == 3   # 매수 두 건과 매도 한 건, 하나도 빠지지 않는다
 
-def test_paper_buy_reason_lists_each_check_with_value_and_criterion():
+def test_paper_buy_reason_is_written_from_real_values_with_conviction_gauge_and_bubble():
     from moatradar import paper
-    d = {"fcfy": 0.061, "de": 0.52, "revcagr3": 0.096, "opm_chg3": -0.01, "roic5min": None}
+    d = {"fcfy": 0.109, "de": 0.12, "revcagr3": 0.096, "opm_chg3": -0.01, "roic5min": None}
     it = paper.conv_items(d)
-    assert [c for _, _, c in it] == [True, True, True, False, False] and it[0][1] == "6.1%" and it[4][1] == "값 없음"
+    assert [c for _, _, c in it] == [True, True, True, False, False] and it[0][1] == "10.9%" and it[4][1] == "값 없음"
     s, q = _report_inputs()
     tk = q[0]["ticker"]
+    q[0]["reason"] = "1회차, 첫 매수, 근거 충족 3/5"
     s["conv"] = {tk: [3, 5]}; s["conv_items"] = {tk: [list(x) for x in it]}
+    s["grade_details"] = {tk: {"checks": [{"key": k, "value": d[k]} for k in ("fcfy", "de", "revcagr3", "opm_chg3", "roic5min")]}}
     t = paper.morning_text("버핏", "d", s, q, [])
-    assert "이유: 재무 5개 중 3개 통과" in t
-    assert "\u00b7 통과 FCF 수익률 6.1% (기준 5% 이상)" in t and "\u00b7 미달 영업이익률 변화 -1.0%p (기준 줄지 않음)" in t
-    assert "\u00b7 미달 5년 최저 ROIC 값 없음 (기준 10% 이상)" in t   # 값이 없으면 없다고 적고 미달로 센다
+    assert "확신 " + "\U0001F7E9" * 6 + "\u2B1C" * 4 + " 3/5" in t
+    assert "\u00b7 번 현금이 시총의 10.9%라 싼 편" in t and "\u00b7 빚 0.12배, 사실상 무차입" in t
+    assert "\u00b7 (찜찜) 이익률 -1.0%p 깎임" in t and "\u00b7 (찜찜) 5년치 ROIC 자료 없음" in t   # 값이 없으면 없다고 적는다
+    assert "\U0001F4AC 번 현금이 시총의 10.9%나 된다." in t   # 싸면 얼마나 싼지로 시작하는 말풍선
+    d2 = dict(d, fcfy=0.03)
+    s["conv_items"] = {tk: [list(x) for x in paper.conv_items(d2)]}
+    s["grade_details"][tk]["checks"][0]["value"] = 0.03
+    t2 = paper.morning_text("버핏", "d", s, q, [])
+    assert "\U0001F4AC 값이 싸진 않다(번 현금 3.0%)" in t2   # 안 싸면 안 싸다고 먼저 말한다
+
 
 def test_paper_all_three_accounts_use_buffett_filter_for_new_buys():
     from moatradar import paper
@@ -2240,3 +2249,17 @@ def test_report_buy_reason_takes_actual_fcf_value_not_rule_threshold_text():
     q[0]["reason"] = "1회차, 첫 매수, S6 선정(점수표 통과 + FCF 수익률 6% 이상), FCF 수익률 10.9%, 근거 충족 5/5"
     t = paper.morning_text("버핏", "d", s, q, [])
     assert "FCF 수익률 10.9%(높을수록 쌈)" in t and "번현금" not in t
+
+
+def test_paper_sell_reason_gauge_from_ledger_reason_only(monkeypatch):
+    from moatradar import paper
+    monkeypatch.setattr(paper, "DROP_SELL", 60)
+    L = paper._sell_lines("사업 악화: ROIC 5%, 부채비율 2.3배, 3년 매출 -8%")
+    assert L[0].startswith("악화 ") and L[0].endswith("3/6")
+    assert "· ROIC 5% (기준 6% 미만이면 악화)" in L and "· 부채비율 2.3배 (기준 2배 초과이면 악화)" in L
+    assert any(x.startswith("\U0001F4AC") for x in L)
+    sw = paper._sell_lines("더 좋은 기회로 교체: AAA FCF 수익률 4.0%로 비싸졌고 BBB는 11.0%(만점 후보)")
+    assert "2.8배" in sw[0] and "· AAA는 FCF 수익률 4.0%로 비싸졌다" in sw and "· BBB는 11.0%(만점 후보)" in sw
+    dr = paper._sell_lines("엔진 선정에서 60거래일 연속 탈락해서 매도")
+    assert dr[0].endswith("60/60거래일")
+    assert paper._sell_lines("ROIC 신뢰 불가라 정리")[0].startswith("이유:")
