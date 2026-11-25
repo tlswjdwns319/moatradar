@@ -253,3 +253,50 @@ def export_main():
     for r in out["rejected_files"][:10]:
         print(" 거부:", r)
     return 0
+
+
+def decide_main():
+    """aidecide: 승인된(approved_for_decision + 상대 AI 교차검증 + 해시 잠금) 분석만 결정 파일로 바꾼다. LLM 호출 없음, 비용 없음.
+    자율 모드가 아닌 계좌는 파일을 쓰지 않고 만들어질 결정만 출력한다(초안 전용). 가격 청산 규칙은 시세가 없어 여기서는 판단하지 않고 보류로 보고한다."""
+    from datetime import datetime, timezone
+    from . import autonomy, evidence as E, learning, rules, store
+    now = datetime.now(timezone.utc)
+    root = os.environ.get("AIROOT", "data/ai")
+    authored = os.environ.get("AI_AUTHORED", "ai")
+    cfg = autonomy.load(os.environ.get("AI_AUTONOMY", os.path.join(authored, "AUTONOMY.json")))
+    known = E.known_ids(root)
+    total = 0
+    for acct in ("gpt", "claude"):
+        mode = autonomy.mode(cfg, acct, authored)
+        ddir = os.path.join(root, "decisions", acct)
+        existing = set(n[:-5] for n in os.listdir(ddir)) if os.path.isdir(ddir) else set()
+        lessons = learning.load_lessons(authored, acct)
+        led = store.load_ledger(root, acct)
+        adir = os.path.join(authored, "analysis", acct)
+        for fn in sorted(os.listdir(adir)) if os.path.isdir(adir) else []:
+            if not fn.endswith(".json"):
+                continue
+            try:
+                a = json.load(open(os.path.join(adir, fn), encoding="utf-8"))
+            except ValueError:
+                print(acct, fn, "JSON 오류, 건너뜀")
+                continue
+            if a.get("status") != "approved_for_decision":
+                continue
+            ds, errs = rules.entry_decisions(a, now, known, lessons, existing)
+            hits = rules.triggered_exits(a, led, {}, {}, now.date().isoformat())
+            ds += rules.exit_decisions(a, hits, now, existing)
+            for h in hits:
+                if "판단 불가" in h[2]:
+                    print(acct, fn, "보류:", h[0], h[2])
+            if errs:
+                print(acct, fn, "거부:", errs[:3])
+            for d in ds:
+                if mode == "autonomous":
+                    os.makedirs(ddir, exist_ok=True)
+                    json.dump(d, open(os.path.join(ddir, d["decision_id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                    existing.add(d["decision_id"])
+                    total += 1
+                print(acct, "[쓰기]" if mode == "autonomous" else "[초안 전용, 쓰지 않음]", d["action"], d["ticker"], d.get("target_weight", "전량"))
+    print(f"결정 파일 {total}개 작성")
+    return 0

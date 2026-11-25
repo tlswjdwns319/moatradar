@@ -31,3 +31,12 @@ def test_export_runs_after_ledger_commit_and_cannot_block_it():
     block = W[W.index("name: Export community"):W.index("name: Notify export failure")]
     assert "continue-on-error: true" in block and "id: export" in block                 # 내보내기 실패가 장부 단계를 막지 않는다
     assert "steps.export.outcome == 'failure'" in W                                      # 실패는 조용히 넘기지 않고 알린다
+
+
+def test_decide_step_runs_before_exec_cannot_block_it_and_costs_nothing():
+    w = open(".github/workflows/ai-exec.yml", encoding="utf-8").read()
+    i, j = w.index("python -m moatradar aidecide"), w.index("python -m moatradar aiexec")
+    assert i < j
+    step = w[w.rindex("- name:", 0, i):i]
+    assert "continue-on-error: true" in step                                            # 결정 생성이 실패해도 기존 체결은 돈다
+    assert "secrets." not in w[w.rindex("- name:", 0, i):j] and "API_KEY" not in w      # 유료 키를 쓰지 않는다

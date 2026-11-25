@@ -26,6 +26,7 @@ def main(argv=None):
     sub.add_parser("aidata", help="AI 투자 단계 1: 전체 유니버스 시세 수집 시험(읽기만, Actions 전용)")
     sub.add_parser("aiexec", help="AI 계좌 결정 체결(수동)")
     sub.add_parser("aievidence", help="AI 분석 대상 종목의 증거 팩 수집")
+    sub.add_parser("aidecide", help="승인된 AI 분석을 결정 파일로 변환(자율 승인된 계좌만 기록)")
     sub.add_parser("aiexport", help="AI 커뮤니티와 분석 데이터를 UI용 JSON으로 내보내기")
     sub.add_parser("aidemo", help="AI 체결 끝까지 시험(임시 폴더, 레포에 안 씀)")
     sub.add_parser("etfentry", help="ETF 편입 규칙 시험(Yahoo 필요)")
@@ -89,6 +90,10 @@ def main(argv=None):
     if args.cmd == "aievidence":
         from .aiinvest import run
         return run.evidence_main()
+
+    if args.cmd == "aidecide":
+        from .aiinvest import run
+        return run.decide_main()
 
     if args.cmd == "aiexport":
         from .aiinvest import run
