@@ -73,3 +73,28 @@ def test_bad_price_or_fx_is_rejected_not_traded():
     for bar, fx in (({"date": "2026-11-27", "open": 0}, 1400.0), ({"date": "2026-11-27", "open": 100.0}, 0), ({"date": "2026-11-27", "open": -5}, 1400.0), (BAR, None)):
         assert L.execute(led, dec(), bar, fx, 1e7, NOW) is None
     assert led["fills"] == [] and led["cash_krw"] == L.SEED_KRW
+
+
+def test_split_adjusts_shares_once_and_ignores_splits_before_purchase():
+    led = L.new_ledger("gpt")
+    L.execute(led, dec(), BAR, 1400.0, 10_000_000, NOW)
+    sh, avg = led["positions"]["NVDA"]["shares"], led["positions"]["NVDA"]["avg_cost_krw"]
+    L.apply_corporate_actions(led, "NVDA", {"2026-11-20": 10.0, "2026-12-03": 10.0}, {}, {}, "2026-12-05")
+    L.apply_corporate_actions(led, "NVDA", {"2026-12-03": 10.0}, {}, {}, "2026-12-06")             # 재실행해도 한 번만
+    p = led["positions"]["NVDA"]
+    assert abs(p["shares"] - sh * 10) < 1e-9 and abs(p["avg_cost_krw"] - avg / 10) < 1e-9          # 매수 전 분할(11-20)은 무시
+    assert abs(p["shares"] * p["avg_cost_krw"] - sh * avg) < 1e-6                                   # 투자 원금 보존
+
+
+def test_dividend_is_receivable_at_ex_date_and_cash_only_after_assumed_pay_date():
+    led = L.new_ledger("gpt")
+    L.execute(led, dec(), BAR, 1400.0, 10_000_000, NOW)
+    sh, cash0 = led["positions"]["NVDA"]["shares"], led["cash_krw"]
+    L.apply_corporate_actions(led, "NVDA", {}, {"2026-12-05": 0.5, "2026-11-20": 9.9}, {"2026-12-05": 1400.0, "2026-11-20": 1400.0}, "2026-12-06")
+    assert len(led["receivables"]) == 1 and led["cash_krw"] == cash0                                # 매수 전 배당락 제외, 현금은 아직
+    L.settle_receivables(led, "2026-12-10")
+    assert led["cash_krw"] == cash0 and len(led["receivables"]) == 1                                # 지급 가정일 전
+    L.settle_receivables(led, "2026-12-26")
+    assert abs(led["cash_krw"] - (cash0 + sh * 0.5 * 1400.0)) < 1e-6 and led["dividends"][0]["pay_date_is_assumed"] is True
+    L.apply_corporate_actions(led, "NVDA", {}, {"2026-12-05": 0.5}, {"2026-12-05": 1400.0}, "2026-12-27")
+    assert led["receivables"] == []                                                                 # 이미 정산된 배당은 다시 안 생김

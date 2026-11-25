@@ -23,6 +23,17 @@ def yahoo_daily(symbol, opener=urllib.request.urlopen):
     return out
 
 
+def yahoo_events(symbol, opener=urllib.request.urlopen):
+    """최근 3개월 분할 {날짜: 배수}와 배당 {배당락일: 주당 금액}."""
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=3mo&interval=1d&events=div%7Csplit"
+    with opener(urllib.request.Request(url, headers=UA), timeout=25) as r:
+        j = json.loads(r.read().decode("utf-8"))
+    ev = j["chart"]["result"][0].get("events") or {}
+    sp = {datetime.fromtimestamp(v["date"], timezone.utc).strftime("%Y-%m-%d"): v["numerator"] / v["denominator"] for v in (ev.get("splits") or {}).values()}
+    dv = {datetime.fromtimestamp(v["date"], timezone.utc).strftime("%Y-%m-%d"): v["amount"] for v in (ev.get("dividends") or {}).values()}
+    return sp, dv
+
+
 def first_bar_after(days, observed_at):
     """관찰일 다음 거래일의 봉. 관찰일 당일 시가는 이미 지난 정보일 수 있어 쓰지 않는다."""
     obs = D.parse_time(observed_at).date()
@@ -57,7 +68,7 @@ def benchmarks(since, fetch):
     return out
 
 
-def run(root, accounts, now, fetch=yahoo_daily):
+def run(root, accounts, now, fetch=yahoo_daily, fetch_events=yahoo_events):
     """root 아래 decisions를 읽어 체결하고 ledgers와 summary.json을 쓴다. 반환: (summary, 체결 목록)."""
     series, fx_days = {}, None
     ledgers, all_fills, marks_all = {}, [], {}
@@ -100,6 +111,19 @@ def run(root, accounts, now, fetch=yahoo_daily):
                     px *= fx_days[sorted(fx_days)[-1]][1]
                 marks[t] = px
         new, done = L.run_decisions(led, decs, bars, fx_by_date, marks, now)
+        for t in list(new["positions"]):                  # 분할과 배당 반영 후 현금 정산
+            try:
+                sp, dv = fetch_events(t)
+                if new["positions"][t]["currency"] == "USD" and dv:
+                    if fx_days is None:
+                        fx_days = fetch("KRW=X")
+                    fxd = {k: v[1] for k, v in fx_days.items()}
+                else:
+                    fxd = {}
+                L.apply_corporate_actions(new, t, sp, dv, fxd, now.strftime("%Y-%m-%d"))
+            except Exception as e:
+                new["rejects"].append({"decision_id": None, "reason": f"분할 배당 조회 실패 {t} {type(e).__name__}"})
+        L.settle_receivables(new, now.strftime("%Y-%m-%d"))
         for t, pos in new["positions"].items():          # 이번 실행에서 새로 산 종목도 최신 종가로 평가
             if t not in marks:
                 if t not in series:

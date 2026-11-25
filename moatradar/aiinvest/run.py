@@ -168,6 +168,8 @@ def demo_main():
              "expires_at": (obs + timedelta(days=7)).isoformat(), "rationale": "end to end demo", "source_ids": [], "state": "proposed"}
         os.makedirs(os.path.join(root, "decisions", "claude"), exist_ok=True)
         json.dump(d, open(os.path.join(root, "decisions", "claude", did + ".json"), "w", encoding="utf-8"))
+    for sym in ("VOO", "069500.KS", "AAPL", "005930.KS"):
+        print("이벤트", sym, execute.yahoo_events(sym))
     for sym in ("VOO", "KRW=X", "069500.KS"):
         dd = execute.yahoo_daily(sym)
         print("원본", sym, {k: v for k, v in sorted(dd.items())[-6:]})
@@ -176,5 +178,5 @@ def demo_main():
     for f in fills:
         print(f["ticker"], f["side"], f["date"], f"가격(원) {f['price_krw']:.1f}", f"금액(원) {f['amount_krw']:.0f}", f"수수료(원) {f['fee_krw']:.0f}")
     print("벤치마크:", json.dumps(summ.get("benchmarks"), ensure_ascii=False))
-    print("계좌 요약:", {k: {kk: vv for kk, vv in v.items() if kk in ("equity_krw", "return_pct", "vs_voo_pp")} for k, v in summ["accounts"].items()})
+    print("계좌 요약:", {k: {kk: vv for kk, vv in v.items() if kk in ("equity_krw", "return_pct", "vs_voo_pp", "fills", "rejects")} for k, v in summ["accounts"].items()})
     return 0

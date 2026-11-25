@@ -11,7 +11,7 @@ SLIPPAGE = 0.0005    # 불리한 쪽으로 붙는 체결 오차
 
 
 def new_ledger(account_id, seed=SEED_KRW):
-    return {"account_id": account_id, "seed_krw": seed, "cash_krw": float(seed), "positions": {}, "fills": [], "rejects": []}
+    return {"account_id": account_id, "seed_krw": seed, "cash_krw": float(seed), "positions": {}, "fills": [], "rejects": [], "receivables": [], "dividends": [], "splits": []}
 
 
 def equity_krw(ledger, marks):
@@ -79,7 +79,7 @@ def execute(ledger, d, bar, fx, equity, now):
         shares = amount / px
         cost = amount * (1 + FEE)
         ledger["cash_krw"] -= cost
-        p = ledger["positions"].setdefault(t, {"shares": 0.0, "avg_cost_krw": 0.0, "market": d["market"], "currency": d["currency"]})
+        p = ledger["positions"].setdefault(t, {"shares": 0.0, "avg_cost_krw": 0.0, "market": d["market"], "currency": d["currency"], "opened": bar["date"]})
         tot = p["shares"] * p["avg_cost_krw"] + amount
         p["shares"] += shares
         p["avg_cost_krw"] = tot / p["shares"]
@@ -114,3 +114,44 @@ def run_decisions(ledger, decisions, bars, fx_by_date, marks, now):
         if rec:
             done.append(rec)
     return out, done
+
+
+DIV_PAY_LAG_DAYS = 21     # 가정: 야후에는 지급일이 없다. 배당락일 + 21일에 현금이 들어온다고 보고, 장부에 가정이라고 표시한다.
+
+
+def apply_corporate_actions(ledger, ticker, splits, dividends, fx_by_date, today):
+    """분할과 배당을 장부에 반영한다. splits: {날짜: 배수}, dividends: {배당락일: 주당 금액(현지통화)}.
+    분할: 매수일 이후 분할만 수량을 늘리고 평단을 낮춘다(한 번만). 가격은 야후가 소급 조정하므로 수량도 맞춰야 평가가 맞는다.
+    배당: 배당락일에 보유 중이면 받을 돈(receivable)으로 기록하고, 지급 가정일이 지나면 현금으로 넣는다. 배당락 권리와 실제 입금을 분리한다.
+    세금과 환전 수수료는 반영하지 않는다(한계). 야후 배당은 분할 소급 조정값이라 분할 반영 후 수량을 곱한다."""
+    p = ledger["positions"].get(ticker)
+    if not p:
+        return
+    opened = p.get("opened", "0000-00-00")
+    done = {x["date"] for x in ledger["splits"] if x["ticker"] == ticker}
+    for day, ratio in sorted(splits.items()):
+        if day > opened and day not in done and ratio and ratio > 0:
+            p["shares"] *= ratio
+            p["avg_cost_krw"] /= ratio
+            ledger["splits"].append({"ticker": ticker, "date": day, "ratio": ratio})
+    seen = {x["ex_date"] for x in ledger["receivables"] + ledger["dividends"] if x["ticker"] == ticker}
+    for day, per_share in sorted(dividends.items()):
+        if day > opened and day not in seen and per_share and per_share > 0:
+            fx = 1.0 if p["currency"] == "KRW" else fx_by_date.get(day)
+            if not fx:
+                continue
+            from datetime import date, timedelta
+            pay = (date.fromisoformat(day) + timedelta(days=DIV_PAY_LAG_DAYS)).isoformat()
+            ledger["receivables"].append({"ticker": ticker, "ex_date": day, "pay_date_assumed": pay, "amount_krw": per_share * p["shares"] * fx})
+
+
+def settle_receivables(ledger, today):
+    """지급 가정일이 지난 받을 돈을 현금으로 옮긴다."""
+    keep = []
+    for r in ledger["receivables"]:
+        if r["pay_date_assumed"] <= today:
+            ledger["cash_krw"] += r["amount_krw"]
+            ledger["dividends"].append(dict(r, paid_date=today, pay_date_is_assumed=True))
+        else:
+            keep.append(r)
+    ledger["receivables"] = keep
