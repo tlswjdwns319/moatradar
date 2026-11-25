@@ -198,6 +198,7 @@ def _watch_tickers(root, authored="ai"):
         p = os.path.join(root, "ledgers", acc + ".json")
         if os.path.exists(p):
             t |= set(json.load(open(p, encoding="utf-8"))["positions"])
+    t |= {x.strip() for x in os.environ.get("AI_EXTRA_TICKERS", "").split(",") if x.strip()}       # 시험과 수동 확인용 추가 종목
     return sorted(t)
 
 
@@ -229,7 +230,12 @@ def evidence_main():
         pack, errs = E.collect(tk, mk, fetchers, now)
         errors += errs
         E.save_pack(root, now.strftime("%Y-%m-%d"), pack)
-        print(tk, len(pack["items"]), "items", errs)
+        kinds = {}
+        for i in pack["items"]:
+            kinds[i["kind"]] = kinds.get(i["kind"], 0) + 1
+        print(tk, len(pack["items"]), "items", kinds, errs)
+        for i in pack["items"][:3]:
+            print("   ", i["kind"], (i.get("published_at") or "")[:10], i["title"][:90])
     print("오류", len(errors), errors[:10])
     return 0
 
