@@ -2441,6 +2441,6 @@ def test_paper_morning_text_shows_hold_and_buy_grade_and_warning():
     assert "보유 C0 · 매수 B0" in t and "경고: 매도 조건 사업 악화: ROIC 3%" in t
     s["hold_sells_on_warning"] = False   # 기본, 타이밍 계좌는 이 사유로 안 판다: 경고라고 쓰면 거짓이 된다
     t = paper.morning_text("기본", "d", s, [], [])
-    assert "참고: 사업 악화: ROIC 3% (이 계좌는 이 사유로 팔지 않는다)" in t and "경고: 매도 조건" not in t
+    assert "참고: 사업 악화: ROIC 3% (이 계좌는 이 기준으로는 안 팔고, 선정에서 60일 연속 빠지면 판다)" in t and "경고: 매도 조건" not in t
     s["hold_grades"] = {"CTAS": {"grade": None, "unrated": True}}
     assert "보유 미평가 · 매수 B0" in paper.morning_text("버핏", "d", s, [], [])

@@ -1148,7 +1148,7 @@ def _morning_raw(label, today, s, queue, extras, comment=None):
                 lines.append(f"보유 {hs}" + (f" \u00b7 매수 {g}" if g else ""))
                 if hg.get("warning"):
                     lines.append(f"경고: 매도 조건 {hg['warning']}" if s.get("hold_sells_on_warning")
-                                 else f"참고: {hg['warning']} (이 계좌는 이 사유로 팔지 않는다)")
+                                 else f"참고: {hg['warning']} (이 계좌는 이 기준으로는 안 팔고, 선정에서 60일 연속 빠지면 판다)")
             elif g:
                 lines.append(f"등급 {g}")
             if cv:
@@ -1308,7 +1308,7 @@ def mark_account(ledger, prices, today, now, fx, fx_ref=None, label="", dets=Non
             if t in waits:
                 hg[t]["add_wait"] = waits[t]
         s["hold_scheme"], s["hold_legend"], s["hold_grades"] = HOLD_SCHEME, HOLD_LEGEND, hg
-        s["hold_sells_on_warning"] = bool(sells_on_warning)   # 실제로 이 사유로 파는 계좌는 버핏뿐. 기본, 타이밍은 경고만 보여준다
+        s["hold_sells_on_warning"] = bool(sells_on_warning)   # 실제로 이 사유로 파는 계좌는 버핏뿐. 기본, 타이밍은 이 기준으로 안 팔고 선정 탈락(60거래일 연속)으로 판다
     return s
 
 
