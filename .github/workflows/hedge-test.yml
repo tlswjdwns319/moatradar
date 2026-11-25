@@ -28,6 +28,8 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           AIDATA_WORKERS: "8"
+          AIDATA_LIMIT: "50"
+          AIDATA_KRFIN_N: "150"
         run: |
           python -m moatradar aidata 2>&1 | tee aidata.log
           echo '```' >> "$GITHUB_STEP_SUMMARY"

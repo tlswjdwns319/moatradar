@@ -55,6 +55,7 @@ def main():
     if os.environ.get("DART_API_KEY"):
         try:
             dart_test()
+            krfin_test(int(os.environ.get('AIDATA_KRFIN_N', '150')))
         except Exception as e:
             print("DART 시험 오류:", type(e).__name__, str(e)[:200].replace(os.environ.get("DART_API_KEY", "x"), "***"))
     return 0
@@ -81,3 +82,46 @@ def classify_failures():
     j = json.loads(edgar.http_get("https://www.sec.gov/files/company_tickers_exchange.json").decode("utf-8"))
     ex = {market.yahoo_symbol(r[2]): (r[3] or "none", r[1]) for r in j["data"]}
     return ex, _re
+
+
+def krfin_test(n):
+    """한국 종목 표본으로 5개 체크 중 시총이 필요 없는 4개의 계산 성공률을 잰다(시총은 다음 단계)."""
+    import random
+    import time
+    from . import dart, krfin
+    cc = dart.corp_codes()
+    codes = sorted(cc)
+    random.Random(7).shuffle(codes)
+    sample = (["005930"] + [c for c in codes if c != "005930"])[:n]
+    t0 = time.time()
+    ok, miss_count, fail = 0, {}, {}
+    shown = 0
+    for c in sample:
+        try:
+            parts = []
+            for by in (2025, 2022):
+                st, msg, rows = dart.financials(cc[c], by)
+                if st == "000":
+                    parts.append(krfin.extract(rows, by))
+                elif st == "013":
+                    fail[c] = "no_filing"
+                    break
+                else:
+                    fail[c] = f"status_{st}"
+                    break
+            else:
+                r = krfin.checks(krfin.merge(*parts), None)
+                m4 = [k for k in r["missing"] if k != "fcfy"]
+                if not m4:
+                    ok += 1
+                for k in m4:
+                    miss_count[k] = miss_count.get(k, 0) + 1
+                if c == "005930" or (m4 and shown < 6):
+                    shown += 1
+                    print(c, {k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items()})
+        except Exception as e:
+            fail[c] = type(e).__name__
+    reasons = {}
+    for w in fail.values():
+        reasons[w] = reasons.get(w, 0) + 1
+    print(f"표본 {len(sample)}개, 4개 체크 모두 계산 {ok}개, 호출 실패 {len(fail)}개 {reasons}, 항목별 누락 {miss_count}, 소요 {time.time() - t0:.0f}초")
