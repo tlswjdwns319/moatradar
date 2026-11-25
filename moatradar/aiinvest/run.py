@@ -94,23 +94,31 @@ def krfin_test(n):
     random.Random(7).shuffle(codes)
     sample = (["005930"] + [c for c in codes if c != "005930"])[:n]
     t0 = time.time()
-    ok, miss_count, fail = 0, {}, {}
+    ok, miss_count, fail, kinds = 0, {}, {}, {}
     shown = 0
     for c in sample:
         try:
-            parts = []
+            parts, why = [], None
             for by in (2025, 2022):
                 st, msg, rows = dart.financials(cc[c], by)
+                kind = "CFS"
+                if st == "013":
+                    st, msg, rows = dart.financials(cc[c], by, "OFS")   # 연결이 없으면 별도재무
+                    kind = "OFS"
                 if st == "000":
                     parts.append(krfin.extract(rows, by))
-                elif st == "013":
-                    fail[c] = "no_filing"
-                    break
+                    if by == 2025:
+                        kinds[kind] = kinds.get(kind, 0) + 1
                 else:
-                    fail[c] = f"status_{st}"
-                    break
+                    why = f"{by}_status_{st}"
+                    if by == 2025:
+                        break
+            if why and not parts:
+                fail[c] = why
             else:
                 r = krfin.checks(krfin.merge(*parts), None)
+                if why:
+                    r["missing"] = sorted(set(r["missing"]) | {"revcagr3", "opm_chg3"})
                 m4 = [k for k in r["missing"] if k != "fcfy"]
                 if not m4:
                     ok += 1
@@ -124,4 +132,4 @@ def krfin_test(n):
     reasons = {}
     for w in fail.values():
         reasons[w] = reasons.get(w, 0) + 1
-    print(f"표본 {len(sample)}개, 4개 체크 모두 계산 {ok}개, 호출 실패 {len(fail)}개 {reasons}, 항목별 누락 {miss_count}, 소요 {time.time() - t0:.0f}초")
+    print(f"표본 {len(sample)}개, 4개 체크 모두 계산 {ok}개, 호출 실패 {len(fail)}개 {reasons}, 항목별 누락 {miss_count}, 소요 {time.time() - t0:.0f}초, 2025 재무 종류 {kinds}")
