@@ -23,6 +23,9 @@ def main(argv=None):
     sc.add_argument("--universe", default="sp500", choices=["sp500", "sp1000"])
     sc.add_argument("--pit", action="store_true", help="각 분기 시작일의 실제 S&P 500 구성 종목만 후보로(생존편향 보정, sp500만)")
     sub.add_parser("enginebt", help="지금 엔진 세 계좌를 과거 일봉으로 매일 그대로 재생(screen --pit 결과 필요)")
+    sub.add_parser("aidata", help="AI 투자 단계 1: 전체 유니버스 시세 수집 시험(읽기만, Actions 전용)")
+    sub.add_parser("aiexec", help="AI 계좌 결정 체결(수동)")
+    sub.add_parser("aidemo", help="AI 체결 끝까지 시험(임시 폴더, 레포에 안 씀)")
     sub.add_parser("etfentry", help="ETF 편입 규칙 시험(Yahoo 필요)")
     sub.add_parser("goldkrw", help="금을 원화 기준(KRX 금현물 대용)으로 시험(Yahoo 필요)")
     sub.add_parser("hedgetest", help="금/은을 사도 되는지 과거 시세로 시험(Yahoo 필요)")
@@ -76,6 +79,18 @@ def main(argv=None):
         from . import strategies
         print("\n".join(strategies.main(args.data_dir)))
         return 0
+
+    if args.cmd == "aiexec":
+        from .aiinvest import run
+        return run.exec_main()
+
+    if args.cmd == "aidemo":
+        from .aiinvest import run
+        return run.demo_main()
+
+    if args.cmd == "aidata":
+        from .aiinvest import run
+        return run.main()
 
     if args.cmd == "enginebt":
         from . import enginebt

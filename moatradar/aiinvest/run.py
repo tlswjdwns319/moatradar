@@ -1,0 +1,182 @@
+"""aidata 명령: 전체 유니버스 시세 수집 시험(읽기만). 결과는 로그로 보고하고 장부와 data/paper는 건드리지 않는다."""
+import json
+import os
+from datetime import datetime, timezone
+
+from . import market
+
+
+def main():
+    from .. import edgar
+    limit = int(os.environ.get("AIDATA_LIMIT", "0") or 0)
+    today = datetime.now(timezone.utc).date()
+    us = market.us_universe(json.loads(edgar.http_get("https://www.sec.gov/files/company_tickers.json").decode("utf-8")))
+    kr = []
+    try:
+        import FinanceDataReader as fdr
+        for m, col in (("KOSPI", "Code"), ("KOSDAQ", "Code"), ("ETF/KR", "Symbol")):
+            d = fdr.StockListing(m)
+            code_col = col if col in d.columns else ("Code" if "Code" in d.columns else d.columns[0])
+            kr += [(c, "ETF" if m == "ETF/KR" else m) for c in d[code_col].astype(str)]
+    except Exception as e:
+        print("한국 종목 목록 실패:", repr(e)[:150])
+    krs = market.kr_universe(kr)
+    print(f"미국 {len(us)}개, 한국 {len(krs)}개 (목록 기준)")
+    for name, syms in (("미국", us), ("한국", krs)):
+        if limit:
+            syms = syms[:limit]
+        t0 = datetime.now(timezone.utc)
+        out, fail, lat = market.collect(syms, workers=int(os.environ.get("AIDATA_WORKERS", "8")))
+        sec = (datetime.now(timezone.utc) - t0).total_seconds()
+        print(f"== {name} 수집 ({sec:.0f}초) ==")
+        for line in market.quality_report(syms, out, fail, lat, today):
+            print(line)
+        usd = sum(1 for v in out.values() if v["currency"] == "USD")
+        krw = sum(1 for v in out.values() if v["currency"] == "KRW")
+        liquid = sum(1 for v in out.values() if v["avg_dollar_vol20"] >= (5e6 if name == "미국" else 5e8))
+        print(f"통화 USD {usd}개, KRW {krw}개, 최소 유동성(일평균 거래대금 미국 500만 달러, 한국 5억원) 통과 {liquid}개")
+        print("실패 예시:", dict(list(fail.items())[:8]))
+        if name == "미국":
+            try:
+                ex, re_ = classify_failures()
+                by = {}
+                for sym in fail:
+                    e, nm = ex.get(sym, ("목록없음", ""))
+                    kind = "워런트/유닛/권리형(티커 끝 W,U,R 5자)" if re_.match(r"^[A-Z]{4}[WUR]$", sym) else e
+                    by[kind] = by.get(kind, 0) + 1
+                print("실패 분류(거래소):", dict(sorted(by.items(), key=lambda x: -x[1])))
+                allx = {}
+                for sym in syms:
+                    allx[ex.get(sym, ("목록없음", ""))[0]] = allx.get(ex.get(sym, ("목록없음", ""))[0], 0) + 1
+                print("전체 대상 거래소 분포:", dict(sorted(allx.items(), key=lambda x: -x[1])))
+                print("실패 404 전체 목록:", ",".join(sorted(k for k, v in fail.items() if v == "http_404")))
+            except Exception as e:
+                print("실패 분류 오류:", repr(e)[:150])
+    if os.environ.get("DART_API_KEY"):
+        try:
+            dart_test()
+            krfin_test(int(os.environ.get('AIDATA_KRFIN_N', '150')))
+        except Exception as e:
+            print("DART 시험 오류:", type(e).__name__, str(e)[:200].replace(os.environ.get("DART_API_KEY", "x"), "***"))
+    return 0
+
+
+def dart_test():
+    from . import dart
+    cc = dart.corp_codes()
+    print(f"DART 상장사 corp_code {len(cc)}개, 삼성전자(005930) -> {cc.get('005930')}")
+    for y in (2025, 2024):
+        st, msg, rows = dart.financials(cc["005930"], y)
+        print(f"삼성전자 {y} 연결재무 status={st} msg={msg} 계정 {len(rows)}개")
+        for r in rows[:400]:
+            if r.get("account_nm") in ("매출액", "영업이익", "당기순이익", "자산총계", "부채총계", "자본총계") and r.get("sj_div") in ("IS", "CIS", "BS"):
+                print("  ", r["sj_div"], r["account_nm"], r.get("thstrm_amount"))
+        if rows:
+            break
+
+
+def classify_failures():
+    """실패 종목을 SEC 거래소 정보로 분류한다. (거래소별, 워런트와 유닛 같은 파생 티커별)"""
+    import re as _re
+    from .. import edgar
+    j = json.loads(edgar.http_get("https://www.sec.gov/files/company_tickers_exchange.json").decode("utf-8"))
+    ex = {market.yahoo_symbol(r[2]): (r[3] or "none", r[1]) for r in j["data"]}
+    return ex, _re
+
+
+def krfin_test(n, workers=3):
+    """한국 종목 표본으로 5개 체크 중 시총이 필요 없는 4개의 계산 성공률을 잰다(시총은 다음 단계).
+    종목마다 재무 종류(연결, 별도)를 한 번만 정해서 두 연도에 같게 쓴다. 호출마다 시간을 잰다."""
+    import random
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+    from . import dart, krfin
+    cc = dart.corp_codes()
+    codes = sorted(cc)
+    random.Random(7).shuffle(codes)
+    sample = (["005930"] + [c for c in codes if c != "005930"])[:n]
+    t0 = time.time()
+    calls = []
+
+    def one(c):
+        for kind in ("CFS", "OFS"):
+            parts, bad = [], None
+            for by in (2025, 2022):
+                t1 = time.time()
+                st, msg, rows = dart.financials(cc[c], by, kind)
+                calls.append(time.time() - t1)
+                if st == "000":
+                    parts.append(krfin.extract(rows, by))
+                else:
+                    bad = f"{by}_{kind}_status_{st}"
+                    break
+            if not bad:
+                return c, kind, parts, None
+            if kind == "OFS" or not bad.startswith("2025_CFS_status_013"):
+                return c, kind, parts, bad
+        return c, "OFS", [], "none"
+
+    ok, miss_count, fail, kinds, shown = 0, {}, {}, {}, 0
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        for c, kind, parts, bad in ex.map(one, sample):
+            try:
+                if bad or not parts:
+                    fail[c] = bad or "empty"
+                    continue
+                kinds[kind] = kinds.get(kind, 0) + 1
+                r = krfin.checks(krfin.merge(*parts), None)
+                m4 = [k for k in r["missing"] if k != "fcfy"]
+                if not m4:
+                    ok += 1
+                for k in m4:
+                    miss_count[k] = miss_count.get(k, 0) + 1
+                if c == "005930" or (m4 and shown < 6):
+                    shown += 1
+                    print(c, kind, {k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items()})
+            except Exception as e:
+                fail[c] = type(e).__name__
+    reasons = {}
+    for w in fail.values():
+        reasons[w] = reasons.get(w, 0) + 1
+    cs = sorted(calls) or [0]
+    print(f"표본 {len(sample)}개, 4개 체크 모두 계산 {ok}개, 실패 {len(fail)}개 {reasons}, 항목별 누락 {miss_count}, 재무 종류 {kinds}")
+    print(f"호출 {len(calls)}회, 소요 {time.time() - t0:.0f}초, 호출당 중앙값 {cs[len(cs) // 2]:.2f}초, 90퍼센트 {cs[int(len(cs) * 0.9)]:.2f}초, 최대 {cs[-1]:.2f}초")
+
+
+def exec_main():
+    """aiexec: data/ai 아래 결정을 실제 시세로 체결한다(수동 실행용)."""
+    from datetime import datetime, timezone
+    from . import execute
+    root = os.environ.get("AIROOT", "data/ai")
+    summ, fills = execute.run(root, ["gpt", "claude"], datetime.now(timezone.utc))
+    print(f"체결 {len(fills)}건")
+    print(json.dumps(summ, ensure_ascii=False, indent=1)[:3000])
+    return 0
+
+
+def demo_main():
+    """aidemo: 임시 폴더에 시험 결정(Claude 계좌 VOO 50퍼센트, KODEX200 20퍼센트)을 만들어 끝까지 돌린다. 레포에 쓰지 않는다."""
+    import tempfile
+    from datetime import datetime, timedelta, timezone
+    from . import execute
+    now = datetime.now(timezone.utc)
+    root = tempfile.mkdtemp()
+    obs = (now - timedelta(days=6)).replace(hour=2, minute=0, second=0, microsecond=0)
+    for did, tk, mk, cur, w in (("claude-demo-voo-0001", "VOO", "US", "USD", 0.5), ("claude-demo-kodex200-0001", "069500.KS", "KR", "KRW", 0.2)):
+        d = {"decision_id": did, "account_id": "claude", "author": "claude", "model_id": "demo", "strategy_version": "demo", "ticker": tk, "market": mk,
+             "currency": cur, "action": "buy", "target_weight": w, "order_type": "next_open", "observed_at": obs.isoformat(),
+             "expires_at": (obs + timedelta(days=7)).isoformat(), "rationale": "end to end demo", "source_ids": [], "state": "proposed"}
+        os.makedirs(os.path.join(root, "decisions", "claude"), exist_ok=True)
+        json.dump(d, open(os.path.join(root, "decisions", "claude", did + ".json"), "w", encoding="utf-8"))
+    for sym in ("VOO", "069500.KS", "AAPL", "005930.KS"):
+        print("이벤트", sym, execute.yahoo_events(sym))
+    for sym in ("VOO", "KRW=X", "069500.KS"):
+        dd = execute.yahoo_daily(sym)
+        print("원본", sym, {k: v for k, v in sorted(dd.items())[-6:]})
+    summ, fills = execute.run(root, ["claude"], now)
+    print(f"데모 체결 {len(fills)}건")
+    for f in fills:
+        print(f["ticker"], f["side"], f["date"], f"가격(원) {f['price_krw']:.1f}", f"금액(원) {f['amount_krw']:.0f}", f"수수료(원) {f['fee_krw']:.0f}")
+    print("벤치마크:", json.dumps(summ.get("benchmarks"), ensure_ascii=False))
+    print("계좌 요약:", {k: {kk: vv for kk, vv in v.items() if kk in ("equity_krw", "return_pct", "vs_voo_pp", "fills", "rejects")} for k, v in summ["accounts"].items()})
+    return 0
