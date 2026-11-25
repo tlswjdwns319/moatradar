@@ -942,7 +942,21 @@ def _stock_trade_lines(t, s, tgt, rs, amt, won):
         step = f"{n}회차 매수"
     out.append(f"{t['qty']:.2f}주 \u00b7 1주 ${t['price']:,.2f}")
     out.append(step)
+    fp = next((p.get("fill_pct") for p in s.get("positions", []) if p["ticker"] == tk), None)
+    if fp is None and "첫 매수" in rs:
+        fp = 1 / 3
+    if fp is not None:
+        k = max(0, min(10, round(fp * 10)))
+        out.append("\U0001F7E9" * k + "\u2B1C" * (10 - k) + f" 목표의 {fp * 100:.0f}% 채움")
     if "추가매수" in rs:
+        return out
+    items = (s.get("conv_items") or {}).get(tk)
+    g = (s.get("grades") or {}).get(tk)
+    tail = ([f"등급 {g}"] if g else []) + (["가격 흐름도 통과"] if "타이밍 통과" in rs else [])
+    if items:
+        n = sum(1 for _, _, ok in items if ok)
+        out.append(f"이유: 재무 {len(items)}개 중 {n}개 통과" + (f" ({', '.join(tail)})" if tail else ""))
+        out += [f"\u00b7 {'통과' if ok else '미달'} {nm} {val} (기준 {crit})" for (nm, val, ok), crit in zip(items, CONV_CRITERIA)]
         return out
     mc = re.search(r"근거 충족 (\d)/(\d)", rs)
     mf = re.search(r"FCF 수익률 (-?[\d.]+%)(?! 이상)", rs)   # "6% 이상" 기준 문구는 건너뛰고 실제 값을 잡는다
@@ -951,11 +965,7 @@ def _stock_trade_lines(t, s, tgt, rs, amt, won):
         why.append(f"사업 점수 {mc.group(1)}/{mc.group(2)}")
     if mf:
         why.append(f"FCF 수익률 {mf.group(1)}(높을수록 쌈)")
-    g = (s.get("grades") or {}).get(tk)
-    if g:
-        why.append(f"등급 {g}")
-    if "타이밍 통과" in rs:
-        why.append("가격 흐름도 통과")
+    why += tail
     out.append("이유: " + (", ".join(why) if why else _why_line(t)))
     return out
 
@@ -1042,6 +1052,9 @@ def _morning_raw(label, today, s, queue, extras, comment=None):
             bits = ([f"등급 {g}"] if g else []) + ([f"목표의 {fp * 100:.0f}%만 샀음" + (" (더 살 예정)" if fp < 0.95 else "")] if fp is not None else [])
             if bits:
                 lines.append(" \u00b7 ".join(bits))
+            if fp is not None:
+                k = max(0, min(10, round(fp * 10)))
+                lines.append("\U0001F7E9" * k + "\u2B1C" * (10 - k))
         if etfs:
             lines += ["", "ETF: " + ", ".join(f"{tlabel(p['ticker'])} {_man(p['value_krw']) if p.get('value_krw') else '$' + format(p['value'], ',.2f')}" for p in etfs)]
     if s.get("waiting"):
@@ -1268,6 +1281,9 @@ def grade_detail(d):
 def grade(d):
     detail = grade_detail(d)
     return detail["grade"] if detail else None
+
+
+CONV_CRITERIA = ("5% 이상", "1배 이하", "연 +5% 이상", "줄지 않음", "10% 이상")   # CONV_CHECKS 순서와 같다
 
 
 def conv_items(d):
