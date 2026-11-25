@@ -2275,7 +2275,7 @@ def test_paper_etf_and_gold_trades_show_reason_gauge_and_no_waiting_list():
          {"side": "SELL", "ticker": "VOO", "qty": 0.5, "price": 650.0, "krw": 500000.0, "pnl_usd": -5.0, "pnl_pct": -0.01,
           "reason": "이유 없는 VOO 적립은 안 한다(사용자 지시): 파킹한 VOO를 현금으로 되돌림"}]
     t = paper.morning_text("기본", "d", s, q, [])
-    assert "눌림 " in t and "1년 고점에서 -16.0% (기준 -5%부터 삼)" in t and "· 200일 평균가 위" in t
+    assert "눌림 " in t and "1년 고점에서 -16.0% (기준 -5%부터 삼)" in t and "· 200일선 위" in t and "· 과열 아님" in t
     assert "금 추세 " in t and "원화 금값 12개월 +21.0%" in t
     assert "임시로 맡겨둔 VOO를 현금으로 회수 (손익 아님)" in t
     assert "조건 미달" not in t and "NVDA" not in t   # 대기, 못 산 종목은 앱에서만 본다
