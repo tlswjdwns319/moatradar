@@ -26,6 +26,7 @@ jobs:
       - name: AI data layer full-universe test (read only)
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
           AIDATA_WORKERS: "8"
         run: |
           python -m moatradar aidata 2>&1 | tee aidata.log

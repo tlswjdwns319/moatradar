@@ -36,4 +36,48 @@ def main():
         liquid = sum(1 for v in out.values() if v["avg_dollar_vol20"] >= (5e6 if name == "미국" else 5e8))
         print(f"통화 USD {usd}개, KRW {krw}개, 최소 유동성(일평균 거래대금 미국 500만 달러, 한국 5억원) 통과 {liquid}개")
         print("실패 예시:", dict(list(fail.items())[:8]))
+        if name == "미국":
+            try:
+                ex, re_ = classify_failures()
+                by = {}
+                for sym in fail:
+                    e, nm = ex.get(sym, ("목록없음", ""))
+                    kind = "워런트/유닛/권리형(티커 끝 W,U,R 5자)" if re_.match(r"^[A-Z]{4}[WUR]$", sym) else e
+                    by[kind] = by.get(kind, 0) + 1
+                print("실패 분류(거래소):", dict(sorted(by.items(), key=lambda x: -x[1])))
+                allx = {}
+                for sym in syms:
+                    allx[ex.get(sym, ("목록없음", ""))[0]] = allx.get(ex.get(sym, ("목록없음", ""))[0], 0) + 1
+                print("전체 대상 거래소 분포:", dict(sorted(allx.items(), key=lambda x: -x[1])))
+                print("실패 404 전체 목록:", ",".join(sorted(k for k, v in fail.items() if v == "http_404")))
+            except Exception as e:
+                print("실패 분류 오류:", repr(e)[:150])
+    if os.environ.get("DART_API_KEY"):
+        try:
+            dart_test()
+        except Exception as e:
+            print("DART 시험 오류:", type(e).__name__, str(e)[:200].replace(os.environ.get("DART_API_KEY", "x"), "***"))
     return 0
+
+
+def dart_test():
+    from . import dart
+    cc = dart.corp_codes()
+    print(f"DART 상장사 corp_code {len(cc)}개, 삼성전자(005930) -> {cc.get('005930')}")
+    for y in (2025, 2024):
+        st, msg, rows = dart.financials(cc["005930"], y)
+        print(f"삼성전자 {y} 연결재무 status={st} msg={msg} 계정 {len(rows)}개")
+        for r in rows[:400]:
+            if r.get("account_nm") in ("매출액", "영업이익", "당기순이익", "자산총계", "부채총계", "자본총계") and r.get("sj_div") in ("IS", "CIS", "BS"):
+                print("  ", r["sj_div"], r["account_nm"], r.get("thstrm_amount"))
+        if rows:
+            break
+
+
+def classify_failures():
+    """실패 종목을 SEC 거래소 정보로 분류한다. (거래소별, 워런트와 유닛 같은 파생 티커별)"""
+    import re as _re
+    from .. import edgar
+    j = json.loads(edgar.http_get("https://www.sec.gov/files/company_tickers_exchange.json").decode("utf-8"))
+    ex = {market.yahoo_symbol(r[2]): (r[3] or "none", r[1]) for r in j["data"]}
+    return ex, _re
