@@ -32,6 +32,31 @@ def first_bar_after(days, observed_at):
     return None
 
 
+BENCH = ("VOO", "VT")
+
+
+def benchmarks(since, fetch):
+    """기준일 종가 대비 최신 종가의 원화 수익률. 미국 ETF라 환율 변동까지 포함한다. 실패한 지표는 None."""
+    out = {"since": since}
+    try:
+        fx = fetch("KRW=X")
+    except Exception:
+        fx = None
+    for b in BENCH:
+        try:
+            d = fetch(b)
+            days = [x for x in sorted(d) if x >= since]
+            if not days or not fx:
+                raise ValueError("no data")
+            fx0 = fx.get(days[0]) or fx[min(fx, key=lambda k: abs((datetime.fromisoformat(k) - datetime.fromisoformat(days[0])).days))]
+            p0 = d[days[0]][1] * fx0[1]
+            p1 = d[days[-1]][1] * fx[sorted(fx)[-1]][1]
+            out[b] = {"return_pct": round((p1 / p0 - 1) * 100, 2), "from": days[0], "to": days[-1]}
+        except Exception:
+            out[b] = None
+    return out
+
+
 def run(root, accounts, now, fetch=yahoo_daily):
     """root 아래 decisions를 읽어 체결하고 ledgers와 summary.json을 쓴다. 반환: (summary, 체결 목록)."""
     series, fx_days = {}, None
@@ -94,6 +119,14 @@ def run(root, accounts, now, fetch=yahoo_daily):
         ledgers[a] = new
         all_fills += done
     summ = store.summary(ledgers, marks_all)
+    firsts = sorted(f["date"] for led in ledgers.values() for f in led["fills"])
+    if firsts:
+        summ["benchmarks"] = benchmarks(firsts[0], fetch)
+        for a, v in summ["accounts"].items():
+            v["vs_voo_pp"] = None
+            vb = summ["benchmarks"].get("VOO")
+            if vb and ledgers[a]["fills"]:
+                v["vs_voo_pp"] = round(v["return_pct"] - vb["return_pct"], 2)
     os.makedirs(root, exist_ok=True)
     with open(os.path.join(root, "summary.json"), "w", encoding="utf-8") as f:
         json.dump(dict(summ, generated_at=now.isoformat()), f, ensure_ascii=False, indent=1, sort_keys=True)

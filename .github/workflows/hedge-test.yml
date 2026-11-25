@@ -1,7 +1,11 @@
 name: moatradar-hedge-test
 
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      full:
+        description: 'run slow full-universe and DART steps'
+        default: 'false'
 
 permissions:
   contents: write
@@ -26,6 +30,7 @@ jobs:
       - name: AI end-to-end demo (temp folder, no repo writes)
         run: python -m moatradar aidemo 2>&1 | tee -a $GITHUB_STEP_SUMMARY
       - name: AI data layer full-universe test (read only)
+        if: ${{ inputs.full == 'true' }}
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           DART_API_KEY: ${{ secrets.DART_API_KEY }}

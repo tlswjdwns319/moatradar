@@ -37,6 +37,10 @@ def test_end_to_end_decision_to_ledger_and_summary(tmp_path):
     assert abs(a["positions"][0]["value_krw"] - round(a["positions"][0]["shares"] * 530.0 * 1420.0)) <= 1      # 최신 종가와 환율로 평가
     assert a["marks_missing"] == [] and a["return_pct"] > 0
     assert a["fills"] == 1 and a["positions"][0]["market"] == "US" and os.path.exists(os.path.join(root, "summary.json"))
+    b = summ["benchmarks"]
+    assert b["since"] == "2026-11-27" and b["VOO"]["from"] == "2026-11-27" and b["VOO"]["to"] == "2026-11-30"
+    assert abs(b["VOO"]["return_pct"] - round((530.0 * 1420 / (515.0 * 1410) - 1) * 100, 2)) < 1e-9
+    assert a["vs_voo_pp"] is not None
     summ2, fills2 = E.run(root, ["claude"], NOW, fetch=fake)                   # 다시 돌려도 중복 체결 없음
     assert fills2 == [] and summ2["accounts"]["claude"]["fills"] == 1
 
