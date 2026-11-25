@@ -948,13 +948,13 @@ def _stock_trade_lines(t, s, tgt, rs, amt, won):
         out.append("\U0001F4AC " + _dc_bubble(tk, s, items, good))
         return out
     mc = re.search(r"근거 충족 (\d)/(\d)", rs)
-    mf = re.search(r"FCF 수익률 (-?[\d.]+%)(?! 이상)", rs)   # "6% 이상" 기준 문구는 건너뛰고 실제 값을 잡는다
+    mf = re.search(r"(FCF|순이익) 수익률 (-?[\d.]+%)(?! 이상)", rs)   # "6% 이상" 기준 문구는 건너뛰고 실제 값을 잡는다
     why = []
     if mc:
         why.append(f"사업 점수 {mc.group(1)}/{mc.group(2)}")
         out.append(_conv_gauge(int(mc.group(1)), int(mc.group(2))))
     if mf:
-        why.append(f"FCF 수익률 {mf.group(1)}(높을수록 쌈)")
+        why.append(f"{mf.group(1)} 수익률 {mf.group(2)}(높을수록 쌈)")
     g = (s.get("grades") or {}).get(tk)
     if g:
         why.append(f"등급 {g}")
@@ -1019,7 +1019,9 @@ def _dc_reasons(tk, s, items):
         elif key == "de":
             (good if ok else bad).append((f"빚 {v:.2f}배, 사실상 무차입" if v <= 0.3 else f"빚 {v:.2f}배, 감당 가능") if ok else f"빚 {v:.2f}배, 좀 무겁다")
         elif key == "revcagr3":
-            (good if ok else bad).append((f"3년 매출 연 {pc(v)}씩 폭주 중" if v >= 0.15 else f"3년 매출 연 {pc(v)}씩 꾸준히 큼") if ok else f"3년 매출 연 {pc(v)}라 성장은 약함")
+            fl = "플로트" in items[2][0]
+            nm = "플로트(남의 돈)가" if fl else "3년 매출"
+            (good if ok else bad).append((f"{nm} 연 {pc(v)}씩 폭주 중" if v >= 0.15 else f"{nm} 연 {pc(v)}씩 꾸준히 큼") if ok else f"{nm} 연 {pc(v)}라 성장은 약함")
         elif key == "opm_chg3":
             (good if ok else bad).append((f"이익률 {pp(v)} 올랐다" if v >= 0.02 else "이익률 안 깎임") if ok else f"이익률 {pp(v)} 깎임")
         else:
@@ -1349,7 +1351,7 @@ def grade_detail(d):
     d = d or {}
     checks = (("fcfy", "FCF 수익률 6% 이상", lambda v: v >= 0.06),
               ("de", "부채비율 1배 이하", lambda v: v <= 1.0),
-              ("revcagr3", "3년 매출 연평균 5% 이상", lambda v: v >= 0.05),
+              ("revcagr3", "3년 플로트 연평균 5% 이상" if d.get("fin") == "float" else "3년 매출 연평균 5% 이상", lambda v: v >= 0.05),
               ("opm_chg3", "영업이익률 유지 또는 개선", lambda v: v >= 0),
               ("roic5min", "5년 최저 ROIC 10% 이상", lambda v: v >= 0.10))
     items = []
@@ -1380,7 +1382,9 @@ def conv_items(d):
         return "값 없음" if v is None else f"{v * 100:{'+' if plus else ''}.1f}%"
     vals = (pct("fcfy"), "값 없음" if d.get("de") is None else f"{d['de']:.2f}배", pct("revcagr3", True),
             "값 없음" if d.get("opm_chg3") is None else f"{d['opm_chg3'] * 100:+.1f}%p", pct("roic5min"))
-    names = ("FCF 수익률", "부채비율", "3년 매출 성장", "영업이익률 변화", "5년 최저 ROIC")
+    fin = d.get("fin")
+    names = ("FCF 수익률" if not fin else "순이익 수익률", "부채비율", "3년 플로트 성장" if fin == "float" else "3년 매출 성장", "영업이익률 변화" if not fin else "순이익률 변화",
+             "5년 최저 ROIC" if not fin else "5년 최저 ROE")
     return [(nm, v, bool(f(d))) for nm, v, (_, f) in zip(names, vals, CONV_CHECKS)]
 
 
@@ -1393,13 +1397,13 @@ def numbers_note(d):
     """선정 근거를 숫자로만 적는다. 값이 없는 항목은 적지 않는다(추정 안 함). 형용사나 전망 같은 말은 쓰지 않는다."""
     parts = []
     if d.get("roic") is not None:
-        parts.append(f"ROIC {d['roic'] * 100:.1f}%")
+        parts.append(f"{'ROE' if d.get('fin') else 'ROIC'} {d['roic'] * 100:.1f}%")
     if d.get("fcfy") is not None:
-        parts.append(f"FCF 수익률 {d['fcfy'] * 100:.1f}%")
+        parts.append(f"{'순이익 수익률' if d.get('fin') else 'FCF 수익률'} {d['fcfy'] * 100:.1f}%")
     if d.get("de") is not None:
         parts.append(f"부채비율 {d['de']:.2f}배")
     if d.get("revcagr3") is not None:
-        parts.append(f"3년 매출 연평균 {d['revcagr3'] * 100:+.1f}%")
+        parts.append(f"3년 {'플로트' if d.get('fin') == 'float' else '매출'} 연평균 {d['revcagr3'] * 100:+.1f}%")
     return ", ".join(parts)
 
 
@@ -1528,7 +1532,8 @@ def apply_a_grade(timing, tickers, dets, min_fcfy=None, top_floor=None):
         if fy is None:
             timing[t] = (False, f"대기: FCF 수익률 값 없음 (등급 {grade(dets.get(t)) or '판정 불가'})")
         elif fy < floor:
-            timing[t] = (False, f"대기: FCF 수익률 {fy * 100:.1f}%가 {floor * 100:.0f}% 미만 (등급 {grade(dets.get(t))})")
+            lbl = "순이익" if (dets.get(t) or {}).get("fin") else "FCF"
+            timing[t] = (False, f"대기: {lbl} 수익률 {fy * 100:.1f}%가 {floor * 100:.0f}% 미만 (등급 {grade(dets.get(t))})")
     return timing
 
 

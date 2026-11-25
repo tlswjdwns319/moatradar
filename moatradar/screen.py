@@ -92,7 +92,28 @@ def health_of(scored):
         f5 = m.get("fcf5min")
         h["fcf5pos"] = None if f5 is None else bool(f5 > 0)
         if any(v is not None for v in h.values()):
+            if m.get("fin"):
+                h["fin"] = m["fin"]   # 금융주: roic는 ROE, fcfy는 순이익 수익률, "float"이면 매출 성장 칸이 플로트 성장
             out[t] = h
+    return out
+
+
+FIN_WATCH = ("PGR", "CB", "AIG", "TRV", "ALL", "MET")
+
+
+def fin_report(health):
+    """금융주(보험, 은행) 점검 로그: 값과 못 채운 칸, 점수표 통과 여부. 백테스트 로그로 종목별 결과를 확인하려고 찍는다."""
+    fin = {t: h for t, h in (health or {}).items() if h.get("fin")}
+    rows = [t for t in FIN_WATCH if t in (health or {})] + sorted(t for t in fin if t not in FIN_WATCH)[:0]
+    ok = [t for t, h in fin.items() if all(h.get(k) is not None for k in ("roic", "roic5min", "de", "revcagr3", "opm_chg3", "fcfy"))
+          and h["roic"] >= 0.12 and h["roic5min"] >= 0.10 and h["de"] <= 1.0 and h["revcagr3"] >= 0 and h["opm_chg3"] >= -0.03
+          and h.get("fcf5pos") is not False and h["fcfy"] >= 0.06]
+    out = [f"금융주 점검: 금융 방식으로 점수 매긴 종목 {len(fin)}개, 버핏 점수표와 6% 수익률 문까지 통과 {len(ok)}개 {sorted(ok)}"]
+    for t in rows:
+        h = health[t]
+        miss = [k for k in ("roic", "roic5min", "de", "revcagr3", "opm_chg3", "fcfy") if h.get(k) is None]
+        out.append(f"  {t}: 금융방식={h.get('fin')} ROE={h.get('roic')} 5년최저={h.get('roic5min')} 순이익수익률={h.get('fcfy')} 부채={h.get('de')} "
+                   f"성장={h.get('revcagr3')} 이익률변화={h.get('opm_chg3')} 빈칸={miss}")
     return out
 
 
@@ -103,6 +124,9 @@ def attach_detail(period, scored, only=None):
         if only is not None and not name.startswith(only):
             continue
         det = {t: {k: scored[t].get(k) for k in DETAIL_KEYS} for t in rr.get("picks", []) if t in scored}
+        for t in det:
+            if scored[t].get("fin"):
+                det[t]["fin"] = scored[t]["fin"]
         if det:
             rr["detail"] = det
 
@@ -455,11 +479,16 @@ def _shift(d, years):
     return f"{int(d[:4]) - years}{d[4:]}"
 
 
-def history(annual, d):
-    """d 시점에 알 수 있던 5년치 품질 지표. 각 시점마다 그때 공시된 값만 쓴다."""
+def history(annual, d, fin=False):
+    """d 시점에 알 수 있던 5년치 품질 지표. 각 시점마다 그때 공시된 값만 쓴다.
+    fin=True(금융주: ROIC가 안 나오는 종목)는 ROIC 대신 ROE, FCF 대신 순이익, 영업이익률 대신 순이익률로 같은 문턱을 적용한다."""
     fs = [fundamentals.features(annual, _shift(d, k)) for k in range(5)]
-    roics = [f["roic"] for f in fs]
-    fcfs = [f["fcf"] for f in fs]
+    if fin:
+        roics = [fundamentals.roe_of(annual, _shift(d, k)) for k in range(5)]
+        fcfs = [fundamentals.pick(annual.get("ni"), _shift(d, k)) for k in range(5)]
+    else:
+        roics = [f["roic"] for f in fs]
+        fcfs = [f["fcf"] for f in fs]
     out = {"roic5min": min(roics) if all(r is not None for r in roics) else None,
            "fcf5min": min(fcfs) if all(x is not None for x in fcfs) else None,
            "revcagr3": None, "opm_chg3": None}
@@ -467,6 +496,12 @@ def history(annual, d):
     if r0 and r3 and r0 > 0 and r3 > 0:
         out["revcagr3"] = (r0 / r3) ** (1 / 3) - 1
     o0, o3 = fundamentals.pick(annual.get("op"), d), fundamentals.pick(annual.get("op"), _shift(d, 3))
+    if fin:
+        o0, o3 = fundamentals.pick(annual.get("ni"), d), fundamentals.pick(annual.get("ni"), _shift(d, 3))
+        f0, f3 = fundamentals.float_of(annual, d), fundamentals.float_of(annual, _shift(d, 3))
+        if f0 and f3 and f0 > 0 and f3 > 0:   # 보험사: 매출 대신 플로트(보험금 준비금 + 미경과 보험료) 성장으로 같은 문턱을 본다
+            out["revcagr3"] = (f0 / f3) ** (1 / 3) - 1
+            out["ffloat"] = True
     if r0 and r3 and o0 is not None and o3 is not None and r0 > 0 and r3 > 0:
         out["opm_chg3"] = o0 / r0 - o3 / r3
     return out
@@ -475,6 +510,15 @@ def history(annual, d):
 def metrics(annual, rows, splits, d):
     """d 시점에 알 수 있는 값으로 품질, 가치 지표를 만든다. 못 구하면 None(추정 안 함)."""
     f = fundamentals.features(annual, d)
+    fin = False
+    if f["roic"] is None:   # 금융주(보험, 은행)는 영업이익, 투하자본이 없어 ROIC가 안 나온다. ROE가 있으면 같은 문턱으로 ROE를 쓴다(2026-11-25 사용자 결정)
+        roe = fundamentals.roe_of(annual, d)
+        ni = fundamentals.pick(annual.get("ni"), d)
+        if roe is not None and ni is not None:
+            fin = True
+            fd, fe = fundamentals.pick(annual.get("fdebt"), d), fundamentals.pick(annual.get("equity"), d)
+            de = f["de"] if f["de"] is not None else (fd / fe if fd is not None and fe and fe > 0 else 0.0)   # 부채를 찾으면 그 값, 어느 태그에도 없으면 0(없는지 안 적은 건지 구분 불가)
+            f = {"roic": roe, "fcf": ni, "de": de}
     sh = fundamentals.pick(annual.get("shares"), d)
     pb = price_before(rows, d)
     fcfy = noy = None
@@ -489,10 +533,12 @@ def metrics(annual, rows, splits, d):
         if mcap > 0:
             if f["fcf"] is not None:
                 fcfy = f["fcf"] / mcap
-            op = fundamentals.pick(annual.get("op"), d)
-            if op is not None:   # 세후 영업이익 수익률(NOPAT 수익률). 이익 기준으로 싼 정도(PER의 역수와 비슷하지만 빚 영향을 덜 받는다)
+            op = fundamentals.pick(annual.get("ni" if fin else "op"), d)
+            if op is not None and fin:
+                noy = op / mcap
+            elif op is not None:   # 세후 영업이익 수익률(NOPAT 수익률). 이익 기준으로 싼 정도(PER의 역수와 비슷하지만 빚 영향을 덜 받는다)
                 noy = op * (1 - fundamentals.TAX) / mcap
-    return {**f, "fcfy": fcfy, "noy": noy, "mcap": mcap if (sh and sh > 0 and pb and mcap > 0) else None, **history(annual, d)}
+    return {**f, "fcfy": fcfy, "noy": noy, "mcap": mcap if (sh and sh > 0 and pb and mcap > 0) else None, **(lambda h: {"fin": (("float" if h.get("ffloat") else True) if fin else False), **h})(history(annual, d, fin))}
 
 
 def load_berkshire(data_dir):
@@ -687,6 +733,7 @@ def run(universe, annuals, prices, bench, berk=(), open_out=None, insider=None, 
     if extended and periods and periods[-1]["date"] == dates[-2]:
         open_row, open_snap = periods.pop(), snaps.pop()
         attach_detail(open_row, open_snap[1])
+        open_row["health"] = health_of(open_snap[1])   # 지금 분기 기준 전 종목 사업 상태(보유 종목이 후보에서 빠져도 사업 악화를 보려고)
         if open_out is not None:
             open_out.append(open_row)
     if all_detail:   # 엔진 재생 백테스트용: 엔진이 쓰는 S2, S5, S6 후보의 근거 수치를 모든 분기에 남긴다(파일이 커지지 않게 이 3개 규칙만)
@@ -846,7 +893,7 @@ def main(data_dir, universe_name="sp500", pit=False):
             miss_f.append(t)
             continue
         try:
-            annuals[t] = _cached("f", t, lambda cik=cik: fundamentals.extract_annual(json.loads(
+            annuals[t] = _cached("f2", t, lambda cik=cik: fundamentals.extract_annual(json.loads(
                 edgar.http_get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json").decode("utf-8"))))
         except Exception:
             miss_f.append(t)
@@ -866,6 +913,7 @@ def main(data_dir, universe_name="sp500", pit=False):
              f"시도한 규칙 {TRIALS}개, 접수 {SPLIT} 이전은 탐색, 이후는 검증, 분기 교체, 왕복비용 {COST * 100:.1f}%. "
              + ("시점 보정판: 각 분기 시작일에 실제로 S&P 500에 있던 종목만 후보. 상장폐지로 가격이 없는 종목은 빠져 생존편향이 일부 남는다."
               if pit else "유니버스는 현재 구성 종목이라 생존편향이 있어 결과가 부풀려진다.")]
+    lines += fin_report(cur[0].get("health") if cur else None)
     for r in res:
         a, b = r["train"], r["test"]
         lines.append(f"{r['verdict']:6} {r['rule']} | {r['vs']} | {r['horizon']} | 탐색 {fmt(a['mean'])}(표본 {a['periods']}) | 검증 {fmt(b['mean'])} t={fmt(b['t'], False)}(표본 {b['periods']})")
