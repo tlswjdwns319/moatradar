@@ -2114,7 +2114,7 @@ def test_buffett_account_only_buys_voo_in_real_fear():
     assert P.etf_ok(shallow, P.BUFFETT_ETF_DIP)[0] is False
     deep = [100.0] * 200 + [100.0 - i * 0.4 for i in range(60)]      # 약 -24%
     assert P.etf_ok(deep, P.BUFFETT_ETF_DIP)[0] is True
-    assert P.BUFFETT_ETFS == ("VOO",)
+    assert P.BUFFETT_ETFS == tuple(P.ETFS)   # 사용자 지시(2026-11-25)로 기본/타이밍과 같은 ETF를 -10% 눌림에서 산다
 
 
 def test_buffett_candidates_drop_untrusted_roic():
@@ -2365,3 +2365,14 @@ def test_fin_report_lists_financials_pass_and_blank_cells():
     assert "금융 방식으로 점수 매긴 종목 2개" in out[0] and "통과 1개 ['PGR']" in out[0]
     assert any(x.strip().startswith("CB:") and "'fcfy'" in x for x in out)   # 빈칸을 그대로 보여준다
     assert screen.fin_report(None)[0].startswith("금융주 점검")
+
+
+def test_yearly_returns_by_calendar_year():
+    from moatradar import enginebt
+    days = ["2020-06-01", "2020-12-31", "2021-06-01", "2021-12-31", "2022-03-01"]
+    vals = [100.0, 110.0, 120.0, 132.0, 99.0]
+    r = enginebt.yearly_returns(days, vals)
+    assert abs(r["2020"] - 0.10) < 1e-9          # 첫 해는 시작값 기준
+    assert abs(r["2021"] - 0.20) < 1e-9          # 전년 마지막 값 기준
+    assert abs(r["2022"] - (99.0 / 132.0 - 1)) < 1e-9   # 덜 찬 해도 마지막 날까지
+    assert enginebt.yearly_returns(["2020-01-02"], [100.0]) == {"2020": 0.0}

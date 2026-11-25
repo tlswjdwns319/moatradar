@@ -165,6 +165,20 @@ def simulate(periods, series, start=START_DAY, modes=MODES):
     return {"days": days, "equity": eq, "voo": voo, "ledgers": ledgers, "monthly": monthly}
 
 
+def yearly_returns(days, vals):
+    """달력 연도별 수익률. 첫 해는 시작값 기준, 마지막 해는 마지막 날까지(덜 찬 해)."""
+    out, prev, last_year = {}, vals[0], None
+    for d, v in zip(days, vals):
+        y = d[:4]
+        if last_year is not None and y != last_year:
+            out[last_year] = prev_close / prev - 1
+            prev = prev_close
+        prev_close, last_year = v, y
+    if last_year is not None and prev > 0:
+        out[last_year] = prev_close / prev - 1
+    return out
+
+
 def summarize(res):
     days, voo = res["days"], res["voo"]
     out = {"start": days[0] if days else None, "end": days[-1] if days else None, "errors": sum(1 for m in res["monthly"] if "error" in m), "accounts": {}}
@@ -191,6 +205,7 @@ def summarize(res):
         row["stock_buys"] = sum(1 for t in lg["trades"] if t.get("side") == "BUY" and t["ticker"] not in nonstock)
         row["stock_sells"] = sum(1 for t in sells if t["ticker"] not in nonstock)
         row["sell_reasons"] = why
+        row["by_year"], row["voo_by_year"] = yearly_returns(days, e), yearly_returns(days, voo)
         row["closed_stock"] = len(held_days)
         row["quick_roundtrips"] = sum(1 for c in lg["closed"] if c["ticker"] not in nonstock and c["days"] <= 5)   # 5일 안에 사고판 왕복(0이어야 정상)
         row["median_hold_days"] = held_days[len(held_days) // 2] if held_days else None
@@ -340,4 +355,5 @@ def main(data_dir):
         for m, r in v["accounts"].items():
             lines.append(f"  {m} 주식 매수 {r['stock_buys']} 매도 {r['stock_sells']}(청산 {r['closed_stock']}건, 보유 중앙값 {r['median_hold_days']}일) 매도 사유 {r['sell_reasons']}, 5일 내 왕복 {r['quick_roundtrips']}")
             lines.append(f"  {m}: 연 {f(r['cagr'])} (VOO {f(r['voo_cagr'])}) | 2023 전 {f(r.get('cagr_before'))} vs {f(r.get('voo_cagr_before'))} | 후 {f(r.get('cagr_after'))} vs {f(r.get('voo_cagr_after'))} | 낙폭 {f(r['mdd'])} | 평균 현금 {f(v['avg'][m]['cash'])}, 종목 {v['avg'][m]['n']} | 매수 {r['buys']} 매도 {r['sells']}")
+            lines.append(f"  {m} 연도별: " + ", ".join(f"{y} {r['by_year'][y] * 100:+.1f}%(VOO {r['voo_by_year'].get(y, 0) * 100:+.1f}%)" for y in sorted(r.get("by_year", {}))))
     return lines
