@@ -945,12 +945,12 @@ def _stock_trade_lines(t, s, tgt, rs, amt, won):
     if "추가매수" in rs:
         return out
     mc = re.search(r"근거 충족 (\d)/(\d)", rs)
-    mf = re.search(r"FCF 수익률 (-?[\d.]+%)(?! 이상)", rs)   # "6% 이상" 기준 문구는 건너뛰고 실제 값을 잡는다
+    mf = re.search(r"(FCF|순이익) 수익률 (-?[\d.]+%)(?! 이상)", rs)   # "6% 이상" 기준 문구는 건너뛰고 실제 값을 잡는다
     why = []
     if mc:
         why.append(f"사업 점수 {mc.group(1)}/{mc.group(2)}")
     if mf:
-        why.append(f"FCF 수익률 {mf.group(1)}(높을수록 쌈)")
+        why.append(f"{mf.group(1)} 수익률 {mf.group(2)}(높을수록 쌈)")
     g = (s.get("grades") or {}).get(tk)
     if g:
         why.append(f"등급 {g}")
@@ -1291,9 +1291,9 @@ def numbers_note(d):
     """선정 근거를 숫자로만 적는다. 값이 없는 항목은 적지 않는다(추정 안 함). 형용사나 전망 같은 말은 쓰지 않는다."""
     parts = []
     if d.get("roic") is not None:
-        parts.append(f"ROIC {d['roic'] * 100:.1f}%")
+        parts.append(f"{'ROE' if d.get('fin') else 'ROIC'} {d['roic'] * 100:.1f}%")
     if d.get("fcfy") is not None:
-        parts.append(f"FCF 수익률 {d['fcfy'] * 100:.1f}%")
+        parts.append(f"{'순이익 수익률' if d.get('fin') else 'FCF 수익률'} {d['fcfy'] * 100:.1f}%")
     if d.get("de") is not None:
         parts.append(f"부채비율 {d['de']:.2f}배")
     if d.get("revcagr3") is not None:
@@ -1426,7 +1426,8 @@ def apply_a_grade(timing, tickers, dets, min_fcfy=None, top_floor=None):
         if fy is None:
             timing[t] = (False, f"대기: FCF 수익률 값 없음 (등급 {grade(dets.get(t)) or '판정 불가'})")
         elif fy < floor:
-            timing[t] = (False, f"대기: FCF 수익률 {fy * 100:.1f}%가 {floor * 100:.0f}% 미만 (등급 {grade(dets.get(t))})")
+            lbl = "순이익" if (dets.get(t) or {}).get("fin") else "FCF"
+            timing[t] = (False, f"대기: {lbl} 수익률 {fy * 100:.1f}%가 {floor * 100:.0f}% 미만 (등급 {grade(dets.get(t))})")
     return timing
 
 

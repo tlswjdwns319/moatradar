@@ -1097,9 +1097,9 @@ def test_paper_hedge_is_not_sold_by_selection_drop_and_needs_price(monkeypatch):
 def test_paper_numbers_note_has_only_values_no_narrative_and_skips_missing():
     from moatradar import paper as P
     d = {"roic": 0.312, "fcfy": 0.064, "de": 0.3, "revcagr3": 0.081}
-    assert P.numbers_note(d) == "ROIC 31.2%, FCF 수익률 6.4%, 부채비율 0.30배, 3년 매출 연평균 +8.1%"
-    assert P.numbers_note({"roic": 0.2, "fcfy": None}) == "ROIC 20.0%"   # 없는 값은 적지 않는다
-    assert P.numbers_note({}) == ""
+    assert _paper.numbers_note(d) == "ROIC 31.2%, FCF 수익률 6.4%, 부채비율 0.30배, 3년 매출 연평균 +8.1%"
+    assert _paper.numbers_note({"roic": 0.2, "fcfy": None}) == "ROIC 20.0%"   # 없는 값은 적지 않는다
+    assert _paper.numbers_note({}) == ""
 
 
 def test_paper_buffett_picks_attach_numbers_when_detail_exists_and_keep_old_text_without():
@@ -2238,3 +2238,52 @@ def test_report_buy_reason_takes_actual_fcf_value_not_rule_threshold_text():
     q[0]["reason"] = "1회차, 첫 매수, S6 선정(점수표 통과 + FCF 수익률 6% 이상), FCF 수익률 10.9%, 근거 충족 5/5"
     t = paper.morning_text("버핏", "d", s, q, [])
     assert "FCF 수익률 10.9%(높을수록 쌈)" in t and "번현금" not in t
+
+
+def _fin_annual(ni=9e9, eq=60e9):
+    """보험사식 재무: 영업이익, 설비투자, 투하자본 항목이 없고 순이익, 자기자본, 매출만 있다."""
+    def rows(v_by_year):
+        return [{"end": f"{y}-12-31", "filed": f"{y + 1}-02-20", "val": v} for y, v in v_by_year.items()]
+    ys = range(2018, 2026)
+    return {"ni": rows({y: ni * (1.08 ** (y - 2025)) for y in ys}), "equity": rows({y: eq * (1.08 ** (y - 2025)) for y in ys}),
+            "rev": rows({y: 40e9 * (1.08 ** (y - 2018)) for y in ys}),
+            "shares": rows({y: 1e9 for y in ys})}
+
+
+def test_financial_scored_with_roe_when_roic_missing():
+    """ROIC가 안 나오는 금융주도 ROE, 순이익 수익률로 같은 문턱의 점수를 받는다."""
+    from moatradar import screen
+    rows = [(f"2026-0{m}-01", 0, 100.0) for m in range(1, 9)]
+    m = screen.metrics(_fin_annual(), rows, [], "2026-06-01")
+    assert m["fin"] is True
+    assert abs(m["roic"] - 0.15) < 1e-9          # 순이익 / 자기자본 = 9 / 60
+    assert abs(m["roic5min"] - 0.15) < 1e-9
+    assert m["fcfy"] is not None and 0.05 < m["fcfy"] < 0.10
+    assert m["de"] == 0.0 and m["fcf5min"] > 0
+    assert m["revcagr3"] > 0 and m["opm_chg3"] is not None
+    assert screen._scorecard_ok(m)
+
+
+def test_financial_low_roe_fails_same_threshold():
+    from moatradar import screen
+    rows = [(f"2026-0{m}-01", 0, 100.0) for m in range(1, 9)]
+    m = screen.metrics(_fin_annual(ni=3e9), rows, [], "2026-06-01")   # ROE 5%
+    assert m["fin"] is True and not screen._scorecard_ok(m)
+
+
+def test_non_financial_not_flagged_fin():
+    """영업이익, 자본, 부채, 현금이 다 있는 일반 기업은 기존 방식 그대로(fin False)."""
+    from moatradar import screen
+    base = _fin_annual()
+    for k, v in (("op", 8e9), ("debt", 5e9), ("cash", 3e9)):
+        base[k] = [{"end": f"{y}-12-31", "filed": f"{y + 1}-02-20", "val": v} for y in range(2018, 2026)]
+    rows = [(f"2026-0{m}-01", 0, 100.0) for m in range(1, 9)]
+    m = screen.metrics(base, rows, [], "2026-06-01")
+    assert m["fin"] is False
+    assert abs(m["roic"] - 8e9 * 0.79 / (60e9 + 5e9 - 3e9) * 1.0) < 1e-9
+
+
+def test_numbers_note_labels_financial():
+    d = {"roic": 0.15, "fcfy": 0.09, "de": 0.0, "fin": True}
+    assert "ROE 15.0%" in _paper.numbers_note(d) and "순이익 수익률 9.0%" in _paper.numbers_note(d)
+    assert "ROIC" in _paper.numbers_note({"roic": 0.15})
