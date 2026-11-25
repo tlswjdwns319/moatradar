@@ -2337,3 +2337,20 @@ def test_financial_debt_uses_fallback_tag():
     rows = [(f"2026-0{m}-01", 0, 100.0) for m in range(1, 9)]
     m = screen.metrics(a, rows, [], "2026-06-01")
     assert m["fin"] is True and abs(m["de"] - 6 / 60) < 1e-9
+
+
+def test_insurer_uses_float_growth_in_place_of_revenue_growth():
+    from moatradar import screen
+    a = _fin_annual()
+    def rows(f):
+        return [{"end": f"{y}-12-31", "filed": f"{y + 1}-02-20", "val": f(y)} for y in range(2018, 2026)]
+    a["claimsliab"] = rows(lambda y: 30e9 * (1.10 ** (y - 2018)))
+    a["unearned"] = rows(lambda y: 10e9 * (1.10 ** (y - 2018)))
+    px = [(f"2026-0{m}-01", 0, 100.0) for m in range(1, 9)]
+    m = screen.metrics(a, px, [], "2026-06-01")
+    assert m["fin"] == "float" and abs(m["revcagr3"] - 0.10) < 1e-9   # 플로트 연 10% 성장
+    items = _paper.conv_items({"fin": "float", "fcfy": 0.08, "de": 0.1, "revcagr3": 0.10, "opm_chg3": 0.0, "roic5min": 0.12})
+    assert items[2][0] == "3년 플로트 성장" and items[0][0] == "순이익 수익률" and items[4][0] == "5년 최저 ROE"
+    assert _paper.grade_detail({"fin": "float", "revcagr3": 0.1})["checks"][2]["label"].startswith("3년 플로트")
+    assert "3년 플로트 연평균 +10.0%" in _paper.numbers_note({"fin": "float", "revcagr3": 0.10})
+    assert screen.metrics(_fin_annual(), px, [], "2026-06-01")["fin"] is True   # 플로트 항목이 없으면 매출 성장으로

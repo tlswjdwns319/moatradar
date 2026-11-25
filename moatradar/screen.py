@@ -93,7 +93,7 @@ def health_of(scored):
         h["fcf5pos"] = None if f5 is None else bool(f5 > 0)
         if any(v is not None for v in h.values()):
             if m.get("fin"):
-                h["fin"] = True   # 금융주: roic는 ROE, fcfy는 순이익 수익률
+                h["fin"] = m["fin"]   # 금융주: roic는 ROE, fcfy는 순이익 수익률, "float"이면 매출 성장 칸이 플로트 성장
             out[t] = h
     return out
 
@@ -107,7 +107,7 @@ def attach_detail(period, scored, only=None):
         det = {t: {k: scored[t].get(k) for k in DETAIL_KEYS} for t in rr.get("picks", []) if t in scored}
         for t in det:
             if scored[t].get("fin"):
-                det[t]["fin"] = True
+                det[t]["fin"] = scored[t]["fin"]
         if det:
             rr["detail"] = det
 
@@ -479,6 +479,10 @@ def history(annual, d, fin=False):
     o0, o3 = fundamentals.pick(annual.get("op"), d), fundamentals.pick(annual.get("op"), _shift(d, 3))
     if fin:
         o0, o3 = fundamentals.pick(annual.get("ni"), d), fundamentals.pick(annual.get("ni"), _shift(d, 3))
+        f0, f3 = fundamentals.float_of(annual, d), fundamentals.float_of(annual, _shift(d, 3))
+        if f0 and f3 and f0 > 0 and f3 > 0:   # 보험사: 매출 대신 플로트(보험금 준비금 + 미경과 보험료) 성장으로 같은 문턱을 본다
+            out["revcagr3"] = (f0 / f3) ** (1 / 3) - 1
+            out["ffloat"] = True
     if r0 and r3 and o0 is not None and o3 is not None and r0 > 0 and r3 > 0:
         out["opm_chg3"] = o0 / r0 - o3 / r3
     return out
@@ -515,7 +519,7 @@ def metrics(annual, rows, splits, d):
                 noy = op / mcap
             elif op is not None:   # 세후 영업이익 수익률(NOPAT 수익률). 이익 기준으로 싼 정도(PER의 역수와 비슷하지만 빚 영향을 덜 받는다)
                 noy = op * (1 - fundamentals.TAX) / mcap
-    return {**f, "fcfy": fcfy, "noy": noy, "mcap": mcap if (sh and sh > 0 and pb and mcap > 0) else None, "fin": fin, **history(annual, d, fin)}
+    return {**f, "fcfy": fcfy, "noy": noy, "mcap": mcap if (sh and sh > 0 and pb and mcap > 0) else None, **(lambda h: {"fin": (("float" if h.get("ffloat") else True) if fin else False), **h})(history(annual, d, fin))}
 
 
 def load_berkshire(data_dir):
