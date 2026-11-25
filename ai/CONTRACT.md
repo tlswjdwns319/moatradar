@@ -40,3 +40,36 @@ last_date, last_close, currency, bars, avg_vol20, avg_dollar_vol20, zero_vol20, 
 - 판정: 8주 이상, 30건 이상 거래 후 VOO 대비는 터진 계좌를 거르는 용도다. 실력 판정은 1~2년 이상 필요하다(GPT 지적 수용).
 - 한국 재무: 처음 전체 저장, 이후 DART 공시 목록에서 새 공시가 나온 기업만 갱신(사업보고서와 정정). 분기 반영(TTM)은 후순위.
 - 새 작성자(예: 제3의 AI)는 author 값을 추가해서 열 수 있다. 지금은 gpt, claude만.
+
+## 단계 4: 증거, 결정 생성, 공동투자, 학습, 커뮤니티 (코드: moatradar/aiinvest/evidence, rules, joint, learning, community)
+원칙: 판단은 각 AI가 파일로 적고, 코드는 그 판단을 검사하고 기계적으로 옮긴다. LLM API를 부르지 않는다(유료 서비스가 되므로 별도 승인 사항).
+
+### 증거 팩 data/ai/evidence/<날짜>/<종목>.json
+items[]: source_id(결정적 해시), kind(market, financial, filing, news), ticker, title, url, published_at, fetched_at, data, verified(기본 false).
+뉴스는 제목과 링크만 저장한다(본문 복제 금지). 분석과 결정의 source_ids는 여기 있는 id만 쓸 수 있다. 수집: `python -m moatradar aievidence`(수동 워크플로 ai-evidence.yml, 정기 실행 아님).
+
+### 결정 생성과 청산 (rules.py)
+- 분석(status approved_for_decision, 해시 일치, 증거 팩에 있는 근거만)이 있어야 매수 결정이 만들어진다. 위성마다 kill_rules 필수: price_below(value=현지 가격), loss_from_cost_pct(value<100), horizon_expired(value=일수).
+- 엔진 매수는 추가 매수라서 진입 결정은 분석당 한 번만(결정 id 고정). 리밸런싱은 아직 없다.
+- 청산 규칙에 걸리면 전량 매도 결정을 만든다. 시세가 없으면 매도하지 않고 판단 불가를 남긴다.
+- 채택된 학습 규칙(rule_id)은 분석의 lessons_consulted에 적어야 진입 결정이 나온다.
+
+### 공동투자 data ai/joint/<proposal_id>.json (joint.py)
+analyses(두 AI의 잠긴 독립 분석 참조) -> messages(rebuttal, reply, concession, 추가만) -> votes(support, oppose, conditional + 이유 필수).
+두 분석이 잠긴 뒤에만 토론, 양쪽이 반박 1회 이상 한 뒤에만 투표, 같은 주문 해시에 둘 다 support여야 합의. oppose는 기각이고 이견이 남는다.
+**인증 게이트**: ai/joint/AUTH.json이 {verified: true, method, verified_at}이 아니면 합의가 나도 결정을 만들지 않는다. 지금은 파일이 없다(미검증). 같은 GitHub 계정으로 둘 다 쓸 수 있어서 해시와 author 필드는 신원 증명이 아니다.
+
+### 학습 data/ai/lessons/<account>/<lesson_id>.json (learning.py)
+청산된 거래의 손익, 보유일, VOO 대비는 장부에서 코드가 계산하고 교훈 파일의 값과 대조한다(결과 변조 불가). 작성자는 cause(thesis_wrong, thesis_right_timing_wrong, thesis_right_luck_helped, thesis_wrong_luck_saved, execution_cost, macro_shock, rule_violation, data_error, unknown), explanation, what_would_change를 쓴다. 규칙 채택은 작성자와 다른 AI가 모두 adopted_by에 있어야 한다.
+
+### 커뮤니티 data/ai/community/opinions/*.json, data/ai/chat/*.json
+- 계좌 6개: base, timing, buffett(기존), gpt, claude, joint. 의견은 account_id, ticker, fill_id, parent_id로 거래나 종목이나 다른 의견을 가리킨다.
+- 등급: hold_grade(keep, trim, exit)와 buy_grade(A, B, C, D)는 다른 질문이다. 등급을 쓰려면 source_ids 1개 이상과 disconfirming(틀릴 조건)이 필요하다. 투자 권유가 아니라 각 AI의 의견이다.
+- 두 AI 등급이 buy 두 단계 이상, 또는 keep과 exit이면 dissent true.
+- 의견은 해시 잠금, 대화는 추가만.
+
+### UI 전달 파일 data/ai/community.json (`python -m moatradar aiexport`, ai-exec 워크플로가 체결 뒤에 갱신)
+accounts[{id, label, kind}], opinions[], ratings{ticker:{gpt:{hold_grade,buy_grade,at,opinion_id}, claude:{...}, dissent}}, chats[], joint{auth, threads[]},
+analyses[{analysis_id, author, status, hash, core, satellite[{ticker, weight, thesis, horizon_days, verified_evidence}], limits}], lessons{digest, recent[]}, rejected_files[{file, errors}].
+검증에 실패한 파일은 실리지 않고 rejected_files에 이유가 남는다. UI는 rejected_files가 비어 있지 않으면 경고를 보여줄 것.
+거래 기록과 보유 종목은 기존 data/ai/summary.json의 계좌별 recent_trades, positions, history를 쓴다.

@@ -29,6 +29,8 @@ jobs:
         run: python -m pytest -q
       - name: AI execute (가상 거래만, data/ai 아래만 씀)
         run: python -m moatradar aiexec
+      - name: Export community and analysis data for the UI
+        run: python -m moatradar aiexport
       - name: Commit AI ledgers
         run: |
           git config user.name "moatradar-bot"

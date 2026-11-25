@@ -180,3 +180,66 @@ def demo_main():
     print("벤치마크:", json.dumps(summ.get("benchmarks"), ensure_ascii=False))
     print("계좌 요약:", {k: {kk: vv for kk, vv in v.items() if kk in ("equity_krw", "return_pct", "vs_voo_pp", "fills", "rejects")} for k, v in summ["accounts"].items()})
     return 0
+
+
+def _watch_tickers(root):
+    """증거를 모을 종목: 분석 파일에 적힌 종목과 AI 계좌 보유 종목. 사람이 지정하지 않아도 판단 대상이 자동으로 따라온다."""
+    t = set()
+    base = os.path.join(root, "analysis")
+    for acc in (os.listdir(base) if os.path.isdir(base) else []):
+        for fn in os.listdir(os.path.join(base, acc)):
+            if fn.endswith(".json"):
+                a = json.load(open(os.path.join(base, acc, fn), encoding="utf-8"))
+                t.add(a["core"]["ticker"])
+                t |= {s["ticker"] for s in a.get("satellite", [])}
+    for acc in ("gpt", "claude"):
+        p = os.path.join(root, "ledgers", acc + ".json")
+        if os.path.exists(p):
+            t |= set(json.load(open(p, encoding="utf-8"))["positions"])
+    return sorted(t)
+
+
+def evidence_main():
+    """aievidence: 관찰 종목의 시세, 뉴스 제목, 공시, 재무 증거 팩을 data/ai/evidence/<날짜>/ 에 만든다(Actions에서만 네트워크 가능)."""
+    import urllib.request
+    from datetime import datetime, timezone
+    from .. import edgar
+    from . import dart, evidence as E, rules
+    root = os.environ.get("AIROOT", "data/ai")
+    now = datetime.now(timezone.utc)
+    ciks = {r["ticker"]: r["cik_str"] for r in json.loads(edgar.http_get("https://www.sec.gov/files/company_tickers.json").decode("utf-8")).values()}
+    kr_codes = None
+    errors = []
+    for tk in _watch_tickers(root):
+        mk, _ = rules.infer_market(tk)
+        fetchers = {"summary": market.fetch_summary,
+                    "news": lambda t: urllib.request.urlopen(urllib.request.Request(f"https://feeds.finance.yahoo.com/rss/2.0/headline?s={t}&region=US&lang=en-US", headers=market.UA), timeout=25).read().decode("utf-8")}
+        if mk == "US" and tk.split("-")[0] in ciks:
+            cik = f"{int(ciks[tk.split('-')[0]]):010d}"
+            fetchers["filings"] = lambda t, c=cik: json.loads(edgar.http_get(f"https://data.sec.gov/submissions/CIK{c}.json").decode("utf-8"))
+            fetchers["facts"] = lambda t, c=cik: json.loads(edgar.http_get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{c}.json").decode("utf-8"))
+        elif mk == "KR" and os.environ.get("DART_API_KEY"):
+            kr_codes = kr_codes or dart.corp_codes()
+            cc = kr_codes.get(tk.split(".")[0])
+            if cc:
+                from datetime import timedelta
+                fetchers["filings"] = lambda t, c=cc: json.loads(dart._get("list.json", {"corp_code": c, "bgn_de": (now - timedelta(days=120)).strftime("%Y%m%d"), "end_de": now.strftime("%Y%m%d"), "page_count": 30}).decode("utf-8"))
+        pack, errs = E.collect(tk, mk, fetchers, now)
+        errors += errs
+        E.save_pack(root, now.strftime("%Y-%m-%d"), pack)
+        print(tk, len(pack["items"]), "items", errs)
+    print("오류", len(errors), errors[:10])
+    return 0
+
+
+def export_main():
+    """aiexport: UI에 줄 data/ai/community.json 생성. 검증 실패 파일은 싣지 않고 rejected_files에 남긴다."""
+    from datetime import datetime, timezone
+    from . import community, evidence as E, store
+    root = os.environ.get("AIROOT", "data/ai")
+    ledgers = {a: store.load_ledger(root, a) for a in ("gpt", "claude")}
+    out = community.write_community(root, datetime.now(timezone.utc), E.known_ids(root), ledgers)
+    print("의견", len(out["opinions"]), "분석", len(out["analyses"]), "공동 스레드", len(out["joint"]["threads"]), "거부 파일", len(out["rejected_files"]))
+    for r in out["rejected_files"][:10]:
+        print(" 거부:", r)
+    return 0

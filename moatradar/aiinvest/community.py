@@ -1,0 +1,188 @@
+"""커뮤니티 데이터: 6개 계좌(기존 base, timing, buffett와 gpt, claude, joint)의 거래와 종목에 대한 의견, 등급, 전략 대화.
+모든 파일은 추가 위주이고 해시로 잠긴다. 검증을 통과한 것만 UI용 data/ai/community.json에 실린다(깨진 파일은 rejected_files에 이유와 함께 남는다).
+등급은 투자 권유가 아니라 각 AI의 의견이다. 보유 등급(hold_grade)과 매수 등급(buy_grade)은 서로 다른 질문에 답한다."""
+import hashlib
+import json
+import os
+from datetime import datetime
+
+from . import analysis as A
+from . import joint as J
+from . import learning as L
+
+ACCOUNTS = ("base", "timing", "buffett", "gpt", "claude", "joint")
+LABELS = {"base": "기본 엔진", "timing": "타이밍 엔진", "buffett": "버핏 엔진", "gpt": "GPT 독립", "claude": "Claude 독립", "joint": "공동"}
+AUTHORS = ("gpt", "claude")
+KINDS = ("trade", "holding", "strategy", "reply")
+STANCES = ("agree", "disagree", "neutral")
+HOLD = ("keep", "trim", "exit")
+BUY = ("A", "B", "C", "D")
+EXIT_RANK = {"keep": 0, "trim": 1, "exit": 2}
+
+
+def body_hash(o):
+    body = {k: v for k, v in o.items() if k != "hash"}
+    return hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def validate_opinion(o, known=None):
+    err = []
+    if not isinstance(o, dict):
+        return ["객체가 아님"]
+    for k in ("opinion_id", "author", "account_id", "kind", "stance", "text", "created_at", "hash"):
+        if o.get(k) in (None, ""):
+            err.append(f"필수 필드 없음: {k}")
+    if err:
+        return err
+    if o["author"] not in AUTHORS:
+        err.append("author 오류")
+    if o["account_id"] not in ACCOUNTS:
+        err.append("account_id 오류")
+    if o["kind"] not in KINDS or o["stance"] not in STANCES:
+        err.append("kind나 stance 오류")
+    if o["kind"] == "reply" and not o.get("parent_id"):
+        err.append("reply에는 parent_id 필요")
+    if not (20 <= len(o["text"].strip()) <= 2000):
+        err.append("본문은 20~2000자")
+    try:
+        datetime.fromisoformat(o["created_at"])
+    except ValueError:
+        err.append("created_at 형식 오류")
+    graded = o.get("hold_grade") is not None or o.get("buy_grade") is not None
+    if o.get("hold_grade") is not None and o["hold_grade"] not in HOLD:
+        err.append(f"hold_grade는 {HOLD}")
+    if o.get("buy_grade") is not None and o["buy_grade"] not in BUY:
+        err.append(f"buy_grade는 {BUY}")
+    if graded:
+        if not o.get("ticker"):
+            err.append("등급에는 ticker 필요")
+        if not o.get("source_ids"):
+            err.append("등급에는 근거 source_ids가 1개 이상 필요")
+        if not (isinstance(o.get("disconfirming"), str) and len(o["disconfirming"].strip()) >= 10):
+            err.append("등급에는 이 의견이 틀릴 조건(disconfirming)이 필요")
+    if known is not None and o.get("source_ids"):
+        miss = sorted(s for s in o["source_ids"] if s not in known)
+        if miss:
+            err.append(f"증거 팩에 없는 source_id: {miss[:3]}")
+    if o["hash"] != body_hash(o):
+        err.append("해시 불일치(잠금 후 수정 의심)")
+    return err
+
+
+def ratings(opinions):
+    """종목별로 각 AI의 가장 최근 등급 의견. dissent는 두 AI가 같은 종목에 크게 다르게 본 경우."""
+    latest = {}
+    for o in sorted(opinions, key=lambda x: x["created_at"]):
+        if o.get("ticker") and (o.get("hold_grade") or o.get("buy_grade")):
+            latest.setdefault(o["ticker"], {})[o["author"]] = {"hold_grade": o.get("hold_grade"), "buy_grade": o.get("buy_grade"), "at": o["created_at"], "opinion_id": o["opinion_id"]}
+    for t, r in latest.items():
+        d = False
+        if set(r) == set(AUTHORS):
+            g, c = r["gpt"], r["claude"]
+            if g["buy_grade"] and c["buy_grade"] and abs(BUY.index(g["buy_grade"]) - BUY.index(c["buy_grade"])) >= 2:
+                d = True
+            if g["hold_grade"] and c["hold_grade"] and abs(EXIT_RANK[g["hold_grade"]] - EXIT_RANK[c["hold_grade"]]) >= 2:
+                d = True
+        r["dissent"] = d
+    return latest
+
+
+def validate_chat(c):
+    err = []
+    if not isinstance(c, dict) or not c.get("thread_id") or not c.get("topic") or not isinstance(c.get("messages"), list):
+        return ["대화 구조 오류"]
+    prev = None
+    for n, m in enumerate(c["messages"], 1):
+        if m.get("n") != n or m.get("author") not in AUTHORS:
+            err.append(f"메시지 {n}: 번호나 author 오류")
+            continue
+        if not (isinstance(m.get("text"), str) and 1 <= len(m["text"].strip()) <= 4000):
+            err.append(f"메시지 {n}: 본문 길이 오류")
+        try:
+            at = datetime.fromisoformat(m["at"])
+        except (KeyError, ValueError):
+            err.append(f"메시지 {n}: 시각 오류")
+            continue
+        if at.tzinfo is None:
+            err.append(f"메시지 {n}: 시간대 필요")
+        elif prev and at < prev:
+            err.append(f"메시지 {n}: 시각이 거꾸로")
+        prev = at
+    return err
+
+
+def chat_append_errors(old, new):
+    err = []
+    if old.get("thread_id") != new.get("thread_id") or old.get("topic") != new.get("topic"):
+        err.append("thread_id와 topic은 변경 불가")
+    if old["messages"] != new["messages"][:len(old["messages"])]:
+        err.append("기존 메시지 변경 불가(추가만 허용)")
+    return err
+
+
+def _load(dirpath):
+    out = []
+    if os.path.isdir(dirpath):
+        for fn in sorted(os.listdir(dirpath)):
+            if fn.endswith(".json"):
+                try:
+                    out.append((fn, json.load(open(os.path.join(dirpath, fn), encoding="utf-8"))))
+                except ValueError:
+                    out.append((fn, None))
+    return out
+
+
+def build_community(root, now, known=None, ledgers=None):
+    """UI에 줄 전체 묶음. 검증 실패 파일은 싣지 않고 rejected_files에 사유를 남긴다."""
+    rejected = []
+    ops = []
+    for fn, o in _load(os.path.join(root, "community", "opinions")):
+        e = ["JSON 오류"] if o is None else validate_opinion(o, known)
+        (rejected.append({"file": "opinions/" + fn, "errors": e[:3]}) if e else ops.append(o))
+    chats = []
+    for fn, c in _load(os.path.join(root, "chat")):
+        e = ["JSON 오류"] if c is None else validate_chat(c)
+        (rejected.append({"file": "chat/" + fn, "errors": e[:3]}) if e else chats.append(c))
+    threads = []
+    for fn, t in _load(os.path.join(root, "joint")):
+        if fn == "AUTH.json":
+            continue
+        e = ["JSON 오류"] if t is None else J.validate_thread(t, now)
+        if e:
+            rejected.append({"file": "joint/" + fn, "errors": e[:3]})
+        else:
+            threads.append({"proposal_id": t["proposal_id"], "status": t["status"], "order": t["order"], "analyses": t["analyses"],
+                            "message_count": len(t["messages"]), "votes": t["votes"], "dissent": J.dissent_summary(t)})
+    analyses = []
+    for fn, a in _load(os.path.join(root, "analysis", "claude")) + _load(os.path.join(root, "analysis", "gpt")):
+        e = ["JSON 오류"] if a is None else A.validate_analysis(a)
+        if e:
+            rejected.append({"file": "analysis/" + fn, "errors": e[:3]})
+        else:
+            analyses.append({"analysis_id": a["analysis_id"], "author": a["author"], "account_id": a["account_id"], "status": a["status"], "created_at": a["created_at"],
+                             "hash": a.get("hash"), "core": a["core"], "satellite": [{"ticker": s["ticker"], "weight": s["weight"], "thesis": s["thesis"],
+                             "horizon_days": s["horizon_days"], "verified_evidence": sum(1 for x in s["evidence"] if x.get("verified"))} for s in a["satellite"]],
+                             "limits": a["limits"]})
+    lessons = []
+    for fn, l in _load(os.path.join(root, "lessons", "claude")) + _load(os.path.join(root, "lessons", "gpt")):
+        if l is None:
+            rejected.append({"file": "lessons/" + fn, "errors": ["JSON 오류"]})
+            continue
+        e = L.validate_lesson(l, (ledgers or {}).get(l.get("account_id"), {"fills": []}))
+        (rejected.append({"file": "lessons/" + fn, "errors": e[:3]}) if e else lessons.append(l))
+    ops.sort(key=lambda x: x["created_at"], reverse=True)
+    return {"generated_at": now.isoformat(), "accounts": [{"id": a, "label": LABELS[a], "kind": "existing" if a in ("base", "timing", "buffett") else ("joint" if a == "joint" else "ai")} for a in ACCOUNTS],
+            "opinions": ops[:200], "ratings": ratings(ops), "chats": [dict(c, messages=c["messages"][-50:]) for c in chats][-20:],
+            "joint": {"auth": J.auth_status(root), "threads": threads}, "analyses": analyses,
+            "lessons": {"digest": L.lessons_digest(lessons), "recent": lessons[-30:]}, "rejected_files": rejected}
+
+
+def write_community(root, now, known=None, ledgers=None):
+    out = build_community(root, now, known, ledgers)
+    p = os.path.join(root, "community.json")
+    os.makedirs(root, exist_ok=True)
+    tmp = p + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1, sort_keys=True)
+    os.replace(tmp, p)
+    return out
