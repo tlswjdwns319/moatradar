@@ -168,6 +168,9 @@ def demo_main():
              "expires_at": (obs + timedelta(days=7)).isoformat(), "rationale": "end to end demo", "source_ids": [], "state": "proposed"}
         os.makedirs(os.path.join(root, "decisions", "claude"), exist_ok=True)
         json.dump(d, open(os.path.join(root, "decisions", "claude", did + ".json"), "w", encoding="utf-8"))
+    for sym in ("VOO", "KRW=X", "069500.KS"):
+        dd = execute.yahoo_daily(sym)
+        print("원본", sym, {k: v for k, v in sorted(dd.items())[-6:]})
     summ, fills = execute.run(root, ["claude"], now)
     print(f"데모 체결 {len(fills)}건")
     for f in fills:
