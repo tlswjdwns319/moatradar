@@ -35,6 +35,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m moatradar paper
       - name: Commit trades first (ledger must not be lost if later steps fail)
+        id: save_ledger
         run: |
           git config user.name "moatradar-bot"
           git config user.email "moatradar-bot@users.noreply.github.com"
@@ -54,9 +55,15 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python .github/scripts/update-stock-profiles.py .
       - name: Commit paper ledger
+        if: success() || steps.save_ledger.outcome == 'success'
         run: |
           git config user.name "moatradar-bot"
           git config user.email "moatradar-bot@users.noreply.github.com"
+          # evaluate/chart 실패 시 부분 산출물은 게시하지 않고 마지막 저장 상태로 되돌린다
+          if [ "${{ steps.evaluate.outcome }}" = "failure" ] || [ "${{ steps.chart.outcome }}" = "failure" ]; then
+            git checkout -- data/paper
+            git clean -fdq data/paper
+          fi
           git add data/paper
           if git diff --cached --quiet; then echo "변경 없음"; else git commit -m "data: paper trading"; bash .github/scripts/push-data.sh; fi
       - name: Notify failure
@@ -65,6 +72,10 @@ jobs:
           MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
           MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
           GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: python -m moatradar notify-failure --detail "모의투자 실행 또는 평가, 차트 갱신 단계에서 실패함(거래 장부는 이미 저장됨, 평가나 차트만 다음 실행에서 다시 만든다)."
-
-
+        run: |
+          if [ "${{ steps.save_ledger.outcome }}" = "success" ]; then
+            D="모의투자 거래 장부는 저장됨. 평가나 차트 단계만 실패했고 다음 실행에서 다시 만든다."
+          else
+            D="모의투자 실행 또는 첫 장부 저장 단계에서 실패함. 거래 장부 저장을 확인해야 한다."
+          fi
+          python -m moatradar notify-failure --detail "$D"

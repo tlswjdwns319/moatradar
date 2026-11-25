@@ -28,3 +28,36 @@ def test_evaluate_and_chart_failures_do_not_skip_commit_but_still_notify():
     notify = t.split("Notify failure", 1)[1]
     assert "steps.evaluate.outcome == 'failure'" in notify and "steps.chart.outcome == 'failure'" in notify
     assert t.count("git commit -m \"data: paper trading\"") == 2      # 거래 직후와 마지막(평가, 차트, 프로필 결과) 두 번
+
+
+def test_notify_text_depends_on_first_save_outcome():
+    t = _paper()
+    assert "id: save_ledger" in t
+    notify = t.split("Notify failure", 1)[1]
+    assert "steps.save_ledger.outcome" in notify
+    assert "거래 장부는 이미 저장됨" not in notify      # 저장 성공이 확인될 때만 이 취지로 알린다
+    assert "저장됨. 평가나 차트 단계만 실패" in notify
+
+
+def test_final_commit_skipped_unless_first_save_succeeded_and_discards_partials():
+    t = _paper()
+    final = t.split("Commit paper ledger", 1)[1].split("Notify failure", 1)[0]
+    assert "steps.save_ledger.outcome == 'success'" in final
+    assert "git checkout -- data/paper" in final and "git clean -fdq data/paper" in final
+    assert final.index("git checkout -- data/paper") < final.index("git add data/paper")
+
+
+def test_discard_snippet_removes_partial_outputs(tmp_path):
+    import subprocess
+    run = lambda *a: subprocess.run(a, cwd=tmp_path, check=True, capture_output=True, text=True)
+    run("git", "init", "-q")
+    run("git", "config", "user.email", "a@b.c"); run("git", "config", "user.name", "t")
+    (tmp_path / "data/paper").mkdir(parents=True)
+    (tmp_path / "data/paper/ledger.json").write_text("ok")
+    run("git", "add", "."); run("git", "commit", "-qm", "saved")
+    (tmp_path / "data/paper/ledger.json").write_text("partial")      # 평가 실패 중 반쯤 쓰인 파일
+    (tmp_path / "data/paper/new.json").write_text("junk")
+    run("git", "checkout", "--", "data/paper"); run("git", "clean", "-fdq", "data/paper")
+    run("git", "add", "data/paper")
+    assert run("git", "status", "--porcelain").stdout.strip() == ""
+    assert (tmp_path / "data/paper/ledger.json").read_text() == "ok"
