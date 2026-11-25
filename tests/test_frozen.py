@@ -8,7 +8,7 @@ FROZEN = {"BUFFETT_N": 8, "BUFFETT_MAX": 12, "CONV_MIN": 3, "LOOSE_CONV_MIN": 2,
           "HEDGE_CAP": 0.15, "GAP_DAYS": 14, "MAX_BUYS": 6, "DROP_SELL": 60, "STOP_ADD_DD": 0.20,
           "COST": 0.001, "PARK_VOO": False, "MAX_NEW": 2, "MAX_HOLD": 25, "FIRST_FRAC": 1 / 3, "ADD_FRAC": 0.5,
           "BROKEN": {"roic": 0.06, "roic5min": 0.05, "de": 2.0, "revcagr3": -0.05, "opm_chg3": -0.06},
-          "HEDGES": ("GLD",), "BUFFETT_ETFS": ("VOO", "QQQ", "QQQM", "SCHD", "VTI", "SCHG", "VUG", "VIG", "BRK-B")}
+          "HEDGES": ("GLD",), "BUFFETT_ETFS": ("VOO", "QQQ", "QQQM", "SCHD", "VTI", "SCHG", "VUG", "VIG", "BRK-B", "RSP", "VTV", "QUAL", "VYM", "DGRO", "IJH", "IJR")}
 
 
 def test_frozen_rule_values_unchanged():
