@@ -21,6 +21,7 @@ TAGS = {
     "cfo": ["NetCashProvidedByUsedInOperatingActivities"],
     "capex": ["PaymentsToAcquirePropertyPlantAndEquipment"],
     "shares": ["WeightedAverageNumberOfDilutedSharesOutstanding"],
+    "ni": ["NetIncomeLoss"],
     "rev": ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet"],
 }
 MERGE = {"rev"}  # 회계기준 변경으로 연도마다 태그가 바뀌는 항목은 태그를 합친다
@@ -73,6 +74,15 @@ def features(annual, observable_at):
     if v["debt"] is not None and v["equity"] is not None and v["equity"] > 0:
         out["de"] = v["debt"] / v["equity"]
     return out
+
+
+def roe_of(annual, observable_at):
+    """금융주(보험, 은행)용 자기자본이익률 = 순이익 / 자기자본. ROIC가 안 나오는 종목의 대체 지표(문턱 값은 그대로 쓴다). 못 구하면 None."""
+    d = observable_at[:10]
+    ni, eq = pick(annual.get("ni"), d), pick(annual.get("equity"), d)
+    if ni is None or eq is None or eq <= 0:
+        return None
+    return ni / eq
 
 
 def main(data_dir):
