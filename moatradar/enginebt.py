@@ -327,6 +327,36 @@ def run_variants(periods, series, variants=FILTER_VARIANTS):
     return out
 
 
+# 사전 등록(결과를 보기 전에 고정): 사용자 요청(2026-11-25)으로 문턱을 위아래로 움직여 본다. 선택은 2023 전(탐색)에서 하고 2023 후(검증)에서 확인한다.
+# (이름, 기본/타이밍 근거 충족 최소 점수, 버핏 근거 충족 최소 점수, 기본/타이밍 FCF 하한, 버핏 FCF 하한). 버핏 후보 목록(S5, S6)은 스크린이 미리 만든 그대로라 FCF 하한은 S5 후보에만 영향이 있다.
+GATE_VARIANTS = [("G0 지금(기본/타이밍 2/5, 버핏 3/5, 버핏 FCF 6%)", 2, 3, -1.0, 0.06),
+                 ("G1 기본/타이밍 1/5", 1, 3, -1.0, 0.06), ("G2 기본/타이밍 3/5", 3, 3, -1.0, 0.06),
+                 ("G3 기본/타이밍 4/5", 4, 3, -1.0, 0.06), ("G4 기본/타이밍 5/5", 5, 3, -1.0, 0.06),
+                 ("G5 버핏 2/5", 2, 2, -1.0, 0.06), ("G6 버핏 4/5", 2, 4, -1.0, 0.06), ("G7 버핏 5/5", 2, 5, -1.0, 0.06),
+                 ("G8 버핏 FCF 4%", 2, 3, -1.0, 0.04), ("G9 버핏 FCF 3%", 2, 3, -1.0, 0.03), ("G10 버핏 FCF 8%", 2, 3, -1.0, 0.08),
+                 ("G11 기본/타이밍 3/5 + 버핏 4/5", 3, 4, -1.0, 0.06)]
+
+
+def run_gate_variants(periods, series):
+    only = os.environ.get("ENGINEBT_ONLY", "").strip()
+    variants = [v for v in GATE_VARIANTS if not only or v[0].startswith(tuple(only.split(",")))]
+    keep = (paper.LOOSE_CONV_MIN, paper.CONV_MIN, paper.LOOSE_FCFY, screen.MIN_FCFY)
+    out = []
+    try:
+        for name, lc, bc, lf, bf in variants:
+            paper.LOOSE_CONV_MIN, paper.CONV_MIN, paper.LOOSE_FCFY, screen.MIN_FCFY = lc, bc, lf, bf
+            res = simulate(periods, series)
+            summ = summarize(res)
+            summ["name"] = name
+            rows = [x for x in res["monthly"] if "error" not in x]
+            summ["avg"] = {m: {"cash": round(sum(x[m]["cash"] for x in rows if x[m]["cash"] is not None) / max(1, len(rows)), 3),
+                               "n": round(sum(x[m]["n"] for x in rows) / max(1, len(rows)), 1)} for m in MODES}
+            out.append(summ)
+    finally:
+        paper.LOOSE_CONV_MIN, paper.CONV_MIN, paper.LOOSE_FCFY, screen.MIN_FCFY = keep
+    return out
+
+
 def main(data_dir):
     base = Path(data_dir)
     src = base / "out" / "screen_sp500_pit.json"
@@ -340,6 +370,8 @@ def main(data_dir):
     sel = os.environ.get("ENGINEBT_SET", "").strip()
     if sel == "swap":
         variants = run_swap_variants(periods, series)
+    elif sel == "gate":
+        variants = run_gate_variants(periods, series)
     elif sel == "sell":
         variants = run_sell_variants(periods, series)
     elif sel in ("buffett", "tbill"):
@@ -347,7 +379,7 @@ def main(data_dir):
     else:
         variants = run_variants(periods, series)
     (base / "out").mkdir(parents=True, exist_ok=True)
-    (base / "out" / ({"buffett": "engine_backtest_buffett.json", "tbill": "engine_backtest_tbill.json", "sell": "engine_backtest_sell.json", "swap": "engine_backtest_swap.json"}.get(os.environ.get("ENGINEBT_SET", "").strip(), "engine_backtest_variants.json"))).write_text(json.dumps({"variants": variants, "note": __doc__}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (base / "out" / ({"buffett": "engine_backtest_buffett.json", "tbill": "engine_backtest_tbill.json", "sell": "engine_backtest_sell.json", "swap": "engine_backtest_swap.json", "gate": "engine_backtest_gate.json"}.get(os.environ.get("ENGINEBT_SET", "").strip(), "engine_backtest_variants.json"))).write_text(json.dumps({"variants": variants, "note": __doc__}, ensure_ascii=False, indent=1), encoding="utf-8")
     f = lambda x: "-" if x is None else f"{x * 100:.1f}%"
     lines = []
     for v in variants:
