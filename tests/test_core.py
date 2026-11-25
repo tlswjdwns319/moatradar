@@ -2287,3 +2287,12 @@ def test_numbers_note_labels_financial():
     d = {"roic": 0.15, "fcfy": 0.09, "de": 0.0, "fin": True}
     assert "ROE 15.0%" in _paper.numbers_note(d) and "순이익 수익률 9.0%" in _paper.numbers_note(d)
     assert "ROIC" in _paper.numbers_note({"roic": 0.15})
+
+
+def test_financial_debt_uses_fallback_tag():
+    from moatradar import screen
+    a = _fin_annual()
+    a["fdebt"] = [{"end": f"{y}-12-31", "filed": f"{y + 1}-02-20", "val": 6e9} for y in range(2018, 2026)]
+    rows = [(f"2026-0{m}-01", 0, 100.0) for m in range(1, 9)]
+    m = screen.metrics(a, rows, [], "2026-06-01")
+    assert m["fin"] is True and abs(m["de"] - 6 / 60) < 1e-9

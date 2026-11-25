@@ -493,7 +493,9 @@ def metrics(annual, rows, splits, d):
         ni = fundamentals.pick(annual.get("ni"), d)
         if roe is not None and ni is not None:
             fin = True
-            f = {"roic": roe, "fcf": ni, "de": f["de"] if f["de"] is not None else 0.0}   # 금융주는 부채비율 대신 ROE로 보므로 부채 칸이 비면 0으로 둔다
+            fd, fe = fundamentals.pick(annual.get("fdebt"), d), fundamentals.pick(annual.get("equity"), d)
+            de = f["de"] if f["de"] is not None else (fd / fe if fd is not None and fe and fe > 0 else 0.0)   # 부채를 찾으면 그 값, 어느 태그에도 없으면 0(없는지 안 적은 건지 구분 불가)
+            f = {"roic": roe, "fcf": ni, "de": de}
     sh = fundamentals.pick(annual.get("shares"), d)
     pb = price_before(rows, d)
     fcfy = noy = None
