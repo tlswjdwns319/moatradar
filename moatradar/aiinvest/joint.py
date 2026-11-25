@@ -78,6 +78,8 @@ def validate_thread(t, now):
     last_lock = max(locks)
     prev = None
     rebut = set()
+    rebut_at = []                                    # (시각, 작성자): 투표 시점에 이미 올라와 있던 반박만 인정한다
+    last_msg_at = None
     for n, m in enumerate(t["messages"], 1):
         if m.get("n") != n:
             err.append(f"메시지 번호가 {n}이어야 함")
@@ -96,8 +98,10 @@ def validate_thread(t, now):
         if prev and at < prev:
             err.append(f"메시지 {n}: 시각이 거꾸로")
         prev = at
+        last_msg_at = at
         if m["kind"] == "rebuttal":
             rebut.add(m["author"])
+            rebut_at.append((at, m["author"]))
     last_vote_at, latest = None, {}
     for n, v in enumerate(t["votes"], 1):
         if v.get("author") not in AUTHORS or v.get("stance") not in STANCES:
@@ -110,8 +114,8 @@ def validate_thread(t, now):
         except (KeyError, ValueError):
             err.append(f"투표 {n}: 시각 오류")
             continue
-        if rebut != set(AUTHORS):
-            err.append(f"투표 {n}: 양쪽이 모두 반박을 1회 이상 올리기 전에는 투표 불가")
+        if {w for rat, w in rebut_at if rat <= at} != set(AUTHORS):
+            err.append(f"투표 {n}: 투표 시점에 양쪽이 모두 반박을 1회 이상 올려둔 상태여야 함")
         latest[v["author"]] = v
     if t["status"] == "consensus":
         h = D.decision_hash(d)
@@ -119,6 +123,8 @@ def validate_thread(t, now):
             v = latest.get(w)
             if not v or v["stance"] != "support" or v.get("decision_hash") != h:
                 err.append(f"합의 상태인데 {w}가 현재 주문 해시에 support하지 않음")
+            elif last_msg_at and D.parse_time(v["at"]) < last_msg_at:
+                err.append(f"합의 상태인데 {w}의 지지 이후에 새 토론이 올라옴(다시 투표해야 함)")
     if t["status"] == "rejected" and not any(v["stance"] == "oppose" for v in latest.values()):
         err.append("기각인데 oppose 투표가 없음")
     return err
@@ -144,7 +150,10 @@ def consensus(t, now):
     latest = {}
     for v in t["votes"]:
         latest[v["author"]] = v
-    return all(latest.get(w, {}).get("stance") == "support" and latest[w].get("decision_hash") == h for w in AUTHORS)
+    if not all(latest.get(w, {}).get("stance") == "support" and latest[w].get("decision_hash") == h for w in AUTHORS):
+        return False
+    last = max((D.parse_time(m["at"]) for m in t["messages"]), default=None)
+    return last is None or all(D.parse_time(latest[w]["at"]) >= last for w in AUTHORS)         # 마지막 토론 이후의 지지만 합의
 
 
 def make_joint_decision(t, now, root):

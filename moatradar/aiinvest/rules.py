@@ -44,7 +44,7 @@ def _base_decision(a, ticker, action, suffix, now, rationale, src):
             "source_ids": sorted(set(src)), "state": "proposed", "thesis_id": a["analysis_id"]}
 
 
-def entry_decisions(a, now, known, lessons=None):
+def entry_decisions(a, now, known, lessons=None, existing_ids=()):
     """승인된 분석 -> 매수 결정 목록. 반환 (decisions, errors). 분석이 승인 상태가 아니거나 해시가 안 맞거나 증거가 없으면 하나도 만들지 않는다."""
     errs = A.validate_analysis(a)
     if a.get("status") != "approved_for_decision":
@@ -71,6 +71,8 @@ def entry_decisions(a, now, known, lessons=None):
         e = D.validate_decision(d, now)
         if e:
             return [], [f"{ticker}: {x}" for x in e]
+        if d["decision_id"] in existing_ids:
+            continue                                   # 이미 낸 결정은 다시 만들지 않는다(만료 시각이 달라 같은 id의 해시가 변하면 변조로 거부됨)
         out.append(d)
     return out, []
 
@@ -106,7 +108,7 @@ def triggered_exits(a, ledger, last_close, value_krw, today):
     return out
 
 
-def exit_decisions(a, hits, now):
+def exit_decisions(a, hits, now, existing_ids=()):
     """청산 규칙에 걸린 종목 -> 전량 매도 결정. 판단 불가 사유(시세 없음)는 매도 결정을 만들지 않는다."""
     out, seen = [], set()
     for ticker, rule, why in hits:
@@ -114,5 +116,7 @@ def exit_decisions(a, hits, now):
             continue
         seen.add(ticker)
         d = _base_decision(a, ticker, "sell", f"exit-{rule['type'][:12]}", now, f"청산 규칙 {rule['type']}: {why}", [])
+        if any(x.startswith(d["decision_id"].rsplit("-exit-", 1)[0] + "-exit-") for x in existing_ids):
+            continue                                   # 이 종목의 청산 결정이 이미 나갔으면(어느 규칙이든) 다시 내지 않는다
         out.append(d)
     return out

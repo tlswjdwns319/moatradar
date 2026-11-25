@@ -7,6 +7,7 @@ import json
 import os
 import re
 import xml.etree.ElementTree as ET
+from datetime import timezone
 from email.utils import parsedate_to_datetime
 
 KINDS = ("market", "financial", "filing", "news")
@@ -45,7 +46,7 @@ def validate_item(i):
 
 def _iso(s):
     try:
-        return parsedate_to_datetime(s).astimezone().isoformat() if s else None
+        return parsedate_to_datetime(s).astimezone(timezone.utc).isoformat() if s else None
     except (TypeError, ValueError):
         return None
 

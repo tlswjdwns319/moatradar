@@ -290,3 +290,41 @@ def test_chat_is_append_only_and_community_export_excludes_broken_files(tmp_path
     assert [a["id"] for a in out["accounts"]] == ["base", "timing", "buffett", "gpt", "claude", "joint"]
     assert out["joint"]["auth"]["verified"] is False and out["ratings"]["ADBE"]["gpt"]["hold_grade"] == "trim" and out["chats"][0]["messages"][-1]["n"] == 2
     assert json.load(open(root / "community.json", encoding="utf-8"))["generated_at"] == ISO
+
+
+# ---------- 재검토에서 찾은 구멍 ----------
+def test_regenerating_next_day_does_not_reissue_existing_ids_and_no_hash_drift_rejects():
+    a, known = approved()
+    day1, _ = R.entry_decisions(a, NOW, known)
+    ids = {d["decision_id"] for d in day1}
+    day2, err = R.entry_decisions(a, NOW + timedelta(days=1), known, existing_ids=ids)
+    assert err == [] and day2 == []                                                      # 같은 id를 만료 시각만 바꿔 다시 내면 엔진이 변조로 거부했을 것
+    led = L.new_ledger("claude")
+    adbe = [d for d in day1 if d["ticker"] == "ADBE"][0]
+    L.execute(led, adbe, {"date": "2026-11-27", "open": 400.0}, 1400.0, 10_000_000, NOW)
+    hits = R.triggered_exits(a, led, {"ADBE": 250.0}, {"ADBE": 500000.0}, "2026-12-01")
+    s1 = R.exit_decisions(a, hits, NOW + timedelta(days=5))
+    assert len(s1) == 1
+    assert R.exit_decisions(a, hits, NOW + timedelta(days=6), existing_ids={s1[0]["decision_id"]}) == []
+
+
+def test_vote_before_rebuttals_and_support_before_later_debate_do_not_count():
+    early = thread(messages=[msg(1, "gpt", at="2026-11-26T03:00:00+00:00"), msg(2, "claude", at="2026-11-26T03:10:00+00:00")],
+                   votes=[vote("gpt", at="2026-11-26T02:30:00+00:00"), vote("claude", at="2026-11-26T02:31:00+00:00")], status="consensus")
+    assert any("투표 시점" in e for e in J.validate_thread(early, NOW))                  # 반박이 올라오기 전의 투표는 무효
+    late_debate = thread(messages=[msg(1, "gpt"), msg(2, "claude"), msg(3, "gpt", at="2026-11-26T02:50:00+00:00")],
+                         votes=[vote("gpt"), vote("claude")], status="consensus")
+    assert any("새 토론" in e for e in J.validate_thread(late_debate, NOW)) and not J.consensus(late_debate, NOW)
+    revoted = dict(late_debate, votes=late_debate["votes"] + [vote("gpt", at="2026-11-26T03:00:00+00:00"), vote("claude", at="2026-11-26T03:01:00+00:00")])
+    assert J.validate_thread(revoted, NOW) == [] and J.consensus(revoted, NOW)           # 새 토론 뒤에 다시 투표하면 유효
+
+
+def test_news_time_is_utc_regardless_of_runner_timezone(monkeypatch):
+    import os, time
+    monkeypatch.setenv("TZ", "Asia/Seoul")
+    time.tzset()
+    try:
+        assert E.parse_news_rss(RSS, "NVDA", ISO)[0]["published_at"] == "2026-11-25T13:00:00+00:00"
+    finally:
+        monkeypatch.delenv("TZ")
+        time.tzset()

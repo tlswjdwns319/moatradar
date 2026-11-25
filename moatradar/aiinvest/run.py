@@ -214,8 +214,8 @@ def evidence_main():
         mk, _ = rules.infer_market(tk)
         fetchers = {"summary": market.fetch_summary,
                     "news": lambda t: urllib.request.urlopen(urllib.request.Request(f"https://feeds.finance.yahoo.com/rss/2.0/headline?s={t}&region=US&lang=en-US", headers=market.UA), timeout=25).read().decode("utf-8")}
-        if mk == "US" and tk.split("-")[0] in ciks:
-            cik = f"{int(ciks[tk.split('-')[0]]):010d}"
+        if mk == "US" and tk in ciks:
+            cik = f"{int(ciks[tk]):010d}"
             fetchers["filings"] = lambda t, c=cik: json.loads(edgar.http_get(f"https://data.sec.gov/submissions/CIK{c}.json").decode("utf-8"))
             fetchers["facts"] = lambda t, c=cik: json.loads(edgar.http_get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{c}.json").decode("utf-8"))
         elif mk == "KR" and os.environ.get("DART_API_KEY"):
