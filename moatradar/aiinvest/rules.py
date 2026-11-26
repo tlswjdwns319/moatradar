@@ -206,7 +206,7 @@ def sweep_decisions(a, ledger, value_krw, now, existing_ids=(), exclude=(), comm
     core = a["core"]
     pos = ledger["positions"]
     pol = a.get("reinvest") or {"mode": "core"}
-    if pol["mode"] == "hold_cash":
+    if pol["mode"] in ("hold_cash", "discretionary"):
         return [], []
     if not pos.get(core["ticker"]) or pos[core["ticker"]]["shares"] <= 0:
         return [], ["코어 미보유(첫 진입 전)"]
