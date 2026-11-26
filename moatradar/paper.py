@@ -1334,12 +1334,7 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
         print(f"[paper] {label}: 시세 없는 보유 종목 {missing}, 평가 불완전이라 매매/기록/알림을 건너뜀")
     else:
         ledger.setdefault("report_extra", []).extend(alert_texts(ledger, [], s))
-    if not missing and pin and os.environ.get("MOATRADAR_TG_TOKEN") and os.environ.get("MOATRADAR_TG_CHAT_ID"):
-        try:
-            from . import notify
-            ledger["pin_id"] = notify.upsert_pinned(pin_text(s, site, label), ledger.get("pin_id"), site)
-        except Exception as ex:
-            print(f"[paper] 고정 메시지 실패 {type(ex).__name__}: {ex}")
+    # 고정 메시지는 통합 관제판(ops_digest)이 같은 메시지를 수정해서 관리한다. 여기서 계좌별 문구로 덮어쓰면 서로 번갈아 덮어쓰므로 이 경로는 쓰지 않는다(pin_id는 장부에 그대로 둔다).
     if not missing and now.hour >= TRADE_TO_UTC and ledger.get("reported") != today:   # 아침 보고는 하루 한 번
         try:
             from . import notify

@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   watch:
@@ -31,17 +32,14 @@ jobs:
           echo "- 커밋: ${HEAD_SHA:0:7}" >> "$GITHUB_STEP_SUMMARY"
           echo "- 결과: ${CONCLUSION}" >> "$GITHUB_STEP_SUMMARY"
           echo "- 상세: ${DETAILS_URL}" >> "$GITHUB_STEP_SUMMARY"
-      - name: 배포 실패 텔레그램 알림
+      - name: 배포 실패 텔레그램 알림 (상태가 바뀔 때만)
         if: env.CONCLUSION != 'success'
         env:
           MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
           MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          if [ -n "$MOATRADAR_TG_TOKEN" ] && [ -n "$MOATRADAR_TG_CHAT_ID" ]; then
-            curl -s -o /dev/null -X POST "https://api.telegram.org/bot${MOATRADAR_TG_TOKEN}/sendMessage" \
-              --data-urlencode "chat_id=${MOATRADAR_TG_CHAT_ID}" \
-              --data-urlencode "text=Sonar v13 운영 배포 ${CONCLUSION}: 커밋 ${HEAD_SHA:0:7}. 빌드 로그: ${DETAILS_URL}"
-          fi
+          python -m moatradar notify-failure --detail "Sonar 운영 배포 ${CONCLUSION}: 커밋 ${HEAD_SHA:0:7}. 로그 ${DETAILS_URL}" || true
           exit 1
       - name: 운영 보호와 데이터 검사
         if: env.CONCLUSION == 'success'
@@ -49,3 +47,11 @@ jobs:
           CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
           CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
         run: python3 scripts/smoke_pages.py --base https://moatradar.pages.dev --mode auto --commit "$HEAD_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: 배포 복구 알림 (직전이 실패였을 때만 1회)
+        if: success()
+        env:
+          MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
+          MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python -m moatradar notify-recovery --detail "Sonar 운영 배포" || true

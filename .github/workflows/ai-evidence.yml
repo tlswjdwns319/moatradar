@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: moatradar-ai-evidence
@@ -45,4 +46,13 @@ jobs:
           MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
           MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
           GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: python -m moatradar notify-failure --detail "AI 증거 수집 단계에서 중단됨."
+      - name: Notify recovery (직전 실행이 실패였을 때만 1회)
+        if: success()
+        env:
+          MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
+          MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m moatradar notify-recovery --detail "AI 증거 수집"

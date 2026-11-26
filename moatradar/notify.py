@@ -227,3 +227,54 @@ def facts_text(rec, mine):
 
 def format_failure(detail):
     return f"[MoatRadar] 13F 수집 실패, 신호 없음\n{detail}"
+
+
+# 장애 알림은 상태가 바뀔 때만 보낸다: 성공이었다가 처음 실패하면 1회, 계속 실패하는 동안은 침묵, 다시 성공하면 복구 1회.
+# 상태는 GitHub Actions의 같은 워크플로 직전 완료 실행 결과로 판단하므로 별도 저장소가 필요 없다(권한 actions: read).
+def previous_conclusion(opener=urllib.request.urlopen, env=None):
+    """같은 워크플로의 직전 완료 실행(취소와 건너뜀은 제외)이 success인지 failure인지. 알 수 없으면 None."""
+    env = os.environ if env is None else env
+    repo, token, ref, run_id = env.get("GITHUB_REPOSITORY", ""), env.get("GITHUB_TOKEN", ""), env.get("GITHUB_WORKFLOW_REF", ""), str(env.get("GITHUB_RUN_ID", ""))
+    if not (repo and token and ref and run_id):
+        return None
+    wf = ref.split("@")[0].split("/.github/workflows/")[-1]
+    req = urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/workflows/{wf}/runs?status=completed&per_page=10",
+                                 headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
+    try:
+        with opener(req, timeout=30) as r:
+            runs = json.loads(r.read().decode("utf-8")).get("workflow_runs", [])
+    except Exception:
+        return None
+    for w in runs:                                   # 최신순
+        if str(w.get("id")) != run_id and w.get("conclusion") in ("success", "failure"):
+            return w["conclusion"]
+    return None
+
+
+def _marker(env):
+    base = env.get("RUNNER_TEMP", "")
+    return os.path.join(base, "tg_failure_sent_" + str(env.get("GITHUB_RUN_ID", ""))) if base else None
+
+
+def notify_failure(detail, sender=None, opener=urllib.request.urlopen, env=None):
+    """반환: sent, skip_repeat, skip_same_run 중 하나."""
+    env, sender = (os.environ if env is None else env), sender or send
+    mk = _marker(env)
+    if mk and os.path.exists(mk):
+        return "skip_same_run"                        # 같은 실행에서 실패 단계가 둘이어도 한 번만
+    if previous_conclusion(opener, env) == "failure":
+        return "skip_repeat"                          # 이미 실패를 알렸고 아직 복구 전
+    sender(format_failure(detail))
+    if mk:
+        open(mk, "w").close()
+    return "sent"
+
+
+def notify_recovery(name, sender=None, opener=urllib.request.urlopen, env=None):
+    """직전 실행이 실패였다가 이번에 성공했을 때만 복구를 1회 알린다."""
+    env, sender = (os.environ if env is None else env), sender or send
+    if previous_conclusion(opener, env) != "failure":
+        return "skip"
+    url = env.get("GITHUB_RUN_URL", "")
+    sender(f"[Sonar] 복구됨: {name}\n{url}".strip(), silent=True)
+    return "sent"
