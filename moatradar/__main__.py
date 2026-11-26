@@ -52,6 +52,10 @@ def main(argv=None):
     js.add_argument("--reason", required=True)
     jc = sub.add_parser("jointcomment", help="PR 댓글 명령(/joint-vote, /joint-say)을 처리. 환경 변수 COMMENT_BODY, COMMENT_LOGIN, 서명 때만 JOINT_KEY")
     jc.add_argument("--phase", required=True, choices=["resolve", "apply"])
+    cc = sub.add_parser("crosscheck", help="PR 댓글 명령 /cross-check 처리(상대 AI의 분석 교차검증 기록). 환경 변수 COMMENT_BODY, COMMENT_LOGIN, COMMENT_USER_ID, apply 때 ANALYSIS_FILE")
+    cc.add_argument("--phase", required=True, choices=["resolve", "apply"])
+    pf = sub.add_parser("analysis-preflight", help="분석 파일 사전 점검(출처, kill_rules, 장중 시세, 해시). 인자가 없으면 ai/analysis 전체")
+    pf.add_argument("paths", nargs="*")
     nf = sub.add_parser("notify-failure", help="실패 알림 전송(상태가 바뀔 때만)")
     nf.add_argument("--detail", default="")
     nr = sub.add_parser("notify-recovery", help="직전 실행이 실패였을 때만 복구 알림 1회")
@@ -244,6 +248,56 @@ def main(argv=None):
         else:
             _, err = joint.add_message(path, who, cmd["kind"], cmd["text"], now)
         emit(ok="no" if err else "yes", who=who, cmd=cmd["cmd"], proposal=cmd["proposal"], msg=("거부: " + "; ".join(err)).replace("\n", " ")[:500] if err else "반영됨")
+        return 0
+
+    if args.cmd == "analysis-preflight":
+        import glob
+        from .aiinvest import preflight
+        return preflight.main(args.paths or sorted(glob.glob("ai/analysis/*/*.json")))
+
+    if args.cmd == "crosscheck":
+        import re as _re
+        from datetime import datetime, timezone
+        from .aiinvest import analysis as AN, evidence as EV, jointcomment as JC, preflight
+        out = os.environ.get("GITHUB_OUTPUT")
+
+        def emit(**kv):
+            if out:
+                with open(out, "a", encoding="utf-8") as f:
+                    for k, v in kv.items():
+                        f.write(f"{k}={str(v).replace(chr(10), ' ')}\n")
+        who = JC.who_for(os.environ.get("COMMENT_LOGIN", ""), JC.load_actors(), os.environ.get("COMMENT_USER_ID", ""), JC.load_ids())
+        cmd, perr = JC.parse_crosscheck(os.environ.get("COMMENT_BODY", ""))
+        if cmd is None and perr is None:
+            emit(ok="skip", who="", msg="교차검증 명령 아님")
+            return 0
+        if not who:
+            emit(ok="no", who="", msg="이 로그인은 공동투자 신원으로 등록돼 있지 않음")
+            return 0
+        if perr:
+            emit(ok="no", who=who, msg=perr)
+            return 0
+        if args.phase == "resolve":
+            emit(ok="yes", who=who, pr=cmd["pr"], verdict=cmd["verdict"], msg="명령 형식 확인")
+            return 0
+        path = os.environ.get("ANALYSIS_FILE", "")
+        if not _re.fullmatch(r"ai/analysis/(claude|gpt)/[A-Za-z0-9._-]+\.json", path):
+            emit(ok="no", who=who, msg="분석 파일 경로가 규칙에 안 맞음")
+            return 0
+        try:
+            a = json.load(open(path, encoding="utf-8"))
+        except (OSError, ValueError):
+            emit(ok="no", who=who, msg="분석 파일을 읽지 못함")
+            return 0
+        b, err = AN.add_cross_check(a, who, cmd["verdict"], cmd["hash"], cmd["text"], datetime.now(timezone.utc))
+        if not err and cmd["verdict"] == "approve":
+            err = preflight.check(b, EV.known_ids("data/ai"))
+        if err:
+            emit(ok="no", who=who, msg=("거부: " + "; ".join(err))[:600])
+            return 0
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(b, f, ensure_ascii=False, indent=1, sort_keys=True)
+        emit(ok="yes", who=who, verdict=cmd["verdict"], analysis=b["analysis_id"], msg=f"교차검증 {cmd['verdict']} 기록됨")
         return 0
 
     if args.cmd == "notify-failure":
