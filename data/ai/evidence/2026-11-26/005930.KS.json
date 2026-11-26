@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T06:20:01.876868+00:00",
+ "built_at": "2026-11-26T08:45:03.367724+00:00",
  "items": [
   {
    "data": {
@@ -726,6 +726,42 @@
    "kind": "market",
    "published_at": "2026-11-26",
    "source_id": "src-28ed92cfc0930e17",
+   "ticker": "005930.KS",
+   "title": "시세 요약 2026-11-26",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T08:45:03.367724+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T05:21:53+00:00",
+   "source_id": "src-f83323d0f44becfd",
+   "ticker": "005930.KS",
+   "title": "Asian shares rebound led by AI stocks after Wall Street pares sharp losses",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/asian-shares-rebound-led-ai-052153058.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 3632173065860.0,
+    "avg_vol20": 18411478.05,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 362500.0,
+    "last_close": 171300.0,
+    "last_date": "2026-11-26",
+    "low52": 100500.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.6663424124513619,
+    "ret_1m": -0.29214876033057846,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T08:45:03.367724+00:00",
+   "kind": "market",
+   "published_at": "2026-11-26",
+   "source_id": "src-d3a6c14494538f91",
    "ticker": "005930.KS",
    "title": "시세 요약 2026-11-26",
    "url": null,
