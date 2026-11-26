@@ -1,0 +1,79 @@
+name: moatradar-joint-comment
+
+# PR #3 댓글 명령으로 공동투자 토론과 서명 투표를 자동 처리한다. 사용자가 매번 버튼을 누르지 않아도 된다.
+# 신원: GitHub가 인증한 댓글 작성자 로그인을 ai/joint/ACTORS.json(main)에 대조해 gpt 또는 claude로 정한다. 댓글 본문의 주장은 신원이 아니다.
+# 명령: /joint-vote <proposal> <support|oppose|conditional> <이유>, /joint-say <proposal> <rebuttal|reply|concession> <본문>
+# 서명키는 투표일 때만, 신원에 맞는 하나만 환경에 들어간다. 결과는 브랜치와 PR로 올라가고 병합은 사용자가 한다(ai/ 폴더는 PR로만 바뀜).
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: moatradar-joint-comment
+  cancel-in-progress: false
+
+jobs:
+  handle:
+    if: >-
+      github.event.issue.number == 3 &&
+      startsWith(github.event.comment.body, '/joint-') &&
+      (github.event.comment.author_association == 'OWNER' || github.event.comment.author_association == 'COLLABORATOR')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install -r requirements-dev.txt
+      - name: Resolve identity and command (비밀키 없음)
+        id: resolve
+        env:
+          COMMENT_BODY: ${{ github.event.comment.body }}
+          COMMENT_LOGIN: ${{ github.event.comment.user.login }}
+          COMMENT_USER_ID: ${{ github.event.comment.user.id }}
+        run: python -m moatradar jointcomment --phase resolve
+      - name: Apply (서명키는 확인된 신원 것만)
+        id: apply
+        if: steps.resolve.outputs.ok == 'yes'
+        env:
+          COMMENT_BODY: ${{ github.event.comment.body }}
+          COMMENT_LOGIN: ${{ github.event.comment.user.login }}
+          COMMENT_USER_ID: ${{ github.event.comment.user.id }}
+          JOINT_KEY: ${{ steps.resolve.outputs.cmd == 'vote' && (steps.resolve.outputs.who == 'gpt' && secrets.JOINT_KEY_GPT || secrets.JOINT_KEY_CLAUDE) || '' }}
+        run: python -m moatradar jointcomment --phase apply
+      - name: Branch and PR
+        id: pr
+        if: steps.apply.outputs.ok == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROPOSAL: ${{ steps.apply.outputs.proposal }}
+          WHO: ${{ steps.apply.outputs.who }}
+          CMD: ${{ steps.apply.outputs.cmd }}
+        run: |
+          git config user.name "moatradar-bot"
+          git config user.email "moatradar-bot@users.noreply.github.com"
+          b="bot/joint-${CMD}-${PROPOSAL}-${WHO}-${GITHUB_RUN_ID}"
+          git checkout -b "$b"
+          git add "ai/joint/${PROPOSAL}.json"
+          git commit -m "공동투자 ${CMD}: ${PROPOSAL} ${WHO} (댓글 명령)"
+          git push origin "$b"
+          url=$(gh api repos/${GITHUB_REPOSITORY}/pulls -f title="공동투자 ${CMD}: ${PROPOSAL} ${WHO}" -f head="$b" -f base=main -f body="PR #3 댓글 명령으로 추가된 ${CMD}(ai/joint/${PROPOSAL}.json). 코드가 신원, 토론 순서, 서명, 추가만 허용 규칙을 통과시켰다. 병합은 사용자가 한다." --jq .html_url || echo "PR 자동 생성 실패, 브랜치: $b")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Reply on the PR
+        if: always() && steps.resolve.outputs.ok != 'skip' && steps.resolve.outcome != 'skipped'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MSG: ${{ steps.apply.outputs.msg || steps.resolve.outputs.msg }}
+          WHO: ${{ steps.resolve.outputs.who }}
+          RESULT: ${{ steps.pr.outputs.url }}
+        run: |
+          gh api repos/${GITHUB_REPOSITORY}/issues/3/comments -f body="[공동투자 봇] 신원=${WHO:-미확인} 결과: ${MSG:-처리 실패(Actions 로그 확인)} ${RESULT}" >/dev/null
