@@ -138,3 +138,19 @@ def test_save_pack_keeps_first_news_and_still_rejects_changed_financial(tmp_path
     bad = dict(fin, data={"revenue": 2})
     with pytest.raises(ValueError, match="financial NVDA"):
         E.save_pack(str(tmp_path), "2026-11-26", E.build_pack("NVDA", [bad], now))
+
+
+def test_sec_tag_aliases_cover_known_gaps_and_prefer_primary_tag():
+    from moatradar.aiinvest import evidence as E
+    def row(val, filed="2026-03-01"):
+        return {"form": "10-K", "fp": "FY", "start": "2025-01-27", "end": "2026-01-25", "val": val, "filed": filed, "accn": "0001-26-000001"}
+    facts = {"cik": 1, "facts": {"us-gaap": {
+        "Revenues": {"units": {"USD": [row(100)]}},
+        "PaymentsToAcquireProductiveAssets": {"units": {"USD": [row(6)]}},                    # NVDA형: 설비투자가 이 별칭에만 있다
+        "ProfitLoss": {"units": {"USD": [row(23)]}}, "NetIncomeLoss": {"units": {"USD": [row(20)]}},   # 둘 다 있으면 NetIncomeLoss가 우선
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest": {"units": {"USD": [row(80)]}}}}}
+    d = E.parse_sec_facts(facts, "X", "2026-11-26T00:00:00+00:00")[0]["data"]
+    assert d["capex"] == 6 and d["net_income"] == 20 and d["equity"] == 80 and "capex" not in d["missing_fields"]
+    assert d["provenance"]["capex"]["tag"] == "PaymentsToAcquireProductiveAssets" and d["provenance"]["net_income"]["tag"] == "NetIncomeLoss"
+    only = {"cik": 1, "facts": {"us-gaap": {"Revenues": {"units": {"USD": [row(100)]}}, "ProfitLoss": {"units": {"USD": [row(23)]}}}}}
+    assert E.parse_sec_facts(only, "X", "2026-11-26T00:00:00+00:00")[0]["data"]["net_income"] == 23       # AVGO형: NetIncomeLoss가 오래됐거나 없을 때 대체

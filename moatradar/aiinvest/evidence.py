@@ -139,10 +139,10 @@ def parse_dart_facts(j, ticker, fetched_at):
     return out
 
 
-FACT_TAGS = {"revenue": ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet"),
-             "operating_income": ("OperatingIncomeLoss",), "net_income": ("NetIncomeLoss",),
-             "cfo": ("NetCashProvidedByUsedInOperatingActivities",), "capex": ("PaymentsToAcquirePropertyPlantAndEquipment",),
-             "equity": ("StockholdersEquity",), "assets": ("Assets",), "liabilities": ("Liabilities",)}
+FACT_TAGS = {"revenue": ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueNet"),
+             "operating_income": ("OperatingIncomeLoss",), "net_income": ("NetIncomeLoss", "ProfitLoss"),
+             "cfo": ("NetCashProvidedByUsedInOperatingActivities",), "capex": ("PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"),
+             "equity": ("StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"), "assets": ("Assets",), "liabilities": ("Liabilities",)}
 
 
 DURATION_FIELDS = ("revenue", "operating_income", "net_income", "cfo", "capex")
