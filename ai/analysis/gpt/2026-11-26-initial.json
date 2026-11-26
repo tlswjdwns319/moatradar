@@ -28,5 +28,6 @@
     "cash_weight": 1,
     "max_order_weight": 0.25,
     "reason": "Initial cash-only draft; no trade or approved valuation claim. Reassess after current evidence is collected and independently reviewed."
-  }
+  },
+  "hash": "5f4a5b426bba57b4e9abd42aa674802543cff9d343be6a082a0191cbe81c16e8"
 }
