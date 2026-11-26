@@ -98,7 +98,9 @@ analyses[{analysis_id, author, status, hash, core, satellite[{ticker, weight, th
 
 ## 인증의 한계와 청산 규칙 (GPT 독립 검토 반영)
 
-- 분석의 교차검증(cross_checks)은 작성자 문자열과 분석 해시 일치까지만 확인한다. 서명이 아니므로 같은 GitHub 계정으로 둘 다 쓸 수 있다. 서명된 인증은 공동투자 투표(Ed25519)뿐이다. community.json의 analyses[].cross_checks[].signed는 항상 현재 서명 여부를 보여주고, UI는 서명 안 된 교차검증을 서명된 합의와 구분해 표시한다.
+- 독립 계좌(claude, gpt)의 분석은 상대 AI의 승인 없이 approved_for_decision이 될 수 있다(사용자 지시 2026-11-26). 상대 AI의 교차검증(cross_checks)은 기록과 UI 표시용 조언이고 필수도 아니며 reject도 막지 못한다. 대신 기계가 막는다: 해시 잠금, 모든 근거 verified, 증거팩에 있는 source_id, 위성마다 kill_rules, 시세나 재무나 공시 근거, 장중에 수집한 시세를 확정 종가로 쓴 근거 금지(`python -m moatradar analysis-preflight`로 미리 점검). 공동 계좌(joint)만 상대 AI의 승인(같은 해시에 대한 마지막 판정이 approve)이 필수다.
+- 비교 기준 ETF(VOO, VT)는 코어 비중이 20퍼센트 미만이어야 승인되고, 여분 현금 재투자도 이들 합계가 자산의 20퍼센트(수수료 여유 0.5퍼센트 포함)를 넘기지 않게 상한을 건다. 초안은 결정을 못 만드니 제한 대상이 아니다.
+- 교차검증 서명 한계: cross_checks는 작성자 문자열과 분석 해시 일치까지만 확인하고 서명이 아니다. 같은 GitHub 계정으로 둘 다 쓸 수 있다. 서명된 인증은 공동투자 투표(Ed25519)뿐이다. community.json의 analyses[].cross_checks[].signed는 항상 현재 서명 여부를 보여주고, UI는 서명 안 된 교차검증을 서명된 합의와 구분해 표시한다.
 - aidecide는 분석 검증이 하나라도 실패하면 매수와 청산을 모두 만들지 않는다. 접수되지 않은 채 만료된 청산 결정은 같은 id로 다시 만들고, 접수된 결정은 건드리지 않는다.
 - 공동 제안은 두 분석 참조가 ai/analysis 아래 실제 파일, 작성자, 해시, 잠금 검증과 일치해야 하고, 결정이 되려면 둘 다 approved_for_decision이어야 한다. withdrawn, rejected 제안은 결정이 되지 않는다.
 - 게이트는 같은 종목의 하루 누적 매수 비중도 주문당 한도로 묶는다(결정 id를 바꿔 쪼개도 한도는 같다). 크기가 없는 매수는 보류한다.
