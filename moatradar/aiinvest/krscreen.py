@@ -131,3 +131,22 @@ def common_shares(rows):
     if not 0 <= treas <= issued:
         raise ValueError("자기주식 이상")
     return issued - treas
+
+
+def pick_price(code, fetch):
+    """코스피(.KS)와 코스닥(.KQ)을 모두 시도해 주식(EQUITY) 형식만 인정한다. 같은 코드가 다른 시장에서 펀드 등 다른 상품으로 조회되는 오류를 막는다.
+    둘 다 주식이면 거래대금이 큰 쪽을 쓴다. 하나도 못 고르면 ValueError."""
+    got, last = [], None
+    for suf in ("KS", "KQ"):
+        try:
+            s = dict(fetch(f"{code}.{suf}"))
+            s["symbol"] = f"{code}.{suf}"
+            if s.get("type") == "EQUITY":
+                got.append(s)
+            else:
+                last = ValueError(f"{suf} 형식 {s.get('type')}")
+        except Exception as e:
+            last = e
+    if not got:
+        raise last or ValueError("시세 없음")
+    return max(got, key=lambda s: s.get("avg_dollar_vol20") or 0)

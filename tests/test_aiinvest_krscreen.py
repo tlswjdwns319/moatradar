@@ -65,3 +65,19 @@ def test_common_shares_variants_and_suspect_flag():
     m, _ = K.stage1_metrics(yrs((1e11, 1.3e11, 1.6e11), (5e9, 1e10, 2e10), 3e10, -1e10), "회사")
     out = K.stage2([{"code": "1", "m": m}], lambda c, y: 1e3, lambda c: {"last_close": 100.0, "avg_dollar_vol20": 1e9})
     assert out[0]["data_suspect"] is True                              # 시총 10만원 대비 FCF 200억: 비정상
+
+
+def test_pick_price_requires_equity_and_prefers_liquid_market():
+    import pytest
+    def fetch(sym):
+        if sym == "204620.KS":
+            return {"type": "MUTUALFUND", "avg_dollar_vol20": 1.0, "last_close": 1.0}      # 같은 코드가 다른 상품으로 조회된 경우
+        if sym == "204620.KQ":
+            return {"type": "EQUITY", "avg_dollar_vol20": 9e8, "last_close": 6000.0}
+        raise ValueError("no_result")
+    p = K.pick_price("204620", fetch)
+    assert p["symbol"] == "204620.KQ" and p["last_close"] == 6000.0
+    with pytest.raises(ValueError):
+        K.pick_price("000000", lambda s: {"type": "ETF", "avg_dollar_vol20": 1})
+    both = {"000001.KS": {"type": "EQUITY", "avg_dollar_vol20": 5.0}, "000001.KQ": {"type": "EQUITY", "avg_dollar_vol20": 9.0}}
+    assert K.pick_price("000001", lambda s: both[s])["symbol"] == "000001.KQ"
