@@ -48,3 +48,10 @@ def test_krscreen_workflow_is_manual_only_and_writes_only_screen():
     assert "group: moatradar-ai-krscreen" in k and "moatradar-collect" not in k
     assert "git add data/ai/screen" in k and "git add data/paper" not in k and "ledgers" not in k
     assert "AUTONOMY" not in k and "aiexec" not in k and "aidecide" not in k            # 거래 경로와 완전히 분리
+
+
+def test_krverify_workflow_is_manual_only_and_writes_only_screen():
+    k = (pathlib.Path(__file__).resolve().parents[1] / ".github" / "workflows" / "ai-krverify.yml").read_text(encoding="utf-8")
+    assert "schedule:" not in k and "cron:" not in k and "workflow_dispatch" in k and "aikrverify" in k
+    assert "group: moatradar-ai-krverify" in k and "git add data/ai/screen" in k and "ledgers" not in k
+    assert "AUTONOMY" not in k and "aiexec" not in k and "aidecide" not in k
