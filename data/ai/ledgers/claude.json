@@ -5,7 +5,28 @@
  "fills": [],
  "positions": {},
  "receivables": [],
- "received": {},
+ "received": {
+  "claude-claude-2026-11-26-kr-quality-v5-204620-kq-buy-20261126": {
+   "at": "2026-11-26T14:07:06.646094+00:00",
+   "hash": "15da99b8073646fc14daba90635344d6752fbb0fee0dca611c841b278fa13145"
+  },
+  "claude-claude-2026-11-26-kr-quality-v5-214450-kq-buy-20261126": {
+   "at": "2026-11-26T14:07:06.646094+00:00",
+   "hash": "b80274b4de46895518678432bed234f50dc829bd6950b487731fe2680fe710f3"
+  },
+  "claude-claude-2026-11-26-kr-quality-v5-267260-ks-buy-20261126": {
+   "at": "2026-11-26T14:07:06.646094+00:00",
+   "hash": "d397b28428218055c4194d2a3921f966d28a501af969b3bc03fc3b403994eb22"
+  },
+  "claude-claude-2026-11-26-kr-quality-v5-439260-ks-buy-20261126": {
+   "at": "2026-11-26T14:07:06.646094+00:00",
+   "hash": "2dac277287245bf7742f53857b7d58fbf3dd4371229e3b1c646de82778bc7642"
+  },
+  "claude-claude-2026-11-26-kr-quality-v5-voo-buy-20261126": {
+   "at": "2026-11-26T14:07:06.646094+00:00",
+   "hash": "bf997696c86839bddd8b4f553b0ca380874995faa50317115138c939ac8367ae"
+  }
+ },
  "rejects": [],
  "seed_krw": 10000000,
  "splits": []
