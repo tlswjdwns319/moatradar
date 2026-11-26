@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T01:13:11.999153+00:00",
+ "built_at": "2026-11-26T02:03:34.087439+00:00",
  "items": [
   {
    "data": {},
@@ -188,6 +188,30 @@
    "ticker": "VOO",
    "title": "Investors Put $45.7 Billion Into U.S. Stock Funds Right Before the Stock Market Tanked",
    "url": "https://247wallst.com/investing/2026/11/21/investors-put-45-7-billion-into-u-s-stock-funds-right-before-the-stock-market-tanked/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 6930792068.902893,
+    "avg_vol20": 10293600.0,
+    "bars": 250,
+    "currency": "USD",
+    "high52": 716.2000122070312,
+    "last_close": 660.7100219726562,
+    "last_date": "2026-11-24",
+    "low52": 580.9299926757812,
+    "ret_12m": 0.05722059215478259,
+    "ret_1m": -0.06070421632065959,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "market",
+   "published_at": "2026-11-24",
+   "source_id": "src-a9b6035eca61a009",
+   "ticker": "VOO",
+   "title": "시세 요약 2026-11-24",
+   "url": null,
    "verified": false
   }
  ],

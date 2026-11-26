@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T01:13:11.999153+00:00",
+ "built_at": "2026-11-26T02:03:34.087439+00:00",
  "items": [
   {
    "data": {
@@ -445,6 +445,113 @@
    "ticker": "005930.KS",
    "title": "보통주 주식수 2025-12-31 (DART)",
    "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T00:54:58+00:00",
+   "source_id": "src-7d21afcd14cfce02",
+   "ticker": "005930.KS",
+   "title": "Samsung and SK Hynix Drag KOSPI Down 6%, and Foreign Investors Are Running",
+   "url": "https://beincrypto.com/kospi-crash-south-korea-stock-market/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 3563094154565.0,
+    "avg_vol20": 18003493.3,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 362500.0,
+    "last_close": 173900.0,
+    "last_date": "2026-11-26",
+    "low52": 100500.0,
+    "ret_12m": 0.6916342412451362,
+    "ret_1m": -0.281404958677686,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "market",
+   "published_at": "2026-11-26",
+   "source_id": "src-bfa90bc60e3ca7aa",
+   "ticker": "005930.KS",
+   "title": "시세 요약 2026-11-26",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "fs_div": "CFS",
+    "last_year": 2025,
+    "period_end": "2025-12-31",
+    "rcept_nos": [
+     "20260310002820"
+    ],
+    "reprt_code": "11011",
+    "years": {
+     "2023": {
+      "capex": 57611292000000.0,
+      "cash": 69080893000000.0,
+      "cfo": 44137427000000.0,
+      "debt": 92228115000000.0,
+      "equity": 363677865000000.0,
+      "op": 6566976000000.0,
+      "rev": 258935494000000.0
+     },
+     "2024": {
+      "capex": 51406355000000.0,
+      "cash": 53705579000000.0,
+      "cfo": 72982621000000.0,
+      "debt": 112339878000000.0,
+      "equity": 402192070000000.0,
+      "op": 32725961000000.0,
+      "rev": 300870903000000.0
+     },
+     "2025": {
+      "capex": 47522179000000.0,
+      "cash": 57856378000000.0,
+      "cfo": 85315148000000.0,
+      "debt": 130621773000000.0,
+      "equity": 436320337000000.0,
+      "op": 43601051000000.0,
+      "rev": 333605938000000.0
+     }
+    }
+   },
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-b890473ba9836c07",
+   "ticker": "005930.KS",
+   "title": "연간 재무 2025 (DART 사업보고서, 원화)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002820",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "rcept_nos": [
+     "20260310002820"
+    ],
+    "reprt_code": "11011",
+    "shares_as_of": "2025-12-31",
+    "shares_issued": 5919637922.0,
+    "shares_outstanding": 5827808935.0,
+    "treasury_shares": 91828987.0
+   },
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-30209807149a0f8b",
+   "ticker": "005930.KS",
+   "title": "보통주 주식수 2025-12-31 (DART)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002820",
    "verified": false
   }
  ],

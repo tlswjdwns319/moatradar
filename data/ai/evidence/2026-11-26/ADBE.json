@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T01:13:11.999153+00:00",
+ "built_at": "2026-11-26T02:03:34.087439+00:00",
  "items": [
   {
    "data": {},
@@ -382,6 +382,212 @@
    "ticker": "ADBE",
    "title": "연간 재무 2025-11-28 (SEC 10-K)",
    "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 943519463.5865021,
+    "avg_vol20": 3952735.0,
+    "bars": 250,
+    "currency": "USD",
+    "high52": 357.5299987792969,
+    "last_close": 232.0800018310547,
+    "last_date": "2026-11-24",
+    "low52": 193.41000366210938,
+    "ret_12m": -0.26908538088585754,
+    "ret_1m": -0.1026215829681183,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "market",
+   "published_at": "2026-11-24",
+   "source_id": "src-f4c4921fa5e9a96e",
+   "ticker": "ADBE",
+   "title": "시세 요약 2026-11-24",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0000796343-26-000156",
+      "end": "2026-08-28",
+      "filed": "2026-09-22",
+      "form": "10-Q",
+      "start": "2025-11-29",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000796343-26-000156",
+      "end": "2026-08-28",
+      "filed": "2026-09-22",
+      "form": "10-Q",
+      "start": "2025-11-29",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0000796343-26-000156",
+      "end": "2026-08-28",
+      "filed": "2026-09-22",
+      "form": "10-Q",
+      "start": "2025-11-29",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000796343-26-000156",
+      "end": "2026-08-28",
+      "filed": "2026-09-22",
+      "form": "10-Q",
+      "start": "2025-11-29",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000796343-26-000156",
+      "end": "2026-08-28",
+      "filed": "2026-09-22",
+      "form": "10-Q",
+      "start": "2025-11-29",
+      "tag": "Revenues"
+     }
+    },
+    "shares_as_of": "2026-09-18",
+    "shares_outstanding": 389200000,
+    "shares_provenance": {
+     "accn": "0000796343-26-000156",
+     "end": "2026-09-18",
+     "filed": "2026-09-22",
+     "form": "10-Q",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "capex": {
+      "end": "2026-08-28",
+      "start": "2025-11-29",
+      "val": 180000000
+     },
+     "cfo": {
+      "end": "2026-08-28",
+      "start": "2025-11-29",
+      "val": 7646000000
+     },
+     "net_income": {
+      "end": "2026-08-28",
+      "start": "2025-11-29",
+      "val": 5428000000
+     },
+     "operating_income": {
+      "end": "2026-08-28",
+      "start": "2025-11-29",
+      "val": 7010000000
+     },
+     "revenue": {
+      "end": "2026-08-28",
+      "start": "2025-11-29",
+      "val": 19776000000
+     }
+    },
+    "ytd_quarter_end": "2026-08-28"
+   },
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "financial",
+   "published_at": "2026-09-22",
+   "source_id": "src-f17e4844c6c5c77e",
+   "ticker": "ADBE",
+   "title": "주식수와 최근 10-Q 누계 2026-08-28 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 29496000000,
+    "capex": 179000000,
+    "cfo": 10031000000,
+    "equity": 11623000000,
+    "liabilities": 17873000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 7130000000,
+    "operating_income": 8706000000,
+    "period_end": "2025-11-28",
+    "period_start": "2024-11-30",
+    "provenance": {
+     "assets": {
+      "accn": "0000796343-26-000003",
+      "end": "2025-11-28",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000796343-26-000003",
+      "end": "2025-11-28",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": "2024-11-30",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000796343-26-000003",
+      "end": "2025-11-28",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": "2024-11-30",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000796343-26-000003",
+      "end": "2025-11-28",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000796343-26-000003",
+      "end": "2025-11-28",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000796343-26-000003",
+      "end": "2025-11-28",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": "2024-11-30",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000796343-26-000003",
+      "end": "2025-11-28",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": "2024-11-30",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000796343-26-000003",
+      "end": "2025-11-28",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": "2024-11-30",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 23769000000
+   },
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "financial",
+   "published_at": "2026-01-15",
+   "source_id": "src-81bbbcef5bed93e6",
+   "ticker": "ADBE",
+   "title": "연간 재무 2025-11-28 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/",
    "verified": false
   }
  ],

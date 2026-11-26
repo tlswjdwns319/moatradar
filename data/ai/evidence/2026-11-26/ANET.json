@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T01:13:11.999153+00:00",
+ "built_at": "2026-11-26T02:03:34.087439+00:00",
  "items": [
   {
    "data": {},
@@ -382,6 +382,206 @@
    "ticker": "ANET",
    "title": "10-Q 2025-11-05",
    "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653225000286/anet-20250930.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1703788118.9617157,
+    "avg_vol20": 9489390.0,
+    "bars": 250,
+    "currency": "USD",
+    "high52": 216.74000549316406,
+    "last_close": 168.55999755859375,
+    "last_date": "2026-11-24",
+    "low52": 116.12999725341797,
+    "ret_12m": 0.3204856681840387,
+    "ret_1m": -0.04897318700943676,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "market",
+   "published_at": "2026-11-24",
+   "source_id": "src-c4227ec82682adfc",
+   "ticker": "ANET",
+   "title": "시세 요약 2026-11-24",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0001596532-26-000254",
+      "end": "2026-09-30",
+      "filed": "2026-11-04",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001596532-26-000254",
+      "end": "2026-09-30",
+      "filed": "2026-11-04",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0001596532-26-000254",
+      "end": "2026-09-30",
+      "filed": "2026-11-04",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001596532-26-000254",
+      "end": "2026-09-30",
+      "filed": "2026-11-04",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001596532-26-000254",
+      "end": "2026-09-30",
+      "filed": "2026-11-04",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "shares_as_of": "2026-10-29",
+    "shares_outstanding": 1263402335,
+    "shares_provenance": {
+     "accn": "0001596532-26-000254",
+     "end": "2026-10-29",
+     "filed": "2026-11-04",
+     "form": "10-Q",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "capex": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 184900000
+     },
+     "cfo": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 3977400000
+     },
+     "net_income": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 3796200000
+     },
+     "operating_income": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 4178200000
+     },
+     "revenue": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 9402300000
+     }
+    },
+    "ytd_quarter_end": "2026-09-30"
+   },
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "financial",
+   "published_at": "2026-11-04",
+   "source_id": "src-ae0c665fb8b8b090",
+   "ticker": "ANET",
+   "title": "주식수와 최근 10-Q 누계 2026-09-30 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000254/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 19448600000,
+    "capex": null,
+    "cfo": 4371900000,
+    "equity": 12370500000,
+    "liabilities": 7078100000,
+    "missing_fields": [
+     "capex"
+    ],
+    "mixed_periods": false,
+    "net_income": 3511400000,
+    "operating_income": 3856100000,
+    "period_end": "2025-12-31",
+    "period_start": "2025-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001596532-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "cfo": {
+      "accn": "0001596532-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001596532-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001596532-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001596532-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001596532-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001596532-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 9005700000
+   },
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-17",
+   "source_id": "src-821e2c8bbb2f63d8",
+   "ticker": "ANET",
+   "title": "연간 재무 2025-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/",
    "verified": false
   }
  ],

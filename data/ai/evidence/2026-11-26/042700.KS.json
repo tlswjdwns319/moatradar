@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T01:13:11.999153+00:00",
+ "built_at": "2026-11-26T02:03:34.087439+00:00",
  "items": [
   {
    "data": {
@@ -302,6 +302,102 @@
    "ticker": "042700.KS",
    "title": "보통주 주식수 2025-12-31 (DART)",
    "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 114966950840.0,
+    "avg_vol20": 675255.4,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 409500.0,
+    "last_close": 151300.0,
+    "last_date": "2026-11-26",
+    "low52": 116100.0,
+    "ret_12m": 0.17743190661478603,
+    "ret_1m": -0.25651105651105655,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "market",
+   "published_at": "2026-11-26",
+   "source_id": "src-230637591ff2f443",
+   "ticker": "042700.KS",
+   "title": "시세 요약 2026-11-26",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "fs_div": "CFS",
+    "last_year": 2025,
+    "period_end": "2025-12-31",
+    "rcept_nos": [
+     "20260312001230"
+    ],
+    "reprt_code": "11011",
+    "years": {
+     "2023": {
+      "capex": 27531410354.0,
+      "cash": 179732421459.0,
+      "cfo": 44990807438.0,
+      "debt": 151940478614.0,
+      "equity": 571898625127.0,
+      "op": 34571410992.0,
+      "rev": 159008528366.0
+     },
+     "2024": {
+      "capex": 53537061092.0,
+      "cash": 103966003566.0,
+      "cfo": 141363819580.0,
+      "debt": 169984503289.0,
+      "equity": 540887863389.0,
+      "op": 255391604854.0,
+      "rev": 558917191547.0
+     },
+     "2025": {
+      "capex": 74621166719.0,
+      "cash": 276235377529.0,
+      "cfo": 228626759780.0,
+      "debt": 123004106583.0,
+      "equity": 690327519537.0,
+      "op": 251390142142.0,
+      "rev": 576684619527.0
+     }
+    }
+   },
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-29e75b503f2d46d0",
+   "ticker": "042700.KS",
+   "title": "연간 재무 2025 (DART 사업보고서, 원화)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312001230",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "rcept_nos": [
+     "20260312001230"
+    ],
+    "reprt_code": "11011",
+    "shares_as_of": "2025-12-31",
+    "shares_issued": 95312200.0,
+    "shares_outstanding": 94853002.0,
+    "treasury_shares": 459198.0
+   },
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-a34fea76a6affc90",
+   "ticker": "042700.KS",
+   "title": "보통주 주식수 2025-12-31 (DART)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312001230",
    "verified": false
   }
  ],

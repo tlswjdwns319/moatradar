@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T01:13:11.999153+00:00",
+ "built_at": "2026-11-26T02:03:34.087439+00:00",
  "items": [
   {
    "data": {},
@@ -377,6 +377,197 @@
    "ticker": "AVGO",
    "title": "연간 재무 2025-11-02 (SEC 10-K)",
    "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T01:03:02+00:00",
+   "source_id": "src-faa01fa11905531b",
+   "ticker": "AVGO",
+   "title": "Broadcom Stock Hasn't Traded This Low Since July 2025. I Think It's a Buy.",
+   "url": "https://www.fool.com/investing/2026/11/25/broadcom-stock-hasn-t-traded-this-low-since-july-2025-i-think-it-s-a-buy/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 10380653415.690155,
+    "avg_vol20": 31805955.0,
+    "bars": 250,
+    "currency": "USD",
+    "high52": 481.57000732421875,
+    "last_close": 301.0799865722656,
+    "last_date": "2026-11-24",
+    "low52": 291.5299987792969,
+    "ret_12m": -0.24269944657385945,
+    "ret_1m": -0.08533592280463176,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "market",
+   "published_at": "2026-11-24",
+   "source_id": "src-8a639c7d4a4c5f2d",
+   "ticker": "AVGO",
+   "title": "시세 요약 2026-11-24",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0001730168-26-000080",
+      "end": "2026-08-02",
+      "filed": "2026-09-10",
+      "form": "10-Q",
+      "start": "2025-11-03",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001730168-26-000080",
+      "end": "2026-08-02",
+      "filed": "2026-09-10",
+      "form": "10-Q",
+      "start": "2025-11-03",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "operating_income": {
+      "accn": "0001730168-26-000080",
+      "end": "2026-08-02",
+      "filed": "2026-09-10",
+      "form": "10-Q",
+      "start": "2025-11-03",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001730168-26-000080",
+      "end": "2026-08-02",
+      "filed": "2026-09-10",
+      "form": "10-Q",
+      "start": "2025-11-03",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "shares_as_of": "2026-08-28",
+    "shares_outstanding": 4773629865,
+    "shares_provenance": {
+     "accn": "0001730168-26-000080",
+     "end": "2026-08-28",
+     "filed": "2026-09-10",
+     "form": "10-Q",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "capex": {
+      "end": "2026-08-02",
+      "start": "2025-11-03",
+      "val": 1013000000
+     },
+     "cfo": {
+      "end": "2026-08-02",
+      "start": "2025-11-03",
+      "val": 32950000000
+     },
+     "operating_income": {
+      "end": "2026-08-02",
+      "start": "2025-11-03",
+      "val": 35306000000
+     },
+     "revenue": {
+      "end": "2026-08-02",
+      "start": "2025-11-03",
+      "val": 71089000000
+     }
+    },
+    "ytd_quarter_end": "2026-08-02"
+   },
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "financial",
+   "published_at": "2026-09-10",
+   "source_id": "src-9d0ea801c108a731",
+   "ticker": "AVGO",
+   "title": "주식수와 최근 10-Q 누계 2026-08-02 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 171092000000,
+    "capex": 623000000,
+    "cfo": 27537000000,
+    "equity": null,
+    "liabilities": 89800000000,
+    "missing_fields": [
+     "net_income",
+     "equity"
+    ],
+    "mixed_periods": false,
+    "net_income": null,
+    "operating_income": 25484000000,
+    "period_end": "2025-11-02",
+    "period_start": "2024-11-04",
+    "provenance": {
+     "assets": {
+      "accn": "0001730168-25-000121",
+      "end": "2025-11-02",
+      "filed": "2025-12-18",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001730168-25-000121",
+      "end": "2025-11-02",
+      "filed": "2025-12-18",
+      "form": "10-K",
+      "start": "2024-11-04",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001730168-25-000121",
+      "end": "2025-11-02",
+      "filed": "2025-12-18",
+      "form": "10-K",
+      "start": "2024-11-04",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "liabilities": {
+      "accn": "0001730168-25-000121",
+      "end": "2025-11-02",
+      "filed": "2025-12-18",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "operating_income": {
+      "accn": "0001730168-25-000121",
+      "end": "2025-11-02",
+      "filed": "2025-12-18",
+      "form": "10-K",
+      "start": "2024-11-04",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001730168-25-000121",
+      "end": "2025-11-02",
+      "filed": "2025-12-18",
+      "form": "10-K",
+      "start": "2024-11-04",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 63887000000
+   },
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "financial",
+   "published_at": "2025-12-18",
+   "source_id": "src-75aee315f5a6f57d",
+   "ticker": "AVGO",
+   "title": "연간 재무 2025-11-02 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/",
    "verified": false
   }
  ],

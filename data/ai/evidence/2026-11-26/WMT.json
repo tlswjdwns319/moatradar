@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T01:13:11.999153+00:00",
+ "built_at": "2026-11-26T02:03:34.087439+00:00",
  "items": [
   {
    "data": {},
@@ -382,6 +382,206 @@
    "ticker": "WMT",
    "title": "연간 재무 2026-01-31 (SEC 10-K)",
    "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 3110475409.3352127,
+    "avg_vol20": 24539180.0,
+    "bars": 250,
+    "currency": "USD",
+    "high52": 134.1999969482422,
+    "last_close": 132.30999755859375,
+    "last_date": "2026-11-24",
+    "low52": 102.62999725341797,
+    "ret_12m": 0.2127405995333551,
+    "ret_1m": 0.09992515214550002,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "market",
+   "published_at": "2026-11-24",
+   "source_id": "src-924d4e160a3432c1",
+   "ticker": "WMT",
+   "title": "시세 요약 2026-11-24",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0000104169-26-000154",
+      "end": "2026-07-31",
+      "filed": "2026-08-28",
+      "form": "10-Q",
+      "start": "2026-02-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000104169-26-000154",
+      "end": "2026-07-31",
+      "filed": "2026-08-28",
+      "form": "10-Q",
+      "start": "2026-02-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0000104169-26-000154",
+      "end": "2026-07-31",
+      "filed": "2026-08-28",
+      "form": "10-Q",
+      "start": "2026-02-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000104169-26-000154",
+      "end": "2026-07-31",
+      "filed": "2026-08-28",
+      "form": "10-Q",
+      "start": "2026-02-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000104169-26-000154",
+      "end": "2026-07-31",
+      "filed": "2026-08-28",
+      "form": "10-Q",
+      "start": "2026-02-01",
+      "tag": "Revenues"
+     }
+    },
+    "shares_as_of": "2026-08-26",
+    "shares_outstanding": 7933746241,
+    "shares_provenance": {
+     "accn": "0000104169-26-000154",
+     "end": "2026-08-26",
+     "filed": "2026-08-28",
+     "form": "10-Q",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "capex": {
+      "end": "2026-07-31",
+      "start": "2026-02-01",
+      "val": 14181000000
+     },
+     "cfo": {
+      "end": "2026-07-31",
+      "start": "2026-02-01",
+      "val": 19710000000
+     },
+     "net_income": {
+      "end": "2026-07-31",
+      "start": "2026-02-01",
+      "val": 11696000000
+     },
+     "operating_income": {
+      "end": "2026-07-31",
+      "start": "2026-02-01",
+      "val": 16876000000
+     },
+     "revenue": {
+      "end": "2026-07-31",
+      "start": "2026-02-01",
+      "val": 365688000000
+     }
+    },
+    "ytd_quarter_end": "2026-07-31"
+   },
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "financial",
+   "published_at": "2026-08-28",
+   "source_id": "src-20e6513b3734c0f0",
+   "ticker": "WMT",
+   "title": "주식수와 최근 10-Q 누계 2026-07-31 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 284668000000,
+    "capex": 26642000000,
+    "cfo": 41565000000,
+    "equity": 99617000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 21893000000,
+    "operating_income": 29825000000,
+    "period_end": "2026-01-31",
+    "period_start": "2025-02-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000104169-26-000055",
+      "end": "2026-01-31",
+      "filed": "2026-03-13",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000104169-26-000055",
+      "end": "2026-01-31",
+      "filed": "2026-03-13",
+      "form": "10-K",
+      "start": "2025-02-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000104169-26-000055",
+      "end": "2026-01-31",
+      "filed": "2026-03-13",
+      "form": "10-K",
+      "start": "2025-02-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000104169-26-000055",
+      "end": "2026-01-31",
+      "filed": "2026-03-13",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0000104169-26-000055",
+      "end": "2026-01-31",
+      "filed": "2026-03-13",
+      "form": "10-K",
+      "start": "2025-02-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000104169-26-000055",
+      "end": "2026-01-31",
+      "filed": "2026-03-13",
+      "form": "10-K",
+      "start": "2025-02-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000104169-26-000055",
+      "end": "2026-01-31",
+      "filed": "2026-03-13",
+      "form": "10-K",
+      "start": "2025-02-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 713163000000
+   },
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-13",
+   "source_id": "src-2bc83e5c8b8ad2fe",
+   "ticker": "WMT",
+   "title": "연간 재무 2026-01-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/",
    "verified": false
   }
  ],

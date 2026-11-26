@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T01:13:11.999153+00:00",
+ "built_at": "2026-11-26T02:03:34.087439+00:00",
  "items": [
   {
    "data": {},
@@ -377,6 +377,215 @@
    "ticker": "NVDA",
    "title": "연간 재무 2026-01-25 (SEC 10-K)",
    "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T01:03:02+00:00",
+   "source_id": "src-fa59ca8a88031caf",
+   "ticker": "NVDA",
+   "title": "Broadcom Stock Hasn't Traded This Low Since July 2025. I Think It's a Buy.",
+   "url": "https://www.fool.com/investing/2026/11/25/broadcom-stock-hasn-t-traded-this-low-since-july-2025-i-think-it-s-a-buy/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T01:00:00+00:00",
+   "source_id": "src-1afcc4dffff14bf3",
+   "ticker": "NVDA",
+   "title": "Apple Stock Defies AI Selloff: Is It the Market's Safe Haven?",
+   "url": "https://beincrypto.com/apple-stock-ai-selloff-safe-haven/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 55759759306.69281,
+    "avg_vol20": 337302960.0,
+    "bars": 250,
+    "currency": "USD",
+    "high52": 239.24000549316406,
+    "last_close": 155.3800048828125,
+    "last_date": "2026-11-24",
+    "low52": 125.52999877929688,
+    "ret_12m": -0.13802280251972343,
+    "ret_1m": -0.2806481255425347,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "market",
+   "published_at": "2026-11-24",
+   "source_id": "src-e7c914a972fb015e",
+   "ticker": "NVDA",
+   "title": "시세 요약 2026-11-24",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "cfo": {
+      "accn": "0001045810-26-000075",
+      "end": "2026-07-26",
+      "filed": "2026-08-26",
+      "form": "10-Q",
+      "start": "2026-01-26",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0001045810-26-000075",
+      "end": "2026-07-26",
+      "filed": "2026-08-26",
+      "form": "10-Q",
+      "start": "2026-01-26",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001045810-26-000075",
+      "end": "2026-07-26",
+      "filed": "2026-08-26",
+      "form": "10-Q",
+      "start": "2026-01-26",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001045810-26-000075",
+      "end": "2026-07-26",
+      "filed": "2026-08-26",
+      "form": "10-Q",
+      "start": "2026-01-26",
+      "tag": "Revenues"
+     }
+    },
+    "shares_as_of": "2026-08-21",
+    "shares_outstanding": 24100000000,
+    "shares_provenance": {
+     "accn": "0001045810-26-000075",
+     "end": "2026-08-21",
+     "filed": "2026-08-26",
+     "form": "10-Q",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "cfo": {
+      "end": "2026-07-26",
+      "start": "2026-01-26",
+      "val": 74421000000
+     },
+     "net_income": {
+      "end": "2026-07-26",
+      "start": "2026-01-26",
+      "val": 118010000000
+     },
+     "operating_income": {
+      "end": "2026-07-26",
+      "start": "2026-01-26",
+      "val": 117270000000
+     },
+     "revenue": {
+      "end": "2026-07-26",
+      "start": "2026-01-26",
+      "val": 177837000000
+     }
+    },
+    "ytd_quarter_end": "2026-07-26"
+   },
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "financial",
+   "published_at": "2026-08-26",
+   "source_id": "src-8d338b34d0bb284d",
+   "ticker": "NVDA",
+   "title": "주식수와 최근 10-Q 누계 2026-07-26 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 206803000000,
+    "capex": null,
+    "cfo": 102718000000,
+    "equity": 157293000000,
+    "liabilities": 49510000000,
+    "missing_fields": [
+     "capex"
+    ],
+    "mixed_periods": false,
+    "net_income": 120067000000,
+    "operating_income": 130387000000,
+    "period_end": "2026-01-25",
+    "period_start": "2025-01-27",
+    "provenance": {
+     "assets": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "cfo": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": "2025-01-27",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": "2025-01-27",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": "2025-01-27",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": "2025-01-27",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 215938000000
+   },
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-25",
+   "source_id": "src-1dd84fd610036cc8",
+   "ticker": "NVDA",
+   "title": "연간 재무 2026-01-25 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",
    "verified": false
   }
  ],

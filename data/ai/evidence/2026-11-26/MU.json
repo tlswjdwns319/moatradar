@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T01:13:11.999153+00:00",
+ "built_at": "2026-11-26T02:03:34.087439+00:00",
  "items": [
   {
    "data": {},
@@ -382,6 +382,212 @@
    "ticker": "MU",
    "title": "10-Q 2026-03-19",
    "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000006/mu-20260226.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 26627156179.17267,
+    "avg_vol20": 35938945.0,
+    "bars": 250,
+    "currency": "USD",
+    "high52": 1213.56005859375,
+    "last_close": 629.7899780273438,
+    "last_date": "2026-11-24",
+    "low52": 225.52000427246094,
+    "ret_12m": 1.7351254801174183,
+    "ret_1m": -0.303098407081726,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "market",
+   "published_at": "2026-11-24",
+   "source_id": "src-03e5594fbbb79679",
+   "ticker": "MU",
+   "title": "시세 요약 2026-11-24",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 195888000000,
+    "capex": 30712000000,
+    "cfo": 89675000000,
+    "equity": 138378000000,
+    "liabilities": 57510000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 84969000000,
+    "operating_income": 99340000000,
+    "period_end": "2026-09-03",
+    "period_start": "2025-08-29",
+    "provenance": {
+     "assets": {
+      "accn": "0000723125-26-000023",
+      "end": "2026-09-03",
+      "filed": "2026-10-09",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000723125-26-000023",
+      "end": "2026-09-03",
+      "filed": "2026-10-09",
+      "form": "10-K",
+      "start": "2025-08-29",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000723125-26-000023",
+      "end": "2026-09-03",
+      "filed": "2026-10-09",
+      "form": "10-K",
+      "start": "2025-08-29",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000723125-26-000023",
+      "end": "2026-09-03",
+      "filed": "2026-10-09",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000723125-26-000023",
+      "end": "2026-09-03",
+      "filed": "2026-10-09",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000723125-26-000023",
+      "end": "2026-09-03",
+      "filed": "2026-10-09",
+      "form": "10-K",
+      "start": "2025-08-29",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000723125-26-000023",
+      "end": "2026-09-03",
+      "filed": "2026-10-09",
+      "form": "10-K",
+      "start": "2025-08-29",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000723125-26-000023",
+      "end": "2026-09-03",
+      "filed": "2026-10-09",
+      "form": "10-K",
+      "start": "2025-08-29",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 133188000000
+   },
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "financial",
+   "published_at": "2026-10-09",
+   "source_id": "src-db1d1cfad1ffb060",
+   "ticker": "MU",
+   "title": "연간 재무 2026-09-03 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/",
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0000723125-26-000015",
+      "end": "2026-05-28",
+      "filed": "2026-06-25",
+      "form": "10-Q",
+      "start": "2025-08-29",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000723125-26-000015",
+      "end": "2026-05-28",
+      "filed": "2026-06-25",
+      "form": "10-Q",
+      "start": "2025-08-29",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0000723125-26-000015",
+      "end": "2026-05-28",
+      "filed": "2026-06-25",
+      "form": "10-Q",
+      "start": "2025-08-29",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000723125-26-000015",
+      "end": "2026-05-28",
+      "filed": "2026-06-25",
+      "form": "10-Q",
+      "start": "2025-08-29",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000723125-26-000015",
+      "end": "2026-05-28",
+      "filed": "2026-06-25",
+      "form": "10-Q",
+      "start": "2025-08-29",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "shares_as_of": "2026-10-02",
+    "shares_outstanding": 1131423212,
+    "shares_provenance": {
+     "accn": "0000723125-26-000023",
+     "end": "2026-10-02",
+     "filed": "2026-10-09",
+     "form": "10-K",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "capex": {
+      "end": "2026-05-28",
+      "start": "2025-08-29",
+      "val": 19602000000
+     },
+     "cfo": {
+      "end": "2026-05-28",
+      "start": "2025-08-29",
+      "val": 45702000000
+     },
+     "net_income": {
+      "end": "2026-05-28",
+      "start": "2025-08-29",
+      "val": 47268000000
+     },
+     "operating_income": {
+      "end": "2026-05-28",
+      "start": "2025-08-29",
+      "val": 55589000000
+     },
+     "revenue": {
+      "end": "2026-05-28",
+      "start": "2025-08-29",
+      "val": 78959000000
+     }
+    },
+    "ytd_quarter_end": "2026-05-28"
+   },
+   "fetched_at": "2026-11-26T02:03:34.087439+00:00",
+   "kind": "financial",
+   "published_at": "2026-10-09",
+   "source_id": "src-3d689e0835af8807",
+   "ticker": "MU",
+   "title": "주식수와 최근 10-Q 누계 2026-05-28 (SEC)",
+   "url": null,
    "verified": false
   }
  ],
