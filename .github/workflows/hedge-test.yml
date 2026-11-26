@@ -36,3 +36,14 @@ jobs:
                       print(p["ticker"], i["title"], json.dumps(d,ensure_ascii=False)[:600])
           PY
           echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python - <<'PY'
+          import json,glob
+          for f in sorted(glob.glob("/tmp/aitest/evidence/*/*.KS.json")):
+              p=json.load(open(f,encoding="utf-8"))
+              for i in p["items"]:
+                  if i["kind"]=="financial":
+                      print("KRFIN", p["ticker"], i["title"], json.dumps(i["data"],ensure_ascii=False)[:900])
+              for i in p["items"]:
+                  if i["kind"]=="market":
+                      print("KRMKT", p["ticker"], json.dumps(i["data"],ensure_ascii=False)[:300])
+          PY
