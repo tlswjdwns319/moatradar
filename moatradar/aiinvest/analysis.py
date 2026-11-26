@@ -127,10 +127,41 @@ def validate_analysis(a, policy=None):
             err.append("검증되지 않은 근거가 있으면 approved_for_decision 불가")
         if a.get("hash") != lock_hash(a):
             err.append("해시 잠금 불일치")
-        ok = [c for c in a.get("cross_checks") or [] if isinstance(c, dict) and c.get("author") in ("gpt", "claude") and c["author"] != a["author"]
-              and c.get("verdict") == "approve" and c.get("analyzed_hash") == a.get("hash") and c.get("at")]
+        # 같은 해시에 대한 상대 AI의 가장 마지막 판정이 approve여야 한다(나중에 reject가 오면 막힌다)
+        last = {}
+        for c in a.get("cross_checks") or []:
+            if isinstance(c, dict) and c.get("author") in ("gpt", "claude") and c["author"] != a["author"] and c.get("analyzed_hash") == a.get("hash") and c.get("at"):
+                last[c["author"]] = c.get("verdict")
+        ok = [w for w, v in last.items() if v == "approve"]
         if not ok:
             err.append("approved_for_decision에는 상대 AI의 교차검증(cross_checks: author, verdict approve, analyzed_hash=이 분석의 해시, at)이 필요")
     if a.get("hash") and a["hash"] != lock_hash(a):
         err.append("해시가 내용과 안 맞음(잠금 후 수정됨)")
     return err
+
+
+def add_cross_check(a, who, verdict, analyzed_hash, notes, now):
+    """상대 AI의 교차검증 기록을 덧붙인다(해시에서 빠지는 필드). 검증자가 본 해시를 직접 말해야 하고, 파일의 실제 해시와 같아야 한다.
+    반환 (분석, 오류 목록). 오류가 있으면 분석은 바뀌지 않는다."""
+    err = []
+    if not isinstance(a, dict) or not a.get("hash"):
+        return a, ["잠기지 않은 분석(hash 없음)"]
+    if who not in ("gpt", "claude") or who == a.get("author"):
+        err.append("교차검증은 분석을 쓴 AI의 상대만 할 수 있음")
+    if verdict not in ("approve", "reject"):
+        err.append("verdict는 approve 또는 reject")
+    if a["hash"] != lock_hash(a):
+        err.append("분석 해시가 내용과 안 맞음")
+    if analyzed_hash != a["hash"]:
+        err.append("검증자가 본 해시가 이 분석의 해시와 다름(내용이 바뀌었거나 다른 버전을 봤음)")
+    notes = (notes or "").strip()
+    if not notes:
+        err.append("무엇을 직접 확인했는지 notes 필요")
+    prev = [c for c in a.get("cross_checks") or [] if isinstance(c, dict) and c.get("author") == who and c.get("analyzed_hash") == analyzed_hash]
+    if prev and prev[-1].get("verdict") == verdict and prev[-1].get("notes") == notes:
+        err.append("직전과 같은 내용의 중복 교차검증")
+    if err:
+        return a, err
+    b = dict(a)
+    b["cross_checks"] = list(a.get("cross_checks") or []) + [{"author": who, "verdict": verdict, "analyzed_hash": analyzed_hash, "at": now.replace(microsecond=0).isoformat(), "notes": notes[:1500]}]
+    return b, []
