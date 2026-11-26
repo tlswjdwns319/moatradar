@@ -83,3 +83,33 @@ def test_every_alerting_workflow_uses_the_single_state_aware_path():
     ex = open(".github/workflows/ai-exec.yml", encoding="utf-8").read()
     assert "python -m moatradar ainotify" in ex and "python -m moatradar.ops_digest" in ex
     assert re.findall(r"git add (\S+)", ex) == ["data/ai"] * 3                           # 체결 알림 기록도 data/ai 아래만
+
+
+def test_fill_design_uses_only_account_specific_pre_fill_grades():
+    f = {"account": "gpt", "market": "US", "ticker": "ADBE", "side": "buy",
+         "effective_at": "2026-11-27T14:30:00+00:00", "shares": 0.2,
+         "price_krw": 300000, "amount_krw": 60000, "fee_krw": 60}
+    r = {"gpt": {"US:ADBE": {"gpt": {"at": "2026-11-27T14:00:00Z", "buy_grade": "A+", "hold_grade": None},
+                             "claude": {"at": "2026-11-27T14:00:00Z", "buy_grade": "F"}}},
+         "claude": {"US:ADBE": {"claude": {"at": "2026-11-27T14:00:00Z", "buy_grade": "D"}}}}
+    msg = NE.fmt(f, r)
+    assert "🟢 SONAR | 모의 매수 체결" in msg
+    assert "매수 등급: A+" in msg and "보유 등급: 미평가" in msg
+    assert "매수 등급: F" not in msg and "매수 등급: D" not in msg
+    assert "60,000원" in msg and "0.2주" in msg and "23:30:00 KST" in msg
+    r["gpt"]["US:ADBE"]["gpt"]["at"] = "2026-11-27T15:00:00Z"
+    assert "매수 등급: 미평가" in NE.fmt(f, r)
+
+
+def test_joint_sell_design_and_realized_return():
+    f = {"account": "joint", "market": "US", "ticker": "ADBE", "side": "sell",
+         "effective_at": "2026-11-27T14:30:00Z", "shares": 1,
+         "price_krw": 120000, "amount_krw": 120000, "fee_krw": 1000,
+         "realized_krw": 19000}
+    r = {"joint": {"US:ADBE": {"gpt": {"at": "2026-11-27T14:00:00Z", "buy_grade": "C0"},
+                                "claude": {"at": "2026-11-27T14:00:00Z", "hold_grade": "D"}}}}
+    msg = NE.fmt(f, r)
+    assert "🔴 SONAR | 모의 매도 체결" in msg
+    assert "GPT 매수 등급: C0" in msg and "Claude 보유 등급: D" in msg
+    assert "+19,000원" in msg and "+19.00%" in msg
+    assert "실현 수익률" not in NE.fmt(dict(f, realized_krw=None), r)
