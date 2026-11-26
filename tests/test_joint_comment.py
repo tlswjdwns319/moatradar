@@ -64,7 +64,12 @@ def test_workflow_is_scoped_and_keys_never_leak():
     assert "OWNER" in w and "COLLABORATOR" in w
     assert "github.event.comment.user.id" in w and "github.event.comment.body" in w and 'run: python -m moatradar jointcomment' in w
     assert not re.search(r"run:[^\n]*\$\{\{\s*github\.event\.comment", w)                # 본문을 셸 명령에 직접 끼우지 않는다
+    assert "&&" not in "".join(l for l in w.splitlines() if "JOINT_KEY" in l)          # gpt && key || key 같은 대체 경로 금지
+    gpt_step = w.split("name: Apply as gpt")[1].split("name: Apply as claude")[0]
+    claude_step = w.split("name: Apply as claude")[1].split("name: Branch and PR")[0]
+    assert "JOINT_KEY_GPT" in gpt_step and "JOINT_KEY_CLAUDE" not in gpt_step           # 단계마다 자기 키 하나만
+    assert "JOINT_KEY_CLAUDE" in claude_step and "JOINT_KEY_GPT" not in claude_step
     assert w.count("secrets.JOINT_KEY_GPT") == 1 and w.count("secrets.JOINT_KEY_CLAUDE") == 1
-    resolve = w.split("name: Resolve identity")[1].split("name: Apply")[0]
+    resolve = w.split("name: Resolve identity")[1].split("name: Apply as gpt")[0]
     assert "secrets." not in resolve                                                    # 신원 확인 단계에는 비밀이 없다
     assert "git add \"ai/joint/${PROPOSAL}.json\"" in w and "git add ." not in w and "git add -A" not in w
