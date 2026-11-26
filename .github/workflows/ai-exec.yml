@@ -29,6 +29,10 @@ jobs:
       - name: Offline tests
         run: python -m pytest -q
       # 승인된 분석(상대 AI 교차검증과 해시 잠금 통과)만 결정 파일로 바꾼다. ai/AUTONOMY.json에서 사용자가 자율 승인한 계좌만 기록한다. 실패해도 체결 단계는 계속된다.
+      # 일지의 만기 결과로 계좌별 순위 가중치를 시간순 검증을 거쳐 고친다(비용 없음, 표본 부족이면 변경 없음). 실패해도 결정과 체결은 계속된다.
+      - name: Strategy learn (계좌별 자가학습, 비용 없음)
+        continue-on-error: true
+        run: python -m moatradar strategy-learn
       - name: AI decide (LLM 호출 없음, 비용 없음)
         continue-on-error: true
         run: python -m moatradar aidecide

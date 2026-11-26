@@ -267,8 +267,10 @@ def run(root, accounts, now, fetch=yahoo_daily, fetch_events=yahoo_events, recei
     if quote is not None and not all_fills:
         return {}, []                                     # 장중 모드에서 체결이 없으면 요약과 기록을 건드리지 않는다
     summ = store.summary(ledgers, marks_all)
+    from . import strategy
     for a, v in summ["accounts"].items():
         v["skipped_decisions"] = skipped_all.get(a, [])
+        v["strategy_learning"] = strategy.export_fields(strategy.load(root, a))      # 계좌별 학습 상태(학습 전이면 collecting과 표본 수만)
     firsts = {a: min(f["date"] for f in led["fills"]) for a, led in ledgers.items() if led["fills"]}
     if firsts:
         age = (now.date() - datetime.fromisoformat(min(firsts.values())).date()).days

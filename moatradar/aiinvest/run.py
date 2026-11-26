@@ -333,7 +333,7 @@ def decide_main(fetch=None):
     자율 모드가 아닌 계좌는 파일을 쓰지 않고 만들어질 결정만 출력한다(초안 전용). 보유 종목의 가격과 손실 청산 규칙은 최신 종가로 판단하고, 시세를 못 받으면 보류로 보고한다.
     접수되지 않은 채 만료된 청산 결정은 새 만료 시각으로 다시 만든다(접수된 결정은 그대로 둔다). 공동 계좌는 합의와 서명이 검증된 제안만 결정이 된다."""
     from datetime import datetime, timezone
-    from . import autonomy, evidence as E, joint, learning, journal, rules, store, decision as D
+    from . import autonomy, evidence as E, joint, learning, journal, rules, store, strategy, decision as D
     from . import execute
     fetch = fetch or execute.yahoo_daily
     now = datetime.now(timezone.utc)
@@ -414,9 +414,15 @@ def decide_main(fetch=None):
             hits = rules.triggered_exits(a, led, last, val, now.date().isoformat())
             ex = rules.exit_decisions(a, hits, now, existing)
             if active:                                       # 목표 비중은 도달할 모양이고, 오늘 사는 양은 하루 총량 상한 안에서 나눠서 낸다
-                ds, serr = rules.stage_entries(plan, led, now, outstanding, exiting | {h[0] for h in hits}, existing)
+                sst = strategy.load(root, acct)                # 계좌별 학습 상태(활성 버전이 학습된 것일 때만 배분을 조금 기울인다)
+                feats = {d["ticker"]: strategy.latest_features(known, d["ticker"], now.isoformat()) for d in plan}
+                tl = strategy.tilt(sst, feats)
+                ds, serr = rules.stage_entries(plan, led, now, outstanding, exiting | {h[0] for h in hits}, existing, tl)
                 if serr:
                     print(acct, fn, "분할 진입 거부:", serr[:3])
+                if ds and mode == "autonomous":                # 반영한 버전과 결과를 남긴다(학습 전이면 version v0, 보정 없음). 초안 전용 계좌는 파일을 쓰지 않는다
+                    sst["applied"] = (sst.get("applied") or [])[-29:] + [{"at": now.isoformat(), "version": sst["active"], "tilt": tl, "decisions": [{"id": d["decision_id"], "ticker": d["ticker"], "target_amount": d.get("target_amount")} for d in ds]}]
+                    strategy.save(root, sst)
             for h in hits:
                 if "판단 불가" in h[2]:
                     print(acct, fn, "보류:", h[0], h[2])
