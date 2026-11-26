@@ -41,23 +41,33 @@ jobs:
           COMMENT_LOGIN: ${{ github.event.comment.user.login }}
           COMMENT_USER_ID: ${{ github.event.comment.user.id }}
         run: python -m moatradar jointcomment --phase resolve
-      - name: Apply (서명키는 확인된 신원 것만)
-        id: apply
-        if: steps.resolve.outputs.ok == 'yes'
+      # 신원별로 단계를 나눠, 각 단계 환경에는 그 신원의 키 하나만 들어간다. 키가 비어 있으면 다른 키로 넘어가지 않고 명령이 거부된다.
+      - name: Apply as gpt
+        id: apply_gpt
+        if: steps.resolve.outputs.ok == 'yes' && steps.resolve.outputs.who == 'gpt'
         env:
           COMMENT_BODY: ${{ github.event.comment.body }}
           COMMENT_LOGIN: ${{ github.event.comment.user.login }}
           COMMENT_USER_ID: ${{ github.event.comment.user.id }}
-          JOINT_KEY: ${{ steps.resolve.outputs.cmd == 'vote' && (steps.resolve.outputs.who == 'gpt' && secrets.JOINT_KEY_GPT || secrets.JOINT_KEY_CLAUDE) || '' }}
+          JOINT_KEY: ${{ secrets.JOINT_KEY_GPT }}
+        run: python -m moatradar jointcomment --phase apply
+      - name: Apply as claude
+        id: apply_claude
+        if: steps.resolve.outputs.ok == 'yes' && steps.resolve.outputs.who == 'claude'
+        env:
+          COMMENT_BODY: ${{ github.event.comment.body }}
+          COMMENT_LOGIN: ${{ github.event.comment.user.login }}
+          COMMENT_USER_ID: ${{ github.event.comment.user.id }}
+          JOINT_KEY: ${{ secrets.JOINT_KEY_CLAUDE }}
         run: python -m moatradar jointcomment --phase apply
       - name: Branch and PR
         id: pr
-        if: steps.apply.outputs.ok == 'yes'
+        if: (steps.apply_gpt.outputs.ok == 'yes' || steps.apply_claude.outputs.ok == 'yes')
         env:
           GH_TOKEN: ${{ github.token }}
-          PROPOSAL: ${{ steps.apply.outputs.proposal }}
-          WHO: ${{ steps.apply.outputs.who }}
-          CMD: ${{ steps.apply.outputs.cmd }}
+          PROPOSAL: ${{ steps.apply_gpt.outputs.proposal || steps.apply_claude.outputs.proposal }}
+          WHO: ${{ steps.apply_gpt.outputs.who || steps.apply_claude.outputs.who }}
+          CMD: ${{ steps.apply_gpt.outputs.cmd || steps.apply_claude.outputs.cmd }}
         run: |
           git config user.name "moatradar-bot"
           git config user.email "moatradar-bot@users.noreply.github.com"
@@ -72,7 +82,7 @@ jobs:
         if: always() && steps.resolve.outputs.ok != 'skip' && steps.resolve.outcome != 'skipped'
         env:
           GH_TOKEN: ${{ github.token }}
-          MSG: ${{ steps.apply.outputs.msg || steps.resolve.outputs.msg }}
+          MSG: ${{ steps.apply_gpt.outputs.msg || steps.apply_claude.outputs.msg || steps.resolve.outputs.msg }}
           WHO: ${{ steps.resolve.outputs.who }}
           RESULT: ${{ steps.pr.outputs.url }}
         run: |
