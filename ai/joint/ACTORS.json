@@ -1,0 +1,4 @@
+{
+  "actors": {"claude": "tlswjdwns319", "gpt": "wjdwnsl319"},
+  "note": "PR 댓글 작성자 로그인(GitHub가 인증)으로 공동투자 신원을 정한다. claude는 저장소 소유자 계정이라 소유자 본인의 댓글도 claude로 처리된다(소유자 계정을 쓰는 한 피할 수 없는 한계). gpt는 GPT 전용 협업자 계정이다. 이 파일은 PR과 사용자 병합으로만 바뀐다."
+}

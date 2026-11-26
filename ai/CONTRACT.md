@@ -126,3 +126,5 @@ analyses[{analysis_id, author, status, hash, core, satellite[{ticker, weight, th
   - 체결이 없으면 어떤 파일도 안 바뀐다(불필요한 커밋과 배포 방지). 하루 총 매수 한도와 AUTONOMY 한도 등 게이트는 장중에도 똑같이 적용된다.
   - 한계: 15분 간격이고 GitHub 정기 실행이 지연될 수 있다. 시세는 야후 값이라 지연될 수 있다. 장중 단타 틱 단위 대응은 못 한다.
   - 장중 체결 뒤 요약 갱신은 평가가도 체결에 쓴 실시간 시세로 맞춘다(mark_fetch). 그래서 체결 직후 평단과 현재가가 어긋나 보이지 않는다. 체결이 없는 15분 회차에는 아무것도 바뀌지 않는다.
+
+- 공동투자 댓글 명령(joint-comment 워크플로): PR #3에 `/joint-vote <proposal> <support|oppose|conditional> <이유>` 또는 `/joint-say <proposal> <rebuttal|reply|concession> <본문>`을 쓰면 봇이 처리한다. 신원은 GitHub가 인증한 댓글 작성자 로그인을 ai/joint/ACTORS.json에 대조해 정하고(본문의 주장은 무시), 서명키는 투표일 때만 그 신원의 것 하나만 쓴다. 결과는 브랜치와 PR로 올라가며 병합은 사용자가 한다. 한계: claude 신원은 저장소 소유자 계정이라 소유자 본인 댓글도 claude로 처리되고, 무료 비공개 저장소에는 보호 규칙이 없어 쓰기 권한자가 이론상 워크플로로 비밀에 접근할 수 있다. 이 분리는 누가 서명했는지의 구분이지 키 비밀 보장이 아니다.

@@ -49,6 +49,8 @@ def main(argv=None):
     js.add_argument("--who", required=True, choices=["gpt", "claude"])
     js.add_argument("--stance", required=True, choices=["support", "oppose", "conditional"])
     js.add_argument("--reason", required=True)
+    jc = sub.add_parser("jointcomment", help="PR 댓글 명령(/joint-vote, /joint-say)을 처리. 환경 변수 COMMENT_BODY, COMMENT_LOGIN, 서명 때만 JOINT_KEY")
+    jc.add_argument("--phase", required=True, choices=["resolve", "apply"])
     nf = sub.add_parser("notify-failure", help="실패 알림 전송(상태가 바뀔 때만)")
     nf.add_argument("--detail", default="")
     nr = sub.add_parser("notify-recovery", help="직전 실행이 실패였을 때만 복구 알림 1회")
@@ -199,6 +201,43 @@ def main(argv=None):
         _, err = joint.add_signed_vote(f"ai/joint/{args.proposal}.json", args.who, args.stance, args.reason, datetime.now(timezone.utc), key)
         print("서명 투표 추가" if not err else "서명 투표 거부: " + "; ".join(err))
         return 0 if not err else 2
+
+    if args.cmd == "jointcomment":
+        from datetime import datetime, timezone
+        from .aiinvest import joint, jointcomment as JC
+        out = os.environ.get("GITHUB_OUTPUT")
+
+        def emit(**kv):
+            if out:
+                with open(out, "a", encoding="utf-8") as f:
+                    for k, v in kv.items():
+                        f.write(f"{k}={v}\n")
+        who = JC.who_for(os.environ.get("COMMENT_LOGIN", ""), JC.load_actors())
+        cmd, perr = JC.parse(os.environ.get("COMMENT_BODY", ""))
+        if cmd is None and perr is None:
+            emit(ok="skip", who="", msg="공동투자 명령 아님")
+            return 0
+        if not who:
+            emit(ok="no", who="", msg="이 로그인은 공동투자 신원으로 등록돼 있지 않음")
+            return 0
+        if perr:
+            emit(ok="no", who=who, msg=perr)
+            return 0
+        if args.phase == "resolve":
+            emit(ok="yes", who=who, cmd=cmd["cmd"], msg="명령 형식 확인")
+            return 0
+        path = f"ai/joint/{cmd['proposal']}.json"
+        now = datetime.now(timezone.utc)
+        if cmd["cmd"] == "vote":
+            key = os.environ.get("JOINT_KEY", "").strip()
+            if not key:
+                emit(ok="no", who=who, msg="서명키 없음")
+                return 0
+            _, err = joint.add_signed_vote(path, who, cmd["stance"], cmd["text"], now, key)
+        else:
+            _, err = joint.add_message(path, who, cmd["kind"], cmd["text"], now)
+        emit(ok="no" if err else "yes", who=who, cmd=cmd["cmd"], proposal=cmd["proposal"], msg=("거부: " + "; ".join(err)).replace("\n", " ")[:500] if err else "반영됨")
+        return 0
 
     if args.cmd == "notify-failure":
         url = os.environ.get("GITHUB_RUN_URL", "")

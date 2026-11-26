@@ -285,3 +285,23 @@ def add_signed_vote(path, who, stance, reason, now, private_b64, authored="ai"):
         return None, err
     json.dump(new, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
     return new, []
+
+
+def add_message(path, who, kind, text, now, authored="ai"):
+    """스레드 파일에 토론 메시지 하나를 추가한다. 서명은 투표에만 걸리고 메시지는 작성자 신원(댓글 작성자 로그인)으로 구분한다.
+    추가한 결과가 검증(분석 잠금 이후, 시각 순서, 추가만 허용)을 통과할 때만 쓴다. 반환: (새 스레드, 오류 목록)."""
+    try:
+        old = json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError):
+        return None, ["스레드 파일을 읽을 수 없음"]
+    if who not in AUTHORS or kind not in MSG_KINDS:
+        return None, ["who나 kind 오류"]
+    if old.get("status") != "open":
+        return None, [f"스레드 상태가 {old.get('status')}라 메시지 추가 불가"]
+    new = json.loads(json.dumps(old))
+    new["messages"] = list(old.get("messages", [])) + [{"n": len(old.get("messages", [])) + 1, "author": who, "kind": kind, "at": now.isoformat(), "text": text}]
+    err = validate_thread(new, now, authored) + append_only_errors(old, new)
+    if err:
+        return None, err
+    json.dump(new, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
+    return new, []
