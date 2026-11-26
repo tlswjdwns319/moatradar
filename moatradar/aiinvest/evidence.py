@@ -287,7 +287,9 @@ def save_pack(root, date, pack):
         if prior is not None:
             stable = lambda i: {k: v for k, v in i.items() if k != "fetched_at"}
             if stable(prior) != stable(item):
-                raise ValueError("동일 source_id 내용 변경 거부")
+                if item.get("kind") == "news":                       # 뉴스 제목은 사후에 고쳐질 수 있고 분석 근거가 아니다. 처음 본 내용을 유지하고 수집은 계속한다
+                    continue
+                raise ValueError(f"동일 source_id 내용 변경 거부: {item.get('kind')} {item.get('ticker')} {item.get('source_id')}")
         else:
             merged[item["source_id"]] = item
     saved = dict(pack, items=list(merged.values()))

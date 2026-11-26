@@ -121,3 +121,20 @@ class RankRegressionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_save_pack_keeps_first_news_and_still_rejects_changed_financial(tmp_path):
+    import pytest
+    from datetime import datetime, timezone
+    from moatradar.aiinvest import evidence as E
+    now = datetime(2026, 11, 26, 1, 0, tzinfo=timezone.utc)
+    news1 = E.make_item("news", "NVDA", "https://x.example/a", "제목 하나", "https://x.example/a", None, now.isoformat())
+    fin = E.make_item("financial", "NVDA", "k", "재무", None, "2026-01-25", now.isoformat(), {"revenue": 1})
+    E.save_pack(str(tmp_path), "2026-11-26", E.build_pack("NVDA", [news1, fin], now))
+    news2 = dict(news1, title="고쳐진 제목")
+    E.save_pack(str(tmp_path), "2026-11-26", E.build_pack("NVDA", [news2], now))        # 거부하지 않고 처음 내용 유지
+    kept = E.known_ids(str(tmp_path))[news1["source_id"]]
+    assert kept["title"] == "제목 하나"
+    bad = dict(fin, data={"revenue": 2})
+    with pytest.raises(ValueError, match="financial NVDA"):
+        E.save_pack(str(tmp_path), "2026-11-26", E.build_pack("NVDA", [bad], now))
