@@ -7,7 +7,7 @@ import json
 import os
 import re
 import xml.etree.ElementTree as ET
-from datetime import timezone
+from datetime import date, timezone
 from email.utils import parsedate_to_datetime
 
 KINDS = ("market", "financial", "filing", "news")
@@ -19,6 +19,10 @@ def source_id(kind, ticker, key):
 
 def make_item(kind, ticker, key, title, url, published_at, fetched_at, data=None):
     """verified는 항상 false로 시작한다. 사람이 아니라 교차검증(다른 AI의 재확인)이 true로 올린다."""
+    if kind in ("financial", "market"):
+        revision = json.dumps({"data": data or {}, "published_at": published_at, "url": url},
+                              sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+        key = key + "-" + hashlib.sha256(revision.encode("utf-8")).hexdigest()[:16]
     return {"source_id": source_id(kind, ticker, key), "kind": kind, "ticker": ticker, "title": title, "url": url,
             "published_at": published_at, "fetched_at": fetched_at, "data": data or {}, "verified": False}
 
@@ -110,17 +114,27 @@ def parse_dart_facts(j, ticker, fetched_at):
     year = j.get("year")
     out = []
     years = krfin.extract(j.get("fin_rows") or [], year) if year else {}
+    def filing_meta(rows):
+        receipts = sorted({str(r["rcept_no"]) for r in rows if r.get("rcept_no")})
+        dates = [str(r["rcept_dt"]) for r in rows if r.get("rcept_dt")]
+        published = max(dates, default=None)
+        if published and re.fullmatch(r"\d{8}", published):
+            published = f"{published[:4]}-{published[4:6]}-{published[6:8]}"
+        url = f"https://dart.fss.or.kr/dsaf001/main.do?rcpNo={receipts[0]}" if len(receipts) == 1 else None
+        return published, url, {"rcept_nos": receipts, "corp_code": j.get("corp_code"), "reprt_code": j.get("reprt_code", "11011")}
     if years:
         last = max(years)
-        out.append(make_item("financial", ticker, f"dart-facts-{last}", f"연간 재무 {last} (DART 사업보고서, 원화)", None, f"{last}-12-31", fetched_at,
-                             {"currency": "KRW", "fs_div": j.get("fs_div"), "last_year": last, "years": {str(y): v for y, v in sorted(years.items())}, "period_end": f"{last}-12-31"}))
+        published, url, meta = filing_meta(j.get("fin_rows") or [])
+        out.append(make_item("financial", ticker, f"dart-facts-{last}", f"연간 재무 {last} (DART 사업보고서, 원화)", url, published, fetched_at,
+                             {"currency": "KRW", "fs_div": j.get("fs_div"), "last_year": last, "years": {str(y): v for y, v in sorted(years.items())}, "period_end": f"{last}-12-31", **meta}))
     for r in j.get("shares_rows") or []:
         if str(r.get("se", "")).replace(" ", "") in ("보통주", "보통주식"):
-            issued, treas = _dnum(r.get("istc_totqy")), _dnum(r.get("tesstk_co")) or 0.0
+            issued, treas = _dnum(r.get("istc_totqy")), _dnum(r.get("tesstk_co"))
             if issued and issued > 0:
                 asof = str(r.get("stlm_dt") or "")[:10] or None
-                out.append(make_item("financial", ticker, f"dart-shares-{asof or year}", f"보통주 주식수 {asof or year} (DART)", None, asof, fetched_at,
-                                     {"currency": "KRW", "shares_issued": issued, "treasury_shares": treas, "shares_outstanding": issued - treas, "shares_as_of": asof}))
+                published, url, meta = filing_meta([r])
+                out.append(make_item("financial", ticker, f"dart-shares-{asof or year}", f"보통주 주식수 {asof or year} (DART)", url, published, fetched_at,
+                                     {"currency": "KRW", "shares_issued": issued, "treasury_shares": treas, "shares_outstanding": issued - treas if treas is not None and 0 <= treas <= issued else None, "shares_as_of": asof, **meta}))
             break
     return out
 
@@ -131,62 +145,101 @@ FACT_TAGS = {"revenue": ("Revenues", "RevenueFromContractWithCustomerExcludingAs
              "equity": ("StockholdersEquity",), "assets": ("Assets",), "liabilities": ("Liabilities",)}
 
 
+DURATION_FIELDS = ("revenue", "operating_income", "net_income", "cfo", "capex")
+
+
+def _duration(u):
+    try:
+        return (date.fromisoformat(u["end"]) - date.fromisoformat(u["start"])).days
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def _sec_rows(gaap, name, form):
+    rows = []
+    for tag in FACT_TAGS[name]:
+        for u in ((gaap.get(tag) or {}).get("units") or {}).get("USD", []):
+            if u.get("form") == form and u.get("end") and u.get("val") is not None:
+                rows.append(dict(u, tag=tag))
+    return rows
+
+
+def _provenance(u):
+    return {k: u.get(k) for k in ("tag", "start", "end", "filed", "accn", "form")}
+
+
+def _sec_url(j, rows):
+    cik = str(j.get("cik") or "").lstrip("0")
+    accns = {r.get("accn") for r in rows if r.get("accn")}
+    if not cik or len(accns) != 1:
+        return None
+    accn = next(iter(accns))
+    return f"https://www.sec.gov/Archives/edgar/data/{cik}/{accn.replace('-', '')}/"
+
+
+def _published(rows):
+    return max((u["filed"] for u in rows if u.get("filed")), default=None)
+
+
 def parse_sec_facts(j, ticker, fetched_at):
-    """SEC companyfacts에서 최신 연간(10-K) 핵심 수치를 하나의 재무 항목으로. 없는 값은 None으로 두고 추정하지 않는다."""
+    """Choose one annual period across all aliases; never substitute an older metric."""
     gaap = ((j.get("facts") or {}).get("us-gaap")) or {}
-    vals, fy_used = {}, set()
-    for name, tags in FACT_TAGS.items():
-        best = None
-        for t in tags:
-            for u in ((gaap.get(t) or {}).get("units") or {}).get("USD", []):
-                if u.get("form") == "10-K" and u.get("fp") == "FY" and u.get("end"):
-                    if best is None or u["end"] > best["end"] or (u["end"] == best["end"] and u.get("filed", "") > best.get("filed", "")):
-                        best = u
-            if best:
-                break
+    candidates = {name: [u for u in _sec_rows(gaap, name, "10-K")
+                          if u.get("fp") == "FY" and (name not in DURATION_FIELDS
+                              or (_duration(u) is not None and 300 <= _duration(u) <= 380))]
+                  for name in FACT_TAGS}
+    flows = [u for name in DURATION_FIELDS for u in candidates[name]]
+    if not flows:
+        return []
+    anchor = max(flows, key=lambda u: (u["end"], -date.fromisoformat(u["start"]).toordinal()))
+    start, end = anchor["start"], anchor["end"]
+    vals, selected = {}, {}
+    for name, rows in candidates.items():
+        aligned = [u for u in rows if u["end"] == end
+                   and (name not in DURATION_FIELDS or u.get("start") == start)]
+        best = max(aligned, key=lambda u: (u.get("filed", ""), -FACT_TAGS[name].index(u["tag"])), default=None)
         vals[name] = best["val"] if best else None
         if best:
-            fy_used.add(best["end"])
-    if not fy_used:
-        return []
-    end = max(fy_used)
-    mixed = len(fy_used) > 1                       # 항목마다 기준일이 다르면 표시한다(서로 다른 해를 섞어 비율을 내지 않기 위해)
-    return [make_item("financial", ticker, f"sec-facts-{end}", f"연간 재무 {end} (SEC 10-K)", None, end, fetched_at,
-                      dict(vals, period_end=end, mixed_periods=mixed))]
+            selected[name] = best
+    data = dict(vals, period_start=start, period_end=end, mixed_periods=False,
+                missing_fields=[name for name in FACT_TAGS if name not in selected],
+                provenance={name: _provenance(u) for name, u in selected.items()})
+    rows = list(selected.values())
+    return [make_item("financial", ticker, f"sec-facts-{end}", f"연간 재무 {end} (SEC 10-K)",
+                      _sec_url(j, rows), _published(rows), fetched_at, data)]
 
 
 def parse_sec_extra(j, ticker, fetched_at):
-    """SEC companyfacts에서 (1) 최신 발행주식수(dei)와 (2) 가장 최근 10-Q의 누계 수치를 항목 하나로. 시총 대비 현금흐름(주식수 x 종가)과 최근 사업 추세를 검증하려는 용도다.
-    누계(YTD)는 start와 end를 같이 적어 연간 수치와 섞어 쓰지 못하게 한다. 없는 값은 None으로 두고 추정하지 않는다."""
+    """Keep all YTD flow metrics on the same start/end, with filing provenance."""
     facts = j.get("facts") or {}
-    sh = None
-    for u in ((((facts.get("dei") or {}).get("EntityCommonStockSharesOutstanding")) or {}).get("units") or {}).get("shares", []):
-        if u.get("end") and (sh is None or (u["end"], u.get("filed", "")) > (sh["end"], sh.get("filed", ""))):
-            sh = u
+    shares = (((facts.get("dei") or {}).get("EntityCommonStockSharesOutstanding") or {}).get("units") or {}).get("shares", [])
+    sh = max((u for u in shares if u.get("end") and u.get("val") is not None),
+             key=lambda u: (u["end"], u.get("filed", "")), default=None)
     gaap = facts.get("us-gaap") or {}
-    q_end = None
-    for tags in FACT_TAGS.values():
-        for t in tags:
-            for u in ((gaap.get(t) or {}).get("units") or {}).get("USD", []):
-                if u.get("form") == "10-Q" and u.get("end") and u.get("start") and (q_end is None or u["end"] > q_end):
-                    q_end = u["end"]
-    ytd = {}
-    if q_end:
-        for name, tags in FACT_TAGS.items():
-            best = None
-            for t in tags:
-                for u in ((gaap.get(t) or {}).get("units") or {}).get("USD", []):
-                    if u.get("form") == "10-Q" and u.get("end") == q_end and u.get("start") and (best is None or (u["end"], u["start"], u.get("filed", "")) > (best["end"], best["start"], best.get("filed", ""))):
-                        best = u
-                if best:
-                    break
-            if best and name in ("revenue", "operating_income", "net_income", "cfo", "capex"):    # 기간 흐름 항목만(잔액 항목은 제외)
-                ytd[name] = {"val": best["val"], "start": best["start"], "end": best["end"]}
+    candidates = {name: [u for u in _sec_rows(gaap, name, "10-Q")
+                          if _duration(u) is not None and 0 < _duration(u) <= 380]
+                  for name in DURATION_FIELDS}
+    flows = [u for rows in candidates.values() for u in rows]
+    anchor = max(flows, key=lambda u: (u["end"], -date.fromisoformat(u["start"]).toordinal()), default=None)
+    ytd, selected = {}, {}
+    if anchor:
+        for name, rows in candidates.items():
+            aligned = [u for u in rows if (u.get("start"), u["end"]) == (anchor["start"], anchor["end"])]
+            best = max(aligned, key=lambda u: (u.get("filed", ""), -FACT_TAGS[name].index(u["tag"])), default=None)
+            if best:
+                ytd[name] = {k: best[k] for k in ("val", "start", "end")}
+                selected[name] = best
     if not sh and not ytd:
         return []
-    end = q_end or sh["end"]
-    return [make_item("financial", ticker, f"sec-extra-{end}", f"주식수와 최근 10-Q 누계 {end} (SEC)", None, end, fetched_at,
-                      {"shares_outstanding": sh["val"] if sh else None, "shares_as_of": sh["end"] if sh else None, "ytd_quarter_end": q_end, "ytd": ytd})]
+    end = anchor["end"] if anchor else sh["end"]
+    rows = list(selected.values()) + ([sh] if sh else [])
+    return [make_item("financial", ticker, f"sec-extra-{end}", f"주식수와 최근 10-Q 누계 {end} (SEC)",
+                      _sec_url(j, rows), _published(rows), fetched_at,
+                      {"shares_outstanding": sh["val"] if sh else None,
+                       "shares_as_of": sh["end"] if sh else None,
+                       "shares_provenance": _provenance(sh) if sh else None,
+                       "ytd_quarter_end": anchor["end"] if anchor else None, "ytd": ytd,
+                       "provenance": {name: _provenance(u) for name, u in selected.items()}})]
 
 
 def market_item(ticker, summary, fetched_at):
@@ -223,9 +276,24 @@ def save_pack(root, date, pack):
     d = os.path.join(root, "evidence", date)
     os.makedirs(d, exist_ok=True)
     p = os.path.join(d, re.sub(r"[^A-Za-z0-9._-]", "_", pack["ticker"]) + ".json")
+    # Preserve every referenced observation, including same-day retries/partial failures.
+    old = {"items": []}
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f:
+            old = json.load(f)
+    merged = {i["source_id"]: i for i in old["items"]}
+    for item in pack["items"]:
+        prior = merged.get(item["source_id"])
+        if prior is not None:
+            stable = lambda i: {k: v for k, v in i.items() if k != "fetched_at"}
+            if stable(prior) != stable(item):
+                raise ValueError("동일 source_id 내용 변경 거부")
+        else:
+            merged[item["source_id"]] = item
+    saved = dict(pack, items=list(merged.values()))
     tmp = p + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(pack, f, ensure_ascii=False, indent=1, sort_keys=True)
+        json.dump(saved, f, ensure_ascii=False, indent=1, sort_keys=True)
     os.replace(tmp, p)
     return p
 
@@ -239,7 +307,9 @@ def known_ids(root):
     for day in sorted(os.listdir(base)):
         for fn in sorted(os.listdir(os.path.join(base, day))):
             if fn.endswith(".json"):
-                for i in json.load(open(os.path.join(base, day, fn), encoding="utf-8")).get("items", []):
+                with open(os.path.join(base, day, fn), encoding="utf-8") as f:
+                    items = json.load(f).get("items", [])
+                for i in items:
                     out[i["source_id"]] = i
     return out
 
