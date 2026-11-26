@@ -1,0 +1,24 @@
+name: moatradar-alert-test
+
+# 알림방(MOATRADAR_TG_ALERT_CHAT_ID)으로 시험 메시지 한 통을 보낸다(수동 실행 전용).
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Send test alert
+        env:
+          MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
+          MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          MOATRADAR_TG_ALERT_CHAT_ID: ${{ secrets.MOATRADAR_TG_ALERT_CHAT_ID }}
+        run: python -c "from moatradar.notify import send_alert; send_alert('알림방 연결 확인: 체결과 정보 알림은 이 방으로 온다. 관제소는 상태판 전용.')"
