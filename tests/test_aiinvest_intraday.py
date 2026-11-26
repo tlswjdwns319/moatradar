@@ -86,3 +86,12 @@ def test_live_fetch_patches_only_when_quote_is_usable():
     assert E.live_fetch(day, q_old, LIVE)("VOO")["2026-11-30"][1] == 515.0              # 오래된 시세는 무시
     assert E.live_fetch(day, q_ok, LIVE)("KRW=X") == day("x")                           # 환율은 그대로
     assert E.live_fetch(day, q_ok, datetime(2026, 11, 30, 22, 0, tzinfo=UTC))("VOO")["2026-11-30"][1] == 515.0   # 장 마감 후
+
+
+def test_mark_fetch_values_positions_with_live_quote_while_fills_stay_on_daily_bars(tmp_path):
+    root = seeded(tmp_path)
+    mark = E.live_fetch(fake, quote_at(600.0), LIVE)
+    summ, _ = E.run(root, ["claude"], LIVE, fetch=fake, fetch_events=noev, mark_fetch=mark)
+    base, _ = E.run(root, ["claude"], LIVE, fetch=fake, fetch_events=noev)
+    pos = lambda s: s["accounts"]["claude"]["equity_krw"]
+    assert pos(summ) > pos(base)                                                       # 평가는 실시간 600 기준으로 올라간다(기준 봉 종가보다 높게 가정)

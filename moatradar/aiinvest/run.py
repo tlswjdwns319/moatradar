@@ -179,7 +179,7 @@ def trigger_main(quote=None, daily=None):
     _, fills = execute.run(root, accounts, now, fetch=daily, gate=gate, quote=quote)
     print(f"장중 체결 {len(fills)}건")
     if fills:
-        execute.run(root, accounts, now, fetch=daily, gate=gate)           # 요약과 평가 갱신
+        execute.run(root, accounts, now, fetch=daily, gate=gate, mark_fetch=execute.live_fetch(daily, quote, now))   # 요약과 평가 갱신: 평가가도 체결에 쓴 실시간 시세로 맞춘다
     return 0
 
 
