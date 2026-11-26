@@ -229,3 +229,27 @@ def test_daily_total_buy_cap_counts_every_ticker_and_todays_fills_and_received_d
     assert [d["decision_id"] for d in gate("gpt", [mk(3, "VOO", 0.03)], led, NOW)[0]] == ["gpt-cap-3"]   # 이미 접수된 결정은 재심사하지 않는다
     amt = edec(decision_id="gpt-cap-5", account_id="gpt", author="gpt", ticker="VOO", target_weight=None, target_amount=1500000.0)
     assert "하루 총 매수" in gate("gpt", [amt], L.new_ledger("gpt"), NOW)[1][0]["reason"]                   # 금액 기준 주문도 같은 총량으로 환산한다
+
+
+def test_pending_received_buys_count_toward_todays_cap_so_a_new_order_cannot_push_fills_past_it():
+    """재현: 접수만 되고 아직 체결 안 된 6퍼센트와 4퍼센트가 오늘 체결되는 날 새 6퍼센트가 통과해 하루 15.9퍼센트가 체결되던 오류."""
+    gate = AU.make_gate(cfg())
+    mk = lambda i, t, w: edec(decision_id=f"gpt-pend-{i}", account_id="gpt", author="gpt", ticker=t, target_weight=w)
+    led = L.new_ledger("gpt")
+    led["received"] = {"gpt-pend-1": {"at": ISO, "hash": "h"}, "gpt-pend-2": {"at": ISO, "hash": "h"}}
+    pend = [mk(1, "AAPL", 0.06), mk(2, "MSFT", 0.04)]
+    new = mk(3, "NVDA", 0.06)
+    ok, sk = gate("gpt", pend + [new], led, NOW)
+    assert [d["decision_id"] for d in ok] == ["gpt-pend-1", "gpt-pend-2"]                 # 이미 접수된 둘은 그대로 진행
+    assert [s["decision_id"] for s in sk] == ["gpt-pend-3"] and "하루 총 매수" in sk[0]["reason"]
+    same = mk(4, "AAPL", 0.05)
+    assert "하루" in gate("gpt", pend + [same], led, NOW)[1][0]["reason"]                  # 같은 종목도 막힌다
+    small = mk(5, "NVDA", 0.0)
+    led2 = L.new_ledger("gpt")
+    led2["received"] = {"gpt-pend-1": {"at": ISO, "hash": "h"}}
+    assert [d["decision_id"] for d in gate("gpt", [pend[0], mk(6, "NVDA", 0.04)], led2, NOW)[0]] == ["gpt-pend-1", "gpt-pend-6"]    # 합계가 10퍼센트 이내면 통과
+    led3 = L.new_ledger("gpt")
+    led3["received"] = {"gpt-pend-1": {"at": ISO, "hash": "h"}}
+    led3["fills"] = [{"decision_id": "gpt-pend-1", "recorded_at": ISO, "side": "buy", "ticker": "AAPL", "amount_krw": 600000.0}]
+    ok, _ = gate("gpt", [pend[0], mk(7, "NVDA", 0.04)], led3, NOW)
+    assert "gpt-pend-7" in [d["decision_id"] for d in ok]                                  # 이미 체결된 건 fills로만 한 번 센다(이중 계산 없음)
