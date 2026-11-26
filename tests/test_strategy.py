@@ -208,3 +208,101 @@ def test_same_ticker_same_day_counts_once_and_currency_mismatch_is_skipped(tmp_p
     json.dump(e, open(os.path.join(ai, "journal", "claude", "h9.json"), "w"))
     obs2, sk = S.observations(ai, data, "claude", date(2026, 12, 20), E.known_ids(data))
     assert [o["id"] for o in obs2] == ["h1"] and sk >= 1          # 원화 종목 vs 달러 기준은 학습에서 제외
+
+
+def fin_sec(ticker, period_end, filed, fetched, rev=1000.0, op=200.0, cfo=300.0, capex=50.0, liab=400.0, eq=200.0, mixed=False, sid="f1"):
+    return {"source_id": sid, "kind": "financial", "ticker": ticker, "fetched_at": fetched, "published_at": period_end,
+            "data": {"revenue": rev, "operating_income": op, "cfo": cfo, "capex": capex, "liabilities": liab, "equity": eq, "period_end": period_end, "mixed_periods": mixed,
+                     "provenance": {"revenue": {"filed": filed, "form": "10-K"}}}}
+
+
+def test_financial_features_are_point_in_time_and_never_guess():
+    known = {"f1": fin_sec("AAA", "2025-12-31", "2026-02-20", "2026-03-01T00:00:00+00:00")}
+    f, src = S.financial_features(known, "AAA", "2026-06-01")
+    assert f == {"op_margin": 0.2, "fcf_margin": 0.25, "liabilities_to_equity": 2.0} and src == ["f1"]
+    assert S.financial_features(known, "AAA", "2026-02-10") == ({}, [])           # 제출일 전에는 못 쓴다
+    assert S.financial_features(known, "AAA", "2026-02-25") == ({}, [])           # 수집일(fetched_at) 전에는 못 쓴다
+    assert S.financial_features({"f1": fin_sec("AAA", "2025-12-31", "2026-02-20", "2026-03-01T00:00:00+00:00", mixed=True)}, "AAA", "2026-06-01") == ({}, [])
+    assert S.financial_features(known, "BBB", "2026-06-01") == ({}, [])
+    f2, _ = S.financial_features({"f1": fin_sec("AAA", "2025-12-31", "2026-02-20", "2026-03-01T00:00:00+00:00", eq=-5.0, capex=None)}, "AAA", "2026-06-01")
+    assert f2 == {"op_margin": 0.2}                                               # 자본 음수, 설비투자 결측이면 그 특징만 뺀다
+    dart = {"d1": {"source_id": "d1", "kind": "financial", "ticker": "005930.KS", "fetched_at": "2026-03-20T00:00:00+00:00",
+                   "data": {"currency": "KRW", "last_year": 2025, "period_end": "2025-12-31", "years": {"2025": {"rev": 100.0, "op": 10.0, "cfo": 30.0, "capex": 20.0, "debt": 5.0, "equity": 50.0}}}}}
+    fd, _ = S.financial_features(dart, "005930.KS", "2026-06-01")
+    assert fd == {"op_margin": 0.1, "fcf_margin": 0.1}                            # DART는 부채 정의가 달라 부채/자본을 만들지 않는다
+
+
+def test_old_state_without_new_features_scores_and_exports_without_error():
+    st = S.new_state("claude")
+    old = S.learn(st, synth(90), "2026-08-01")
+    v = S._get(old, "v1")
+    assert set(v["weights"]) == set(S.PRICE_FEATURES)                              # 재무 특징은 표본 없이는 가중치에 안 들어간다
+    feats = {"momentum_12m": 0.2, "momentum_1m": 0.0, "op_margin": 0.9, "fcf_margin": 0.9, "liabilities_to_equity": 9.0}
+    assert S.score(v, feats, v["norm"]) == S.score(v, {k: x for k, x in feats.items() if k in S.PRICE_FEATURES}, v["norm"])   # 새 특징은 점수에 영향 없음, KeyError 없음
+    ex = S.export_fields(old)
+    byid = {f["id"]: f for f in ex["features"]}
+    assert byid["op_margin"]["weight"] == 0.0 and byid["momentum_12m"]["weight"] > 0 and ex["schema_version"] == 1
+
+
+def synth_fin(n, signal_f, seed=5):
+    out = synth(n, seed=seed)
+    rnd = random.Random(seed + 1)
+    for o in out:
+        o["features"]["op_margin"] = rnd.gauss(0.15, 0.05)
+        o["excess_pp"] += signal_f * (o["features"]["op_margin"] - 0.15) * 100
+        o["net_pp"] = o["excess_pp"] - S.COST_PP
+    return out
+
+
+def test_new_financial_feature_needs_enough_samples_then_can_enter_a_new_version():
+    few = synth_fin(S.MIN_SAMPLES + 5, 0.0)
+    for o in few[:20]:
+        del o["features"]["op_margin"]                                           # 표본이 모자란 특징
+    cnt = sum(1 for o in few[: int(len(few) * S.TRAIN_FRAC)] if "op_margin" in o["features"])
+    w, d, nm = S.fit(few[: int(len(few) * S.TRAIN_FRAC)], S.new_state("claude")["versions"][0])
+    assert cnt < S.MIN_SAMPLES and "op_margin" not in w
+    full = synth_fin(100, 0.4)
+    w2, d2, _ = S.fit(full[:60], S.new_state("claude")["versions"][0])
+    assert "op_margin" in w2 and w2["op_margin"] > 0 and sum(w2.values()) == pytest.approx(1.0, abs=1e-4)
+
+
+def jentry(author, ticker="AAA", **kw):
+    e = entry(f"j-{author}", "joint", "hypothesis", ticker, "2026-11-01", "s-a1", 100.0, "s-v1", 500.0, expects="outperform", horizon_days=30)
+    e["author"] = author
+    e.update(kw)
+    return e
+
+
+def test_joint_observation_requires_both_ais_and_agreement_and_rejects_fake_author(tmp_path, monkeypatch):
+    ai, data = build_world(tmp_path)
+    d = os.path.join(ai, "journal", "joint")
+    os.makedirs(d)
+    known = E.known_ids(data)
+    json.dump(jentry("claude"), open(os.path.join(d, "a.json"), "w"))
+    assert S.observations(ai, data, "joint", date(2026, 12, 20), known)[0] == []              # 한쪽만 쓰면 합의가 아니다
+    json.dump(jentry("gpt"), open(os.path.join(d, "b.json"), "w"))
+    obs, _ = S.observations(ai, data, "joint", date(2026, 12, 20), known)
+    assert [o["id"] for o in obs] == ["joint-AAA-2026-11-01-hypothesis"]
+    assert obs[0]["excess_pp"] == pytest.approx((120 / 100 - 1) * 100 - (510 / 500 - 1) * 100)
+    json.dump(jentry("gpt", expects="underperform"), open(os.path.join(d, "b.json"), "w"))
+    assert S.observations(ai, data, "joint", date(2026, 12, 20), known)[0] == []              # 서로 방향이 다르면 제외
+    json.dump(jentry("joint"), open(os.path.join(d, "c.json"), "w"))
+    assert S.observations(ai, data, "joint", date(2026, 12, 20), known)[0] == []              # author=joint 같은 가짜 신원은 안 센다
+
+
+def test_baseline_must_match_real_evidence_and_dates_must_be_same_period(tmp_path):
+    ai, data = build_world(tmp_path)
+    known = E.known_ids(data)
+    p = os.path.join(ai, "journal", "claude", "h1.json")
+    e = json.load(open(p))
+    e["baseline"]["close"] = 90.0                                                             # 증거의 실제 종가(100)와 다르다
+    json.dump(e, open(p, "w"))
+    os.remove(os.path.join(ai, "journal", "claude", "h1-dup.json"))
+    os.remove(os.path.join(ai, "journal", "claude", "p1.json"))
+    assert S.observations(ai, data, "claude", date(2026, 12, 20), known)[0] == []
+    e["baseline"]["close"] = 100.0
+    json.dump(e, open(p, "w"))
+    assert len(S.observations(ai, data, "claude", date(2026, 12, 20), known)[0]) == 1
+    pack(tmp_path / "data", "2026-12-06", "AAA", [mitem("AAA", "s-a3", "2026-12-06", 125.0)])   # 종목만 12-05 이후 새 종가가 있어도
+    os.remove(os.path.join(data, "evidence", "2026-12-05", "VOO.json"))                       # 기준은 같은 날 종가가 없으면
+    assert S.observations(ai, data, "claude", date(2026, 12, 20), known)[0] == []            # 같은 기간 비교가 아니므로 제외
