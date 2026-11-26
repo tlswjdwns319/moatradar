@@ -115,3 +115,14 @@ test('embedded account communities, scoped navigation and joint chat',async({pag
   await expect(app).toContainText('Fixture Buffett 24');
   await noOverflow(page);
 });
+
+test('learning registry renders dynamically, preserves legacy and isolates accounts',async({page})=>{
+  await page.setViewportSize({width:320,height:844});
+  const account={equity_krw:10000000,cash_krw:10000000,return_pct:0,positions:[]};
+  const state={schema_version:1,status:'collecting',active_version:'v0',samples:0,updates:0,weights:{momentum_12m:0.25}};
+  await page.route('**/data/ai/summary.json',r=>r.fulfill({json:{accounts:{gpt:{...account,strategy_learning:{...state,features:[{id:'momentum_12m',label:'기존 추세',weight:0.25,direction:1},{id:'op_margin',label:'새 영업이익률',weight:0,direction:1},{id:'future_feature',label:'새 평가 요소',weight:null}]}},claude:{...account,strategy_learning:state},joint:{...account,strategy_learning:{...state,modules:[{id:'future',label:'확장 모듈',status:'shadow',samples:10,min_samples:30,features:[{id:'future',label:'공동 전용 요소',weight:0.5,direction:-1}]}]}}}}}));
+  await start(page);await pick(page,'AI 투자');await pick(page,'GPT');await nav(page,'학습');
+  const app=page.locator('#app');await expect(app).toContainText('새 영업이익률');await expect(app).toContainText('현재 전략 미반영');await expect(app).toContainText('새 평가 요소');await expect(app).not.toContainText('공동 전용 요소');await noOverflow(page);
+  await pick(page,'Claude');await expect(app).toContainText('12개월 모멘텀');await expect(app).not.toContainText('새 영업이익률');
+  await pick(page,'공동투자');await expect(app).toContainText('확장 모듈');await expect(app).toContainText('공동 전용 요소');await expect(app).toContainText('높은 값에 음의 가중');await expect(app).not.toContainText('새 영업이익률');await noOverflow(page);
+});
