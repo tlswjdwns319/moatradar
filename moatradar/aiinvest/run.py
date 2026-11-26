@@ -499,3 +499,52 @@ def krscreen_main():
     for e in full[:15]:
         print(e["code"], round(e["m"]["rev_cagr2"] * 100), "%성장", round(e["m"]["opm"] * 100), "%마진", "FCF수익률", None if e.get("fcf_yield") is None else round(e["fcf_yield"] * 100, 1), "12m", None if e.get("ret_12m") is None else round(e["ret_12m"] * 100), e.get("stage2_error", ""))
     return 0
+
+
+def krverify_main():
+    """aikrverify: 한국 스크리닝 후보를 공시 위험, 최신 분기 추세, 규모, 가치로 다시 거른다(읽기 전용, data/ai/screen 아래만 씀)."""
+    from datetime import timedelta
+    from . import dart, krscreen, krverify
+    root = os.environ.get("AIROOT", "data/ai")
+    now = datetime.now(timezone.utc)
+    cands = json.load(open(os.path.join(root, "screen", "kr_candidates.json"), encoding="utf-8"))["candidates"]
+    cc, names = dart.corp_codes(), dart.corp_names()
+    out = []
+    for c in cands:
+        code = c["code"]
+        e = {"code": code, "name": names.get(code), "symbol": c.get("symbol"), "m": c["m"], "fcf_yield": c.get("fcf_yield"), "mcap": c.get("mcap"),
+             "ret_12m": c.get("ret_12m"), "ret_1m": c.get("ret_1m"), "liquid": c.get("liquid"), "data_suspect": c.get("data_suspect")}
+        try:
+            st, rows = dart.filings(cc[code], (now - timedelta(days=180)).strftime("%Y%m%d"), now.strftime("%Y%m%d"))
+            red, watch = krverify.title_flags(rows)
+            e["filings_checked"] = len(rows)
+        except Exception as ex:
+            red, watch, e["filings_error"] = {}, {}, type(ex).__name__
+            red = {"공시 확인 실패": 1}
+        q = {"rev_yoy": None, "op_yoy": None}
+        for rc in ("11014", "11012"):
+            try:
+                for div in ("CFS", "OFS"):
+                    stt, _m, rws = dart.financials(cc[code], now.year, div, rc)
+                    if rws:
+                        q = krverify.quarter_trend(rws)
+                        q["report"] = rc
+                        break
+                if q.get("rev_yoy") is not None:
+                    break
+            except Exception as ex:
+                q["error"] = type(ex).__name__
+        e.update({"red": red, "watch": watch, "quarter": q})
+        e["verdict"] = krverify.judge(c, red, watch, q)
+        out.append(e)
+    passed = [e for e in out if e["verdict"]["pass"]]
+    krscreen.save(os.path.join(root, "screen", "kr_verify.json"), {"built_at": now.isoformat(), "checked": len(out), "passed": len(passed), "items": out,
+                  "note": "걸러내기 결과이며 매수 신호가 아니다. 키워드는 공시 제목 기준이고 일회성 이익과 업황은 사람이나 상대 AI가 확인해야 한다."})
+    print(f"검증 {len(out)}개, 통과 {len(passed)}개")
+    for e in out:
+        v = e["verdict"]
+        q = e["quarter"]
+        print("KRV", "PASS" if v["pass"] else "fail", e["code"], e["name"], "FCF수익률", None if e["fcf_yield"] is None else round(e["fcf_yield"] * 100, 1), "시총(억)", None if not e["mcap"] else round(e["mcap"] / 1e8),
+              "누적매출yoy", None if q.get("rev_yoy") is None else round(q["rev_yoy"] * 100), "누적영업이익yoy", None if q.get("op_yoy") is None else round(q["op_yoy"] * 100), "12m", None if e["ret_12m"] is None else round(e["ret_12m"] * 100),
+              "|", "; ".join(v["why_not"] + v["notes"])[:200])
+    return 0

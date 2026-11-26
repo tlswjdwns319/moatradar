@@ -1,0 +1,44 @@
+name: moatradar-ai-krverify
+
+# 한국 스크리닝 후보를 공시 위험, 최신 분기 추세, 규모, 가치로 다시 거른다. 수동 실행 전용(schedule 없음). 읽기 전용 수집이라 거래와 장부에는 영향이 없다.
+# 정기 실행으로 바꾸려면 사용자 승인이 필요하다. 이어서 돌 수 있어서 시간 예산이 끝나면 지금까지 결과를 저장하고 종료한다.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: moatradar-ai-krverify
+  cancel-in-progress: false
+
+jobs:
+  krverify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install -r requirements-dev.txt
+      - name: Offline tests
+        run: python -m pytest -q
+      - name: KR verify (후보 검증, 읽기 전용, data/ai/screen 아래만 씀)
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python -m moatradar aikrverify
+      - name: Commit screen
+        run: |
+          git config user.name "moatradar-bot"
+          git config user.email "moatradar-bot@users.noreply.github.com"
+          git add data/ai/screen
+          if git diff --cached --quiet; then echo "변경 없음"; else git commit -m "data: ai kr verify"; bash .github/scripts/push-data.sh; fi
+      - name: Notify failure
+        if: failure()
+        env:
+          MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
+          MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python -m moatradar notify-failure --detail "AI 한국 후보 검증 단계에서 중단됨."
