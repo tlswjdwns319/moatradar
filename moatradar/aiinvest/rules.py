@@ -7,6 +7,7 @@ from . import analysis as A
 from . import decision as D
 from . import evidence as E
 from . import learning as L
+from . import preflight as PF
 
 RULE_TYPES = ("price_below", "loss_from_cost_pct", "horizon_expired", "price_above", "gain_from_cost_pct")     # price_above와 gain_from_cost_pct는 익절(목표가, 평단 대비 이익률)
 LIFETIME = timedelta(days=3)
@@ -55,6 +56,10 @@ def entry_decisions(a, now, known, lessons=None, existing_ids=(), tactical_cap=N
     if a.get("hash") != A.lock_hash(a):
         errs.append("해시 잠금 불일치(잠금 후 수정 의심)")
     errs += L.consult_errors(a, lessons or [])
+    for sat in a.get("satellite", []):                                  # 교차검증이 필수가 아니므로 기계가 장중 시세를 확정 종가로 쓴 근거를 막는다
+        for e in sat.get("evidence", []):
+            if PF.intraday_market(known.get(e.get("source_id"))):
+                errs.append(f"{sat.get('ticker')}: {e.get('source_id')}는 장중에 수집한 시세라 확정 종가 근거로 못 씀(마감 후 수집분으로 교체)")
     tw = (a.get("sleeves") or {}).get("tactical_weight")
     if tactical_cap is not None and isinstance(tw, (int, float)) and tw > tactical_cap + 1e-9:
         errs.append(f"전술 칸 {tw}가 적중률 연동 천장 {tactical_cap}를 넘음(가설 채점이 쌓여야 천장이 올라간다)")
@@ -251,6 +256,9 @@ def sweep_decisions(a, ledger, value_krw, now, existing_ids=(), exclude=(), comm
         if t["ticker"] != core["ticker"] and not (held and held["shares"] > 0):
             continue                                   # 위성은 이미 보유 중일 때만 추가 매수(새 진입은 분석 승인 절차로만)
         w = int(excess * t["share"] / equity * 10000) / 10000
+        if t["ticker"] in A.BENCH:                      # 비교 기준 ETF(VOO, VT) 합계가 자산의 20퍼센트 미만을 유지하게 상한을 건다
+            held_bench = sum(value_krw.get(b, 0) for b in A.BENCH if (pos.get(b) or {}).get("shares", 0) > 0) / equity
+            w = min(w, int(max(0.0, A.BENCH_CAP - 0.005 - held_bench) * 10000) / 10000)
         if w * equity < SWEEP_MIN_KRW:
             continue
         d = _base_decision(a, t["ticker"], "buy", "sweep-" + now.strftime("%Y%m%d"), now, f"{a['analysis_id']} 여분 현금 재투자(정책 {pol['mode']})", [])

@@ -35,8 +35,10 @@ def test_content_changed_after_lock_cannot_be_cross_checked():
     assert A.add_cross_check(a, "gpt", "approve", h, "x", NOW)[1]
 
 
-def test_later_reject_blocks_and_later_approve_restores():
+def test_later_reject_blocks_and_later_approve_restores_for_joint_accounts():
     a = v5()
+    a["account_id"] = "joint"
+    a["hash"] = A.lock_hash(a)
     h = a["hash"]
     b, _ = A.add_cross_check(a, "gpt", "approve", h, "확인함", NOW)
     c, err = A.add_cross_check(b, "gpt", "reject", h, "글로벌텍스프리 근거가 약함", NOW)

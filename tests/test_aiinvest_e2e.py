@@ -57,7 +57,7 @@ def test_approved_analysis_flows_to_ledger_within_limits_and_is_idempotent(tmp_p
     assert [x["analysis_id"] for x in out["analyses"]] == ["claude-2026-11-26-first"] and out["rejected_files"] == []
 
 
-def test_tampered_or_uncross_checked_analysis_produces_no_decision(tmp_path, monkeypatch):
+def test_tampered_analysis_produces_no_decision_but_missing_cross_check_does_not_block_independent(tmp_path, monkeypatch):
     data, ai = setup(tmp_path, monkeypatch, autonomous=True)
     p = ai / "analysis" / "claude" / "a.json"
     a = json.load(open(p))
@@ -66,10 +66,10 @@ def test_tampered_or_uncross_checked_analysis_produces_no_decision(tmp_path, mon
     RUN.decide_main()
     assert not (data / "decisions").exists()
     a2, _ = approved()
-    a2["cross_checks"] = []
+    a2["cross_checks"] = []                                  # 독립 계좌는 교차검증이 없어도 정상 분석이면 결정이 나온다(사용자 지시 2026-11-26)
     json.dump(a2, open(p, "w"))
     RUN.decide_main()
-    assert not (data / "decisions").exists()
+    assert (data / "decisions").exists()
 
 
 def test_price_and_loss_rules_trigger_sell_decisions_and_missing_quotes_hold(tmp_path, monkeypatch):
@@ -114,7 +114,7 @@ def exits(data):
     return [f for f in os.listdir(d) if "exit" in f]
 
 
-def test_tampered_or_uncrosschecked_analysis_cannot_generate_exits_either(tmp_path, monkeypatch):
+def test_tampered_analysis_cannot_generate_exits_and_independent_needs_no_cross_check(tmp_path, monkeypatch):
     data, ai = hold_adbe(tmp_path, monkeypatch)
     p = ai / "analysis" / "claude" / "a.json"
     good = json.load(open(p))
@@ -124,10 +124,10 @@ def test_tampered_or_uncrosschecked_analysis_cannot_generate_exits_either(tmp_pa
     RUN.decide_main(fetch=crash)
     assert exits(data) == []
     nocheck = json.loads(json.dumps(good))
-    nocheck["cross_checks"] = []
+    nocheck["cross_checks"] = []                                                        # 독립 계좌는 상대 AI 교차검증이 없어도 청산이 나간다(사용자 지시 2026-11-26)
     json.dump(nocheck, open(p, "w"))
     RUN.decide_main(fetch=crash)
-    assert exits(data) == []
+    assert len(exits(data)) == 1
     json.dump(good, open(p, "w"))
     RUN.decide_main(fetch=crash)
     assert len(exits(data)) == 1                                                        # 정상 분석이면 같은 입력에서 청산이 나간다(위 두 경우가 우연히 비어 있던 게 아님)

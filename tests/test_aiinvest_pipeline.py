@@ -452,14 +452,20 @@ def test_news_time_is_utc_regardless_of_runner_timezone(monkeypatch):
         time.tzset()
 
 
-def test_approved_analysis_needs_the_other_ais_cross_check_of_this_exact_hash():
+def test_independent_analysis_needs_no_cross_check_but_joint_needs_the_other_ais_of_this_exact_hash():
     a, known = approved()
     assert A.validate_analysis(a) == [] and R.entry_decisions(a, NOW, known)[1] == []
-    for bad in ([], [{"author": "claude", "verdict": "approve", "analyzed_hash": a["hash"], "at": ISO}],           # 자기 자신의 검증
-                [{"author": "gpt", "verdict": "reject", "analyzed_hash": a["hash"], "at": ISO}],
+    for cc in ([], [{"author": "gpt", "verdict": "reject", "analyzed_hash": a["hash"], "at": ISO}]):      # 독립 계좌는 상대 AI의 승인이 없어도, 반대해도 막히지 않는다
+        b = dict(a, cross_checks=cc)
+        assert A.validate_analysis(b) == [] and R.entry_decisions(b, NOW, known)[1] == []
+    j = dict(a, account_id="joint")
+    j["hash"] = A.lock_hash(j)
+    for bad in ([], [{"author": "claude", "verdict": "approve", "analyzed_hash": j["hash"], "at": ISO}],           # 자기 자신의 검증
+                [{"author": "gpt", "verdict": "reject", "analyzed_hash": j["hash"], "at": ISO}],
                 [{"author": "gpt", "verdict": "approve", "analyzed_hash": "0" * 64, "at": ISO}]):                    # 다른 버전의 해시
-        b = dict(a, cross_checks=bad)
-        assert any("교차검증" in e for e in A.validate_analysis(b)) and R.entry_decisions(b, NOW, known)[0] == []
+        b = dict(j, cross_checks=bad)
+        assert any("교차검증" in e for e in A.validate_analysis(b))
+    assert A.validate_analysis(dict(j, cross_checks=[{"author": "gpt", "verdict": "approve", "analyzed_hash": j["hash"], "at": ISO}])) == []
     c = copy.deepcopy(a)
     c["satellite"][0]["thesis"] = "교차검증 뒤에 몰래 바꿈"
     assert R.entry_decisions(c, NOW, known)[0] == []                                                                  # 내용이 바뀌면 해시 불일치

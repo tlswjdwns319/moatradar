@@ -10,6 +10,8 @@ SLEEVES = ("long", "tactical")
 TACTICAL_MAX_DAYS = 90         # 전술 칸 보유 기간 상한(일). 엔진이 하루 한 번 돌아서 단타는 며칠에서 몇 주짜리 스윙이다.
 TACTICAL_LOSS_CEILING = 40     # 전술 칸이 선언할 수 있는 종목당 최대 손실(퍼센트)의 천장. 목숨 걸고 하되 한 번에 죽지는 않게.
 STATUSES = ("draft_unverified", "cross_checked", "approved_for_decision")
+BENCH = ("VOO", "VT")           # 비교 기준 ETF. 사용자 지시(2026-11-26): 이들의 합계 보유 비중은 포트폴리오의 20퍼센트 미만으로 유지한다.
+BENCH_CAP = 0.20
 
 
 def lock_hash(a):
@@ -127,14 +129,17 @@ def validate_analysis(a, policy=None):
             err.append("검증되지 않은 근거가 있으면 approved_for_decision 불가")
         if a.get("hash") != lock_hash(a):
             err.append("해시 잠금 불일치")
-        # 같은 해시에 대한 상대 AI의 가장 마지막 판정이 approve여야 한다(나중에 reject가 오면 막힌다)
-        last = {}
-        for c in a.get("cross_checks") or []:
-            if isinstance(c, dict) and c.get("author") in ("gpt", "claude") and c["author"] != a["author"] and c.get("analyzed_hash") == a.get("hash") and c.get("at"):
-                last[c["author"]] = c.get("verdict")
-        ok = [w for w, v in last.items() if v == "approve"]
-        if not ok:
-            err.append("approved_for_decision에는 상대 AI의 교차검증(cross_checks: author, verdict approve, analyzed_hash=이 분석의 해시, at)이 필요")
+        # 독립 계좌(claude, gpt)는 상대 AI의 승인 없이 자기 판단으로 매매한다(사용자 지시 2026-11-26). 상대의 교차검증은 기록되고 UI에 보이지만 필수가 아니고 reject도 막지 못한다.
+        # 대신 형식과 증거는 기계가 막는다(해시, 검증된 근거, 증거팩 source_id, kill_rules, 장중 시세 금지는 rules.entry_decisions). 공동 계좌만 상대 AI의 승인이 필수다.
+        if a["account_id"] == "joint":
+            last = {}      # 같은 해시에 대한 상대 AI의 가장 마지막 판정이 approve여야 한다(나중에 reject가 오면 막힌다)
+            for c in a.get("cross_checks") or []:
+                if isinstance(c, dict) and c.get("author") in ("gpt", "claude") and c["author"] != a["author"] and c.get("analyzed_hash") == a.get("hash") and c.get("at"):
+                    last[c["author"]] = c.get("verdict")
+            if not [w for w, v in last.items() if v == "approve"]:
+                err.append("공동 계좌의 approved_for_decision에는 상대 AI의 교차검증(cross_checks: author, verdict approve, analyzed_hash=이 분석의 해시, at)이 필요")
+    if a["status"] != "draft_unverified" and isinstance(core, dict) and core.get("ticker") in BENCH and isinstance(core.get("weight"), (int, float)) and core["weight"] >= BENCH_CAP:
+        err.append(f"비교 기준 ETF({core['ticker']}) 코어 비중은 {BENCH_CAP:.0%} 미만이어야 함(VOO는 이겨야 할 기준선)")
     if a.get("hash") and a["hash"] != lock_hash(a):
         err.append("해시가 내용과 안 맞음(잠금 후 수정됨)")
     return err
