@@ -70,3 +70,16 @@ def test_joint_comment_workflow_runs_tests_before_push_and_gates_the_merge():
     assert "jointcomment --phase gate" in t and t.index("--phase gate") < t.index("/merge")   # 정책 확인 뒤에만 병합
     assert "ai-community-live.yml/dispatches" in t and "actions: write" in t                  # 병합 뒤 export를 직접 실행
     assert t.count("secrets.JOINT_KEY_GPT") == 1 and t.count("secrets.JOINT_KEY_CLAUDE") == 1 and "&&" not in t.split("JOINT_KEY:")[1].split("\n")[0]
+
+
+def test_test_proposals_never_make_decisions_even_with_consensus(tmp_path):
+    ai, path, gpriv, cpriv = setup(tmp_path)
+    t = json.load(open(path))
+    t["proposal_id"] = "test-1"
+    json.dump(t, open(ai / "joint" / "test-1.json", "w"))
+    p2 = str(ai / "joint" / "test-1.json")
+    J.add_signed_vote(p2, "gpt", "support", "지지", NOW, gpriv, str(ai))
+    t, err = J.add_signed_vote(p2, "claude", "support", "지지", NOW.replace(minute=1), cpriv, str(ai))
+    assert err == [] and t["status"] == "consensus"
+    d, err = J.make_joint_decision(json.load(open(p2)), NOW.replace(minute=2), str(ai))
+    assert d is None and "테스트 제안" in err[0]

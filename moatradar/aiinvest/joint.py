@@ -272,6 +272,8 @@ def consensus(t, now, authored=None):
 
 def make_joint_decision(t, now, root):
     """합의가 났고 독립 인증(서명)이 검증됐을 때만 승인된 공동 결정을 돌려준다. root는 ai/ 폴더. 반환 (decision|None, errors)."""
+    if str(t.get("proposal_id", "")).startswith("test-"):
+        return None, ["테스트 제안(test- 접두사)은 합의가 나도 결정과 장부를 만들지 않는다(소통 경로 검증 전용)"]
     a = auth_status(root)
     if not a["verified"]:
         return None, ["공동 계좌 작성자 독립 인증이 검증되지 않아 결정을 만들지 않는다: " + a["reason"]]
