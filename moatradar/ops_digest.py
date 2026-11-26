@@ -111,5 +111,21 @@ def update_panel(root, now=None):
     return mid
 
 
+def send_status(root, note="", now=None):
+    """현재 관제 상태를 새 텔레그램 메시지로 한 번 보낸다(고정 메시지 수정과 별개). note는 사람이 덧붙이는 한 줄 설명."""
+    from . import notify
+    text = build_digest(root, now)
+    note = (note or "").strip()
+    if note:
+        text = text + "\n\n" + note[:1200]
+    notify.send(text)
+    return text
+
+
 if __name__ == "__main__":
-    update_panel("data")
+    import os
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "send":
+        send_status("data", os.environ.get("STATUS_NOTE", ""))
+    else:
+        update_panel("data")

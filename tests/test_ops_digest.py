@@ -56,3 +56,12 @@ def test_panel_missing_id_never_sends(tmp_path, monkeypatch):
     monkeypatch.setattr(ops_digest.notify, "_api", lambda *args: pytest.fail("unexpected send"))
     with pytest.raises(RuntimeError, match="ID"):
         ops_digest.update_panel(tmp_path)
+
+
+def test_send_status_sends_a_new_message_with_note(tmp_path, monkeypatch):
+    from moatradar import notify, ops_digest
+    sent = []
+    monkeypatch.setattr(notify, "send", lambda text, silent=False: sent.append(text))
+    text = ops_digest.send_status(tmp_path, "공동투자는 월요일부터")
+    assert sent == [text] and "공동투자는 월요일부터" in text and "SONAR" in text
+    assert ops_digest.send_status(tmp_path, "") and sent[-1].endswith(ops_digest.SITE)
