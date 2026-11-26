@@ -4,54 +4,25 @@ on:
   workflow_dispatch: {}
 
 permissions:
-  contents: write
-
-concurrency:
-  group: moatradar-collect
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  hedgetest:
+  idx:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install test deps
-        run: pip install -r requirements-dev.txt
-      - name: Offline tests
-        run: python -m pytest -q
-      - name: Hedge asset test
+      - name: Index probe (read-only)
         run: |
-          python -m moatradar hedgetest | tee hedge.log
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          cat hedge.log >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-      - name: Recent bars (price sanity check)
-        run: python -m moatradar bars
-      - name: Cash asset test (EXPERIMENTAL)
-        run: |
-          python -m moatradar cashtest | tee cash.log
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          cat cash.log >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-      - name: Buy timing test (EXPERIMENTAL)
-        run: |
-          python -m moatradar buytest | tee buy.log
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          cat buy.log >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-      - name: Commit result
-        run: |
-          git config user.name "moatradar-bot"
-          git config user.email "moatradar-bot@users.noreply.github.com"
-          git add data
-          if git diff --cached --quiet; then
-            echo "변경 없음"
-          else
-            git commit -m "data: hedge test"
-            bash .github/scripts/push-data.sh
-          fi
-
+          python - <<'PY'
+          from moatradar.aiinvest import market
+          for s in ["^KS11","^KQ11","^GSPC","^IXIC","KRW=X","069500.KS"]:
+              try:
+                  d=market.fetch_summary(s)
+                  print("IDX",s,d["last_date"],"close",round(d["last_close"],2),"12m",round(d["ret_12m"]*100,1),"1m",round(d["ret_1m"]*100,1),"fromHigh",round((d["last_close"]/d["high52"]-1)*100,1),"fromLow",round((d["last_close"]/d["low52"]-1)*100,1))
+              except Exception as e:
+                  print("IDX",s,"fail",type(e).__name__,str(e)[:80])
+          PY
