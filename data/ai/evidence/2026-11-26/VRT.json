@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T03:44:49.754135+00:00",
+ "built_at": "2026-11-26T04:42:19.498768+00:00",
  "items": [
   {
    "data": {},
@@ -609,6 +609,31 @@
    "kind": "market",
    "published_at": "2026-11-25",
    "source_id": "src-ce3ff293691e47cf",
+   "ticker": "VRT",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1599624632.8826141,
+    "avg_vol20": 8149140.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 376.2300109863281,
+    "last_close": 173.3699951171875,
+    "last_date": "2026-11-25",
+    "low52": 149.8300018310547,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.00784787124286046,
+    "ret_1m": -0.16872843715641017,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-72a72a05c7eb64fd",
    "ticker": "VRT",
    "title": "시세 요약 2026-11-25",
    "url": null,

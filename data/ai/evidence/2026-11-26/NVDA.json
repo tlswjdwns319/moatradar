@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T03:44:49.754135+00:00",
+ "built_at": "2026-11-26T04:42:19.498768+00:00",
  "items": [
   {
    "data": {},
@@ -913,6 +913,86 @@
    "ticker": "NVDA",
    "title": "Pete Hegseth, Trump Officials Reportedly Floated Wartime Law to Force Jensen Huang’s Return as Nvidia CEO, But Pentagon Says It ‘Never Happened’",
    "url": "https://finance.yahoo.com/technology/articles/pete-hegseth-trump-officials-reportedly-013224994.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T04:25:39+00:00",
+   "source_id": "src-9ae4b97d4d6584c9",
+   "ticker": "NVDA",
+   "title": "Global markets rebound as tech shares recover and tariff fears ease",
+   "url": "https://www.euronews.com/2026/11/26/anxiety-over-the-ai-boom-and-inflation-drags-wall-street-lower?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T04:19:00+00:00",
+   "source_id": "src-edb4a19d85ca8f7c",
+   "ticker": "NVDA",
+   "title": "Kioxia and NVIDIA Collaborate to Expand Effective High-Bandwidth Memory Capacity with SSDs",
+   "url": "https://finance.yahoo.com/technology/ai/articles/kioxia-nvidia-collaborate-expand-effective-041900475.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T04:14:03+00:00",
+   "source_id": "src-710bd45da3144fd2",
+   "ticker": "NVDA",
+   "title": "‘I Don’t Think He Needs a Pardon at All’: JD Vance Defends Nvidia CEO Jensen Huang as Crypto Bettors Put Him Atop Trump’s List",
+   "url": "https://www.benzinga.com/markets/prediction-markets/26/11/63659548/jd-vance-jensen-huang-trump-pardon-nvidia?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T04:06:32+00:00",
+   "source_id": "src-40d6c9f788fb6db4",
+   "ticker": "NVDA",
+   "title": "Dow Jones Futures Rise After Nasdaq Slashes Losses In Wild Market Ride",
+   "url": "https://finance.yahoo.com/m/158e82fc-b889-34b6-8704-99a49e9a83ae/dow-jones-futures-rise-after.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T03:06:25+00:00",
+   "source_id": "src-6e06fc1d333714dc",
+   "ticker": "NVDA",
+   "title": "‘Trump Put’ Protects Nvidia Growth Through 2028, Says Gary Black as NVDA Stock Trades at Cheapest Valuation in 10 Years",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/trump-put-protects-nvidia-growth-030625717.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 57470528660.127335,
+    "avg_vol20": 350820315.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 239.24000549316406,
+    "last_close": 149.3000030517578,
+    "last_date": "2026-11-25",
+    "low52": 125.52999877929688,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.17175187173271567,
+    "ret_1m": -0.3149490622223081,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-bb090fd8836485cc",
+   "ticker": "NVDA",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
    "verified": false
   }
  ],

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T03:44:49.754135+00:00",
+ "built_at": "2026-11-26T04:42:19.498768+00:00",
  "items": [
   {
    "data": {},
@@ -696,6 +696,31 @@
    "ticker": "ANET",
    "title": "연간 재무 2025-12-31 (SEC 10-K)",
    "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1724826435.9761047,
+    "avg_vol20": 9652365.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 216.74000549316406,
+    "last_close": 163.99000549316406,
+    "last_date": "2026-11-25",
+    "low52": 116.12999725341797,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.2846847123610714,
+    "ret_1m": -0.12304809896703706,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-2bef3a3d47b1551b",
+   "ticker": "ANET",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
    "verified": false
   }
  ],

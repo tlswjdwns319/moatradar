@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T03:44:49.754135+00:00",
+ "built_at": "2026-11-26T04:42:19.498768+00:00",
  "items": [
   {
    "data": {},
@@ -770,6 +770,31 @@
    "ticker": "LDOS",
    "title": "연간 재무 2026-01-02 (SEC 10-K)",
    "url": "https://www.sec.gov/Archives/edgar/data/1336920/000133692026000030/",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 152063894.77882385,
+    "avg_vol20": 1146070.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 198.33999633789062,
+    "last_close": 130.6199951171875,
+    "last_date": "2026-11-25",
+    "low52": 100.0,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.31382646197530784,
+    "ret_1m": -0.06459470289234037,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-311d5b66d5d6950d",
+   "ticker": "LDOS",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
    "verified": false
   }
  ],

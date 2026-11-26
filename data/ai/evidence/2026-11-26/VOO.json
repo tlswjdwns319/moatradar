@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T03:44:49.754135+00:00",
+ "built_at": "2026-11-26T04:42:19.498768+00:00",
  "items": [
   {
    "data": {},
@@ -233,6 +233,31 @@
    "kind": "market",
    "published_at": "2026-11-25",
    "source_id": "src-df1ccc1b9d316df5",
+   "ticker": "VOO",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 7240850159.307556,
+    "avg_vol20": 10782715.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 716.2000122070312,
+    "last_close": 658.8699951171875,
+    "last_date": "2026-11-25",
+    "low52": 580.9299926757812,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.05427631370126185,
+    "ret_1m": -0.06876133970922038,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-732c709ac1d690df",
    "ticker": "VOO",
    "title": "시세 요약 2026-11-25",
    "url": null,

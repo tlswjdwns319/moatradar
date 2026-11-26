@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T03:44:49.754135+00:00",
+ "built_at": "2026-11-26T04:42:19.498768+00:00",
  "items": [
   {
    "data": {},
@@ -785,6 +785,42 @@
    "ticker": "AVGO",
    "title": "Why Retail Investors Are Watching AMD and AI Infrastructure Stocks After SpaceX Satellite News",
    "url": "https://finance.yahoo.com/technology/ai/articles/why-retail-investors-watching-amd-021215050.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T22:07:37+00:00",
+   "source_id": "src-2817cf0c885134f3",
+   "ticker": "AVGO",
+   "title": "Cathie Wood Dumped 99% of ARKK’s Broadcom Stake Near Its 52-Week Low. December 9 Is When AVGO Stock Could Prove Her Wrong.",
+   "url": "https://www.barchart.com/story/news/9010831/cathie-wood-dumped-99-of-arkks-broadcom-stake-near-its-52-week-low-december-9-is-when-avgo-stock-could-prove-her-wrong?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 10496355442.97287,
+    "avg_vol20": 32382890.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 481.57000732421875,
+    "last_close": 300.8599853515625,
+    "last_date": "2026-11-25",
+    "low52": 291.5299987792969,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.243252811306234,
+    "ret_1m": -0.12114042838005612,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-0f4befe7c940e2c5",
+   "ticker": "AVGO",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
    "verified": false
   }
  ],

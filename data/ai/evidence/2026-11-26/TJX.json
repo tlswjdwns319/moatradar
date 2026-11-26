@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T03:44:49.754135+00:00",
+ "built_at": "2026-11-26T04:42:19.498768+00:00",
  "items": [
   {
    "data": {},
@@ -712,6 +712,31 @@
    "ticker": "TJX",
    "title": "연간 재무 2026-01-31 (SEC 10-K)",
    "url": "https://www.sec.gov/Archives/edgar/data/109198/000010919826000008/",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1143168113.6248016,
+    "avg_vol20": 8267410.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 168.41000366210938,
+    "last_close": 146.08999633789062,
+    "last_date": "2026-11-25",
+    "low52": 122.83999633789062,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.045974063347738126,
+    "ret_1m": 0.04201140882922316,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-bac8c0ccc2b2dea3",
+   "ticker": "TJX",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
    "verified": false
   }
  ],

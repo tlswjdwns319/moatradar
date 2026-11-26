@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T03:44:49.754135+00:00",
+ "built_at": "2026-11-26T04:42:19.498768+00:00",
  "items": [
   {
    "data": {
@@ -632,6 +632,42 @@
    "source_id": "src-a75e071733faec1f",
    "ticker": "000660.KS",
    "title": "시세 요약 2026-11-26",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T04:25:39+00:00",
+   "source_id": "src-f83264cdbaa76608",
+   "ticker": "000660.KS",
+   "title": "Global markets rebound as tech shares recover and tariff fears ease",
+   "url": "https://www.euronews.com/2026/11/26/anxiety-over-the-ai-boom-and-inflation-drags-wall-street-lower?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 4759313388700.0,
+    "avg_vol20": 3886256.9,
+    "bars": 244,
+    "currency": "KRW",
+    "high52": 2919000.0,
+    "last_close": 1030000.0,
+    "last_date": "2026-11-25",
+    "low52": 524000.0,
+    "partial_bar_dropped": true,
+    "ret_12m": 0.9656488549618321,
+    "ret_1m": -0.23191648023862788,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-55f9445c16294201",
+   "ticker": "000660.KS",
+   "title": "시세 요약 2026-11-25",
    "url": null,
    "verified": false
   }

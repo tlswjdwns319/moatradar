@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T03:44:49.754135+00:00",
+ "built_at": "2026-11-26T04:42:19.498768+00:00",
  "items": [
   {
    "data": {
@@ -210,6 +210,57 @@
    "ticker": "095610.KQ",
    "title": "보통주 주식수 2025-12-31 (DART)",
    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000585",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "주요사항보고서(자기주식취득신탁계약체결결정)"
+   },
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-26",
+   "source_id": "src-14a931b0c831805e",
+   "ticker": "095610.KQ",
+   "title": "주요사항보고서(자기주식취득신탁계약체결결정) 2026-11-26",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261126000283",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "주식소각결정"
+   },
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-26",
+   "source_id": "src-6f59cf61b7a3fb4d",
+   "ticker": "095610.KQ",
+   "title": "주식소각결정 2026-11-26",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261126900254",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 25887412990.0,
+    "avg_vol20": 296936.05,
+    "bars": 244,
+    "currency": "KRW",
+    "high52": 217500.0,
+    "last_close": 76800.0,
+    "last_date": "2026-11-25",
+    "low52": 36500.0,
+    "partial_bar_dropped": true,
+    "ret_12m": 0.9692307692307693,
+    "ret_1m": -0.30873087308730873,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-0209bf79f65530a4",
+   "ticker": "095610.KQ",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
    "verified": false
   }
  ],
