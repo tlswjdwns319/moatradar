@@ -308,7 +308,7 @@ def decide_main(fetch=None):
     자율 모드가 아닌 계좌는 파일을 쓰지 않고 만들어질 결정만 출력한다(초안 전용). 보유 종목의 가격과 손실 청산 규칙은 최신 종가로 판단하고, 시세를 못 받으면 보류로 보고한다.
     접수되지 않은 채 만료된 청산 결정은 새 만료 시각으로 다시 만든다(접수된 결정은 그대로 둔다). 공동 계좌는 합의와 서명이 검증된 제안만 결정이 된다."""
     from datetime import datetime, timezone
-    from . import autonomy, evidence as E, joint, learning, rules, store, decision as D
+    from . import autonomy, evidence as E, joint, learning, journal, rules, store, decision as D
     from . import execute
     fetch = fetch or execute.yahoo_daily
     now = datetime.now(timezone.utc)
@@ -345,6 +345,7 @@ def decide_main(fetch=None):
                 continue                                    # 시장이 닫혀 있다가 만료된 청산은 같은 id로 새 만료 시각을 달아 다시 낸다
             existing.add(did)
         lessons = learning.load_lessons(authored, acct)
+        tcap = journal.tactical_cap(journal.build_report(authored, root, now.date(), known)["calibration"].get(acct))      # 판돈은 맞힌 만큼만(전술 칸 천장)
         adir = os.path.join(authored, "analysis", acct)
         approved = []
         for fn in sorted(os.listdir(adir)) if os.path.isdir(adir) else []:
@@ -379,7 +380,7 @@ def decide_main(fetch=None):
                     exiting.add(old.get("ticker"))
         for idx, (_, fn, a) in enumerate(approved):
             active = idx == len(approved) - 1                # 계좌마다 활성 분석은 가장 최근 승인본 하나. 옛 승인본은 이미 보유한 포지션의 청산 규칙에만 쓴다(진입과 재투자는 중복 배정되므로 안 만든다)
-            plan, errs = rules.entry_decisions(a, now, known, lessons, existing)
+            plan, errs = rules.entry_decisions(a, now, known, lessons, existing, tcap)
             if errs:
                 print(acct, fn, "거부(청산도 만들지 않음):", errs[:3])
                 continue

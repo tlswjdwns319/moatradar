@@ -133,6 +133,20 @@ def calibration(scored):
     return by
 
 
+CAP_MIN_SAMPLE = 10             # 채점된 가설이 이 개수 미만이면 표본이 작아 보수적 천장
+CAP_NEW = 0.05                  # 검증 전(표본 부족) 전술 칸 비중 천장. 아직 이 AI의 판단이 맞는지 모른다.
+
+
+def tactical_cap(cal_account):
+    """전술 칸 비중 천장. 판돈은 맞힌 만큼만 커진다(코드가 계산, AI가 못 바꿈). cal_account는 calibration()[account] 또는 None.
+    표본 부족: 5퍼센트, 적중률 60퍼센트 이상: 25퍼센트, 50퍼센트 이상: 15퍼센트, 40퍼센트 이상: 8퍼센트, 미만: 3퍼센트."""
+    h = (cal_account or {}).get("hypotheses") or {}
+    if h.get("n", 0) < CAP_MIN_SAMPLE or h.get("hit_rate") is None:
+        return CAP_NEW
+    r = h["hit_rate"]
+    return 0.25 if r >= 0.6 else 0.15 if r >= 0.5 else 0.08 if r >= 0.4 else 0.03
+
+
 def build_report(ai_root, data_root, today, known=None):
     """ai_root(ai/)의 일지 항목을 data_root(data/ai/)의 증거 팩 시세로 채점한다."""
     items, rows, bad = load_entries(ai_root), [], []

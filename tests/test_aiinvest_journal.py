@@ -66,3 +66,22 @@ def test_report_from_files_uses_only_final_bars_and_reports_bad_files(tmp_path):
     assert [x["entry_id"] for x in r["entries"]] == ["h1"] and r["entries"][0]["status"] == "scored" and r["entries"][0]["verdict"] == "right"
     assert r["entries"][0]["as_of"] == "2026-11-12" and r["rejected_files"][0]["file"].endswith("bad.json")
     assert r["calibration"]["claude"]["hypotheses"] == {"right": 1, "wrong": 0, "n": 1, "hit_rate": 1.0}
+
+
+def test_tactical_cap_grows_only_with_proven_hit_rate():
+    cal = lambda r, w: {"hypotheses": {"right": r, "wrong": w, "n": r + w, "hit_rate": round(r / (r + w), 3) if r + w else None}}
+    assert J.tactical_cap(None) == J.CAP_NEW == 0.05                                  # 검증 전은 작게
+    assert J.tactical_cap(cal(5, 2)) == 0.05                                          # 표본 7개는 부족
+    assert J.tactical_cap(cal(7, 3)) == 0.25
+    assert J.tactical_cap(cal(5, 5)) == 0.15
+    assert J.tactical_cap(cal(4, 6)) == 0.08
+    assert J.tactical_cap(cal(2, 8)) == 0.03                                          # 틀리면 판돈이 줄어든다
+
+
+def test_entry_decisions_blocks_tactical_weight_above_cap():
+    from moatradar.aiinvest import rules as R
+    a = {"sleeves": {"tactical_weight": 0.15}, "status": "draft_unverified"}
+    errs = R.entry_decisions(a, __import__("datetime").datetime(2026, 11, 27, tzinfo=__import__("datetime").timezone.utc), {}, tactical_cap=0.05)[1]
+    assert any("적중률 연동 천장" in e for e in errs)
+    errs = R.entry_decisions(a, __import__("datetime").datetime(2026, 11, 27, tzinfo=__import__("datetime").timezone.utc), {}, tactical_cap=0.25)[1]
+    assert not any("적중률 연동 천장" in e for e in errs)
