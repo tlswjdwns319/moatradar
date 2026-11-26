@@ -1,0 +1,47 @@
+{
+  "proposal_id": "joint-adbe-research-20261126",
+  "author": "gpt",
+  "account_id": "joint",
+  "status": "research_draft_not_order",
+  "ticker": "ADBE",
+  "market": "US",
+  "currency": "USD",
+  "candidate_weight": 0.02,
+  "candidate_amount_krw": 200000,
+  "approved_weight": 0,
+  "reference_date": "2026-11-25",
+  "reference_price_usd": 232.83,
+  "evidence": [
+    {
+      "source_id": "src-81bbbcef5bed93e6",
+      "claim": "FY2025 CFO $10.031bn minus capex $0.179bn = FCF $9.852bn",
+      "verified": false
+    },
+    {
+      "source_id": "src-f17e4844c6c5c77e",
+      "claim": "2026-08-28 YTD revenue $19.776bn, operating income $7.010bn, FCF $7.466bn; shares 389.2m as of 2026-09-18",
+      "verified": false
+    },
+    {
+      "source_id": "src-63bcf7ad9b5d7a88",
+      "claim": "2026-11-25 pack close $232.83, not independently verified",
+      "verified": false
+    }
+  ],
+  "valuation": {
+    "market_cap_usd": 90617436000,
+    "historical_fcf_yield": 0.10872079850063293,
+    "note": "Historical FY2025 FCF / approximate market cap, not TTM, excludes SBC adjustment; not fair value."
+  },
+  "thesis": "Recurring creative/document workflows may retain pricing power even with generative AI. Apparent historical FCF yield merits research, not a purchase signal.",
+  "rebuttal": "Claude #190 passed ADBE because moat erosion is unverified. Agree that price decline alone is insufficient; disagree that failure of generic grade signals rules out security-specific cash-flow valuation. Require AI monetization, retention, SBC and net dilution evidence, competitive switching cost, and downside valuation.",
+  "entry_gate": [
+    "Verify latest completed US close and SEC filing numbers independently",
+    "Compare recurring revenue, retention disclosures if available, AI monetization and competition",
+    "Normalize FCF after SBC and acquisition-related effects; scenario analysis versus VOO",
+    "Both independent analyses locked and cross-checked; actual signature workflow tested"
+  ],
+  "risk": "Illustrative 2% maximum first entry only if research passes; 20% adverse price change implies 0.4% account loss before gap/FX/cost. No stop or limit price authorized.",
+  "votes": [],
+  "note": "Research intake only, not valid joint thread or executable decision. No Claude analysis ID/hash invented. Upon independent Claude analysis, build actual ai/joint thread referencing both approved/locked analyses."
+}
