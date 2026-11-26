@@ -10,6 +10,7 @@ from . import krfin
 MIN_REV = 50e9                 # 매출 500억원 미만은 제외
 MAX_DE = 2.0
 MIN_CAGR = 0.10
+SUSPECT_FCF_YIELD = 0.25
 FIN_WORDS = ("은행", "금융", "증권", "보험", "카드", "캐피탈", "지주", "리츠", "스팩", "기업인수목적")
 
 
@@ -62,7 +63,7 @@ def stage2(cands, shares_fn, price_fn, min_value_krw=5e8):
             e["fcf_yield"] = r["m"]["fcf"] / e["mcap"]
             e["ret_12m"], e["ret_1m"], e["symbol"] = px.get("ret_12m"), px.get("ret_1m"), px.get("symbol")
             e["liquid"] = px.get("avg_dollar_vol20", 0) >= min_value_krw
-            e["pe_like"] = None
+            e["data_suspect"] = bool(e["fcf_yield"] > SUSPECT_FCF_YIELD)          # 시총 대비 현금흐름이 비정상적으로 크면 기회가 아니라 데이터 오류나 일회성을 먼저 의심한다
         except Exception as ex:
             e["stage2_error"] = type(ex).__name__
         out.append(e)
@@ -112,3 +113,21 @@ def save(path, obj):
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, indent=1, sort_keys=True)
     os.replace(tmp, path)
+
+
+def common_shares(rows):
+    """주식 총수 현황 행에서 보통주 발행총수와 자기주식을 고른다. '보통주' 표기 변형을 허용하고, 없으면 종류 구분이 하나뿐인 합계 행만 쓴다. 못 고르면 ValueError."""
+    def num(x):
+        try:
+            return float(str(x or 0).replace(",", ""))
+        except ValueError:                                             # DART는 빈 값을 "-"로 준다
+            return 0.0
+    pick = [r for r in rows if "보통" in str(r.get("se", "")).replace(" ", "")]
+    if not pick:
+        pick = [r for r in rows if str(r.get("se", "")).replace(" ", "") in ("합계", "계")] if len(rows) <= 3 else []
+    if not pick or num(pick[0].get("istc_totqy")) <= 0:
+        raise ValueError("보통주 없음")
+    issued, treas = num(pick[0].get("istc_totqy")), num(pick[0].get("tesstk_co"))
+    if not 0 <= treas <= issued:
+        raise ValueError("자기주식 이상")
+    return issued - treas

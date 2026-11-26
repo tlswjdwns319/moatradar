@@ -474,10 +474,7 @@ def krscreen_main():
 
     def shares(c, y):
         st, rws = dart.shares(cc[c], y)
-        for r in rws:
-            if str(r.get("se", "")).replace(" ", "") in ("보통주", "보통주식"):
-                return float(str(r["istc_totqy"]).replace(",", "")) - float(str(r.get("tesstk_co") or 0).replace(",", "") or 0)
-        raise ValueError("보통주 없음")
+        return krscreen.common_shares(rws)
 
     def price(c):
         last = None

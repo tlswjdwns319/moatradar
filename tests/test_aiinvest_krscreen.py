@@ -52,3 +52,16 @@ def test_stage1_resumes_and_respects_budget():
     st2 = {}
     K.run_stage1(["000009"], {}, lambda c, y, d: (_ for _ in ()).throw(TimeoutError()), st2, 2025)
     assert st2["000009"]["err"] == "TimeoutError"
+
+
+def test_common_shares_variants_and_suspect_flag():
+    import pytest
+    assert K.common_shares([{"se": "보통주", "istc_totqy": "1,000", "tesstk_co": "100"}]) == 900
+    assert K.common_shares([{"se": "우선주", "istc_totqy": "5", "tesstk_co": "0"}, {"se": "보통주식", "istc_totqy": "50", "tesstk_co": "-"}]) == 50
+    assert K.common_shares([{"se": "합계", "istc_totqy": "70", "tesstk_co": "0"}]) == 70
+    for bad in ([], [{"se": "우선주", "istc_totqy": "5"}], [{"se": "보통주", "istc_totqy": "10", "tesstk_co": "20"}]):
+        with pytest.raises(ValueError):
+            K.common_shares(bad)
+    m, _ = K.stage1_metrics(yrs((1e11, 1.3e11, 1.6e11), (5e9, 1e10, 2e10), 3e10, -1e10), "회사")
+    out = K.stage2([{"code": "1", "m": m}], lambda c, y: 1e3, lambda c: {"last_close": 100.0, "avg_dollar_vol20": 1e9})
+    assert out[0]["data_suspect"] is True                              # 시총 10만원 대비 FCF 200억: 비정상
