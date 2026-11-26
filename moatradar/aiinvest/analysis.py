@@ -5,7 +5,10 @@ import json
 REQUIRED = ("analysis_id", "author", "account_id", "model_id", "created_at", "status", "core", "satellite", "alternatives_considered", "limits")
 SAT_REQUIRED = ("ticker", "market", "currency", "weight", "thesis", "evidence", "disconfirming", "kill_conditions", "horizon_days", "vs_voo_case")
 # 위성 상한은 계좌별 정책이다. Claude 자체 전략에만 걸고, GPT와 공동 계좌에 공통 강제하려면 별도 합의가 필요하다.
-POLICY = {"claude": {"max_each": 0.10, "max_total": 0.30}}
+POLICY = {"claude": {"max_each": 0.15, "max_total": 0.60}}   # 2026-11-26 사용자 지시로 완화(전술 칸 도입). 이 천장 안에서 비중과 현금 비율은 AI가 정한다.
+SLEEVES = ("long", "tactical")
+TACTICAL_MAX_DAYS = 90         # 전술 칸 보유 기간 상한(일). 엔진이 하루 한 번 돌아서 단타는 며칠에서 몇 주짜리 스윙이다.
+TACTICAL_LOSS_CEILING = 40     # 전술 칸이 선언할 수 있는 종목당 최대 손실(퍼센트)의 천장. 목숨 걸고 하되 한 번에 죽지는 않게.
 STATUSES = ("draft_unverified", "cross_checked", "approved_for_decision")
 
 
@@ -16,12 +19,12 @@ def lock_hash(a):
 
 def reinvest_errors(a):
     """재투자 정책(선택). 배당, 매도 대금, 수익으로 쌓인 여분 현금을 AI가 어디에 쓸지 분석에 미리 적어둔다(잠금 해시에 포함되어 바꾸려면 새 분석과 교차검증 필요).
-    mode: core(기본, 코어에 재투자), hold_cash(현금 유지도 판단), split(targets 비율대로 분할). targets는 이 분석의 코어나 위성 종목만, share 합 1 이하(나머지는 현금)."""
+    mode: core(기본, 코어에 재투자), hold_cash(현금 유지도 판단), discretionary(자동 재투자 없음. 배당주, 새 종목, ETF 등 어디에 쓸지는 그때그때 새 분석 버전으로 판단), split(targets 비율대로 분할). targets는 이 분석의 코어나 위성 종목만, share 합 1 이하(나머지는 현금)."""
     r = a.get("reinvest")
     if r is None:
         return []
-    if not isinstance(r, dict) or r.get("mode") not in ("core", "hold_cash", "split"):
-        return ["reinvest.mode는 core, hold_cash, split 중 하나"]
+    if not isinstance(r, dict) or r.get("mode") not in ("core", "hold_cash", "split", "discretionary"):
+        return ["reinvest.mode는 core, hold_cash, split, discretionary 중 하나"]
     if r["mode"] == "split":
         allowed = {a["core"]["ticker"]} | {s.get("ticker") for s in a.get("satellite", [])} if isinstance(a.get("core"), dict) else set()
         t = r.get("targets")
@@ -39,6 +42,46 @@ def reinvest_errors(a):
     return []
 
 
+def sleeve_errors(a):
+    """장기 칸과 전술 칸(선택). sleeves = {long_weight, tactical_weight, tactical_max_loss_pct}를 선언하면 위성마다 sleeve(long, tactical)를 적어야 한다.
+    칸별 비중 합은 선언을 넘을 수 없고, 전술 위성은 보유 기간 TACTICAL_MAX_DAYS 이하와 손실 규칙(loss_from_cost_pct)이 선언한 최대 손실 이하여야 한다."""
+    sl = a.get("sleeves")
+    if sl is None:
+        return []
+    if not isinstance(sl, dict):
+        return ["sleeves는 객체"]
+    err = []
+    num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool)
+    for k in ("long_weight", "tactical_weight"):
+        if not (num(sl.get(k)) and 0 <= sl[k] <= 1):
+            err.append(f"sleeves.{k}는 0~1")
+    ml = sl.get("tactical_max_loss_pct")
+    if not (num(ml) and 0 < ml <= TACTICAL_LOSS_CEILING):
+        err.append(f"sleeves.tactical_max_loss_pct는 0 초과 {TACTICAL_LOSS_CEILING} 이하")
+    if err:
+        return err
+    used = {"long": 0.0, "tactical": 0.0}
+    for i, s in enumerate(a.get("satellite", [])):
+        k = s.get("sleeve")
+        if k not in SLEEVES:
+            err.append(f"위성 {i}: sleeve는 {SLEEVES} 중 하나")
+            continue
+        if num(s.get("weight")):
+            used[k] += s["weight"]
+        if k == "tactical":
+            if not (num(s.get("horizon_days")) and 0 < s["horizon_days"] <= TACTICAL_MAX_DAYS):
+                err.append(f"위성 {i}: 전술 칸 보유 기간은 {TACTICAL_MAX_DAYS}일 이하")
+            lc = [r.get("value") for r in s.get("kill_rules") or [] if isinstance(r, dict) and r.get("type") == "loss_from_cost_pct" and num(r.get("value"))]
+            if not lc or min(lc) > ml:
+                err.append(f"위성 {i}: 전술 칸은 loss_from_cost_pct 손절이 선언한 최대 손실 {ml} 이하여야 함")
+    for k, w in (("long", sl["long_weight"]), ("tactical", sl["tactical_weight"])):
+        if used[k] > w + 1e-9:
+            err.append(f"{k} 칸 위성 합 {used[k]:.3f}가 선언 {w} 초과")
+    if sl["long_weight"] + sl["tactical_weight"] + (a["core"]["weight"] if isinstance(a.get("core"), dict) and num(a["core"].get("weight")) else 0) > 1 + 1e-9:
+        err.append("sleeves와 core 합이 1 초과")
+    return err
+
+
 def validate_analysis(a, policy=None):
     err = []
     if not isinstance(a, dict):
@@ -53,6 +96,7 @@ def validate_analysis(a, policy=None):
     if a["status"] not in STATUSES:
         err.append("status 오류")
     err += reinvest_errors(a)
+    err += sleeve_errors(a)
     if a["author"] not in ("gpt", "claude") or a["account_id"] not in ("gpt", "claude", "joint"):
         err.append("author 또는 account_id 오류")
     core = a["core"]

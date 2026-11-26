@@ -47,7 +47,7 @@ def _base_decision(a, ticker, action, suffix, now, rationale, src):
             "source_ids": sorted(set(src)), "state": "proposed", "thesis_id": a["analysis_id"]}
 
 
-def entry_decisions(a, now, known, lessons=None, existing_ids=()):
+def entry_decisions(a, now, known, lessons=None, existing_ids=(), tactical_cap=None):
     """승인된 분석 -> 매수 결정 목록. 반환 (decisions, errors). 분석이 승인 상태가 아니거나 해시가 안 맞거나 증거가 없으면 하나도 만들지 않는다."""
     errs = A.validate_analysis(a)
     if a.get("status") != "approved_for_decision":
@@ -55,6 +55,9 @@ def entry_decisions(a, now, known, lessons=None, existing_ids=()):
     if a.get("hash") != A.lock_hash(a):
         errs.append("해시 잠금 불일치(잠금 후 수정 의심)")
     errs += L.consult_errors(a, lessons or [])
+    tw = (a.get("sleeves") or {}).get("tactical_weight")
+    if tactical_cap is not None and isinstance(tw, (int, float)) and tw > tactical_cap + 1e-9:
+        errs.append(f"전술 칸 {tw}가 적중률 연동 천장 {tactical_cap}를 넘음(가설 채점이 쌓여야 천장이 올라간다)")
     src = [e["source_id"] for s in a.get("satellite", []) for e in s.get("evidence", [])]
     miss = E.missing_sources(src, known)
     if miss:
@@ -206,7 +209,7 @@ def sweep_decisions(a, ledger, value_krw, now, existing_ids=(), exclude=(), comm
     core = a["core"]
     pos = ledger["positions"]
     pol = a.get("reinvest") or {"mode": "core"}
-    if pol["mode"] == "hold_cash":
+    if pol["mode"] in ("hold_cash", "discretionary"):
         return [], []
     if not pos.get(core["ticker"]) or pos[core["ticker"]]["shares"] <= 0:
         return [], ["코어 미보유(첫 진입 전)"]
