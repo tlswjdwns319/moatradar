@@ -325,7 +325,7 @@ def decide_main(fetch=None):
             os.makedirs(ddir, exist_ok=True)
             json.dump(d, open(os.path.join(ddir, d["decision_id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             total += 1
-        print(acct, "[쓰기]" if mode == "autonomous" else "[초안 전용, 쓰지 않음]", d["action"], d["ticker"], d.get("target_weight", "전량"))
+        print(acct, "[쓰기]" if mode == "autonomous" else "[초안 전용, 쓰지 않음]", d["action"], d["ticker"], d.get("target_weight") or (str(int(d["target_amount"])) + "원" if d.get("target_amount") else "전량"))
 
     for acct in ("gpt", "claude"):
         mode = autonomy.mode(cfg, acct, authored)
@@ -359,27 +359,38 @@ def decide_main(fetch=None):
                 approved.append((str(a.get("created_at")), fn, a))
         approved.sort(key=lambda x: (x[0], x[1]))
         busy, committed = set(), 0.0                         # 체결 안 된 채 살아 있는 주문이 있는 종목과, 이미 재투자로 약속된 비중
+        outstanding, exiting = {}, set()                    # 분할 진입으로 나갔지만 아직 체결 안 된 금액(종목별 원)과, 청산 주문이 살아 있는 종목
+        filled_ids = {f.get("decision_id") for f in led["fills"]} | {r.get("decision_id") for r in led.get("rejects", [])}
         for did in existing:
             try:
                 old = json.load(open(os.path.join(ddir, did + ".json"), encoding="utf-8"))
-                live = did not in led.get("received", {}) and D.parse_time(old["expires_at"]) > now
+                unexpired = D.parse_time(old["expires_at"]) > now
+                live = did not in led.get("received", {}) and unexpired
             except (OSError, ValueError, KeyError, TypeError):
                 continue
             if live:
                 busy.add(old.get("ticker"))
                 if old.get("action") == "buy" and "-sweep-" in did:
                     committed += old.get("target_weight") or 0.0
+            if unexpired and did not in filled_ids:          # 접수됐든 아니든 체결도 거부도 안 된 살아 있는 주문
+                if old.get("action") == "buy" and "-sweep-" not in did:
+                    outstanding[old.get("ticker")] = outstanding.get(old.get("ticker"), 0.0) + float(old.get("target_amount") or (old.get("target_weight") or 0.0) * led["seed_krw"])
+                elif old.get("action") == "sell":
+                    exiting.add(old.get("ticker"))
         for idx, (_, fn, a) in enumerate(approved):
             active = idx == len(approved) - 1                # 계좌마다 활성 분석은 가장 최근 승인본 하나. 옛 승인본은 이미 보유한 포지션의 청산 규칙에만 쓴다(진입과 재투자는 중복 배정되므로 안 만든다)
-            ds, errs = rules.entry_decisions(a, now, known, lessons, existing)
+            plan, errs = rules.entry_decisions(a, now, known, lessons, existing)
             if errs:
                 print(acct, fn, "거부(청산도 만들지 않음):", errs[:3])
                 continue
-            if not active:
-                ds = []
+            ds = []
             last, val = latest_marks(led, fetch) if led["positions"] else ({}, {})
             hits = rules.triggered_exits(a, led, last, val, now.date().isoformat())
             ex = rules.exit_decisions(a, hits, now, existing)
+            if active:                                       # 목표 비중은 도달할 모양이고, 오늘 사는 양은 하루 총량 상한 안에서 나눠서 낸다
+                ds, serr = rules.stage_entries(plan, led, now, outstanding, exiting | {h[0] for h in hits}, existing)
+                if serr:
+                    print(acct, fn, "분할 진입 거부:", serr[:3])
             for h in hits:
                 if "판단 불가" in h[2]:
                     print(acct, fn, "보류:", h[0], h[2])

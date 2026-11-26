@@ -18,6 +18,10 @@ MARKETS = ("US", "KR")
 # 설정 파일로 늘릴 수 없다. 코드에 고정.
 BENCHMARK_TICKERS = ("VOO", "VT")
 
+# 하루에 새로 사는 총량(시드 대비, 벤치마크 포함 모든 종목 합계)의 하드 상한. 코드 고정, 설정으로 늘릴 수 없다.
+# 분할 진입(rules.ENTRY_DAILY_FRAC 3퍼센트)과 재투자(rules.SWEEP_DAILY_FRAC 5퍼센트)는 이 안에 들어가게 만들어진다. 이 상한은 손으로 만든 큰 결정이 한 번에 체결되는 것을 막는 안전망이다.
+DAILY_BUY_CAP = 0.10
+
 
 def load(path):
     try:
@@ -94,10 +98,17 @@ def make_gate(cfg, ai_dir="ai"):
         for f in ledger["fills"]:
             if f.get("side") == "buy" and str(f.get("recorded_at", ""))[:10] == today:
                 day_w[f["ticker"]] = day_w.get(f["ticker"], 0) + f["amount_krw"] / ledger["seed_krw"]
+        day_total = sum(day_w.values())                                     # 하루 총 매수 비중(벤치마크 포함)
         for d in sorted(decisions, key=lambda x: (x.get("observed_at", ""), x.get("decision_id", ""))):
             did = d.get("decision_id")
             already = did in ledger.get("received", {})                    # 이미 접수된 결정은 한도 재심사 없이 계속 진행
             why = None
+            size = None
+            if d.get("action") == "buy":
+                if D.num(d.get("target_weight")):
+                    size = d["target_weight"]
+                elif D.num(d.get("target_amount")):
+                    size = d["target_amount"] / ledger["seed_krw"]
             if account == "joint" and joint_signature_errors(d, J.load_keys(ai_dir)):
                 why = "공동 승인 서명 검증 실패: " + ", ".join(joint_signature_errors(d, J.load_keys(ai_dir)))
             elif d.get("market") not in lim["markets"]:
@@ -120,11 +131,15 @@ def make_gate(cfg, ai_dir="ai"):
                         why = "같은 종목 하루 누적 매수 한도 초과(결정을 쪼개도 한도는 같다)"
                     elif not already:
                         day_w[d.get("ticker")] = day_w.get(d.get("ticker"), 0) + size
+            if why is None and not already and size is not None and day_total + size > DAILY_BUY_CAP + 1e-9:
+                why = f"하루 총 매수 한도 초과({DAILY_BUY_CAP}, 벤치마크 포함): 목표 비중은 며칠에 나눠서 채운다"
             if why is None and not already:
                 if used >= lim["max_orders_per_day"]:
                     why = f"하루 주문 한도 초과({lim['max_orders_per_day']})"
                 else:
                     used += 1
+            if not why and not already and size is not None:
+                day_total += size
             (skipped.append({"decision_id": did, "reason": why}) if why else ok.append(d))
         return ok, skipped
     return gate
