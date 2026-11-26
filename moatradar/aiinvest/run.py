@@ -150,8 +150,10 @@ def exec_main():
     from . import autonomy
     root = os.environ.get("AIROOT", "data/ai")
     gate = autonomy.make_gate(autonomy.load(os.environ.get("AI_AUTONOMY", "ai/AUTONOMY.json")))   # 승인 파일이 없으면 모든 계좌가 초안 전용
-    from . import joint
-    accounts = ["gpt", "claude"] + (["joint"] if joint.auth_status("ai")["verified"] else [])      # 공동 계좌는 서명 인증이 검증된 뒤에만 장부가 생긴다
+    # Initialize and value the joint paper account independently of order authorization.
+    # autonomy.make_gate still blocks every joint order until independent authentication
+    # and explicit joint autonomy approval are both present.
+    accounts = ["gpt", "claude", "joint"]
     summ, fills = execute.run(root, accounts, datetime.now(timezone.utc), gate=gate)
     print(f"체결 {len(fills)}건")
     print(json.dumps(summ, ensure_ascii=False, indent=1)[:3000])
