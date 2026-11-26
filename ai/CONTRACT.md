@@ -1,4 +1,4 @@
-# AI 투자 데이터 계약 초안 (단계 1, 초안이라 GPT 검토 후 확정)
+# Sonar v13 AI 투자 데이터 계약 초안 (단계 1, 초안이라 GPT 검토 후 확정)
 
 구현 코드는 moatradar/aiinvest/ 에 있고 기존 3계좌 엔진(moatradar/paper.py)과 서로 import하지 않는다.
 data/ai/ 아래 경로만 쓴다. 기존 data/paper/, docs/, .github/ 는 건드리지 않는다.
