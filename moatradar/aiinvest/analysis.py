@@ -10,7 +10,7 @@ STATUSES = ("draft_unverified", "cross_checked", "approved_for_decision")
 
 
 def lock_hash(a):
-    body = {k: v for k, v in a.items() if k not in ("hash", "locked_at")}
+    body = {k: v for k, v in a.items() if k not in ("hash", "locked_at", "cross_checks")}    # 교차검증 기록은 잠금 뒤에 상대 AI가 덧붙이므로 해시에서 뺀다
     return hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
@@ -54,6 +54,10 @@ def validate_analysis(a, policy=None):
             err.append("검증되지 않은 근거가 있으면 approved_for_decision 불가")
         if a.get("hash") != lock_hash(a):
             err.append("해시 잠금 불일치")
+        ok = [c for c in a.get("cross_checks") or [] if isinstance(c, dict) and c.get("author") in ("gpt", "claude") and c["author"] != a["author"]
+              and c.get("verdict") == "approve" and c.get("analyzed_hash") == a.get("hash") and c.get("at")]
+        if not ok:
+            err.append("approved_for_decision에는 상대 AI의 교차검증(cross_checks: author, verdict approve, analyzed_hash=이 분석의 해시, at)이 필요")
     if a.get("hash") and a["hash"] != lock_hash(a):
         err.append("해시가 내용과 안 맞음(잠금 후 수정됨)")
     return err

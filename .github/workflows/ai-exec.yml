@@ -27,6 +27,10 @@ jobs:
         run: pip install -r requirements-dev.txt
       - name: Offline tests
         run: python -m pytest -q
+      # 승인된 분석(상대 AI 교차검증과 해시 잠금 통과)만 결정 파일로 바꾼다. ai/AUTONOMY.json에서 사용자가 자율 승인한 계좌만 기록한다. 실패해도 체결 단계는 계속된다.
+      - name: AI decide (LLM 호출 없음, 비용 없음)
+        continue-on-error: true
+        run: python -m moatradar aidecide
       - name: AI execute (가상 거래만, data/ai 아래만 씀)
         run: python -m moatradar aiexec
       - name: Commit AI ledgers
@@ -35,6 +39,21 @@ jobs:
           git config user.email "moatradar-bot@users.noreply.github.com"
           git add data/ai
           if git diff --cached --quiet; then echo "변경 없음"; else git commit -m "data: ai accounts"; bash .github/scripts/push-data.sh; fi
+      # 내보내기는 장부 커밋 뒤에 분리해서 돈다. 여기서 실패해도 이미 커밋된 장부와 체결은 영향받지 않는다.
+      - name: Export community and analysis data for the UI
+        id: export
+        continue-on-error: true
+        run: |
+          python -m moatradar aiexport
+          git add data/ai
+          if git diff --cached --quiet; then echo "변경 없음"; else git commit -m "data: ai community export"; bash .github/scripts/push-data.sh; fi
+      - name: Notify export failure
+        if: steps.export.outcome == 'failure'
+        env:
+          MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
+          MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python -m moatradar notify-failure --detail "AI 커뮤니티 내보내기 실패(장부와 체결은 이미 저장됨)."
       - name: Notify failure
         if: failure()
         env:

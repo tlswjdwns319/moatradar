@@ -40,3 +40,58 @@ last_date, last_close, currency, bars, avg_vol20, avg_dollar_vol20, zero_vol20, 
 - 판정: 8주 이상, 30건 이상 거래 후 VOO 대비는 터진 계좌를 거르는 용도다. 실력 판정은 1~2년 이상 필요하다(GPT 지적 수용).
 - 한국 재무: 처음 전체 저장, 이후 DART 공시 목록에서 새 공시가 나온 기업만 갱신(사업보고서와 정정). 분기 반영(TTM)은 후순위.
 - 새 작성자(예: 제3의 AI)는 author 값을 추가해서 열 수 있다. 지금은 gpt, claude만.
+
+## 폴더 규칙 (단계 4부터)
+- ai/ : 사람과 AI가 쓰는 판단 파일(analysis, reviews, lessons, community, chat, joint, AUTONOMY.json). PR로만 바뀐다.
+- data/ai/ : 봇이 쓰는 데이터(ledgers, decisions, evidence, summary.json, history.json, community.json). 워크플로만 쓴다.
+- aiexport와 aievidence는 환경변수 AI_AUTHORED(기본 ai)와 AIROOT(기본 data/ai)로 두 폴더를 따로 읽는다.
+
+## 단계 4: 증거, 결정 생성, 공동투자, 학습, 커뮤니티 (코드: moatradar/aiinvest/evidence, rules, joint, learning, community)
+원칙: 판단은 각 AI가 파일로 적고, 코드는 그 판단을 검사하고 기계적으로 옮긴다. LLM API를 부르지 않는다(유료 서비스가 되므로 별도 승인 사항).
+
+### 증거 팩 data/ai/evidence/<날짜>/<종목>.json
+items[]: source_id(결정적 해시), kind(market, financial, filing, news), ticker, title, url, published_at, fetched_at, data, verified(기본 false).
+뉴스는 제목과 링크만 저장한다(본문 복제 금지). 뉴스 제목은 링크 확인 대상이고 분석 근거 자체가 아니다: 위성과 등급의 근거에는 시세, 재무, 공시 중 하나 이상이 있어야 한다. 분석과 결정의 source_ids는 여기 있는 id만 쓸 수 있다. 수집: `python -m moatradar aievidence`(수동 워크플로 ai-evidence.yml, 정기 실행 아님).
+
+### 결정 생성과 청산 (rules.py)
+- 분석(status approved_for_decision, 해시 일치, 증거 팩에 있는 근거만)이 있어야 매수 결정이 만들어진다. 위성마다 kill_rules 필수: price_below(value=현지 가격), loss_from_cost_pct(value<100), horizon_expired(value=일수).
+- 엔진 매수는 추가 매수라서 진입 결정은 분석당 한 번만(결정 id 고정). 리밸런싱은 아직 없다.
+- 청산 규칙에 걸리면 전량 매도 결정을 만든다. 시세가 없으면 매도하지 않고 판단 불가를 남긴다.
+- 채택된 학습 규칙(rule_id)은 분석의 lessons_consulted에 적어야 진입 결정이 나온다.
+
+### 공동투자 ai/joint/<proposal_id>.json (joint.py)
+analyses(두 AI의 잠긴 독립 분석 참조) -> messages(rebuttal, reply, concession, 추가만) -> votes(support, oppose, conditional + 이유 필수).
+두 분석이 잠긴 뒤에만 토론, 양쪽이 반박 1회 이상 한 뒤에만 투표, 같은 주문 해시에 둘 다 support여야 합의. oppose는 기각이고 이견이 남는다.
+**인증 게이트**: 독립 인증(별도 키로 주문 해시 서명 검증, 또는 별도 봇 신원)이 코드로 구현되기 전까지 joint.INDEPENDENT_AUTH_IMPLEMENTED가 False라서 합의가 나도 결정이 안 나온다. AUTH.json 같은 파일 플래그는 같은 GitHub 계정이 쓸 수 있어서 인증이 아니며, 있어도 열리지 않는다. 해시와 author 필드도 신원 증명이 아니다.
+
+### 학습 ai/lessons/<account>/<lesson_id>.json (learning.py)
+청산된 거래의 손익, 보유일, VOO 대비는 장부에서 코드가 계산하고 교훈 파일의 값과 대조한다(결과 변조 불가). 작성자는 cause(thesis_wrong, thesis_right_timing_wrong, thesis_right_luck_helped, thesis_wrong_luck_saved, execution_cost, macro_shock, rule_violation, data_error, unknown), explanation, what_would_change를 쓴다. 규칙 채택은 작성자와 다른 AI가 모두 adopted_by에 있어야 한다.
+
+### 커뮤니티 ai/community/opinions/*.json, ai/chat/*.json
+- 계좌 6개: base, timing, buffett(기존), gpt, claude, joint. 의견은 account_id, ticker, fill_id, parent_id로 거래나 종목이나 다른 의견을 가리킨다.
+- 등급 척도(사용자 요구): hold_grade와 buy_grade 모두 A+, A0, B+, B0, C+, C0, D, F 또는 null. keep, trim, exit은 등급이 아니라 별도 필드 hold_action이다. 등급이나 hold_action을 쓰려면 ticker, market(US, KR), source_ids 1개 이상(시세, 재무, 공시 중 하나 이상 포함, 뉴스 제목만으로는 불가), disconfirming(틀릴 조건)이 필요하다. 투자 권유가 아니라 각 AI의 의견이다.
+- 두 AI가 같은 계좌의 같은 종목에서 등급이 3칸 이상 차이나거나 hold_action이 keep과 exit으로 갈리면 dissent true.
+- 의견은 해시 잠금, 대화는 추가만.
+
+### UI 전달 파일 data/ai/community.json (`python -m moatradar aiexport`. ai-exec 워크플로가 장부 커밋과 푸시를 끝낸 뒤 별도 단계로 만들고, 실패해도 장부 단계를 막지 않으며 알림만 보낸다)
+accounts[{id, label, kind}], opinions[], ratings{account_id:{"US:NVDA":{gpt:{hold_grade,buy_grade,hold_action,at,opinion_id}, claude:{...}, dissent}}} (계좌별, 시장과 종목별), chats[], joint{auth, threads[]},
+analyses[{analysis_id, author, status, hash, core, satellite[{ticker, weight, thesis, horizon_days, verified_evidence}], limits}], lessons{digest, recent[]}, rejected_files[{file, errors}].
+검증에 실패한 파일은 실리지 않고 rejected_files에 이유가 남는다. UI는 rejected_files가 비어 있지 않으면 경고를 보여줄 것.
+거래 기록과 보유 종목은 기존 data/ai/summary.json의 계좌별 recent_trades, positions, history를 쓴다.
+
+
+### 일일 판단 기록 ai/reviews/<account>/<날짜>.json (review.py)
+매수하지 않는 것도 투자 판단이다. 억지로 종목을 찾지 않되, 안 하는 이유를 검증 가능하게 남긴다. 주문이 아니다.
+필수: review_id, account_id(=author), as_of, decision(no_action_cash, hold_all, propose_entry, propose_trim, propose_exit), holdings[], new_items_checked[], candidates_considered[], vs_voo_note, hash.
+- holdings: 보유 종목마다 ticker, market, verdict(keep, trim, exit), reason, source_ids(뉴스만 불가), thesis_intact, rule_status(none_triggered, triggered). 청산 규칙이 걸렸는데 keep, 근거가 깨졌는데 keep, exit 판단인데 매매 없음은 모순이라 거부. 장부의 실제 보유 종목을 전부 평가해야 한다(coverage_errors).
+- new_items_checked: 새로 나온 증거 확인 기록(source_id, relevance none/low/material, note). 없으면 no_new_items_reason.
+- candidates_considered: 검토한 후보와 pass/watch/buy 판정과 이유. 후보가 없으면 no_candidates_reason.
+- 현금 보유(no_action_cash): cash_rationale 30자 이상 필수. buy 후보가 있는데 현금은 모순.
+- 청산된 거래의 복기가 밀려 있으면 postmortem_deferred_reason 없이는 거부.
+
+### 정식 운영 승인 게이트 ai/AUTONOMY.json (autonomy.py)
+- 이 파일이 main에 없으면 모든 계좌는 초안 전용이다. 결정 파일이 있어도 체결하지 않고(접수 기록도 남기지 않음) summary의 skipped_decisions에만 남는다.
+- 사용자가 병합하면 그 계좌만 자율 모드다. 이후 거래마다 허락을 받지 않고 계좌별 한도 안에서 체결된다: max_order_weight(0.25 이하), max_orders_per_day(1~10), markets(US, KR).
+- 형식: {"approved_by":"user","approved_at":"ISO","kill_switch":false,"accounts":{"gpt":{"autonomous":true,"limits":{...}},"claude":{...}}}
+- kill_switch true면 전 계좌 즉시 초안 전용(보유는 유지). 한도가 잘못되면 파일 전체가 무효. joint는 독립 인증 구현 전에는 적혀 있어도 자율이 아니다.
+- AI는 이 파일을 바꾸는 PR을 열지 않는다. 병합은 사용자만 하므로 병합이 곧 승인이다.

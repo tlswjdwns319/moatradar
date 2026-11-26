@@ -147,8 +147,12 @@ def exec_main():
     """aiexec: data/ai 아래 결정을 실제 시세로 체결한다(수동 실행용)."""
     from datetime import datetime, timezone
     from . import execute
+    from . import autonomy
     root = os.environ.get("AIROOT", "data/ai")
-    summ, fills = execute.run(root, ["gpt", "claude"], datetime.now(timezone.utc))
+    gate = autonomy.make_gate(autonomy.load(os.environ.get("AI_AUTONOMY", "ai/AUTONOMY.json")))   # 승인 파일이 없으면 모든 계좌가 초안 전용
+    from . import joint
+    accounts = ["gpt", "claude"] + (["joint"] if joint.auth_status("ai")["verified"] else [])      # 공동 계좌는 서명 인증이 검증된 뒤에만 장부가 생긴다
+    summ, fills = execute.run(root, accounts, datetime.now(timezone.utc), gate=gate)
     print(f"체결 {len(fills)}건")
     print(json.dumps(summ, ensure_ascii=False, indent=1)[:3000])
     return 0
@@ -179,4 +183,145 @@ def demo_main():
         print(f["ticker"], f["side"], f["date"], f["effective_at"], f"가격(원) {f['price_krw']:.1f}", f"금액(원) {f['amount_krw']:.0f}", f"수수료(원) {f['fee_krw']:.0f}")
     print("벤치마크:", json.dumps(summ.get("benchmarks"), ensure_ascii=False))
     print("계좌 요약:", {k: {kk: vv for kk, vv in v.items() if kk in ("equity_krw", "return_pct", "vs_voo_pp", "fills", "rejects")} for k, v in summ["accounts"].items()})
+    return 0
+
+
+def _watch_tickers(root, authored="ai"):
+    """증거를 모을 종목: 분석 파일에 적힌 종목과 AI 계좌 보유 종목. 사람이 지정하지 않아도 판단 대상이 자동으로 따라온다."""
+    t = set()
+    base = os.path.join(authored, "analysis")
+    for acc in (os.listdir(base) if os.path.isdir(base) else []):
+        for fn in os.listdir(os.path.join(base, acc)):
+            if fn.endswith(".json"):
+                a = json.load(open(os.path.join(base, acc, fn), encoding="utf-8"))
+                t.add(a["core"]["ticker"])
+                t |= {s["ticker"] for s in a.get("satellite", [])}
+    for acc in ("gpt", "claude"):
+        p = os.path.join(root, "ledgers", acc + ".json")
+        if os.path.exists(p):
+            t |= set(json.load(open(p, encoding="utf-8"))["positions"])
+    t |= {x.strip() for x in os.environ.get("AI_EXTRA_TICKERS", "").split(",") if x.strip()}       # 시험과 수동 확인용 추가 종목
+    return sorted(t)
+
+
+def evidence_main():
+    """aievidence: 관찰 종목의 시세, 뉴스 제목, 공시, 재무 증거 팩을 data/ai/evidence/<날짜>/ 에 만든다(Actions에서만 네트워크 가능)."""
+    import urllib.request
+    from datetime import datetime, timezone
+    from .. import edgar
+    from . import dart, evidence as E, rules
+    root = os.environ.get("AIROOT", "data/ai")
+    now = datetime.now(timezone.utc)
+    ciks = {r["ticker"]: r["cik_str"] for r in json.loads(edgar.http_get("https://www.sec.gov/files/company_tickers.json").decode("utf-8")).values()}
+    kr_codes = None
+    errors = []
+    for tk in _watch_tickers(root, os.environ.get("AI_AUTHORED", "ai")):
+        mk, _ = rules.infer_market(tk)
+        fetchers = {"summary": market.fetch_summary,
+                    "news": lambda t: urllib.request.urlopen(urllib.request.Request(f"https://feeds.finance.yahoo.com/rss/2.0/headline?s={t}&region=US&lang=en-US", headers=market.UA), timeout=25).read().decode("utf-8")}
+        if mk == "US" and tk in ciks:
+            cik = f"{int(ciks[tk]):010d}"
+            fetchers["filings"] = lambda t, c=cik: json.loads(edgar.http_get(f"https://data.sec.gov/submissions/CIK{c}.json").decode("utf-8"))
+            fetchers["facts"] = lambda t, c=cik: json.loads(edgar.http_get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{c}.json").decode("utf-8"))
+        elif mk == "KR" and os.environ.get("DART_API_KEY"):
+            kr_codes = kr_codes or dart.corp_codes()
+            cc = kr_codes.get(tk.split(".")[0])
+            if cc:
+                from datetime import timedelta
+                fetchers["filings"] = lambda t, c=cc: json.loads(dart._get("list.json", {"corp_code": c, "bgn_de": (now - timedelta(days=120)).strftime("%Y%m%d"), "end_de": now.strftime("%Y%m%d"), "page_count": 30}).decode("utf-8"))
+        pack, errs = E.collect(tk, mk, fetchers, now)
+        errors += errs
+        E.save_pack(root, now.strftime("%Y-%m-%d"), pack)
+        kinds = {}
+        for i in pack["items"]:
+            kinds[i["kind"]] = kinds.get(i["kind"], 0) + 1
+        print(tk, len(pack["items"]), "items", kinds, errs)
+        for i in pack["items"][:3]:
+            print("   ", i["kind"], (i.get("published_at") or "")[:10], i["title"][:90])
+    print("오류", len(errors), errors[:10])
+    return 0
+
+
+def export_main():
+    """aiexport: UI에 줄 data/ai/community.json 생성. 검증 실패 파일은 싣지 않고 rejected_files에 남긴다."""
+    from datetime import datetime, timezone
+    from . import community, evidence as E, store
+    root = os.environ.get("AIROOT", "data/ai")
+    ledgers = {a: store.load_ledger(root, a) for a in ("gpt", "claude")}
+    out = community.write_community(root, datetime.now(timezone.utc), E.known_ids(root), ledgers, os.environ.get("AI_AUTHORED", "ai"))
+    print("의견", len(out["opinions"]), "분석", len(out["analyses"]), "판단기록", len(out["reviews"]), "공동 스레드", len(out["joint"]["threads"]), "거부 파일", len(out["rejected_files"]))
+    for r in out["rejected_files"][:10]:
+        print(" 거부:", r)
+    return 0
+
+
+def latest_marks(ledger, fetch):
+    """보유 종목의 최신 종가(현지통화)와 원화 평가액. 시세를 못 받은 종목은 빠진다(규칙이 판단 불가로 보류하게)."""
+    last, val, fx = {}, {}, None
+    for t, p in ledger["positions"].items():
+        if p["shares"] <= 0:
+            continue
+        try:
+            bars = fetch(t)
+            px = bars[max(bars)][1]
+            if p["currency"] == "USD":
+                fxb = fx if fx is not None else fetch("KRW=X")
+                fx = fxb
+                rate = fxb[max(fxb)][1]
+            else:
+                rate = 1.0
+            if px and px > 0 and rate and rate > 0:
+                last[t], val[t] = px, p["shares"] * px * rate
+        except Exception as e:
+            print("시세 실패(규칙 판단 보류):", t, type(e).__name__)
+    return last, val
+
+
+def decide_main(fetch=None):
+    """aidecide: 승인된(approved_for_decision + 상대 AI 교차검증 + 해시 잠금) 분석만 결정 파일로 바꾼다. LLM 호출 없음, 비용 없음.
+    자율 모드가 아닌 계좌는 파일을 쓰지 않고 만들어질 결정만 출력한다(초안 전용). 보유 종목의 가격과 손실 청산 규칙은 최신 종가로 판단하고, 시세를 못 받으면 보류로 보고한다."""
+    from datetime import datetime, timezone
+    from . import autonomy, evidence as E, learning, rules, store
+    from . import execute
+    fetch = fetch or execute.yahoo_daily
+    now = datetime.now(timezone.utc)
+    root = os.environ.get("AIROOT", "data/ai")
+    authored = os.environ.get("AI_AUTHORED", "ai")
+    cfg = autonomy.load(os.environ.get("AI_AUTONOMY", os.path.join(authored, "AUTONOMY.json")))
+    known = E.known_ids(root)
+    total = 0
+    for acct in ("gpt", "claude"):
+        mode = autonomy.mode(cfg, acct, authored)
+        ddir = os.path.join(root, "decisions", acct)
+        existing = set(n[:-5] for n in os.listdir(ddir)) if os.path.isdir(ddir) else set()
+        lessons = learning.load_lessons(authored, acct)
+        led = store.load_ledger(root, acct)
+        adir = os.path.join(authored, "analysis", acct)
+        for fn in sorted(os.listdir(adir)) if os.path.isdir(adir) else []:
+            if not fn.endswith(".json"):
+                continue
+            try:
+                a = json.load(open(os.path.join(adir, fn), encoding="utf-8"))
+            except ValueError:
+                print(acct, fn, "JSON 오류, 건너뜀")
+                continue
+            if a.get("status") != "approved_for_decision":
+                continue
+            ds, errs = rules.entry_decisions(a, now, known, lessons, existing)
+            last, val = latest_marks(led, fetch) if led["positions"] else ({}, {})
+            hits = rules.triggered_exits(a, led, last, val, now.date().isoformat())
+            ds += rules.exit_decisions(a, hits, now, existing)
+            for h in hits:
+                if "판단 불가" in h[2]:
+                    print(acct, fn, "보류:", h[0], h[2])
+            if errs:
+                print(acct, fn, "거부:", errs[:3])
+            for d in ds:
+                if mode == "autonomous":
+                    os.makedirs(ddir, exist_ok=True)
+                    json.dump(d, open(os.path.join(ddir, d["decision_id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                    existing.add(d["decision_id"])
+                    total += 1
+                print(acct, "[쓰기]" if mode == "autonomous" else "[초안 전용, 쓰지 않음]", d["action"], d["ticker"], d.get("target_weight", "전량"))
+    print(f"결정 파일 {total}개 작성")
     return 0

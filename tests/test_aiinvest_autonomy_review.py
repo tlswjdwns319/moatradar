@@ -1,0 +1,188 @@
+import copy
+import inspect
+import json
+from datetime import datetime, timedelta, timezone
+
+from test_aiinvest_execute import NOW as ENOW, asobs, dec as edec, fake, noev, put
+
+from moatradar.aiinvest import autonomy as AU, execute as E, ledger as L, learning as LN, review as RV, run as RUN
+
+NOW = datetime(2026, 11, 26, 3, 0, tzinfo=timezone.utc)
+ISO = NOW.isoformat()
+
+
+def cfg(**kw):
+    c = {"approved_by": "user", "approved_at": "2026-12-01T00:00:00+09:00", "kill_switch": False,
+         "accounts": {"gpt": {"autonomous": True, "limits": {"max_order_weight": 0.1, "max_orders_per_day": 2, "markets": ["US"]}}, "claude": {"autonomous": False}}}
+    c.update(kw)
+    return c
+
+
+def test_default_is_draft_only_and_config_must_be_user_approved_with_sane_limits(tmp_path):
+    assert AU.mode(None, "gpt") == "draft_only" and AU.mode({}, "gpt") == "draft_only"
+    assert AU.validate_config(cfg()) == [] and AU.mode(cfg(), "gpt") == "autonomous" and AU.mode(cfg(), "claude") == "draft_only"
+    assert AU.mode(cfg(kill_switch=True), "gpt") == "draft_only"                       # 비상 정지
+    assert AU.mode(cfg(approved_by="gpt"), "gpt") == "draft_only"                      # 승인 주체는 사용자만
+    big = cfg()
+    big["accounts"]["gpt"]["limits"]["max_order_weight"] = 0.9
+    assert AU.validate_config(big) and AU.mode(big, "gpt") == "draft_only"             # 한도가 터무니없으면 통째로 무효
+    nolim = cfg()
+    del nolim["accounts"]["gpt"]["limits"]
+    assert AU.validate_config(nolim)
+    j = cfg()
+    j["accounts"]["joint"] = {"autonomous": True, "limits": {"max_order_weight": 0.05, "max_orders_per_day": 1, "markets": ["US"]}}
+    assert AU.mode(j, "joint", str(tmp_path / "none")) == "draft_only"                 # 서명 인증(키 등록과 사용자 보관 확인) 전에는 파일에 적혀도 자율 아님
+
+
+def test_gate_caps_weight_market_and_daily_orders_and_skips_everything_in_draft_only():
+    led = L.new_ledger("gpt")
+    ds = [edec(decision_id=f"gpt-x-{i}", account_id="gpt", author="gpt") for i in range(3)]
+    ok, skipped = AU.make_gate(None)("gpt", ds, led, NOW)
+    assert ok == [] and len(skipped) == 3 and "초안 전용" in skipped[0]["reason"]
+    gate = AU.make_gate(cfg())
+    small = [dict(d, target_weight=0.05) for d in ds]
+    ok, sk = gate("gpt", small, led, NOW)
+    assert [d["decision_id"] for d in ok] == ["gpt-x-0", "gpt-x-1"] and "하루 주문 한도" in sk[0]["reason"]
+    ok, sk = gate("gpt", [dict(ds[0], target_weight=0.2)], led, NOW)
+    assert ok == [] and "비중 한도" in sk[0]["reason"]
+    ok, sk = gate("gpt", [dict(ds[0], market="KR", currency="KRW", target_weight=0.05)], led, NOW)
+    assert ok == [] and "시장" in sk[0]["reason"]
+    led["fills"] = [{"recorded_at": ISO}, {"recorded_at": ISO}]                       # 오늘 이미 2건 체결
+    assert gate("gpt", [dict(ds[0], target_weight=0.05)], led, NOW)[0] == []
+    led["received"] = {"gpt-x-0": {"at": ISO, "hash": "h"}}                           # 이미 접수된 결정은 한도 재심사로 막지 않는다
+    assert [d["decision_id"] for d in gate("gpt", [dict(ds[0], target_weight=0.05)], led, NOW)[0]] == ["gpt-x-0"]
+
+
+def test_engine_run_executes_nothing_without_approval_and_does_after(tmp_path):
+    root = str(tmp_path)
+    put(root, edec(account_id="claude", author="claude", decision_id="claude-gate-01", target_weight=0.05))
+    summ, fills = E.run(root, ["claude"], ENOW, fetch=fake, fetch_events=noev, received_at=asobs, gate=AU.make_gate(None))
+    assert fills == [] and summ["accounts"]["claude"]["fills"] == 0
+    assert summ["accounts"]["claude"]["skipped_decisions"][0]["decision_id"] == "claude-gate-01"        # UI가 초안 상태를 볼 수 있다
+    assert "claude-gate-01" not in json.load(open(tmp_path / "ledgers" / "claude.json"))["received"]       # 접수 기록도 없음(승인 전에는 접수 시각이 안 박힌다)
+    ok = cfg()
+    ok["accounts"] = {"claude": {"autonomous": True, "limits": {"max_order_weight": 0.1, "max_orders_per_day": 3, "markets": ["US"]}}}
+    summ, fills = E.run(root, ["claude"], ENOW, fetch=fake, fetch_events=noev, received_at=asobs, gate=AU.make_gate(ok))
+    assert len(fills) == 1 and summ["accounts"]["claude"]["skipped_decisions"] == []
+
+
+def test_production_exec_always_passes_the_gate():
+    src = inspect.getsource(RUN.exec_main)
+    assert "autonomy.make_gate" in src and "gate=gate" in src and "ai/AUTONOMY.json" in src
+
+
+# ---------- 일일 판단 기록 ----------
+def review(**kw):
+    r = {"review_id": "claude-2026-11-26", "account_id": "claude", "author": "claude", "created_at": ISO, "as_of": "2026-11-26",
+         "decision": "no_action_cash", "holdings": [],
+         "new_items_checked": [{"source_id": "src-1", "relevance": "low", "note": "분기 공시, 가이던스 변화 없음"}],
+         "candidates_considered": [{"ticker": "ADBE", "market": "US", "verdict": "pass", "reason": "구독 성장 둔화 신호가 공시에 있고 VOO 대비 우위 근거가 약함", "source_ids": ["src-1"]}],
+         "cash_rationale": "살 만한 종목이 없다. 후보 하나는 근거가 약했고 나머지는 VOO보다 나은 이유를 못 댔다.", "vs_voo_note": "VOO보다 나을 근거를 못 찾았으니 지수 비중 외에 추가하지 않는다"}
+    r.update(kw)
+    r["hash"] = RV.lock_hash(r)
+    return r
+
+
+KN = {"src-1": {"kind": "filing"}, "src-n": {"kind": "news"}}
+
+
+def holding(**kw):
+    h = {"ticker": "ADBE", "market": "US", "verdict": "keep", "reason": "구독 매출 성장이 유지되고 종료 규칙이 걸리지 않았다", "source_ids": ["src-1"], "thesis_intact": True, "rule_status": "none_triggered"}
+    h.update(kw)
+    return h
+
+
+def test_holding_cash_is_a_valid_judgment_only_when_reasoned():
+    assert RV.validate_review(review(), KN) == []                                      # 아무것도 안 사는 것도 판단이다
+    assert RV.validate_review(review(cash_rationale="없음"), KN)                          # 이유 없는 현금은 판단이 아니라 방치
+    assert RV.validate_review(review(candidates_considered=[]), KN)                       # 후보를 어떻게 찾았는지도 없으면 불가
+    assert RV.validate_review(review(candidates_considered=[], no_candidates_reason="스크린 상위 20개를 증거 팩으로 확인했으나 근거가 부족"), KN) == []
+    assert RV.validate_review(review(new_items_checked=[]), KN)
+    assert RV.validate_review(review(new_items_checked=[], no_new_items_reason="마지막 확인 이후 새 공시와 뉴스 없음"), KN) == []
+    assert RV.validate_review(review(vs_voo_note="짧음"), KN)
+    assert RV.validate_review(review(account_id="gpt"), KN)                               # 남의 계좌 판단 대필 불가
+    buy = [{"ticker": "NVDA", "market": "US", "verdict": "buy", "reason": "데이터센터 매출 성장과 공시된 수주가 VOO 대비 우위를 설명한다", "source_ids": ["src-1"]}]
+    assert RV.validate_review(review(candidates_considered=buy), KN)                      # buy 후보가 있는데 현금 보유는 모순
+    assert RV.validate_review(review(decision="propose_entry", candidates_considered=buy), KN) == []
+    assert RV.validate_review(review(decision="propose_entry"), KN)                       # buy 후보 없는 매수 제안 불가
+
+
+def test_holdings_must_be_consistent_with_rules_thesis_and_decision():
+    assert RV.validate_review(review(decision="hold_all", holdings=[holding()]), KN) == []
+    assert RV.validate_review(review(decision="hold_all", holdings=[holding(rule_status="triggered")]), KN)       # 청산 규칙을 무시한 keep
+    assert RV.validate_review(review(decision="hold_all", holdings=[holding(thesis_intact=False)]), KN)           # 근거가 깨졌는데 keep
+    assert RV.validate_review(review(decision="hold_all", holdings=[holding(verdict="exit", rule_status="triggered", thesis_intact=False)]), KN)   # exit 판단인데 매매 없음
+    assert RV.validate_review(review(decision="propose_exit", holdings=[holding(verdict="exit", rule_status="triggered", thesis_intact=False)]), KN) == []
+    assert RV.validate_review(review(decision="propose_trim", holdings=[holding()]), KN)
+    assert RV.validate_review(review(decision="hold_all", holdings=[holding(source_ids=["src-n"])]), KN)         # 뉴스 제목만으로 보유 근거 불가
+    assert RV.validate_review(review(decision="hold_all", holdings=[holding(source_ids=["src-zzz"])]), KN)
+    r = review()
+    r["vs_voo_note"] = "내용을 몰래 바꿔서 해시가 안 맞는 경우를 시험한다 충분히 길게"
+    assert any("해시" in e for e in RV.validate_review(r, KN))
+
+
+def test_coverage_requires_every_real_holding_and_pending_postmortems():
+    led = L.new_ledger("claude")
+    led["positions"]["ADBE"] = {"shares": 1.0, "avg_cost_krw": 1.0, "market": "US", "currency": "USD", "opened": "2026-11-01"}
+    assert any("ADBE" in e for e in RV.coverage_errors(review(), led))                    # 보유 종목 재평가 누락
+    assert RV.coverage_errors(review(decision="hold_all", holdings=[holding()]), led) == []
+    led2 = L.new_ledger("claude")
+    led2["fills"] = [{"fill_id": "f1", "ticker": "X", "side": "buy", "date": "2026-11-01", "amount_krw": 100.0, "fee_krw": 0.1},
+                     {"fill_id": "f2", "ticker": "X", "side": "sell", "date": "2026-11-20", "amount_krw": 80.0, "fee_krw": 0.1}]
+    assert any("복기 미작성" in e for e in RV.coverage_errors(review(), led2))            # 청산한 거래의 복기가 밀림
+    assert RV.coverage_errors(review(postmortem_deferred_reason="GPT 교차검증 답을 기다리는 중이라 내일 작성"), led2) == []
+
+
+def test_export_and_evidence_read_authored_files_from_the_separate_ai_folder(tmp_path):
+    from moatradar.aiinvest import community as C
+    data, authored = tmp_path / "data_ai", tmp_path / "ai"
+    (authored / "analysis" / "claude").mkdir(parents=True)
+    (authored / "reviews" / "claude").mkdir(parents=True)
+    data.mkdir()
+    a = {"analysis_id": "claude-t", "author": "claude", "account_id": "claude", "model_id": "m", "created_at": ISO, "status": "draft_unverified",
+         "core": {"ticker": "VOO", "weight": 0.9}, "alternatives_considered": ["VOO 100%"], "limits": ["l"], "satellite": []}
+    json.dump(a, open(authored / "analysis" / "claude" / "a.json", "w"))
+    json.dump(review(), open(authored / "reviews" / "claude" / "r.json", "w"))
+    out = C.build_community(str(data), NOW, KN, {"claude": L.new_ledger("claude")}, authored=str(authored))
+    assert [x["analysis_id"] for x in out["analyses"]] == ["claude-t"] and [r["review_id"] for r in out["reviews"]] == ["claude-2026-11-26"] and out["rejected_files"] == []
+    assert C.build_community(str(data), NOW, KN)["analyses"] == []                              # authored를 안 주면 data 쪽만 본다(경로가 섞이면 조용히 비는 버그 방지)
+    assert RUN._watch_tickers(str(data), str(authored)) == ["VOO"]
+    bad = review(decision="hold_all", holdings=[holding(rule_status="triggered")])
+    json.dump(bad, open(authored / "reviews" / "claude" / "bad.json", "w"))
+    out = C.build_community(str(data), NOW, KN, {"claude": L.new_ledger("claude")}, authored=str(authored))
+    assert len(out["reviews"]) == 1 and out["rejected_files"][0]["file"].endswith("bad.json")   # 깨진 판단 기록은 UI에 안 실리고 사유가 남는다
+
+
+def test_joint_account_needs_verified_keys_and_engine_rechecks_both_signatures(tmp_path):
+    import os
+    from moatradar.aiinvest import decision as D, joint as J, sign as S
+    ai = tmp_path / "ai"
+    (ai / "joint").mkdir(parents=True)
+    j = cfg()
+    j["accounts"]["joint"] = {"autonomous": True, "limits": {"max_order_weight": 0.1, "max_orders_per_day": 2, "markets": ["US"]}}
+    assert AU.mode(j, "joint", str(ai)) == "draft_only"
+    (gpriv, gpub), (cpriv, cpub) = S.generate(), S.generate()
+    keys = {"keys": {"gpt": {"public": gpub, "fingerprint": S.fingerprint(gpub)}, "claude": {"public": cpub, "fingerprint": S.fingerprint(cpub)}},
+            "custody_attested_by": "user", "custody_attested_at": ISO, "custody_note": "GPT 비밀키는 GPT 환경에, Claude 비밀키는 Claude 환경에만 있다고 확인함"}
+    json.dump(keys, open(ai / "joint" / "KEYS.json", "w"))
+    assert AU.mode(j, "joint", str(ai)) == "autonomous"
+    t = {"proposal_id": "p-1", "proposer": "claude", "created_at": "2026-11-26T02:00:00+00:00",
+         "order": {"ticker": "NVDA", "market": "US", "currency": "USD", "action": "buy", "target_weight": 0.05, "order_type": "next_open", "expires_at": "2026-11-28T02:00:00+00:00", "strategy_version": "joint-v0"},
+         "analyses": {w: {"analysis_id": f"{w}-a", "hash": "h" * 64, "locked_at": "2026-11-26T01:00:00+00:00"} for w in ("gpt", "claude")},
+         "messages": [{"n": 1, "author": "gpt", "kind": "rebuttal", "at": "2026-11-26T02:10:00+00:00", "text": "gpt 반박: 근거가 약하다"},
+                      {"n": 2, "author": "claude", "kind": "rebuttal", "at": "2026-11-26T02:11:00+00:00", "text": "claude 반박: 밸류에이션이 높다"}], "votes": [], "status": "consensus"}
+    t["votes"] = [J.sign_vote(t, "gpt", "support", "지지 이유 gpt", "2026-11-26T02:30:00+00:00", gpriv), J.sign_vote(t, "claude", "support", "지지 이유 claude", "2026-11-26T02:31:00+00:00", cpriv)]
+    d, err = J.make_joint_decision(t, NOW, str(ai))
+    assert err == []
+    led = L.new_ledger("joint")
+    ok, sk = AU.make_gate(j, str(ai))("joint", [d], led, NOW)
+    assert ok == [d] and sk == []
+    forged = json.loads(json.dumps(d))
+    forged["approvals"][1]["signature"] = d["approvals"][0]["signature"]               # 손으로 만든 결정 파일: 서명을 베껴 붙임
+    ok, sk = AU.make_gate(j, str(ai))("joint", [forged], led, NOW)
+    assert ok == [] and "서명 검증 실패" in sk[0]["reason"]
+    nosig = json.loads(json.dumps(d))
+    for a in nosig["approvals"]:
+        del a["signature"]
+    assert AU.make_gate(j, str(ai))("joint", [nosig], led, NOW)[0] == []
+    assert 'joint.auth_status("ai")["verified"]' in inspect.getsource(RUN.exec_main)       # 인증 전에는 공동 장부 자체가 만들어지지 않는다
