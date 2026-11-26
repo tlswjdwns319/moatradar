@@ -1,0 +1,19 @@
+{
+  "id": "./app",
+  "name": "MoatRadar 모의투자",
+  "short_name": "MoatRadar",
+  "start_url": "./app",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#17171c",
+  "theme_color": "#17171c",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./moatradar-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
