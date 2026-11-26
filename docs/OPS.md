@@ -20,3 +20,6 @@
 - 기존 paper 실행에서 보유/대기 합집합의 소개를 자동 수집하고, 어느 계좌에도 남지 않은 종목은 소개 캐시에서 제외한다. 거래 장부와 가격 이력은 보존한다.
 - `python .github/scripts/missing_profiles.py .`는 자동 수집 캐시의 미확인 종목만 출력한다. 일시 실패는 자동 재시도하며, 장시간 미해결 항목만 담당자에게 전달한다. 상세 계약은 docs/PROFILE_CACHE.md 참고.
 
+
+## 배포
+- Cloudflare Pages 빌드는 저장소 스크립트(scripts/build_pages.py) 하나로 관리한다. 자세한 방식, 허용 목록, 실패 시 확인법은 docs/DEPLOY.md 참고. UI 수정은 docs/ 아래 파일만 바꾸면 main 병합 후 자동 배포된다.
