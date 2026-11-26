@@ -1,0 +1,384 @@
+{
+ "built_at": "2026-11-26T01:13:11.999153+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T01:00:00+00:00",
+   "source_id": "src-af93f06be2341adc",
+   "ticker": "NVDA",
+   "title": "'Alarming, if unsurprising': Trump administration cut corners with hasty Nvidia investigation, former CIA officer warns",
+   "url": "https://finance.yahoo.com/technology/articles/alarming-unsurprising-trump-administration-cut-010000318.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T00:58:51+00:00",
+   "source_id": "src-82504ad459001c6d",
+   "ticker": "NVDA",
+   "title": "Dow Jones Futures Rise; Market Goes On Wild Ride As Nasdaq Slashes Losses",
+   "url": "https://finance.yahoo.com/m/158e82fc-b889-34b6-8704-99a49e9a83ae/dow-jones-futures-rise%3B.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T00:32:00+00:00",
+   "source_id": "src-7f66381d03ae0c95",
+   "ticker": "NVDA",
+   "title": "Vertex Pharmaceuticals Has Turned $10,000 Into $61,660 Over 10 Years. Here's What Could Come Next",
+   "url": "https://www.fool.com/investing/2026/11/25/vertex-pharmaceuticals-has-turned-10000-into-x-ove/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T00:30:39+00:00",
+   "source_id": "src-889527a2174aeeb8",
+   "ticker": "NVDA",
+   "title": "Why CleanSpark Stock Was a Winner on Wednesday",
+   "url": "https://www.fool.com/investing/2026/11/25/why-cleanspark-stock-was-a-winner-on-wednesday/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T00:09:50+00:00",
+   "source_id": "src-d40e033409e50fd4",
+   "ticker": "NVDA",
+   "title": "S&P 500, Nasdaq End Lower But Dow Rebounds As Traders Rotate Out Of AI — NVDA, SPCX, PANW  In Focus",
+   "url": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-end-lower-but-dow-rebounds-as-traders-rotate-out-of-ai-nvda-spcx-panw-in-focus/cNbx21AR9mC?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T23:48:02+00:00",
+   "source_id": "src-ca48588812d097b0",
+   "ticker": "NVDA",
+   "title": "Here’s How Many Coca-Cola Shares It Takes to Earn $1,300 Every Quarter in Dividends",
+   "url": "https://www.fool.com/investing/2026/11/25/heres-how-many-coca-cola-shares-it-takes-to-earn-1300-every-quarter-in-dividends/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T23:39:02+00:00",
+   "source_id": "src-ed23f520d4687ffc",
+   "ticker": "NVDA",
+   "title": "Altimeter’s Brad Gerstner Says Nvidia Was Priced for “Negative Growth for 2028 and 2029.” Wall Street Expects 29%",
+   "url": "https://www.tikr.com/blog/altimeters-brad-gerstner-says-nvidia-was-priced-for-negative-growth-for-2028-and-2029-wall-street-expects-29?ref=yahoofinance&tlnk=yf-261125-3qj6vf95&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T23:37:44+00:00",
+   "source_id": "src-ea37c75caab73408",
+   "ticker": "NVDA",
+   "title": "Applied Digital Dropped 14% in a Week Despite a $5.4 Billion Lease. Lucid Still Sees 227% Upside",
+   "url": "https://www.tikr.com/blog/applied-digital-dropped-14-in-a-week-despite-a-5-4-billion-lease-lucid-still-sees-227-upside?ref=yahoofinance&tlnk=yf-261125-mhcw2483&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T23:24:02+00:00",
+   "source_id": "src-8706c0b58ab121a8",
+   "ticker": "NVDA",
+   "title": "If SpaceX and Tesla Merge Next Year, Here's What a $5,000 Investment in the Combined Company Could Be Worth by the End of 2028",
+   "url": "https://www.fool.com/investing/2026/11/25/if-spacex-and-tesla-merge-next-year-here-s-what-a-usd5-000-investment-in-the-combined-company-could-be-worth-by-the-end-of-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T23:20:28+00:00",
+   "source_id": "src-1aeae2d409fed6dc",
+   "ticker": "NVDA",
+   "title": "'Big Short' Investor Michael Burry Just Closed His Bet Against the Nasdaq. Here's What Investors Should Do Now",
+   "url": "https://www.fool.com/investing/2026/11/25/big-short-investor-michael-burry-just-closed-his-bet-against-the-nasdaq-here-s-what-investors-should-do-now/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T23:18:05+00:00",
+   "source_id": "src-f8a9a9b1d9777a6a",
+   "ticker": "NVDA",
+   "title": "The Nvidia Scandal Set Off a Chip Crackdown in Congress. Which Stocks Are Most at Risk?",
+   "url": "https://www.fool.com/investing/2026/11/25/the-nvidia-scandal-set-off-a-chip-crackdown-in-congress-which-stocks-are-most-at-risk/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T22:56:36+00:00",
+   "source_id": "src-783a9949aea0de3a",
+   "ticker": "NVDA",
+   "title": "Trump heads to Arizona next week for a high-stakes expansion of TSMC's computer chip factories",
+   "url": "https://finance.yahoo.com/technology/articles/trump-heads-arizona-next-week-225636899.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T22:45:09+00:00",
+   "source_id": "src-2448e0048f6ba434",
+   "ticker": "NVDA",
+   "title": "CoreWeave Stock Could Soar 125%, According to One Wall Street Analyst, Even After a Price Target Cut. Is It a Buy?",
+   "url": "https://www.fool.com/investing/2026/11/25/coreweave-stock-could-soar-130-according-to-one-wall-street-analyst-even-after-a-price-target-cut-is-it-a-buy/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T22:44:32+00:00",
+   "source_id": "src-67876b739728f017",
+   "ticker": "NVDA",
+   "title": "S&P considers Nvidia credit downgrade over governance and ‘key man’ risks",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/p-considers-nvidia-credit-downgrade-224432360.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T22:43:01+00:00",
+   "source_id": "src-86ad80937f7096ca",
+   "ticker": "NVDA",
+   "title": "2 Billionaire Funds Dumped AMD Last Quarter. Is It a Sell?",
+   "url": "https://www.fool.com/investing/2026/11/25/2-billionaire-funds-dumped-amd-last-quarter-is-it-a-sell/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 55759759306.69281,
+    "avg_vol20": 337302960.0,
+    "bars": 250,
+    "currency": "USD",
+    "high52": 239.24000549316406,
+    "last_close": 155.3800048828125,
+    "last_date": "2026-11-24",
+    "low52": 125.52999877929688,
+    "ret_12m": -0.13802280251972343,
+    "ret_1m": -0.2806481255425347,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "market",
+   "published_at": "2026-11-24",
+   "source_id": "src-5ee45b033a198035",
+   "ticker": "NVDA",
+   "title": "시세 요약 2026-11-24",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-23",
+   "source_id": "src-a5aef0461bbee598",
+   "ticker": "NVDA",
+   "title": "8-K 2026-11-23",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-17",
+   "source_id": "src-9ec5668b86652061",
+   "ticker": "NVDA",
+   "title": "8-K 2026-11-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/nvda-20261117.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-12",
+   "source_id": "src-a9ccc4d1d525e45a",
+   "ticker": "NVDA",
+   "title": "8-K 2026-11-12",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "filing",
+   "published_at": "2026-09-03",
+   "source_id": "src-af07035ce1530627",
+   "ticker": "NVDA",
+   "title": "8-K 2026-09-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000078/nvda-20260902.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-26",
+   "source_id": "src-537c63ec1d5bf3ce",
+   "ticker": "NVDA",
+   "title": "10-Q 2026-08-26",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-26",
+   "source_id": "src-3390d111575dc522",
+   "ticker": "NVDA",
+   "title": "8-K 2026-08-26",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/nvda-20260826.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-17",
+   "source_id": "src-3611ed17d0611699",
+   "ticker": "NVDA",
+   "title": "8-K 2026-08-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000069/nvda-20260817.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "shares_as_of": "2026-08-21",
+    "shares_outstanding": 24100000000,
+    "ytd": {
+     "cfo": {
+      "end": "2026-07-26",
+      "start": "2026-01-26",
+      "val": 74421000000
+     },
+     "net_income": {
+      "end": "2026-07-26",
+      "start": "2026-04-27",
+      "val": 59688000000
+     },
+     "operating_income": {
+      "end": "2026-07-26",
+      "start": "2026-04-27",
+      "val": 63734000000
+     },
+     "revenue": {
+      "end": "2026-07-26",
+      "start": "2026-04-27",
+      "val": 96221000000
+     }
+    },
+    "ytd_quarter_end": "2026-07-26"
+   },
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "financial",
+   "published_at": "2026-07-26",
+   "source_id": "src-fb2ab21babde96bb",
+   "ticker": "NVDA",
+   "title": "주식수와 최근 10-Q 누계 2026-07-26 (SEC)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-02",
+   "source_id": "src-270423ef95e187cb",
+   "ticker": "NVDA",
+   "title": "8-K 2026-07-02",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000060/nvda-20260628.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-30",
+   "source_id": "src-ce42f7a1f20beb60",
+   "ticker": "NVDA",
+   "title": "8-K 2026-06-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000056/nvda-20260624.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-18",
+   "source_id": "src-fa73e2dd646b0839",
+   "ticker": "NVDA",
+   "title": "8-K 2026-06-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119312526275783/d48176d8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 206803000000,
+    "capex": 138735000,
+    "cfo": 102718000000,
+    "equity": 157293000000,
+    "liabilities": 49510000000,
+    "mixed_periods": true,
+    "net_income": 120067000000,
+    "operating_income": 130387000000,
+    "period_end": "2026-01-25",
+    "revenue": 215938000000
+   },
+   "fetched_at": "2026-11-26T01:13:11.999153+00:00",
+   "kind": "financial",
+   "published_at": "2026-01-25",
+   "source_id": "src-a9c2f59d673be97d",
+   "ticker": "NVDA",
+   "title": "연간 재무 2026-01-25 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  }
+ ],
+ "ticker": "NVDA"
+}
