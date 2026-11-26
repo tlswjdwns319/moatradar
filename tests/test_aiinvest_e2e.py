@@ -49,9 +49,8 @@ def test_approved_analysis_flows_to_ledger_within_limits_and_is_idempotent(tmp_p
     gate = AU.make_gate(AU.load(str(ai / "AUTONOMY.json")), str(ai))
     now = datetime.now(timezone.utc) + timedelta(days=2)
     summ, fills = E.run(str(data), ["claude"], now, fetch=bars, fetch_events=lambda s: ({}, {}), received_at=lambda d: d["observed_at"], gate=gate)
-    assert [f["ticker"] for f in fills] == ["ADBE"]                               # 코어 VOO 85퍼센트는 주문당 25퍼센트 한도에 걸려 보류
-    sk = summ["accounts"]["claude"]["skipped_decisions"]
-    assert len(sk) == 1 and "VOO" in sk[0]["decision_id"].upper()
+    assert sorted(f["ticker"] for f in fills) == ["ADBE", "VOO"]                  # 시장 코어 VOO는 한도 예외, 위성 ADBE 7.5퍼센트는 한도 안
+    assert summ["accounts"]["claude"]["skipped_decisions"] == []
     _, fills2 = E.run(str(data), ["claude"], now, fetch=bars, fetch_events=lambda s: ({}, {}), received_at=lambda d: d["observed_at"], gate=gate)
     assert fills2 == []                                                           # 중복 체결 없음
     out = C.write_community(str(data), now, EV.known_ids(str(data)), {"claude": S.load_ledger(str(data), "claude")}, str(ai))
@@ -205,3 +204,117 @@ def test_key_registry_is_not_reported_as_a_rejected_thread(tmp_path):
     json.dump({"keys": {}}, open(ai / "joint" / "KEYS.json", "w"))
     out = C.build_community(str(data), datetime.now(timezone.utc), {}, {}, authored=str(ai))
     assert out["rejected_files"] == [] and out["joint"]["threads"] == []
+
+
+def sweeps(data):
+    d = data / "decisions" / "claude"
+    return sorted(f for f in os.listdir(d) if "sweep" in f)
+
+
+def test_surplus_cash_from_dividends_or_sales_is_reinvested_in_core_but_planned_cash_and_dust_are_not(tmp_path, monkeypatch):
+    data, ai = hold_adbe(tmp_path, monkeypatch)
+    RUN.decide_main(fetch=bars)
+    assert sweeps(data) == []                                                           # 계획된 현금(7.5퍼센트)은 건드리지 않는다
+    led = S.load_ledger(str(data), "claude")
+    led["cash_krw"] += 50000                                                             # 잔돈 수준
+    S.save_ledger(str(data), led)
+    RUN.decide_main(fetch=bars)
+    assert sweeps(data) == []
+    led["cash_krw"] += 1500000                                                           # 배당이나 매도 대금으로 생긴 여분
+    S.save_ledger(str(data), led)
+    RUN.decide_main(fetch=bars)
+    fs = sweeps(data)
+    d = json.load(open(data / "decisions" / "claude" / fs[0]))
+    assert len(fs) == 1 and d["ticker"] == "VOO" and d["action"] == "buy" and 0.1 < d["target_weight"] < 0.16
+    RUN.decide_main(fetch=bars)
+    assert sweeps(data) == fs                                                            # 같은 날 중복 없음
+
+
+def test_sweep_needs_a_held_core_valid_analysis_and_quotes(tmp_path, monkeypatch):
+    from moatradar.aiinvest import ledger as LG, rules as RL
+    a, _ = approved()
+    now = datetime.now(timezone.utc)
+    led = LG.new_ledger("claude")
+    led["cash_krw"] = 10000000.0
+    assert RL.sweep_decisions(a, led, {}, now) == ([], ["코어 미보유(첫 진입 전)"])        # 첫 진입 전에 현금 전부를 재투자하면 진입 결정과 겹친다
+    led["positions"]["VOO"] = {"shares": 10.0, "avg_cost_krw": 700000.0, "market": "US", "currency": "USD", "opened": "2026-11-20"}
+    led["positions"]["ADBE"] = {"shares": 5.0, "avg_cost_krw": 300000.0, "market": "US", "currency": "USD", "opened": "2026-11-20"}
+    assert RL.sweep_decisions(a, led, {"VOO": 7000000.0}, now)[0] == []               # 평가액을 모르는 보유 종목이 있으면 판단 보류
+    bad = dict(a, hash="0" * 64)
+    assert RL.sweep_decisions(bad, led, {"VOO": 7e6, "ADBE": 1.5e6}, now)[0] == []
+    ds, err = RL.sweep_decisions(a, led, {"VOO": 7e6, "ADBE": 1.5e6}, now)
+    d = ds[0]
+    assert err == [] and len(ds) == 1 and d["ticker"] == "VOO"
+    led["positions"]["ADBE"]["shares"] = 0.0                                             # 위성을 청산했고 매도 기록이 있으면 그 몫도 재투자 대상
+    led["fills"] = [{"side": "sell", "ticker": "ADBE"}]
+    full = RL.sweep_decisions(a, led, {"VOO": 7e6, "ADBE": 1.5e6}, now)[0][0]["target_weight"]
+    less = RL.sweep_decisions(a, led, {"VOO": 7e6, "ADBE": 1.5e6}, now, committed_weight=0.1)[0][0]["target_weight"]
+    assert abs((full - less) - 0.1) < 0.001                                              # 이미 약속된 재투자 비중은 다시 쓰지 않는다
+    assert RL.sweep_decisions(a, led, {"VOO": 7e6, "ADBE": 1.5e6}, now, exclude=("VOO",))[0] == []
+    d2 = RL.sweep_decisions(a, led, {"VOO": 7e6}, now)[0][0]
+    assert d2["target_weight"] > 0.05
+
+    from moatradar.aiinvest import analysis as AN
+    led["positions"]["ADBE"]["shares"] = 5.0
+    led["fills"] = []
+    def pol(**r):
+        b = dict(a, reinvest=r)
+        b.pop("hash"); b["hash"] = AN.lock_hash(b)
+        b["cross_checks"] = [{"author": "gpt", "verdict": "approve", "analyzed_hash": b["hash"], "at": "2026-11-26T00:00:00+00:00"}]
+        return b
+    val = {"VOO": 7e6, "ADBE": 1.5e6}
+    assert RL.sweep_decisions(pol(mode="hold_cash", reason="현금을 유지하는 판단"), led, val, now) == ([], [])      # 현금 유지도 정책
+    sp = RL.sweep_decisions(pol(mode="split", reason="수익은 보유 종목에도 나눈다", targets=[{"ticker": "VOO", "share": 0.5}, {"ticker": "ADBE", "share": 0.3}]), led, val, now)[0]
+    assert sorted(x["ticker"] for x in sp) == ["ADBE", "VOO"] and abs(sum(x["target_weight"] for x in sp) - 0.8 * d["target_weight"]) < 0.002   # 나머지 20퍼센트는 현금으로 남는다
+    led["positions"]["ADBE"]["shares"] = 0.0
+    assert [x["ticker"] for x in RL.sweep_decisions(pol(mode="split", reason="수익은 보유 종목에도 나눈다", targets=[{"ticker": "VOO", "share": 0.5}, {"ticker": "ADBE", "share": 0.5}]), led, {"VOO": 7e6}, now)[0]] == ["VOO"]   # 안 가진 위성에는 새 진입 안 함
+    for bad_pol in (dict(mode="split", reason="r" * 12, targets=[{"ticker": "TSLA", "share": 1}]), dict(mode="split", reason="r" * 12, targets=[{"ticker": "VOO", "share": 0.8}, {"ticker": "ADBE", "share": 0.5}]),
+                    dict(mode="yolo", reason="r" * 12), dict(mode="core", reason="짧")):
+        assert AN.validate_analysis(dict(a, reinvest=bad_pol))                                                   # 분석에 없는 종목, 합 초과, 모르는 모드, 이유 없음 거부
+
+
+def put_analysis(ai, name, **kw):
+    a, _ = approved(**kw)
+    json.dump(a, open(ai / "analysis" / "claude" / name, "w"))
+    return a
+
+
+def fund_surplus(data):
+    led = S.load_ledger(str(data), "claude")
+    led["cash_krw"] += 1500000
+    S.save_ledger(str(data), led)
+
+
+def test_only_the_latest_approved_analysis_reinvests_and_older_ones_cannot_double_allocate(tmp_path, monkeypatch):
+    data, ai = hold_adbe(tmp_path, monkeypatch)
+    put_analysis(ai, "b.json", analysis_id="claude-2026-11-27-second", created_at="2026-11-27T00:00:00+00:00")
+    fund_surplus(data)
+    RUN.decide_main(fetch=bars)
+    fs = sweeps(data)
+    assert len(fs) == 1 and "second" in fs[0]                                           # 같은 현금에 분석마다 sweep이 따로 붙지 않는다
+    RUN.decide_main(fetch=bars)
+    assert sweeps(data) == fs
+
+
+def test_latest_analysis_hold_cash_policy_wins_over_an_older_core_policy(tmp_path, monkeypatch):
+    data, ai = hold_adbe(tmp_path, monkeypatch)
+    put_analysis(ai, "b.json", analysis_id="claude-2026-11-27-second", created_at="2026-11-27T00:00:00+00:00", reinvest={"mode": "hold_cash", "reason": "당분간 현금을 유지한다"})
+    fund_surplus(data)
+    RUN.decide_main(fetch=bars)
+    assert sweeps(data) == []
+
+
+def test_no_reinvest_into_a_ticker_with_a_live_pending_order_and_pending_sweeps_count_as_committed(tmp_path, monkeypatch):
+    data, ai = hold_adbe(tmp_path, monkeypatch)
+    fund_surplus(data)
+    now = datetime.now(timezone.utc)
+    pend = {"decision_id": "claude-pending-voo-0001", "account_id": "claude", "author": "claude", "model_id": "m", "strategy_version": "v", "ticker": "VOO", "market": "US", "currency": "USD",
+            "action": "buy", "target_weight": 0.05, "order_type": "next_open", "observed_at": now.isoformat(), "expires_at": (now + timedelta(days=2)).isoformat(), "rationale": "r", "source_ids": [], "state": "proposed"}
+    json.dump(pend, open(data / "decisions" / "claude" / "claude-pending-voo-0001.json", "w"))
+    RUN.decide_main(fetch=bars)
+    assert sweeps(data) == []                                                           # VOO에 접수 전 매수가 살아 있으면 재투자를 얹지 않는다
+    os.remove(data / "decisions" / "claude" / "claude-pending-voo-0001.json")
+    RUN.decide_main(fetch=bars)
+    assert len(sweeps(data)) == 1
+    led = S.load_ledger(str(data), "claude")
+    assert AU.BENCHMARK_TICKERS and AU.make_gate(AU.load(str(ai / "AUTONOMY.json")), str(ai))("claude", [dict(pend, ticker="VOO", currency="KRW", target_weight=0.85, decision_id="x1")], led, now)[0] == []     # 시장은 US인데 통화가 KRW면 벤치마크 VOO가 아니므로 예외 없음

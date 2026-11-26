@@ -125,6 +125,40 @@ def parse_sec_facts(j, ticker, fetched_at):
                       dict(vals, period_end=end, mixed_periods=mixed))]
 
 
+def parse_sec_extra(j, ticker, fetched_at):
+    """SEC companyfacts에서 (1) 최신 발행주식수(dei)와 (2) 가장 최근 10-Q의 누계 수치를 항목 하나로. 시총 대비 현금흐름(주식수 x 종가)과 최근 사업 추세를 검증하려는 용도다.
+    누계(YTD)는 start와 end를 같이 적어 연간 수치와 섞어 쓰지 못하게 한다. 없는 값은 None으로 두고 추정하지 않는다."""
+    facts = j.get("facts") or {}
+    sh = None
+    for u in ((((facts.get("dei") or {}).get("EntityCommonStockSharesOutstanding")) or {}).get("units") or {}).get("shares", []):
+        if u.get("end") and (sh is None or (u["end"], u.get("filed", "")) > (sh["end"], sh.get("filed", ""))):
+            sh = u
+    gaap = facts.get("us-gaap") or {}
+    q_end = None
+    for tags in FACT_TAGS.values():
+        for t in tags:
+            for u in ((gaap.get(t) or {}).get("units") or {}).get("USD", []):
+                if u.get("form") == "10-Q" and u.get("end") and u.get("start") and (q_end is None or u["end"] > q_end):
+                    q_end = u["end"]
+    ytd = {}
+    if q_end:
+        for name, tags in FACT_TAGS.items():
+            best = None
+            for t in tags:
+                for u in ((gaap.get(t) or {}).get("units") or {}).get("USD", []):
+                    if u.get("form") == "10-Q" and u.get("end") == q_end and u.get("start") and (best is None or (u["end"], u["start"], u.get("filed", "")) > (best["end"], best["start"], best.get("filed", ""))):
+                        best = u
+                if best:
+                    break
+            if best and name in ("revenue", "operating_income", "net_income", "cfo", "capex"):    # 기간 흐름 항목만(잔액 항목은 제외)
+                ytd[name] = {"val": best["val"], "start": best["start"], "end": best["end"]}
+    if not sh and not ytd:
+        return []
+    end = q_end or sh["end"]
+    return [make_item("financial", ticker, f"sec-extra-{end}", f"주식수와 최근 10-Q 누계 {end} (SEC)", None, end, fetched_at,
+                      {"shares_outstanding": sh["val"] if sh else None, "shares_as_of": sh["end"] if sh else None, "ytd_quarter_end": q_end, "ytd": ytd})]
+
+
 def market_item(ticker, summary, fetched_at):
     """market.parse_summary 결과를 증거 항목으로."""
     return make_item("market", ticker, summary.get("last_date", ""), f"시세 요약 {summary.get('last_date')}", None, summary.get("last_date"), fetched_at, summary)
@@ -195,7 +229,7 @@ def collect(ticker, market, fetchers, now):
     at = now.isoformat()
     items, errors = [], []
     plan = [("summary", lambda r: [market_item(ticker, r, at)]), ("news", lambda r: parse_news_rss(r, ticker, at)),
-            ("facts", lambda r: parse_sec_facts(r, ticker, at)),
+            ("facts", lambda r: parse_sec_facts(r, ticker, at) + parse_sec_extra(r, ticker, at)),
             ("filings", lambda r: parse_sec_filings(r, ticker, at) if market == "US" else parse_dart_filings(r, ticker, at))]
     for name, parse in plan:
         f = fetchers.get(name)

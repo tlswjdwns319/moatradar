@@ -321,6 +321,7 @@ def decide_main(fetch=None):
             existing.add(did)
         lessons = learning.load_lessons(authored, acct)
         adir = os.path.join(authored, "analysis", acct)
+        approved = []
         for fn in sorted(os.listdir(adir)) if os.path.isdir(adir) else []:
             if not fn.endswith(".json"):
                 continue
@@ -329,18 +330,39 @@ def decide_main(fetch=None):
             except ValueError:
                 print(acct, fn, "JSON 오류, 건너뜀")
                 continue
-            if a.get("status") != "approved_for_decision":
+            if a.get("status") == "approved_for_decision":
+                approved.append((str(a.get("created_at")), fn, a))
+        approved.sort(key=lambda x: (x[0], x[1]))
+        busy, committed = set(), 0.0                         # 체결 안 된 채 살아 있는 주문이 있는 종목과, 이미 재투자로 약속된 비중
+        for did in existing:
+            try:
+                old = json.load(open(os.path.join(ddir, did + ".json"), encoding="utf-8"))
+                live = did not in led.get("received", {}) and D.parse_time(old["expires_at"]) > now
+            except (OSError, ValueError, KeyError, TypeError):
                 continue
+            if live:
+                busy.add(old.get("ticker"))
+                if old.get("action") == "buy" and "-sweep-" in did:
+                    committed += old.get("target_weight") or 0.0
+        for idx, (_, fn, a) in enumerate(approved):
+            active = idx == len(approved) - 1                # 계좌마다 활성 분석은 가장 최근 승인본 하나. 옛 승인본은 이미 보유한 포지션의 청산 규칙에만 쓴다(진입과 재투자는 중복 배정되므로 안 만든다)
             ds, errs = rules.entry_decisions(a, now, known, lessons, existing)
             if errs:
                 print(acct, fn, "거부(청산도 만들지 않음):", errs[:3])
                 continue
+            if not active:
+                ds = []
             last, val = latest_marks(led, fetch) if led["positions"] else ({}, {})
             hits = rules.triggered_exits(a, led, last, val, now.date().isoformat())
-            ds += rules.exit_decisions(a, hits, now, existing)
+            ex = rules.exit_decisions(a, hits, now, existing)
             for h in hits:
                 if "판단 불가" in h[2]:
                     print(acct, fn, "보류:", h[0], h[2])
+            if active:
+                skip = busy | {d["ticker"] for d in ex}      # 대기 중인 주문이나 오늘 청산하는 종목에는 재투자 안 함
+                sw, swerr = rules.sweep_decisions(a, led, val, now, existing, skip, committed) if val or not led["positions"] else ([], ["시세 없음"])
+                ds += sw
+            ds += ex
             for d in ds:
                 write(acct, mode, d)
                 existing.add(d["decision_id"])

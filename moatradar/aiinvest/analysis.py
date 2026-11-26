@@ -14,6 +14,31 @@ def lock_hash(a):
     return hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
+def reinvest_errors(a):
+    """재투자 정책(선택). 배당, 매도 대금, 수익으로 쌓인 여분 현금을 AI가 어디에 쓸지 분석에 미리 적어둔다(잠금 해시에 포함되어 바꾸려면 새 분석과 교차검증 필요).
+    mode: core(기본, 코어에 재투자), hold_cash(현금 유지도 판단), split(targets 비율대로 분할). targets는 이 분석의 코어나 위성 종목만, share 합 1 이하(나머지는 현금)."""
+    r = a.get("reinvest")
+    if r is None:
+        return []
+    if not isinstance(r, dict) or r.get("mode") not in ("core", "hold_cash", "split"):
+        return ["reinvest.mode는 core, hold_cash, split 중 하나"]
+    if r["mode"] == "split":
+        allowed = {a["core"]["ticker"]} | {s.get("ticker") for s in a.get("satellite", [])} if isinstance(a.get("core"), dict) else set()
+        t = r.get("targets")
+        if not isinstance(t, list) or not t:
+            return ["reinvest.targets 필요"]
+        tot = 0
+        for x in t:
+            if not isinstance(x, dict) or x.get("ticker") not in allowed or not (isinstance(x.get("share"), (int, float)) and not isinstance(x.get("share"), bool) and 0 < x["share"] <= 1):
+                return ["reinvest.targets는 이 분석의 코어나 위성 종목과 0 초과 1 이하 share"]
+            tot += x["share"]
+        if tot > 1 + 1e-9:
+            return ["reinvest.targets share 합이 1 초과"]
+    if not isinstance(r.get("reason"), str) or len(r["reason"].strip()) < 10:
+        return ["reinvest.reason 10자 이상(왜 이렇게 쓰는지)"]
+    return []
+
+
 def validate_analysis(a, policy=None):
     err = []
     if not isinstance(a, dict):
@@ -27,6 +52,7 @@ def validate_analysis(a, policy=None):
         return err
     if a["status"] not in STATUSES:
         err.append("status 오류")
+    err += reinvest_errors(a)
     if a["author"] not in ("gpt", "claude") or a["account_id"] not in ("gpt", "claude", "joint"):
         err.append("author 또는 account_id 오류")
     core = a["core"]
