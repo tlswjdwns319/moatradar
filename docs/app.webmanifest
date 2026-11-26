@@ -1,7 +1,7 @@
 {
   "id": "./app",
-  "name": "MoatRadar 모의투자",
-  "short_name": "MoatRadar",
+  "name": "Sonar v13",
+  "short_name": "Sonar v13",
   "start_url": "./app",
   "scope": "./",
   "display": "standalone",
@@ -10,7 +10,19 @@
   "lang": "ko",
   "icons": [
     {
-      "src": "./moatradar-icon.svg",
+      "src": "./sonar-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./sonar-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./moatradar-icon.svg?v=13",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
