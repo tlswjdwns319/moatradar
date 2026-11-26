@@ -4,7 +4,6 @@ import json
 import re
 from pathlib import Path
 
-import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("smoke_pages", ROOT / "scripts" / "smoke_pages.py")
@@ -82,10 +81,10 @@ def test_run_chooses_modes_without_leaking_tokens(capsys):
 
 def test_pages_watch_workflow_is_main_only_read_only_and_never_prints_secrets():
     text = (ROOT / ".github/workflows/pages-watch.yml").read_text(encoding="utf-8")
-    wf = yaml.safe_load(text)
-    assert wf[True] == {"check_run": {"types": ["completed"]}} and wf["permissions"] == {"contents": "read"}
-    job = wf["jobs"]["watch"]
-    assert "head_branch == 'main'" in job["if"] and "Cloudflare Pages" in job["if"]
+    assert re.search(r"on:\s*\n\s+check_run:\s*\n\s+types: \[completed\]", text)
+    assert re.search(r"permissions:\s*\n\s+contents: read", text) and "write" not in text.split("jobs:")[0]
+    cond = re.search(r"if: (.+)", text).group(1)
+    assert "head_branch == 'main'" in cond and "Cloudflare Pages" in cond
     assert "pull_request_target" not in text and "workflow_dispatch" not in text
     assert set(re.findall(r"secrets\.([A-Z_]+)", text)) <= {"MOATRADAR_TG_TOKEN", "MOATRADAR_TG_CHAT_ID", "CF_ACCESS_CLIENT_ID", "CF_ACCESS_CLIENT_SECRET"}
     for line in text.splitlines():
