@@ -62,4 +62,6 @@ def test_intraday_trigger_workflow_is_scoped():
     assert t.count("cron:") == 2 and 'cron: "*/15 0-6 * * 1-5"' in t and 'cron: "*/15 13-21 * * 1-5"' in t
     assert "python -m moatradar aitrigger" in t and "git add data/ai" in t and "git add ." not in t and "git add -A" not in t
     assert "moatradar-ai-exec" in t and "cancel-in-progress: false" in t
-    assert "secrets." not in t                                                      # 키가 필요 없다(시세만 읽음)
+    import re as _re
+    # 시세만 읽으므로 거래, 서명 관련 비밀은 없어야 한다. 텔레그램 알림용 두 개만 허용
+    assert set(_re.findall(r"secrets\.([A-Z0-9_]+)", t)) <= {"MOATRADAR_TG_TOKEN", "MOATRADAR_TG_CHAT_ID"}
