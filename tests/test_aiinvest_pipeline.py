@@ -41,6 +41,14 @@ def test_sec_and_dart_filings_and_facts_parsers():
     fin = E.parse_sec_facts(facts, "NVDA", ISO)[0]
     assert fin["data"]["revenue"] == 130e9 and fin["data"]["net_income"] == 72e9 and fin["data"]["cfo"] is None and fin["data"]["mixed_periods"] is False
     assert E.parse_sec_facts({"facts": {}}, "NVDA", ISO) == []       # 없으면 만들지 않는다
+    extra = {"facts": {"dei": {"EntityCommonStockSharesOutstanding": {"units": {"shares": [{"end": "2026-08-20", "val": 2.5e9, "filed": "2026-08-25"}, {"end": "2026-11-20", "val": 2.4e9, "filed": "2026-11-25"}]}}},
+                       "us-gaap": {"NetCashProvidedByUsedInOperatingActivities": {"units": {"USD": [{"form": "10-Q", "start": "2026-02-01", "end": "2026-10-31", "val": 40e9, "filed": "2026-11-25"},
+                                                                                                 {"form": "10-Q", "start": "2026-02-01", "end": "2026-07-31", "val": 25e9, "filed": "2026-08-25"}]}},
+                                   "Revenues": {"units": {"USD": [{"form": "10-K", "fp": "FY", "start": "2025-02-01", "end": "2026-01-31", "val": 130e9}]}}}}}
+    ex = E.parse_sec_extra(extra, "NVDA", ISO)[0]
+    assert ex["data"]["shares_outstanding"] == 2.4e9 and ex["data"]["shares_as_of"] == "2026-11-20"           # 가장 최근 주식수
+    assert ex["data"]["ytd"]["cfo"] == {"val": 40e9, "start": "2026-02-01", "end": "2026-10-31"} and "revenue" not in ex["data"]["ytd"]   # 최신 10-Q 누계만, 10-K 연간은 섞지 않는다
+    assert ex["source_id"] and E.validate_item(ex) == [] and E.parse_sec_extra({"facts": {}}, "NVDA", ISO) == []
 
 
 def test_collect_survives_one_failed_source_and_reports_it(tmp_path):
