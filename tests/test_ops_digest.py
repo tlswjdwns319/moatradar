@@ -34,3 +34,25 @@ def test_joint_not_assumed_active(tmp_path):
     text = build_digest(tmp_path, datetime(2026, 11, 26, tzinfo=timezone.utc))
     assert "공동투자: 장부 미게시" in text
     assert "등록 보고됨 (가동 여부 별도)" in text
+
+
+def test_panel_reuses_existing_pin(tmp_path, monkeypatch):
+    from moatradar import ops_digest
+    folder = tmp_path / "paper"
+    folder.mkdir()
+    (folder / "ledger_buffett.json").write_text(json.dumps({"pin_id": 123}))
+    monkeypatch.setenv("MOATRADAR_TG_CHAT_ID", "test-chat")
+    calls = []
+    monkeypatch.setattr(ops_digest.notify, "_api", lambda method, payload: calls.append((method, payload)) or {"ok": True})
+    assert ops_digest.update_panel(tmp_path) == 123
+    assert len(calls) == 1
+    assert calls[0][0] == "editMessageText"
+    assert calls[0][1]["message_id"] == 123
+
+
+def test_panel_missing_id_never_sends(tmp_path, monkeypatch):
+    import pytest
+    from moatradar import ops_digest
+    monkeypatch.setattr(ops_digest.notify, "_api", lambda *args: pytest.fail("unexpected send"))
+    with pytest.raises(RuntimeError, match="ID"):
+        ops_digest.update_panel(tmp_path)
