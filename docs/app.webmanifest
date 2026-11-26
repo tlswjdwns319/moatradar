@@ -1,7 +1,7 @@
 {
   "id": "./app",
-  "name": "MoatRadar 모의투자",
-  "short_name": "MoatRadar",
+  "name": "MoatRadar v13",
+  "short_name": "MoatRadar v13",
   "start_url": "./app",
   "scope": "./",
   "display": "standalone",
@@ -10,7 +10,7 @@
   "lang": "ko",
   "icons": [
     {
-      "src": "./moatradar-icon.svg",
+      "src": "./moatradar-icon.svg?v=13",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
