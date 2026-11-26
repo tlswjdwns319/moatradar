@@ -2,6 +2,7 @@
 명령(댓글 첫 줄):
   /joint-vote <proposal_id> <support|oppose|conditional> <이유 ...>
   /joint-say <proposal_id> <rebuttal|reply|concession>  (같은 줄 뒤와 다음 줄들이 본문)
+  /cross-check <PR번호> <approve|reject> <내가 본 분석 해시 64자> <직접 확인한 것(notes)>  (상대 AI가 분석 PR을 교차검증)
 허용 로그인과 AI의 대응은 저장소의 ai/joint/ACTORS.json(main의 것)이 정한다. 본문은 환경 변수로만 받는다(셸에 끼우지 않는다)."""
 import json
 import re
@@ -76,3 +77,22 @@ def parse(body):
             return None, "proposal, kind, 본문 형식 오류"
         return {"cmd": "say", "proposal": prop, "kind": kind, "text": body_text}, None
     return None, "알 수 없는 명령"
+
+
+HASH64 = re.compile(r"[0-9a-f]{64}")
+
+
+def parse_crosscheck(body):
+    """/cross-check 명령. (명령, 오류). 명령이 아니면 (None, None)."""
+    text = (body or "").replace("\r\n", "\n").strip()
+    first, _, rest = text.partition("\n")
+    if not first.startswith("/cross-check"):
+        return None, None
+    parts = first.split(None, 4)
+    if len(parts) < 4 or parts[0] != "/cross-check":
+        return None, "형식: /cross-check <PR번호> <approve|reject> <해시64자> <notes>"
+    _, pr, verdict, h = parts[:4]
+    notes = ((parts[4] if len(parts) > 4 else "") + ("\n" + rest if rest.strip() else "")).strip()
+    if not pr.isdigit() or int(pr) < 1 or verdict not in ("approve", "reject") or not HASH64.fullmatch(h) or not notes or len(notes) > 1500:
+        return None, "PR번호, approve 또는 reject, 소문자 64자 해시, notes(1500자 이하) 형식 오류"
+    return {"cmd": "crosscheck", "pr": int(pr), "verdict": verdict, "hash": h, "text": notes}, None
