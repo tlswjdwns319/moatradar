@@ -1,0 +1,36 @@
+from datetime import datetime, timezone
+import json
+
+from moatradar.ops_digest import build_digest, stamp, paper_state, ai_state
+
+
+def test_missing_data_never_reported_normal(tmp_path):
+    text = build_digest(tmp_path, datetime(2026, 11, 26, tzinfo=timezone.utc))
+    assert "요약 미확인" in text
+    assert "장부 미게시" in text
+    assert "데이터 미확인" in text
+    assert "평가 완료" not in text
+
+
+def test_account_states():
+    assert paper_state({"valuation_complete": True, "unpriced": []}) == "평가 완료"
+    assert paper_state({"valuation_complete": True, "unpriced": ["AAPL"]}) == "평가 불완전"
+    assert paper_state({"valuation_complete": True, "unpriced": [], "stale_prices": ["AAPL"]}) == "이전 시세 포함"
+    assert ai_state({"marks_missing": ["AAPL"]}) == "시세 누락"
+    assert ai_state({"history": [{"valuation_complete": True}], "fills": 0}) == "평가 완료 (체결 누적 0건)"
+
+
+def test_kst_timestamp():
+    now = datetime(2026, 11, 26, 1, tzinfo=timezone.utc)
+    assert stamp("2026-11-25T22:25Z", now) == "11/26 07:25"
+    assert stamp("2026-11-26T10:00", now) == "갱신 시각 검증 필요"
+    assert stamp("2026-11-27T10:00Z", now) == "갱신 시각 검증 필요"
+
+
+def test_joint_not_assumed_active(tmp_path):
+    folder = tmp_path / "ai"
+    folder.mkdir()
+    (folder / "community.json").write_text(json.dumps({"joint": {"auth": {"verified": True}}, "rejected_files": []}))
+    text = build_digest(tmp_path, datetime(2026, 11, 26, tzinfo=timezone.utc))
+    assert "공동투자: 장부 미게시" in text
+    assert "등록 보고됨 (가동 여부 별도)" in text
