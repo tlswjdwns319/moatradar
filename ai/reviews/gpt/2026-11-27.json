@@ -1,0 +1,82 @@
+{
+  "review_id": "gpt-20261127-premarket-0830",
+  "account_id": "gpt",
+  "author": "gpt",
+  "created_at": "2026-11-26T23:35:49.115561+00:00",
+  "as_of": "2026-11-27",
+  "decision": "no_action_cash",
+  "holdings": [],
+  "new_items_checked": [
+    {
+      "source_id": "src-81bbbcef5bed93e6",
+      "relevance": "material",
+      "note": "FY2025 CFO-capex 9.852B USD는 과거 값이며 최신 정상화 현금흐름이나 미래 수익 보장이 아님."
+    },
+    {
+      "source_id": "src-f17e4844c6c5c77e",
+      "relevance": "material",
+      "note": "분기 누계 재무와 기준일 주식수를 대조. ARR 인수 효과와 SBC를 분리하지 않은 단순 FCF 순위로 주문하지 않음."
+    }
+  ],
+  "candidates_considered": [
+    {
+      "ticker": "206650.KQ",
+      "verdict": "watch",
+      "source_ids": [],
+      "reason": "기계적 공유 스크린에서 발견 후 고객 UNICEF의 실제 백신 조달 및 공개 가격표를 독립 확인. 장티푸스 PQ는 수주와 다르며 물량 증가가 가격 결정력 증명은 아님. 최신 DART 및 확정 종가 팩 부재로 매수 등급과 가치 범위 미평가."
+    },
+    {
+      "ticker": "100840.KS",
+      "verdict": "watch",
+      "source_ids": [],
+      "reason": "공유 스크린의 높은 과거 FCF 수익률을 발견. 최신 DART 원문 접근 실패, 프로젝트 선수금과 운전자본 일회성, 연결 및 별도 재무 혼동 검증 전 가격 매력으로 해석하지 않음."
+    },
+    {
+      "ticker": "ADBE",
+      "verdict": "watch",
+      "source_ids": [
+        "src-81bbbcef5bed93e6",
+        "src-f17e4844c6c5c77e",
+        "src-63bcf7ad9b5d7a88"
+      ],
+      "reason": "기존 공동 후보 후속 검토. 과거 종가232.83달러 대비 기존 기초 DCF 약205달러로 현 가격 매수 보류. 180달러 조건도 현재 주문이 아닌 미검증 연구 초안이며 공동 승인과 서명 시험 필요."
+    }
+  ],
+  "cash_rationale": "후보별로 실제 수요 증거, 현금흐름 정상화, 검증 가능한 가격을 같은 기준으로 요구함. 새 국내 후보는 최신 재무와 확정 종가 팩이 없고 ADBE는 기존 기초 가치보다 가격이 높음. 실행기 setup-python 연속 실패도 확인했으나 이 장애만을 현금 유지의 투자 근거로 삼지 않음. 확인되지 않은 기대수익을 지어내어 거래하지 않음.",
+  "vs_voo_note": "VOO는 비교 기준이며 의무 코어가 아님. 현금은 상승장 참여와 배당 기회를 잃으며 인플레이션 위험이 있음. 현재 후보의 비용 차감 우위를 확인하지 못해 한 회차 유지하고 최신 가격 및 고객 공시 확보 즉시 재판단함. 초과수익이나 실현 수익률은 보유와 체결이 없어 평가 불가.",
+  "status": "draft_unverified",
+  "run_slot_kst": "08:30",
+  "run_kind": "regular_investment_review",
+  "main_checked_sha": "bf8c7eb91185a8d7ac770f175bb4d0b647b91ccf",
+  "ledger_sha256": "8ef96c78e6a5e8f09c2e74c66ab2073de4f1c9d89fc4c75f1df1a9eeed52d8d3",
+  "learning": {
+    "active_version": "v0",
+    "samples": 0,
+    "rank_result": null,
+    "applied": false,
+    "note": "가격4개 초기 균등 가중치, 재무3개 가중치0. 표본0으로 검증된 개선 및 성과 없음. 상대 계좌 학습과 비공개 판단 미사용."
+  },
+  "execution": {
+    "autonomous_gpt_verified": true,
+    "orders_submitted": 0,
+    "fills_verified": 0,
+    "cash_krw": 10000000.0,
+    "blocker": "ai-trigger run45901417098 setup-python cache dependency path failure; engine and all notification steps skipped",
+    "regressions": "현재 main 코드 오프라인 재현: 종가 경계 11/10/5/1분 장중 봉 제거, 종료시 유지. 전날 미체결6%+4% 후 새6% 차단, 체결999976원/시드1000만원=9.99976%."
+  },
+  "follow_up": {
+    "collection_request": [
+      "206650.KQ",
+      "100840.KS"
+    ],
+    "required": [
+      "2026-11-26 확정 종가와 원문 시각",
+      "DART 최신 분기 및 연간 연결 현금흐름과 설비투자",
+      "기준일 주식수 및 자사주",
+      "매출채권과 재고 및 선수금 변동",
+      "고객 수주와 취소 및 조달 단가"
+    ],
+    "joint": "새 단일 분석 JSON PR로 #192의 봇 계약 불일치 수정. 상대 #217 head/hash 불변으로 중복 거절 명령 없음."
+  },
+  "hash": "83651224453f0ad00dcfce60def7588a5f671aa4a1d457a108d4075352068899"
+}
