@@ -42,8 +42,11 @@ def main(argv=None):
     sub.add_parser("paper", help="모의투자 하루치 실행(가상 거래만, 진짜 주문 없음)")
     pv = sub.add_parser("paper-preview", help="가장 최근 거래일 모의투자 보고를 텔레그램으로 다시 보냄(장부 안 건드림)")
     pv.add_argument("--sample", action="store_true", help="화면 확인용: 첫 매수에 임의 점수를 붙임(버핏 계좌만)")
-    nf = sub.add_parser("notify-failure", help="실패 알림 전송")
+    nf = sub.add_parser("notify-failure", help="실패 알림 전송(상태가 바뀔 때만)")
     nf.add_argument("--detail", default="")
+    nr = sub.add_parser("notify-recovery", help="직전 실행이 실패였을 때만 복구 알림 1회")
+    nr.add_argument("--detail", default="")
+    sub.add_parser("ainotify", help="AI 계좌의 새 체결을 텔레그램에 1회만 알림(체결 ID 기반 중복 방지)")
     args = ap.parse_args(argv)
 
     if args.cmd == "build":
@@ -174,7 +177,15 @@ def main(argv=None):
 
     if args.cmd == "notify-failure":
         url = os.environ.get("GITHUB_RUN_URL", "")
-        notify.send(notify.format_failure((args.detail + " " + url).strip()))
+        print("실패 알림:", notify.notify_failure((args.detail + " " + url).strip()))
+        return 0
+
+    if args.cmd == "ainotify":
+        from .aiinvest import notify_events
+        return notify_events.main()
+
+    if args.cmd == "notify-recovery":
+        print("복구 알림:", notify.notify_recovery(args.detail))
         return 0
 
     new = collect(args.data_dir)
