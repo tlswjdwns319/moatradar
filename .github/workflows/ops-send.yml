@@ -1,0 +1,33 @@
+name: moatradar-ops-send
+
+# 현재 관제 상태를 새 텔레그램 메시지로 한 번 보낸다(수동 실행 전용). 고정 관제판 수정은 ops-digest가 한다.
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: "상태 뒤에 덧붙일 설명(선택)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: moatradar-ops-send
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Send status message
+        env:
+          MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
+          MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          STATUS_NOTE: ${{ github.event.inputs.note }}
+        run: python -m moatradar.ops_digest send
