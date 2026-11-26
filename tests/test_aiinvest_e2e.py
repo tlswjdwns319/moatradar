@@ -247,6 +247,10 @@ def test_sweep_needs_a_held_core_valid_analysis_and_quotes(tmp_path, monkeypatch
     assert err == [] and len(ds) == 1 and d["ticker"] == "VOO"
     led["positions"]["ADBE"]["shares"] = 0.0                                             # 위성을 청산했고 매도 기록이 있으면 그 몫도 재투자 대상
     led["fills"] = [{"side": "sell", "ticker": "ADBE"}]
+    full = RL.sweep_decisions(a, led, {"VOO": 7e6, "ADBE": 1.5e6}, now)[0][0]["target_weight"]
+    less = RL.sweep_decisions(a, led, {"VOO": 7e6, "ADBE": 1.5e6}, now, committed_weight=0.1)[0][0]["target_weight"]
+    assert abs((full - less) - 0.1) < 0.001                                              # 이미 약속된 재투자 비중은 다시 쓰지 않는다
+    assert RL.sweep_decisions(a, led, {"VOO": 7e6, "ADBE": 1.5e6}, now, exclude=("VOO",))[0] == []
     d2 = RL.sweep_decisions(a, led, {"VOO": 7e6}, now)[0][0]
     assert d2["target_weight"] > 0.05
 
@@ -313,4 +317,4 @@ def test_no_reinvest_into_a_ticker_with_a_live_pending_order_and_pending_sweeps_
     RUN.decide_main(fetch=bars)
     assert len(sweeps(data)) == 1
     led = S.load_ledger(str(data), "claude")
-    assert AU.BENCHMARK_TICKERS and AU.make_gate(AU.load(str(ai / "AUTONOMY.json")), str(ai))("claude", [dict(pend, ticker="VOO", market="KR", currency="KRW", target_weight=0.85, decision_id="x1")], led, now)[0] == []
+    assert AU.BENCHMARK_TICKERS and AU.make_gate(AU.load(str(ai / "AUTONOMY.json")), str(ai))("claude", [dict(pend, ticker="VOO", currency="KRW", target_weight=0.85, decision_id="x1")], led, now)[0] == []     # 시장은 US인데 통화가 KRW면 벤치마크 VOO가 아니므로 예외 없음
