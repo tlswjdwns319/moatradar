@@ -76,3 +76,9 @@ def validate_keys(keys):
     if keys.get("custody_attested_by") != "user" or not keys.get("custody_attested_at") or not (isinstance(keys.get("custody_note"), str) and len(keys["custody_note"].strip()) >= 30):
         err.append("사용자의 비밀키 보관 분리 확인(custody_attested_by=user, custody_attested_at, custody_note 30자 이상) 필요")
     return err
+
+
+def public_of(private_b64):
+    """비밀키(base64)에서 공개키(base64)를 계산한다. 키가 등록된 공개키와 맞는지 확인할 때 쓴다."""
+    k = Ed25519PrivateKey.from_private_bytes(base64.b64decode(private_b64, validate=True))
+    return _b64(k.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw))
