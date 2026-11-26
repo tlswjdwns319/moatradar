@@ -64,7 +64,7 @@ def build_digest(root, now=None):
     community = read(root / "ai" / "community.json")
     accounts = ai.get("accounts")
     accounts = accounts if isinstance(accounts, dict) else {}
-    lines = ["[MoatRadar 관제센터]", now.astimezone(KST).strftime("%Y-%m-%d %H:%M KST"), "",
+    lines = ["📡 SONAR 통합 관제소", now.astimezone(KST).strftime("%Y-%m-%d %H:%M KST"), "",
              "■ 기존 엔진"]
     for label, name in PAPER:
         d = read(root / "paper" / name)
@@ -87,5 +87,29 @@ def build_digest(root, now=None):
     return "\n".join(lines)
 
 
+def update_panel(root, now=None):
+    """Reuse the existing Buffett pin; never create a parallel panel."""
+    import os
+    import urllib.error
+    root = Path(root)
+    ledger = read(root / "paper" / "ledger_buffett.json") or {}
+    mid = ledger.get("pin_id")
+    if not isinstance(mid, int) or isinstance(mid, bool) or mid <= 0:
+        raise RuntimeError("기존 고정 메시지 ID 미확인: 중복 생성 방지로 중단")
+    chat = os.environ.get("MOATRADAR_TG_CHAT_ID", "").strip()
+    if not chat:
+        raise RuntimeError("텔레그램 채팅 설정 없음")
+    payload = {"chat_id": chat, "message_id": mid, "text": build_digest(root, now),
+               "reply_markup": {"inline_keyboard": [[{"text": "Sonar 열기", "url": SITE}]]}}
+    try:
+        result = notify._api("editMessageText", payload)
+        if result.get("ok") is not True:
+            raise RuntimeError("관제판 수정 실패")
+    except urllib.error.HTTPError as ex:
+        if ex.code != 400 or "message is not modified" not in ex.read().decode("utf-8", "ignore").lower():
+            raise
+    return mid
+
+
 if __name__ == "__main__":
-    notify.send(build_digest("data"), silent=True)
+    update_panel("data")
