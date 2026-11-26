@@ -99,5 +99,19 @@
       -23.5,
       -36.9
     ]
+  },
+  "latest_recheck": {
+    "head": "788a1b0888811401e71f9e93288aeece581832f8",
+    "hash": "6f26df1bd73b6ac5af9a00e852387c8807b3176f878fe4a65fe80e92f1a7e8bf",
+    "hash_matches": true,
+    "schema_errors": [],
+    "core_weight": 0.15,
+    "satellite_unchanged": true,
+    "stress_pp": [
+      -8.1,
+      -13,
+      -19.4
+    ],
+    "verdict": "reject"
   }
 }
