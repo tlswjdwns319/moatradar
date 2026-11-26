@@ -65,3 +65,25 @@ def test_send_status_sends_a_new_message_with_note(tmp_path, monkeypatch):
     text = ops_digest.send_status(tmp_path, "공동투자는 월요일부터")
     assert sent == [text] and "공동투자는 월요일부터" in text and "SONAR" in text
     assert ops_digest.send_status(tmp_path, "") and sent[-1].endswith(ops_digest.SITE)
+
+
+def test_digest_learning_and_analysis_are_separate(tmp_path):
+    folder = tmp_path / "ai"
+    folder.mkdir()
+    state = {"history": [{"valuation_complete": True}], "fills": 0,
+             "strategy_learning": {"schema_version": 1, "status": "collecting",
+                                   "active_version": "v0", "samples": 0}}
+    (folder / "summary.json").write_text(json.dumps({"accounts": {"gpt": state, "claude": state}}))
+    (folder / "community.json").write_text(json.dumps({
+        "analyses": [{"account_id": "gpt", "status": "draft_unverified"},
+                     {"account_id": "claude", "status": "approved_for_decision"}],
+        "joint": {"threads": [{"proposal_id": "test-demo", "status": "consensus"}]},
+        "rejected_files": []}))
+    text = build_digest(tmp_path)
+    assert "🟢 GPT: 평가 완료" in text
+    assert "🟡 분석 승인 대기" in text
+    assert "✅ 승인 분석 1건 (주문 별도)" in text
+    assert "정식 제안 0건 | 토론 0건 | 합의 0건" in text
+    assert "GPT: 🟡 표본 수집 | v0 | 0건" in text
+    assert "공동투자: 🟡 학습 데이터 미확인" in text
+    assert "<b>" not in text
