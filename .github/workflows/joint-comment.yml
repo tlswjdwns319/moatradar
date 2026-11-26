@@ -39,6 +39,7 @@ jobs:
         env:
           COMMENT_BODY: ${{ github.event.comment.body }}
           COMMENT_LOGIN: ${{ github.event.comment.user.login }}
+          COMMENT_USER_ID: ${{ github.event.comment.user.id }}
         run: python -m moatradar jointcomment --phase resolve
       - name: Apply (서명키는 확인된 신원 것만)
         id: apply
@@ -46,6 +47,7 @@ jobs:
         env:
           COMMENT_BODY: ${{ github.event.comment.body }}
           COMMENT_LOGIN: ${{ github.event.comment.user.login }}
+          COMMENT_USER_ID: ${{ github.event.comment.user.id }}
           JOINT_KEY: ${{ steps.resolve.outputs.cmd == 'vote' && (steps.resolve.outputs.who == 'gpt' && secrets.JOINT_KEY_GPT || secrets.JOINT_KEY_CLAUDE) || '' }}
         run: python -m moatradar jointcomment --phase apply
       - name: Branch and PR

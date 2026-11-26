@@ -21,8 +21,34 @@ def load_actors(path="ai/joint/ACTORS.json"):
     return {str(login).lower(): who for who, login in (m or {}).items() if who in ("gpt", "claude") and isinstance(login, str) and login}
 
 
-def who_for(login, actors):
-    return actors.get((login or "").lower())
+def load_ids(path="ai/joint/ACTORS.json"):
+    try:
+        d = json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    m = d.get("ids") if isinstance(d, dict) else None
+    return {who: int(i) for who, i in (m or {}).items() if who in ("gpt", "claude") and isinstance(i, int) and not isinstance(i, bool)}
+
+
+def who_for(login, actors, user_id=None, ids=None):
+    """로그인으로 신원을 찾고, ids가 주어지면 숫자 ID도 일치해야 한다(둘 다 GitHub가 인증한 값)."""
+    who = actors.get((login or "").lower())
+    if who and ids is not None:
+        try:
+            if ids.get(who) != int(user_id):
+                return None
+        except (TypeError, ValueError):
+            return None
+    return who
+
+
+def is_repeat(thread, who, cmd):
+    """같은 작성자가 직전과 똑같은 투표나 메시지를 다시 보내는 중복(댓글 재처리 등)인지."""
+    if cmd["cmd"] == "vote":
+        mine = [v for v in thread.get("votes", []) if v.get("author") == who]
+        return bool(mine) and mine[-1].get("stance") == cmd["stance"] and mine[-1].get("reason") == cmd["text"]
+    mine = [m for m in thread.get("messages", []) if m.get("author") == who]
+    return bool(mine) and mine[-1].get("kind") == cmd["kind"] and mine[-1].get("text") == cmd["text"]
 
 
 def parse(body):

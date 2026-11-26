@@ -1,4 +1,5 @@
 import argparse
+import json
 import os
 import re
 import sys
@@ -212,7 +213,7 @@ def main(argv=None):
                 with open(out, "a", encoding="utf-8") as f:
                     for k, v in kv.items():
                         f.write(f"{k}={v}\n")
-        who = JC.who_for(os.environ.get("COMMENT_LOGIN", ""), JC.load_actors())
+        who = JC.who_for(os.environ.get("COMMENT_LOGIN", ""), JC.load_actors(), os.environ.get("COMMENT_USER_ID", ""), JC.load_ids())
         cmd, perr = JC.parse(os.environ.get("COMMENT_BODY", ""))
         if cmd is None and perr is None:
             emit(ok="skip", who="", msg="공동투자 명령 아님")
@@ -228,6 +229,12 @@ def main(argv=None):
             return 0
         path = f"ai/joint/{cmd['proposal']}.json"
         now = datetime.now(timezone.utc)
+        try:
+            if JC.is_repeat(json.load(open(path, encoding="utf-8")), who, cmd):
+                emit(ok="no", who=who, cmd=cmd["cmd"], msg="거부: 직전과 같은 내용의 중복 명령")
+                return 0
+        except (OSError, ValueError):
+            pass
         if cmd["cmd"] == "vote":
             key = os.environ.get("JOINT_KEY", "").strip()
             if not key:
