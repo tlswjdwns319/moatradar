@@ -26,6 +26,11 @@
     "equity_krw": 10000000,
     "return_pct": 0.0,
     "valuation_complete": true
+   },
+   "joint": {
+    "equity_krw": 10000000,
+    "return_pct": 0.0,
+    "valuation_complete": true
    }
   },
   "date": "2026-11-26",

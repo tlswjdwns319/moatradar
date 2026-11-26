@@ -1,0 +1,12 @@
+{
+ "account_id": "joint",
+ "cash_krw": 10000000.0,
+ "dividends": [],
+ "fills": [],
+ "positions": {},
+ "receivables": [],
+ "received": {},
+ "rejects": [],
+ "seed_krw": 10000000,
+ "splits": []
+}
