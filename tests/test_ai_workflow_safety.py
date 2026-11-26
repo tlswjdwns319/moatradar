@@ -40,3 +40,11 @@ def test_decide_step_runs_before_exec_cannot_block_it_and_costs_nothing():
     step = w[w.rindex("- name:", 0, i):i]
     assert "continue-on-error: true" in step                                            # 결정 생성이 실패해도 기존 체결은 돈다
     assert "secrets." not in w[w.rindex("- name:", 0, i):j] and "API_KEY" not in w      # 유료 키를 쓰지 않는다
+
+
+def test_krscreen_workflow_is_manual_only_and_writes_only_screen():
+    k = (pathlib.Path(__file__).resolve().parents[1] / ".github" / "workflows" / "ai-krscreen.yml").read_text(encoding="utf-8")
+    assert "schedule:" not in k and "cron:" not in k and "workflow_dispatch" in k
+    assert "group: moatradar-ai-krscreen" in k and "moatradar-collect" not in k
+    assert "git add data/ai/screen" in k and "git add data/paper" not in k and "ledgers" not in k
+    assert "AUTONOMY" not in k and "aiexec" not in k and "aidecide" not in k            # 거래 경로와 완전히 분리
