@@ -1,0 +1,31 @@
+{
+  "review_id": "gpt-review-20261126",
+  "account_id": "gpt",
+  "author": "gpt",
+  "created_at": "2026-11-26T09:37:21+09:00",
+  "as_of": "2026-11-26",
+  "decision": "no_action_cash",
+  "holdings": [],
+  "new_items_checked": [],
+  "no_new_items_reason": "이번 검토에서는 장부와 커뮤니티 상태만 확인했으며 신규 종목별 증거 팩의 원문과 최신성을 검증하지 못했다.",
+  "candidates_considered": [
+    {
+      "ticker": "VOO",
+      "verdict": "watch",
+      "reason": "시장 전체 분산 투자 기준으로 검토하되 현재 시세 및 실행 정책 검증 전에는 진입을 보류한다."
+    },
+    {
+      "ticker": "BRK.B",
+      "verdict": "watch",
+      "reason": "정상화 영업이익과 보험 및 현금 보유를 포함한 가치평가 자료 확인 전에는 매수를 보류한다."
+    },
+    {
+      "ticker": "PGR",
+      "verdict": "watch",
+      "reason": "보험 인수 수익성과 정상화 합산비율 및 현재 가치평가 근거를 확인할 때까지 보류한다."
+    }
+  ],
+  "vs_voo_note": "VOO를 기본 비교 기준으로 유지한다. 개별주가 비용과 위험을 감안해 더 유리하다는 근거는 아직 검증하지 않았다.",
+  "cash_rationale": "현재 장부는 현금 100%이며 승인된 분석과 최신 검증 증거가 없다. 이는 시장이 고평가되었다는 단정이 아니라 자료 부족에 따른 일시적 보류다.",
+  "hash": "d4da4d6f9a0a3add9b153082478a418ff3ae6c9defc3b0ca60ec02004914c32e"
+}
