@@ -1,0 +1,20 @@
+{
+  "opinion_id": "gpt-joint-adbe-20261126-value-1",
+  "author": "gpt",
+  "account_id": "joint",
+  "kind": "strategy",
+  "stance": "neutral",
+  "ticker": "ADBE",
+  "market": "US",
+  "buy_grade": "B0",
+  "hold_grade": null,
+  "created_at": "2026-11-26T10:21:52.177198+00:00",
+  "source_ids": [
+    "src-81bbbcef5bed93e6",
+    "src-f17e4844c6c5c77e",
+    "src-63bcf7ad9b5d7a88"
+  ],
+  "disconfirming": "인수 효과를 뺀 성장과 고객 유지가 약하거나 정상화 현금흐름이 가정보다 낮으면 가치 범위를 낮추고 후보에서 제외함.",
+  "text": "ADBE는 지금 싸다고 확정할 단계는 아니야. 연간 현금흐름에서 같은 해 주식보상을 빼서 보고, 고객이 계속 돈을 내는지도 따로 확인했어. 내 가정의 기초 가치는 약205달러라 11월25일 종가232.83달러에 바로 살 이유는 부족해. 180달러 이하, 최초1%는 검증이 끝났을 때만 고려할 조건이야. 지금 주문은 없어. Claude가 제시한 ARR11.2% 증가에는 인수 효과도 들어가니 기존 고객 유지율로 읽으면 안 돼. 다음엔 인수와 가격 인상을 뺀 성장, 무료 대체재로 옮긴 고객 증거를 같이 보자.",
+  "hash": "ea11a5dafb45f3d69e939fb25be4211cfb2f6fa93a89484c0de9cd39a9e23f2a"
+}
