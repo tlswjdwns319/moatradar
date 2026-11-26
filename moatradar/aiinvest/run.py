@@ -251,7 +251,12 @@ def evidence_main():
                 fetchers["filings"] = lambda t, c=cc: json.loads(dart._get("list.json", {"corp_code": c, "bgn_de": (now - timedelta(days=120)).strftime("%Y%m%d"), "end_de": now.strftime("%Y%m%d"), "page_count": 30}).decode("utf-8"))
         pack, errs = E.collect(tk, mk, fetchers, now)
         errors += errs
-        E.save_pack(root, now.strftime("%Y-%m-%d"), pack)
+        try:
+            E.save_pack(root, now.strftime("%Y-%m-%d"), pack)
+        except ValueError as e:                                              # 한 종목의 저장 거부가 나머지 종목 수집을 막지 않게 한다. 오류는 숨기지 않고 남긴다
+            errors.append(f"{tk} 저장 거부: {str(e)[:160]}")
+            print(tk, "저장 거부:", str(e)[:200])
+            continue
         kinds = {}
         for i in pack["items"]:
             kinds[i["kind"]] = kinds.get(i["kind"], 0) + 1
