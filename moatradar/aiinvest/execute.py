@@ -141,13 +141,15 @@ def benchmarks(since, fetch):
     return out
 
 
-def run(root, accounts, now, fetch=yahoo_daily, fetch_events=yahoo_events, received_at=None, gate=None, quote=None):
+def run(root, accounts, now, fetch=yahoo_daily, fetch_events=yahoo_events, received_at=None, gate=None, quote=None, mark_fetch=None):
     """root 아래 decisions를 읽어 체결하고 ledgers와 summary.json을 쓴다. 반환: (summary, 체결 목록).
     received_at(d): 엔진이 결정을 처음 접수한 시각. 기본은 지금이다. 시험과 재현에서만 바꾼다.
     quote(symbol) -> {price, time}: 장중 실행 모드(aitrigger). 이 모드는 order_type이 now 또는 limit인 살아 있는 결정만 보고, 정규장 중 신선한 시세가 있을 때 그 가격으로 체결한다(지정가는 조건이 맞을 때만).
     체결이 없으면 장부 접수 기록 말고는 아무것도 쓰지 않는다(요약 갱신과 불필요한 커밋 방지).
     gate(account, decisions, ledger, now) -> (실행 가능, 보류 목록): 정식 운영 승인 게이트. 운영(exec_main)은 항상 넘긴다. 보류된 결정은 접수 기록도 남기지 않으므로 승인 뒤에야 접수된다."""
     received_at = received_at or (lambda d: now.isoformat())
+    mf = mark_fetch or fetch                                # 평가용 시세. 기본은 체결 계산과 같은 시세, 장중 체결 뒤 갱신에서는 실시간 시세를 넣는다
+    mseries = {}
     series, fx_days = {}, None
     ledgers, all_fills, marks_all, skipped_all = {}, [], {}, {}
     for a in accounts:
@@ -212,14 +214,14 @@ def run(root, accounts, now, fetch=yahoo_daily, fetch_events=yahoo_events, recei
                     plan[did] = (dict(b, received_at=rec["at"]), fx)
         marks = {}
         for t in led["positions"]:
-            if t not in series:
+            if t not in mseries:
                 try:
-                    series[t] = fetch(t)
+                    mseries[t] = mf(t)
                 except Exception:
-                    series[t] = None
-            if series.get(t):
-                last = sorted(series[t])[-1]
-                px = series[t][last][1]
+                    mseries[t] = None
+            if mseries.get(t):
+                last = sorted(mseries[t])[-1]
+                px = mseries[t][last][1]
                 if led["positions"][t]["currency"] == "USD":
                     if fx_days is None:
                         fx_days = fetch("KRW=X")
@@ -245,13 +247,13 @@ def run(root, accounts, now, fetch=yahoo_daily, fetch_events=yahoo_events, recei
         L.settle_receivables(new, now.strftime("%Y-%m-%d"))
         for t, pos in new["positions"].items():          # 이번 실행에서 새로 산 종목도 최신 종가로 평가
             if t not in marks:
-                if t not in series:
+                if t not in mseries:
                     try:
-                        series[t] = fetch(t)
+                        mseries[t] = mf(t)
                     except Exception:
-                        series[t] = None
-                if series.get(t):
-                    px = series[t][sorted(series[t])[-1]][1]
+                        mseries[t] = None
+                if mseries.get(t):
+                    px = mseries[t][sorted(mseries[t])[-1]][1]
                     if pos["currency"] == "USD":
                         if fx_days is None:
                             fx_days = fetch("KRW=X")
