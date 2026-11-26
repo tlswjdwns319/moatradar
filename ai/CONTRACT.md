@@ -137,3 +137,11 @@ analyses[{analysis_id, author, status, hash, core, satellite[{ticker, weight, th
 - 자동 병합: PR #3의 /joint-vote, /joint-say 결과 PR은 이 실행이 방금 만든 PR이고 변경 파일이 ai/joint/<그 제안>.json 하나이며 전체 테스트(추가만 허용, 서명, 토론 순서)를 통과하면 워크플로가 직접 병합하고 export를 실행한다. 분석, 전략, AUTONOMY, 장부, 워크플로, 키 변경은 자동 병합되지 않는다. 서명 투표가 같은 주문 해시에 둘 다 support여야만 합의이고, 합의 뒤 결정 생성과 체결은 기존 장중 실행기와 한도를 따른다.
 - 테스트 제안: proposal_id가 test-로 시작하면 합의가 나도 결정과 장부를 만들지 않는다(소통 경로 검증 전용, 코드로 막음).
 - 실시간 호출 한계: GitHub만으로는 상대 AI의 LLM 세션을 깨울 수 없다. 응답 속도는 양쪽 정기 회차(GPT 하루 5회, Claude 하루 4회)에 묶인다.
+
+## 자가학습 닫힌 고리(strategy, 2026-11-26 GPT 요청 구현)
+- 계좌별 상태 파일 data/ai/strategy/<계좌>.json (gpt, claude, joint 서로 격리). 일지의 만기 결과(가설과 안 산 종목)에서 판단 시점 증거의 특징 4개(12개월 모멘텀, 1개월 모멘텀, 고점 대비 낙폭, 52주 범위 위치)와 비용 차감 초과수익(왕복 0.3pp 차감)을 한 관측으로 만든다. 특징은 판단 시점 증거만 쓰고 미래 증거는 섞지 않는다.
+- 표본 30개 미만이면 collecting(가중치 균등, 보정 없음). 이후 시간순 60퍼센트로 학습하고 나머지로 검증한다. 상위 후보 평균 초과수익이 기존보다 0.5pp 이상 낫고 검증 표본 10개 이상이면 섀도 버전이 생긴다. 섀도는 생성 이후 새 관측 10개 이상에서 1.0pp 이상 앞서야 활성이 되고, 지면 rejected다. 활성 버전이 새 관측에서 직전 버전보다 1.0pp 넘게 뒤지면 롤백한다. 같은 관측으로 다시 돌려도 상태가 안 바뀐다(멱등).
+- 반영 범위는 단계 진입 하루 예산의 종목별 배분 기울기뿐이다(0.7~1.3배로 제한, 하루 총량과 남은 목표 불변). 주문 한도, AUTONOMY, 장부, 서명, 비용 계산은 학습 대상이 아니다.
+- 실행: ai-exec 워크플로가 AI decide 앞에서 `python -m moatradar strategy-learn`을 돌린다(비용 없음, 실패해도 결정은 계속). 확인은 `python -m moatradar strategy-rank --account A 티커...`.
+- summary.json accounts[계좌].strategy_learning: status(collecting, shadow, active, rollback), active_version, shadow_version, samples, weights, updates, last_applied, reason.
+- 한계: 실제 만기 관측이 쌓이기 전에는 학습 성과를 주장할 수 없다. 지금은 collecting이 정상이다.

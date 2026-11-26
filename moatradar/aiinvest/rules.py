@@ -114,11 +114,13 @@ def entry_remaining(a, ledger):
     return {t: max(0.0, w * seed - bought.get(t, 0.0)) for t, w in items if w >= MIN_WEIGHT and t not in sold}
 
 
-def stage_entries(plan, ledger, now, outstanding=None, blocked=(), existing_ids=()):
+def stage_entries(plan, ledger, now, outstanding=None, blocked=(), existing_ids=(), tilt=None):
     """entry_decisions가 만든 목표 전량 결정(plan)을 오늘 사도 되는 만큼의 분할 주문(target_amount, 원)으로 바꾼다. 반환 (결정 목록, 오류 목록).
     하루 총량 = 시드 x ENTRY_DAILY_FRAC - 오늘 이미 체결된 진입 매수 - 아직 체결 안 된 살아 있는 분할 주문. 남은 목표 금액에 비례해 나눠서 모든 종목이 같은 속도로 목표에 다가간다.
-    휴장이나 거부로 못 산 날은 다음 날 총량 안에서 다시 계산하므로 몰아서 사지 않는다. 이미 판 종목, 청산 중인 종목(blocked)은 만들지 않는다."""
+    휴장이나 거부로 못 산 날은 다음 날 총량 안에서 다시 계산하므로 몰아서 사지 않는다. 이미 판 종목, 청산 중인 종목(blocked)은 만들지 않는다.
+    tilt: 활성 학습 버전이 낸 종목별 배분 배수(0.7~1.3, strategy.tilt). 남은 목표에 곱해 배분만 기울이고 하루 총량과 종목별 남은 목표 상한은 그대로다. 없으면 기존 동작."""
     outstanding = outstanding or {}
+    tilt = tilt or {}
     seed = ledger["seed_krw"]
     today = now.strftime("%Y-%m-%d")
     filled_today = sum(f.get("amount_krw", 0.0) for f in ledger.get("fills", [])
@@ -136,13 +138,14 @@ def stage_entries(plan, ledger, now, outstanding=None, blocked=(), existing_ids=
         r = d["target_weight"] * seed - bought.get(t, 0.0) - outstanding.get(t, 0.0)
         if r >= ENTRY_MIN_KRW:
             rem[t] = r
-    total = sum(rem.values())
+    wts = {t: r * min(1.3, max(0.7, tilt.get(t, 1.0))) for t, r in rem.items()}
+    total = sum(wts.values())
     out = []
     for d in plan:
         t = d["ticker"]
         if t not in rem:
             continue
-        amt = float(int(min(rem[t], budget * rem[t] / total)))
+        amt = float(int(min(rem[t], budget * wts[t] / total)))
         if amt < ENTRY_MIN_KRW:
             continue
         nd = {k: v for k, v in d.items() if k != "target_weight"}

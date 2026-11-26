@@ -26,6 +26,10 @@ def main(argv=None):
     sc.add_argument("--pit", action="store_true", help="각 분기 시작일의 실제 S&P 500 구성 종목만 후보로(생존편향 보정, sp500만)")
     sub.add_parser("enginebt", help="지금 엔진 세 계좌를 과거 일봉으로 매일 그대로 재생(screen --pit 결과 필요)")
     sub.add_parser("aidata", help="AI 투자 단계 1: 전체 유니버스 시세 수집 시험(읽기만, Actions 전용)")
+    sub.add_parser("strategy-learn", help="계좌별 자가학습 갱신: 일지의 만기 결과 -> 시간순 검증 -> 섀도 -> 활성 또는 롤백(data/ai/strategy/<계좌>.json)")
+    sr = sub.add_parser("strategy-rank", help="활성 학습 버전으로 후보 순위를 본다(학습 전이면 보정 없음)")
+    sr.add_argument("--account", required=True, choices=["gpt", "claude", "joint"])
+    sr.add_argument("tickers", nargs="+")
     sub.add_parser("aiexec", help="AI 계좌 결정 체결(수동)")
     sub.add_parser("aievidence", help="AI 분석 대상 종목의 증거 팩 수집")
     sub.add_parser("aitrigger", help="장중 조건 주문 실행기(청산, 익절, 지정가 진입). 정규장이 아니면 바로 끝남")
@@ -101,6 +105,23 @@ def main(argv=None):
     if args.cmd == "strategies":
         from . import strategies
         print("\n".join(strategies.main(args.data_dir)))
+        return 0
+
+    if args.cmd == "strategy-learn":
+        from datetime import date as _date
+        from .aiinvest import strategy
+        for a, st in strategy.run(os.environ.get("AI_AUTHORED", "ai"), os.environ.get("AIROOT", "data/ai"), ["gpt", "claude", "joint"], _date.today()).items():
+            ex = strategy.export_fields(st)
+            print(f"{a}: {ex['status']} 활성 {ex['active_version']} 표본 {ex['samples']} - {ex['reason']}")
+        return 0
+
+    if args.cmd == "strategy-rank":
+        from datetime import datetime, timezone
+        from .aiinvest import evidence as EV, strategy
+        known = EV.known_ids(os.environ.get("AIROOT", "data/ai"))
+        feats = {t: strategy.latest_features(known, t, datetime.now(timezone.utc).isoformat()) for t in args.tickers}
+        st = strategy.load(os.environ.get("AIROOT", "data/ai"), args.account)
+        print(json.dumps({"account": args.account, "active_version": st["active"], "features": feats, "ranking": strategy.rank(st, feats)}, ensure_ascii=False, indent=1))
         return 0
 
     if args.cmd == "aiexec":
