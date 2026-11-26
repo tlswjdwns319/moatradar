@@ -158,7 +158,9 @@ def build_report(ai_root, data_root, today, known=None):
             bad.append({"file": os.path.relpath(path, ai_root), "errors": err})
             continue
         s = score_entry(e, cl(e["ticker"]), cl(e["benchmark"]["ticker"]), today)
-        rows.append({"entry_id": e["entry_id"], "account_id": e["account_id"], "kind": e["kind"], "ticker": e["ticker"], "statement": e["statement"], **s})
+        rows.append({"entry_id": e["entry_id"], "account_id": e["account_id"], "kind": e["kind"], "ticker": e["ticker"], "statement": e["statement"], "made_at": e["made_at"],
+                     "benchmark": e["benchmark"], "baseline": e["baseline"], "rationale": e.get("rationale"), "reason": e.get("reason"),
+                     "due_date": (_d(e["made_at"]) + timedelta(days=e["horizon_days"])).isoformat() if e["kind"] == "hypothesis" else None, **s})
     scored = [(r["account_id"], r["kind"], r.get("verdict")) for r in rows if r["status"] in ("scored", "open")]
     return {"as_of": today.isoformat(), "entries": rows, "calibration": calibration([x for x in scored if x[2] not in ("pending", None)]), "rejected_files": bad}
 
