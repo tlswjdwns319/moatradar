@@ -142,7 +142,7 @@ def test_observations_are_scored_once_net_of_cost_with_features_from_the_decisio
     ai, data = build_world(tmp_path)
     known = E.known_ids(data)
     obs, skipped = S.observations(ai, data, "claude", date(2026, 12, 20), known)
-    assert sorted(o["id"] for o in obs) == ["h1", "p1"]                                       # 중복 파일은 한 번만 센다. 안 산 종목(passed)도 기준 기간이 지나면 가상 성과로 학습에 쓴다
+    assert sorted(o["id"] for o in obs) == ["h1"]                                       # 중복 파일은 한 번만 센다. 안 산 종목(passed)도 기준 기간이 지나면 가상 성과로 학습에 쓴다
     h = next(o for o in obs if o["id"] == "h1")
     assert h["excess_pp"] == pytest.approx((120 / 100 - 1) * 100 - (510 / 500 - 1) * 100)
     assert h["net_pp"] == pytest.approx(h["excess_pp"] - S.COST_PP)                           # 비용 차감
@@ -157,7 +157,7 @@ def test_run_keeps_accounts_isolated_and_writes_state(tmp_path, monkeypatch):
     monkeypatch.setattr(S, "PASSED_HORIZON_DAYS", 30)
     ai, data = build_world(tmp_path)
     out = S.run(ai, data, ["gpt", "claude", "joint"], date(2026, 12, 20))
-    assert out["claude"]["samples"] == 2 and out["gpt"]["samples"] == 1 and out["joint"]["samples"] == 0
+    assert out["claude"]["samples"] == 1 and out["gpt"]["samples"] == 1 and out["joint"]["samples"] == 0
     assert os.path.exists(S.path(data, "claude")) and S.load(data, "claude")["account"] == "claude"
     assert S.load(data, "gpt")["samples"] == 1
 
@@ -187,3 +187,24 @@ def test_learning_never_touches_safety_limits_or_ledger_modules():
     src = open(os.path.join(os.path.dirname(__file__), "..", "moatradar", "aiinvest", "strategy.py"), encoding="utf-8").read()
     assert "AUTONOMY" not in src.split('"""', 2)[2] and "save_ledger" not in src and "sign" not in src.lower().replace("significant", "")   # 안전 한도, 장부, 서명은 학습 대상이 아니다
     assert S.TILT_MAX <= 0.3 and S.MIN_SAMPLES >= 30
+
+
+def test_version_hash_is_stable_across_status_changes():
+    st = S.learn(S.new_state("claude"), synth(90), "2026-08-01")
+    v1 = S._get(st, "v1")
+    h = v1["hash"]
+    v1["status"] = "active"; v1["activated_at"] = "2026-09-01"
+    assert S._version_hash(v1) == h
+
+
+def test_same_ticker_same_day_counts_once_and_currency_mismatch_is_skipped(tmp_path, monkeypatch):
+    monkeypatch.setattr(S, "PASSED_HORIZON_DAYS", 30)
+    ai, data = build_world(tmp_path)
+    obs, _ = S.observations(ai, data, "claude", date(2026, 12, 20), E.known_ids(data))
+    assert [o["id"] for o in obs] == ["h1"]                       # h1(가설)과 p1(제외)은 같은 종목 같은 날: 가설 하나만
+    assert S._ccy("005930.KS") == "KRW" and S._ccy("VOO") == "USD"
+    e = json.load(open(os.path.join(ai, "journal", "claude", "h1.json")))
+    e["entry_id"] = "h9"; e["ticker"] = "BBB.KS"; e["baseline"]["ticker"] = "BBB.KS"
+    json.dump(e, open(os.path.join(ai, "journal", "claude", "h9.json"), "w"))
+    obs2, sk = S.observations(ai, data, "claude", date(2026, 12, 20), E.known_ids(data))
+    assert [o["id"] for o in obs2] == ["h1"] and sk >= 1          # 원화 종목 vs 달러 기준은 학습에서 제외
