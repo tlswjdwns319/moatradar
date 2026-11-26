@@ -112,6 +112,9 @@ def validate_analysis(a, policy=None):
             total += w
             if not 0 < w <= max_each:
                 err.append(f"위성 {i}: 비중은 0 초과 {max_each} 이하")
+        lp = s.get("entry_limit_price")
+        if lp is not None and not (isinstance(lp, (int, float)) and not isinstance(lp, bool) and lp > 0):
+            err.append(f"위성 {i}: entry_limit_price는 양수(현지 통화 가격)")
         for e in s.get("evidence") or []:
             if not isinstance(e, dict) or "claim" not in e or "source_id" not in e or not isinstance(e.get("verified"), bool):
                 err.append(f"위성 {i}: 근거는 claim, source_id, verified(bool) 필요")

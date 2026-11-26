@@ -10,7 +10,7 @@ ACCOUNTS = ("gpt", "claude", "joint")
 AUTHORS = ("gpt", "claude")
 MARKETS = {"US": "USD", "KR": "KRW"}
 ACTIONS = ("buy", "sell", "hold")
-ORDER_TYPES = ("next_open", "limit")
+ORDER_TYPES = ("next_open", "limit", "now")     # now: 장중 실행기(aitrigger)가 지금 시세로 체결. 실행기가 못 잡으면 일일 실행이 다음 개장 시가로 체결한다.
 STATES = ("proposed", "approved", "rejected", "filled", "expired", "canceled")
 MAX_LIFETIME = timedelta(days=7)
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{5,63}$")

@@ -35,6 +35,53 @@ def yahoo_events(symbol, opener=urllib.request.urlopen):
     return sp, dv
 
 
+def yahoo_quote(symbol, opener=urllib.request.urlopen):
+    """장중 현재가 {price, time(UTC datetime)}. 15분 지연 가능성이 있는 야후 meta 값이라 시각이 신선한지는 호출하는 쪽이 본다. 실패하면 예외."""
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=1d&interval=5m"
+    with opener(urllib.request.Request(url, headers=UA), timeout=25) as r:
+        m = json.loads(r.read().decode("utf-8"))["chart"]["result"][0]["meta"]
+    return {"price": float(m["regularMarketPrice"]), "time": datetime.fromtimestamp(m["regularMarketTime"], timezone.utc)}
+
+
+SESSION = {"US": ("America/New_York", (9, 30), (16, 0)), "KR": ("Asia/Seoul", (9, 0), (15, 30))}
+QUOTE_MAX_AGE = timedelta(minutes=30)       # 이보다 오래된 시세는 장중 체결에 쓰지 않는다(휴장일, 거래정지, 지연)
+
+
+def session_open(market, now):
+    """정규장 시간대인가(평일, 거래소 현지 시각 기준, 서머타임 반영). 공휴일은 시세 신선도 검사가 걸러낸다."""
+    from zoneinfo import ZoneInfo
+    tz, (h0, m0), (h1, m1) = SESSION[market]
+    t = now.astimezone(ZoneInfo(tz))
+    return t.weekday() < 5 and (h0, m0) <= (t.hour, t.minute) < (h1, m1)
+
+
+def quote_usable(market, now, q):
+    return bool(q) and session_open(market, now) and timedelta(0) <= now - q["time"] <= QUOTE_MAX_AGE and q["price"] > 0
+
+
+def live_fetch(fetch, quote, now):
+    """일봉 조회 함수를 감싸서, 정규장 중 신선한 시세가 있으면 최신 일봉 종가를 현재가로 바꾼다. 청산과 익절 규칙이 장중 가격으로 판단하게 한다."""
+    from zoneinfo import ZoneInfo
+
+    def wrapped(symbol):
+        bars = fetch(symbol)
+        if symbol == "KRW=X":
+            return bars
+        market = "KR" if symbol.upper().endswith((".KS", ".KQ")) else "US"
+        try:
+            q = quote(symbol)
+        except Exception:
+            return bars
+        if not quote_usable(market, now, q):
+            return bars
+        out = dict(bars)
+        day = q["time"].astimezone(ZoneInfo(SESSION[market][0])).strftime("%Y-%m-%d")
+        old = out.get(day)
+        out[day] = (old[0] if old else q["price"], q["price"], (old[2] if old and len(old) > 2 else None), q["price"])
+        return out
+    return wrapped
+
+
 OPEN_TIME = {"US": ("America/New_York", 9, 30), "KR": ("Asia/Seoul", 9, 0)}
 
 
@@ -94,9 +141,11 @@ def benchmarks(since, fetch):
     return out
 
 
-def run(root, accounts, now, fetch=yahoo_daily, fetch_events=yahoo_events, received_at=None, gate=None):
+def run(root, accounts, now, fetch=yahoo_daily, fetch_events=yahoo_events, received_at=None, gate=None, quote=None):
     """root 아래 decisions를 읽어 체결하고 ledgers와 summary.json을 쓴다. 반환: (summary, 체결 목록).
     received_at(d): 엔진이 결정을 처음 접수한 시각. 기본은 지금이다. 시험과 재현에서만 바꾼다.
+    quote(symbol) -> {price, time}: 장중 실행 모드(aitrigger). 이 모드는 order_type이 now 또는 limit인 살아 있는 결정만 보고, 정규장 중 신선한 시세가 있을 때 그 가격으로 체결한다(지정가는 조건이 맞을 때만).
+    체결이 없으면 장부 접수 기록 말고는 아무것도 쓰지 않는다(요약 갱신과 불필요한 커밋 방지).
     gate(account, decisions, ledger, now) -> (실행 가능, 보류 목록): 정식 운영 승인 게이트. 운영(exec_main)은 항상 넘긴다. 보류된 결정은 접수 기록도 남기지 않으므로 승인 뒤에야 접수된다."""
     received_at = received_at or (lambda d: now.isoformat())
     series, fx_days = {}, None
@@ -108,6 +157,13 @@ def run(root, accounts, now, fetch=yahoo_daily, fetch_events=yahoo_events, recei
         if gate is not None:
             decs, held = gate(a, decs, led, now)
             skipped_all[a] = held
+        if quote is not None:
+            filled = {f["fill_id"] for f in led["fills"]}
+            decs = [d for d in decs if isinstance(d, dict) and d.get("order_type") in ("now", "limit") and d.get("state") in ("proposed", "approved")
+                    and d.get("decision_id") and D.fill_id(d["decision_id"]) not in filled and not D.validate_decision(d, now)]
+            if not decs:
+                continue
+        orig_received = dict(led["received"])
         plan, runnable = {}, []
         for d in decs:
             t, did = d.get("ticker"), d.get("decision_id")
@@ -123,6 +179,19 @@ def run(root, accounts, now, fetch=yahoo_daily, fetch_events=yahoo_events, recei
                     led["rejects"].append({"decision_id": did, "reason": "접수 후 내용이 바뀐 결정"})
                 continue
             runnable.append(d)
+            if quote is not None:
+                try:
+                    q = quote(t)
+                except Exception:
+                    q = None
+                if quote_usable(d["market"], now, q):
+                    fx = None
+                    if d["currency"] == "USD":
+                        if fx_days is None:
+                            fx_days = fetch("KRW=X")
+                        fx = fx_days[sorted(fx_days)[-1]][1]
+                    plan[did] = ({"date": now.strftime("%Y-%m-%d"), "open": q["price"], "volume": None, "effective_at": now.isoformat(), "received_at": rec["at"], "quote_time": q["time"].isoformat()}, fx)
+                continue
             if t not in series:
                 try:
                     series[t] = fetch(t)
@@ -189,9 +258,12 @@ def run(root, accounts, now, fetch=yahoo_daily, fetch_events=yahoo_events, recei
                         px *= fx_days[sorted(fx_days)[-1]][1]
                     marks[t] = px
         marks_all.update(marks)
-        store.save_ledger(root, new)
+        if quote is None or done or new["received"] != orig_received:
+            store.save_ledger(root, new)
         ledgers[a] = new
         all_fills += done
+    if quote is not None and not all_fills:
+        return {}, []                                     # 장중 모드에서 체결이 없으면 요약과 기록을 건드리지 않는다
     summ = store.summary(ledgers, marks_all)
     for a, v in summ["accounts"].items():
         v["skipped_decisions"] = skipped_all.get(a, [])

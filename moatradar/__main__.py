@@ -26,6 +26,7 @@ def main(argv=None):
     sub.add_parser("aidata", help="AI 투자 단계 1: 전체 유니버스 시세 수집 시험(읽기만, Actions 전용)")
     sub.add_parser("aiexec", help="AI 계좌 결정 체결(수동)")
     sub.add_parser("aievidence", help="AI 분석 대상 종목의 증거 팩 수집")
+    sub.add_parser("aitrigger", help="장중 조건 주문 실행기(청산, 익절, 지정가 진입). 정규장이 아니면 바로 끝남")
     sub.add_parser("aidecide", help="승인된 AI 분석을 결정 파일로 변환(자율 승인된 계좌만 기록)")
     sub.add_parser("aikrscreen", help="한국 전체 재무 스크리닝(읽기 전용)")
     sub.add_parser("aikrverify", help="한국 후보 검증(공시 위험, 분기 추세, 규모, 가치)")
@@ -93,6 +94,10 @@ def main(argv=None):
     if args.cmd == "aievidence":
         from .aiinvest import run
         return run.evidence_main()
+
+    if args.cmd == "aitrigger":
+        from .aiinvest import run
+        return run.trigger_main()
 
     if args.cmd == "aidecide":
         from .aiinvest import run
