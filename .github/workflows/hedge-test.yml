@@ -21,7 +21,7 @@ jobs:
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           AIROOT: /tmp/aitest
-          KRSCREEN_BUDGET: "600"
+          KRSCREEN_BUDGET: "900"
         run: |
           python -m moatradar aikrscreen 2>&1 | tee screen.log
           python - <<'PY'
