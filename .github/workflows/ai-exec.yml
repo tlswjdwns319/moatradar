@@ -58,6 +58,7 @@ jobs:
         env:
           MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
           MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          MOATRADAR_TG_ALERT_CHAT_ID: ${{ secrets.MOATRADAR_TG_ALERT_CHAT_ID }}
         run: |
           python -m moatradar ainotify
           git add data/ai
@@ -67,12 +68,14 @@ jobs:
         env:
           MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
           MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          MOATRADAR_TG_ALERT_CHAT_ID: ${{ secrets.MOATRADAR_TG_ALERT_CHAT_ID }}
         run: python -m moatradar.ops_digest
       - name: Notify export failure
         if: steps.export.outcome == 'failure'
         env:
           MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
           MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          MOATRADAR_TG_ALERT_CHAT_ID: ${{ secrets.MOATRADAR_TG_ALERT_CHAT_ID }}
           GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           GITHUB_TOKEN: ${{ github.token }}
         run: python -m moatradar notify-failure --detail "AI 커뮤니티 내보내기 실패(장부와 체결은 이미 저장됨)."
@@ -81,6 +84,7 @@ jobs:
         env:
           MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
           MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          MOATRADAR_TG_ALERT_CHAT_ID: ${{ secrets.MOATRADAR_TG_ALERT_CHAT_ID }}
           GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           GITHUB_TOKEN: ${{ github.token }}
         run: python -m moatradar notify-failure --detail "AI 계좌 체결 단계에서 중단됨."
@@ -89,6 +93,7 @@ jobs:
         env:
           MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
           MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          MOATRADAR_TG_ALERT_CHAT_ID: ${{ secrets.MOATRADAR_TG_ALERT_CHAT_ID }}
           GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           GITHUB_TOKEN: ${{ github.token }}
         run: python -m moatradar notify-recovery --detail "AI 계좌 체결"

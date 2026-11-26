@@ -1,0 +1,22 @@
+name: moatradar-tg-chat-ids
+
+# 봇이 최근에 받은 채팅의 ID와 이름만 출력한다(알림방 등록용, 수동 실행 전용). 메시지 본문은 출력하지 않는다.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  ids:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: List chats seen by the bot
+        env:
+          MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
+        run: python -m moatradar.notify chats

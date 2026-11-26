@@ -47,6 +47,7 @@ jobs:
         env:
           MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
           MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          MOATRADAR_TG_ALERT_CHAT_ID: ${{ secrets.MOATRADAR_TG_ALERT_CHAT_ID }}
         run: |
           python -m moatradar ainotify
           git add data/ai
@@ -57,4 +58,5 @@ jobs:
         env:
           MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
           MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          MOATRADAR_TG_ALERT_CHAT_ID: ${{ secrets.MOATRADAR_TG_ALERT_CHAT_ID }}
         run: python -m moatradar.ops_digest

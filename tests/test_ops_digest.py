@@ -87,3 +87,26 @@ def test_digest_learning_and_analysis_are_separate(tmp_path):
     assert "GPT: 🟡 표본 수집 | v0 | 0건" in text
     assert "공동투자: 🟡 학습 데이터 미확인" in text
     assert "<b>" not in text
+
+
+def test_send_alert_uses_alert_chat_when_set_else_falls_back(monkeypatch):
+    import json
+    import urllib.request
+    from moatradar import notify
+    seen = []
+
+    class R:
+        status = 200
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+    monkeypatch.setattr(urllib.request, "urlopen", lambda req, timeout=0: (seen.append(json.loads(req.data)["chat_id"]), R())[1])
+    monkeypatch.setenv("MOATRADAR_TG_TOKEN", "t")
+    monkeypatch.setenv("MOATRADAR_TG_CHAT_ID", "111")
+    monkeypatch.delenv("MOATRADAR_TG_ALERT_CHAT_ID", raising=False)
+    notify.send_alert("체결")
+    monkeypatch.setenv("MOATRADAR_TG_ALERT_CHAT_ID", "222")
+    notify.send_alert("체결")
+    notify.send("관제")
+    monkeypatch.setenv("MOATRADAR_TG_ALERT_CHAT_ID", "")
+    notify.send_alert("체결")
+    assert seen == ["111", "222", "111", "111"]

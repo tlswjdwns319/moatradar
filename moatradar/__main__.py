@@ -352,11 +352,11 @@ def main(argv=None):
         alerted = 0
         for rec in new:
             if notify.is_recent(rec, today):
-                notify.send(notify.format_new_filing(rec, events))
+                notify.send_alert(notify.format_new_filing(rec, events))
                 alerted += 1
         if not alerted:
             from .collect import load_filings
-            notify.send(notify.format_heartbeat(load_filings(args.data_dir), events), silent=True)
+            notify.send_alert(notify.format_heartbeat(load_filings(args.data_dir), events), silent=True)
     return 0
 
 
