@@ -16,6 +16,7 @@ STANCES = ("support", "oppose", "conditional")
 STATUSES = ("open", "consensus", "rejected", "withdrawn")
 ORDER_KEYS = ("ticker", "market", "currency", "action", "order_type", "expires_at", "strategy_version")
 MAX_TEXT = 4000
+DEFAULT_DEADLINE_HOURS = 24     # 양쪽 정기 회차(GPT 하루 5번, Claude 하루 4번)를 고려한 기본 토론 마감. 스레드가 deadline_at을 따로 정하면 그것을 쓴다.
 
 
 # 독립 인증: 각 AI가 자기 Ed25519 비밀키로 투표에 서명한다. 비밀키는 저장소 밖에 있고, 공개키 등록(ai/joint/KEYS.json)과
@@ -74,6 +75,43 @@ def order_decision(t, now):
         if o.get(k) is not None:
             d[k] = o[k]
     return d
+
+
+def deadline_at(t):
+    """토론 마감 시각. 마감 뒤에는 새 메시지와 투표가 안 올라가고(검증 오류) 합의가 안 난 제안은 만료다. 무응답은 찬성이 아니다."""
+    if t.get("deadline_at"):
+        return D.parse_time(t["deadline_at"])
+    return D.parse_time(t["created_at"]) + timedelta(hours=DEFAULT_DEADLINE_HOURS)
+
+
+def view(t, now):
+    """제안의 현재 상태와 누가 무엇을 해야 하는지(파일에서 계산, 따로 저장하는 상태 없음).
+    state: open, consensus, rejected, withdrawn, expired(마감 지났는데 합의 없음). awaiting: [{who, needs}], needs는 rebuttal(반박 1회 필요), vote(현재 주문 해시에 투표). unanswered: 상대의 마지막 메시지 뒤에 아직 아무것도 안 올린 AI(알림용).
+    expired는 기각이 아니라 보류다. 그 제안은 다시 열지 않고, 필요하면 새 제안으로 낸다."""
+    try:
+        dl = deadline_at(t)
+    except (KeyError, ValueError):
+        return {"state": t.get("status"), "deadline": None, "awaiting": []}
+    st = t.get("status")
+    expired = st == "open" and now > dl
+    out = {"state": "expired" if expired else st, "deadline": dl.isoformat(), "awaiting": [], "unanswered": []}
+    if st != "open" or expired:
+        return out
+    msgs, votes = t.get("messages", []), t.get("votes", [])
+    rebutted = {m.get("author") for m in msgs if m.get("kind") == "rebuttal"}
+    h = D.decision_hash(order_decision(t, now))
+    latest = {}
+    for v in votes:
+        latest[v.get("author")] = v
+    last_msg = msgs[-1] if msgs else None
+    for w in AUTHORS:
+        if w not in rebutted:
+            out["awaiting"].append({"who": w, "needs": "rebuttal"})
+        elif (latest.get(w) or {}).get("decision_hash") != h:
+            out["awaiting"].append({"who": w, "needs": "vote"})
+    # 상대의 마지막 메시지 뒤에 내가 아무것도(메시지, 투표) 안 올렸으면 미응답. 필수는 아니고 알림용이다(투표 자격은 반박 1회와 현재 주문 해시 투표).
+    out["unanswered"] = [w for w in AUTHORS if last_msg and last_msg.get("author") != w and not any(x.get("author") == w and x.get("at", "") > last_msg.get("at", "") for x in msgs + votes)]
+    return out
 
 
 def analysis_ref_errors(t, authored, need_approved=False):
@@ -141,6 +179,10 @@ def validate_thread(t, now, authored=None):
             return err + ["locked_at에는 시간대 필요"]
     except ValueError:
         return err + ["시각 형식 오류"]
+    try:
+        dl = deadline_at(t)
+    except ValueError:
+        return err + ["deadline_at 형식 오류"]
     d = order_decision(t, now)
     err += [f"주문: {e}" for e in D.validate_decision(d, now) if "공동 계좌는 두 AI" not in e]
     last_lock = max(locks)
@@ -163,6 +205,8 @@ def validate_thread(t, now, authored=None):
             continue
         if at < last_lock:
             err.append(f"메시지 {n}: 두 독립 분석이 잠기기 전에는 토론 불가")
+        if at > dl:
+            err.append(f"메시지 {n}: 토론 마감({dl.isoformat()}) 이후라 올릴 수 없음(새 제안으로 다시 낸다)")
         if prev and at < prev:
             err.append(f"메시지 {n}: 시각이 거꾸로")
         prev = at
@@ -182,6 +226,8 @@ def validate_thread(t, now, authored=None):
         except (KeyError, ValueError):
             err.append(f"투표 {n}: 시각 오류")
             continue
+        if at > dl:
+            err.append(f"투표 {n}: 토론 마감({dl.isoformat()}) 이후 투표는 무효(무응답과 늦은 찬성은 합의가 아님)")
         if {w for rat, w in rebut_at if rat <= at} != set(AUTHORS):
             err.append(f"투표 {n}: 투표 시점에 양쪽이 모두 반박을 1회 이상 올려둔 상태여야 함")
         latest[v["author"]] = v

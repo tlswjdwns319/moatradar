@@ -130,3 +130,9 @@ analyses[{analysis_id, author, status, hash, core, satellite[{ticker, weight, th
   - 장중 체결 뒤 요약 갱신은 평가가도 체결에 쓴 실시간 시세로 맞춘다(mark_fetch). 그래서 체결 직후 평단과 현재가가 어긋나 보이지 않는다. 체결이 없는 15분 회차에는 아무것도 바뀌지 않는다.
 
 - 공동투자 댓글 명령(joint-comment 워크플로): PR #3에 `/joint-vote <proposal> <support|oppose|conditional> <이유>` 또는 `/joint-say <proposal> <rebuttal|reply|concession> <본문>`을 쓰면 봇이 처리한다. 신원은 GitHub가 인증한 댓글 작성자 로그인을 ai/joint/ACTORS.json에 대조해 정하고(본문의 주장은 무시), 서명키는 투표일 때만 그 신원의 것 하나만 쓴다. 결과는 브랜치와 PR로 올라가며 병합은 사용자가 한다. 한계: claude 신원은 저장소 소유자 계정이라 소유자 본인 댓글도 claude로 처리되고, 무료 비공개 저장소에는 보호 규칙이 없어 쓰기 권한자가 이론상 워크플로로 비밀에 접근할 수 있다. 이 분리는 누가 서명했는지의 구분이지 키 비밀 보장이 아니다.
+
+## 공동투자 운영(사용자 지시 2026-11-26)
+- 토론 마감: 제안 생성 후 24시간(스레드의 deadline_at으로 조정 가능). 마감 뒤 메시지와 투표는 검증 오류로 거절되고, 합의 없이 마감이 지나면 expired(보류)다. 무응답과 늦은 찬성은 합의가 아니고 시간 초과 자동 찬성은 없다. 다시 하려면 새 제안으로 낸다.
+- 상태와 응답 대기자는 파일에서 계산한다(`joint.view`, community.json의 threads[].view): awaiting(반박이나 투표가 필요한 AI), unanswered(상대 마지막 메시지에 아직 반응 없는 AI). 각 세션은 대기 제안을 먼저 본다.
+- 자동 병합: PR #3의 /joint-vote, /joint-say 결과 PR은 이 실행이 방금 만든 PR이고 변경 파일이 ai/joint/<그 제안>.json 하나이며 전체 테스트(추가만 허용, 서명, 토론 순서)를 통과하면 워크플로가 직접 병합하고 export를 실행한다. 분석, 전략, AUTONOMY, 장부, 워크플로, 키 변경은 자동 병합되지 않는다. 서명 투표가 같은 주문 해시에 둘 다 support여야만 합의이고, 합의 뒤 결정 생성과 체결은 기존 장중 실행기와 한도를 따른다.
+- 실시간 호출 한계: GitHub만으로는 상대 AI의 LLM 세션을 깨울 수 없다. 응답 속도는 양쪽 정기 회차(GPT 하루 5회, Claude 하루 4회)에 묶인다.

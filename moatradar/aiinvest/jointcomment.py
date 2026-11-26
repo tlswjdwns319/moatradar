@@ -96,3 +96,17 @@ def parse_crosscheck(body):
     if not pr.isdigit() or int(pr) < 1 or verdict not in ("approve", "reject") or not HASH64.fullmatch(h) or not notes or len(notes) > 1500:
         return None, "PR번호, approve 또는 reject, 소문자 64자 해시, notes(1500자 이하) 형식 오류"
     return {"cmd": "crosscheck", "pr": int(pr), "verdict": verdict, "hash": h, "text": notes}, None
+
+
+def merge_policy(branch, files, proposal, who, cmd, run_id):
+    """봇이 이 댓글 명령으로 방금 만든 PR만 자동 병합해도 되는지. (허용, 이유).
+    브랜치 이름이 이 실행(run id)이 만든 이름과 정확히 같고, 변경 파일이 ai/joint/<그 proposal>.json 하나일 때만 허용한다.
+    분석, 전략, AUTONOMY, 장부, 워크플로, 키(KEYS.json, ACTORS.json) 변경은 이름이 달라 자동으로 거절된다.
+    내용 검증(신원, 토론 순서, 서명, 추가만 허용)은 이미 apply 단계와 전체 테스트가 했다."""
+    if not (PROPOSAL.fullmatch(str(proposal)) and who in ("gpt", "claude") and cmd in ("vote", "say") and str(run_id).isdigit()):
+        return False, "입력 형식 오류"
+    if branch != f"bot/joint-{cmd}-{proposal}-{who}-{run_id}":
+        return False, "이 실행이 만든 브랜치가 아님"
+    if list(files) != [f"ai/joint/{proposal}.json"] or proposal in ("KEYS", "ACTORS", "AUTH"):
+        return False, "변경 파일이 해당 제안 스레드 하나가 아님"
+    return True, "공동 제안 스레드 파일 하나만 변경(추가만 허용 검증과 전체 테스트 통과)"

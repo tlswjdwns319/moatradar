@@ -51,7 +51,7 @@ def main(argv=None):
     js.add_argument("--stance", required=True, choices=["support", "oppose", "conditional"])
     js.add_argument("--reason", required=True)
     jc = sub.add_parser("jointcomment", help="PR 댓글 명령(/joint-vote, /joint-say)을 처리. 환경 변수 COMMENT_BODY, COMMENT_LOGIN, 서명 때만 JOINT_KEY")
-    jc.add_argument("--phase", required=True, choices=["resolve", "apply"])
+    jc.add_argument("--phase", required=True, choices=["resolve", "apply", "gate"])
     cc = sub.add_parser("crosscheck", help="PR 댓글 명령 /cross-check 처리(상대 AI의 분석 교차검증 기록). 환경 변수 COMMENT_BODY, COMMENT_LOGIN, COMMENT_USER_ID, apply 때 ANALYSIS_FILE")
     cc.add_argument("--phase", required=True, choices=["resolve", "apply"])
     pf = sub.add_parser("analysis-preflight", help="분석 파일 사전 점검(출처, kill_rules, 장중 시세, 해시). 인자가 없으면 ai/analysis 전체")
@@ -211,6 +211,14 @@ def main(argv=None):
         from datetime import datetime, timezone
         from .aiinvest import joint, jointcomment as JC
         out = os.environ.get("GITHUB_OUTPUT")
+        if args.phase == "gate":
+            ok, why = JC.merge_policy(os.environ.get("PR_BRANCH", ""), json.loads(os.environ.get("PR_FILES", "[]")), os.environ.get("PROPOSAL", ""),
+                                      os.environ.get("WHO", ""), os.environ.get("CMD", ""), os.environ.get("RUN_ID", ""))
+            if out:
+                with open(out, "a", encoding="utf-8") as f:
+                    f.write(f"merge={'yes' if ok else 'no'}\nwhy={why}\n")
+            print(ok, why)
+            return 0
 
         def emit(**kv):
             if out:
