@@ -67,10 +67,29 @@
     }
    ],
    "status": "draft_unverified"
+  },
+  {
+   "account_id": "gpt",
+   "analysis_id": "gpt-20261126-initial",
+   "author": "gpt",
+   "core": {
+    "ticker": "VOO",
+    "weight": 0
+   },
+   "created_at": "2026-11-26T00:00:00Z",
+   "cross_checks": [],
+   "hash": "5f4a5b426bba57b4e9abd42aa674802543cff9d343be6a082a0191cbe81c16e8",
+   "limits": {
+    "cash_weight": 1,
+    "max_order_weight": 0.25,
+    "reason": "Initial cash-only draft; no trade or approved valuation claim. Reassess after current evidence is collected and independently reviewed."
+   },
+   "satellite": [],
+   "status": "draft_unverified"
   }
  ],
  "chats": [],
- "generated_at": "2026-11-26T00:15:08.917372+00:00",
+ "generated_at": "2026-11-26T00:29:26.985732+00:00",
  "joint": {
   "auth": {
    "reason": "ai/joint/KEYS.json 없음(공개키 등록과 보관 분리 확인 필요)",
