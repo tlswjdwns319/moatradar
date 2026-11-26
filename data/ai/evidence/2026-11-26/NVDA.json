@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T02:03:34.087439+00:00",
+ "built_at": "2026-11-26T06:20:01.876868+00:00",
  "items": [
   {
    "data": {},
@@ -586,6 +586,479 @@
    "ticker": "NVDA",
    "title": "연간 재무 2026-01-25 (SEC 10-K)",
    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T02:20:12.384233+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T01:19:53+00:00",
+   "source_id": "src-bc87b0757e4346cb",
+   "ticker": "NVDA",
+   "title": "Tech Stocks Stall Into Thanksgiving: Will the AI Rebound Return?",
+   "url": "https://beincrypto.com/tech-stocks-stall-thanksgiving-nvidia-rebound/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 57470528660.127335,
+    "avg_vol20": 350820315.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 239.24000549316406,
+    "last_close": 149.3000030517578,
+    "last_date": "2026-11-25",
+    "low52": 125.52999877929688,
+    "ret_12m": -0.17175187173271567,
+    "ret_1m": -0.3149490622223081,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T02:20:12.384233+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-9eb9bf1c81cdb0d6",
+   "ticker": "NVDA",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0001045810-26-000075",
+      "end": "2026-07-26",
+      "filed": "2026-08-26",
+      "form": "10-Q",
+      "start": "2026-01-26",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0001045810-26-000075",
+      "end": "2026-07-26",
+      "filed": "2026-08-26",
+      "form": "10-Q",
+      "start": "2026-01-26",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0001045810-26-000075",
+      "end": "2026-07-26",
+      "filed": "2026-08-26",
+      "form": "10-Q",
+      "start": "2026-01-26",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001045810-26-000075",
+      "end": "2026-07-26",
+      "filed": "2026-08-26",
+      "form": "10-Q",
+      "start": "2026-01-26",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001045810-26-000075",
+      "end": "2026-07-26",
+      "filed": "2026-08-26",
+      "form": "10-Q",
+      "start": "2026-01-26",
+      "tag": "Revenues"
+     }
+    },
+    "shares_as_of": "2026-08-21",
+    "shares_outstanding": 24100000000,
+    "shares_provenance": {
+     "accn": "0001045810-26-000075",
+     "end": "2026-08-21",
+     "filed": "2026-08-26",
+     "form": "10-Q",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "capex": {
+      "end": "2026-07-26",
+      "start": "2026-01-26",
+      "val": 4434000000
+     },
+     "cfo": {
+      "end": "2026-07-26",
+      "start": "2026-01-26",
+      "val": 74421000000
+     },
+     "net_income": {
+      "end": "2026-07-26",
+      "start": "2026-01-26",
+      "val": 118010000000
+     },
+     "operating_income": {
+      "end": "2026-07-26",
+      "start": "2026-01-26",
+      "val": 117270000000
+     },
+     "revenue": {
+      "end": "2026-07-26",
+      "start": "2026-01-26",
+      "val": 177837000000
+     }
+    },
+    "ytd_quarter_end": "2026-07-26"
+   },
+   "fetched_at": "2026-11-26T02:20:12.384233+00:00",
+   "kind": "financial",
+   "published_at": "2026-08-26",
+   "source_id": "src-c0f4b84e6d783abd",
+   "ticker": "NVDA",
+   "title": "주식수와 최근 10-Q 누계 2026-07-26 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 206803000000,
+    "capex": 6042000000,
+    "cfo": 102718000000,
+    "equity": 157293000000,
+    "liabilities": 49510000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 120067000000,
+    "operating_income": 130387000000,
+    "period_end": "2026-01-25",
+    "period_start": "2025-01-27",
+    "provenance": {
+     "assets": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": "2025-01-27",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": "2025-01-27",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": "2025-01-27",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": "2025-01-27",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": "2025-01-27",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 215938000000
+   },
+   "fetched_at": "2026-11-26T02:20:12.384233+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-25",
+   "source_id": "src-b1e9da85fa329e4a",
+   "ticker": "NVDA",
+   "title": "연간 재무 2026-01-25 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T03:44:40+00:00",
+   "source_id": "src-eecafaa0b4817ce3",
+   "ticker": "NVDA",
+   "title": "Michael Burry Says He’s Shorting The Market’s ‘Generals’ As Apple Flashes A Warning Last Seen In 2002",
+   "url": "https://stocktwits.com/news-articles/markets/equity/michael-burry-shorting-market-generals-apple-warning-last-seen-in-2002/cNbx7IxR9Ze?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T03:22:47+00:00",
+   "source_id": "src-d95fa440ee23f935",
+   "ticker": "NVDA",
+   "title": "Trump admin weighed using Cold War law to reinstate Nvidia CEO Huang, WaPo reports",
+   "url": "https://finance.yahoo.com/technology/articles/trump-admin-weighed-using-cold-032247551.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T03:11:46+00:00",
+   "source_id": "src-f18e936592d2d794",
+   "ticker": "NVDA",
+   "title": "Nvidia chips reach Chinese-owned U.S. firms despite export curbs, CBS reports",
+   "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-chips-reach-chinese-owned-031146505.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T03:10:00+00:00",
+   "source_id": "src-f82a379e6e71b844",
+   "ticker": "NVDA",
+   "title": "Kioxia and NVIDIA Collaborate to Expand Effective High-Bandwidth Memory Capacity with SSDs",
+   "url": "https://finance.yahoo.com/technology/ai/articles/kioxia-nvidia-collaborate-expand-effective-031000587.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T03:07:02+00:00",
+   "source_id": "src-a9f1fcea98aa8add",
+   "ticker": "NVDA",
+   "title": "Is Nvidia Stock a Buy After Dell's Record AI Backlog?",
+   "url": "https://www.fool.com/investing/2026/11/25/is-nvidia-stock-a-buy-after-dell-s-record-ai-backlog/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T03:00:07+00:00",
+   "source_id": "src-0019b361a020430a",
+   "ticker": "NVDA",
+   "title": "Where Will the Money From Anthropic’s Record IPO Go Next: AI or Crypto?",
+   "url": "https://unchainedcrypto.com/where-will-the-money-from-anthropics-record-ipo-go-next-ai-or-crypto/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T02:39:42+00:00",
+   "source_id": "src-93a7ba474cc5e47a",
+   "ticker": "NVDA",
+   "title": "Nvidia’s Market Cap Falls Below Microsoft’s: Analyst Flags Five Overhangs For NVDA Stock",
+   "url": "https://stocktwits.com/news-articles/markets/equity/nvidia-s-market-cap-falls-below-microsoft-s-analyst-flags-five-overhangs-for-nvda-stock/cNbx4KZR9Z3?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T02:30:24+00:00",
+   "source_id": "src-2666b4fa6267582b",
+   "ticker": "NVDA",
+   "title": "Asian stocks enjoy another bounce as tech holds court",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-enjoy-another-bounce-023024729.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T01:35:58+00:00",
+   "source_id": "src-8a9d9b5f8d73a0e4",
+   "ticker": "NVDA",
+   "title": "Nvidia Put on Negative Credit Watch by S&P Over ‘Key Man’ Risk: Moody’s Says Jensen Huang’s Return as CEO ‘Reduces Near-Term Uncertainty’",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-put-negative-credit-watch-013558626.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T01:32:24+00:00",
+   "source_id": "src-f3c36374ad8c7f21",
+   "ticker": "NVDA",
+   "title": "Pete Hegseth, Trump Officials Reportedly Floated Wartime Law to Force Jensen Huang’s Return as Nvidia CEO, But Pentagon Says It ‘Never Happened’",
+   "url": "https://finance.yahoo.com/technology/articles/pete-hegseth-trump-officials-reportedly-013224994.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T04:25:39+00:00",
+   "source_id": "src-9ae4b97d4d6584c9",
+   "ticker": "NVDA",
+   "title": "Global markets rebound as tech shares recover and tariff fears ease",
+   "url": "https://www.euronews.com/2026/11/26/anxiety-over-the-ai-boom-and-inflation-drags-wall-street-lower?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T04:19:00+00:00",
+   "source_id": "src-edb4a19d85ca8f7c",
+   "ticker": "NVDA",
+   "title": "Kioxia and NVIDIA Collaborate to Expand Effective High-Bandwidth Memory Capacity with SSDs",
+   "url": "https://finance.yahoo.com/technology/ai/articles/kioxia-nvidia-collaborate-expand-effective-041900475.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T04:14:03+00:00",
+   "source_id": "src-710bd45da3144fd2",
+   "ticker": "NVDA",
+   "title": "‘I Don’t Think He Needs a Pardon at All’: JD Vance Defends Nvidia CEO Jensen Huang as Crypto Bettors Put Him Atop Trump’s List",
+   "url": "https://www.benzinga.com/markets/prediction-markets/26/11/63659548/jd-vance-jensen-huang-trump-pardon-nvidia?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T04:06:32+00:00",
+   "source_id": "src-40d6c9f788fb6db4",
+   "ticker": "NVDA",
+   "title": "Dow Jones Futures Rise After Nasdaq Slashes Losses In Wild Market Ride",
+   "url": "https://finance.yahoo.com/m/158e82fc-b889-34b6-8704-99a49e9a83ae/dow-jones-futures-rise-after.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T03:06:25+00:00",
+   "source_id": "src-6e06fc1d333714dc",
+   "ticker": "NVDA",
+   "title": "‘Trump Put’ Protects Nvidia Growth Through 2028, Says Gary Black as NVDA Stock Trades at Cheapest Valuation in 10 Years",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/trump-put-protects-nvidia-growth-030625717.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 57470528660.127335,
+    "avg_vol20": 350820315.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 239.24000549316406,
+    "last_close": 149.3000030517578,
+    "last_date": "2026-11-25",
+    "low52": 125.52999877929688,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.17175187173271567,
+    "ret_1m": -0.3149490622223081,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-bb090fd8836485cc",
+   "ticker": "NVDA",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T06:20:01.876868+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T05:33:34+00:00",
+   "source_id": "src-2e8c422120f2062a",
+   "ticker": "NVDA",
+   "title": "ANT, NVDA Slide Tests Investor Resolve, Software Firms Post Sharp Growth",
+   "url": "https://stocktwits.com/news-articles/markets/equity/ant-nvda-slide-tests-investor-resolve-software-firms-post-sharp-growth/cNbxO5FR9ZX?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T06:20:01.876868+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T05:32:55+00:00",
+   "source_id": "src-78d5e56719c4192b",
+   "ticker": "NVDA",
+   "title": "SpaceX Reportedly Slashes Some Nvidia Chip Rents — AI Researcher Sees Musk’s Edge In A GPU Glut",
+   "url": "https://stocktwits.com/news-articles/markets/equity/spacex-reportedly-slashes-nvidia-chip-rents-ai-researcher-musk-edge-gpu-glut/cNbxOPgR9ZQ?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T06:20:01.876868+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T05:31:37+00:00",
+   "source_id": "src-fad0c58a6226aa97",
+   "ticker": "NVDA",
+   "title": "Asian stocks rally as Taiwan, South Korea rebound; Nvidia risks linger",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-rally-taiwan-south-053137366.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T06:20:01.876868+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T05:21:53+00:00",
+   "source_id": "src-f57b17dbf764af87",
+   "ticker": "NVDA",
+   "title": "Asian shares rebound led by AI stocks after Wall Street pares sharp losses",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/asian-shares-rebound-led-ai-052153058.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T06:20:01.876868+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T05:20:02+00:00",
+   "source_id": "src-e823fe9995bc186a",
+   "ticker": "NVDA",
+   "title": "2 Ways Anthropic's IPO Pays Off for Alphabet Investors",
+   "url": "https://www.fool.com/investing/2026/11/26/2-ways-anthropic-s-ipo-pays-off-for-alphabet-investors/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T06:20:01.876868+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T04:22:55+00:00",
+   "source_id": "src-ae8950c09a5ff007",
+   "ticker": "NVDA",
+   "title": "Nvidia Reportedly Sold Its Most Advanced AI Chips to US Firms Controlled by Chinese Parents as Jensen Huang Set to Face Congress",
+   "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-reportedly-sold-most-advanced-042255874.html?.tsrc=rss",
    "verified": false
   }
  ],

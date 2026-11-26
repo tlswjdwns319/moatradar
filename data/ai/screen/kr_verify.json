@@ -1,0 +1,2789 @@
+{
+ "built_at": "2026-11-26T04:28:20.587487+00:00",
+ "checked": 40,
+ "items": [
+  {
+   "code": "000660",
+   "data_suspect": false,
+   "fcf_yield": 0.03577236759294349,
+   "filings_checked": 94,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 14923766000000.0,
+    "de": 0.4594547175634156,
+    "fcf": 25854202000000.0,
+    "fcf_margin": 0.2661357375329624,
+    "opm": 0.4859283037736495,
+    "opm_chg2": 0.7218551576906962,
+    "rev": 97146675000000.0,
+    "rev_cagr2": 0.7218849065749735,
+    "year": 2025
+   },
+   "mcap": 722742265600000.0,
+   "name": "SK하이닉스",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 181486709000000.0,
+    "op_prev": 28036745000000.0,
+    "op_yoy": 5.4731732945461395,
+    "period_cur": "제 79 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261116001715",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 236510516000000.0,
+    "rev_prev": 64320022000000.0,
+    "rev_yoy": 2.6770900980102277
+   },
+   "red": {
+    "유상증자": [
+     {
+      "corrected": false,
+      "rcept_dt": "20260715",
+      "rcept_no": "20260715800045",
+      "report_nm": "유상증자또는주식관련사채등의발행결과(자율공시)"
+     },
+     {
+      "corrected": true,
+      "rcept_dt": "20260710",
+      "rcept_no": "20260710000008",
+      "report_nm": "[기재정정]주요사항보고서(유상증자결정)"
+     },
+     {
+      "corrected": true,
+      "rcept_dt": "20260706",
+      "rcept_no": "20260706000403",
+      "report_nm": "[기재정정]주요사항보고서(유상증자결정)"
+     },
+     {
+      "corrected": false,
+      "rcept_dt": "20260624",
+      "rcept_no": "20260624000420",
+      "report_nm": "주요사항보고서(유상증자결정)"
+     }
+    ]
+   },
+   "ret_12m": 0.9656488549618321,
+   "ret_1m": -0.23191648023862788,
+   "symbol": "000660.KS",
+   "verdict": {
+    "fails": [],
+    "notes": [
+     "주의 공시: 자기주식처분 2건"
+    ],
+    "pass": false,
+    "reviews": [
+     "위험 키워드 공시(제목 기준, 원문 확인 필요): 유상증자 4건"
+    ],
+    "status": "review_required",
+    "why_not": [
+     "위험 키워드 공시(제목 기준, 원문 확인 필요): 유상증자 4건"
+    ]
+   },
+   "watch": {
+    "자기주식처분": [
+     {
+      "corrected": false,
+      "rcept_dt": "20260821",
+      "rcept_no": "20260821000495",
+      "report_nm": "자기주식처분결과보고서"
+     },
+     {
+      "corrected": false,
+      "rcept_dt": "20260807",
+      "rcept_no": "20260807000537",
+      "report_nm": "주요사항보고서(자기주식처분결정)"
+     }
+    ]
+   }
+  },
+  {
+   "code": "196170",
+   "data_suspect": false,
+   "fcf_yield": 0.011148213666760587,
+   "filings_checked": 43,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 66380706542.0,
+    "de": 0.5375803108360273,
+    "fcf": 101120549519.0,
+    "fcf_margin": 0.46845666608357117,
+    "opm": 0.495231226087512,
+    "opm_chg2": 0.5961071381560215,
+    "rev": 215858918957.0,
+    "rev_cagr2": 0.4954426172452151,
+    "year": 2025
+   },
+   "mcap": 9070560768000.0,
+   "name": "알테오젠",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 152376216409.0,
+    "op_prev": 87262114486.0,
+    "op_yoy": 0.7461898248345409,
+    "period_cur": "제 19 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261116001577",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 260284430969.0,
+    "rev_prev": 151352074897.0,
+    "rev_yoy": 0.719728197622213
+   },
+   "red": {
+    "거래정지": [
+     {
+      "corrected": false,
+      "rcept_dt": "20260716",
+      "rcept_no": "20260716900562",
+      "report_nm": "주권매매거래정지              (무상증자)"
+     }
+    ],
+    "유상증자": [
+     {
+      "corrected": false,
+      "rcept_dt": "20261006",
+      "rcept_no": "20261006000329",
+      "report_nm": "주요사항보고서(유상증자결정)"
+     },
+     {
+      "corrected": false,
+      "rcept_dt": "20261006",
+      "rcept_no": "20261006000323",
+      "report_nm": "주요사항보고서(유상증자결정)"
+     },
+     {
+      "corrected": false,
+      "rcept_dt": "20261006",
+      "rcept_no": "20261006000321",
+      "report_nm": "주요사항보고서(유상증자결정)"
+     },
+     {
+      "corrected": false,
+      "rcept_dt": "20261006",
+      "rcept_no": "20261006000310",
+      "report_nm": "주요사항보고서(유상증자결정)"
+     }
+    ]
+   },
+   "ret_12m": -0.5743629266595607,
+   "ret_1m": -0.22379862700228836,
+   "symbol": "196170.KQ",
+   "verdict": {
+    "fails": [
+     "FCF 수익률 1.1% (범위 3%~25% 밖)"
+    ],
+    "notes": [
+     "주의 공시: 합병 8건"
+    ],
+    "pass": false,
+    "reviews": [
+     "위험 키워드 공시(제목 기준, 원문 확인 필요): 유상증자 4건, 거래정지 1건"
+    ],
+    "status": "fail",
+    "why_not": [
+     "FCF 수익률 1.1% (범위 3%~25% 밖)",
+     "위험 키워드 공시(제목 기준, 원문 확인 필요): 유상증자 4건, 거래정지 1건"
+    ]
+   },
+   "watch": {
+    "합병": [
+     {
+      "corrected": true,
+      "rcept_dt": "20261112",
+      "rcept_no": "20261112000227",
+      "report_nm": "[첨부정정]주요사항보고서(회사합병결정)"
+     },
+     {
+      "corrected": true,
+      "rcept_dt": "20261112",
+      "rcept_no": "20261112000210",
+      "report_nm": "[기재정정]주요사항보고서(회사합병결정)"
+     },
+     {
+      "corrected": true,
+      "rcept_dt": "20261112",
+      "rcept_no": "20261112900267",
+      "report_nm": "[기재정정]회사합병결정(종속회사의주요경영사항)"
+     },
+     {
+      "corrected": true,
+      "rcept_dt": "20261028",
+      "rcept_no": "20261028100055",
+      "report_nm": "정정신고서제출요구( 2026.10.19. 제출 증권신고서(합병) )"
+     },
+     {
+      "corrected": true,
+      "rcept_dt": "20261019",
+      "rcept_no": "20261019000334",
+      "report_nm": "[정정제출요구][기재정정]증권신고서(합병)"
+     },
+     {
+      "corrected": false,
+      "rcept_dt": "20261014",
+      "rcept_no": "20261014000077",
+      "report_nm": "증권신고서(합병)"
+     },
+     {
+      "corrected": false,
+      "rcept_dt": "20261006",
+      "rcept_no": "20261006000420",
+      "report_nm": "[첨부추가]주요사항보고서(회사합병결정)"
+     },
+     {
+      "corrected": false,
+      "rcept_dt": "20261006",
+      "rcept_no": "20261006900744",
+      "report_nm": "회사합병결정(종속회사의주요경영사항)"
+     }
+    ]
+   }
+  },
+  {
+   "code": "042700",
+   "data_suspect": false,
+   "fcf_yield": 0.011022564941915615,
+   "filings_checked": 37,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 276235377529.0,
+    "de": 0.17818224408248765,
+    "fcf": 154005593061.0,
+    "fcf_margin": 0.26705340813028144,
+    "opm": 0.4359230914606178,
+    "opm_chg2": 0.21850449544402684,
+    "rev": 576684619527.0,
+    "rev_cagr2": 0.9044035188456001,
+    "year": 2025
+   },
+   "mcap": 13971847194600.0,
+   "name": "한미반도체",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 229606250247.0,
+    "op_prev": 223762328162.0,
+    "op_yoy": 0.026116648557433342,
+    "period_cur": "제 47 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261113001455",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 483079302733.0,
+    "rev_prev": 493670454672.0,
+    "rev_yoy": -0.021453890624337446
+   },
+   "red": {},
+   "ret_12m": 0.14630350194552522,
+   "ret_1m": -0.23040752351097182,
+   "symbol": "042700.KS",
+   "verdict": {
+    "fails": [
+     "FCF 수익률 1.1% (범위 3%~25% 밖)",
+     "최근 누적 매출 전년 대비 -2%"
+    ],
+    "notes": [],
+    "pass": false,
+    "reviews": [],
+    "status": "fail",
+    "why_not": [
+     "FCF 수익률 1.1% (범위 3%~25% 밖)",
+     "최근 누적 매출 전년 대비 -2%"
+    ]
+   },
+   "watch": {}
+  },
+  {
+   "code": "123330",
+   "data_suspect": false,
+   "fcf_yield": 0.13645071964406444,
+   "filings_checked": 3,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 13246640117.0,
+    "de": 0.37726579936614585,
+    "fcf": 17979799161.0,
+    "fcf_margin": 0.22992523001519616,
+    "opm": 0.1914839995900239,
+    "opm_chg2": 0.33481208610025226,
+    "rev": 78198461125.0,
+    "rev_cagr2": 0.6690897975541301,
+    "year": 2025
+   },
+   "mcap": 131767712240.0,
+   "name": "제닉",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 21031243739.0,
+    "op_prev": 14869265442.0,
+    "op_yoy": 0.4144104038653291,
+    "period_cur": "제 26 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261116000972",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 131382753900.0,
+    "rev_prev": 66032363687.0,
+    "rev_yoy": 0.9896721329372273
+   },
+   "red": {},
+   "ret_12m": -0.05126760563380284,
+   "ret_1m": 0.028083028083027983,
+   "symbol": "123330.KQ",
+   "verdict": {
+    "fails": [
+     "시총 3천억 미만"
+    ],
+    "notes": [],
+    "pass": false,
+    "reviews": [],
+    "status": "fail",
+    "why_not": [
+     "시총 3천억 미만"
+    ]
+   },
+   "watch": {}
+  },
+  {
+   "code": "141000",
+   "data_suspect": true,
+   "fcf_yield": 0.2875628331620369,
+   "filings_checked": 7,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 5314503118.0,
+    "de": 0.13085508816751892,
+    "fcf": 26228706884.0,
+    "fcf_margin": 0.4027838458574441,
+    "opm": 0.14096711736831574,
+    "opm_chg2": 0.20103493975784706,
+    "rev": 65118567077.0,
+    "rev_cagr2": 0.5246303738319629,
+    "year": 2025
+   },
+   "mcap": 91210350780.0,
+   "name": "비아트론",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 1172275237.0,
+    "op_prev": 8762435452.0,
+    "op_yoy": -0.866215820541944,
+    "period_cur": "제 26 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261116001287",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 53706319209.0,
+    "rev_prev": 52464907871.0,
+    "rev_yoy": 0.023661746267664485
+   },
+   "red": {},
+   "ret_12m": 0.2300405953991882,
+   "ret_1m": -0.18255395683453235,
+   "symbol": "141000.KQ",
+   "verdict": {
+    "fails": [
+     "시총 대비 FCF 비정상 또는 시총 없음",
+     "시총 3천억 미만",
+     "최근 누적 영업이익 전년 대비 -87%"
+    ],
+    "notes": [],
+    "pass": false,
+    "reviews": [],
+    "status": "fail",
+    "why_not": [
+     "시총 대비 FCF 비정상 또는 시총 없음",
+     "시총 3천억 미만",
+     "최근 누적 영업이익 전년 대비 -87%"
+    ]
+   },
+   "watch": {}
+  },
+  {
+   "code": "206650",
+   "data_suspect": false,
+   "fcf_yield": 0.13548068864332505,
+   "filings_checked": 21,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 23672917216.0,
+    "de": 0.36992341127875716,
+    "fcf": 43572775095.0,
+    "fcf_margin": 0.2920524674428489,
+    "opm": 0.40660349477708546,
+    "opm_chg2": 0.2956103976008714,
+    "rev": 149195024704.0,
+    "rev_cagr2": 0.4665771257467566,
+    "year": 2025
+   },
+   "mcap": 321616132390.0,
+   "name": "유바이오로직스",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 32620315152.0,
+    "op_prev": 47057874717.0,
+    "op_yoy": -0.3068043266260031,
+    "period_cur": "제 17 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261113000054",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 98441823711.0,
+    "rev_prev": 116860167395.0,
+    "rev_yoy": -0.1576101086843732
+   },
+   "red": {},
+   "ret_12m": -0.303968253968254,
+   "ret_1m": 0.16933333333333334,
+   "symbol": "206650.KQ",
+   "verdict": {
+    "fails": [
+     "최근 누적 매출 전년 대비 -16%",
+     "최근 누적 영업이익 전년 대비 -31%"
+    ],
+    "notes": [],
+    "pass": false,
+    "reviews": [],
+    "status": "fail",
+    "why_not": [
+     "최근 누적 매출 전년 대비 -16%",
+     "최근 누적 영업이익 전년 대비 -31%"
+    ]
+   },
+   "watch": {}
+  },
+  {
+   "code": "005690",
+   "data_suspect": false,
+   "fcf_yield": 0.06763154683639265,
+   "filings_checked": 17,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 28852559418.0,
+    "de": 0.2687747947110701,
+    "fcf": 33601600265.0,
+    "fcf_margin": 0.2945918555288155,
+    "opm": 0.3007502347280346,
+    "opm_chg2": 0.27770102845561184,
+    "rev": 114061538479.0,
+    "rev_cagr2": 0.4242810400555477,
+    "year": 2025
+   },
+   "mcap": 496833235920.0,
+   "name": "파미셀",
+   "quarter": {
+    "comparable": false,
+    "fs_div": "OFS",
+    "op_basis": "cumulative",
+    "op_cur": 26307441811.0,
+    "op_prev": 16544757411.0,
+    "op_yoy": 0.5900772164546306,
+    "period_cur": "제 59 기 반기",
+    "period_prev": null,
+    "rcept_no": "20260812000044",
+    "report": "11012",
+    "rev_basis": null,
+    "rev_cur": null,
+    "rev_prev": null,
+    "rev_yoy": null
+   },
+   "red": {},
+   "ret_12m": -0.4951219512195122,
+   "ret_1m": -0.1551020408163265,
+   "symbol": "005690.KS",
+   "verdict": {
+    "fails": [],
+    "notes": [],
+    "pass": false,
+    "reviews": [
+     "최신 분기 추세 확인 불가 또는 누적 비교 불가(분기 단독 값)"
+    ],
+    "status": "review_required",
+    "why_not": [
+     "최신 분기 추세 확인 불가 또는 누적 비교 불가(분기 단독 값)"
+    ]
+   },
+   "watch": {}
+  },
+  {
+   "code": "326030",
+   "data_suspect": null,
+   "fcf_yield": null,
+   "filings_checked": 30,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": null,
+   "m": {
+    "cash": 307770519305.0,
+    "de": 0.45026354969673066,
+    "fcf": 169441963075.0,
+    "fcf_margin": 0.23975115720073256,
+    "opm": 0.28856183880317754,
+    "opm_chg2": 0.3942904662245829,
+    "rev": 706740960308.0,
+    "rev_cagr2": 0.41117962808638575,
+    "year": 2025
+   },
+   "mcap": null,
+   "name": "에스케이바이오팜",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 303115207716.0,
+    "op_prev": 157660286835.0,
+    "op_yoy": 0.9225843983984783,
+    "period_cur": "제 16 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261116000480",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 733670711124.0,
+    "rev_prev": 512380998760.0,
+    "rev_yoy": 0.43188508726814123
+   },
+   "red": {},
+   "ret_12m": null,
+   "ret_1m": null,
+   "symbol": null,
+   "verdict": {
+    "fails": [
+     "시총 대비 FCF 비정상 또는 시총 없음",
+     "거래대금 부족",
+     "시총 3천억 미만"
+    ],
+    "notes": [],
+    "pass": false,
+    "reviews": [],
+    "status": "fail",
+    "why_not": [
+     "시총 대비 FCF 비정상 또는 시총 없음",
+     "거래대금 부족",
+     "시총 3천억 미만"
+    ]
+   },
+   "watch": {}
+  },
+  {
+   "code": "171090",
+   "data_suspect": false,
+   "fcf_yield": 0.12676049412929175,
+   "filings_checked": 31,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 149747229475.0,
+    "de": 1.5424715802942526,
+    "fcf": 71909548743.0,
+    "fcf_margin": 0.13942415975918107,
+    "opm": 0.21623492438451133,
+    "opm_chg2": 0.2812438012360297,
+    "rev": 515761033577.0,
+    "rev_cagr2": 1.874666196004302,
+    "year": 2025
+   },
+   "mcap": 567286750000.0,
+   "name": "선익시스템",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": -8667651997.0,
+    "op_prev": 38167235882.0,
+    "op_yoy": -1.2270966654173596,
+    "period_cur": "제 37 기 반기",
+    "period_prev": null,
+    "rcept_no": "20260814003806",
+    "report": "11012",
+    "rev_basis": "cumulative",
+    "rev_cur": 36340706511.0,
+    "rev_prev": 205948577102.0,
+    "rev_yoy": -0.8235447555774975
+   },
+   "red": {
+    "전환사채": [
+     {
+      "corrected": false,
+      "rcept_dt": "20260622",
+      "rcept_no": "20260622900633",
+      "report_nm": "전환사채(해외전환사채포함)발행후만기전사채취득"
+     }
+    ]
+   },
+   "ret_12m": 0.4498308906426156,
+   "ret_1m": -0.23634204275534443,
+   "symbol": "171090.KQ",
+   "verdict": {
+    "fails": [
+     "최근 누적 매출 전년 대비 -82%",
+     "최근 누적 영업이익 전년 대비 -123%"
+    ],
+    "notes": [],
+    "pass": false,
+    "reviews": [
+     "위험 키워드 공시(제목 기준, 원문 확인 필요): 전환사채 1건"
+    ],
+    "status": "fail",
+    "why_not": [
+     "최근 누적 매출 전년 대비 -82%",
+     "최근 누적 영업이익 전년 대비 -123%",
+     "위험 키워드 공시(제목 기준, 원문 확인 필요): 전환사채 1건"
+    ]
+   },
+   "watch": {}
+  },
+  {
+   "code": "476060",
+   "data_suspect": false,
+   "fcf_yield": 0.024660580451790835,
+   "filings_checked": 18,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 47045956297.0,
+    "de": 0.05090450758318636,
+    "fcf": 11092145249.0,
+    "fcf_margin": 0.2077497989187006,
+    "opm": 0.23634883392763625,
+    "opm_chg2": 0.13039633399171408,
+    "rev": 53391845897.0,
+    "rev_cagr2": 0.5923890648661339,
+    "year": 2025
+   },
+   "mcap": 449792545260.0,
+   "name": "온코닉테라퓨틱스",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "OFS",
+    "op_basis": "cumulative",
+    "op_cur": 3029399883.0,
+    "op_prev": 11007800043.0,
+    "op_yoy": -0.7247951569644986,
+    "period_cur": "제 7 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261116000948",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 64397315848.0,
+    "rev_prev": 37814825614.0,
+    "rev_yoy": 0.7029647711546896
+   },
+   "red": {},
+   "ret_12m": -0.3535805626598465,
+   "ret_1m": -0.20830070477682072,
+   "symbol": "476060.KQ",
+   "verdict": {
+    "fails": [
+     "FCF 수익률 2.5% (범위 3%~25% 밖)",
+     "최근 누적 영업이익 전년 대비 -72%"
+    ],
+    "notes": [],
+    "pass": false,
+    "reviews": [],
+    "status": "fail",
+    "why_not": [
+     "FCF 수익률 2.5% (범위 3%~25% 밖)",
+     "최근 누적 영업이익 전년 대비 -72%"
+    ]
+   },
+   "watch": {}
+  },
+  {
+   "code": "084180",
+   "data_suspect": true,
+   "fcf_yield": 5.020186124546738,
+   "filings_checked": 36,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": false,
+   "m": {
+    "cash": 6335396366.0,
+    "de": 1.1937674552019293,
+    "fcf": 19051966290.0,
+    "fcf_margin": 0.20535793606115801,
+    "opm": 0.05619060362862259,
+    "opm_chg2": 0.15539060609981464,
+    "rev": 92774434022.0,
+    "rev_cagr2": 0.4992032293112174,
+    "year": 2025
+   },
+   "mcap": 3795071700.0,
+   "name": "수성웹툰",
+   "quarter": {
+    "comparable": false,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 2337544516.0,
+    "op_prev": 2180346913.0,
+    "op_yoy": 0.0720975190061417,
+    "period_cur": "제 46 기 반기",
+    "period_prev": null,
+    "rcept_no": "20260814000040",
+    "report": "11012",
+    "rev_basis": null,
+    "rev_cur": null,
+    "rev_prev": null,
+    "rev_yoy": null
+   },
+   "red": {
+    "거래정지": [
+     {
+      "corrected": false,
+      "rcept_dt": "20260916",
+      "rcept_no": "20260916900675",
+      "report_nm": "주권매매거래정지              (상장폐지 사유발생)"
+     }
+    ],
+    "관리종목": [
+     {
+      "corrected": false,
+      "rcept_dt": "20260805",
+      "rcept_no": "20260805900968",
+      "report_nm": "기타시장안내              (관리종목 지정사유 추가우려)(주가 1,000원 미달)"
+     },
+     {
+      "corrected": false,
+      "rcept_dt": "20260703",
+      "rcept_no": "20260703901041",
+      "report_nm": "기타시장안내(관리종목지정우려종목)              (시가총액 200억원 미달)"
+     }
+    ],
+    "불성실공시": [
+     {
+      "corrected": true,
+      "rcept_dt": "20260903",
+      "rcept_no": "20260903900620",
+      "report_nm": "[기재정정]불성실공시법인지정예고              (공시번복)"
+     },
+     {
+      "corrected": false,
+      "rcept_dt": "20260812",
+      "rcept_no": "20260812900759",
+      "report_nm": "불성실공시법인지정예고              (공시번복)"
+     }
+    ],
+    "상장폐지": [
+     {
+      "corrected": false,
+      "rcept_dt": "20260916",
+      "rcept_no": "20260916900675",
+      "report_nm": "주권매매거래정지              (상장폐지 사유발생)"
+     },
+     {
+      "corrected": false,
+      "rcept_dt": "20260909",
+      "rcept_no": "20260909900737",
+      "report_nm": "기타시장안내              (시가총액 미달에 따른 상장폐지 우려 관련 안내)"
+     },
+     {
+      "corrected": false,
+      "rcept_dt": "20260902",
+      "rcept_no": "20260902900638",
+      "report_nm": "기타시장안내              (시가총액 미달에 따른 상장폐지 우려 관련 안내)"
+     }
+    ],
+    "유상증자": [
+     {
+      "corrected": true,
+      "rcept_dt": "20260713",
+      "rcept_no": "20260713000366",
+      "report_nm": "[기재정정]주요사항보고서(유상증자결정)"
+     },
+     {
+      "corrected": true,
+      "rcept_dt": "20260612",
+      "rcept_no": "20260612000446",
+      "report_nm": "[기재정정]주요사항보고서(유상증자결정)"
+     }
+    ],
+    "전환사채": [
+     {
+      "corrected": false,
+      "rcept_dt": "20260713",
+      "rcept_no": "20260713900862",
+      "report_nm": "전환사채(해외전환사채포함)발행후만기전사채취득              (제23회차)"
+     },
+     {
+      "corrected": false,
+      "rcept_dt": "20260713",
+      "rcept_no": "20260713900774",
+      "report_nm": "전환사채(해외전환사채포함)발행후만기전사채취득              (제25회차)"
+     },
+     {
+      "corrected": false,
+      "rcept_dt": "20260713",
+      "rcept_no": "20260713900773",
+      "report_nm": "전환사채(해외전환사채포함)발행후만기전사채취득              (제24회차)"
+     }
+    ]
+   },
+   "ret_12m": 0.0,
+   "ret_1m": null,
+   "symbol": "084180.KQ",
+   "verdict": {
+    "fails": [
+     "시총 대비 FCF 비정상 또는 시총 없음",
+     "거래대금 부족",
+     "시총 3천억 미만"
+    ],
+    "notes": [
+     "주의 공시: 최대주주변경 1건, 대표이사변경 1건"
+    ],
+    "pass": false,
+    "reviews": [
+     "최신 분기 추세 확인 불가 또는 누적 비교 불가(분기 단독 값)",
+     "위험 키워드 공시(제목 기준, 원문 확인 필요): 거래정지 1건, 상장폐지 3건, 불성실공시 2건, 관리종목 2건, 전환사채 3건, 유상증자 2건"
+    ],
+    "status": "fail",
+    "why_not": [
+     "시총 대비 FCF 비정상 또는 시총 없음",
+     "거래대금 부족",
+     "시총 3천억 미만",
+     "최신 분기 추세 확인 불가 또는 누적 비교 불가(분기 단독 값)",
+     "위험 키워드 공시(제목 기준, 원문 확인 필요): 거래정지 1건, 상장폐지 3건, 불성실공시 2건, 관리종목 2건, 전환사채 3건, 유상증자 2건"
+    ]
+   },
+   "watch": {
+    "대표이사변경": [
+     {
+      "corrected": false,
+      "rcept_dt": "20260722",
+      "rcept_no": "20260722900465",
+      "report_nm": "대표이사변경"
+     }
+    ],
+    "최대주주변경": [
+     {
+      "corrected": true,
+      "rcept_dt": "20260806",
+      "rcept_no": "20260806900611",
+      "report_nm": "[기재정정]최대주주변경을수반하는주식담보제공계약체결"
+     }
+    ]
+   }
+  },
+  {
+   "code": "252990",
+   "data_suspect": false,
+   "fcf_yield": 0.014509031475929374,
+   "filings_checked": 10,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 8794442061.0,
+    "de": 0.5236152762566407,
+    "fcf": 10510942848.0,
+    "fcf_margin": 0.13478155920409943,
+    "opm": 0.18806508587458837,
+    "opm_chg2": 0.28221179310401995,
+    "rev": 77985021913.0,
+    "rev_cagr2": 0.5877542108015759,
+    "year": 2025
+   },
+   "mcap": 724441384350.0,
+   "name": "샘씨엔에스",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "OFS",
+    "op_basis": "cumulative",
+    "op_cur": 28381078511.0,
+    "op_prev": 10311576515.0,
+    "op_yoy": 1.7523510560887305,
+    "period_cur": "제 11 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261113000516",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 90650952836.0,
+    "rev_prev": 55300503578.0,
+    "rev_yoy": 0.6392428092112952
+   },
+   "red": {},
+   "ret_12m": 0.7785714285714285,
+   "ret_1m": -0.2199248120300752,
+   "symbol": "252990.KQ",
+   "verdict": {
+    "fails": [
+     "FCF 수익률 1.5% (범위 3%~25% 밖)"
+    ],
+    "notes": [],
+    "pass": false,
+    "reviews": [],
+    "status": "fail",
+    "why_not": [
+     "FCF 수익률 1.5% (범위 3%~25% 밖)"
+    ]
+   },
+   "watch": {}
+  },
+  {
+   "code": "062040",
+   "data_suspect": false,
+   "fcf_yield": 0.0346036641233732,
+   "filings_checked": 23,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 108606384509.0,
+    "de": 0.1648045872885446,
+    "fcf": 100199677823.0,
+    "fcf_margin": 0.19962233732397136,
+    "opm": 0.35588310891119546,
+    "opm_chg2": 0.1386507548931075,
+    "rev": 501946220880.0,
+    "rev_cagr2": 0.5295956958939341,
+    "year": 2025
+   },
+   "mcap": 2895637799100.0,
+   "name": "산일전기",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 162026657665.0,
+    "op_prev": 126272887846.0,
+    "op_yoy": 0.2831468451296102,
+    "period_cur": "제 33 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261116001322",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 460512057632.0,
+    "rev_prev": 359819062874.0,
+    "rev_yoy": 0.2798434133915253
+   },
+   "red": {},
+   "ret_12m": -0.31438848920863305,
+   "ret_1m": -0.4051186017478152,
+   "symbol": "062040.KS",
+   "verdict": {
+    "fails": [],
+    "notes": [],
+    "pass": true,
+    "reviews": [],
+    "status": "pass",
+    "why_not": []
+   },
+   "watch": {}
+  },
+  {
+   "code": "095610",
+   "data_suspect": false,
+   "fcf_yield": 0.03637789313342582,
+   "filings_checked": 11,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 12143208427.0,
+    "de": 0.24432469582009406,
+    "fcf": 49545994786.0,
+    "fcf_margin": 0.1411101532126206,
+    "opm": 0.164726798683655,
+    "opm_chg2": 0.204620251127403,
+    "rev": 351115732341.0,
+    "rev_cagr2": 0.5458166318257718,
+    "year": 2025
+   },
+   "mcap": 1361980876800.0,
+   "name": "테스",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 72842529790.0,
+    "op_prev": 45054757889.0,
+    "op_yoy": 0.6167555482033633,
+    "period_cur": "제 25 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261112000090",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 345056892751.0,
+    "rev_prev": 234128896031.0,
+    "rev_yoy": 0.4737902864638823
+   },
+   "red": {},
+   "ret_12m": 0.9692307692307693,
+   "ret_1m": -0.30873087308730873,
+   "symbol": "095610.KQ",
+   "verdict": {
+    "fails": [],
+    "notes": [],
+    "pass": true,
+    "reviews": [],
+    "status": "pass",
+    "why_not": []
+   },
+   "watch": {}
+  },
+  {
+   "code": "031980",
+   "data_suspect": false,
+   "fcf_yield": 0.031329399836481586,
+   "filings_checked": 8,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 182779167734.0,
+    "de": 0.15502547801688757,
+    "fcf": 79916014606.0,
+    "fcf_margin": 0.3846479570255294,
+    "opm": 0.35328978864745736,
+    "opm_chg2": 0.06853789481061118,
+    "rev": 207764042799.0,
+    "rev_cagr2": 0.4810576076473341,
+    "year": 2025
+   },
+   "mcap": 2550831328500.0,
+   "name": "피에스케이홀딩스",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 57982225704.0,
+    "op_prev": 59227816789.0,
+    "op_yoy": -0.02103050817215557,
+    "period_cur": "제 37 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261113000496",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 158337614413.0,
+    "rev_prev": 156363257632.0,
+    "rev_yoy": 0.012626730927074004
+   },
+   "red": {},
+   "ret_12m": 1.6886363636363635,
+   "ret_1m": -0.3008274231678487,
+   "symbol": "031980.KQ",
+   "verdict": {
+    "fails": [
+     "최근 누적 영업이익 전년 대비 -2%"
+    ],
+    "notes": [
+     "12개월 100% 초과 상승, 이미 반영 가능성"
+    ],
+    "pass": false,
+    "reviews": [],
+    "status": "fail",
+    "why_not": [
+     "최근 누적 영업이익 전년 대비 -2%"
+    ]
+   },
+   "watch": {}
+  },
+  {
+   "code": "088130",
+   "data_suspect": true,
+   "fcf_yield": 0.8364418672613111,
+   "filings_checked": 2,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": false,
+   "m": {
+    "cash": 173659388894.0,
+    "de": 1.0775801663024414,
+    "fcf": 67862081930.0,
+    "fcf_margin": 0.1165140284452943,
+    "opm": 0.19440925815138677,
+    "opm_chg2": 0.18083083812143957,
+    "rev": 582437006389.0,
+    "rev_cagr2": 0.8781399499899571,
+    "year": 2025
+   },
+   "mcap": 81131856960.0,
+   "name": "동아엘텍",
+   "quarter": {
+    "comparable": false,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 5006997239.0,
+    "op_prev": 37327102386.0,
+    "op_yoy": -0.8658616147799906,
+    "period_cur": "제 28 기 반기",
+    "period_prev": null,
+    "rcept_no": "20260814003846",
+    "report": "11012",
+    "rev_basis": null,
+    "rev_cur": null,
+    "rev_prev": null,
+    "rev_yoy": null
+   },
+   "red": {},
+   "ret_12m": 0.20051746442432083,
+   "ret_1m": -0.1294559099437148,
+   "symbol": "088130.KQ",
+   "verdict": {
+    "fails": [
+     "시총 대비 FCF 비정상 또는 시총 없음",
+     "거래대금 부족",
+     "시총 3천억 미만"
+    ],
+    "notes": [],
+    "pass": false,
+    "reviews": [
+     "최신 분기 추세 확인 불가 또는 누적 비교 불가(분기 단독 값)"
+    ],
+    "status": "fail",
+    "why_not": [
+     "시총 대비 FCF 비정상 또는 시총 없음",
+     "거래대금 부족",
+     "시총 3천억 미만",
+     "최신 분기 추세 확인 불가 또는 누적 비교 불가(분기 단독 값)"
+    ]
+   },
+   "watch": {}
+  },
+  {
+   "code": "089970",
+   "data_suspect": false,
+   "fcf_yield": 0.012221064660148488,
+   "filings_checked": 25,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 130518951604.0,
+    "de": 0.40367211424625804,
+    "fcf": 10143454704.0,
+    "fcf_margin": 0.07023979743621087,
+    "opm": 0.1708523116485797,
+    "opm_chg2": 0.5923626313854076,
+    "rev": 144411787537.0,
+    "rev_cagr2": 1.3563686738550742,
+    "year": 2025
+   },
+   "mcap": 829997630000.0,
+   "name": "브이엠",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 80091969132.0,
+    "op_prev": 15346003645.0,
+    "op_yoy": 4.219076639415199,
+    "period_cur": "제 25 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261113000301",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 246086250578.0,
+    "rev_prev": 93567286671.0,
+    "rev_yoy": 1.6300458133758338
+   },
+   "red": {},
+   "ret_12m": 0.45610278372590995,
+   "ret_1m": -0.2129629629629629,
+   "symbol": "089970.KQ",
+   "verdict": {
+    "fails": [
+     "FCF 수익률 1.2% (범위 3%~25% 밖)"
+    ],
+    "notes": [
+     "주의 공시: 대표이사변경 1건"
+    ],
+    "pass": false,
+    "reviews": [],
+    "status": "fail",
+    "why_not": [
+     "FCF 수익률 1.2% (범위 3%~25% 밖)"
+    ]
+   },
+   "watch": {
+    "대표이사변경": [
+     {
+      "corrected": false,
+      "rcept_dt": "20261123",
+      "rcept_no": "20261123900219",
+      "report_nm": "대표이사변경"
+     }
+    ]
+   }
+  },
+  {
+   "code": "095340",
+   "data_suspect": false,
+   "fcf_yield": 0.015261356961375669,
+   "filings_checked": 23,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 79871448500.0,
+    "de": 0.15850701961170618,
+    "fcf": 36040728525.0,
+    "fcf_margin": 0.1636766008373485,
+    "opm": 0.2727307829872188,
+    "opm_chg2": 0.19616140459290776,
+    "rev": 220194751972.0,
+    "rev_cagr2": 0.2531281801496321,
+    "year": 2025
+   },
+   "mcap": 2361567756800.0,
+   "name": "ISC",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 66779470528.0,
+    "op_prev": 38125228821.0,
+    "op_yoy": 0.7515821568319814,
+    "period_cur": "제 26 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261116000017",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 212975810693.0,
+    "rev_prev": 147864415839.0,
+    "rev_yoy": 0.44034526146504094
+   },
+   "red": {},
+   "ret_12m": 0.10642377756471721,
+   "ret_1m": -0.23727693324520815,
+   "symbol": "095340.KQ",
+   "verdict": {
+    "fails": [
+     "FCF 수익률 1.5% (범위 3%~25% 밖)"
+    ],
+    "notes": [],
+    "pass": false,
+    "reviews": [],
+    "status": "fail",
+    "why_not": [
+     "FCF 수익률 1.5% (범위 3%~25% 밖)"
+    ]
+   },
+   "watch": {}
+  },
+  {
+   "code": "204620",
+   "data_suspect": false,
+   "fcf_yield": 0.09223255501447758,
+   "filings_checked": 16,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 105934412047.0,
+    "de": 0.3160399495168895,
+    "fcf": 38953361180.0,
+    "fcf_margin": 0.25285110353637485,
+    "opm": 0.18814589169135768,
+    "opm_chg2": 0.0680062796899374,
+    "rev": 154056520360.0,
+    "rev_cagr2": 0.3733892060359345,
+    "year": 2025
+   },
+   "mcap": 422338524330.0,
+   "name": "글로벌텍스프리",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 22777260242.0,
+    "op_prev": 21980674964.0,
+    "op_yoy": 0.03624025555651267,
+    "period_cur": "제 13 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261116001444",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 127970371936.0,
+    "rev_prev": 109268636570.0,
+    "rev_yoy": 0.17115373590315852
+   },
+   "red": {},
+   "ret_12m": -0.06240249609984394,
+   "ret_1m": 0.09074410163339386,
+   "symbol": "204620.KQ",
+   "verdict": {
+    "fails": [],
+    "notes": [],
+    "pass": true,
+    "reviews": [],
+    "status": "pass",
+    "why_not": []
+   },
+   "watch": {}
+  },
+  {
+   "code": "100840",
+   "data_suspect": false,
+   "fcf_yield": 0.20088591681915746,
+   "filings_checked": 23,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 89771225887.0,
+    "de": 0.6171322050058292,
+    "fcf": 96464397640.0,
+    "fcf_margin": 0.15915066264087513,
+    "opm": 0.18364998692131218,
+    "opm_chg2": 0.11911587803737249,
+    "rev": 606119987434.0,
+    "rev_cagr2": 0.37208582345129737,
+    "year": 2025
+   },
+   "mcap": 480194924400.0,
+   "name": "SNT에너지",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 61719375405.0,
+    "op_prev": 64561242191.0,
+    "op_yoy": -0.04401815531356312,
+    "period_cur": "제 19 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261111000249",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 332373203089.0,
+    "rev_prev": 404235751636.0,
+    "rev_yoy": -0.17777385660759093
+   },
+   "red": {},
+   "ret_12m": -0.3579920739762219,
+   "ret_1m": 0.004132231404958775,
+   "symbol": "100840.KS",
+   "verdict": {
+    "fails": [
+     "최근 누적 매출 전년 대비 -18%",
+     "최근 누적 영업이익 전년 대비 -4%"
+    ],
+    "notes": [],
+    "pass": false,
+    "reviews": [],
+    "status": "fail",
+    "why_not": [
+     "최근 누적 매출 전년 대비 -18%",
+     "최근 누적 영업이익 전년 대비 -4%"
+    ]
+   },
+   "watch": {}
+  },
+  {
+   "code": "311390",
+   "data_suspect": true,
+   "fcf_yield": 0.6884618500073845,
+   "filings_checked": 7,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": false,
+   "m": {
+    "cash": 32965116739.0,
+    "de": 0.2426444634719185,
+    "fcf": 14965360973.0,
+    "fcf_margin": 0.1826298173438883,
+    "opm": 0.06600617292606117,
+    "opm_chg2": 0.054791649359186234,
+    "rev": 81943689101.0,
+    "rev_cagr2": 0.8152985094848064,
+    "year": 2025
+   },
+   "mcap": 21737385990.0,
+   "name": "네오크레마",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 5283331297.0,
+    "op_prev": 6493300857.0,
+    "op_yoy": -0.1863412132976422,
+    "period_cur": "제 20 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261116001485",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 60675338174.0,
+    "rev_prev": 60295829474.0,
+    "rev_yoy": 0.006294111936276492
+   },
+   "red": {},
+   "ret_12m": -0.7001733102253033,
+   "ret_1m": -0.24122807017543857,
+   "symbol": "311390.KQ",
+   "verdict": {
+    "fails": [
+     "시총 대비 FCF 비정상 또는 시총 없음",
+     "거래대금 부족",
+     "시총 3천억 미만",
+     "최근 누적 영업이익 전년 대비 -19%"
+    ],
+    "notes": [
+     "주의 공시: 최대주주변경 1건"
+    ],
+    "pass": false,
+    "reviews": [],
+    "status": "fail",
+    "why_not": [
+     "시총 대비 FCF 비정상 또는 시총 없음",
+     "거래대금 부족",
+     "시총 3천억 미만",
+     "최근 누적 영업이익 전년 대비 -19%"
+    ]
+   },
+   "watch": {
+    "최대주주변경": [
+     {
+      "corrected": true,
+      "rcept_dt": "20261026",
+      "rcept_no": "20261026900696",
+      "report_nm": "[기재정정]최대주주변경을수반하는주식담보제공계약체결"
+     }
+    ]
+   }
+  },
+  {
+   "code": "214450",
+   "data_suspect": false,
+   "fcf_yield": 0.05312257876661559,
+   "filings_checked": 15,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 175663243434.0,
+    "de": 0.4420781043045471,
+    "fcf": 153435120598.0,
+    "fcf_margin": 0.2861052279745914,
+    "opm": 0.3997764471633033,
+    "opm_chg2": 0.04631311327949483,
+    "rev": 536289118812.0,
+    "rev_cagr2": 0.43340911493616696,
+    "year": 2025
+   },
+   "mcap": 2888322144000.0,
+   "name": "파마리서치",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 186389299055.0,
+    "op_prev": 162481833161.0,
+    "op_yoy": 0.14713931661708024,
+    "period_cur": "제 26 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261113001686",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 496347154830.0,
+    "rev_prev": 392943828772.0,
+    "rev_yoy": 0.26315040086301567
+   },
+   "red": {},
+   "ret_12m": -0.3380952380952381,
+   "ret_1m": 0.20086393088552912,
+   "symbol": "214450.KQ",
+   "verdict": {
+    "fails": [],
+    "notes": [],
+    "pass": true,
+    "reviews": [],
+    "status": "pass",
+    "why_not": []
+   },
+   "watch": {}
+  },
+  {
+   "code": "241770",
+   "data_suspect": false,
+   "fcf_yield": 0.017873472729000053,
+   "filings_checked": 19,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": false,
+   "m": {
+    "cash": 54169696214.0,
+    "de": 0.09832017978902734,
+    "fcf": 5363755706.0,
+    "fcf_margin": 0.05669108209465677,
+    "opm": 0.1623465441486839,
+    "opm_chg2": 0.359914319999608,
+    "rev": 94613747133.0,
+    "rev_cagr2": 0.5659016531874561,
+    "year": 2025
+   },
+   "mcap": 300095890000.0,
+   "name": "메카로",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 13079775195.0,
+    "op_prev": 11413201818.0,
+    "op_yoy": 0.1460215462388137,
+    "period_cur": "제 27 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261116002233",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 80170913475.0,
+    "rev_prev": 70160984046.0,
+    "rev_yoy": 0.14267088133252437
+   },
+   "red": {},
+   "ret_12m": 0.39814814814814814,
+   "ret_1m": -0.09580838323353291,
+   "symbol": "241770.KQ",
+   "verdict": {
+    "fails": [
+     "FCF 수익률 1.8% (범위 3%~25% 밖)",
+     "거래대금 부족"
+    ],
+    "notes": [
+     "주의 공시: 자기주식처분 1건, 합병 1건"
+    ],
+    "pass": false,
+    "reviews": [],
+    "status": "fail",
+    "why_not": [
+     "FCF 수익률 1.8% (범위 3%~25% 밖)",
+     "거래대금 부족"
+    ]
+   },
+   "watch": {
+    "자기주식처분": [
+     {
+      "corrected": false,
+      "rcept_dt": "20261026",
+      "rcept_no": "20261026000356",
+      "report_nm": "주요사항보고서(자기주식처분결정)"
+     }
+    ],
+    "합병": [
+     {
+      "corrected": false,
+      "rcept_dt": "20260731",
+      "rcept_no": "20260731000350",
+      "report_nm": "합병등종료보고서(자산양수도)"
+     }
+    ]
+   }
+  },
+  {
+   "code": "388050",
+   "data_suspect": false,
+   "fcf_yield": 0.13477410679107596,
+   "filings_checked": 17,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 18399138060.0,
+    "de": 1.1331155136035815,
+    "fcf": 14776269289.0,
+    "fcf_margin": 0.19096269849630085,
+    "opm": 0.11381842256972728,
+    "opm_chg2": 0.13295179446822677,
+    "rev": 77377777992.0,
+    "rev_cagr2": 0.2513732670678477,
+    "year": 2025
+   },
+   "mcap": 109637300820.0,
+   "name": "지투파워",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 4407079279.0,
+    "op_prev": 2508316880.0,
+    "op_yoy": 0.7569866527390272,
+    "period_cur": "제 17 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261113001305",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 44405116994.0,
+    "rev_prev": 39844217617.0,
+    "rev_yoy": 0.11446828799203312
+   },
+   "red": {},
+   "ret_12m": -0.2515964240102171,
+   "ret_1m": -0.23697916666666663,
+   "symbol": "388050.KQ",
+   "verdict": {
+    "fails": [
+     "시총 3천억 미만"
+    ],
+    "notes": [],
+    "pass": false,
+    "reviews": [],
+    "status": "fail",
+    "why_not": [
+     "시총 3천억 미만"
+    ]
+   },
+   "watch": {}
+  },
+  {
+   "code": "419530",
+   "data_suspect": false,
+   "fcf_yield": 0.19485619914269825,
+   "filings_checked": 10,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 23318310614.0,
+    "de": 0.6263581588027657,
+    "fcf": 22712394632.0,
+    "fcf_margin": 0.16079386035183144,
+    "opm": 0.160229641306497,
+    "opm_chg2": 0.2592422693413868,
+    "rev": 141251628528.0,
+    "rev_cagr2": 0.21858252954375246,
+    "year": 2025
+   },
+   "mcap": 116559774500.0,
+   "name": "SAMG엔터",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 7109088021.0,
+    "op_prev": 10912305700.0,
+    "op_yoy": -0.3485255805287786,
+    "period_cur": "제 27 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261116000644",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 121116505687.0,
+    "rev_prev": 92841503405.0,
+    "rev_yoy": 0.3045513185913924
+   },
+   "red": {},
+   "ret_12m": -0.695078031212485,
+   "ret_1m": -0.193138500635324,
+   "symbol": "419530.KQ",
+   "verdict": {
+    "fails": [
+     "시총 3천억 미만",
+     "최근 누적 영업이익 전년 대비 -35%"
+    ],
+    "notes": [],
+    "pass": false,
+    "reviews": [],
+    "status": "fail",
+    "why_not": [
+     "시총 3천억 미만",
+     "최근 누적 영업이익 전년 대비 -35%"
+    ]
+   },
+   "watch": {}
+  },
+  {
+   "code": "072130",
+   "data_suspect": false,
+   "fcf_yield": 0.22363181172788651,
+   "filings_checked": 7,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": false,
+   "m": {
+    "cash": 7988459941.0,
+    "de": 0.22678445485778423,
+    "fcf": 11334281311.0,
+    "fcf_margin": 0.18409786715838142,
+    "opm": 0.05554687344213569,
+    "opm_chg2": 0.10405412586005691,
+    "rev": 61566608489.0,
+    "rev_cagr2": 0.2962852525152817,
+    "year": 2025
+   },
+   "mcap": 50682777300.0,
+   "name": "유엔젤",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 4052400630.0,
+    "op_prev": 3080853141.0,
+    "op_yoy": 0.315350146383365,
+    "period_cur": "제 28 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261116000813",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 49440245797.0,
+    "rev_prev": 46588743377.0,
+    "rev_yoy": 0.061205823838720086
+   },
+   "red": {},
+   "ret_12m": -0.17835671342685366,
+   "ret_1m": -0.030732860520094607,
+   "symbol": "072130.KS",
+   "verdict": {
+    "fails": [
+     "거래대금 부족",
+     "시총 3천억 미만"
+    ],
+    "notes": [],
+    "pass": false,
+    "reviews": [],
+    "status": "fail",
+    "why_not": [
+     "거래대금 부족",
+     "시총 3천억 미만"
+    ]
+   },
+   "watch": {}
+  },
+  {
+   "code": "040910",
+   "data_suspect": false,
+   "fcf_yield": 0.1272527857777858,
+   "filings_checked": 23,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": false,
+   "m": {
+    "cash": 8377884961.0,
+    "de": 0.4663064713335021,
+    "fcf": 7314680741.0,
+    "fcf_margin": 0.03712254306297951,
+    "opm": 0.022595735486954212,
+    "opm_chg2": 0.6538057763417862,
+    "rev": 197041477697.0,
+    "rev_cagr2": 0.778796699667351,
+    "year": 2025
+   },
+   "mcap": 57481497920.0,
+   "name": "아이씨디",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 1527899063.0,
+    "op_prev": 264827915.0,
+    "op_yoy": 4.7694033614243425,
+    "period_cur": "제 28 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261113001111",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 122362508197.0,
+    "rev_prev": 145078454793.0,
+    "rev_yoy": -0.15657698193995406
+   },
+   "red": {},
+   "ret_12m": -0.1122320302648171,
+   "ret_1m": -0.08093994778067881,
+   "symbol": "040910.KQ",
+   "verdict": {
+    "fails": [
+     "거래대금 부족",
+     "시총 3천억 미만",
+     "최근 누적 매출 전년 대비 -16%"
+    ],
+    "notes": [],
+    "pass": false,
+    "reviews": [],
+    "status": "fail",
+    "why_not": [
+     "거래대금 부족",
+     "시총 3천억 미만",
+     "최근 누적 매출 전년 대비 -16%"
+    ]
+   },
+   "watch": {}
+  },
+  {
+   "code": "218410",
+   "data_suspect": false,
+   "fcf_yield": 0.01782982968792628,
+   "filings_checked": 23,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 109923743273.0,
+    "de": 0.37765456391021457,
+    "fcf": 25094590428.0,
+    "fcf_margin": 0.13505962889389497,
+    "opm": 0.16624792279063502,
+    "opm_chg2": 0.16352858217950264,
+    "rev": 185803786324.0,
+    "rev_cagr2": 0.291279840674312,
+    "year": 2025
+   },
+   "mcap": 1407449811200.0,
+   "name": "RFHIC",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 40595081802.0,
+    "op_prev": 19403661220.0,
+    "op_yoy": 1.0921351564393063,
+    "period_cur": "제 12 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261116000174",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 165650815883.0,
+    "rev_prev": 117009330807.0,
+    "rev_yoy": 0.4157060359248723
+   },
+   "red": {},
+   "ret_12m": 1.038022813688213,
+   "ret_1m": 0.1428571428571428,
+   "symbol": "218410.KQ",
+   "verdict": {
+    "fails": [
+     "FCF 수익률 1.8% (범위 3%~25% 밖)"
+    ],
+    "notes": [
+     "주의 공시: 자기주식처분 3건",
+     "12개월 100% 초과 상승, 이미 반영 가능성"
+    ],
+    "pass": false,
+    "reviews": [],
+    "status": "fail",
+    "why_not": [
+     "FCF 수익률 1.8% (범위 3%~25% 밖)"
+    ]
+   },
+   "watch": {
+    "자기주식처분": [
+     {
+      "corrected": true,
+      "rcept_dt": "20261028",
+      "rcept_no": "20261028000142",
+      "report_nm": "[기재정정]자기주식처분결과보고서"
+     },
+     {
+      "corrected": false,
+      "rcept_dt": "20260818",
+      "rcept_no": "20260818000095",
+      "report_nm": "자기주식처분결과보고서"
+     },
+     {
+      "corrected": false,
+      "rcept_dt": "20260811",
+      "rcept_no": "20260811000401",
+      "report_nm": "주요사항보고서(자기주식처분결정)"
+     }
+    ]
+   }
+  },
+  {
+   "code": "123860",
+   "data_suspect": false,
+   "fcf_yield": 0.1842702388420737,
+   "filings_checked": 55,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": false,
+   "m": {
+    "cash": 33558345249.0,
+    "de": 0.6368445594097367,
+    "fcf": 22071767627.0,
+    "fcf_margin": 0.20405596157216882,
+    "opm": 0.18630780007843536,
+    "opm_chg2": 0.12376708169808844,
+    "rev": 108165267297.0,
+    "rev_cagr2": 0.23025149857770488,
+    "year": 2025
+   },
+   "mcap": 119779340200.0,
+   "name": "아나패스",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "OFS",
+    "op_basis": "cumulative",
+    "op_cur": -723252349.0,
+    "op_prev": 17094906997.0,
+    "op_yoy": -1.0423080598874814,
+    "period_cur": "제 25 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261116000481",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 59951811767.0,
+    "rev_prev": 80455537954.0,
+    "rev_yoy": -0.2548454302638917
+   },
+   "red": {
+    "전환사채": [
+     {
+      "corrected": false,
+      "rcept_dt": "20261111",
+      "rcept_no": "20261111000164",
+      "report_nm": "주요사항보고서(자기전환사채만기전취득결정)"
+     },
+     {
+      "corrected": false,
+      "rcept_dt": "20260612",
+      "rcept_no": "20260612000335",
+      "report_nm": "주요사항보고서(전환사채권발행결정)"
+     }
+    ]
+   },
+   "ret_12m": -0.41813898704358066,
+   "ret_1m": -0.07663551401869162,
+   "symbol": "123860.KQ",
+   "verdict": {
+    "fails": [
+     "거래대금 부족",
+     "시총 3천억 미만",
+     "최근 누적 매출 전년 대비 -25%",
+     "최근 누적 영업이익 전년 대비 -104%"
+    ],
+    "notes": [
+     "주의 공시: 최대주주변경 7건"
+    ],
+    "pass": false,
+    "reviews": [
+     "위험 키워드 공시(제목 기준, 원문 확인 필요): 전환사채 2건"
+    ],
+    "status": "fail",
+    "why_not": [
+     "거래대금 부족",
+     "시총 3천억 미만",
+     "최근 누적 매출 전년 대비 -25%",
+     "최근 누적 영업이익 전년 대비 -104%",
+     "위험 키워드 공시(제목 기준, 원문 확인 필요): 전환사채 2건"
+    ]
+   },
+   "watch": {
+    "최대주주변경": [
+     {
+      "corrected": true,
+      "rcept_dt": "20261112",
+      "rcept_no": "20261112900438",
+      "report_nm": "[기재정정]최대주주변경을수반하는주식담보제공계약체결"
+     },
+     {
+      "corrected": true,
+      "rcept_dt": "20261015",
+      "rcept_no": "20261015900436",
+      "report_nm": "[기재정정]최대주주변경을수반하는주식담보제공계약체결"
+     },
+     {
+      "corrected": true,
+      "rcept_dt": "20260914",
+      "rcept_no": "20260914900136",
+      "report_nm": "[기재정정]최대주주변경을수반하는주식담보제공계약체결"
+     },
+     {
+      "corrected": true,
+      "rcept_dt": "20260812",
+      "rcept_no": "20260812900294",
+      "report_nm": "[기재정정]최대주주변경을수반하는주식담보제공계약체결"
+     },
+     {
+      "corrected": true,
+      "rcept_dt": "20260630",
+      "rcept_no": "20260630900474",
+      "report_nm": "[기재정정]최대주주변경을수반하는주식담보제공계약체결"
+     },
+     {
+      "corrected": true,
+      "rcept_dt": "20260629",
+      "rcept_no": "20260629900525",
+      "report_nm": "[기재정정]최대주주변경을수반하는주식담보제공계약체결"
+     },
+     {
+      "corrected": true,
+      "rcept_dt": "20260612",
+      "rcept_no": "20260612900405",
+      "report_nm": "[기재정정]최대주주변경을수반하는주식담보제공계약체결"
+     }
+    ]
+   }
+  },
+  {
+   "code": "170920",
+   "data_suspect": false,
+   "fcf_yield": 0.061151051602647694,
+   "filings_checked": 8,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 74881612775.0,
+    "de": 0.7135487396278595,
+    "fcf": 15453309829.0,
+    "fcf_margin": 0.049787597564652626,
+    "opm": 0.09546035142742029,
+    "opm_chg2": 0.23700535046944707,
+    "rev": 310384726014.0,
+    "rev_cagr2": 0.654712504290949,
+    "year": 2025
+   },
+   "mcap": 252707180400.0,
+   "name": "엘티씨",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 62558861433.0,
+    "op_prev": 22562840558.0,
+    "op_yoy": 1.7726500691340834,
+    "period_cur": "제 20 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261112000732",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 353982106635.0,
+    "rev_prev": 205148211073.0,
+    "rev_yoy": 0.7254944841270827
+   },
+   "red": {},
+   "ret_12m": 0.47466827503015674,
+   "ret_1m": -0.2723214285714286,
+   "symbol": "170920.KQ",
+   "verdict": {
+    "fails": [
+     "시총 3천억 미만"
+    ],
+    "notes": [],
+    "pass": false,
+    "reviews": [],
+    "status": "fail",
+    "why_not": [
+     "시총 3천억 미만"
+    ]
+   },
+   "watch": {}
+  },
+  {
+   "code": "267260",
+   "data_suspect": false,
+   "fcf_yield": 0.05267041522685354,
+   "filings_checked": 47,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 950781542257.0,
+    "de": 1.3462705751192166,
+    "fcf": 726072504625.0,
+    "fcf_margin": 0.17798086073342909,
+    "opm": 0.24397941146236463,
+    "opm_chg2": 0.12735281385940384,
+    "rev": 4079497658529.0,
+    "rev_cagr2": 0.2285602007000871,
+    "year": 2025
+   },
+   "mcap": 13785205632000.0,
+   "name": "HD현대일렉트릭",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 829797000000.0,
+    "op_prev": 674397000000.0,
+    "op_yoy": 0.23042807129924947,
+    "period_cur": "제 10 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261116001028",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 3358176000000.0,
+    "rev_prev": 2916319000000.0,
+    "rev_yoy": 0.15151188878857225
+   },
+   "red": {},
+   "ret_12m": -0.519447929736512,
+   "ret_1m": -0.14888888888888885,
+   "symbol": "267260.KS",
+   "verdict": {
+    "fails": [],
+    "notes": [],
+    "pass": true,
+    "reviews": [],
+    "status": "pass",
+    "why_not": []
+   },
+   "watch": {}
+  },
+  {
+   "code": "052270",
+   "data_suspect": null,
+   "fcf_yield": null,
+   "filings_checked": 2,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": null,
+   "m": {
+    "cash": 10138100096.0,
+    "de": 1.1121495809199418,
+    "fcf": 4089303460.0,
+    "fcf_margin": 0.043943253708925975,
+    "opm": 0.053638543832048614,
+    "opm_chg2": 0.3339777548643798,
+    "rev": 93058731770.0,
+    "rev_cagr2": 0.5263511766502986,
+    "year": 2025
+   },
+   "mcap": null,
+   "name": "우전",
+   "quarter": {
+    "comparable": false,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 5066092769.0,
+    "op_prev": 1981443191.0,
+    "op_yoy": 1.5567691226328981,
+    "period_cur": "제 30 기 반기",
+    "period_prev": null,
+    "rcept_no": "20260814001362",
+    "report": "11012",
+    "rev_basis": null,
+    "rev_cur": null,
+    "rev_prev": null,
+    "rev_yoy": null
+   },
+   "red": {},
+   "ret_12m": null,
+   "ret_1m": null,
+   "symbol": null,
+   "verdict": {
+    "fails": [
+     "시총 대비 FCF 비정상 또는 시총 없음",
+     "거래대금 부족",
+     "시총 3천억 미만"
+    ],
+    "notes": [],
+    "pass": false,
+    "reviews": [
+     "최신 분기 추세 확인 불가 또는 누적 비교 불가(분기 단독 값)"
+    ],
+    "status": "fail",
+    "why_not": [
+     "시총 대비 FCF 비정상 또는 시총 없음",
+     "거래대금 부족",
+     "시총 3천억 미만",
+     "최신 분기 추세 확인 불가 또는 누적 비교 불가(분기 단독 값)"
+    ]
+   },
+   "watch": {}
+  },
+  {
+   "code": "184230",
+   "data_suspect": false,
+   "fcf_yield": 0.06600240709037437,
+   "filings_checked": 13,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 22311276480.0,
+    "de": 1.8691529724696287,
+    "fcf": 14024362484.0,
+    "fcf_margin": 0.22753644862323258,
+    "opm": 0.2405097018325079,
+    "opm_chg2": 0.2149415605062673,
+    "rev": 61635674499.0,
+    "rev_cagr2": 0.15598860784521174,
+    "year": 2025
+   },
+   "mcap": 212482591200.0,
+   "name": "SGA솔루션즈",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 2125610844.0,
+    "op_prev": -2860443732.0,
+    "op_yoy": null,
+    "period_cur": "제 14 기 반기",
+    "period_prev": null,
+    "rcept_no": "20260814002630",
+    "report": "11012",
+    "rev_basis": "cumulative",
+    "rev_cur": 75097768401.0,
+    "rev_prev": 18345384264.0,
+    "rev_yoy": 3.0935511254658126
+   },
+   "red": {},
+   "ret_12m": -0.3291723237726195,
+   "ret_1m": 0.24481327800829877,
+   "symbol": "184230.KQ",
+   "verdict": {
+    "fails": [
+     "시총 3천억 미만"
+    ],
+    "notes": [
+     "주의 공시: 합병 1건"
+    ],
+    "pass": false,
+    "reviews": [
+     "최신 분기 추세 확인 불가 또는 누적 비교 불가(분기 단독 값)"
+    ],
+    "status": "fail",
+    "why_not": [
+     "시총 3천억 미만",
+     "최신 분기 추세 확인 불가 또는 누적 비교 불가(분기 단독 값)"
+    ]
+   },
+   "watch": {
+    "합병": [
+     {
+      "corrected": false,
+      "rcept_dt": "20260630",
+      "rcept_no": "20260630000798",
+      "report_nm": "합병등종료보고서(합병)"
+     }
+    ]
+   }
+  },
+  {
+   "code": "045660",
+   "data_suspect": false,
+   "fcf_yield": 0.07434358661669321,
+   "filings_checked": 15,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": false,
+   "m": {
+    "cash": 22238543309.0,
+    "de": 0.7405615682852268,
+    "fcf": 4602702641.0,
+    "fcf_margin": 0.0287287061837024,
+    "opm": 0.05429471293130966,
+    "opm_chg2": 0.24664600329928035,
+    "rev": 160212667134.0,
+    "rev_cagr2": 5.576678407203691,
+    "year": 2025
+   },
+   "mcap": 61911226650.0,
+   "name": "에이텍",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 19386061075.0,
+    "op_prev": 11424432484.0,
+    "op_yoy": 0.6968948875272638,
+    "period_cur": "제 34 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261116000986",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 142508360666.0,
+    "rev_prev": 108489272575.0,
+    "rev_yoy": 0.3135709852555437
+   },
+   "red": {},
+   "ret_12m": -0.18786127167630062,
+   "ret_1m": 0.03182374541003674,
+   "symbol": "045660.KQ",
+   "verdict": {
+    "fails": [
+     "거래대금 부족",
+     "시총 3천억 미만"
+    ],
+    "notes": [],
+    "pass": false,
+    "reviews": [],
+    "status": "fail",
+    "why_not": [
+     "거래대금 부족",
+     "시총 3천억 미만"
+    ]
+   },
+   "watch": {}
+  },
+  {
+   "code": "439260",
+   "data_suspect": false,
+   "fcf_yield": 0.10819096194878575,
+   "filings_checked": 25,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 215303777515.0,
+    "de": 0.40797858305556955,
+    "fcf": 153181304269.0,
+    "fcf_margin": 0.12472746293540071,
+    "opm": 0.23947248200259327,
+    "opm_chg2": 0.1954978365636974,
+    "rev": 1228128117609.0,
+    "rev_cagr2": 0.2265281208742118,
+    "year": 2025
+   },
+   "mcap": 1415841966000.0,
+   "name": "대한조선",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 260633655081.0,
+    "op_prev": 198774221658.0,
+    "op_yoy": 0.31120450583090165,
+    "period_cur": "제 40 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261116000490",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 990382674589.0,
+    "rev_prev": 877722651978.0,
+    "rev_yoy": 0.1283549220896989
+   },
+   "red": {},
+   "ret_12m": -0.4185126582278481,
+   "ret_1m": -0.0027137042062415073,
+   "symbol": "439260.KS",
+   "verdict": {
+    "fails": [],
+    "notes": [],
+    "pass": true,
+    "reviews": [],
+    "status": "pass",
+    "why_not": []
+   },
+   "watch": {}
+  },
+  {
+   "code": "003000",
+   "data_suspect": false,
+   "fcf_yield": 0.0376930267628924,
+   "filings_checked": 14,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 96208176680.0,
+    "de": 0.39703667228274586,
+    "fcf": 14206465723.0,
+    "fcf_margin": 0.07077958050473847,
+    "opm": 0.07056701736537567,
+    "opm_chg2": 0.3683299319699536,
+    "rev": 200714183691.0,
+    "rev_cagr2": 0.26248859529082647,
+    "year": 2025
+   },
+   "mcap": 376899043220.0,
+   "name": "부광약품",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 4241225585.0,
+    "op_prev": 6005845421.0,
+    "op_yoy": -0.293817058599251,
+    "period_cur": "제 67 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261116001376",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 160829123879.0,
+    "rev_prev": 138199973413.0,
+    "rev_yoy": 0.16374207539370889
+   },
+   "red": {
+    "회생": [
+     {
+      "corrected": false,
+      "rcept_dt": "20260831",
+      "rcept_no": "20260831800733",
+      "report_nm": "출자법인회생절차및파산관련결정"
+     },
+     {
+      "corrected": false,
+      "rcept_dt": "20260814",
+      "rcept_no": "20260814800232",
+      "report_nm": "출자법인회생절차및파산관련신청"
+     }
+    ]
+   },
+   "ret_12m": -0.03168567807351075,
+   "ret_1m": 0.017310252996005415,
+   "symbol": "003000.KS",
+   "verdict": {
+    "fails": [
+     "최근 누적 영업이익 전년 대비 -29%"
+    ],
+    "notes": [],
+    "pass": false,
+    "reviews": [
+     "위험 키워드 공시(제목 기준, 원문 확인 필요): 회생 2건"
+    ],
+    "status": "fail",
+    "why_not": [
+     "최근 누적 영업이익 전년 대비 -29%",
+     "위험 키워드 공시(제목 기준, 원문 확인 필요): 회생 2건"
+    ]
+   },
+   "watch": {}
+  },
+  {
+   "code": "046940",
+   "data_suspect": true,
+   "fcf_yield": 1.2960272067088432,
+   "filings_checked": 22,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": false,
+   "m": {
+    "cash": 34039074348.0,
+    "de": 0.6852242915796181,
+    "fcf": 51066171569.0,
+    "fcf_margin": 0.13568821436960776,
+    "opm": 0.178528022478657,
+    "opm_chg2": 0.17315006322720236,
+    "rev": 376349352125.0,
+    "rev_cagr2": 0.22083655768728128,
+    "year": 2025
+   },
+   "mcap": 39402083000.0,
+   "name": "우원개발",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 5169055998.0,
+    "op_prev": 39763289185.0,
+    "op_yoy": -0.8700043154390272,
+    "period_cur": "제 29 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261116000422",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 194160359640.0,
+    "rev_prev": 283303635283.0,
+    "rev_yoy": -0.3146563070182713
+   },
+   "red": {},
+   "ret_12m": -0.30573248407643316,
+   "ret_1m": -0.14677103718199613,
+   "symbol": "046940.KQ",
+   "verdict": {
+    "fails": [
+     "시총 대비 FCF 비정상 또는 시총 없음",
+     "거래대금 부족",
+     "시총 3천억 미만",
+     "최근 누적 매출 전년 대비 -31%",
+     "최근 누적 영업이익 전년 대비 -87%"
+    ],
+    "notes": [
+     "주의 공시: 대표이사변경 1건"
+    ],
+    "pass": false,
+    "reviews": [],
+    "status": "fail",
+    "why_not": [
+     "시총 대비 FCF 비정상 또는 시총 없음",
+     "거래대금 부족",
+     "시총 3천억 미만",
+     "최근 누적 매출 전년 대비 -31%",
+     "최근 누적 영업이익 전년 대비 -87%"
+    ]
+   },
+   "watch": {
+    "대표이사변경": [
+     {
+      "corrected": false,
+      "rcept_dt": "20260923",
+      "rcept_no": "20260923900180",
+      "report_nm": "대표이사변경"
+     }
+    ]
+   }
+  },
+  {
+   "code": "119850",
+   "data_suspect": false,
+   "fcf_yield": 0.08767341527776193,
+   "filings_checked": 29,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 77946557692.0,
+    "de": 0.674098476831431,
+    "fcf": 37280446211.0,
+    "fcf_margin": 0.14194850377285015,
+    "opm": 0.18799002882278373,
+    "opm_chg2": 0.12175356493505816,
+    "rev": 262633597538.0,
+    "rev_cagr2": 0.2562491015017565,
+    "year": 2025
+   },
+   "mcap": 425219504600.0,
+   "name": "지엔씨에너지",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 22066101001.0,
+    "op_prev": 39958146438.0,
+    "op_yoy": -0.44776965480022246,
+    "period_cur": "제 34 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261112000485",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 205488694085.0,
+    "rev_prev": 196597609462.0,
+    "rev_yoy": 0.0452247850181442
+   },
+   "red": {},
+   "ret_12m": -0.12040133779264217,
+   "ret_1m": -0.28532608695652173,
+   "symbol": "119850.KQ",
+   "verdict": {
+    "fails": [
+     "최근 누적 영업이익 전년 대비 -45%"
+    ],
+    "notes": [
+     "주의 공시: 자기주식처분 1건"
+    ],
+    "pass": false,
+    "reviews": [],
+    "status": "fail",
+    "why_not": [
+     "최근 누적 영업이익 전년 대비 -45%"
+    ]
+   },
+   "watch": {
+    "자기주식처분": [
+     {
+      "corrected": true,
+      "rcept_dt": "20260805",
+      "rcept_no": "20260805000451",
+      "report_nm": "[기재정정]자기주식처분결과보고서"
+     }
+    ]
+   }
+  },
+  {
+   "code": "263720",
+   "data_suspect": false,
+   "fcf_yield": 0.20996205700508516,
+   "filings_checked": 6,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": false,
+   "m": {
+    "cash": 14320638191.0,
+    "de": 0.22757932021662558,
+    "fcf": 14855186893.0,
+    "fcf_margin": 0.17380249157521488,
+    "opm": 0.20283079852374608,
+    "opm_chg2": 0.14474583459663165,
+    "rev": 85471656697.0,
+    "rev_cagr2": 0.19545248438045593,
+    "year": 2025
+   },
+   "mcap": 70751768700.0,
+   "name": "디앤씨미디어",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 7200675094.0,
+    "op_prev": 13229872180.0,
+    "op_yoy": -0.45572602697662645,
+    "period_cur": "제 15 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261113001012",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 48223783464.0,
+    "rev_prev": 70104540781.0,
+    "rev_yoy": -0.31211612077102724
+   },
+   "red": {},
+   "ret_12m": -0.5567651632970452,
+   "ret_1m": -0.0625,
+   "symbol": "263720.KQ",
+   "verdict": {
+    "fails": [
+     "거래대금 부족",
+     "시총 3천억 미만",
+     "최근 누적 매출 전년 대비 -31%",
+     "최근 누적 영업이익 전년 대비 -46%"
+    ],
+    "notes": [],
+    "pass": false,
+    "reviews": [],
+    "status": "fail",
+    "why_not": [
+     "거래대금 부족",
+     "시총 3천억 미만",
+     "최근 누적 매출 전년 대비 -31%",
+     "최근 누적 영업이익 전년 대비 -46%"
+    ]
+   },
+   "watch": {}
+  },
+  {
+   "code": "265560",
+   "data_suspect": true,
+   "fcf_yield": 0.26942987161502213,
+   "filings_checked": 3,
+   "filings_window": [
+    "20260530",
+    "20261126"
+   ],
+   "liquid": true,
+   "m": {
+    "cash": 15703306835.0,
+    "de": 0.27733010820028187,
+    "fcf": 15840275640.0,
+    "fcf_margin": 0.14584058698936528,
+    "opm": 0.16611309028457572,
+    "opm_chg2": 0.0888866253904362,
+    "rev": 108613630588.0,
+    "rev_cagr2": 0.29345720776818585,
+    "year": 2025
+   },
+   "mcap": 58791831600.0,
+   "name": "영화테크",
+   "quarter": {
+    "comparable": true,
+    "fs_div": "CFS",
+    "op_basis": "cumulative",
+    "op_cur": 14584140394.0,
+    "op_prev": 12008367429.0,
+    "op_yoy": 0.2144981805586288,
+    "period_cur": "제 27 기 3분기",
+    "period_prev": null,
+    "rcept_no": "20261116000217",
+    "report": "11014",
+    "rev_basis": "cumulative",
+    "rev_cur": 87124862236.0,
+    "rev_prev": 79918112268.0,
+    "rev_yoy": 0.0901766791466827
+   },
+   "red": {},
+   "ret_12m": -0.17109144542772858,
+   "ret_1m": 0.023679417122040025,
+   "symbol": "265560.KQ",
+   "verdict": {
+    "fails": [
+     "시총 대비 FCF 비정상 또는 시총 없음",
+     "시총 3천억 미만"
+    ],
+    "notes": [],
+    "pass": false,
+    "reviews": [],
+    "status": "fail",
+    "why_not": [
+     "시총 대비 FCF 비정상 또는 시총 없음",
+     "시총 3천억 미만"
+    ]
+   },
+   "watch": {}
+  }
+ ],
+ "note": "걸러내기 결과이며 매수 신호가 아니다. 키워드는 공시 제목 기준이고 일회성 이익과 업황은 사람이나 상대 AI가 확인해야 한다.",
+ "passed": 6,
+ "review_required": 2
+}

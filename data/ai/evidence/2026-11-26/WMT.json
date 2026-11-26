@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T02:03:34.087439+00:00",
+ "built_at": "2026-11-26T06:20:01.876868+00:00",
  "items": [
   {
    "data": {},
@@ -582,6 +582,66 @@
    "ticker": "WMT",
    "title": "연간 재무 2026-01-31 (SEC 10-K)",
    "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T02:20:12.384233+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T18:24:30+00:00",
+   "source_id": "src-03afbd41450bad06",
+   "ticker": "WMT",
+   "title": "Musk Says Grok Bot Can Find the “Best Black Friday Deals.” Grok Already Places 24% of AI Agent Orders",
+   "url": "https://www.tikr.com/blog/musk-says-grok-bot-can-find-the-best-black-friday-deals-grok-already-places-24-of-ai-agent-orders?ref=yahoofinance&tlnk=yf-261125-2c88523j&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 3180337713.042946,
+    "avg_vol20": 24996530.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 134.1999969482422,
+    "last_close": 131.94000244140625,
+    "last_date": "2026-11-25",
+    "low52": 102.62999725341797,
+    "ret_12m": 0.20934926018997957,
+    "ret_1m": 0.10576603066425805,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T02:20:12.384233+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-f4e725b4529dcbaa",
+   "ticker": "WMT",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 3180337713.042946,
+    "avg_vol20": 24996530.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 134.1999969482422,
+    "last_close": 131.94000244140625,
+    "last_date": "2026-11-25",
+    "low52": 102.62999725341797,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.20934926018997957,
+    "ret_1m": 0.10576603066425805,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-6bd001af22d30992",
+   "ticker": "WMT",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
    "verified": false
   }
  ],

@@ -53,3 +53,45 @@ def test_satellite_caps_are_account_policy_not_global():
     c = base(core={"ticker": "VOO", "weight": 0.7})
     c["satellite"][0]["weight"] = 0.2
     assert A.validate_analysis(c)                                # Claude 계좌에는 적용
+
+
+def _sleeved(**kw):
+    a = base(core={"ticker": "VOO", "weight": 0.15})
+    s = a["satellite"][0]
+    s.update({"weight": 0.10, "sleeve": "tactical", "horizon_days": 30, "kill_rules": [{"type": "loss_from_cost_pct", "value": 15}]})
+    a["sleeves"] = {"long_weight": 0.20, "tactical_weight": 0.15, "tactical_max_loss_pct": 20}
+    a.update(kw)
+    return a
+
+
+def test_sleeves_optional_and_valid_declaration_passes():
+    assert A.validate_analysis(base()) == []                                     # 칸 선언은 선택(기존 분석 호환)
+    assert A.validate_analysis(_sleeved()) == []
+
+
+def test_tactical_sleeve_guards_horizon_loss_and_weight():
+    a = _sleeved()
+    a["satellite"][0]["horizon_days"] = 200
+    assert any("보유 기간" in e for e in A.validate_analysis(a))                 # 전술은 며칠에서 몇 주
+    a = _sleeved()
+    a["satellite"][0]["kill_rules"] = [{"type": "price_below", "value": 100}]
+    assert any("loss_from_cost_pct" in e for e in A.validate_analysis(a))        # 손실 한도 없는 전술 거부
+    a = _sleeved()
+    a["satellite"][0]["kill_rules"] = [{"type": "loss_from_cost_pct", "value": 35}]
+    assert any("선언한 최대 손실" in e for e in A.validate_analysis(a))
+    a = _sleeved()
+    a["sleeves"]["tactical_weight"] = 0.05
+    assert any("선언" in e and "초과" in e for e in A.validate_analysis(a))
+    a = _sleeved()
+    a["sleeves"]["tactical_max_loss_pct"] = 90
+    assert any("tactical_max_loss_pct" in e for e in A.validate_analysis(a))     # 천장 40퍼센트: 한 번에 죽지는 않게
+    a = _sleeved()
+    del a["satellite"][0]["sleeve"]
+    assert any("sleeve는" in e for e in A.validate_analysis(a))
+
+
+def test_discretionary_reinvest_has_no_automatic_sweep_and_claude_ceiling_relaxed():
+    a = base(reinvest={"mode": "discretionary", "reason": "배당주나 새 종목은 새 분석 버전으로 그때 판단"})
+    assert A.validate_analysis(a) == []
+    assert A.validate_analysis(base(reinvest={"mode": "free", "reason": "열 글자 넘는 이유 설명"}))
+    assert A.POLICY["claude"]["max_each"] == 0.15 and A.POLICY["claude"]["max_total"] == 0.60

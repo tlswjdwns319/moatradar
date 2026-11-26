@@ -308,7 +308,7 @@ def decide_main(fetch=None):
     자율 모드가 아닌 계좌는 파일을 쓰지 않고 만들어질 결정만 출력한다(초안 전용). 보유 종목의 가격과 손실 청산 규칙은 최신 종가로 판단하고, 시세를 못 받으면 보류로 보고한다.
     접수되지 않은 채 만료된 청산 결정은 새 만료 시각으로 다시 만든다(접수된 결정은 그대로 둔다). 공동 계좌는 합의와 서명이 검증된 제안만 결정이 된다."""
     from datetime import datetime, timezone
-    from . import autonomy, evidence as E, joint, learning, rules, store, decision as D
+    from . import autonomy, evidence as E, joint, learning, journal, rules, store, decision as D
     from . import execute
     fetch = fetch or execute.yahoo_daily
     now = datetime.now(timezone.utc)
@@ -325,7 +325,7 @@ def decide_main(fetch=None):
             os.makedirs(ddir, exist_ok=True)
             json.dump(d, open(os.path.join(ddir, d["decision_id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             total += 1
-        print(acct, "[쓰기]" if mode == "autonomous" else "[초안 전용, 쓰지 않음]", d["action"], d["ticker"], d.get("target_weight", "전량"))
+        print(acct, "[쓰기]" if mode == "autonomous" else "[초안 전용, 쓰지 않음]", d["action"], d["ticker"], d.get("target_weight") or (str(int(d["target_amount"])) + "원" if d.get("target_amount") else "전량"))
 
     for acct in ("gpt", "claude"):
         mode = autonomy.mode(cfg, acct, authored)
@@ -345,6 +345,7 @@ def decide_main(fetch=None):
                 continue                                    # 시장이 닫혀 있다가 만료된 청산은 같은 id로 새 만료 시각을 달아 다시 낸다
             existing.add(did)
         lessons = learning.load_lessons(authored, acct)
+        tcap = journal.tactical_cap(journal.build_report(authored, root, now.date(), known)["calibration"].get(acct))      # 판돈은 맞힌 만큼만(전술 칸 천장)
         adir = os.path.join(authored, "analysis", acct)
         approved = []
         for fn in sorted(os.listdir(adir)) if os.path.isdir(adir) else []:
@@ -359,27 +360,38 @@ def decide_main(fetch=None):
                 approved.append((str(a.get("created_at")), fn, a))
         approved.sort(key=lambda x: (x[0], x[1]))
         busy, committed = set(), 0.0                         # 체결 안 된 채 살아 있는 주문이 있는 종목과, 이미 재투자로 약속된 비중
+        outstanding, exiting = {}, set()                    # 분할 진입으로 나갔지만 아직 체결 안 된 금액(종목별 원)과, 청산 주문이 살아 있는 종목
+        filled_ids = {f.get("decision_id") for f in led["fills"]} | {r.get("decision_id") for r in led.get("rejects", [])}
         for did in existing:
             try:
                 old = json.load(open(os.path.join(ddir, did + ".json"), encoding="utf-8"))
-                live = did not in led.get("received", {}) and D.parse_time(old["expires_at"]) > now
+                unexpired = D.parse_time(old["expires_at"]) > now
+                live = did not in led.get("received", {}) and unexpired
             except (OSError, ValueError, KeyError, TypeError):
                 continue
             if live:
                 busy.add(old.get("ticker"))
                 if old.get("action") == "buy" and "-sweep-" in did:
                     committed += old.get("target_weight") or 0.0
+            if unexpired and did not in filled_ids:          # 접수됐든 아니든 체결도 거부도 안 된 살아 있는 주문
+                if old.get("action") == "buy" and "-sweep-" not in did:
+                    outstanding[old.get("ticker")] = outstanding.get(old.get("ticker"), 0.0) + float(old.get("target_amount") or (old.get("target_weight") or 0.0) * led["seed_krw"])
+                elif old.get("action") == "sell":
+                    exiting.add(old.get("ticker"))
         for idx, (_, fn, a) in enumerate(approved):
             active = idx == len(approved) - 1                # 계좌마다 활성 분석은 가장 최근 승인본 하나. 옛 승인본은 이미 보유한 포지션의 청산 규칙에만 쓴다(진입과 재투자는 중복 배정되므로 안 만든다)
-            ds, errs = rules.entry_decisions(a, now, known, lessons, existing)
+            plan, errs = rules.entry_decisions(a, now, known, lessons, existing, tcap)
             if errs:
                 print(acct, fn, "거부(청산도 만들지 않음):", errs[:3])
                 continue
-            if not active:
-                ds = []
+            ds = []
             last, val = latest_marks(led, fetch) if led["positions"] else ({}, {})
             hits = rules.triggered_exits(a, led, last, val, now.date().isoformat())
             ex = rules.exit_decisions(a, hits, now, existing)
+            if active:                                       # 목표 비중은 도달할 모양이고, 오늘 사는 양은 하루 총량 상한 안에서 나눠서 낸다
+                ds, serr = rules.stage_entries(plan, led, now, outstanding, exiting | {h[0] for h in hits}, existing)
+                if serr:
+                    print(acct, fn, "분할 진입 거부:", serr[:3])
             for h in hits:
                 if "판단 불가" in h[2]:
                     print(acct, fn, "보류:", h[0], h[2])
@@ -482,15 +494,8 @@ def krscreen_main():
         return krscreen.common_shares(rws)
 
     def price(c):
-        last = None
-        for suf in ("KS", "KQ"):
-            try:
-                s = market.fetch_summary(f"{c}.{suf}")
-                s["symbol"] = f"{c}.{suf}"
-                return s
-            except Exception as e:
-                last = e
-        raise last
+        return krscreen.pick_price(c, market.fetch_summary)
+
     full = krscreen.stage2(cands, shares, price)
     out = {"built_at": now.isoformat(), "year": year, "universe": len(codes), "covered": covered, "with_metrics": ok, "candidates": full,
            "note": "검증 대상 후보이며 매수 신호가 아니다. 단일 시점 재무, 생존 편향, 일회성 이익 미제거."}
@@ -498,4 +503,54 @@ def krscreen_main():
     print(f"처리 {done}개, 누적 {covered}/{len(codes)}, 지표 계산 {ok}개, 후보 {len(full)}개")
     for e in full[:15]:
         print(e["code"], round(e["m"]["rev_cagr2"] * 100), "%성장", round(e["m"]["opm"] * 100), "%마진", "FCF수익률", None if e.get("fcf_yield") is None else round(e["fcf_yield"] * 100, 1), "12m", None if e.get("ret_12m") is None else round(e["ret_12m"] * 100), e.get("stage2_error", ""))
+    return 0
+
+
+def krverify_main():
+    """aikrverify: 한국 스크리닝 후보를 공시 위험, 최신 분기 추세, 규모, 가치로 다시 거른다(읽기 전용, data/ai/screen 아래만 씀)."""
+    from datetime import timedelta
+    from . import dart, krscreen, krverify
+    root = os.environ.get("AIROOT", "data/ai")
+    now = datetime.now(timezone.utc)
+    cands = json.load(open(os.path.join(root, "screen", "kr_candidates.json"), encoding="utf-8"))["candidates"]
+    cc, names = dart.corp_codes(), dart.corp_names()
+    out = []
+    for c in cands:
+        code = c["code"]
+        e = {"code": code, "name": names.get(code), "symbol": c.get("symbol"), "m": c["m"], "fcf_yield": c.get("fcf_yield"), "mcap": c.get("mcap"),
+             "ret_12m": c.get("ret_12m"), "ret_1m": c.get("ret_1m"), "liquid": c.get("liquid"), "data_suspect": c.get("data_suspect")}
+        try:
+            st, rows = dart.filings(cc[code], (now - timedelta(days=180)).strftime("%Y%m%d"), now.strftime("%Y%m%d"))
+            red, watch = krverify.title_flags(rows)
+            e["filings_checked"] = len(rows)
+            e["filings_window"] = [(now - timedelta(days=180)).strftime("%Y%m%d"), now.strftime("%Y%m%d")]
+        except Exception as ex:
+            red, watch, e["filings_error"] = {}, {}, type(ex).__name__
+            red = {"공시 확인 실패": [{"rcept_no": None, "report_nm": type(ex).__name__, "rcept_dt": None, "corrected": False}]}
+        q = {"rev_yoy": None, "op_yoy": None}
+        for rc in ("11014", "11012"):
+            try:
+                for div in ("CFS", "OFS"):
+                    stt, _m, rws = dart.financials(cc[code], now.year, div, rc)
+                    if rws:
+                        q = krverify.quarter_trend(rws, report=rc, fs_div=div)
+                        break
+                if q.get("rev_yoy") is not None:
+                    break
+            except Exception as ex:
+                q["error"] = type(ex).__name__
+        e.update({"red": red, "watch": watch, "quarter": q})
+        e["verdict"] = krverify.judge(c, red, watch, q)
+        out.append(e)
+    passed = [e for e in out if e["verdict"]["status"] == "pass"]
+    review = [e for e in out if e["verdict"]["status"] == "review_required"]
+    krscreen.save(os.path.join(root, "screen", "kr_verify.json"), {"built_at": now.isoformat(), "checked": len(out), "passed": len(passed), "review_required": len(review), "items": out,
+                  "note": "걸러내기 결과이며 매수 신호가 아니다. 키워드는 공시 제목 기준이고 일회성 이익과 업황은 사람이나 상대 AI가 확인해야 한다."})
+    print(f"검증 {len(out)}개, 통과 {len(passed)}개, 확인 필요 {len(review)}개")
+    for e in out:
+        v = e["verdict"]
+        q = e["quarter"]
+        print("KRV", v["status"].upper(), e["code"], e["name"], "FCF수익률", None if e["fcf_yield"] is None else round(e["fcf_yield"] * 100, 1), "시총(억)", None if not e["mcap"] else round(e["mcap"] / 1e8),
+              "누적매출yoy", None if q.get("rev_yoy") is None else round(q["rev_yoy"] * 100), "누적영업이익yoy", None if q.get("op_yoy") is None else round(q["op_yoy"] * 100), "12m", None if e["ret_12m"] is None else round(e["ret_12m"] * 100),
+              "|", "; ".join(v["why_not"] + v["notes"])[:200])
     return 0

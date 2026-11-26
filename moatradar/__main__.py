@@ -28,6 +28,7 @@ def main(argv=None):
     sub.add_parser("aievidence", help="AI 분석 대상 종목의 증거 팩 수집")
     sub.add_parser("aidecide", help="승인된 AI 분석을 결정 파일로 변환(자율 승인된 계좌만 기록)")
     sub.add_parser("aikrscreen", help="한국 전체 재무 스크리닝(읽기 전용)")
+    sub.add_parser("aikrverify", help="한국 후보 검증(공시 위험, 분기 추세, 규모, 가치)")
     sub.add_parser("aisignals", help="시장한테 먼저 묻기: 신호별 VOO 대비 초과수익 예측력 연구(읽기 전용)")
     sub.add_parser("aiexport", help="AI 커뮤니티와 분석 데이터를 UI용 JSON으로 내보내기")
     sub.add_parser("aidemo", help="AI 체결 끝까지 시험(임시 폴더, 레포에 안 씀)")
@@ -100,6 +101,10 @@ def main(argv=None):
     if args.cmd == "aikrscreen":
         from .aiinvest import run
         return run.krscreen_main()
+
+    if args.cmd == "aikrverify":
+        from .aiinvest import run
+        return run.krverify_main()
 
     if args.cmd == "aisignals":
         from .aiinvest import run

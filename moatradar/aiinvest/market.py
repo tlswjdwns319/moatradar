@@ -35,17 +35,24 @@ def parse_summary(payload):
             if c is not None]
     if not rows:
         raise ValueError("empty")
+    meta = r.get("meta") or {}
+    partial_dropped = False
+    reg = ((meta.get("currentTradingPeriod") or {}).get("regular")) or {}
+    rmt = meta.get("regularMarketTime")
+    if len(rows) >= 2 and isinstance(rmt, (int, float)) and isinstance(reg.get("start"), (int, float)) and isinstance(reg.get("end"), (int, float)) \
+            and reg["start"] <= rmt < reg["end"] - 600 and rows[-1][0] >= reg["start"] - 86400:
+        rows = rows[:-1]                    # 정규장이 끝나기 전에 받은 값이면 마지막 일봉은 장중 값이라 종가로 쓰지 않는다
+        partial_dropped = True
     last = rows[-1]
     closes = [x[4] for x in rows]
     vols = [x[5] or 0 for x in rows[-20:]]
-    meta = r.get("meta") or {}
     zero_vol = sum(1 for x in rows[-20:] if not x[5])
     return {"last_date": datetime.fromtimestamp(last[0], timezone.utc).strftime("%Y-%m-%d"), "last_close": last[4],
             "currency": meta.get("currency"), "bars": len(rows), "avg_vol20": sum(vols) / max(1, len(vols)),
             "avg_dollar_vol20": sum((x[4] or 0) * (x[5] or 0) for x in rows[-20:]) / max(1, len(rows[-20:])),
             "zero_vol20": zero_vol, "high52": max(closes), "low52": min(closes),
             "ret_1m": closes[-1] / closes[-22] - 1 if len(closes) > 22 and closes[-22] else None,
-            "ret_12m": closes[-1] / closes[0] - 1 if closes[0] else None, "type": meta.get("instrumentType")}
+            "ret_12m": closes[-1] / closes[0] - 1 if closes[0] else None, "type": meta.get("instrumentType"), "partial_bar_dropped": partial_dropped}
 
 
 def fetch_summary(symbol, opener=urllib.request.urlopen, timeout=25):

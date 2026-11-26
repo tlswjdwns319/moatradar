@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T02:03:34.087439+00:00",
+ "built_at": "2026-11-26T06:20:01.876868+00:00",
  "items": [
   {
    "data": {},
@@ -588,6 +588,55 @@
    "ticker": "ADBE",
    "title": "연간 재무 2025-11-28 (SEC 10-K)",
    "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 944374015.3720856,
+    "avg_vol20": 3968875.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 357.5299987792969,
+    "last_close": 232.8300018310547,
+    "last_date": "2026-11-25",
+    "low52": 193.41000366210938,
+    "ret_12m": -0.2667233248706449,
+    "ret_1m": -0.06253019303080798,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-79fcf1f1afc81c63",
+   "ticker": "ADBE",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 944374015.3720856,
+    "avg_vol20": 3968875.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 357.5299987792969,
+    "last_close": 232.8300018310547,
+    "last_date": "2026-11-25",
+    "low52": 193.41000366210938,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.2667233248706449,
+    "ret_1m": -0.06253019303080798,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-63bcf7ad9b5d7a88",
+   "ticker": "ADBE",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
    "verified": false
   }
  ],

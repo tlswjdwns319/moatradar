@@ -1,0 +1,15 @@
+{
+ "custody_attested_at": "2026-11-26T07:33:38.067962+00:00",
+ "custody_attested_by": "user",
+ "custody_note": "Both keys generated on the user PC and stored in separate folders; to be moved into separate secret stores.",
+ "keys": {
+  "claude": {
+   "fingerprint": "8a1c096c13e1cf81",
+   "public": "VHBBV1JNs8L+nPn2Gt17JHmRJZETOYspOTEMDYkqgxU="
+  },
+  "gpt": {
+   "fingerprint": "aeedd3d6db96c832",
+   "public": "xBeJ84q/wbXHY1BUZ37Unwqp5iAXFhKZjgzEv/LlDDU="
+  }
+ }
+}

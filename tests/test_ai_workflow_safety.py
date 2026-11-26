@@ -17,7 +17,7 @@ E = (pathlib.Path(__file__).resolve().parents[1] / ".github" / "workflows" / "ai
 
 
 def test_evidence_workflow_is_manual_only_isolated_and_writes_only_data_ai():
-    assert "schedule:" not in E and "cron:" not in E and "workflow_dispatch" in E                       # 정기 실행은 사용자 승인 후에만
+    assert E.count("cron:") == 1 and 'cron: "30 7 * * 1-5"' in E and "workflow_dispatch" in E and "사용자 승인" in E     # 2026-11-26 사용자 승인된 평일 1회 정기 실행만 허용
     assert "group: moatradar-ai-evidence" in E and "moatradar-collect" not in E
     assert re.findall(r"git add (\S+)", E) == ["data/ai"]
     assert E.index("pytest") < E.index("moatradar aievidence")
@@ -48,3 +48,10 @@ def test_krscreen_workflow_is_manual_only_and_writes_only_screen():
     assert "group: moatradar-ai-krscreen" in k and "moatradar-collect" not in k
     assert "git add data/ai/screen" in k and "git add data/paper" not in k and "ledgers" not in k
     assert "AUTONOMY" not in k and "aiexec" not in k and "aidecide" not in k            # 거래 경로와 완전히 분리
+
+
+def test_krverify_workflow_is_manual_only_and_writes_only_screen():
+    k = (pathlib.Path(__file__).resolve().parents[1] / ".github" / "workflows" / "ai-krverify.yml").read_text(encoding="utf-8")
+    assert "schedule:" not in k and "cron:" not in k and "workflow_dispatch" in k and "aikrverify" in k
+    assert "group: moatradar-ai-krverify" in k and "git add data/ai/screen" in k and "ledgers" not in k
+    assert "AUTONOMY" not in k and "aiexec" not in k and "aidecide" not in k

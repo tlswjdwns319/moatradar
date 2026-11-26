@@ -1,0 +1,358 @@
+{
+ "built_at": "2026-11-26T06:20:01.876868+00:00",
+ "items": [
+  {
+   "data": {
+    "avg_dollar_vol20": 68014810300.0,
+    "avg_vol20": 168608.0,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 1420000.0,
+    "last_close": 388500.0,
+    "last_date": "2026-11-26",
+    "low52": 356000.0,
+    "ret_12m": -0.5125470514429109,
+    "ret_1m": -0.16000000000000003,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "market",
+   "published_at": "2026-11-26",
+   "source_id": "src-7e2630ee60c05511",
+   "ticker": "267260.KS",
+   "title": "시세 요약 2026-11-26",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-24",
+   "source_id": "src-dda6db6ed2fdff50",
+   "ticker": "267260.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-24",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261124000242",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-24",
+   "source_id": "src-0f0599a666262584",
+   "ticker": "267260.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-24",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261124000102",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-24",
+   "source_id": "src-8873a44d2cdd1ff3",
+   "ticker": "267260.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-24",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261124000101",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "분기보고서 (2026.09)"
+   },
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-16",
+   "source_id": "src-4b28d9b398df953d",
+   "ticker": "267260.KS",
+   "title": "분기보고서 (2026.09) 2026-11-16",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261116001028",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "타인에대한채무보증결정"
+   },
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-09",
+   "source_id": "src-5c02ba896b285425",
+   "ticker": "267260.KS",
+   "title": "타인에대한채무보증결정 2026-11-09",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261109800698",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-05",
+   "source_id": "src-f6e8607cf1283770",
+   "ticker": "267260.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-05",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261105000483",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-05",
+   "source_id": "src-9a97e2c6e031c11a",
+   "ticker": "267260.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-05",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261105000139",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "신규시설투자등"
+   },
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-27",
+   "source_id": "src-3f420d4bc4067be6",
+   "ticker": "267260.KS",
+   "title": "신규시설투자등 2026-10-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261027800235",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정"
+   },
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-27",
+   "source_id": "src-3bdf964803ad2f31",
+   "ticker": "267260.KS",
+   "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정 2026-10-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261027800232",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "현금ㆍ현물배당결정"
+   },
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-27",
+   "source_id": "src-c16268f7162ee7fc",
+   "ticker": "267260.KS",
+   "title": "현금ㆍ현물배당결정 2026-10-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261027800213",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "연결재무제표기준영업(잠정)실적(공정공시)"
+   },
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-27",
+   "source_id": "src-98a4c596fd4e66b7",
+   "ticker": "267260.KS",
+   "title": "연결재무제표기준영업(잠정)실적(공정공시) 2026-10-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261027800226",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "타인에대한채무보증결정"
+   },
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-26",
+   "source_id": "src-adb4d31b4f97b2da",
+   "ticker": "267260.KS",
+   "title": "타인에대한채무보증결정 2026-10-26",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261026800468",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "기업설명회(IR)개최(안내공시)"
+   },
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-20",
+   "source_id": "src-8266b22183f568cf",
+   "ticker": "267260.KS",
+   "title": "기업설명회(IR)개최(안내공시) 2026-10-20",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261020800731",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "중대재해발생(종속회사의주요경영사항)"
+   },
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-20",
+   "source_id": "src-cce71780dcc8e0c4",
+   "ticker": "267260.KS",
+   "title": "중대재해발생(종속회사의주요경영사항) 2026-10-20",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261020800720",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-02",
+   "source_id": "src-7692554a40ea8da7",
+   "ticker": "267260.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-10-02",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261002000385",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-03-08T00:00:00+00:00",
+   "source_id": "src-e86efcc8fa885db0",
+   "ticker": "267260.KS",
+   "title": "HD Hyundai Electric Expands U.S. Production Subsidiary, Solidifies Leadership in North American Extra High Voltage Power Transformer Market",
+   "url": "https://finance.yahoo.com/news/hd-hyundai-electric-expands-u-000000209.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "fs_div": "CFS",
+    "last_year": 2025,
+    "period_end": "2025-12-31",
+    "rcept_nos": [
+     "20260316000940"
+    ],
+    "reprt_code": "11011",
+    "years": {
+     "2023": {
+      "capex": 75377519040.0,
+      "cash": 176097890089.0,
+      "cfo": -22438778035.0,
+      "debt": 1853129751520.0,
+      "equity": 1057030326170.0,
+      "op": 315218290721.0,
+      "rev": 2702799337370.0
+     },
+     "2024": {
+      "capex": 121640871886.0,
+      "cash": 569771637520.0,
+      "cfo": 1033722426199.0,
+      "debt": 2288027971862.0,
+      "equity": 1507517124598.0,
+      "op": 668970713547.0,
+      "rev": 3322349007529.0
+     },
+     "2025": {
+      "capex": 233500152700.0,
+      "cash": 950781542257.0,
+      "cfo": 959572657325.0,
+      "debt": 2736880469339.0,
+      "equity": 2032934924019.0,
+      "op": 995313437790.0,
+      "rev": 4079497658529.0
+     }
+    }
+   },
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-34d67f7cba06c81f",
+   "ticker": "267260.KS",
+   "title": "연간 재무 2025 (DART 사업보고서, 원화)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316000940",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "rcept_nos": [
+     "20260316000940"
+    ],
+    "reprt_code": "11011",
+    "shares_as_of": "2025-12-31",
+    "shares_issued": 36047135.0,
+    "shares_outstanding": 35992704.0,
+    "treasury_shares": 54431.0
+   },
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-06639b2fa194236a",
+   "ticker": "267260.KS",
+   "title": "보통주 주식수 2025-12-31 (DART)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316000940",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 70886374100.0,
+    "avg_vol20": 174819.2,
+    "bars": 244,
+    "currency": "KRW",
+    "high52": 1420000.0,
+    "last_close": 383000.0,
+    "last_date": "2026-11-25",
+    "low52": 356000.0,
+    "partial_bar_dropped": true,
+    "ret_12m": -0.519447929736512,
+    "ret_1m": -0.14888888888888885,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-071f427a19373b51",
+   "ticker": "267260.KS",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 68628597725.0,
+    "avg_vol20": 170166.45,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 1420000.0,
+    "last_close": 390500.0,
+    "last_date": "2026-11-26",
+    "low52": 356000.0,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.5100376411543288,
+    "ret_1m": -0.15567567567567564,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T06:20:01.876868+00:00",
+   "kind": "market",
+   "published_at": "2026-11-26",
+   "source_id": "src-e8328751dadce61a",
+   "ticker": "267260.KS",
+   "title": "시세 요약 2026-11-26",
+   "url": null,
+   "verified": false
+  }
+ ],
+ "ticker": "267260.KS"
+}

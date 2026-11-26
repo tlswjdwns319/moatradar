@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T02:03:34.087439+00:00",
+ "built_at": "2026-11-26T06:20:01.876868+00:00",
  "items": [
   {
    "data": {},
@@ -582,6 +582,145 @@
    "ticker": "ANET",
    "title": "연간 재무 2025-12-31 (SEC 10-K)",
    "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1724826435.9761047,
+    "avg_vol20": 9652365.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 216.74000549316406,
+    "last_close": 163.99000549316406,
+    "last_date": "2026-11-25",
+    "low52": 116.12999725341797,
+    "ret_12m": 0.2846847123610714,
+    "ret_1m": -0.12304809896703706,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T02:20:12.384233+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-ffdf1f8a9795974c",
+   "ticker": "ANET",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 19448600000,
+    "capex": 119500000,
+    "cfo": 4371900000,
+    "equity": 12370500000,
+    "liabilities": 7078100000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 3511400000,
+    "operating_income": 3856100000,
+    "period_end": "2025-12-31",
+    "period_start": "2025-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001596532-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001596532-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0001596532-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001596532-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001596532-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001596532-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001596532-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001596532-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 9005700000
+   },
+   "fetched_at": "2026-11-26T02:20:12.384233+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-17",
+   "source_id": "src-bbf1b70254365ae5",
+   "ticker": "ANET",
+   "title": "연간 재무 2025-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1724826435.9761047,
+    "avg_vol20": 9652365.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 216.74000549316406,
+    "last_close": 163.99000549316406,
+    "last_date": "2026-11-25",
+    "low52": 116.12999725341797,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.2846847123610714,
+    "ret_1m": -0.12304809896703706,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-2bef3a3d47b1551b",
+   "ticker": "ANET",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
    "verified": false
   }
  ],

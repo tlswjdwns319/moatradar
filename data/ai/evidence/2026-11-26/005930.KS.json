@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T02:03:34.087439+00:00",
+ "built_at": "2026-11-26T06:20:01.876868+00:00",
  "items": [
   {
    "data": {
@@ -552,6 +552,183 @@
    "ticker": "005930.KS",
    "title": "보통주 주식수 2025-12-31 (DART)",
    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002820",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T02:20:12.384233+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T01:19:53+00:00",
+   "source_id": "src-9181a7bc6c643c5e",
+   "ticker": "005930.KS",
+   "title": "Tech Stocks Stall Into Thanksgiving: Will the AI Rebound Return?",
+   "url": "https://beincrypto.com/tech-stocks-stall-thanksgiving-nvidia-rebound/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 3566907371555.0,
+    "avg_vol20": 18027540.95,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 362500.0,
+    "last_close": 172800.0,
+    "last_date": "2026-11-26",
+    "low52": 100500.0,
+    "ret_12m": 0.6809338521400778,
+    "ret_1m": -0.2859504132231405,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T02:20:12.384233+00:00",
+   "kind": "market",
+   "published_at": "2026-11-26",
+   "source_id": "src-ef1b72fa21c84502",
+   "ticker": "005930.KS",
+   "title": "시세 요약 2026-11-26",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T03:04:00+00:00",
+   "source_id": "src-4fc409d09aa27e74",
+   "ticker": "005930.KS",
+   "title": "LayerZero Adds Kakao Pay, Samsung Card and ZAN as Validators for Zero Blockchain",
+   "url": "https://www.cryptoprowl.com/releases/layerzero-adds-kakao-pay-samsung-card-and-zan-as-validators-for-zero-blockchain-8081?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 3581079059165.0,
+    "avg_vol20": 18108109.55,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 362500.0,
+    "last_close": 173400.0,
+    "last_date": "2026-11-26",
+    "low52": 100500.0,
+    "ret_12m": 0.6867704280155642,
+    "ret_1m": -0.2834710743801653,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "market",
+   "published_at": "2026-11-26",
+   "source_id": "src-e017cfa5e7eae435",
+   "ticker": "005930.KS",
+   "title": "시세 요약 2026-11-26",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-26",
+   "source_id": "src-a5b4d74016455d70",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-26",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261126000250",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T18:12:00+00:00",
+   "source_id": "src-1a8ade8327bb9655",
+   "ticker": "005930.KS",
+   "title": "Micron Stock Is Counting on a Buyback Bounce. Why It’s No Slam Dunk.",
+   "url": "https://finance.yahoo.com/m/789905db-8cde-3db6-af4c-d5345b1680cd/micron-stock-is-counting-on-a.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T18:01:37+00:00",
+   "source_id": "src-71d6dfb807d2082c",
+   "ticker": "005930.KS",
+   "title": "Kioxia Stocks Jump 9.95% as Memory Names Rebound After Huang's Return",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/kioxia-stocks-jump-9-95-180137413.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T04:25:39+00:00",
+   "source_id": "src-5ea4c44c0c160304",
+   "ticker": "005930.KS",
+   "title": "Global markets rebound as tech shares recover and tariff fears ease",
+   "url": "https://www.euronews.com/2026/11/26/anxiety-over-the-ai-boom-and-inflation-drags-wall-street-lower?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 3798709682595.0,
+    "avg_vol20": 18941166.8,
+    "bars": 244,
+    "currency": "KRW",
+    "high52": 362500.0,
+    "last_close": 170700.0,
+    "last_date": "2026-11-25",
+    "low52": 100500.0,
+    "partial_bar_dropped": true,
+    "ret_12m": 0.6605058365758756,
+    "ret_1m": -0.23108108108108105,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T04:42:19.498768+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-2520c3828ace99a4",
+   "ticker": "005930.KS",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T06:20:01.876868+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T06:00:00+00:00",
+   "source_id": "src-a2abf5eb9895050e",
+   "ticker": "005930.KS",
+   "title": "The truth behind your Black Friday ‘bargain’",
+   "url": "https://uk.finance.yahoo.com/news/truth-behind-black-friday-bargain-060000480.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 3607299282755.0,
+    "avg_vol20": 18260961.4,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 362500.0,
+    "last_close": 172900.0,
+    "last_date": "2026-11-26",
+    "low52": 100500.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.6819066147859922,
+    "ret_1m": -0.28553719008264467,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T06:20:01.876868+00:00",
+   "kind": "market",
+   "published_at": "2026-11-26",
+   "source_id": "src-28ed92cfc0930e17",
+   "ticker": "005930.KS",
+   "title": "시세 요약 2026-11-26",
+   "url": null,
    "verified": false
   }
  ],

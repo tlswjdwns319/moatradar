@@ -1,0 +1,38 @@
+name: moatradar-ai-community-live
+
+# 댓글이 main에 병합되면(자동 병합 포함) 바로 UI용 data/ai/community.json 을 다시 만든다. 정해진 시각을 기다리지 않는다.
+# 2026-11-26 사용자 지시: AI 댓글은 실시간으로 보이게. 읽는 것은 ai/community와 ai/chat, 쓰는 것은 data/ai 아래뿐이다(장부와 결정은 건드리지 않는다).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ai/community/**"
+      - "ai/chat/**"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: moatradar-ai-exec          # 체결과 같은 그룹이라 data/ai 쓰기가 겹치지 않는다
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install -r requirements-dev.txt
+      - name: Export community data for the UI
+        run: python -m moatradar aiexport
+      - name: Commit
+        run: |
+          git config user.name "moatradar-bot"
+          git config user.email "moatradar-bot@users.noreply.github.com"
+          git add data/ai
+          if git diff --cached --quiet; then echo "변경 없음"; else git commit -m "data: ai community export (live)"; bash .github/scripts/push-data.sh; fi

@@ -11,6 +11,9 @@ from . import learning as L
 RULE_TYPES = ("price_below", "loss_from_cost_pct", "horizon_expired")
 LIFETIME = timedelta(days=3)
 MIN_WEIGHT = 0.005
+ENTRY_DAILY_FRAC = 0.03        # 분할 진입: 하루에 새로 사는 총량 상한(시드 대비, 코어와 위성 합계). 목표 비중은 도달할 모양이지 첫날 비중이 아니다.
+ENTRY_MIN_KRW = 1000.0         # 엔진이 현금 부족으로 거부하는 하한과 같은 크기 미만의 분할 주문은 만들지 않는다
+SWEEP_DAILY_FRAC = 0.05        # 재투자도 하루 상한(자산 대비). 큰 여분 현금은 며칠에 나눠 들어간다
 
 
 def infer_market(ticker):
@@ -44,7 +47,7 @@ def _base_decision(a, ticker, action, suffix, now, rationale, src):
             "source_ids": sorted(set(src)), "state": "proposed", "thesis_id": a["analysis_id"]}
 
 
-def entry_decisions(a, now, known, lessons=None, existing_ids=()):
+def entry_decisions(a, now, known, lessons=None, existing_ids=(), tactical_cap=None):
     """승인된 분석 -> 매수 결정 목록. 반환 (decisions, errors). 분석이 승인 상태가 아니거나 해시가 안 맞거나 증거가 없으면 하나도 만들지 않는다."""
     errs = A.validate_analysis(a)
     if a.get("status") != "approved_for_decision":
@@ -52,6 +55,9 @@ def entry_decisions(a, now, known, lessons=None, existing_ids=()):
     if a.get("hash") != A.lock_hash(a):
         errs.append("해시 잠금 불일치(잠금 후 수정 의심)")
     errs += L.consult_errors(a, lessons or [])
+    tw = (a.get("sleeves") or {}).get("tactical_weight")
+    if tactical_cap is not None and isinstance(tw, (int, float)) and tw > tactical_cap + 1e-9:
+        errs.append(f"전술 칸 {tw}가 적중률 연동 천장 {tactical_cap}를 넘음(가설 채점이 쌓여야 천장이 올라간다)")
     src = [e["source_id"] for s in a.get("satellite", []) for e in s.get("evidence", [])]
     miss = E.missing_sources(src, known)
     if miss:
@@ -76,6 +82,72 @@ def entry_decisions(a, now, known, lessons=None, existing_ids=()):
         if d["decision_id"] in existing_ids:
             continue                                   # 이미 낸 결정은 다시 만들지 않는다(만료 시각이 달라 같은 id의 해시가 변하면 변조로 거부됨)
         out.append(d)
+    return out, []
+
+
+def entry_bought(ledger):
+    """진입 목적으로 지금까지 산 금액(원). 재투자(sweep) 체결은 뺀다. 체결 기록 없이 장부에 포지션만 있으면 그 원가를 하한으로 본다."""
+    out = {}
+    for f in ledger.get("fills", []):
+        if f.get("side") == "buy" and "-sweep-" not in str(f.get("decision_id", "")):
+            out[f["ticker"]] = out.get(f["ticker"], 0.0) + f.get("amount_krw", 0.0)
+    for t, p in ledger.get("positions", {}).items():
+        if p["shares"] > 0:
+            out[t] = max(out.get(t, 0.0), p["shares"] * p["avg_cost_krw"])
+    return out
+
+
+def entry_remaining(a, ledger):
+    """승인된 분석의 목표 금액(비중 x 시드) 중 아직 못 산 몫. 이미 판 종목(청산 규칙으로 나간 위성)은 다시 사지 않는다."""
+    seed = ledger["seed_krw"]
+    sold = {f["ticker"] for f in ledger.get("fills", []) if f.get("side") == "sell"}
+    bought = entry_bought(ledger)
+    items = [(a["core"]["ticker"], a["core"]["weight"])] + [(s["ticker"], s["weight"]) for s in a.get("satellite", [])]
+    return {t: max(0.0, w * seed - bought.get(t, 0.0)) for t, w in items if w >= MIN_WEIGHT and t not in sold}
+
+
+def stage_entries(plan, ledger, now, outstanding=None, blocked=(), existing_ids=()):
+    """entry_decisions가 만든 목표 전량 결정(plan)을 오늘 사도 되는 만큼의 분할 주문(target_amount, 원)으로 바꾼다. 반환 (결정 목록, 오류 목록).
+    하루 총량 = 시드 x ENTRY_DAILY_FRAC - 오늘 이미 체결된 진입 매수 - 아직 체결 안 된 살아 있는 분할 주문. 남은 목표 금액에 비례해 나눠서 모든 종목이 같은 속도로 목표에 다가간다.
+    휴장이나 거부로 못 산 날은 다음 날 총량 안에서 다시 계산하므로 몰아서 사지 않는다. 이미 판 종목, 청산 중인 종목(blocked)은 만들지 않는다."""
+    outstanding = outstanding or {}
+    seed = ledger["seed_krw"]
+    today = now.strftime("%Y-%m-%d")
+    filled_today = sum(f.get("amount_krw", 0.0) for f in ledger.get("fills", [])
+                       if f.get("side") == "buy" and str(f.get("recorded_at", ""))[:10] == today and "-sweep-" not in str(f.get("decision_id", "")))
+    budget = ENTRY_DAILY_FRAC * seed - filled_today - sum(outstanding.values())
+    if budget < ENTRY_MIN_KRW:
+        return [], []
+    sold = {f["ticker"] for f in ledger.get("fills", []) if f.get("side") == "sell"}
+    bought = entry_bought(ledger)
+    rem = {}
+    for d in plan:
+        t = d["ticker"]
+        if t in sold or t in blocked or d.get("target_weight") is None:
+            continue
+        r = d["target_weight"] * seed - bought.get(t, 0.0) - outstanding.get(t, 0.0)
+        if r >= ENTRY_MIN_KRW:
+            rem[t] = r
+    total = sum(rem.values())
+    out = []
+    for d in plan:
+        t = d["ticker"]
+        if t not in rem:
+            continue
+        amt = float(int(min(rem[t], budget * rem[t] / total)))
+        if amt < ENTRY_MIN_KRW:
+            continue
+        nd = {k: v for k, v in d.items() if k != "target_weight"}
+        stem = d["decision_id"][:55]
+        nd["decision_id"] = f"{stem}-{now.strftime('%Y%m%d')}"
+        nd["target_amount"] = amt
+        nd["rationale"] = f"{d['rationale']} 분할 진입 {today}: 목표 {int(d['target_weight'] * seed)}원 중 남은 {int(rem[t])}원에서 오늘 {int(amt)}원"
+        if nd["decision_id"] in existing_ids:
+            continue
+        e = D.validate_decision(nd, now)
+        if e:
+            return [], [f"{t}: {x}" for x in e]
+        out.append(nd)
     return out, []
 
 
@@ -137,19 +209,21 @@ def sweep_decisions(a, ledger, value_krw, now, existing_ids=(), exclude=(), comm
     core = a["core"]
     pos = ledger["positions"]
     pol = a.get("reinvest") or {"mode": "core"}
-    if pol["mode"] == "hold_cash":
+    if pol["mode"] in ("hold_cash", "discretionary"):
         return [], []
     if not pos.get(core["ticker"]) or pos[core["ticker"]]["shares"] <= 0:
         return [], ["코어 미보유(첫 진입 전)"]
     if any(p["shares"] > 0 and t not in value_krw for t, p in pos.items()):
         return [], ["평가액 없는 보유 종목 있음"]
     equity = ledger["cash_krw"] + sum(r["amount_krw"] for r in ledger.get("receivables", [])) + sum(value_krw.get(t, 0) for t, p in pos.items() if p["shares"] > 0)
-    sold = {f["ticker"] for f in ledger["fills"] if f["side"] == "sell"}
     sats = a.get("satellite", [])
-    pending = sum(s["weight"] for s in sats if s["ticker"] not in sold and not (pos.get(s["ticker"]) and pos[s["ticker"]]["shares"] > 0))   # 아직 안 산 위성 몫은 진입용으로 남겨둔다
-    plan_cash = max(0.0, 1 - core["weight"] - sum(s["weight"] for s in sats) + pending) * equity               # 처음부터 계획한 현금 비중 + 진입 대기분
+    pending = sum(entry_remaining(a, ledger).values())                                                          # 분할 진입으로 아직 못 산 코어와 위성 몫은 진입용으로 남겨둔다(재투자가 새치기하지 않게)
+    plan_cash = max(0.0, 1 - core["weight"] - sum(s["weight"] for s in sats)) * equity + pending                # 처음부터 계획한 현금 비중 + 진입 대기분
     excess = ledger["cash_krw"] - plan_cash - committed_weight * equity - SWEEP_CUSHION * equity
     if equity <= 0 or excess < max(SWEEP_MIN_FRAC * equity, SWEEP_MIN_KRW):
+        return [], []
+    excess = min(excess, max(0.0, SWEEP_DAILY_FRAC - committed_weight) * equity)                               # 하루 재투자 총량 상한: 큰 여분은 며칠에 나눠 들어간다
+    if excess < SWEEP_MIN_KRW:
         return [], []
     targets = pol["targets"] if pol["mode"] == "split" else [{"ticker": core["ticker"], "share": 1.0}]
     out = []
