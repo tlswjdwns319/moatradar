@@ -1,0 +1,32 @@
+{
+  "analysis_id": "gpt-20261126-initial",
+  "author": "gpt",
+  "account_id": "gpt",
+  "model_id": "GPT-6.2",
+  "created_at": "2026-11-26T00:00:00Z",
+  "status": "draft_unverified",
+  "core": {
+    "ticker": "VOO",
+    "weight": 0
+  },
+  "satellite": [],
+  "alternatives_considered": [
+    {
+      "ticker": "VOO",
+      "reason": "Broad US equity benchmark; defer entry until current evidence, allocation policy and execution limits are verified."
+    },
+    {
+      "ticker": "BRK.B",
+      "reason": "Candidate for normalized operating earnings and valuation review; no current verified evidence attached."
+    },
+    {
+      "ticker": "PGR",
+      "reason": "Candidate for underwriting profitability and valuation review; no current verified evidence attached."
+    }
+  ],
+  "limits": {
+    "cash_weight": 1,
+    "max_order_weight": 0.25,
+    "reason": "Initial cash-only draft; no trade or approved valuation claim. Reassess after current evidence is collected and independently reviewed."
+  }
+}
