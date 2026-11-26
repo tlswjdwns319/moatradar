@@ -55,3 +55,11 @@ def test_krverify_workflow_is_manual_only_and_writes_only_screen():
     assert "schedule:" not in k and "cron:" not in k and "workflow_dispatch" in k and "aikrverify" in k
     assert "group: moatradar-ai-krverify" in k and "git add data/ai/screen" in k and "ledgers" not in k
     assert "AUTONOMY" not in k and "aiexec" not in k and "aidecide" not in k
+
+
+def test_intraday_trigger_workflow_is_scoped():
+    t = open(".github/workflows/ai-trigger.yml", encoding="utf-8").read()
+    assert t.count("cron:") == 2 and 'cron: "*/15 0-6 * * 1-5"' in t and 'cron: "*/15 13-21 * * 1-5"' in t
+    assert "python -m moatradar aitrigger" in t and "git add data/ai" in t and "git add ." not in t and "git add -A" not in t
+    assert "moatradar-ai-exec" in t and "cancel-in-progress: false" in t
+    assert "secrets." not in t                                                      # 키가 필요 없다(시세만 읽음)

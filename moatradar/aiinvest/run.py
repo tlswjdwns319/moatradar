@@ -158,6 +158,31 @@ def exec_main():
     return 0
 
 
+def trigger_main(quote=None, daily=None):
+    """aitrigger: 장중 조건 주문 실행기. 정규장이 아니면 바로 끝난다. 하는 일은 셋이다.
+    1) 청산과 익절 규칙을 장중 가격으로 판단해 매도 결정(order_type now)을 만든다(decide_main, 자율 승인된 계좌만 파일을 씀).
+    2) order_type now나 limit인 살아 있는 결정을 정규장 중 신선한 시세로 체결한다(지정가는 조건이 맞을 때만).
+    3) 체결이 있었을 때만 일반 실행을 한 번 더 돌려 요약을 갱신한다. 체결이 없으면 아무 파일도 안 바뀐다.
+    LLM을 부르지 않는다. 판단은 분석 파일에 미리 적혀 있고 이 함수는 가격 조건만 본다."""
+    from datetime import datetime, timezone
+    from . import autonomy, execute, joint
+    now = datetime.now(timezone.utc)
+    if not any(execute.session_open(m, now) for m in ("KR", "US")):
+        print("정규장 시간이 아님, 종료")
+        return 0
+    quote = quote or execute.yahoo_quote
+    daily = daily or execute.yahoo_daily
+    root = os.environ.get("AIROOT", "data/ai")
+    gate = autonomy.make_gate(autonomy.load(os.environ.get("AI_AUTONOMY", "ai/AUTONOMY.json")))
+    accounts = ["gpt", "claude"] + (["joint"] if joint.auth_status("ai")["verified"] else [])
+    decide_main(fetch=execute.live_fetch(daily, quote, now))
+    _, fills = execute.run(root, accounts, now, fetch=daily, gate=gate, quote=quote)
+    print(f"장중 체결 {len(fills)}건")
+    if fills:
+        execute.run(root, accounts, now, fetch=daily, gate=gate)           # 요약과 평가 갱신
+    return 0
+
+
 def demo_main():
     """aidemo: 임시 폴더에 시험 결정(Claude 계좌 VOO 50퍼센트, KODEX200 20퍼센트)을 만들어 끝까지 돌린다. 레포에 쓰지 않는다."""
     import tempfile
