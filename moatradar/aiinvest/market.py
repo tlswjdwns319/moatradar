@@ -20,8 +20,10 @@ def kr_symbol(code, market):
     return f"{str(code).zfill(6)}.{'KQ' if market == 'KOSDAQ' else 'KS'}"
 
 
-def parse_summary(payload):
-    """야후 chart 응답(1년 일봉)을 요약 하나로. 실패하면 ValueError(사유 문자열)."""
+def parse_summary(payload, now=None):
+    """야후 chart 응답(1년 일봉)을 요약 하나로. 실패하면 ValueError(사유 문자열).
+    now(조회 시각, epoch 초)를 주면 정규장이 아직 안 끝난 시각에 받은 값은 마지막 일봉을 버린다(마감 10분 전 장중 값을 종가로 쓰던 오류 수정).
+    now를 안 주면 마지막 체결 시각(regularMarketTime)이 정규장 종료 60초 전보다 이르면 버린다."""
     res = (payload.get("chart") or {}).get("result")
     if not res:
         err = (payload.get("chart") or {}).get("error") or {}
@@ -39,8 +41,11 @@ def parse_summary(payload):
     partial_dropped = False
     reg = ((meta.get("currentTradingPeriod") or {}).get("regular")) or {}
     rmt = meta.get("regularMarketTime")
-    if len(rows) >= 2 and isinstance(rmt, (int, float)) and isinstance(reg.get("start"), (int, float)) and isinstance(reg.get("end"), (int, float)) \
-            and reg["start"] <= rmt < reg["end"] - 600 and rows[-1][0] >= reg["start"] - 86400:
+    in_session = isinstance(now, (int, float)) and isinstance(reg.get("start"), (int, float)) and isinstance(reg.get("end"), (int, float)) \
+        and reg["start"] <= now < reg["end"]                       # 조회한 시각에 정규장이 진행 중이었다
+    stale_trade = now is None and isinstance(rmt, (int, float)) and isinstance(reg.get("start"), (int, float)) and isinstance(reg.get("end"), (int, float)) \
+        and reg["start"] <= rmt < reg["end"] - 60                  # 시각을 모를 때의 보수적 대용(예전엔 600초라 마감 10분 전 값이 통과했다)
+    if len(rows) >= 2 and (in_session or stale_trade) and isinstance(reg.get("start"), (int, float)) and rows[-1][0] >= reg["start"] - 86400:
         rows = rows[:-1]                    # 정규장이 끝나기 전에 받은 값이면 마지막 일봉은 장중 값이라 종가로 쓰지 않는다
         partial_dropped = True
     last = rows[-1]
@@ -58,7 +63,7 @@ def parse_summary(payload):
 def fetch_summary(symbol, opener=urllib.request.urlopen, timeout=25):
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=1y&interval=1d&events=div%7Csplit"
     with opener(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
-        return parse_summary(json.loads(r.read().decode("utf-8")))
+        return parse_summary(json.loads(r.read().decode("utf-8")), now=time.time())
 
 
 def _one(symbol, opener, retries, sleep):

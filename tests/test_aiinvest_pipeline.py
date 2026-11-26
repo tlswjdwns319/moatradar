@@ -505,3 +505,19 @@ def test_parse_summary_drops_partial_session_bar():
     assert done["last_close"] == 5.0 and done["partial_bar_dropped"] is False
     plain = M.parse_summary({"chart": {"result": [{"timestamp": [1, 2], "indicators": {"quote": [{"open": [1, 1], "high": [1, 1], "low": [1, 1], "close": [1.0, 2.0], "volume": [1, 1]}], "adjclose": [{"adjclose": [1.0, 2.0]}]}, "meta": {}}]}})
     assert plain["last_close"] == 2.0 and plain["partial_bar_dropped"] is False       # 메타가 없으면 건드리지 않는다
+
+
+def test_parse_summary_ten_minutes_before_close_is_not_a_confirmed_close():
+    """재현: 한국장 15:20:01에 받은 값이 end-600 허용치 때문에 마감 후 확정 종가로 통과하던 오류. 종료 15:30이면 end=4900일 때 15:20은 4300이다."""
+    from moatradar.aiinvest import market as M
+    def payload(rmt):
+        ts = [1000, 2000, 3000, 4000]
+        return {"chart": {"result": [{"timestamp": ts, "indicators": {"quote": [{"open": [1, 1, 1, 1], "high": [1, 1, 1, 1], "low": [1, 1, 1, 1], "close": [10.0, 11.0, 12.0, 5.0], "volume": [1, 1, 1, 1]}], "adjclose": [{"adjclose": [10.0, 11.0, 12.0, 5.0]}]},
+                                  "meta": {"currency": "KRW", "instrumentType": "EQUITY", "regularMarketTime": rmt, "currentTradingPeriod": {"regular": {"start": 3900, "end": 4900}}}}]}}
+    ten_before = M.parse_summary(payload(4300))                                    # 시각을 몰라도 마지막 체결이 종료 600초 전이면 버린다
+    assert ten_before["last_close"] == 12.0 and ten_before["partial_bar_dropped"] is True
+    assert M.parse_summary(payload(4300), now=4301)["partial_bar_dropped"] is True  # 조회 시각이 장중이면 버린다
+    assert M.parse_summary(payload(4300), now=4300)["last_close"] == 12.0
+    late = M.parse_summary(payload(4300), now=4950)                                # 장이 끝난 뒤 조회: 마지막 체결이 일찍이어도 종가는 확정(거래 드문 종목)
+    assert late["last_close"] == 5.0 and late["partial_bar_dropped"] is False
+    assert M.parse_summary(payload(4890), now=4950)["last_close"] == 5.0           # 마감 직후도 그대로
