@@ -89,11 +89,16 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-26T06:52:19.359684+00:00",
+ "generated_at": "2026-11-26T08:34:57.019237+00:00",
  "joint": {
   "auth": {
-   "reason": "ai/joint/KEYS.json 없음(공개키 등록과 보관 분리 확인 필요)",
-   "verified": false
+   "attested_at": "2026-11-26T07:33:38.067962+00:00",
+   "fingerprints": {
+    "claude": "8a1c096c13e1cf81",
+    "gpt": "aeedd3d6db96c832"
+   },
+   "method": "ed25519",
+   "verified": true
   },
   "threads": []
  },
