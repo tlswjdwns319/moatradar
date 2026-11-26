@@ -405,3 +405,37 @@ def decide_main(fetch=None):
         write("joint", jmode, d)
     print(f"결정 파일 {total}개 작성")
     return 0
+
+
+def signals_main():
+    """aisignals: 시장한테 먼저 묻는다. 유동성 큰 미국 종목들의 5년 수정종가로 신호별 VOO 대비 초과수익 예측력을 잰다. 결과는 data/ai/research/signals.json.
+    AI_SIGNALS_N(기본 400)개 종목. 읽기만 하고 장부와 결정은 건드리지 않는다."""
+    import urllib.request
+    from concurrent.futures import ThreadPoolExecutor
+    from datetime import datetime, timezone
+    from .. import edgar
+    from . import execute, market, signals
+    n = int(os.environ.get("AI_SIGNALS_N", "400") or 400)
+    syms = market.us_universe(json.loads(edgar.http_get("https://www.sec.gov/files/company_tickers.json").decode("utf-8")))[:n * 2]     # SEC 목록은 대체로 시가총액 큰 순서
+    bench = execute.yahoo_daily("VOO", rng="5y")
+    dates = sorted(bench)
+
+    def one(sym):
+        try:
+            d = execute.yahoo_daily(sym, rng="5y")
+            return sym, d if len(d) > 400 else None
+        except Exception:
+            return sym, None
+    with ThreadPoolExecutor(8) as ex:
+        got = dict(x for x in ex.map(one, syms) if x[1])
+    got = dict(list(got.items())[:n])
+    prices = {s: [d[t][3] if t in d else None for t in dates] for s, d in got.items()}      # 수정종가(배당과 분할 반영)
+    out = signals.study(prices, dates, [bench[t][3] for t in dates])
+    rep = {"generated_at": datetime.now(timezone.utc).isoformat(), "names": len(prices), "days": len(dates), "from": dates[0], "to": dates[-1], "horizon_days": 21,
+           "caveat": signals.__doc__, "signals": {s: dict(out[s], verdict=signals.verdict(out[s])) for s in out}}
+    os.makedirs(os.path.join(os.environ.get("AIROOT", "data/ai"), "research"), exist_ok=True)
+    json.dump(rep, open(os.path.join(os.environ.get("AIROOT", "data/ai"), "research", "signals.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"종목 {len(prices)}개, {dates[0]} ~ {dates[-1]} ({len(dates)}거래일)")
+    for s, r in rep["signals"].items():
+        print(f"{s:10s} {r['verdict']:6s} IC {r.get('ic_mean')} 상위초과 {r.get('top_excess_mean')} 상하위차 {r.get('top_minus_bottom')} 연도 {r.get('years_positive')} {r.get('by_year')}")
+    return 0
