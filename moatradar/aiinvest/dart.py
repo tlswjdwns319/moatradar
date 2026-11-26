@@ -33,8 +33,9 @@ def corp_codes():
     return out
 
 
-def financials(corp_code, year, fs_div="CFS"):
-    j = json.loads(_get("fnlttSinglAcntAll.json", {"corp_code": corp_code, "bsns_year": str(year), "reprt_code": "11011", "fs_div": fs_div}).decode("utf-8"))
+def financials(corp_code, year, fs_div="CFS", reprt_code="11011"):
+    """reprt_code: 11011 사업보고서, 11014 3분기, 11012 반기, 11013 1분기."""
+    j = json.loads(_get("fnlttSinglAcntAll.json", {"corp_code": corp_code, "bsns_year": str(year), "reprt_code": reprt_code, "fs_div": fs_div}).decode("utf-8"))
     return j.get("status"), j.get("message"), j.get("list") or []
 
 
@@ -54,3 +55,24 @@ def annual_facts(corp_code, now_year):
                 st, srows = shares(corp_code, yr)
                 return {"year": yr, "fs_div": div, "fin_rows": rows, "shares_rows": srows if st == "000" else []}
     raise RuntimeError("DART 재무 없음")
+
+
+def corp_names():
+    """corpCode.xml -> {종목코드: 회사명} 상장사만."""
+    raw = _get("corpCode.xml", {})
+    if raw[:2] != b"PK":
+        raise RuntimeError("corpCode 응답이 zip이 아님")
+    xml = zipfile.ZipFile(io.BytesIO(raw)).read("CORPCODE.xml").decode("utf-8")
+    out = {}
+    for m in re.finditer(r"<list>(.*?)</list>", xml, re.S):
+        b = m.group(1)
+        sc = re.search(r"<stock_code>\s*(\d{6})\s*</stock_code>", b)
+        nm = re.search(r"<corp_name>(.*?)</corp_name>", b)
+        if sc and nm:
+            out[sc.group(1)] = nm.group(1).strip()
+    return out
+
+
+def filings(corp_code, bgn, end, page_count=100):
+    j = json.loads(_get("list.json", {"corp_code": corp_code, "bgn_de": bgn, "end_de": end, "page_count": page_count}).decode("utf-8"))
+    return j.get("status"), j.get("list") or []
