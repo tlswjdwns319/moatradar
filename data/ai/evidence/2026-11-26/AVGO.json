@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T02:20:12.384233+00:00",
+ "built_at": "2026-11-26T03:44:49.754135+00:00",
  "items": [
   {
    "data": {},
@@ -774,6 +774,17 @@
    "ticker": "AVGO",
    "title": "연간 재무 2025-11-02 (SEC 10-K)",
    "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T02:12:15+00:00",
+   "source_id": "src-203179b504d3ba4c",
+   "ticker": "AVGO",
+   "title": "Why Retail Investors Are Watching AMD and AI Infrastructure Stocks After SpaceX Satellite News",
+   "url": "https://finance.yahoo.com/technology/ai/articles/why-retail-investors-watching-amd-021215050.html?.tsrc=rss",
    "verified": false
   }
  ],

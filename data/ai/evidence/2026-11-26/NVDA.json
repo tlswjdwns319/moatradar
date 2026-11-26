@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T02:20:12.384233+00:00",
+ "built_at": "2026-11-26T03:44:49.754135+00:00",
  "items": [
   {
    "data": {},
@@ -803,6 +803,116 @@
    "ticker": "NVDA",
    "title": "연간 재무 2026-01-25 (SEC 10-K)",
    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T03:44:40+00:00",
+   "source_id": "src-eecafaa0b4817ce3",
+   "ticker": "NVDA",
+   "title": "Michael Burry Says He’s Shorting The Market’s ‘Generals’ As Apple Flashes A Warning Last Seen In 2002",
+   "url": "https://stocktwits.com/news-articles/markets/equity/michael-burry-shorting-market-generals-apple-warning-last-seen-in-2002/cNbx7IxR9Ze?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T03:22:47+00:00",
+   "source_id": "src-d95fa440ee23f935",
+   "ticker": "NVDA",
+   "title": "Trump admin weighed using Cold War law to reinstate Nvidia CEO Huang, WaPo reports",
+   "url": "https://finance.yahoo.com/technology/articles/trump-admin-weighed-using-cold-032247551.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T03:11:46+00:00",
+   "source_id": "src-f18e936592d2d794",
+   "ticker": "NVDA",
+   "title": "Nvidia chips reach Chinese-owned U.S. firms despite export curbs, CBS reports",
+   "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-chips-reach-chinese-owned-031146505.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T03:10:00+00:00",
+   "source_id": "src-f82a379e6e71b844",
+   "ticker": "NVDA",
+   "title": "Kioxia and NVIDIA Collaborate to Expand Effective High-Bandwidth Memory Capacity with SSDs",
+   "url": "https://finance.yahoo.com/technology/ai/articles/kioxia-nvidia-collaborate-expand-effective-031000587.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T03:07:02+00:00",
+   "source_id": "src-a9f1fcea98aa8add",
+   "ticker": "NVDA",
+   "title": "Is Nvidia Stock a Buy After Dell's Record AI Backlog?",
+   "url": "https://www.fool.com/investing/2026/11/25/is-nvidia-stock-a-buy-after-dell-s-record-ai-backlog/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T03:00:07+00:00",
+   "source_id": "src-0019b361a020430a",
+   "ticker": "NVDA",
+   "title": "Where Will the Money From Anthropic’s Record IPO Go Next: AI or Crypto?",
+   "url": "https://unchainedcrypto.com/where-will-the-money-from-anthropics-record-ipo-go-next-ai-or-crypto/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T02:39:42+00:00",
+   "source_id": "src-93a7ba474cc5e47a",
+   "ticker": "NVDA",
+   "title": "Nvidia’s Market Cap Falls Below Microsoft’s: Analyst Flags Five Overhangs For NVDA Stock",
+   "url": "https://stocktwits.com/news-articles/markets/equity/nvidia-s-market-cap-falls-below-microsoft-s-analyst-flags-five-overhangs-for-nvda-stock/cNbx4KZR9Z3?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T02:30:24+00:00",
+   "source_id": "src-2666b4fa6267582b",
+   "ticker": "NVDA",
+   "title": "Asian stocks enjoy another bounce as tech holds court",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-enjoy-another-bounce-023024729.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T01:35:58+00:00",
+   "source_id": "src-8a9d9b5f8d73a0e4",
+   "ticker": "NVDA",
+   "title": "Nvidia Put on Negative Credit Watch by S&P Over ‘Key Man’ Risk: Moody’s Says Jensen Huang’s Return as CEO ‘Reduces Near-Term Uncertainty’",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-put-negative-credit-watch-013558626.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T01:32:24+00:00",
+   "source_id": "src-f3c36374ad8c7f21",
+   "ticker": "NVDA",
+   "title": "Pete Hegseth, Trump Officials Reportedly Floated Wartime Law to Force Jensen Huang’s Return as Nvidia CEO, But Pentagon Says It ‘Never Happened’",
+   "url": "https://finance.yahoo.com/technology/articles/pete-hegseth-trump-officials-reportedly-013224994.html?.tsrc=rss",
    "verified": false
   }
  ],

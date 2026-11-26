@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T02:20:12.384233+00:00",
+ "built_at": "2026-11-26T03:44:49.754135+00:00",
  "items": [
   {
    "data": {
@@ -584,6 +584,52 @@
    "kind": "market",
    "published_at": "2026-11-26",
    "source_id": "src-96044862eb949110",
+   "ticker": "000660.KS",
+   "title": "시세 요약 2026-11-26",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T03:03:16+00:00",
+   "source_id": "src-7f16fbe005cd18ae",
+   "ticker": "000660.KS",
+   "title": "Asian tech stocks jump as bargain buyers boost battered AI trade",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/asian-tech-stocks-jump-bargain-030316035.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T02:30:24+00:00",
+   "source_id": "src-7b0c334bc06cc5af",
+   "ticker": "000660.KS",
+   "title": "Asian stocks enjoy another bounce as tech holds court",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-enjoy-another-bounce-023024729.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 4524722650500.0,
+    "avg_vol20": 3764447.1,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 2919000.0,
+    "last_close": 1065000.0,
+    "last_date": "2026-11-26",
+    "low52": 524000.0,
+    "ret_12m": 1.032442748091603,
+    "ret_1m": -0.28379287155346333,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "market",
+   "published_at": "2026-11-26",
+   "source_id": "src-a75e071733faec1f",
    "ticker": "000660.KS",
    "title": "시세 요약 2026-11-26",
    "url": null,

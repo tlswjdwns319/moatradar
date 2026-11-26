@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T02:20:12.384233+00:00",
+ "built_at": "2026-11-26T03:44:49.754135+00:00",
  "items": [
   {
    "data": {
@@ -587,6 +587,76 @@
    "ticker": "005930.KS",
    "title": "시세 요약 2026-11-26",
    "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T03:04:00+00:00",
+   "source_id": "src-4fc409d09aa27e74",
+   "ticker": "005930.KS",
+   "title": "LayerZero Adds Kakao Pay, Samsung Card and ZAN as Validators for Zero Blockchain",
+   "url": "https://www.cryptoprowl.com/releases/layerzero-adds-kakao-pay-samsung-card-and-zan-as-validators-for-zero-blockchain-8081?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 3581079059165.0,
+    "avg_vol20": 18108109.55,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 362500.0,
+    "last_close": 173400.0,
+    "last_date": "2026-11-26",
+    "low52": 100500.0,
+    "ret_12m": 0.6867704280155642,
+    "ret_1m": -0.2834710743801653,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "market",
+   "published_at": "2026-11-26",
+   "source_id": "src-e017cfa5e7eae435",
+   "ticker": "005930.KS",
+   "title": "시세 요약 2026-11-26",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-26",
+   "source_id": "src-a5b4d74016455d70",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-26",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261126000250",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T18:12:00+00:00",
+   "source_id": "src-1a8ade8327bb9655",
+   "ticker": "005930.KS",
+   "title": "Micron Stock Is Counting on a Buyback Bounce. Why It’s No Slam Dunk.",
+   "url": "https://finance.yahoo.com/m/789905db-8cde-3db6-af4c-d5345b1680cd/micron-stock-is-counting-on-a.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T18:01:37+00:00",
+   "source_id": "src-71d6dfb807d2082c",
+   "ticker": "005930.KS",
+   "title": "Kioxia Stocks Jump 9.95% as Memory Names Rebound After Huang's Return",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/kioxia-stocks-jump-9-95-180137413.html?.tsrc=rss",
    "verified": false
   }
  ],

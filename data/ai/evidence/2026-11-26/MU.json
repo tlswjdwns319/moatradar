@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T02:20:12.384233+00:00",
+ "built_at": "2026-11-26T03:44:49.754135+00:00",
  "items": [
   {
    "data": {},
@@ -623,6 +623,17 @@
    "ticker": "MU",
    "title": "시세 요약 2026-11-25",
    "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T03:44:49.754135+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T21:36:00+00:00",
+   "source_id": "src-28ecf3e5cc9c9add",
+   "ticker": "MU",
+   "title": "MU Stock Alert: What to Know as Micron Reveals Surprising Spending Increase",
+   "url": "https://www.barchart.com/story/news/9010416/mu-stock-alert-what-to-know-as-micron-reveals-surprising-spending-increase?.tsrc=rss",
    "verified": false
   }
  ],
