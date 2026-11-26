@@ -97,3 +97,102 @@ def test_quote_failure_makes_no_exit_decision(tmp_path, monkeypatch, capsys):
         raise OSError("down")
     RUN.decide_main(fetch=boom)
     assert not [f for f in os.listdir(data / "decisions" / "claude") if "exit" in f] and "판단 불가" in capsys.readouterr().out
+
+
+def hold_adbe(tmp_path, monkeypatch):
+    data, ai = setup(tmp_path, monkeypatch, autonomous=True)
+    RUN.decide_main()
+    gate = AU.make_gate(AU.load(str(ai / "AUTONOMY.json")), str(ai))
+    E.run(str(data), ["claude"], datetime.now(timezone.utc) + timedelta(days=2), fetch=bars, fetch_events=lambda s: ({}, {}), received_at=lambda d: d["observed_at"], gate=gate)
+    return data, ai
+
+
+crash = lambda sym: {"2026-11-26": (1380.0, 1385.0)} if sym == "KRW=X" else {"2026-11-26": (250.0, 250.0)}
+
+
+def exits(data):
+    d = data / "decisions" / "claude"
+    return [f for f in os.listdir(d) if "exit" in f]
+
+
+def test_tampered_or_uncrosschecked_analysis_cannot_generate_exits_either(tmp_path, monkeypatch):
+    data, ai = hold_adbe(tmp_path, monkeypatch)
+    p = ai / "analysis" / "claude" / "a.json"
+    good = json.load(open(p))
+    bad = json.loads(json.dumps(good))
+    bad["satellite"][0]["kill_rules"][0]["value"] = 9999                                # 청산선을 몰래 올려 매도를 유발하려는 변조
+    json.dump(bad, open(p, "w"))
+    RUN.decide_main(fetch=crash)
+    assert exits(data) == []
+    nocheck = json.loads(json.dumps(good))
+    nocheck["cross_checks"] = []
+    json.dump(nocheck, open(p, "w"))
+    RUN.decide_main(fetch=crash)
+    assert exits(data) == []
+    json.dump(good, open(p, "w"))
+    RUN.decide_main(fetch=crash)
+    assert len(exits(data)) == 1                                                        # 정상 분석이면 같은 입력에서 청산이 나간다(위 두 경우가 우연히 비어 있던 게 아님)
+
+
+def test_expired_unreceived_exit_is_reissued_but_received_one_is_not(tmp_path, monkeypatch):
+    data, ai = hold_adbe(tmp_path, monkeypatch)
+    RUN.decide_main(fetch=crash)
+    f = data / "decisions" / "claude" / exits(data)[0]
+    d = json.load(open(f))
+    d["expires_at"] = "2026-01-01T00:00:00+00:00"                                       # 시장이 닫혀 있어 못 체결되고 만료
+    json.dump(d, open(f, "w"))
+    RUN.decide_main(fetch=crash)
+    assert json.load(open(f))["expires_at"] > datetime.now(timezone.utc).isoformat()    # 같은 id로 새 만료 시각
+    led = S.load_ledger(str(data), "claude")
+    led["received"][d["decision_id"]] = {"at": "2026-11-26T00:00:00+00:00", "hash": "h"}
+    S.save_ledger(str(data), led)
+    old = json.load(open(f))
+    old["expires_at"] = "2026-01-01T00:00:00+00:00"
+    json.dump(old, open(f, "w"))
+    RUN.decide_main(fetch=crash)
+    assert json.load(open(f))["expires_at"] == "2026-01-01T00:00:00+00:00"            # 이미 접수된 결정은 다시 쓰지 않는다(해시 변조 방지)
+
+
+def test_joint_decision_is_written_only_with_consensus_signatures_and_autonomy(tmp_path, monkeypatch):
+    from test_aiinvest_pipeline import write_joint_analyses, msg, thread
+    from moatradar.aiinvest import joint as J, sign as SG
+    data, ai = setup(tmp_path, monkeypatch, autonomous=True)
+    cfg = json.load(open(ai / "AUTONOMY.json"))
+    cfg["accounts"]["joint"] = {"autonomous": True, "limits": {"max_order_weight": 0.1, "max_orders_per_day": 2, "markets": ["US"]}}
+    json.dump(cfg, open(ai / "AUTONOMY.json", "w"))
+    refs = write_joint_analyses(ai)
+    (ai / "joint").mkdir(exist_ok=True)
+    (gp, gpub), (cp, cpub) = SG.generate(), SG.generate()
+    json.dump({"keys": {"gpt": {"public": gpub, "fingerprint": SG.fingerprint(gpub)}, "claude": {"public": cpub, "fingerprint": SG.fingerprint(cpub)}},
+               "custody_attested_by": "user", "custody_attested_at": "2026-11-26T00:00:00+00:00", "custody_note": "GPT 비밀키는 GPT 환경에만, Claude 비밀키는 Claude 환경에만 있다고 사용자가 확인함"}, open(ai / "joint" / "KEYS.json", "w"))
+    refs = {w: dict(r, locked_at="2026-11-25T01:00:00+00:00") for w, r in refs.items()}
+    t = thread(analyses=refs, messages=[msg(1, "gpt", at="2026-11-25T02:10:00+00:00"), msg(2, "claude", at="2026-11-25T02:11:00+00:00")], status="consensus")
+    t["order"]["expires_at"] = (datetime.now(timezone.utc) + timedelta(days=2)).isoformat()
+    t["created_at"] = "2026-11-25T02:00:00+00:00"
+    t["votes"] = [J.sign_vote(t, "gpt", "support", "gpt 지지", "2026-11-25T02:30:00+00:00", gp), J.sign_vote(t, "claude", "support", "claude 지지", "2026-11-25T02:31:00+00:00", cp)]
+    json.dump(t, open(ai / "joint" / "p-nvda-01.json", "w"))
+    RUN.decide_main()
+    fs = os.listdir(data / "decisions" / "joint")
+    assert len(fs) == 1 and json.load(open(data / "decisions" / "joint" / fs[0]))["state"] == "approved"
+    RUN.decide_main()
+    assert os.listdir(data / "decisions" / "joint") == fs                               # 다시 돌려도 그대로
+    t["status"] = "withdrawn"
+    json.dump(t, open(ai / "joint" / "p-nvda-01.json", "w"))
+    os.remove(data / "decisions" / "joint" / fs[0])
+    RUN.decide_main()
+    assert os.listdir(data / "decisions" / "joint") == []                               # 철회된 제안은 결정이 안 된다
+
+
+def test_export_does_not_show_joint_thread_pointing_at_missing_or_altered_analysis(tmp_path):
+    from test_aiinvest_pipeline import write_joint_analyses, msg, thread
+    ai, data = tmp_path / "ai", tmp_path / "data"
+    (ai / "joint").mkdir(parents=True)
+    data.mkdir()
+    refs = {w: dict(r, locked_at="2026-11-25T01:00:00+00:00") for w, r in write_joint_analyses(ai).items()}
+    now = datetime.now(timezone.utc)
+    mk = lambda **kw: dict(thread(**dict({"analyses": refs}, **kw)), created_at="2026-11-25T02:00:00+00:00")
+    json.dump(mk(), open(ai / "joint" / "ok.json", "w"))
+    json.dump(mk(analyses=dict(refs, gpt=dict(refs["gpt"], hash="0" * 64)), proposal_id="p-fake"), open(ai / "joint" / "fake.json", "w"))
+    out = C.build_community(str(data), now, {}, {}, authored=str(ai))
+    assert [t["proposal_id"] for t in out["joint"]["threads"]] == ["p-nvda-01"]
+    assert out["rejected_files"][0]["file"] == "joint/fake.json" and "해시" in out["rejected_files"][0]["errors"][0]

@@ -85,6 +85,10 @@ def make_gate(cfg, ai_dir="ai"):
         today = now.strftime("%Y-%m-%d")
         used = sum(1 for f in ledger["fills"] if str(f.get("recorded_at", ""))[:10] == today)
         ok, skipped = [], []
+        day_w = {}                                                          # 종목별 하루 누적 매수 비중(같은 종목을 결정 id만 바꿔 쪼개는 우회 방지)
+        for f in ledger["fills"]:
+            if f.get("side") == "buy" and str(f.get("recorded_at", ""))[:10] == today:
+                day_w[f["ticker"]] = day_w.get(f["ticker"], 0) + f["amount_krw"] / ledger["seed_krw"]
         for d in sorted(decisions, key=lambda x: (x.get("observed_at", ""), x.get("decision_id", ""))):
             did = d.get("decision_id")
             already = did in ledger.get("received", {})                    # 이미 접수된 결정은 한도 재심사 없이 계속 진행
@@ -96,10 +100,18 @@ def make_gate(cfg, ai_dir="ai"):
             elif d.get("action") == "buy":
                 w = d.get("target_weight")
                 amt = d.get("target_amount")
-                if w is not None and w > lim["max_order_weight"]:
+                if w is None and amt is None:
+                    why = "매수 크기(target_weight나 target_amount) 없음"
+                elif w is not None and w > lim["max_order_weight"]:
                     why = f"주문 비중 한도 초과({w} > {lim['max_order_weight']})"
                 elif amt is not None and amt > lim["max_order_weight"] * ledger["seed_krw"]:
                     why = "주문 금액 한도 초과"
+                else:
+                    size = w if w is not None else amt / ledger["seed_krw"]
+                    if not already and day_w.get(d.get("ticker"), 0) + size > lim["max_order_weight"] + 1e-9:
+                        why = "같은 종목 하루 누적 매수 한도 초과(결정을 쪼개도 한도는 같다)"
+                    elif not already:
+                        day_w[d.get("ticker")] = day_w.get(d.get("ticker"), 0) + size
             if why is None and not already:
                 if used >= lim["max_orders_per_day"]:
                     why = f"하루 주문 한도 초과({lim['max_orders_per_day']})"

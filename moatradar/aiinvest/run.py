@@ -279,9 +279,11 @@ def latest_marks(ledger, fetch):
 
 def decide_main(fetch=None):
     """aidecide: 승인된(approved_for_decision + 상대 AI 교차검증 + 해시 잠금) 분석만 결정 파일로 바꾼다. LLM 호출 없음, 비용 없음.
-    자율 모드가 아닌 계좌는 파일을 쓰지 않고 만들어질 결정만 출력한다(초안 전용). 보유 종목의 가격과 손실 청산 규칙은 최신 종가로 판단하고, 시세를 못 받으면 보류로 보고한다."""
+    분석 검증이 하나라도 실패하면 매수뿐 아니라 청산도 만들지 않는다(변조된 분석의 규칙으로 매도가 나가면 안 된다).
+    자율 모드가 아닌 계좌는 파일을 쓰지 않고 만들어질 결정만 출력한다(초안 전용). 보유 종목의 가격과 손실 청산 규칙은 최신 종가로 판단하고, 시세를 못 받으면 보류로 보고한다.
+    접수되지 않은 채 만료된 청산 결정은 새 만료 시각으로 다시 만든다(접수된 결정은 그대로 둔다). 공동 계좌는 합의와 서명이 검증된 제안만 결정이 된다."""
     from datetime import datetime, timezone
-    from . import autonomy, evidence as E, learning, rules, store
+    from . import autonomy, evidence as E, joint, learning, rules, store, decision as D
     from . import execute
     fetch = fetch or execute.yahoo_daily
     now = datetime.now(timezone.utc)
@@ -290,12 +292,34 @@ def decide_main(fetch=None):
     cfg = autonomy.load(os.environ.get("AI_AUTONOMY", os.path.join(authored, "AUTONOMY.json")))
     known = E.known_ids(root)
     total = 0
+
+    def write(acct, mode, d):
+        nonlocal total
+        ddir = os.path.join(root, "decisions", acct)
+        if mode == "autonomous":
+            os.makedirs(ddir, exist_ok=True)
+            json.dump(d, open(os.path.join(ddir, d["decision_id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            total += 1
+        print(acct, "[쓰기]" if mode == "autonomous" else "[초안 전용, 쓰지 않음]", d["action"], d["ticker"], d.get("target_weight", "전량"))
+
     for acct in ("gpt", "claude"):
         mode = autonomy.mode(cfg, acct, authored)
         ddir = os.path.join(root, "decisions", acct)
-        existing = set(n[:-5] for n in os.listdir(ddir)) if os.path.isdir(ddir) else set()
-        lessons = learning.load_lessons(authored, acct)
         led = store.load_ledger(root, acct)
+        existing = set()
+        for n in sorted(os.listdir(ddir)) if os.path.isdir(ddir) else []:
+            if not n.endswith(".json"):
+                continue
+            did = n[:-5]
+            try:
+                old = json.load(open(os.path.join(ddir, n), encoding="utf-8"))
+                expired_unreceived = did not in led.get("received", {}) and D.parse_time(old["expires_at"]) <= now
+            except (ValueError, KeyError, TypeError):
+                expired_unreceived = False
+            if "-exit-" in did and expired_unreceived:
+                continue                                    # 시장이 닫혀 있다가 만료된 청산은 같은 id로 새 만료 시각을 달아 다시 낸다
+            existing.add(did)
+        lessons = learning.load_lessons(authored, acct)
         adir = os.path.join(authored, "analysis", acct)
         for fn in sorted(os.listdir(adir)) if os.path.isdir(adir) else []:
             if not fn.endswith(".json"):
@@ -308,20 +332,34 @@ def decide_main(fetch=None):
             if a.get("status") != "approved_for_decision":
                 continue
             ds, errs = rules.entry_decisions(a, now, known, lessons, existing)
+            if errs:
+                print(acct, fn, "거부(청산도 만들지 않음):", errs[:3])
+                continue
             last, val = latest_marks(led, fetch) if led["positions"] else ({}, {})
             hits = rules.triggered_exits(a, led, last, val, now.date().isoformat())
             ds += rules.exit_decisions(a, hits, now, existing)
             for h in hits:
                 if "판단 불가" in h[2]:
                     print(acct, fn, "보류:", h[0], h[2])
-            if errs:
-                print(acct, fn, "거부:", errs[:3])
             for d in ds:
-                if mode == "autonomous":
-                    os.makedirs(ddir, exist_ok=True)
-                    json.dump(d, open(os.path.join(ddir, d["decision_id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-                    existing.add(d["decision_id"])
-                    total += 1
-                print(acct, "[쓰기]" if mode == "autonomous" else "[초안 전용, 쓰지 않음]", d["action"], d["ticker"], d.get("target_weight", "전량"))
+                write(acct, mode, d)
+                existing.add(d["decision_id"])
+    jdir = os.path.join(authored, "joint")
+    jmode = autonomy.mode(cfg, "joint", authored)
+    for fn in sorted(os.listdir(jdir)) if os.path.isdir(jdir) else []:
+        if not fn.endswith(".json") or fn in ("KEYS.json", "AUTH.json"):
+            continue
+        try:
+            t = json.load(open(os.path.join(jdir, fn), encoding="utf-8"))
+        except ValueError:
+            continue
+        d, errs = joint.make_joint_decision(t, now, authored)
+        if d is None:
+            if t.get("status") == "consensus":
+                print("joint", fn, "결정 안 만듦:", errs[:2])
+            continue
+        if os.path.exists(os.path.join(root, "decisions", "joint", d["decision_id"] + ".json")):
+            continue
+        write("joint", jmode, d)
     print(f"결정 파일 {total}개 작성")
     return 0

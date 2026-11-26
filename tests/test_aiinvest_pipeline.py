@@ -1,3 +1,4 @@
+import os
 import copy
 import json
 from datetime import datetime, timedelta, timezone
@@ -197,6 +198,19 @@ def keyfile(tmp_path, gpt_pub, claude_pub, **kw):
     return k
 
 
+def write_joint_analyses(ai_dir):
+    """공동 제안이 가리킬 두 AI의 승인된 분석 파일을 ai/analysis 아래에 실제로 만든다. 스레드용 참조 {gpt:, claude:}를 돌려준다."""
+    refs = {}
+    for who, other in (("gpt", "claude"), ("claude", "gpt")):
+        a, _ = approved(analysis_id=f"{who}-a", author=who, account_id=who)
+        a["cross_checks"] = [{"author": other, "verdict": "approve", "analyzed_hash": a["hash"], "at": ISO}]
+        d = os.path.join(str(ai_dir), "analysis", who)
+        os.makedirs(d, exist_ok=True)
+        json.dump(a, open(os.path.join(d, "a.json"), "w"))
+        refs[who] = {"analysis_id": a["analysis_id"], "hash": a["hash"], "locked_at": "2026-11-26T01:00:00+00:00"}
+    return refs
+
+
 def signed_thread(gpt_priv, claude_priv, **kw):
     t = thread(messages=[msg(1, "gpt"), msg(2, "claude")], status="consensus", **kw)
     t["votes"] = [J.sign_vote(t, "gpt", "support", "gpt 지지 이유", "2026-11-26T02:30:00+00:00", gpt_priv),
@@ -236,7 +250,8 @@ def test_key_registry_needs_two_distinct_keys_and_user_custody_attestation(tmp_p
 def test_joint_decision_needs_registered_attested_keys_and_valid_signatures(tmp_path):
     root = str(tmp_path)
     (gpriv, gpub), (cpriv, cpub) = S.generate(), S.generate()
-    t = signed_thread(gpriv, cpriv)
+    refs = write_joint_analyses(tmp_path)
+    t = signed_thread(gpriv, cpriv, analyses=refs)
     d, err = J.make_joint_decision(t, NOW, root)
     assert d is None and "KEYS.json 없음" in err[0]                                    # 키 등록 전에는 합의가 나도 결정 없음
     keyfile(tmp_path, gpub, cpub, custody_attested_by="gpt")
@@ -246,14 +261,26 @@ def test_joint_decision_needs_registered_attested_keys_and_valid_signatures(tmp_
     assert err == [] and d["state"] == "approved" and D.validate_decision(d, NOW) == [] and J.auth_status(root)["method"] == "ed25519"
     unsigned = dict(t, votes=[{k: v for k, v in x.items() if k != "signature"} for x in t["votes"]])
     assert any("서명 없음" in e for e in J.make_joint_decision(unsigned, NOW, root)[1])
-    forged = signed_thread(gpriv, S.generate()[0])                                     # Claude 표를 다른 키로 서명(예: GPT가 대신 서명)
+    forged = signed_thread(gpriv, S.generate()[0], analyses=refs)                                     # Claude 표를 다른 키로 서명(예: GPT가 대신 서명)
     assert any("서명 검증 실패" in e for e in J.make_joint_decision(forged, NOW, root)[1])
-    swapped = signed_thread(cpriv, gpriv)                                              # 서로 키를 바꿔 서명해도 불가
+    swapped = signed_thread(cpriv, gpriv, analyses=refs)                                              # 서로 키를 바꿔 서명해도 불가
     assert J.make_joint_decision(swapped, NOW, root)[0] is None
     changed = json.loads(json.dumps(t))
     changed["order"]["target_weight"] = 0.5                                            # 서명 뒤에 주문을 바꾸면 해시가 달라져 서명이 무효
     assert J.make_joint_decision(changed, NOW, root)[0] is None
-    assert J.make_joint_decision(thread(), NOW, root)[0] is None
+    assert J.make_joint_decision(thread(analyses=refs), NOW, root)[0] is None
+    for st in ("withdrawn", "rejected"):                                                 # 철회나 기각된 제안은 표와 서명이 유효해도 결정이 안 된다
+        assert "상태" in J.make_joint_decision(dict(t, status=st), NOW, root)[1][0]
+    assert J.make_joint_decision(signed_thread(gpriv, cpriv), NOW, root)[0] is None       # 파일에 없는 분석을 가리키는 제안은 무효(lock() 가짜 참조)
+    fake_hash = dict(refs, gpt=dict(refs["gpt"], hash="0" * 64))
+    assert any("해시" in e for e in J.make_joint_decision(signed_thread(gpriv, cpriv, analyses=fake_hash), NOW, root)[1])
+    p = tmp_path / "analysis" / "gpt" / "a.json"
+    a = json.load(open(p))
+    a["status"] = "cross_checked"
+    json.dump(a, open(p, "w"))
+    assert any("approved_for_decision" in e or "해시" in e for e in J.make_joint_decision(t, NOW, root)[1])     # 승인 상태가 아닌 분석으로는 공동 결정 불가
+    a["status"] = "approved_for_decision"
+    json.dump(a, open(p, "w"))
     old = thread(messages=[msg(1, "gpt")])
     assert J.append_only_errors(old, dict(old, messages=[dict(msg(1, "gpt"), text="바꿈")]))
     assert J.append_only_errors(old, dict(old, messages=old["messages"] + [msg(2, "claude")])) == []
