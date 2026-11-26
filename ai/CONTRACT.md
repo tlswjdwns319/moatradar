@@ -145,3 +145,4 @@ analyses[{analysis_id, author, status, hash, core, satellite[{ticker, weight, th
 - 실행: ai-exec 워크플로가 AI decide 앞에서 `python -m moatradar strategy-learn`을 돌린다(비용 없음, 실패해도 결정은 계속). 확인은 `python -m moatradar strategy-rank --account A 티커...`.
 - summary.json accounts[계좌].strategy_learning: status(collecting, shadow, active, rollback), active_version, shadow_version, samples, weights, updates, last_applied, reason.
 - 한계: 실제 만기 관측이 쌓이기 전에는 학습 성과를 주장할 수 없다. 지금은 collecting이 정상이다.
+- 자가학습 보강: 버전 해시는 가중치, 정규화, 부모, 학습 통계로만 계산하고 status, activated_at 같은 수명주기 필드는 뺀다(상태가 바뀌어도 해시 유지). 같은 종목을 같은 날 판단한 기록은 한 관측만 센다(가설 우선). 종목과 기준의 통화가 다르면(원화 종목 대 달러 기준) 환율 효과가 섞이므로 학습에서 제외한다. 겹치는 보유 기간의 상관은 아직 처리하지 않았다(한계).

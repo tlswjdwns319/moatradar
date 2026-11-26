@@ -55,7 +55,7 @@ def observations(ai_root, data_root, account, today, known=None):
         if e.get("account_id") != account or e.get("author") != account or e.get("entry_id") in seen:
             continue
         seen.add(e.get("entry_id"))
-        if J.validate_entry(e, known):
+        if J.validate_entry(e, known) or _ccy(e["ticker"]) != _ccy(e["benchmark"]["ticker"]):     # 통화가 다른 기준과의 비교는 환율 효과가 섞이므로 학습에 쓰지 않는다
             skipped += 1
             continue
         probe = dict(e, kind="hypothesis", horizon_days=PASSED_HORIZON_DAYS, expects="outperform") if e["kind"] == "passed" else e
@@ -65,12 +65,26 @@ def observations(ai_root, data_root, account, today, known=None):
             skipped += 1
             continue
         obs.append({"id": e["entry_id"], "ticker": e["ticker"], "kind": e["kind"], "made_at": e["made_at"], "matured_at": r["as_of"], "features": feats, "excess_pp": r["excess_pp"], "net_pp": round(r["excess_pp"] - COST_PP, 4)})
-    obs.sort(key=lambda o: (o["matured_at"], o["id"]))
+    # 같은 종목을 같은 날 판단한 기록(가설과 제외 등)은 사실상 한 관측이라 하나만 센다(가설 우선). 상관된 중복이 표본 수를 부풀리지 않게 한다.
+    best = {}
+    for o in obs:
+        k = (o["ticker"], o["made_at"])
+        if k not in best or (o["kind"] == "hypothesis" and best[k]["kind"] != "hypothesis"):
+            best[k] = o
+    skipped += len(obs) - len(best)
+    obs = sorted(best.values(), key=lambda o: (o["matured_at"], o["id"]))
     return obs, skipped
 
 
+_MUTABLE = ("hash", "status", "activated_at", "retired_at")        # 수명주기 필드: 상태가 바뀌어도 버전 신원(가중치, 정규화, 부모, 학습 통계)의 해시는 그대로여야 한다
+
+
+def _ccy(ticker):
+    return "KRW" if str(ticker).upper().endswith((".KS", ".KQ")) else "USD"
+
+
 def _version_hash(v):
-    body = {k: x for k, x in v.items() if k != "hash"}
+    body = {k: x for k, x in v.items() if k not in _MUTABLE}
     return hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
