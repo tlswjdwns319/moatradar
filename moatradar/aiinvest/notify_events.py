@@ -49,9 +49,12 @@ def grade_lines(f, ratings):
         def grade(field):
             value = r.get(field)
             return value if isinstance(value, str) and value in GRADES else "미평가"
-        prefix = LABEL.get(author, str(author)) + " " if account == "joint" else ""
-        result.extend([f"⭐ {prefix}매수 등급: {grade('buy_grade')}",
-                       f"🛡️ {prefix}보유 등급: {grade('hold_grade')}"])
+        if account == "joint":
+            if result:
+                result.append("")
+            result.append("🤖 GPT 평가" if author == "gpt" else "✳️ Claude 평가")
+        result.extend([f"⭐ 매수 등급: {grade('buy_grade')}",
+                       f"🛡️ 보유 등급: {grade('hold_grade')}"])
     return result
 
 
@@ -65,19 +68,25 @@ def fmt(f, ratings=None):
     when = t.astimezone(KST).strftime("%Y-%m-%d %H:%M:%S KST") if t else str(f.get("date") or "미기록") + " (시각 미기록)"
     shares = f.get("shares")
     qty = f"{shares:.10f}".rstrip("0").rstrip(".") + "주" if number(shares) else "미기록"
+    if account == "joint":
+        title = {"buy": "🟢 SONAR | 공동투자 매수 체결",
+                 "sell": "🔴 SONAR | 공동투자 매도 체결"}.get(side, "⚪ SONAR | 공동투자 체결")
+        label += " (모의투자)"
     lines = [title, "━━━━━━━━━━━━━━", f"{'🤝' if account == 'joint' else '🤖'} 계좌: {label}",
-             f"{flag} 종목: {f.get('ticker') or '미기록'}", "", *grade_lines(f, ratings), "",
+             f"{flag} 종목: {f.get('ticker') or '미기록'}", "",
+             "📋 체결 시점 투자 평가", *grade_lines(f, ratings), "",
+             "━━━━━━━━━━━━━━", "💳 체결 내역",
              "💵 체결 단가(원화): " + money(f.get("price_krw")),
              "📦 수량: " + qty, "💰 체결 금액: " + money(f.get("amount_krw")),
              "🧾 수수료: " + money(f.get("fee_krw"))]
     if side == "sell":
         realized, gross, fee = (f.get(k) for k in ("realized_krw", "amount_krw", "fee_krw"))
-        lines.append("📈 실현 손익: " + money(realized, signed=True))
+        lines.extend(["", "📊 매도 성과", "📈 실현 손익: " + money(realized, signed=True)])
         if all(number(v) for v in (realized, gross, fee)):
             cost = gross - fee - realized
             if cost > 0:
                 lines.append(f"📊 실현 수익률: {realized / cost * 100:+.2f}%")
-    lines.extend(["🕒 " + when, "━━━━━━━━━━━━━━", "📱 " + SITE])
+    lines.extend(["", "🕒 " + when, "━━━━━━━━━━━━━━", "📱 " + SITE])
     return "\n".join(lines)
 
 
