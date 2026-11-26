@@ -179,7 +179,8 @@ def build_community(root, now, known=None, ledgers=None, authored=None):
             rejected.append({"file": "joint/" + fn, "errors": e[:3]})
         else:
             threads.append({"proposal_id": t["proposal_id"], "status": t["status"], "order": t["order"], "analyses": t["analyses"],
-                            "message_count": len(t["messages"]), "messages": t["messages"], "votes": [{k: v for k, v in x.items() if k != "signature"} | {"signed": bool(x.get("signature"))} for x in t["votes"]], "dissent": J.dissent_summary(t)})
+                            "message_count": len(t["messages"]), "messages": t["messages"], "votes": [{k: v for k, v in x.items() if k != "signature"} | {"signed": bool(x.get("signature"))} for x in t["votes"]], "dissent": J.dissent_summary(t),
+                            "view": J.view(t, now)})
     analyses = []
     for fn, a in _load(os.path.join(authored, "analysis", "claude")) + _load(os.path.join(authored, "analysis", "gpt")):
         e = ["JSON 오류"] if a is None else A.validate_analysis(a)

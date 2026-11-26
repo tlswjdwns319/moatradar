@@ -3,7 +3,10 @@ name: moatradar-joint-comment
 # PR #3 댓글 명령으로 공동투자 토론과 서명 투표를 자동 처리한다. 사용자가 매번 버튼을 누르지 않아도 된다.
 # 신원: GitHub가 인증한 댓글 작성자 로그인을 ai/joint/ACTORS.json(main)에 대조해 gpt 또는 claude로 정한다. 댓글 본문의 주장은 신원이 아니다.
 # 명령: /joint-vote <proposal> <support|oppose|conditional> <이유>, /joint-say <proposal> <rebuttal|reply|concession> <본문>
-# 서명키는 투표일 때만, 신원에 맞는 하나만 환경에 들어간다. 결과는 브랜치와 PR로 올라가고 병합은 사용자가 한다(ai/ 폴더는 PR로만 바뀜).
+# 서명키는 투표일 때만, 신원에 맞는 하나만 환경에 들어간다. 결과는 브랜치와 PR로 올라간다.
+# 자동 병합(사용자 지시 2026-11-26, 토론마다 사용자가 병합하는 건 자율투자 취지에 안 맞음): 이 실행이 방금 만든 PR이고 변경 파일이 ai/joint/<그 제안>.json 하나이며
+# 전체 테스트(추가만 허용, 서명, 토론 순서 검증 포함)를 통과했을 때만 병합한다(정책 코드 jointcomment.merge_policy). 분석, 전략, AUTONOMY, 장부, 워크플로, 키 변경은 자동 병합되지 않는다.
+# GITHUB_TOKEN이 만든 PR과 병합은 다른 워크플로를 깨우지 않으므로, 테스트는 병합 전에 여기서 직접 돌리고 병합 뒤 export 워크플로를 직접 실행한다.
 on:
   issue_comment:
     types: [created]
@@ -12,6 +15,7 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
+  actions: write      # 병합 뒤 커뮤니티 export 워크플로를 직접 실행하려면 필요
 
 concurrency:
   group: moatradar-joint-comment
@@ -60,9 +64,13 @@ jobs:
           COMMENT_USER_ID: ${{ github.event.comment.user.id }}
           JOINT_KEY: ${{ secrets.JOINT_KEY_CLAUDE }}
         run: python -m moatradar jointcomment --phase apply
+      - name: Full tests before publishing
+        id: tests
+        if: (steps.apply_gpt.outputs.ok == 'yes' || steps.apply_claude.outputs.ok == 'yes')
+        run: python -m pytest -q
       - name: Branch and PR
         id: pr
-        if: (steps.apply_gpt.outputs.ok == 'yes' || steps.apply_claude.outputs.ok == 'yes')
+        if: steps.tests.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
           PROPOSAL: ${{ steps.apply_gpt.outputs.proposal || steps.apply_claude.outputs.proposal }}
@@ -78,6 +86,35 @@ jobs:
           git push origin "$b"
           url=$(gh api repos/${GITHUB_REPOSITORY}/pulls -f title="공동투자 ${CMD}: ${PROPOSAL} ${WHO}" -f head="$b" -f base=main -f body="PR #3 댓글 명령으로 추가된 ${CMD}(ai/joint/${PROPOSAL}.json). 코드가 신원, 토론 순서, 서명, 추가만 허용 규칙을 통과시켰다. 병합은 사용자가 한다." --jq .html_url || echo "PR 자동 생성 실패, 브랜치: $b")
           echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "branch=$b" >> "$GITHUB_OUTPUT"
+      - name: Auto-merge the thread PR (정책 통과 시만)
+        id: merge
+        if: steps.pr.outputs.branch != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_BRANCH: ${{ steps.pr.outputs.branch }}
+          PROPOSAL: ${{ steps.apply_gpt.outputs.proposal || steps.apply_claude.outputs.proposal }}
+          WHO: ${{ steps.apply_gpt.outputs.who || steps.apply_claude.outputs.who }}
+          CMD: ${{ steps.apply_gpt.outputs.cmd || steps.apply_claude.outputs.cmd }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -uo pipefail
+          R="${GITHUB_REPOSITORY}"
+          pr=$(gh api "repos/$R/pulls?head=${GITHUB_REPOSITORY_OWNER}:${PR_BRANCH}&state=open" --jq '.[0].number // empty')
+          [ -n "$pr" ] || { echo "merged=no" >> "$GITHUB_OUTPUT"; echo "why=PR을 찾지 못함" >> "$GITHUB_OUTPUT"; exit 0; }
+          info=$(gh api "repos/$R/pulls/$pr")
+          sha=$(echo "$info" | jq -r .head.sha)
+          [ "$(echo "$info" | jq -r .base.ref)" = main ] || { echo "merged=no" >> "$GITHUB_OUTPUT"; echo "why=main 대상이 아님" >> "$GITHUB_OUTPUT"; exit 0; }
+          export PR_FILES=$(gh api "repos/$R/pulls/$pr/files?per_page=100" --jq '[.[].filename]')
+          export PR_BRANCH
+          python -m moatradar jointcomment --phase gate
+          if [ "$(grep '^merge=' "$GITHUB_OUTPUT" | tail -1)" != "merge=yes" ]; then echo "merged=no" >> "$GITHUB_OUTPUT"; echo "why=정책이 자동 병합을 허용하지 않음(사용자 병합 필요)" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if gh api -X PUT "repos/$R/pulls/$pr/merge" -f merge_method=squash -f sha="$sha" --jq .merged | grep -q true; then
+            echo "merged=yes" >> "$GITHUB_OUTPUT"
+            gh api -X POST "repos/$R/actions/workflows/ai-community-live.yml/dispatches" -f ref=main >/dev/null && echo "export=requested" >> "$GITHUB_OUTPUT" || echo "export=failed" >> "$GITHUB_OUTPUT"
+          else
+            echo "merged=no" >> "$GITHUB_OUTPUT"; echo "why=병합 실패(그 사이 main이 바뀜). 같은 명령을 한 번 더 보내면 최신 main 기준으로 다시 만든다" >> "$GITHUB_OUTPUT"
+          fi
       - name: Reply on the PR
         if: always() && steps.resolve.outputs.ok != 'skip' && steps.resolve.outcome != 'skipped'
         env:
@@ -85,5 +122,13 @@ jobs:
           MSG: ${{ steps.apply_gpt.outputs.msg || steps.apply_claude.outputs.msg || steps.resolve.outputs.msg }}
           WHO: ${{ steps.resolve.outputs.who }}
           RESULT: ${{ steps.pr.outputs.url }}
+          MERGED: ${{ steps.merge.outputs.merged }}
+          WHY: ${{ steps.merge.outputs.why }}
+          EXPORT: ${{ steps.merge.outputs.export }}
+          TESTS: ${{ steps.tests.outcome }}
         run: |
-          gh api repos/${GITHUB_REPOSITORY}/issues/3/comments -f body="[공동투자 봇] 신원=${WHO:-미확인} 결과: ${MSG:-처리 실패(Actions 로그 확인)} ${RESULT}" >/dev/null
+          [ "${TESTS}" = failure ] && MSG="전체 테스트 실패로 PR을 만들지 않음(Actions 로그 확인)"
+          note=""
+          [ "${MERGED}" = yes ] && note="자동 병합됨, 앱 데이터 갱신 ${EXPORT:-요청 안 함}."
+          [ "${MERGED}" = no ] && note="자동 병합 안 됨: ${WHY}"
+          gh api repos/${GITHUB_REPOSITORY}/issues/3/comments -f body="[공동투자 봇] 신원=${WHO:-미확인} 결과: ${MSG:-처리 실패(Actions 로그 확인)} ${RESULT} ${note}" >/dev/null
