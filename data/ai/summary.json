@@ -24,7 +24,90 @@
    "recent_trades": [],
    "rejects": 0,
    "return_pct": 0.0,
-   "skipped_decisions": []
+   "skipped_decisions": [],
+   "strategy_learning": {
+    "active_version": "v0",
+    "features": [
+     {
+      "direction": 1,
+      "id": "momentum_12m",
+      "label": "12개월 모멘텀",
+      "source": "price",
+      "unit": "비율",
+      "version": 1,
+      "weight": 0.25
+     },
+     {
+      "direction": 1,
+      "id": "momentum_1m",
+      "label": "1개월 모멘텀",
+      "source": "price",
+      "unit": "비율",
+      "version": 1,
+      "weight": 0.25
+     },
+     {
+      "direction": 1,
+      "id": "drawdown_from_high",
+      "label": "고점 대비 낙폭",
+      "source": "price",
+      "unit": "비율",
+      "version": 1,
+      "weight": 0.25
+     },
+     {
+      "direction": 1,
+      "id": "range_position",
+      "label": "52주 가격 범위 위치",
+      "source": "price",
+      "unit": "0~1",
+      "version": 1,
+      "weight": 0.25
+     },
+     {
+      "direction": 1,
+      "id": "op_margin",
+      "label": "영업이익률",
+      "source": "financial",
+      "unit": "비율",
+      "version": 1,
+      "weight": 0.0
+     },
+     {
+      "direction": 1,
+      "id": "fcf_margin",
+      "label": "FCF 마진(영업현금흐름 - 설비투자) / 매출",
+      "source": "financial",
+      "unit": "비율",
+      "version": 1,
+      "weight": 0.0
+     },
+     {
+      "direction": 1,
+      "id": "liabilities_to_equity",
+      "label": "부채총계 / 자본(SEC 연간만, DART는 정의가 달라 제외)",
+      "source": "financial",
+      "unit": "배",
+      "version": 1,
+      "weight": 0.0
+     }
+    ],
+    "last_applied": null,
+    "reason": "표본 부족 0/30: 가중치 균등 유지, 순위 보정과 배분 조정 없음",
+    "samples": 0,
+    "schema_version": 1,
+    "shadow_version": null,
+    "status": "collecting",
+    "updated_at": null,
+    "updates": 0,
+    "validation_excess_pp": null,
+    "weights": {
+     "drawdown_from_high": 0.25,
+     "momentum_12m": 0.25,
+     "momentum_1m": 0.25,
+     "range_position": 0.25
+    }
+   }
   },
   "gpt": {
    "cash_krw": 10000000,
@@ -50,7 +133,90 @@
    "recent_trades": [],
    "rejects": 0,
    "return_pct": 0.0,
-   "skipped_decisions": []
+   "skipped_decisions": [],
+   "strategy_learning": {
+    "active_version": "v0",
+    "features": [
+     {
+      "direction": 1,
+      "id": "momentum_12m",
+      "label": "12개월 모멘텀",
+      "source": "price",
+      "unit": "비율",
+      "version": 1,
+      "weight": 0.25
+     },
+     {
+      "direction": 1,
+      "id": "momentum_1m",
+      "label": "1개월 모멘텀",
+      "source": "price",
+      "unit": "비율",
+      "version": 1,
+      "weight": 0.25
+     },
+     {
+      "direction": 1,
+      "id": "drawdown_from_high",
+      "label": "고점 대비 낙폭",
+      "source": "price",
+      "unit": "비율",
+      "version": 1,
+      "weight": 0.25
+     },
+     {
+      "direction": 1,
+      "id": "range_position",
+      "label": "52주 가격 범위 위치",
+      "source": "price",
+      "unit": "0~1",
+      "version": 1,
+      "weight": 0.25
+     },
+     {
+      "direction": 1,
+      "id": "op_margin",
+      "label": "영업이익률",
+      "source": "financial",
+      "unit": "비율",
+      "version": 1,
+      "weight": 0.0
+     },
+     {
+      "direction": 1,
+      "id": "fcf_margin",
+      "label": "FCF 마진(영업현금흐름 - 설비투자) / 매출",
+      "source": "financial",
+      "unit": "비율",
+      "version": 1,
+      "weight": 0.0
+     },
+     {
+      "direction": 1,
+      "id": "liabilities_to_equity",
+      "label": "부채총계 / 자본(SEC 연간만, DART는 정의가 달라 제외)",
+      "source": "financial",
+      "unit": "배",
+      "version": 1,
+      "weight": 0.0
+     }
+    ],
+    "last_applied": null,
+    "reason": "표본 부족 0/30: 가중치 균등 유지, 순위 보정과 배분 조정 없음",
+    "samples": 0,
+    "schema_version": 1,
+    "shadow_version": null,
+    "status": "collecting",
+    "updated_at": null,
+    "updates": 0,
+    "validation_excess_pp": null,
+    "weights": {
+     "drawdown_from_high": 0.25,
+     "momentum_12m": 0.25,
+     "momentum_1m": 0.25,
+     "range_position": 0.25
+    }
+   }
   },
   "joint": {
    "cash_krw": 10000000,
@@ -70,10 +236,93 @@
    "recent_trades": [],
    "rejects": 0,
    "return_pct": 0.0,
-   "skipped_decisions": []
+   "skipped_decisions": [],
+   "strategy_learning": {
+    "active_version": "v0",
+    "features": [
+     {
+      "direction": 1,
+      "id": "momentum_12m",
+      "label": "12개월 모멘텀",
+      "source": "price",
+      "unit": "비율",
+      "version": 1,
+      "weight": 0.25
+     },
+     {
+      "direction": 1,
+      "id": "momentum_1m",
+      "label": "1개월 모멘텀",
+      "source": "price",
+      "unit": "비율",
+      "version": 1,
+      "weight": 0.25
+     },
+     {
+      "direction": 1,
+      "id": "drawdown_from_high",
+      "label": "고점 대비 낙폭",
+      "source": "price",
+      "unit": "비율",
+      "version": 1,
+      "weight": 0.25
+     },
+     {
+      "direction": 1,
+      "id": "range_position",
+      "label": "52주 가격 범위 위치",
+      "source": "price",
+      "unit": "0~1",
+      "version": 1,
+      "weight": 0.25
+     },
+     {
+      "direction": 1,
+      "id": "op_margin",
+      "label": "영업이익률",
+      "source": "financial",
+      "unit": "비율",
+      "version": 1,
+      "weight": 0.0
+     },
+     {
+      "direction": 1,
+      "id": "fcf_margin",
+      "label": "FCF 마진(영업현금흐름 - 설비투자) / 매출",
+      "source": "financial",
+      "unit": "비율",
+      "version": 1,
+      "weight": 0.0
+     },
+     {
+      "direction": 1,
+      "id": "liabilities_to_equity",
+      "label": "부채총계 / 자본(SEC 연간만, DART는 정의가 달라 제외)",
+      "source": "financial",
+      "unit": "배",
+      "version": 1,
+      "weight": 0.0
+     }
+    ],
+    "last_applied": null,
+    "reason": "표본 부족 0/30: 가중치 균등 유지, 순위 보정과 배분 조정 없음",
+    "samples": 0,
+    "schema_version": 1,
+    "shadow_version": null,
+    "status": "collecting",
+    "updated_at": null,
+    "updates": 0,
+    "validation_excess_pp": null,
+    "weights": {
+     "drawdown_from_high": 0.25,
+     "momentum_12m": 0.25,
+     "momentum_1m": 0.25,
+     "range_position": 0.25
+    }
+   }
   }
  },
- "generated_at": "2026-11-26T14:07:06.646094+00:00",
+ "generated_at": "2026-11-26T14:45:59.752510+00:00",
  "history": [
   {
    "accounts": {

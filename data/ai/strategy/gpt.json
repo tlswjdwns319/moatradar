@@ -1,0 +1,38 @@
+{
+ "account": "gpt",
+ "active": "v0",
+ "applied": [],
+ "last_eval_n": 0,
+ "log": [],
+ "rolled_back": false,
+ "samples": 0,
+ "schema": 1,
+ "shadow": null,
+ "versions": [
+  {
+   "activated_at": null,
+   "created_at": null,
+   "direction": {
+    "drawdown_from_high": 1,
+    "momentum_12m": 1,
+    "momentum_1m": 1,
+    "range_position": 1
+   },
+   "hash": "f45bca19421f8b25d575e2d99e709122cbbe9e41752241504a6d05bd1171d531",
+   "norm": null,
+   "parent": null,
+   "reason": "초기 균등 가중치(학습 전). 표본이 쌓이기 전에는 순위 보정을 쓰지 않는다.",
+   "status": "active",
+   "train_n": 0,
+   "valid_n": 0,
+   "valid_top_pp": null,
+   "version": "v0",
+   "weights": {
+    "drawdown_from_high": 0.25,
+    "momentum_12m": 0.25,
+    "momentum_1m": 0.25,
+    "range_position": 0.25
+   }
+  }
+ ]
+}
