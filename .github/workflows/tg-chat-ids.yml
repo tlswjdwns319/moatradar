@@ -12,23 +12,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: List chats seen by the bot
         env:
           MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
-        run: |
-          python3 - <<'PY'
-          import json, os, urllib.request
-          tok = os.environ["MOATRADAR_TG_TOKEN"].strip()
-          with urllib.request.urlopen(f"https://api.telegram.org/bot{tok}/getUpdates", timeout=30) as r:
-              data = json.load(r)
-          seen = {}
-          for u in data.get("result", []):
-              m = u.get("message") or u.get("channel_post") or u.get("my_chat_member") or {}
-              c = m.get("chat") or {}
-              if c.get("id") is not None:
-                  seen[c["id"]] = (c.get("type"), c.get("title") or c.get("username") or "")
-          for i, (t, n) in sorted(seen.items()):
-              print("CHAT", i, t, n)
-          if not seen:
-              print("최근 업데이트 없음")
-          PY
+        run: python -m moatradar.notify chats

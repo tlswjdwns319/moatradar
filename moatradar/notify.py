@@ -284,3 +284,24 @@ def notify_recovery(name, sender=None, opener=urllib.request.urlopen, env=None):
     url = env.get("GITHUB_RUN_URL", "")
     sender(f"[Sonar] 복구됨: {name}\n{url}".strip(), silent=True)
     return "sent"
+
+
+def list_chats():
+    """봇이 최근 받은 채팅의 (id, 종류, 이름) 목록. 메시지 본문은 다루지 않는다."""
+    seen = {}
+    for u in _api("getUpdates", {}).get("result", []):
+        m = u.get("message") or u.get("channel_post") or u.get("my_chat_member") or {}
+        c = m.get("chat") or {}
+        if c.get("id") is not None:
+            seen[c["id"]] = (c.get("type"), c.get("title") or c.get("username") or "")
+    return sorted((i, t, n) for i, (t, n) in seen.items())
+
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "chats":
+        rows = list_chats()
+        for i, t, n in rows:
+            print("CHAT", i, t, n)
+        if not rows:
+            print("최근 업데이트 없음")
