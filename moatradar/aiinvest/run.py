@@ -247,6 +247,7 @@ def evidence_main():
             cc = kr_codes.get(tk.split(".")[0])
             if cc:
                 from datetime import timedelta
+                fetchers["facts"] = lambda t, c=cc: dart.annual_facts(c, now.year)
                 fetchers["filings"] = lambda t, c=cc: json.loads(dart._get("list.json", {"corp_code": c, "bgn_de": (now - timedelta(days=120)).strftime("%Y%m%d"), "end_de": now.strftime("%Y%m%d"), "page_count": 30}).decode("utf-8"))
         pack, errs = E.collect(tk, mk, fetchers, now)
         errors += errs

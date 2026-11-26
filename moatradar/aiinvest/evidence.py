@@ -95,6 +95,36 @@ def parse_dart_filings(j, ticker, fetched_at, limit=15):
     return out
 
 
+def _dnum(x):
+    try:
+        return float(str(x).replace(",", ""))
+    except (ValueError, TypeError):
+        return None
+
+
+def parse_dart_facts(j, ticker, fetched_at):
+    """DART 연간 재무(fnlttSinglAcntAll)와 주식 총수(stockTotqySttus)를 재무 항목으로. 입력: {"year", "fin_rows", "shares_rows", "fs_div"}.
+    연간 보고서 한 번에 당기, 전기, 전전기 3개 연도가 들어 있어 추세(마진, 성장)를 볼 수 있다. 못 찾은 값은 비워 두고 추정하지 않는다.
+    주식수는 보통주 발행총수에서 자기주식을 뺀 값(유통 기준)과 발행총수를 둘 다 적는다."""
+    from . import krfin
+    year = j.get("year")
+    out = []
+    years = krfin.extract(j.get("fin_rows") or [], year) if year else {}
+    if years:
+        last = max(years)
+        out.append(make_item("financial", ticker, f"dart-facts-{last}", f"연간 재무 {last} (DART 사업보고서, 원화)", None, f"{last}-12-31", fetched_at,
+                             {"currency": "KRW", "fs_div": j.get("fs_div"), "last_year": last, "years": {str(y): v for y, v in sorted(years.items())}, "period_end": f"{last}-12-31"}))
+    for r in j.get("shares_rows") or []:
+        if str(r.get("se", "")).replace(" ", "") in ("보통주", "보통주식"):
+            issued, treas = _dnum(r.get("istc_totqy")), _dnum(r.get("tesstk_co")) or 0.0
+            if issued and issued > 0:
+                asof = str(r.get("stlm_dt") or "")[:10] or None
+                out.append(make_item("financial", ticker, f"dart-shares-{asof or year}", f"보통주 주식수 {asof or year} (DART)", None, asof, fetched_at,
+                                     {"currency": "KRW", "shares_issued": issued, "treasury_shares": treas, "shares_outstanding": issued - treas, "shares_as_of": asof}))
+            break
+    return out
+
+
 FACT_TAGS = {"revenue": ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet"),
              "operating_income": ("OperatingIncomeLoss",), "net_income": ("NetIncomeLoss",),
              "cfo": ("NetCashProvidedByUsedInOperatingActivities",), "capex": ("PaymentsToAcquirePropertyPlantAndEquipment",),
@@ -229,7 +259,7 @@ def collect(ticker, market, fetchers, now):
     at = now.isoformat()
     items, errors = [], []
     plan = [("summary", lambda r: [market_item(ticker, r, at)]), ("news", lambda r: parse_news_rss(r, ticker, at)),
-            ("facts", lambda r: parse_sec_facts(r, ticker, at) + parse_sec_extra(r, ticker, at)),
+            ("facts", lambda r: (parse_sec_facts(r, ticker, at) + parse_sec_extra(r, ticker, at)) if market != "KR" else parse_dart_facts(r, ticker, at)),
             ("filings", lambda r: parse_sec_filings(r, ticker, at) if market == "US" else parse_dart_filings(r, ticker, at))]
     for name, parse in plan:
         f = fetchers.get(name)

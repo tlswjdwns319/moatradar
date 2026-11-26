@@ -466,3 +466,28 @@ def test_approved_analysis_needs_the_other_ais_cross_check_of_this_exact_hash():
     d = dict(a)
     d["cross_checks"] = a["cross_checks"] + [{"author": "gpt", "verdict": "approve", "analyzed_hash": a["hash"], "at": ISO, "note": "추가"}]
     assert A.lock_hash(d) == a["hash"]                                                                               # 교차검증 추가는 잠금 해시를 안 바꾼다
+
+
+def test_parse_dart_facts_and_shares_offline():
+    rows = [{"sj_div": "IS", "account_nm": "매출액", "thstrm_amount": "300,000,000", "frmtrm_amount": "250,000,000", "bfefrmtrm_amount": "200,000,000"},
+            {"sj_div": "IS", "account_nm": "영업이익", "thstrm_amount": "60,000,000", "frmtrm_amount": "30,000,000", "bfefrmtrm_amount": "20,000,000"},
+            {"sj_div": "CF", "account_nm": "영업활동현금흐름", "thstrm_amount": "80,000,000", "frmtrm_amount": "50,000,000", "bfefrmtrm_amount": "40,000,000"},
+            {"sj_div": "CF", "account_nm": "유형자산의 취득", "thstrm_amount": "-30,000,000", "frmtrm_amount": "-20,000,000", "bfefrmtrm_amount": "-10,000,000"}]
+    shares = [{"se": "우선주", "istc_totqy": "1,000", "tesstk_co": "0", "stlm_dt": "2025-12-31"},
+              {"se": "보통주", "istc_totqy": "728,002,365", "tesstk_co": "2,002,365", "stlm_dt": "2025-12-31"}]
+    items = E.parse_dart_facts({"year": 2025, "fs_div": "CFS", "fin_rows": rows, "shares_rows": shares}, "000660.KS", ISO)
+    fin = next(i for i in items if "dart-facts" in i["title"] or i["data"].get("years"))
+    assert fin["data"]["last_year"] == 2025 and fin["data"]["years"]["2023"]["rev"] == 200e6 and fin["data"]["years"]["2025"]["op"] == 60e6
+    assert fin["data"]["years"]["2025"]["capex"] == -30e6 and fin["data"]["currency"] == "KRW"
+    sh = next(i for i in items if i["data"].get("shares_outstanding"))
+    assert sh["data"]["shares_issued"] == 728002365 and sh["data"]["shares_outstanding"] == 726000000 and sh["data"]["shares_as_of"] == "2025-12-31"
+    assert all(E.validate_item(i) == [] for i in items)
+    assert E.parse_dart_facts({"year": 2025, "fin_rows": [], "shares_rows": []}, "000660.KS", ISO) == []       # 없으면 만들지 않는다
+
+
+def test_collect_kr_uses_dart_facts_and_survives_failures():
+    rows = [{"sj_div": "IS", "account_nm": "매출액", "thstrm_amount": "1,000", "frmtrm_amount": "900", "bfefrmtrm_amount": "800"}]
+    pack, errs = E.collect("005930.KS", "KR", {"facts": lambda t: {"year": 2025, "fin_rows": rows, "shares_rows": []},
+                                               "news": lambda t: (_ for _ in ()).throw(TimeoutError("x"))}, NOW)
+    assert errs == ["005930.KS news TimeoutError"] and any(i["kind"] == "financial" and i["data"].get("years") for i in pack["items"])
+    assert E.validate_pack(pack) == [] and E.has_primary_evidence([i["source_id"] for i in pack["items"]], {i["source_id"]: i for i in pack["items"]})

@@ -36,3 +36,21 @@ def corp_codes():
 def financials(corp_code, year, fs_div="CFS"):
     j = json.loads(_get("fnlttSinglAcntAll.json", {"corp_code": corp_code, "bsns_year": str(year), "reprt_code": "11011", "fs_div": fs_div}).decode("utf-8"))
     return j.get("status"), j.get("message"), j.get("list") or []
+
+
+def shares(corp_code, year):
+    """주식 총수 현황(보통주 발행총수, 자기주식). 시총 = 주식수 x 종가 검증용."""
+    j = json.loads(_get("stockTotqySttus.json", {"corp_code": corp_code, "bsns_year": str(year), "reprt_code": "11011"}).decode("utf-8"))
+    return j.get("status"), j.get("list") or []
+
+
+def annual_facts(corp_code, now_year):
+    """가장 최근 사업보고서 재무(연결 우선, 없으면 별도)와 주식수. 최근 연도부터 2개 연도까지 내려가며 처음 데이터가 있는 해를 쓴다.
+    반환: evidence.parse_dart_facts 입력 형식. 실패는 예외로 올려 증거 수집 오류에 남긴다."""
+    for yr in (now_year - 1, now_year - 2):
+        for div in ("CFS", "OFS"):
+            status, _msg, rows = financials(corp_code, yr, div)
+            if rows:
+                st, srows = shares(corp_code, yr)
+                return {"year": yr, "fs_div": div, "fin_rows": rows, "shares_rows": srows if st == "000" else []}
+    raise RuntimeError("DART 재무 없음")
