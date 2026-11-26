@@ -120,5 +120,5 @@ def notify_new_fills(root, sender, accounts=("gpt", "claude", "joint")):
 def main():
     from .. import notify
     root = os.environ.get("AIROOT", "data/ai")
-    print("체결 알림", notify_new_fills(root, notify.send), "건")
+    print("체결 알림", notify_new_fills(root, notify.send_alert), "건")
     return 0

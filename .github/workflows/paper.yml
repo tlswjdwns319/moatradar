@@ -32,6 +32,7 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
           MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          MOATRADAR_TG_ALERT_CHAT_ID: ${{ secrets.MOATRADAR_TG_ALERT_CHAT_ID }}
           MOATRADAR_SITE_URL: ${{ secrets.MOATRADAR_SITE_URL || 'https://moatradar.pages.dev' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m moatradar paper
@@ -55,12 +56,14 @@ jobs:
         env:
           MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
           MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          MOATRADAR_TG_ALERT_CHAT_ID: ${{ secrets.MOATRADAR_TG_ALERT_CHAT_ID }}
         run: python -m moatradar.ops_digest
       - name: Notify failure
         if: failure()
         env:
           MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
           MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          MOATRADAR_TG_ALERT_CHAT_ID: ${{ secrets.MOATRADAR_TG_ALERT_CHAT_ID }}
           GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           GITHUB_TOKEN: ${{ github.token }}
         run: python -m moatradar notify-failure --detail "모의투자 단계에서 중단됨."
@@ -69,6 +72,7 @@ jobs:
         env:
           MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
           MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          MOATRADAR_TG_ALERT_CHAT_ID: ${{ secrets.MOATRADAR_TG_ALERT_CHAT_ID }}
           GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           GITHUB_TOKEN: ${{ github.token }}
         run: python -m moatradar notify-recovery --detail "모의투자"

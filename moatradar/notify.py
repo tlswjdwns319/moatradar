@@ -12,9 +12,15 @@ KST = timezone(timedelta(hours=9))
 NOTIFY_WINDOW_DAYS = 10  # 이보다 오래된 공시는 백필로 보고 알림 안 보냄
 
 
-def send(text, silent=False):
+def send_alert(text, silent=False):
+    """체결, 공시, 아침 보고 같은 알림 전용. MOATRADAR_TG_ALERT_CHAT_ID(별도 알림방)가 있으면 거기로, 없으면 기존 채팅(관제소)으로 보낸다.
+    관제판(고정 메시지), 현황 전송, 워크플로 실패와 복구는 관제소 채팅에 남는다."""
+    return send(text, silent=silent, chat=os.environ.get("MOATRADAR_TG_ALERT_CHAT_ID", "").strip() or None)
+
+
+def send(text, silent=False, chat=None):
     token = os.environ.get("MOATRADAR_TG_TOKEN", "").strip()
-    chat = os.environ.get("MOATRADAR_TG_CHAT_ID", "").strip()
+    chat = chat or os.environ.get("MOATRADAR_TG_CHAT_ID", "").strip()
     if not token or not chat:
         raise RuntimeError("MOATRADAR_TG_TOKEN / MOATRADAR_TG_CHAT_ID 가 없음")
     req = urllib.request.Request(

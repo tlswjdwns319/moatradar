@@ -1339,7 +1339,7 @@ def _run_account(base, label, lname, sname, mode, picks, prices, timing, today, 
         try:
             from . import notify
             for msg in morning_messages(label, today, s, ledger["report_queue"], ledger["report_extra"], comment=notify.ai.comment):
-                notify.send(msg)
+                notify.send_alert(msg)
             ledger["report_queue"], ledger["report_extra"], ledger["reported"] = [], [], today
         except Exception as ex:
             print(f"[paper] 아침 보고 전송 실패 {type(ex).__name__}: {ex}")

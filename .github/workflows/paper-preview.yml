@@ -23,5 +23,6 @@ jobs:
         env:
           MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
           MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          MOATRADAR_TG_ALERT_CHAT_ID: ${{ secrets.MOATRADAR_TG_ALERT_CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m moatradar paper-preview ${{ github.event.inputs.sample == 'true' && '--sample' || '' }}
