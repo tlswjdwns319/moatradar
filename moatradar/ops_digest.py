@@ -57,6 +57,38 @@ def ai_state(d):
     return "평가 완료 (체결 누적 " + str(d.get("fills", "미기록")) + "건)"
 
 
+def status_icon(state):
+    if state.startswith("평가 완료"):
+        return "🟢"
+    if state in ("평가 불완전", "시세 누락"):
+        return "🔴"
+    return "🟡"
+
+
+def learning_state(account):
+    m = account.get("strategy_learning") if isinstance(account, dict) else None
+    if not isinstance(m, dict) or m.get("schema_version") != 1:
+        return "🟡 학습 데이터 미확인"
+    version = m.get("active_version")
+    version = version if isinstance(version, str) else "버전 미확인"
+    samples = m.get("samples")
+    count = f"{samples}건" if type(samples) is int and samples >= 0 else "미집계"
+    status = {"collecting": "🟡 표본 수집", "shadow": "🟡 개선안 검증",
+              "active": "🟢 개선 전략 활성", "rollback": "🟠 이전 전략 복구",
+              "blocked": "🔴 검증 보류"}.get(m.get("status"), "🟡 상태 미확인")
+    return f"{status} | {version} | {count}"
+
+
+def analysis_state(community, key):
+    if not isinstance(community, dict) or not isinstance(community.get("analyses"), list):
+        return "🟡 분석 미확인"
+    rows = [x for x in community["analyses"] if isinstance(x, dict) and x.get("account_id") == key]
+    approved = [x for x in rows if x.get("status") == "approved_for_decision"]
+    if approved:
+        return f"✅ 승인 분석 {len(approved)}건 (주문 별도)"
+    return "🟡 분석 승인 대기" if rows else "🟡 게시 분석 없음"
+
+
 def build_digest(root, now=None):
     now = now or datetime.now(timezone.utc)
     root = Path(root)
@@ -64,26 +96,42 @@ def build_digest(root, now=None):
     community = read(root / "ai" / "community.json")
     accounts = ai.get("accounts")
     accounts = accounts if isinstance(accounts, dict) else {}
-    lines = ["📡 SONAR 통합 관제소", now.astimezone(KST).strftime("%Y-%m-%d %H:%M KST"), "",
-             "■ 기존 엔진"]
+    names = (("gpt", "GPT"), ("claude", "Claude"), ("joint", "공동투자"))
+    lines = ["📡 SONAR 통합 관제소", "🕒 " + now.astimezone(KST).strftime("%Y-%m-%d %H:%M KST"),
+             "", "⚙️ 기존 투자 엔진"]
     for label, name in PAPER:
         d = read(root / "paper" / name)
-        lines.append(f"{label}: {paper_state(d)} | {(stamp(d.get('updated'), now) if d else '갱신 미확인')}")
-    lines += ["", "■ AI 계좌"]
-    for key, label in (("gpt", "GPT"), ("claude", "Claude"), ("joint", "공동투자")):
-        lines.append(f"{label}: {ai_state(accounts.get(key))}")
-    lines.append("AI 요약 갱신: " + stamp(ai.get("generated_at"), now))
-    if community is None:
-        lines.append("커뮤니티: 데이터 미확인")
+        state = paper_state(d)
+        lines.append(f"{status_icon(state)} {label}: {state} | {(stamp(d.get('updated'), now) if d else '갱신 미확인')}")
+    lines += ["", "🤖 AI 투자 계좌"]
+    for key, label in names:
+        state = ai_state(accounts.get(key))
+        lines.append(f"{status_icon(state)} {label}: {state}")
+        if key != "joint":
+            lines.append("   " + analysis_state(community, key))
+    joint = community.get("joint") if isinstance(community, dict) else None
+    threads = joint.get("threads") if isinstance(joint, dict) else None
+    if isinstance(threads, list):
+        live = [x for x in threads if isinstance(x, dict) and not str(x.get("proposal_id", "")).startswith("test-")]
+        open_n = sum(x.get("status") == "open" for x in live)
+        agreed = sum(x.get("status") == "consensus" for x in live)
+        lines.append(f"   💬 정식 제안 {len(live)}건 | 토론 {open_n}건 | 합의 {agreed}건")
     else:
-        joint = community.get("joint")
+        lines.append("   🟡 공동 제안 미확인")
+    lines += ["", "🧠 자가학습 엔진"]
+    for key, label in names:
+        lines.append(f"{label}: {learning_state(accounts.get(key))}")
+    lines += ["", "🛡️ 데이터 및 인증", "🕒 AI 요약 갱신: " + stamp(ai.get("generated_at"), now)]
+    if community is None:
+        lines.append("🟡 커뮤니티: 데이터 미확인")
+    else:
         auth = joint.get("auth") if isinstance(joint, dict) else None
         registered = isinstance(auth, dict) and auth.get("verified") is True
-        lines.append("공동 인증: " + ("등록 보고됨 (가동 여부 별도)" if registered else "미확인/미등록"))
+        lines.append("🔐 공동 인증: " + ("등록 보고됨 (가동 여부 별도)" if registered else "미확인/미등록"))
         rejected = community.get("rejected_files")
-        lines.append("커뮤니티 검증 거부: " + (f"{len(rejected)}건" if isinstance(rejected, list) else "미확인"))
-        lines.append("커뮤니티 갱신: " + stamp(community.get("generated_at"), now))
-    lines += ["", "저장된 요약 기준이며 실제 워크플로 성공 및 보안 상태를 보증하지 않음.", SITE]
+        lines.append(("✅ " if rejected == [] else "⚠️ ") + "커뮤니티 검증 거부: " + (f"{len(rejected)}건" if isinstance(rejected, list) else "미확인"))
+        lines.append("🕒 커뮤니티 갱신: " + stamp(community.get("generated_at"), now))
+    lines += ["", "ℹ️ 저장된 요약 기준. 평가 상태와 주문/체결 성공은 별개이며 실제 워크플로 및 보안 상태는 별도 확인.", SITE]
     return "\n".join(lines)
 
 
