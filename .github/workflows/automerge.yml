@@ -10,6 +10,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write      # 병합 뒤 export 워크플로를 직접 실행하려면 필요
 
 jobs:
   merge:
@@ -39,3 +40,7 @@ jobs:
           [ "$(echo "$out" | jq -r .merge)" = true ] || exit 0
           gh api -X PUT "repos/$R/pulls/$PR/merge" -f merge_method=squash -f sha="$sha" --jq .merged
           gh api "repos/$R/issues/$PR/comments" -f body="[AUTO-MERGE] 정책 통과: $(echo "$out" | jq -r .reason). 테스트 통과 확인 후 자동 병합했습니다. 되돌릴 일이 있으면 revert PR로 처리합니다." >/dev/null
+          # GITHUB_TOKEN으로 한 병합 push는 다른 워크플로를 시작하지 않는다(GitHub 문서). 그래서 댓글/채팅 파일이 바뀐 PR이면 export를 직접 실행한다.
+          if echo "$files" | jq -e 'any(.[]; startswith("ai/community/") or startswith("ai/chat/"))' >/dev/null; then
+            gh workflow run ai-community-live.yml --ref main || echo "export 실행 요청 실패, 수동 실행 필요"
+          fi
