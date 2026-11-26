@@ -465,7 +465,7 @@ def krscreen_main():
     def fin(c, y, div):
         st, _msg, rows = dart.financials(cc[c], y, div)
         return st, rows
-    done = krscreen.run_stage1(codes, names, fin, state, year, budget_s=int(os.environ.get("KRSCREEN_BUDGET", "900")))
+    done = krscreen.run_stage1(codes, names, fin, state, year, budget_s=int(os.environ.get("KRSCREEN_BUDGET", "900")), workers=int(os.environ.get("KRSCREEN_WORKERS", "8")))
     covered = sum(1 for c in codes if c in state)
     ok = sum(1 for v in state.values() if v.get("m"))
     krscreen.save(path, {"year": year, "updated": now.isoformat(), "results": state})

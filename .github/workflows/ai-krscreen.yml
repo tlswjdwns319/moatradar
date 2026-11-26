@@ -1,0 +1,46 @@
+name: moatradar-ai-krscreen
+
+# 코스피, 코스닥 전체를 DART 재무로 훑어 후보 목록을 data/ai/screen 에 만든다. 수동 실행 전용(schedule 없음). 읽기 전용 수집이라 거래와 장부에는 영향이 없다.
+# 정기 실행으로 바꾸려면 사용자 승인이 필요하다. 이어서 돌 수 있어서 시간 예산이 끝나면 지금까지 결과를 저장하고 종료한다.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: moatradar-ai-krscreen
+  cancel-in-progress: false
+
+jobs:
+  krscreen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install -r requirements-dev.txt
+      - name: Offline tests
+        run: python -m pytest -q
+      - name: KR screen (DART 재무 전체, 읽기 전용, data/ai/screen 아래만 씀)
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          KRSCREEN_BUDGET: "3600"
+          KRSCREEN_WORKERS: "8"
+        run: python -m moatradar aikrscreen
+      - name: Commit screen
+        run: |
+          git config user.name "moatradar-bot"
+          git config user.email "moatradar-bot@users.noreply.github.com"
+          git add data/ai/screen
+          if git diff --cached --quiet; then echo "변경 없음"; else git commit -m "data: ai kr screen"; bash .github/scripts/push-data.sh; fi
+      - name: Notify failure
+        if: failure()
+        env:
+          MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
+          MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python -m moatradar notify-failure --detail "AI 한국 스크리닝 단계에서 중단됨."
