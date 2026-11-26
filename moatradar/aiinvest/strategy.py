@@ -15,7 +15,19 @@ from datetime import date, datetime, timedelta, timezone
 from . import evidence as E, journal as J, ledger as LG
 
 SCHEMA = 1
-FEATURES = ("momentum_12m", "momentum_1m", "drawdown_from_high", "range_position")      # 시세 증거(data)에 실제로 있는 값에서 계산한다. 재무 특징은 구조화된 값이 생기면 여기에 추가한다.
+# 특징 레지스트리: 새 특징은 여기에 추가한다. id는 안정된 식별자(상태 파일과 export가 쓴다), version은 계산식이 바뀌면 올린다.
+# 결측 규칙은 모두 omit(값이 없으면 그 특징을 뺀다, 추정하지 않음). direction은 학습 전 사전 방향(1이면 클수록 좋다고 가정)이 아니라 학습이 정한다.
+REGISTRY = {
+    "momentum_12m": {"label": "12개월 모멘텀", "unit": "비율", "source": "price", "version": 1},
+    "momentum_1m": {"label": "1개월 모멘텀", "unit": "비율", "source": "price", "version": 1},
+    "drawdown_from_high": {"label": "고점 대비 낙폭", "unit": "비율", "source": "price", "version": 1},
+    "range_position": {"label": "52주 가격 범위 위치", "unit": "0~1", "source": "price", "version": 1},
+    "op_margin": {"label": "영업이익률", "unit": "비율", "source": "financial", "version": 1},
+    "fcf_margin": {"label": "FCF 마진(영업현금흐름 - 설비투자) / 매출", "unit": "비율", "source": "financial", "version": 1},
+    "liabilities_to_equity": {"label": "부채총계 / 자본(SEC 연간만, DART는 정의가 달라 제외)", "unit": "배", "source": "financial", "version": 1},
+}
+FEATURES = tuple(REGISTRY)
+PRICE_FEATURES = tuple(f for f, m in REGISTRY.items() if m["source"] == "price")     # 새 계좌의 v0 가중치는 가격 특징 균등. 재무 특징은 새 검증 버전에서만 반영된다.
 MIN_SAMPLES = 30          # 이 개수 미만이면 가중치 업데이트 없음
 TRAIN_FRAC = 0.6          # 시간순 앞쪽 60퍼센트로 학습, 뒤쪽 40퍼센트로 검증(walk-forward)
 VALID_MIN = 10
@@ -47,24 +59,104 @@ def feature_vector(item):
     return out
 
 
+def _num(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+
+
+def _day(x):
+    return str(x or "")[:10]
+
+
+def financial_features(known, ticker, as_of):
+    """as_of(YYYY-MM-DD) 시점에 이미 공개되어 있던 가장 최근 연간 재무에서 특징을 뽑는다. 반환 (특징, 근거 source_id 목록).
+    시점 규칙: 증거 수집일(fetched_at), 결산일(period_end), SEC 제출일(provenance.filed)이 모두 as_of 이하여야 한다. 혼합 기간(mixed_periods)과 결측 값은 쓰지 않는다."""
+    best = None
+    for sid, i in known.items():
+        d = i.get("data") or {}
+        if i.get("kind") != "financial" or i.get("ticker") != ticker or _day(i.get("fetched_at")) > as_of:
+            continue
+        if d.get("years") and d.get("last_year") is not None and _day(d.get("period_end")) and _day(d["period_end"]) <= as_of:        # DART 연간
+            y = d["years"].get(str(d["last_year"])) or {}
+            row = {"rev": y.get("rev"), "op": y.get("op"), "cfo": y.get("cfo"), "capex": y.get("capex"), "liab": None, "eq": None}
+            key = _day(d["period_end"])
+        elif _num(d.get("revenue")) and d.get("period_end") and _day(d["period_end"]) <= as_of and d.get("mixed_periods") is False:        # SEC 연간(10-K)
+            filed = [_day(v.get("filed")) for v in (d.get("provenance") or {}).values() if isinstance(v, dict) and v.get("filed")]
+            if not filed or max(filed) > as_of:
+                continue
+            row = {"rev": d.get("revenue"), "op": d.get("operating_income"), "cfo": d.get("cfo"), "capex": d.get("capex"), "liab": d.get("liabilities"), "eq": d.get("equity")}
+            key = _day(d["period_end"])
+        else:
+            continue
+        if best is None or key > best[0]:
+            best = (key, row, sid)
+    if not best:
+        return {}, []
+    _, r, sid = best
+    out = {}
+    if _num(r["rev"]) and r["rev"] > 0:
+        if _num(r["op"]):
+            out["op_margin"] = r["op"] / r["rev"]
+        if _num(r["cfo"]) and _num(r["capex"]):
+            out["fcf_margin"] = (r["cfo"] - abs(r["capex"])) / r["rev"]
+    if _num(r["liab"]) and _num(r["eq"]) and r["eq"] > 0:
+        out["liabilities_to_equity"] = r["liab"] / r["eq"]
+    return out, ([sid] if out else [])
+
+
+def _entries_for(ai_root, account):
+    """계좌의 학습용 일지 항목. gpt와 claude는 자기 계좌에 자기가 쓴 것만. joint는 두 AI가 같은 종목, 날짜, 종류로 각자 joint 항목을 쓰고 기준(baseline)과 방향이 같을 때만
+    합의된 한 항목으로 센다(한쪽만 쓰거나 서로 다르면 제외). author=joint 같은 가짜 신원은 허용하지 않는다."""
+    seen, rows = set(), []
+    for _, e in J.load_entries(ai_root):
+        if e.get("entry_id") in seen:
+            continue
+        seen.add(e.get("entry_id"))
+        rows.append(e)
+    if account != "joint":
+        return [e for e in rows if e.get("account_id") == account and e.get("author") == account]
+    groups = {}
+    for e in rows:
+        if e.get("account_id") == "joint" and e.get("author") in ("gpt", "claude") and isinstance(e.get("baseline"), dict):
+            groups.setdefault((e.get("ticker"), e.get("made_at"), e.get("kind")), {}).setdefault(e["author"], e)
+    out = []
+    for (t, m, k), g in sorted(groups.items(), key=lambda kv: str(kv[0])):
+        a, b = g.get("gpt"), g.get("claude")
+        if not (a and b) or a["baseline"].get("source_id") != b["baseline"].get("source_id") or a["baseline"].get("close") != b["baseline"].get("close") or a.get("expects") != b.get("expects") or a.get("horizon_days") != b.get("horizon_days"):
+            continue
+        out.append(dict(b, entry_id=f"joint-{t}-{m}-{k}", author="joint-consensus"))
+    return out
+
+
+def _source_matches(item, ticker, ref, made_at):
+    """일지의 baseline/benchmark가 가리키는 증거가 실제로 그 종목의 그 날짜 종가이고 판단 시점 이전에 수집됐는지."""
+    d = (item or {}).get("data") or {}
+    return (item or {}).get("ticker") == ticker and d.get("last_date") == ref["date"] and _num(d.get("last_close")) and abs(d["last_close"] / ref["close"] - 1) < 1e-6 and _day(item.get("fetched_at")) <= made_at
+
+
 def observations(ai_root, data_root, account, today, known=None):
     """계좌의 일지에서 학습 관측을 만든다. 반환 (관측 목록(만기 순), 건너뜀 수). 같은 entry_id는 한 번만."""
     known = known if known is not None else E.known_ids(data_root)
-    obs, skipped, seen = [], 0, set()
-    for _, e in J.load_entries(ai_root):
-        if e.get("account_id") != account or e.get("author") != account or e.get("entry_id") in seen:
-            continue
-        seen.add(e.get("entry_id"))
-        if J.validate_entry(e, known) or _ccy(e["ticker"]) != _ccy(e["benchmark"]["ticker"]):     # 통화가 다른 기준과의 비교는 환율 효과가 섞이므로 학습에 쓰지 않는다
+    obs, skipped = [], 0
+    for e in _entries_for(ai_root, account):
+        ev = dict(e, author=e["author"] if e["author"] != "joint-consensus" else "claude")                  # 검증기는 gpt/claude 작성자만 안다(합의 항목은 claude 사본으로 검증)
+        if J.validate_entry(ev, known) or _ccy(e["ticker"]) != _ccy(e["benchmark"]["ticker"]):                # 통화가 다른 기준과의 비교는 환율 효과가 섞이므로 학습에 쓰지 않는다
             skipped += 1
             continue
-        probe = dict(e, kind="hypothesis", horizon_days=PASSED_HORIZON_DAYS, expects="outperform") if e["kind"] == "passed" else e
-        r = J.score_entry(probe, J.closes_from_evidence(data_root, e["ticker"]), J.closes_from_evidence(data_root, e["benchmark"]["ticker"]), today)
+        if not (_source_matches(known.get(e["baseline"]["source_id"]), e["ticker"], e["baseline"], e["made_at"]) and _source_matches(known.get(e["benchmark"]["source_id"]), e["benchmark"]["ticker"], e["benchmark"], e["made_at"])):
+            skipped += 1                                                                                      # baseline, benchmark 근거가 실제 종가, 날짜, 수집 시각과 안 맞으면 쓰지 않는다
+            continue
+        probe = dict(ev, kind="hypothesis", horizon_days=PASSED_HORIZON_DAYS, expects="outperform") if e["kind"] == "passed" else ev
+        ticker_cl, bench_cl = J.closes_from_evidence(data_root, e["ticker"]), J.closes_from_evidence(data_root, e["benchmark"]["ticker"])
+        r = J.score_entry(probe, ticker_cl, bench_cl, today)
         feats = feature_vector(known.get(e["baseline"]["source_id"]))
-        if r.get("status") != "scored" or len(feats) < 2:
+        ff, fsrc = financial_features(known, e["ticker"], e["made_at"])
+        feats.update(ff)
+        if r.get("status") != "scored" or len(feats) < 2 or r["as_of"] not in bench_cl:                       # 종목과 기준의 평가일이 같은 날이어야 한다(다르면 같은 기간 비교가 아님)
             skipped += 1
             continue
-        obs.append({"id": e["entry_id"], "ticker": e["ticker"], "kind": e["kind"], "made_at": e["made_at"], "matured_at": r["as_of"], "features": feats, "excess_pp": r["excess_pp"], "net_pp": round(r["excess_pp"] - COST_PP, 4)})
+        ex = (ticker_cl[r["as_of"]] / e["baseline"]["close"] - 1) * 100 - (bench_cl[r["as_of"]] / e["benchmark"]["close"] - 1) * 100
+        obs.append({"id": e["entry_id"], "ticker": e["ticker"], "kind": e["kind"], "made_at": e["made_at"], "matured_at": r["as_of"], "features": feats, "evidence_ids": [e["baseline"]["source_id"]] + fsrc,
+                    "excess_pp": round(ex, 2), "net_pp": round(ex - COST_PP, 4)})
     # 같은 종목을 같은 날 판단한 기록(가설과 제외 등)은 사실상 한 관측이라 하나만 센다(가설 우선). 상관된 중복이 표본 수를 부풀리지 않게 한다.
     best = {}
     for o in obs:
@@ -89,7 +181,7 @@ def _version_hash(v):
 
 
 def new_state(account):
-    v0 = {"version": "v0", "weights": {f: round(1 / len(FEATURES), 6) for f in FEATURES}, "direction": {f: 1 for f in FEATURES}, "norm": None, "parent": None,
+    v0 = {"version": "v0", "weights": {f: round(1 / len(PRICE_FEATURES), 6) for f in PRICE_FEATURES}, "direction": {f: 1 for f in PRICE_FEATURES}, "norm": None, "parent": None,
           "status": "active", "created_at": None, "activated_at": None, "reason": "초기 균등 가중치(학습 전). 표본이 쌓이기 전에는 순위 보정을 쓰지 않는다.", "train_n": 0, "valid_n": 0, "valid_top_pp": None}
     v0["hash"] = _version_hash(v0)
     return {"schema": SCHEMA, "account": account, "versions": [v0], "active": "v0", "shadow": None, "samples": 0, "last_eval_n": 0, "rolled_back": False, "log": [], "applied": []}
@@ -117,8 +209,9 @@ def score(version, feats, norm=None):
     nm = version.get("norm") or norm or {}
     s = 0.0
     for f in FEATURES:
-        if f in feats and nm.get(f, {}).get("std"):
-            s += version["weights"][f] * version["direction"][f] * (feats[f] - nm[f]["mean"]) / nm[f]["std"]
+        w = version["weights"].get(f, 0.0)                       # 이 버전이 모르는 특징(나중에 추가된 것)은 가중치 0 = 미적용
+        if w and f in feats and nm.get(f, {}).get("std"):
+            s += w * version["direction"].get(f, 1) * (feats[f] - nm[f]["mean"]) / nm[f]["std"]
     return s
 
 
@@ -139,8 +232,11 @@ def fit(train, prior):
     n = len(train)
     s = n / (n + K_SHRINK)
     ys = [o["net_pp"] for o in train]
+    cnt = {f: sum(1 for o in train if f in o["features"]) for f in FEATURES}
+    base = _mean([v for v in prior["weights"].values() if v > 0]) or 1 / len(PRICE_FEATURES)
+    elig = [f for f in FEATURES if prior["weights"].get(f, 0) > 0 or cnt[f] >= MIN_SAMPLES]      # 새 특징은 학습 구간에 표본이 충분할 때만 후보가 된다
     w, d = {}, {}
-    for f in FEATURES:
+    for f in elig:
         rows = [(o["features"][f], o["net_pp"]) for o in train if f in o["features"]]
         corr = 0.0
         if len(rows) >= 3 and nm[f]["std"] > 0 and _std(ys) > 0:
@@ -148,8 +244,9 @@ def fit(train, prior):
             yy = [y for _, y in rows]
             my, sy = _mean(yy), _std(yy)
             corr = _mean([x * (y - my) / sy for x, y in zip(xs, yy)]) if sy > 0 else 0.0
-        d[f] = (1 if corr >= 0 else -1) if abs(corr) * s >= 0.1 else prior["direction"][f]      # 방향은 증거가 충분할 때만 바꾼다
-        w[f] = max(W_MIN, prior["weights"][f] * (1 + GAIN * s * abs(corr) * (1 if d[f] == (1 if corr >= 0 else -1) else 0)))
+        pd = prior["direction"].get(f, 1)
+        d[f] = (1 if corr >= 0 else -1) if abs(corr) * s >= 0.1 else pd                      # 방향은 증거가 충분할 때만 바꾼다
+        w[f] = max(W_MIN, (prior["weights"].get(f) or base) * (1 + GAIN * s * abs(corr) * (1 if d[f] == (1 if corr >= 0 else -1) else 0)))
     tot = sum(w.values())
     w = {f: v / tot for f, v in w.items()}
     for _ in range(3):                                   # 상한을 넘으면 깎고 다시 정규화
@@ -262,7 +359,9 @@ def latest_features(known, ticker, now_iso):
         if i.get("kind") == "market" and i.get("ticker") == ticker and d.get("partial_bar_dropped") is not None and str(i.get("fetched_at", "")) <= now_iso:
             if best is None or i["fetched_at"] > best["fetched_at"]:
                 best = i
-    return feature_vector(best) if best else {}
+    f = feature_vector(best) if best else {}
+    f.update(financial_features(known, ticker, _day(now_iso))[0])
+    return f
 
 
 def path(root, account):
@@ -304,7 +403,8 @@ def export_fields(state):
     ref = shadow or act
     return {"schema_version": 1, "status": status, "active_version": state["active"], "samples": n, "updates": updates, "updated_at": (state["log"][-1]["at"] + "T00:00:00+00:00") if state["log"] else None,
             "validation_excess_pp": ref.get("valid_top_pp"), "weights": act["weights"], "reason": reason,
-            "shadow_version": state.get("shadow"), "last_applied": (state.get("applied") or [None])[-1]}
+            "shadow_version": state.get("shadow"), "last_applied": (state.get("applied") or [None])[-1],
+            "features": [{"id": f, "label": REGISTRY[f]["label"], "weight": act["weights"].get(f, 0.0), "direction": act["direction"].get(f, 1), "unit": REGISTRY[f]["unit"], "version": REGISTRY[f]["version"], "source": REGISTRY[f]["source"]} for f in FEATURES]}
 
 
 def run(ai_root, data_root, accounts, today, known=None):

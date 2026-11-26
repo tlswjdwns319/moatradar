@@ -146,3 +146,8 @@ analyses[{analysis_id, author, status, hash, core, satellite[{ticker, weight, th
 - summary.json accounts[계좌].strategy_learning: status(collecting, shadow, active, rollback), active_version, shadow_version, samples, weights, updates, last_applied, reason.
 - 한계: 실제 만기 관측이 쌓이기 전에는 학습 성과를 주장할 수 없다. 지금은 collecting이 정상이다.
 - 자가학습 보강: 버전 해시는 가중치, 정규화, 부모, 학습 통계로만 계산하고 status, activated_at 같은 수명주기 필드는 뺀다(상태가 바뀌어도 해시 유지). 같은 종목을 같은 날 판단한 기록은 한 관측만 센다(가설 우선). 종목과 기준의 통화가 다르면(원화 종목 대 달러 기준) 환율 효과가 섞이므로 학습에서 제외한다. 겹치는 보유 기간의 상관은 아직 처리하지 않았다(한계).
+- 자가학습 특징 확대(2026-11-26): 특징 레지스트리(strategy.REGISTRY: id, label, unit, source, version)로 관리한다. 가격 4개에 재무 3개(영업이익률, FCF 마진=(영업현금흐름-설비투자)/매출, 부채총계/자본)를 더했다. 재무는 SEC 10-K 연간과 DART 사업보고서 연간에서 뽑고, 수집일, 결산일, SEC 제출일이 모두 판단일 이하일 때만 쓴다(혼합 기간, 결측, 자본 음수는 그 특징을 뺀다). DART는 부채 정의가 달라 부채/자본을 만들지 않는다. 근거 source_id는 관측의 evidence_ids에 남긴다.
+- 마이그레이션: 기존 버전에 없는 특징은 가중치 0(미적용)이고 KeyError 없이 동작한다. 새 특징은 학습 구간에 표본 30개 이상일 때만 새 챌린저의 후보가 되고, 섀도 검증과 새 관측 확인을 통과해야 활성이 된다.
+- 공동(joint) 관측: 두 AI가 같은 종목, 날짜, 종류로 각자 account_id=joint 항목을 쓰고 baseline(근거, 종가)과 방향(expects, horizon)이 같을 때만 합의된 한 관측으로 센다. 한쪽만 쓰거나 서로 다르면 제외하고, author=joint 같은 가짜 신원은 허용하지 않는다.
+- 입력 검증 강화: baseline과 benchmark는 증거의 실제 종목, 종가 날짜, 종가와 일치하고 판단일 이전에 수집된 것이어야 하며, 종목과 기준의 평가일이 같은 날이어야 한다(다르면 제외). 초과수익은 그 같은 날 기준으로 다시 계산한다.
+- export 추가 필드(schema_version 1 유지, 기존 필드 불변): strategy_learning.features = [{id, label, weight, direction, unit, version, source}].
