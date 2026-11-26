@@ -35,9 +35,9 @@ def test_sec_and_dart_filings_and_facts_parsers():
     d = E.parse_dart_filings(dart, "005930.KS", ISO)
     assert d[0]["published_at"] == "2026-11-20" and d[0]["url"].endswith("rcpNo=20261120000123")
     assert E.parse_dart_filings({"status": "013"}, "005930.KS", ISO) == []
-    facts = {"facts": {"us-gaap": {"Revenues": {"units": {"USD": [{"form": "10-K", "fp": "FY", "end": "2026-01-31", "val": 130e9, "filed": "2026-02-20"},
+    facts = {"facts": {"us-gaap": {"Revenues": {"units": {"USD": [{"form": "10-K", "fp": "FY", "start": "2025-02-01", "end": "2026-01-31", "val": 130e9, "filed": "2026-02-20"},
                                                                  {"form": "10-Q", "fp": "Q1", "end": "2026-04-30", "val": 44e9}]}},
-                                   "NetIncomeLoss": {"units": {"USD": [{"form": "10-K", "fp": "FY", "end": "2026-01-31", "val": 72e9, "filed": "2026-02-20"}]}}}}}
+                                   "NetIncomeLoss": {"units": {"USD": [{"form": "10-K", "fp": "FY", "start": "2025-02-01", "end": "2026-01-31", "val": 72e9, "filed": "2026-02-20"}]}}}}}
     fin = E.parse_sec_facts(facts, "NVDA", ISO)[0]
     assert fin["data"]["revenue"] == 130e9 and fin["data"]["net_income"] == 72e9 and fin["data"]["cfo"] is None and fin["data"]["mixed_periods"] is False
     assert E.parse_sec_facts({"facts": {}}, "NVDA", ISO) == []       # 없으면 만들지 않는다
