@@ -1,0 +1,29 @@
+{
+  "approved_by": "user",
+  "approved_at": "2026-11-26T06:47:58+00:00",
+  "kill_switch": false,
+  "accounts": {
+    "gpt": {
+      "autonomous": true,
+      "limits": {
+        "max_order_weight": 0.1,
+        "max_orders_per_day": 8,
+        "markets": [
+          "US",
+          "KR"
+        ]
+      }
+    },
+    "claude": {
+      "autonomous": true,
+      "limits": {
+        "max_order_weight": 0.1,
+        "max_orders_per_day": 8,
+        "markets": [
+          "US",
+          "KR"
+        ]
+      }
+    }
+  }
+}
