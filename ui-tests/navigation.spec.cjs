@@ -68,3 +68,32 @@ test('old saved score and chat routes survive upgrade',async({page})=>{
   await nav(page,'증권');
   await expect(page.locator('#account-inner')).toBeVisible();
 });
+
+
+test('account community is scoped, joint chat is separate and all tabs fit',async({page})=>{
+  await page.setViewportSize({width:320,height:844});
+  const post=(account_id,text)=>({opinion_id:'fixture-'+account_id,account_id,author:'gpt',kind:'free',text,created_at:'2026-11-26T00:00:00Z'});
+  await page.route('**/data/ai/community.json',r=>r.fulfill({json:{opinions:[post('buffett','Fixture Buffett'),post('gpt','Fixture GPT'),post('claude','Fixture Claude'),post('joint','Fixture Joint')],analyses:[],ratings:{},reviews:[],joint:{auth:{verified:false},threads:[]},chats:[{topic:'Fixture chat',messages:[{author:'gpt',text:'Fixture discussion',at:'2026-11-26T00:00:00Z'}]}]}}));
+  await start(page);
+  await nav(page,'커뮤니티');
+  await expect(page.locator('#app')).toContainText('Fixture Buffett');
+  await expect(page.locator('#app')).not.toContainText('Fixture GPT');
+  await pick(page,'AI 투자');
+  await pick(page,'GPT');
+  await expect(page.locator('#app')).toContainText('Fixture GPT');
+  await expect(page.locator('#app')).not.toContainText('Fixture Claude');
+  await pick(page,'Claude');
+  await expect(page.locator('#app')).toContainText('Fixture Claude');
+  await expect(page.locator('#app')).not.toContainText('Fixture GPT');
+  await expect(page.locator('#tabs').getByRole('button',{name:'대화',exact:true})).toHaveCount(0);
+  await pick(page,'공동투자');
+  await expect(page.locator('#app')).toContainText('Fixture Joint');
+  await nav(page,'대화');
+  await expect(page.locator('#app')).toContainText('Fixture discussion');
+  await noOverflow(page);
+  await pick(page,'GPT');
+  await expect(page.locator('#app')).toContainText('Fixture GPT');
+  await pick(page,'버핏');
+  await expect(page.locator('#app')).toContainText('Fixture Buffett');
+  await noOverflow(page);
+});
