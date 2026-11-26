@@ -1,0 +1,51 @@
+name: pages-watch
+
+# Cloudflare Pages가 GitHub에 남기는 "Cloudflare Pages" 체크가 끝나면 실행한다. main(운영) 배포만 본다.
+# - 실패하면 텔레그램으로 알린다(기존 MOATRADAR_TG_* 시크릿).
+# - 성공하면 보호 상태(로그인 없이 접근 불가)를 확인하고 결과를 실행 요약에 남긴다.
+# - Access 서비스 토큰(CF_ACCESS_CLIENT_ID, CF_ACCESS_CLIENT_SECRET)이 GitHub Secrets에 있으면 로그인 후 데이터 계약도 자동 검증한다. 없으면 자동으로 건너뛴다.
+on:
+  check_run:
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    if: github.event.check_run.name == 'Cloudflare Pages' && github.event.check_run.check_suite.head_branch == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CONCLUSION: ${{ github.event.check_run.conclusion }}
+      DETAILS_URL: ${{ github.event.check_run.details_url }}
+      HEAD_SHA: ${{ github.event.check_run.head_sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 배포 결과 기록
+        run: |
+          echo "### Cloudflare Pages 운영 배포" >> "$GITHUB_STEP_SUMMARY"
+          echo "- 커밋: ${HEAD_SHA:0:7}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- 결과: ${CONCLUSION}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- 상세: ${DETAILS_URL}" >> "$GITHUB_STEP_SUMMARY"
+      - name: 배포 실패 텔레그램 알림
+        if: env.CONCLUSION != 'success'
+        env:
+          MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
+          MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+        run: |
+          if [ -n "$MOATRADAR_TG_TOKEN" ] && [ -n "$MOATRADAR_TG_CHAT_ID" ]; then
+            curl -s -o /dev/null -X POST "https://api.telegram.org/bot${MOATRADAR_TG_TOKEN}/sendMessage" \
+              --data-urlencode "chat_id=${MOATRADAR_TG_CHAT_ID}" \
+              --data-urlencode "text=Sonar v13 운영 배포 ${CONCLUSION}: 커밋 ${HEAD_SHA:0:7}. 빌드 로그: ${DETAILS_URL}"
+          fi
+          exit 1
+      - name: 운영 보호와 데이터 검사
+        if: env.CONCLUSION == 'success'
+        env:
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: python3 scripts/smoke_pages.py --base https://moatradar.pages.dev --mode auto --commit "$HEAD_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
