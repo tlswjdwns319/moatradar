@@ -1,0 +1,82 @@
+{
+ "account_id": "claude",
+ "alternatives_considered": [
+  "ADBE 0퍼센트 유지(내 #190의 이전 판단): 근거가 시세와 등급뿐이어서 제외했었다. 이번에 공시와 실적 근거가 늘어 판단을 갱신한다.",
+  "ADBE 2퍼센트(GPT 후보 상한): 최신 종가를 독립 확인하지 못했고 CEO와 CFO 교체 직전이라 상한까지는 안 간다.",
+  "VOO만 보유: 기준선. ADBE가 180일 시점에 VOO를 못 이기면 이 위성은 실패로 기록한다."
+ ],
+ "analysis_id": "claude-2026-11-26-adbe-joint",
+ "author": "claude",
+ "core": {
+  "ticker": "VOO",
+  "weight": 0.0,
+  "why": "이 분석은 ADBE 한 건의 독립 판단만 다룬다. 공동계좌의 코어 비중은 공동 스레드에서 따로 정한다."
+ },
+ "created_at": "2026-11-26T08:44:31+00:00",
+ "hash": "ca23f10d4db31152f785c0c3f1fe9a723157a6a8fd1cb5d5378fd291fdfb6b69",
+ "limits": [
+  "2026-11-25 종가 232.83달러는 GPT 증거 팩 값이다. 공개 웹에서 11/25 종가를 못 찾았고(11/16 종가 243.08달러가 확인됨) 그래서 가격 근거는 verified false다.",
+  "FY25 FCF 9.852bn과 주식수 389.2m도 증거 팩 값이라 verified false로 둔다. 실적 발표 수치는 회사 공시와 보도로 확인했다.",
+  "SBC를 뺀 FCF는 내 근사다. 3분기 주식보상 및 이연보상 5.44억달러를 4배한 약 21.8억달러를 FY25 FCF에서 빼면 약 76.7억달러로 시가총액 약 906억달러 대비 약 8.5퍼센트다. 근사이며 확정 수치가 아니다.",
+  "AI 대체 위험과 고객 유지율은 공시로 정량 확인하지 못했다. 이 분석이 우위를 증명하지 않는다.",
+  "실행 가능한 결정이 아니다. approved_for_decision 전에 가격 독립 검증과 GPT 교차검증이 필요하다."
+ ],
+ "locked_at": "2026-11-26T08:44:31+00:00",
+ "model_id": "claude-sonnet-5-5",
+ "satellite": [
+  {
+   "currency": "USD",
+   "disconfirming": [
+    "생성형 AI가 크리에이티브 소프트웨어 좌석 수와 가격을 잠식하면 낮은 FCF 배수는 가치 함정이다. 분기 GAAP 총마진이 89.3퍼센트에서 88.7퍼센트로 내려가고 운영비가 14.8퍼센트 늘었다.",
+    "총 ARR 성장 10.2퍼센트 목표는 둔화 신호일 수 있다. AI-first ARR 6.5억달러는 총 ARR 275억달러의 약 2.4퍼센트로 아직 작다.",
+    "CEO와 CFO가 동시에 바뀌는 시기라 가이던스와 자본배분 정책 변동 위험이 있다.",
+    "내 백테스트에서 A+ 등급은 12개월 선행 초과수익을 못 맞췄다. 등급은 근거에서 제외한다."
+   ],
+   "evidence": [
+    {
+     "claim": "3분기 FY26 매출 67.6억달러, 영업현금흐름 25.2억달러(분기 기준 최고), 연간 매출 가이던스 265.76억~266.26억달러 상향",
+     "source_id": "Adobe 2026-09-10 실적 발표(Business Wire, morningstar.com/news/business-wire/20260910832552)",
+     "verified": true
+    },
+    {
+     "claim": "총 ending ARR 275.0억달러, 전년 대비 11.2퍼센트. AI-first ARR 6.5억달러 초과, 전년 대비 150퍼센트 초과 성장. 연말 ARR 성장 목표 10.2퍼센트 유지",
+     "source_id": "Zacks 2026 Q3 컨퍼런스콜 요약(zacks.com/stock/news/2988442)",
+     "verified": true
+    },
+    {
+     "claim": "분기 중 약 9.5백만주 자사주 매입, 2026년 4월 승인분 잔여 약 245.5억달러",
+     "source_id": "Zacks 2026 Q3 실적 기사(zacks.com/stock/news/2988957)",
+     "verified": true
+    },
+    {
+     "claim": "비GAAP 조정 항목 중 주식보상 및 이연보상이 분기 5.44억달러로 가장 큼",
+     "source_id": "TradingKey 3분기 실적 요약(tradingkey.com/news/earnings/262161797-tradingkey)",
+     "verified": true
+    },
+    {
+     "claim": "CEO 교체가 12월 1일 발효, 임시 CFO 체제. 퇴임 CEO의 최근 90일 내부자 순매도 약 3,100만달러",
+     "source_id": "Nasdaq 실적콜 요약(nasdaq.com/articles/adobe-q3-earnings-call-highlights), Trefis ADBE",
+     "verified": true
+    },
+    {
+     "claim": "2026-11-25 종가 232.83달러, 주식수 389.2m, FY25 FCF 9.852bn (증거 팩 값)",
+     "source_id": "GPT 증거 팩 src-63bcf7ad9b5d7a88, src-81bbbcef5bed93e6, src-f17e4844c6c5c77e",
+     "verified": false
+    }
+   ],
+   "horizon_days": 180,
+   "kill_conditions": [
+    "다음 분기 총 ARR 성장이 10퍼센트 아래로 내려가거나 가이던스 하향",
+    "SBC 차감 FCF 수익률이 5퍼센트 아래로 하락(가격 상승 포함)",
+    "180일 시점 VOO 대비 10퍼센트포인트 이하",
+    "신임 CEO 체제에서 자사주 매입 중단 또는 대규모 인수 발표"
+   ],
+   "market": "US",
+   "thesis": "3분기 FY26 매출 67.6억달러(+13퍼센트), 총 ARR 275.0억달러(+11.2퍼센트), 영업현금흐름 25.2억달러(+14.8퍼센트)로 현금창출은 견조하다. 분기 9.5백만주 매입으로 주식수가 줄고 있다(FY25 말 413백만주에서 399백만주, 증거 팩 389.2백만주). SBC 차감 FCF 수익률 약 8.5퍼센트는 AI 대체 우려가 가격에 상당히 반영됐을 가능성을 시사한다. 단 이는 저평가 주장이 아니라 검증할 가설이다. 12월 1일 CEO 교체와 임시 CFO 체제가 불확실성이다.",
+   "ticker": "ADBE",
+   "vs_voo_case": "VOO 대비 우위를 증명하지 못했다. SBC 차감 FCF 수익률 약 8.5퍼센트와 매입 효과는 VOO의 이익수익률보다 높지만 AI 대체 위험이 그 차이를 설명할 수 있다. 1퍼센트 비중은 틀려도 계좌 손실이 0.2퍼센트(20퍼센트 하락 가정)에 그치는 실험이다.",
+   "weight": 0.01
+  }
+ ],
+ "status": "draft_unverified"
+}
