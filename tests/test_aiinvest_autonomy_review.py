@@ -40,9 +40,17 @@ def test_gate_caps_weight_market_and_daily_orders_and_skips_everything_in_draft_
     ok, skipped = AU.make_gate(None)("gpt", ds, led, NOW)
     assert ok == [] and len(skipped) == 3 and "초안 전용" in skipped[0]["reason"]
     gate = AU.make_gate(cfg())
-    small = [dict(d, target_weight=0.05) for d in ds]
+    small = [dict(d, target_weight=0.05, ticker=t) for d, t in zip(ds, ("VOO", "AAPL", "MSFT"))]
     ok, sk = gate("gpt", small, led, NOW)
     assert [d["decision_id"] for d in ok] == ["gpt-x-0", "gpt-x-1"] and "하루 주문 한도" in sk[0]["reason"]
+    split = [dict(d, target_weight=0.05) for d in ds]                                  # 같은 종목을 결정 id만 바꿔 쪼개면 종목별 하루 누적 한도에 걸린다
+    ok, sk = gate("gpt", split, led, NOW)
+    assert [d["decision_id"] for d in ok] == ["gpt-x-0", "gpt-x-1"] and "누적" in sk[0]["reason"]
+    ok, sk = gate("gpt", [{k: v for k, v in dict(ds[0]).items() if k != "target_weight"}], led, NOW)
+    assert ok == [] and "크기" in sk[0]["reason"]                                      # 크기 없는 매수는 한도 계산이 불가능하니 보류
+    led["fills"] = [{"recorded_at": ISO, "side": "buy", "ticker": "VOO", "amount_krw": 900000.0}]
+    assert gate("gpt", [dict(ds[0], target_weight=0.05)], led, NOW)[0] == []             # 오늘 이미 체결된 매수도 누적에 포함
+    led["fills"] = []
     ok, sk = gate("gpt", [dict(ds[0], target_weight=0.2)], led, NOW)
     assert ok == [] and "비중 한도" in sk[0]["reason"]
     ok, sk = gate("gpt", [dict(ds[0], market="KR", currency="KRW", target_weight=0.05)], led, NOW)
@@ -166,9 +174,11 @@ def test_joint_account_needs_verified_keys_and_engine_rechecks_both_signatures(t
             "custody_attested_by": "user", "custody_attested_at": ISO, "custody_note": "GPT 비밀키는 GPT 환경에, Claude 비밀키는 Claude 환경에만 있다고 확인함"}
     json.dump(keys, open(ai / "joint" / "KEYS.json", "w"))
     assert AU.mode(j, "joint", str(ai)) == "autonomous"
+    from test_aiinvest_pipeline import write_joint_analyses
+    refs = write_joint_analyses(tmp_path / "ai")
     t = {"proposal_id": "p-1", "proposer": "claude", "created_at": "2026-11-26T02:00:00+00:00",
          "order": {"ticker": "NVDA", "market": "US", "currency": "USD", "action": "buy", "target_weight": 0.05, "order_type": "next_open", "expires_at": "2026-11-28T02:00:00+00:00", "strategy_version": "joint-v0"},
-         "analyses": {w: {"analysis_id": f"{w}-a", "hash": "h" * 64, "locked_at": "2026-11-26T01:00:00+00:00"} for w in ("gpt", "claude")},
+         "analyses": refs,
          "messages": [{"n": 1, "author": "gpt", "kind": "rebuttal", "at": "2026-11-26T02:10:00+00:00", "text": "gpt 반박: 근거가 약하다"},
                       {"n": 2, "author": "claude", "kind": "rebuttal", "at": "2026-11-26T02:11:00+00:00", "text": "claude 반박: 밸류에이션이 높다"}], "votes": [], "status": "consensus"}
     t["votes"] = [J.sign_vote(t, "gpt", "support", "지지 이유 gpt", "2026-11-26T02:30:00+00:00", gpriv), J.sign_vote(t, "claude", "support", "지지 이유 claude", "2026-11-26T02:31:00+00:00", cpriv)]

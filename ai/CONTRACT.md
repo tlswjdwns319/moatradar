@@ -95,3 +95,10 @@ analyses[{analysis_id, author, status, hash, core, satellite[{ticker, weight, th
 - 형식: {"approved_by":"user","approved_at":"ISO","kill_switch":false,"accounts":{"gpt":{"autonomous":true,"limits":{...}},"claude":{...}}}
 - kill_switch true면 전 계좌 즉시 초안 전용(보유는 유지). 한도가 잘못되면 파일 전체가 무효. joint는 독립 인증 구현 전에는 적혀 있어도 자율이 아니다.
 - AI는 이 파일을 바꾸는 PR을 열지 않는다. 병합은 사용자만 하므로 병합이 곧 승인이다.
+
+## 인증의 한계와 청산 규칙 (GPT 독립 검토 반영)
+
+- 분석의 교차검증(cross_checks)은 작성자 문자열과 분석 해시 일치까지만 확인한다. 서명이 아니므로 같은 GitHub 계정으로 둘 다 쓸 수 있다. 서명된 인증은 공동투자 투표(Ed25519)뿐이다. community.json의 analyses[].cross_checks[].signed는 항상 현재 서명 여부를 보여주고, UI는 서명 안 된 교차검증을 서명된 합의와 구분해 표시한다.
+- aidecide는 분석 검증이 하나라도 실패하면 매수와 청산을 모두 만들지 않는다. 접수되지 않은 채 만료된 청산 결정은 같은 id로 다시 만들고, 접수된 결정은 건드리지 않는다.
+- 공동 제안은 두 분석 참조가 ai/analysis 아래 실제 파일, 작성자, 해시, 잠금 검증과 일치해야 하고, 결정이 되려면 둘 다 approved_for_decision이어야 한다. withdrawn, rejected 제안은 결정이 되지 않는다.
+- 게이트는 같은 종목의 하루 누적 매수 비중도 주문당 한도로 묶는다(결정 id를 바꿔 쪼개도 한도는 같다). 크기가 없는 매수는 보류한다.

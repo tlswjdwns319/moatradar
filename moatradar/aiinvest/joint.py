@@ -76,7 +76,37 @@ def order_decision(t, now):
     return d
 
 
-def validate_thread(t, now):
+def analysis_ref_errors(t, authored, need_approved=False):
+    """스레드가 가리키는 두 분석이 실제로 있고, 해시가 일치하고, 잠긴 승인 상태이고, 작성자가 맞는지."""
+    from . import analysis as A
+    err = []
+    for who in AUTHORS:
+        ref = t["analyses"][who]
+        found = None
+        d = os.path.join(authored, "analysis", who)
+        for fn in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+            if fn.endswith(".json"):
+                try:
+                    a = json.load(open(os.path.join(d, fn), encoding="utf-8"))
+                except ValueError:
+                    continue
+                if isinstance(a, dict) and a.get("analysis_id") == ref["analysis_id"]:
+                    found = a
+        if found is None:
+            err.append(f"{who} 분석 파일 없음: {ref['analysis_id']}")
+        elif found.get("author") != who:
+            err.append(f"{who} 분석의 작성자가 다름")
+        elif found.get("hash") != ref["hash"] or found["hash"] != A.lock_hash(found):
+            err.append(f"{who} 분석 해시가 파일과 안 맞음(잠금 후 수정 의심)")
+        elif A.validate_analysis(found) or not found.get("hash"):
+            err.append(f"{who} 분석이 검증을 통과하지 못함")
+        elif need_approved and found.get("status") != "approved_for_decision":
+            err.append(f"{who} 분석이 approved_for_decision 상태가 아님")
+    return err
+
+
+def validate_thread(t, now, authored=None):
+    """authored(ai/ 폴더 경로)를 주면 분석 참조가 실제 파일, 작성자, 해시, 잠금 상태, 교차검증과 일치하는지도 대조한다. 결정을 만들 때는 반드시 준다."""
     err = []
     if not isinstance(t, dict):
         return ["객체가 아님"]
@@ -100,6 +130,10 @@ def validate_thread(t, now):
             err.append(f"{who} 분석 참조에 analysis_id, hash, locked_at 필요")
     if err:
         return err
+    if authored is not None:
+        err += analysis_ref_errors(t, authored)
+        if err:
+            return err
     try:
         D.parse_time(t["created_at"])
         locks = [D.parse_time(an[w]["locked_at"]) for w in AUTHORS]
@@ -176,9 +210,9 @@ def append_only_errors(old, new):
     return err
 
 
-def consensus(t, now):
+def consensus(t, now, authored=None):
     """검증을 통과하고 두 AI의 마지막 투표가 같은 해시에 support일 때만 True."""
-    if validate_thread(dict(t, status="open"), now):
+    if validate_thread(dict(t, status="open"), now, authored):
         return False
     h = D.decision_hash(order_decision(t, now))
     latest = {}
@@ -195,10 +229,12 @@ def make_joint_decision(t, now, root):
     a = auth_status(root)
     if not a["verified"]:
         return None, ["공동 계좌 작성자 독립 인증이 검증되지 않아 결정을 만들지 않는다: " + a["reason"]]
-    e = validate_thread(t, now) + vote_signature_errors(t, load_keys(root))
+    if t.get("status") not in ("open", "consensus"):
+        return None, [f"스레드 상태가 {t.get('status')}라 결정을 만들지 않는다"]          # 철회나 기각된 제안은 표가 남아 있어도 무효
+    e = validate_thread(t, now, root) + analysis_ref_errors(t, root, need_approved=True) + vote_signature_errors(t, load_keys(root))
     if e:
         return None, e
-    if not consensus(t, now):
+    if not consensus(t, now, root):
         return None, ["합의 미성립(두 AI 모두 현재 주문 해시에 support 필요)"]
     d = order_decision(t, now)
     h = D.decision_hash(d)

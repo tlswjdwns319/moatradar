@@ -160,7 +160,7 @@ def build_community(root, now, known=None, ledgers=None, authored=None):
     for fn, t in _load(os.path.join(authored, "joint")):
         if fn == "AUTH.json":
             continue
-        e = ["JSON 오류"] if t is None else J.validate_thread(t, now)
+        e = ["JSON 오류"] if t is None else J.validate_thread(t, now, authored)
         if not e and J.auth_status(authored)["verified"]:
             e = J.vote_signature_errors(t, J.load_keys(authored))               # 인증이 켜진 뒤에는 서명 없는 투표가 있는 스레드는 싣지 않는다
         if e:
@@ -177,7 +177,8 @@ def build_community(root, now, known=None, ledgers=None, authored=None):
             analyses.append({"analysis_id": a["analysis_id"], "author": a["author"], "account_id": a["account_id"], "status": a["status"], "created_at": a["created_at"],
                              "hash": a.get("hash"), "core": a["core"], "satellite": [{"ticker": s["ticker"], "weight": s["weight"], "thesis": s["thesis"],
                              "horizon_days": s["horizon_days"], "verified_evidence": sum(1 for x in s["evidence"] if x.get("verified"))} for s in a["satellite"]],
-                             "limits": a["limits"]})
+                             "limits": a["limits"],
+                             "cross_checks": [{"author": c.get("author"), "verdict": c.get("verdict"), "signed": bool(c.get("signature"))} for c in a.get("cross_checks") or [] if isinstance(c, dict)]})
     lessons = []
     for fn, l in _load(os.path.join(authored, "lessons", "claude")) + _load(os.path.join(authored, "lessons", "gpt")):
         if l is None:
