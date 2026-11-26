@@ -491,3 +491,17 @@ def test_collect_kr_uses_dart_facts_and_survives_failures():
                                                "news": lambda t: (_ for _ in ()).throw(TimeoutError("x"))}, NOW)
     assert errs == ["005930.KS news TimeoutError"] and any(i["kind"] == "financial" and i["data"].get("years") for i in pack["items"])
     assert E.validate_pack(pack) == [] and E.has_primary_evidence([i["source_id"] for i in pack["items"]], {i["source_id"]: i for i in pack["items"]})
+
+
+def test_parse_summary_drops_partial_session_bar():
+    from moatradar.aiinvest import market as M
+    def payload(rmt):
+        ts = [1000, 2000, 3000, 4000]
+        return {"chart": {"result": [{"timestamp": ts, "indicators": {"quote": [{"open": [1, 1, 1, 1], "high": [1, 1, 1, 1], "low": [1, 1, 1, 1], "close": [10.0, 11.0, 12.0, 5.0], "volume": [1, 1, 1, 1]}], "adjclose": [{"adjclose": [10.0, 11.0, 12.0, 5.0]}]},
+                                  "meta": {"currency": "KRW", "instrumentType": "EQUITY", "regularMarketTime": rmt, "currentTradingPeriod": {"regular": {"start": 3900, "end": 4900}}}}]}}
+    mid = M.parse_summary(payload(4200))                    # 장 마감 전 값: 마지막 봉(5.0)은 종가가 아니다
+    assert mid["last_close"] == 12.0 and mid["partial_bar_dropped"] is True and mid["bars"] == 3
+    done = M.parse_summary(payload(4890))                   # 마감 직후 값(종가 확정): 그대로 쓴다
+    assert done["last_close"] == 5.0 and done["partial_bar_dropped"] is False
+    plain = M.parse_summary({"chart": {"result": [{"timestamp": [1, 2], "indicators": {"quote": [{"open": [1, 1], "high": [1, 1], "low": [1, 1], "close": [1.0, 2.0], "volume": [1, 1]}], "adjclose": [{"adjclose": [1.0, 2.0]}]}, "meta": {}}]}})
+    assert plain["last_close"] == 2.0 and plain["partial_bar_dropped"] is False       # 메타가 없으면 건드리지 않는다
