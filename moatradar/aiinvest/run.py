@@ -439,3 +439,61 @@ def signals_main():
     for s, r in rep["signals"].items():
         print(f"{s:10s} {r['verdict']:6s} IC {r.get('ic_mean')} 상위초과 {r.get('top_excess_mean')} 상하위차 {r.get('top_minus_bottom')} 연도 {r.get('years_positive')} {r.get('by_year')}")
     return 0
+
+
+def krscreen_main():
+    """aikrscreen: 코스피, 코스닥 전체를 DART 재무로 훑어 후보를 뽑는다(읽기 전용, data/ai/screen 아래만 씀). 하루 호출 한도 때문에 이어서 돈다."""
+    import time
+    from datetime import datetime, timezone
+    from . import dart, krscreen
+    root = os.environ.get("AIROOT", "data/ai")
+    now = datetime.now(timezone.utc)
+    year = now.year - 1
+    cc = dart.corp_codes()
+    names = {}
+    codes = sorted(cc)
+    path = os.path.join(root, "screen", "kr_stage1.json")
+    state = {}
+    if os.path.exists(path):
+        old = json.load(open(path, encoding="utf-8"))
+        if old.get("year") == year:
+            state = old.get("results", {})
+    limit = int(os.environ.get("KRSCREEN_LIMIT", "0") or 0)
+    if limit:
+        codes = codes[:limit]
+
+    def fin(c, y, div):
+        st, _msg, rows = dart.financials(cc[c], y, div)
+        return st, rows
+    done = krscreen.run_stage1(codes, names, fin, state, year, budget_s=int(os.environ.get("KRSCREEN_BUDGET", "900")))
+    covered = sum(1 for c in codes if c in state)
+    ok = sum(1 for v in state.values() if v.get("m"))
+    krscreen.save(path, {"year": year, "updated": now.isoformat(), "results": state})
+    rows = [{"code": c, "m": v["m"]} for c, v in state.items() if v.get("m")]
+    cands = krscreen.rank_candidates(rows, top=40)
+
+    def shares(c, y):
+        st, rws = dart.shares(cc[c], y)
+        for r in rws:
+            if str(r.get("se", "")).replace(" ", "") in ("보통주", "보통주식"):
+                return float(str(r["istc_totqy"]).replace(",", "")) - float(str(r.get("tesstk_co") or 0).replace(",", "") or 0)
+        raise ValueError("보통주 없음")
+
+    def price(c):
+        last = None
+        for suf in ("KS", "KQ"):
+            try:
+                s = market.fetch_summary(f"{c}.{suf}")
+                s["symbol"] = f"{c}.{suf}"
+                return s
+            except Exception as e:
+                last = e
+        raise last
+    full = krscreen.stage2(cands, shares, price)
+    out = {"built_at": now.isoformat(), "year": year, "universe": len(codes), "covered": covered, "with_metrics": ok, "candidates": full,
+           "note": "검증 대상 후보이며 매수 신호가 아니다. 단일 시점 재무, 생존 편향, 일회성 이익 미제거."}
+    krscreen.save(os.path.join(root, "screen", "kr_candidates.json"), out)
+    print(f"처리 {done}개, 누적 {covered}/{len(codes)}, 지표 계산 {ok}개, 후보 {len(full)}개")
+    for e in full[:15]:
+        print(e["code"], round(e["m"]["rev_cagr2"] * 100), "%성장", round(e["m"]["opm"] * 100), "%마진", "FCF수익률", None if e.get("fcf_yield") is None else round(e["fcf_yield"] * 100, 1), "12m", None if e.get("ret_12m") is None else round(e["ret_12m"] * 100), e.get("stage2_error", ""))
+    return 0
