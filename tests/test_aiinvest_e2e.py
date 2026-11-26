@@ -196,3 +196,12 @@ def test_export_does_not_show_joint_thread_pointing_at_missing_or_altered_analys
     out = C.build_community(str(data), now, {}, {}, authored=str(ai))
     assert [t["proposal_id"] for t in out["joint"]["threads"]] == ["p-nvda-01"]
     assert out["rejected_files"][0]["file"] == "joint/fake.json" and "해시" in out["rejected_files"][0]["errors"][0]
+
+
+def test_key_registry_is_not_reported_as_a_rejected_thread(tmp_path):
+    ai, data = tmp_path / "ai", tmp_path / "data"
+    (ai / "joint").mkdir(parents=True)
+    data.mkdir()
+    json.dump({"keys": {}}, open(ai / "joint" / "KEYS.json", "w"))
+    out = C.build_community(str(data), datetime.now(timezone.utc), {}, {}, authored=str(ai))
+    assert out["rejected_files"] == [] and out["joint"]["threads"] == []

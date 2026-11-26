@@ -158,7 +158,7 @@ def build_community(root, now, known=None, ledgers=None, authored=None):
         (rejected.append({"file": "chat/" + fn, "errors": e[:3]}) if e else chats.append(c))
     threads = []
     for fn, t in _load(os.path.join(authored, "joint")):
-        if fn == "AUTH.json":
+        if fn in ("AUTH.json", "KEYS.json"):                                   # 키 등록부는 제안 스레드가 아니다
             continue
         e = ["JSON 오류"] if t is None else J.validate_thread(t, now, authored)
         if not e and J.auth_status(authored)["verified"]:
