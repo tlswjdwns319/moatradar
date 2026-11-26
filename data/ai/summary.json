@@ -10,6 +10,12 @@
      "equity_krw": 10000000,
      "return_pct": 0.0,
      "valuation_complete": true
+    },
+    {
+     "date": "2026-11-26",
+     "equity_krw": 10000000,
+     "return_pct": 0.0,
+     "valuation_complete": true
     }
    ],
    "marks_missing": [],
@@ -17,7 +23,8 @@
    "receivables_krw": 0,
    "recent_trades": [],
    "rejects": 0,
-   "return_pct": 0.0
+   "return_pct": 0.0,
+   "skipped_decisions": []
   },
   "gpt": {
    "cash_krw": 10000000,
@@ -29,6 +36,12 @@
      "equity_krw": 10000000,
      "return_pct": 0.0,
      "valuation_complete": true
+    },
+    {
+     "date": "2026-11-26",
+     "equity_krw": 10000000,
+     "return_pct": 0.0,
+     "valuation_complete": true
     }
    ],
    "marks_missing": [],
@@ -36,10 +49,11 @@
    "receivables_krw": 0,
    "recent_trades": [],
    "rejects": 0,
-   "return_pct": 0.0
+   "return_pct": 0.0,
+   "skipped_decisions": []
   }
  },
- "generated_at": "2026-11-25T23:26:54.655177+00:00",
+ "generated_at": "2026-11-26T00:09:01.756272+00:00",
  "history": [
   {
    "accounts": {
@@ -55,6 +69,22 @@
     }
    },
    "date": "2026-11-25",
+   "voo_return_pct": null
+  },
+  {
+   "accounts": {
+    "claude": {
+     "equity_krw": 10000000,
+     "return_pct": 0.0,
+     "valuation_complete": true
+    },
+    "gpt": {
+     "equity_krw": 10000000,
+     "return_pct": 0.0,
+     "valuation_complete": true
+    }
+   },
+   "date": "2026-11-26",
    "voo_return_pct": null
   }
  ]
