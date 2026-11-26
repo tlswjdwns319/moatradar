@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: moatradar-collect
@@ -49,12 +50,27 @@ jobs:
           git config user.email "moatradar-bot@users.noreply.github.com"
           git add data/paper
           if git diff --cached --quiet; then echo "변경 없음"; else git commit -m "data: paper trading"; bash .github/scripts/push-data.sh; fi
+      - name: Update pinned control panel (기존 고정 메시지 수정, 새 메시지 없음)
+        continue-on-error: true
+        env:
+          MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
+          MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+        run: python -m moatradar.ops_digest
       - name: Notify failure
         if: failure()
         env:
           MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
           MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
           GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: python -m moatradar notify-failure --detail "모의투자 단계에서 중단됨."
+      - name: Notify recovery (직전 실행이 실패였을 때만 1회)
+        if: success()
+        env:
+          MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
+          MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m moatradar notify-recovery --detail "모의투자"
 
 

@@ -158,6 +158,31 @@ def exec_main():
     return 0
 
 
+def trigger_main(quote=None, daily=None):
+    """aitrigger: 장중 조건 주문 실행기. 정규장이 아니면 바로 끝난다. 하는 일은 셋이다.
+    1) 청산과 익절 규칙을 장중 가격으로 판단해 매도 결정(order_type now)을 만든다(decide_main, 자율 승인된 계좌만 파일을 씀).
+    2) order_type now나 limit인 살아 있는 결정을 정규장 중 신선한 시세로 체결한다(지정가는 조건이 맞을 때만).
+    3) 체결이 있었을 때만 일반 실행을 한 번 더 돌려 요약을 갱신한다. 체결이 없으면 아무 파일도 안 바뀐다.
+    LLM을 부르지 않는다. 판단은 분석 파일에 미리 적혀 있고 이 함수는 가격 조건만 본다."""
+    from datetime import datetime, timezone
+    from . import autonomy, execute, joint
+    now = datetime.now(timezone.utc)
+    if not any(execute.session_open(m, now) for m in ("KR", "US")):
+        print("정규장 시간이 아님, 종료")
+        return 0
+    quote = quote or execute.yahoo_quote
+    daily = daily or execute.yahoo_daily
+    root = os.environ.get("AIROOT", "data/ai")
+    gate = autonomy.make_gate(autonomy.load(os.environ.get("AI_AUTONOMY", "ai/AUTONOMY.json")))
+    accounts = ["gpt", "claude"] + (["joint"] if joint.auth_status("ai")["verified"] else [])
+    decide_main(fetch=execute.live_fetch(daily, quote, now))
+    _, fills = execute.run(root, accounts, now, fetch=daily, gate=gate, quote=quote)
+    print(f"장중 체결 {len(fills)}건")
+    if fills:
+        execute.run(root, accounts, now, fetch=daily, gate=gate, mark_fetch=execute.live_fetch(daily, quote, now))   # 요약과 평가 갱신: 평가가도 체결에 쓴 실시간 시세로 맞춘다
+    return 0
+
+
 def demo_main():
     """aidemo: 임시 폴더에 시험 결정(Claude 계좌 VOO 50퍼센트, KODEX200 20퍼센트)을 만들어 끝까지 돌린다. 레포에 쓰지 않는다."""
     import tempfile
@@ -308,7 +333,7 @@ def decide_main(fetch=None):
     자율 모드가 아닌 계좌는 파일을 쓰지 않고 만들어질 결정만 출력한다(초안 전용). 보유 종목의 가격과 손실 청산 규칙은 최신 종가로 판단하고, 시세를 못 받으면 보류로 보고한다.
     접수되지 않은 채 만료된 청산 결정은 새 만료 시각으로 다시 만든다(접수된 결정은 그대로 둔다). 공동 계좌는 합의와 서명이 검증된 제안만 결정이 된다."""
     from datetime import datetime, timezone
-    from . import autonomy, evidence as E, joint, learning, rules, store, decision as D
+    from . import autonomy, evidence as E, joint, learning, journal, rules, store, decision as D
     from . import execute
     fetch = fetch or execute.yahoo_daily
     now = datetime.now(timezone.utc)
@@ -345,6 +370,7 @@ def decide_main(fetch=None):
                 continue                                    # 시장이 닫혀 있다가 만료된 청산은 같은 id로 새 만료 시각을 달아 다시 낸다
             existing.add(did)
         lessons = learning.load_lessons(authored, acct)
+        tcap = journal.tactical_cap(journal.build_report(authored, root, now.date(), known)["calibration"].get(acct))      # 판돈은 맞힌 만큼만(전술 칸 천장)
         adir = os.path.join(authored, "analysis", acct)
         approved = []
         for fn in sorted(os.listdir(adir)) if os.path.isdir(adir) else []:
@@ -379,7 +405,7 @@ def decide_main(fetch=None):
                     exiting.add(old.get("ticker"))
         for idx, (_, fn, a) in enumerate(approved):
             active = idx == len(approved) - 1                # 계좌마다 활성 분석은 가장 최근 승인본 하나. 옛 승인본은 이미 보유한 포지션의 청산 규칙에만 쓴다(진입과 재투자는 중복 배정되므로 안 만든다)
-            plan, errs = rules.entry_decisions(a, now, known, lessons, existing)
+            plan, errs = rules.entry_decisions(a, now, known, lessons, existing, tcap)
             if errs:
                 print(acct, fn, "거부(청산도 만들지 않음):", errs[:3])
                 continue

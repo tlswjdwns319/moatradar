@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T06:20:01.876868+00:00",
+ "built_at": "2026-11-26T08:45:03.367724+00:00",
  "items": [
   {
    "data": {},
@@ -670,6 +670,28 @@
    "ticker": "MU",
    "title": "Micron faces Taiwan uncertainty as labor dispute threatens expansion, report warns",
    "url": "https://finance.yahoo.com/technology/articles/micron-faces-taiwan-uncertainty-labor-055543451.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T08:45:03.367724+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T07:12:05+00:00",
+   "source_id": "src-9362e74cb5949e0c",
+   "ticker": "MU",
+   "title": "Micron Technology (MU) Products Are Exempt From New US Tariffs",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/micron-technology-mu-products-exempt-071205634.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T08:45:03.367724+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T06:30:51+00:00",
+   "source_id": "src-82e12c70b26a165d",
+   "ticker": "MU",
+   "title": "MU, SNDK, SKHY Jump As Nvidia Tests Kioxia Memory Fix — Analyst Presses Memory Giants For ‘Massive’ Buybacks",
+   "url": "https://stocktwits.com/news-articles/markets/equity/mu-sndk-skhy-nvidia-kioxia-memory-fix-analyst-memory-giants-buybacks/cNbxQFgR9ZK?.tsrc=rss",
    "verified": false
   }
  ],

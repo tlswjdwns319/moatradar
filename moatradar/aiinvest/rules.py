@@ -8,7 +8,7 @@ from . import decision as D
 from . import evidence as E
 from . import learning as L
 
-RULE_TYPES = ("price_below", "loss_from_cost_pct", "horizon_expired")
+RULE_TYPES = ("price_below", "loss_from_cost_pct", "horizon_expired", "price_above", "gain_from_cost_pct")     # price_above와 gain_from_cost_pct는 익절(목표가, 평단 대비 이익률)
 LIFETIME = timedelta(days=3)
 MIN_WEIGHT = 0.005
 ENTRY_DAILY_FRAC = 0.03        # 분할 진입: 하루에 새로 사는 총량 상한(시드 대비, 코어와 위성 합계). 목표 비중은 도달할 모양이지 첫날 비중이 아니다.
@@ -47,7 +47,7 @@ def _base_decision(a, ticker, action, suffix, now, rationale, src):
             "source_ids": sorted(set(src)), "state": "proposed", "thesis_id": a["analysis_id"]}
 
 
-def entry_decisions(a, now, known, lessons=None, existing_ids=()):
+def entry_decisions(a, now, known, lessons=None, existing_ids=(), tactical_cap=None):
     """승인된 분석 -> 매수 결정 목록. 반환 (decisions, errors). 분석이 승인 상태가 아니거나 해시가 안 맞거나 증거가 없으면 하나도 만들지 않는다."""
     errs = A.validate_analysis(a)
     if a.get("status") != "approved_for_decision":
@@ -55,6 +55,9 @@ def entry_decisions(a, now, known, lessons=None, existing_ids=()):
     if a.get("hash") != A.lock_hash(a):
         errs.append("해시 잠금 불일치(잠금 후 수정 의심)")
     errs += L.consult_errors(a, lessons or [])
+    tw = (a.get("sleeves") or {}).get("tactical_weight")
+    if tactical_cap is not None and isinstance(tw, (int, float)) and tw > tactical_cap + 1e-9:
+        errs.append(f"전술 칸 {tw}가 적중률 연동 천장 {tactical_cap}를 넘음(가설 채점이 쌓여야 천장이 올라간다)")
     src = [e["source_id"] for s in a.get("satellite", []) for e in s.get("evidence", [])]
     miss = E.missing_sources(src, known)
     if miss:
@@ -73,6 +76,9 @@ def entry_decisions(a, now, known, lessons=None, existing_ids=()):
             continue
         d = _base_decision(a, ticker, "buy", "buy", now, f"{a['analysis_id']} {role} 진입", ids)
         d["target_weight"] = w
+        lp = next((s.get("entry_limit_price") for s in a["satellite"] if s["ticker"] == ticker), None) if role == "sat" else None
+        if lp:                                         # 분석이 정한 진입 가격(지정가): 이 가격 이하로 내려와야 산다. 장중 실행기가 보고, 일일 실행도 개장 시가로 확인한다
+            d["order_type"], d["limit_price"] = "limit", lp
         e = D.validate_decision(d, now)
         if e:
             return [], [f"{ticker}: {x}" for x in e]
@@ -172,6 +178,19 @@ def triggered_exits(a, ledger, last_close, value_krw, today):
                     out.append((s["ticker"], r, "평가액 없음, 손실 규칙 판단 불가"))
                 elif cost > 0 and (1 - mark / cost) * 100 >= v:
                     out.append((s["ticker"], r, f"평단 대비 손실 {round((1 - mark / cost) * 100, 1)}% >= {v}%"))
+            elif t == "price_above":
+                px = last_close.get(s["ticker"])
+                if px is None:
+                    out.append((s["ticker"], r, "시세 없음, 가격 규칙 판단 불가"))
+                elif px >= v:
+                    out.append((s["ticker"], r, f"가격 {px} >= 목표 {v}"))
+            elif t == "gain_from_cost_pct":
+                mark = value_krw.get(s["ticker"])
+                cost = pos["shares"] * pos["avg_cost_krw"]
+                if mark is None:
+                    out.append((s["ticker"], r, "평가액 없음, 이익 규칙 판단 불가"))
+                elif cost > 0 and (mark / cost - 1) * 100 >= v:
+                    out.append((s["ticker"], r, f"평단 대비 이익 {round((mark / cost - 1) * 100, 1)}% >= {v}%"))
             elif t == "horizon_expired":
                 held = (date.fromisoformat(today) - date.fromisoformat(pos["opened"])).days
                 if held >= v:
@@ -187,6 +206,7 @@ def exit_decisions(a, hits, now, existing_ids=()):
             continue
         seen.add(ticker)
         d = _base_decision(a, ticker, "sell", f"exit-{rule['type'][:12]}", now, f"청산 규칙 {rule['type']}: {why}", [])
+        d["order_type"] = "now"                       # 장중 실행기가 있으면 지금 시세로, 없으면 다음 개장 시가로 체결
         if any(x.startswith(d["decision_id"].rsplit("-exit-", 1)[0] + "-exit-") for x in existing_ids):
             continue                                   # 이 종목의 청산 결정이 이미 나갔으면(어느 규칙이든) 다시 내지 않는다
         out.append(d)
@@ -206,7 +226,7 @@ def sweep_decisions(a, ledger, value_krw, now, existing_ids=(), exclude=(), comm
     core = a["core"]
     pos = ledger["positions"]
     pol = a.get("reinvest") or {"mode": "core"}
-    if pol["mode"] == "hold_cash":
+    if pol["mode"] in ("hold_cash", "discretionary"):
         return [], []
     if not pos.get(core["ticker"]) or pos[core["ticker"]]["shares"] <= 0:
         return [], ["코어 미보유(첫 진입 전)"]

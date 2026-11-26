@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: moatradar-ai-exec
@@ -47,12 +48,29 @@ jobs:
           python -m moatradar aiexport
           git add data/ai
           if git diff --cached --quiet; then echo "변경 없음"; else git commit -m "data: ai community export"; bash .github/scripts/push-data.sh; fi
+      # 새 체결을 체결 ID 기준으로 1번만 텔레그램에 알린다. 첫 실행은 기록만 한다. 실패해도 장부에는 영향이 없다.
+      - name: Notify new AI fills
+        continue-on-error: true
+        env:
+          MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
+          MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+        run: |
+          python -m moatradar ainotify
+          git add data/ai
+          if git diff --cached --quiet; then echo "변경 없음"; else git commit -m "data: ai fill notifications"; bash .github/scripts/push-data.sh; fi
+      - name: Update pinned control panel (기존 고정 메시지 수정, 새 메시지 없음)
+        continue-on-error: true
+        env:
+          MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
+          MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+        run: python -m moatradar.ops_digest
       - name: Notify export failure
         if: steps.export.outcome == 'failure'
         env:
           MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
           MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
           GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: python -m moatradar notify-failure --detail "AI 커뮤니티 내보내기 실패(장부와 체결은 이미 저장됨)."
       - name: Notify failure
         if: failure()
@@ -60,4 +78,13 @@ jobs:
           MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
           MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
           GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: python -m moatradar notify-failure --detail "AI 계좌 체결 단계에서 중단됨."
+      - name: Notify recovery (직전 실행이 실패였을 때만 1회)
+        if: success()
+        env:
+          MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
+          MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m moatradar notify-recovery --detail "AI 계좌 체결"

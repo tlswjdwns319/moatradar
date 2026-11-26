@@ -7,7 +7,7 @@ W = (pathlib.Path(__file__).resolve().parents[1] / ".github" / "workflows" / "ai
 def test_ai_exec_is_isolated_from_the_existing_engine():
     assert "group: moatradar-ai-exec" in W and "group: moatradar-collect" not in W      # 기존 엔진 실행 대기열을 막지 않는다
     adds = re.findall(r"git add (\S+)", W)
-    assert adds == ["data/ai", "data/ai"]                                                           # data/paper는 절대 안 건드린다
+    assert adds == ["data/ai", "data/ai", "data/ai"]                                                           # data/paper는 절대 안 건드린다
     assert "data/paper" not in W.replace("data/paper는", "")
     assert "python -m pytest -q" in W and W.index("pytest") < W.index("moatradar aiexec")   # 테스트가 먼저
     assert "failure()" in W and "push-data.sh" in W
@@ -17,7 +17,7 @@ E = (pathlib.Path(__file__).resolve().parents[1] / ".github" / "workflows" / "ai
 
 
 def test_evidence_workflow_is_manual_only_isolated_and_writes_only_data_ai():
-    assert "schedule:" not in E and "cron:" not in E and "workflow_dispatch" in E                       # 정기 실행은 사용자 승인 후에만
+    assert E.count("cron:") == 1 and 'cron: "30 7 * * 1-5"' in E and "workflow_dispatch" in E and "사용자 승인" in E     # 2026-11-26 사용자 승인된 평일 1회 정기 실행만 허용
     assert "group: moatradar-ai-evidence" in E and "moatradar-collect" not in E
     assert re.findall(r"git add (\S+)", E) == ["data/ai"]
     assert E.index("pytest") < E.index("moatradar aievidence")
@@ -55,3 +55,13 @@ def test_krverify_workflow_is_manual_only_and_writes_only_screen():
     assert "schedule:" not in k and "cron:" not in k and "workflow_dispatch" in k and "aikrverify" in k
     assert "group: moatradar-ai-krverify" in k and "git add data/ai/screen" in k and "ledgers" not in k
     assert "AUTONOMY" not in k and "aiexec" not in k and "aidecide" not in k
+
+
+def test_intraday_trigger_workflow_is_scoped():
+    t = open(".github/workflows/ai-trigger.yml", encoding="utf-8").read()
+    assert t.count("cron:") == 2 and 'cron: "*/15 0-6 * * 1-5"' in t and 'cron: "*/15 13-21 * * 1-5"' in t
+    assert "python -m moatradar aitrigger" in t and "git add data/ai" in t and "git add ." not in t and "git add -A" not in t
+    assert "moatradar-ai-exec" in t and "cancel-in-progress: false" in t
+    import re as _re
+    # 시세만 읽으므로 거래, 서명 관련 비밀은 없어야 한다. 텔레그램 알림용 두 개만 허용
+    assert set(_re.findall(r"secrets\.([A-Z0-9_]+)", t)) <= {"MOATRADAR_TG_TOKEN", "MOATRADAR_TG_CHAT_ID"}

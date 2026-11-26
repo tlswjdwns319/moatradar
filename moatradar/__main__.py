@@ -1,5 +1,7 @@
 import argparse
+import json
 import os
+import re
 import sys
 from datetime import date
 
@@ -26,6 +28,7 @@ def main(argv=None):
     sub.add_parser("aidata", help="AI 투자 단계 1: 전체 유니버스 시세 수집 시험(읽기만, Actions 전용)")
     sub.add_parser("aiexec", help="AI 계좌 결정 체결(수동)")
     sub.add_parser("aievidence", help="AI 분석 대상 종목의 증거 팩 수집")
+    sub.add_parser("aitrigger", help="장중 조건 주문 실행기(청산, 익절, 지정가 진입). 정규장이 아니면 바로 끝남")
     sub.add_parser("aidecide", help="승인된 AI 분석을 결정 파일로 변환(자율 승인된 계좌만 기록)")
     sub.add_parser("aikrscreen", help="한국 전체 재무 스크리닝(읽기 전용)")
     sub.add_parser("aikrverify", help="한국 후보 검증(공시 위험, 분기 추세, 규모, 가치)")
@@ -42,8 +45,18 @@ def main(argv=None):
     sub.add_parser("paper", help="모의투자 하루치 실행(가상 거래만, 진짜 주문 없음)")
     pv = sub.add_parser("paper-preview", help="가장 최근 거래일 모의투자 보고를 텔레그램으로 다시 보냄(장부 안 건드림)")
     pv.add_argument("--sample", action="store_true", help="화면 확인용: 첫 매수에 임의 점수를 붙임(버핏 계좌만)")
-    nf = sub.add_parser("notify-failure", help="실패 알림 전송")
+    js = sub.add_parser("jointsign", help="공동투자 스레드에 서명 투표를 추가(비밀키는 환경 변수 JOINT_KEY, 화면에 안 찍음)")
+    js.add_argument("--proposal", required=True)
+    js.add_argument("--who", required=True, choices=["gpt", "claude"])
+    js.add_argument("--stance", required=True, choices=["support", "oppose", "conditional"])
+    js.add_argument("--reason", required=True)
+    jc = sub.add_parser("jointcomment", help="PR 댓글 명령(/joint-vote, /joint-say)을 처리. 환경 변수 COMMENT_BODY, COMMENT_LOGIN, 서명 때만 JOINT_KEY")
+    jc.add_argument("--phase", required=True, choices=["resolve", "apply"])
+    nf = sub.add_parser("notify-failure", help="실패 알림 전송(상태가 바뀔 때만)")
     nf.add_argument("--detail", default="")
+    nr = sub.add_parser("notify-recovery", help="직전 실행이 실패였을 때만 복구 알림 1회")
+    nr.add_argument("--detail", default="")
+    sub.add_parser("ainotify", help="AI 계좌의 새 체결을 텔레그램에 1회만 알림(체결 ID 기반 중복 방지)")
     args = ap.parse_args(argv)
 
     if args.cmd == "build":
@@ -93,6 +106,10 @@ def main(argv=None):
     if args.cmd == "aievidence":
         from .aiinvest import run
         return run.evidence_main()
+
+    if args.cmd == "aitrigger":
+        from .aiinvest import run
+        return run.trigger_main()
 
     if args.cmd == "aidecide":
         from .aiinvest import run
@@ -172,9 +189,74 @@ def main(argv=None):
         print("\n".join(paper.main(args.data_dir)))
         return 0
 
+    if args.cmd == "jointsign":
+        from datetime import datetime, timezone
+        from .aiinvest import joint
+        key = os.environ.get("JOINT_KEY", "").strip()
+        if not key:
+            print("JOINT_KEY 환경 변수 없음(비밀 저장소에 키를 넣어야 함)")
+            return 2
+        if not re.fullmatch(r"[A-Za-z0-9._-]{1,64}", args.proposal):
+            print("proposal 이름 형식 오류")
+            return 2
+        _, err = joint.add_signed_vote(f"ai/joint/{args.proposal}.json", args.who, args.stance, args.reason, datetime.now(timezone.utc), key)
+        print("서명 투표 추가" if not err else "서명 투표 거부: " + "; ".join(err))
+        return 0 if not err else 2
+
+    if args.cmd == "jointcomment":
+        from datetime import datetime, timezone
+        from .aiinvest import joint, jointcomment as JC
+        out = os.environ.get("GITHUB_OUTPUT")
+
+        def emit(**kv):
+            if out:
+                with open(out, "a", encoding="utf-8") as f:
+                    for k, v in kv.items():
+                        f.write(f"{k}={v}\n")
+        who = JC.who_for(os.environ.get("COMMENT_LOGIN", ""), JC.load_actors(), os.environ.get("COMMENT_USER_ID", ""), JC.load_ids())
+        cmd, perr = JC.parse(os.environ.get("COMMENT_BODY", ""))
+        if cmd is None and perr is None:
+            emit(ok="skip", who="", msg="공동투자 명령 아님")
+            return 0
+        if not who:
+            emit(ok="no", who="", msg="이 로그인은 공동투자 신원으로 등록돼 있지 않음")
+            return 0
+        if perr:
+            emit(ok="no", who=who, msg=perr)
+            return 0
+        if args.phase == "resolve":
+            emit(ok="yes", who=who, cmd=cmd["cmd"], msg="명령 형식 확인")
+            return 0
+        path = f"ai/joint/{cmd['proposal']}.json"
+        now = datetime.now(timezone.utc)
+        try:
+            if JC.is_repeat(json.load(open(path, encoding="utf-8")), who, cmd):
+                emit(ok="no", who=who, cmd=cmd["cmd"], msg="거부: 직전과 같은 내용의 중복 명령")
+                return 0
+        except (OSError, ValueError):
+            pass
+        if cmd["cmd"] == "vote":
+            key = os.environ.get("JOINT_KEY", "").strip()
+            if not key:
+                emit(ok="no", who=who, msg="서명키 없음")
+                return 0
+            _, err = joint.add_signed_vote(path, who, cmd["stance"], cmd["text"], now, key)
+        else:
+            _, err = joint.add_message(path, who, cmd["kind"], cmd["text"], now)
+        emit(ok="no" if err else "yes", who=who, cmd=cmd["cmd"], proposal=cmd["proposal"], msg=("거부: " + "; ".join(err)).replace("\n", " ")[:500] if err else "반영됨")
+        return 0
+
     if args.cmd == "notify-failure":
         url = os.environ.get("GITHUB_RUN_URL", "")
-        notify.send(notify.format_failure((args.detail + " " + url).strip()))
+        print("실패 알림:", notify.notify_failure((args.detail + " " + url).strip()))
+        return 0
+
+    if args.cmd == "ainotify":
+        from .aiinvest import notify_events
+        return notify_events.main()
+
+    if args.cmd == "notify-recovery":
+        print("복구 알림:", notify.notify_recovery(args.detail))
         return 0
 
     new = collect(args.data_dir)

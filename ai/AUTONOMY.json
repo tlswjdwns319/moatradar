@@ -1,0 +1,40 @@
+{
+ "accounts": {
+  "claude": {
+   "autonomous": true,
+   "limits": {
+    "markets": [
+     "US",
+     "KR"
+    ],
+    "max_order_weight": 0.1,
+    "max_orders_per_day": 8
+   }
+  },
+  "gpt": {
+   "autonomous": true,
+   "limits": {
+    "markets": [
+     "US",
+     "KR"
+    ],
+    "max_order_weight": 0.1,
+    "max_orders_per_day": 8
+   }
+  },
+  "joint": {
+   "autonomous": true,
+   "limits": {
+    "markets": [
+     "US",
+     "KR"
+    ],
+    "max_order_weight": 0.1,
+    "max_orders_per_day": 8
+   }
+  }
+ },
+ "approved_at": "2026-11-26T06:47:58+00:00",
+ "approved_by": "user",
+ "kill_switch": false
+}

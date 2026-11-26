@@ -1,0 +1,60 @@
+name: moatradar-ai-trigger
+
+# 장중 조건 주문 실행기. 15분마다 깨어나서 정규장이 열려 있을 때만 일한다(닫혀 있으면 몇 초 만에 종료).
+# 하는 일: 분석에 미리 적힌 청산, 익절, 지정가 진입 조건을 현재가로 판단하고, 조건이 맞으면 그 가격으로 모의 체결한다. LLM을 부르지 않는다.
+# 생각(분석과 조건 작성)은 AI 세션이 하고, 실행은 이 기계가 한다. 사용자 승인(2026-11-26): 평일 한국장과 미국장 시간대.
+# 체결이 있을 때만 data/ai를 커밋하므로 불필요한 배포가 안 생긴다. 정지: ai/AUTONOMY.json의 kill_switch true 또는 이 워크플로 비활성화.
+# 간격을 늘려 Actions 사용 시간을 줄이려면 cron의 */15를 */30으로 바꾼다.
+on:
+  schedule:
+    - cron: "*/15 0-6 * * 1-5"      # 한국 정규장 09:00~15:30 KST (UTC 00:00~06:30)
+    - cron: "*/15 13-21 * * 1-5"    # 미국 정규장(서머타임 13:30, 겨울 14:30 ~ 20:00 또는 21:00 UTC)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: moatradar-ai-exec          # 일일 체결과 같은 그룹이라 장부를 동시에 쓰지 않는다
+  cancel-in-progress: false
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install deps
+        run: pip install -r requirements-dev.txt
+      - name: Intraday trigger (정규장이 아니면 바로 종료)
+        run: python -m moatradar aitrigger
+      - name: Commit only if something was filled
+        id: commit
+        run: |
+          git config user.name "moatradar-bot"
+          git config user.email "moatradar-bot@users.noreply.github.com"
+          git add data/ai
+          if git diff --cached --quiet; then echo "변경 없음"; echo "filled=no" >> "$GITHUB_OUTPUT"; else git commit -m "data: ai intraday fills"; bash .github/scripts/push-data.sh; echo "filled=yes" >> "$GITHUB_OUTPUT"; fi
+      # 체결이 있었던 실행에서만 알림과 고정 패널을 갱신한다(15분마다 불필요한 호출 방지). 실패해도 장부에는 영향 없음.
+      - name: Notify new AI fills
+        if: steps.commit.outputs.filled == 'yes'
+        continue-on-error: true
+        env:
+          MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
+          MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+        run: |
+          python -m moatradar ainotify
+          git add data/ai
+          if git diff --cached --quiet; then echo "변경 없음"; else git commit -m "data: ai fill notifications"; bash .github/scripts/push-data.sh; fi
+      - name: Update pinned control panel
+        if: steps.commit.outputs.filled == 'yes'
+        continue-on-error: true
+        env:
+          MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
+          MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+        run: python -m moatradar.ops_digest

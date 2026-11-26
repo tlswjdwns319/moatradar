@@ -10,15 +10,17 @@ from . import analysis as A
 from . import joint as J
 from . import learning as L
 from . import review as RV
+from . import journal as JR
 
 ACCOUNTS = ("base", "timing", "buffett", "gpt", "claude", "joint")
 LABELS = {"base": "기본 엔진", "timing": "타이밍 엔진", "buffett": "버핏 엔진", "gpt": "GPT 독립", "claude": "Claude 독립", "joint": "공동"}
 AUTHORS = ("gpt", "claude")
-KINDS = ("trade", "holding", "strategy", "reply")
+KINDS = ("trade", "holding", "strategy", "reply", "free")      # free: 형식 없는 자유 댓글. 쓸지 말지, 언제 쓸지는 AI가 정한다(할당량 없음)
 STANCES = ("agree", "disagree", "neutral")
 GRADES = ("A+", "A0", "B+", "B0", "C+", "C0", "D", "F")        # 사용자 요구 등급. hold_grade와 buy_grade 모두 이 척도 또는 null
 HOLD_ACTIONS = ("keep", "trim", "exit")
 MARKETS = ("US", "KR")
+FLOOD_PER_DAY = 40       # 댓글 부대 방지가 아니라 버그나 루프로 폭주할 때만 걸리는 기술적 천장. 작성자와 날짜당 이 개수 넘는 의견은 싣지 않는다. 하루 몇 개 써라는 뜻이 아니다.
 DISSENT_STEPS = 3                                                 # 등급 차이가 이 칸 이상이면 이견
 
 
@@ -31,7 +33,8 @@ def validate_opinion(o, known=None):
     err = []
     if not isinstance(o, dict):
         return ["객체가 아님"]
-    for k in ("opinion_id", "author", "account_id", "kind", "stance", "text", "created_at", "hash"):
+    free = o.get("kind") == "free"
+    for k in ("opinion_id", "author", "account_id", "kind", "text", "created_at", "hash") + (() if free else ("stance",)):
         if o.get(k) in (None, ""):
             err.append(f"필수 필드 없음: {k}")
     if err:
@@ -40,12 +43,12 @@ def validate_opinion(o, known=None):
         err.append("author 오류")
     if o["account_id"] not in ACCOUNTS:
         err.append("account_id 오류")
-    if o["kind"] not in KINDS or o["stance"] not in STANCES:
+    if o["kind"] not in KINDS or (o.get("stance") is not None and o["stance"] not in STANCES) or (not free and o.get("stance") is None):
         err.append("kind나 stance 오류")
     if o["kind"] == "reply" and not o.get("parent_id"):
         err.append("reply에는 parent_id 필요")
-    if not (20 <= len(o["text"].strip()) <= 2000):
-        err.append("본문은 20~2000자")
+    if not ((5 if free else 20) <= len(o["text"].strip()) <= 2000):
+        err.append("본문은 " + ("5" if free else "20") + "~2000자")
     try:
         datetime.fromisoformat(o["created_at"])
     except ValueError:
@@ -152,13 +155,22 @@ def build_community(root, now, known=None, ledgers=None, authored=None):
     for fn, o in _load(os.path.join(authored, "community", "opinions")):
         e = ["JSON 오류"] if o is None else validate_opinion(o, known)
         (rejected.append({"file": "opinions/" + fn, "errors": e[:3]}) if e else ops.append(o))
+    per, kept = {}, []
+    for o in sorted(ops, key=lambda x: x["created_at"]):                # 기술적 폭주 천장(FLOOD_PER_DAY)
+        k = (o["author"], o["created_at"][:10])
+        per[k] = per.get(k, 0) + 1
+        if per[k] > FLOOD_PER_DAY:
+            rejected.append({"file": "opinions/" + o["opinion_id"], "errors": [f"하루 {FLOOD_PER_DAY}개 초과(폭주 방지 천장)"]})
+        else:
+            kept.append(o)
+    ops = kept
     chats = []
     for fn, c in _load(os.path.join(authored, "chat")):
         e = ["JSON 오류"] if c is None else validate_chat(c)
         (rejected.append({"file": "chat/" + fn, "errors": e[:3]}) if e else chats.append(c))
     threads = []
     for fn, t in _load(os.path.join(authored, "joint")):
-        if fn in ("AUTH.json", "KEYS.json"):                                   # 키 등록부는 제안 스레드가 아니다
+        if fn in ("AUTH.json", "KEYS.json", "ACTORS.json"):                                   # 키 등록부는 제안 스레드가 아니다
             continue
         e = ["JSON 오류"] if t is None else J.validate_thread(t, now, authored)
         if not e and J.auth_status(authored)["verified"]:
@@ -167,7 +179,7 @@ def build_community(root, now, known=None, ledgers=None, authored=None):
             rejected.append({"file": "joint/" + fn, "errors": e[:3]})
         else:
             threads.append({"proposal_id": t["proposal_id"], "status": t["status"], "order": t["order"], "analyses": t["analyses"],
-                            "message_count": len(t["messages"]), "votes": [{k: v for k, v in x.items() if k != "signature"} | {"signed": bool(x.get("signature"))} for x in t["votes"]], "dissent": J.dissent_summary(t)})
+                            "message_count": len(t["messages"]), "messages": t["messages"], "votes": [{k: v for k, v in x.items() if k != "signature"} | {"signed": bool(x.get("signature"))} for x in t["votes"]], "dissent": J.dissent_summary(t)})
     analyses = []
     for fn, a in _load(os.path.join(authored, "analysis", "claude")) + _load(os.path.join(authored, "analysis", "gpt")):
         e = ["JSON 오류"] if a is None else A.validate_analysis(a)
@@ -177,7 +189,7 @@ def build_community(root, now, known=None, ledgers=None, authored=None):
             analyses.append({"analysis_id": a["analysis_id"], "author": a["author"], "account_id": a["account_id"], "status": a["status"], "created_at": a["created_at"],
                              "hash": a.get("hash"), "core": a["core"], "satellite": [{"ticker": s["ticker"], "weight": s["weight"], "thesis": s["thesis"],
                              "horizon_days": s["horizon_days"], "verified_evidence": sum(1 for x in s["evidence"] if x.get("verified"))} for s in a["satellite"]],
-                             "limits": a["limits"],
+                             "limits": a["limits"], "sleeves": a.get("sleeves"),
                              "cross_checks": [{"author": c.get("author"), "verdict": c.get("verdict"), "signed": bool(c.get("signature"))} for c in a.get("cross_checks") or [] if isinstance(c, dict)]})
     lessons = []
     for fn, l in _load(os.path.join(authored, "lessons", "claude")) + _load(os.path.join(authored, "lessons", "gpt")):
@@ -191,12 +203,14 @@ def build_community(root, now, known=None, ledgers=None, authored=None):
         for fn, r in _load(os.path.join(authored, "reviews", acc)):
             e = ["JSON 오류"] if r is None else RV.validate_review(r, known) + (RV.coverage_errors(r, ledgers[acc], lessons) if ledgers and acc in ledgers else [])
             (rejected.append({"file": f"reviews/{acc}/{fn}", "errors": e[:3]}) if e else reviews.append(r))
+    journal = JR.build_report(authored, root, now.date(), known)
+    rejected.extend(journal["rejected_files"])
     reviews.sort(key=lambda x: (x["as_of"], x["created_at"]), reverse=True)
     ops.sort(key=lambda x: x["created_at"], reverse=True)
     return {"generated_at": now.isoformat(), "accounts": [{"id": a, "label": LABELS[a], "kind": "existing" if a in ("base", "timing", "buffett") else ("joint" if a == "joint" else "ai")} for a in ACCOUNTS],
             "opinions": ops[:200], "ratings": ratings(ops), "chats": [dict(c, messages=c["messages"][-50:]) for c in chats][-20:],
             "joint": {"auth": J.auth_status(authored), "threads": threads}, "analyses": analyses, "reviews": reviews[:30],
-            "lessons": {"digest": L.lessons_digest(lessons), "recent": lessons[-30:]}, "rejected_files": rejected}
+            "lessons": {"digest": L.lessons_digest(lessons), "recent": lessons[-30:]}, "journal": journal, "rejected_files": rejected}
 
 
 def write_community(root, now, known=None, ledgers=None, authored=None):

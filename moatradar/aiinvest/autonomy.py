@@ -98,7 +98,20 @@ def make_gate(cfg, ai_dir="ai"):
         for f in ledger["fills"]:
             if f.get("side") == "buy" and str(f.get("recorded_at", ""))[:10] == today:
                 day_w[f["ticker"]] = day_w.get(f["ticker"], 0) + f["amount_krw"] / ledger["seed_krw"]
-        day_total = sum(day_w.values())                                     # 하루 총 매수 비중(벤치마크 포함)
+        # 이미 접수됐지만 아직 체결되지 않은 살아 있는 매수 결정은 오늘 체결될 수 있으므로 한도에 미리 넣는다.
+        # (이걸 빼면 어제 접수한 6퍼센트와 4퍼센트가 오늘 체결되는 날 새 6퍼센트 주문이 심사를 통과해 하루 10퍼센트 한도를 넘는다.)
+        filled_ids = {f.get("decision_id") for f in ledger["fills"]}
+        for d in decisions:
+            did = d.get("decision_id")
+            if d.get("action") != "buy" or did not in ledger.get("received", {}) or did in filled_ids or D.validate_decision(d, now):
+                continue
+            sz = d["target_weight"] if D.num(d.get("target_weight")) else (d["target_amount"] / ledger["seed_krw"] if D.num(d.get("target_amount")) else 0)
+            if d.get("ticker") not in BENCHMARK_TICKERS:
+                day_w[d.get("ticker")] = day_w.get(d.get("ticker"), 0) + sz
+        day_total = sum(day_w.values()) + sum(
+            (d["target_weight"] if D.num(d.get("target_weight")) else d["target_amount"] / ledger["seed_krw"])
+            for d in decisions if d.get("action") == "buy" and d.get("ticker") in BENCHMARK_TICKERS and d.get("decision_id") in ledger.get("received", {})
+            and d.get("decision_id") not in filled_ids and not D.validate_decision(d, now) and (D.num(d.get("target_weight")) or D.num(d.get("target_amount"))))
         for d in sorted(decisions, key=lambda x: (x.get("observed_at", ""), x.get("decision_id", ""))):
             did = d.get("decision_id")
             already = did in ledger.get("received", {})                    # 이미 접수된 결정은 한도 재심사 없이 계속 진행

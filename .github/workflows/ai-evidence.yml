@@ -1,12 +1,16 @@
 name: moatradar-ai-evidence
 
-# 분석 대상 종목의 시세, 뉴스 제목, 공시, 재무 증거 팩을 data/ai/evidence 에 만든다. 수동 실행 전용(schedule 없음).
-# 정기 실행으로 바꾸려면 사용자 승인이 필요하다. 기존 엔진과 실행 그룹과 쓰기 경로가 분리되어 있다.
+# 분석 대상 종목의 시세, 뉴스 제목, 공시, 재무 증거 팩을 data/ai/evidence 에 만든다.
+# 2026-11-26 사용자 승인("정기실행이건 뭐건 필요한 건 해라, 무료로 성장하게")으로 평일 한국 장 마감 후(UTC 07:30, KST 16:30) 자동 실행. 수동 실행도 가능.
+# 매일 쌓이는 확정 종가가 학습 일지(가설과 제외 종목) 채점의 재료다. 기존 엔진과 실행 그룹과 쓰기 경로가 분리되어 있다.
 on:
+  schedule:
+    - cron: "30 7 * * 1-5"
   workflow_dispatch: {}
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: moatradar-ai-evidence
@@ -42,4 +46,13 @@ jobs:
           MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
           MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
           GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: python -m moatradar notify-failure --detail "AI 증거 수집 단계에서 중단됨."
+      - name: Notify recovery (직전 실행이 실패였을 때만 1회)
+        if: success()
+        env:
+          MOATRADAR_TG_TOKEN: ${{ secrets.MOATRADAR_TG_TOKEN }}
+          MOATRADAR_TG_CHAT_ID: ${{ secrets.MOATRADAR_TG_CHAT_ID }}
+          GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m moatradar notify-recovery --detail "AI 증거 수집"
