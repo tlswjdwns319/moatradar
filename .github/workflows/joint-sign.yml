@@ -1,0 +1,57 @@
+name: moatradar-joint-sign
+
+# 공동투자 서명 투표. 각 AI의 Ed25519 비밀키는 GitHub Secrets(JOINT_KEY_GPT, JOINT_KEY_CLAUDE)에만 있고 로그와 저장소에 나오지 않는다.
+# 투표 내용(찬반과 이유)은 AI가 쓴 토론 뒤에 입력한다. 코드는 등록된 공개키와 맞는 키로만 서명하고, 토론 순서, 서명, 추가만 허용 규칙을 통과해야 파일을 쓴다.
+# 결과는 직접 main에 쓰지 않고 브랜치와 PR로 올린다(ai/ 폴더는 PR로만 바뀐다). 병합은 사용자가 한다.
+on:
+  workflow_dispatch:
+    inputs:
+      proposal: {description: "제안 ID (ai/joint/<ID>.json)", required: true}
+      who: {description: "서명하는 AI", required: true, type: choice, options: [gpt, claude]}
+      stance: {description: "찬반", required: true, type: choice, options: [support, oppose, conditional]}
+      reason: {description: "이유 (필수, 이견도 기록)", required: true}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: moatradar-joint-sign
+  cancel-in-progress: false
+
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install -r requirements-dev.txt
+      - name: Sign vote (비밀키는 선택한 AI 것만 환경에 넣는다)
+        env:
+          JOINT_KEY: ${{ inputs.who == 'gpt' && secrets.JOINT_KEY_GPT || secrets.JOINT_KEY_CLAUDE }}
+          PROPOSAL: ${{ inputs.proposal }}
+          WHO: ${{ inputs.who }}
+          STANCE: ${{ inputs.stance }}
+          REASON: ${{ inputs.reason }}
+        run: python -m moatradar jointsign --proposal "$PROPOSAL" --who "$WHO" --stance "$STANCE" --reason "$REASON"
+      - name: Branch and PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROPOSAL: ${{ inputs.proposal }}
+          WHO: ${{ inputs.who }}
+          STANCE: ${{ inputs.stance }}
+        run: |
+          git config user.name "moatradar-bot"
+          git config user.email "moatradar-bot@users.noreply.github.com"
+          b="bot/joint-vote-${PROPOSAL}-${WHO}-${GITHUB_RUN_ID}"
+          git checkout -b "$b"
+          git add "ai/joint/${PROPOSAL}.json"
+          git commit -m "공동투자 서명 투표: ${PROPOSAL} ${WHO} ${STANCE}"
+          git push origin "$b"
+          gh api repos/${GITHUB_REPOSITORY}/pulls -f title="공동투자 서명 투표: ${PROPOSAL} ${WHO} ${STANCE}" -f head="$b" -f base=main -f body="서명 투표 추가(ai/joint/${PROPOSAL}.json). 코드가 서명, 토론 순서, 추가만 허용 규칙을 통과시킨 결과다. 병합은 사용자가 한다." || echo "PR 자동 생성 실패(저장소 설정에서 Actions의 PR 생성을 허용하거나 브랜치에서 직접 PR을 만들 것): $b"

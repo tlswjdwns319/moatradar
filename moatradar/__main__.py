@@ -1,5 +1,6 @@
 import argparse
 import os
+import re
 import sys
 from datetime import date
 
@@ -43,6 +44,11 @@ def main(argv=None):
     sub.add_parser("paper", help="모의투자 하루치 실행(가상 거래만, 진짜 주문 없음)")
     pv = sub.add_parser("paper-preview", help="가장 최근 거래일 모의투자 보고를 텔레그램으로 다시 보냄(장부 안 건드림)")
     pv.add_argument("--sample", action="store_true", help="화면 확인용: 첫 매수에 임의 점수를 붙임(버핏 계좌만)")
+    js = sub.add_parser("jointsign", help="공동투자 스레드에 서명 투표를 추가(비밀키는 환경 변수 JOINT_KEY, 화면에 안 찍음)")
+    js.add_argument("--proposal", required=True)
+    js.add_argument("--who", required=True, choices=["gpt", "claude"])
+    js.add_argument("--stance", required=True, choices=["support", "oppose", "conditional"])
+    js.add_argument("--reason", required=True)
     nf = sub.add_parser("notify-failure", help="실패 알림 전송(상태가 바뀔 때만)")
     nf.add_argument("--detail", default="")
     nr = sub.add_parser("notify-recovery", help="직전 실행이 실패였을 때만 복구 알림 1회")
@@ -179,6 +185,20 @@ def main(argv=None):
         from . import paper
         print("\n".join(paper.main(args.data_dir)))
         return 0
+
+    if args.cmd == "jointsign":
+        from datetime import datetime, timezone
+        from .aiinvest import joint
+        key = os.environ.get("JOINT_KEY", "").strip()
+        if not key:
+            print("JOINT_KEY 환경 변수 없음(비밀 저장소에 키를 넣어야 함)")
+            return 2
+        if not re.fullmatch(r"[A-Za-z0-9._-]{1,64}", args.proposal):
+            print("proposal 이름 형식 오류")
+            return 2
+        _, err = joint.add_signed_vote(f"ai/joint/{args.proposal}.json", args.who, args.stance, args.reason, datetime.now(timezone.utc), key)
+        print("서명 투표 추가" if not err else "서명 투표 거부: " + "; ".join(err))
+        return 0 if not err else 2
 
     if args.cmd == "notify-failure":
         url = os.environ.get("GITHUB_RUN_URL", "")

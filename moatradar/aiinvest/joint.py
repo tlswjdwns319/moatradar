@@ -253,3 +253,35 @@ def dissent_summary(t):
     for v in t.get("votes", []):
         latest[v["author"]] = v
     return [{"author": w, "stance": v["stance"], "reason": v["reason"]} for w, v in latest.items() if v["stance"] != "support"]
+
+
+def add_signed_vote(path, who, stance, reason, now, private_b64, authored="ai"):
+    """스레드 파일에 서명 투표 하나를 추가한다. 추가한 결과가 검증(토론 순서, 서명, 추가만 허용)을 통과할 때만 쓴다.
+    두 AI의 마지막 투표가 현재 주문 해시에 모두 support면 status를 consensus로 바꾼다. 반환: (새 스레드, 오류 목록)."""
+    try:
+        old = json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError):
+        return None, ["스레드 파일을 읽을 수 없음"]
+    if who not in AUTHORS or stance not in STANCES:
+        return None, ["who나 stance 오류"]
+    if old.get("status") not in ("open", "consensus"):
+        return None, [f"스레드 상태가 {old.get('status')}라 투표 불가"]
+    keys = load_keys(authored)
+    pub = ((keys or {}).get("keys") or {}).get(who, {}).get("public")
+    if not pub:
+        return None, ["공개키가 등록되지 않음"]
+    try:
+        if S.fingerprint(S.public_of(private_b64)) != S.fingerprint(pub):
+            return None, ["비밀키가 등록된 공개키와 다름(다른 AI의 키로 서명 불가)"]
+    except Exception:
+        return None, ["비밀키 형식 오류"]
+    new = json.loads(json.dumps(old))
+    new["votes"] = list(old.get("votes", [])) + [sign_vote(old, who, stance, reason, now.isoformat(), private_b64)]
+    new["status"] = "open"
+    if consensus(new, now, authored):
+        new["status"] = "consensus"
+    err = validate_thread(new, now, authored) + vote_signature_errors(new, keys) + append_only_errors(old, new)
+    if err:
+        return None, err
+    json.dump(new, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
+    return new, []
