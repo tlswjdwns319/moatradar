@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T02:03:34.087439+00:00",
+ "built_at": "2026-11-26T02:20:12.384233+00:00",
  "items": [
   {
    "data": {
@@ -552,6 +552,41 @@
    "ticker": "005930.KS",
    "title": "보통주 주식수 2025-12-31 (DART)",
    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002820",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T02:20:12.384233+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T01:19:53+00:00",
+   "source_id": "src-9181a7bc6c643c5e",
+   "ticker": "005930.KS",
+   "title": "Tech Stocks Stall Into Thanksgiving: Will the AI Rebound Return?",
+   "url": "https://beincrypto.com/tech-stocks-stall-thanksgiving-nvidia-rebound/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 3566907371555.0,
+    "avg_vol20": 18027540.95,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 362500.0,
+    "last_close": 172800.0,
+    "last_date": "2026-11-26",
+    "low52": 100500.0,
+    "ret_12m": 0.6809338521400778,
+    "ret_1m": -0.2859504132231405,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T02:20:12.384233+00:00",
+   "kind": "market",
+   "published_at": "2026-11-26",
+   "source_id": "src-ef1b72fa21c84502",
+   "ticker": "005930.KS",
+   "title": "시세 요약 2026-11-26",
+   "url": null,
    "verified": false
   }
  ],

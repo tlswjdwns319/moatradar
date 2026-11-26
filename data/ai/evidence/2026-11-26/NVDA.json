@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T02:03:34.087439+00:00",
+ "built_at": "2026-11-26T02:20:12.384233+00:00",
  "items": [
   {
    "data": {},
@@ -583,6 +583,223 @@
    "kind": "financial",
    "published_at": "2026-02-25",
    "source_id": "src-1dd84fd610036cc8",
+   "ticker": "NVDA",
+   "title": "연간 재무 2026-01-25 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T02:20:12.384233+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T01:19:53+00:00",
+   "source_id": "src-bc87b0757e4346cb",
+   "ticker": "NVDA",
+   "title": "Tech Stocks Stall Into Thanksgiving: Will the AI Rebound Return?",
+   "url": "https://beincrypto.com/tech-stocks-stall-thanksgiving-nvidia-rebound/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 57470528660.127335,
+    "avg_vol20": 350820315.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 239.24000549316406,
+    "last_close": 149.3000030517578,
+    "last_date": "2026-11-25",
+    "low52": 125.52999877929688,
+    "ret_12m": -0.17175187173271567,
+    "ret_1m": -0.3149490622223081,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T02:20:12.384233+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-9eb9bf1c81cdb0d6",
+   "ticker": "NVDA",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0001045810-26-000075",
+      "end": "2026-07-26",
+      "filed": "2026-08-26",
+      "form": "10-Q",
+      "start": "2026-01-26",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0001045810-26-000075",
+      "end": "2026-07-26",
+      "filed": "2026-08-26",
+      "form": "10-Q",
+      "start": "2026-01-26",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0001045810-26-000075",
+      "end": "2026-07-26",
+      "filed": "2026-08-26",
+      "form": "10-Q",
+      "start": "2026-01-26",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001045810-26-000075",
+      "end": "2026-07-26",
+      "filed": "2026-08-26",
+      "form": "10-Q",
+      "start": "2026-01-26",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001045810-26-000075",
+      "end": "2026-07-26",
+      "filed": "2026-08-26",
+      "form": "10-Q",
+      "start": "2026-01-26",
+      "tag": "Revenues"
+     }
+    },
+    "shares_as_of": "2026-08-21",
+    "shares_outstanding": 24100000000,
+    "shares_provenance": {
+     "accn": "0001045810-26-000075",
+     "end": "2026-08-21",
+     "filed": "2026-08-26",
+     "form": "10-Q",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "capex": {
+      "end": "2026-07-26",
+      "start": "2026-01-26",
+      "val": 4434000000
+     },
+     "cfo": {
+      "end": "2026-07-26",
+      "start": "2026-01-26",
+      "val": 74421000000
+     },
+     "net_income": {
+      "end": "2026-07-26",
+      "start": "2026-01-26",
+      "val": 118010000000
+     },
+     "operating_income": {
+      "end": "2026-07-26",
+      "start": "2026-01-26",
+      "val": 117270000000
+     },
+     "revenue": {
+      "end": "2026-07-26",
+      "start": "2026-01-26",
+      "val": 177837000000
+     }
+    },
+    "ytd_quarter_end": "2026-07-26"
+   },
+   "fetched_at": "2026-11-26T02:20:12.384233+00:00",
+   "kind": "financial",
+   "published_at": "2026-08-26",
+   "source_id": "src-c0f4b84e6d783abd",
+   "ticker": "NVDA",
+   "title": "주식수와 최근 10-Q 누계 2026-07-26 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 206803000000,
+    "capex": 6042000000,
+    "cfo": 102718000000,
+    "equity": 157293000000,
+    "liabilities": 49510000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 120067000000,
+    "operating_income": 130387000000,
+    "period_end": "2026-01-25",
+    "period_start": "2025-01-27",
+    "provenance": {
+     "assets": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": "2025-01-27",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": "2025-01-27",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": "2025-01-27",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": "2025-01-27",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": "2025-01-27",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 215938000000
+   },
+   "fetched_at": "2026-11-26T02:20:12.384233+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-25",
+   "source_id": "src-b1e9da85fa329e4a",
    "ticker": "NVDA",
    "title": "연간 재무 2026-01-25 (SEC 10-K)",
    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",

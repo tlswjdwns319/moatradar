@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T02:03:34.087439+00:00",
+ "built_at": "2026-11-26T02:20:12.384233+00:00",
  "items": [
   {
    "data": {
@@ -398,6 +398,30 @@
    "ticker": "042700.KS",
    "title": "보통주 주식수 2025-12-31 (DART)",
    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312001230",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 115084424725.0,
+    "avg_vol20": 676110.45,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 409500.0,
+    "last_close": 150100.0,
+    "last_date": "2026-11-26",
+    "low52": 116100.0,
+    "ret_12m": 0.16809338521400785,
+    "ret_1m": -0.2624078624078624,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T02:20:12.384233+00:00",
+   "kind": "market",
+   "published_at": "2026-11-26",
+   "source_id": "src-8811eaeefb27542e",
+   "ticker": "042700.KS",
+   "title": "시세 요약 2026-11-26",
+   "url": null,
    "verified": false
   }
  ],
