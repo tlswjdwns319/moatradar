@@ -109,7 +109,19 @@ def test_joint_sell_design_and_realized_return():
     r = {"joint": {"US:ADBE": {"gpt": {"at": "2026-11-27T14:00:00Z", "buy_grade": "C0"},
                                 "claude": {"at": "2026-11-27T14:00:00Z", "hold_grade": "D"}}}}
     msg = NE.fmt(f, r)
-    assert "🔴 SONAR | 모의 매도 체결" in msg
-    assert "GPT 매수 등급: C0" in msg and "Claude 보유 등급: D" in msg
+    assert "🔴 SONAR | 공동투자 매도 체결" in msg and "공동투자 (모의투자)" in msg
+    assert "🤖 GPT 평가\n⭐ 매수 등급: C0\n🛡️ 보유 등급: 미평가" in msg
+    assert "✳️ Claude 평가\n⭐ 매수 등급: 미평가\n🛡️ 보유 등급: D" in msg
+    assert msg.index("🤖 GPT 평가") < msg.index("✳️ Claude 평가") < msg.index("💳 체결 내역") < msg.index("📊 매도 성과")
     assert "+19,000원" in msg and "+19.00%" in msg
     assert "실현 수익률" not in NE.fmt(dict(f, realized_krw=None), r)
+
+
+def test_joint_buy_message_is_visually_distinct_and_never_implies_real_money():
+    msg = NE.fmt({"account": "joint", "side": "buy", "market": "KR", "ticker": "005930"})
+    assert msg.startswith("🟢 SONAR | 공동투자 매수 체결")
+    assert "공동투자 (모의투자)" in msg
+    assert "🇰🇷 종목: 005930" in msg
+    assert "🤖 GPT 평가" in msg and "✳️ Claude 평가" in msg
+    assert msg.count("등급: 미평가") == 4
+    assert "📊 매도 성과" not in msg
