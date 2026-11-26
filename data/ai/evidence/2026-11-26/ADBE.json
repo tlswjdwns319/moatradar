@@ -1,0 +1,347 @@
+{
+ "built_at": "2026-11-26T00:08:55.538731+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T16:58:04+00:00",
+   "source_id": "src-f51faa5bcaf97599",
+   "ticker": "ADBE",
+   "title": "Adobe $47.5 Billion in Online Spend Expected Over Black Friday + Cyber Monday",
+   "url": "https://finance.yahoo.com/video/adobe-47-5-billion-online-165804671.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T16:04:24+00:00",
+   "source_id": "src-ccdbee912a6e4781",
+   "ticker": "ADBE",
+   "title": "Ten reasons the market is selling off again before Thanksgiving",
+   "url": "https://finance.yahoo.com/video/ten-reasons-the-market-is-selling-off-again-before-thanksgiving-160424234.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T14:56:38+00:00",
+   "source_id": "src-28e012d61d00b2f3",
+   "ticker": "ADBE",
+   "title": "Tanking gas prices could be the setup needed for strong holiday season",
+   "url": "https://finance.yahoo.com/video/tanking-gas-prices-could-be-the-setup-needed-for-strong-holiday-season-145638621.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T13:55:00+00:00",
+   "source_id": "src-07134700c325694c",
+   "ticker": "ADBE",
+   "title": "Santa at NYSE Ahead of Macy's Thanksgiving Day Parade: NYSE Content Update",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/santa-nyse-ahead-macys-thanksgiving-135500910.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T13:07:45+00:00",
+   "source_id": "src-a3de9f9119b018f5",
+   "ticker": "ADBE",
+   "title": "How Upcoming Earnings Will Impact Adobe (ADBE) Investors",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/upcoming-earnings-impact-adobe-adbe-130745110.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T13:00:05+00:00",
+   "source_id": "src-13e825c741ed4371",
+   "ticker": "ADBE",
+   "title": "Here is What to Know Beyond Why Adobe Inc. (ADBE) is a Trending Stock",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/know-beyond-why-adobe-inc-130005121.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T12:50:00+00:00",
+   "source_id": "src-690e46b883261e66",
+   "ticker": "ADBE",
+   "title": "Adobe's Cash Flow Strengthens: Can It Support Bigger Share Buybacks?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/adobes-cash-flow-strengthens-support-125000448.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T11:00:00+00:00",
+   "source_id": "src-e171ae489ae3cd87",
+   "ticker": "ADBE",
+   "title": "AI is crushing software stocks — and a debt wall looms: Chart of the Day",
+   "url": "https://finance.yahoo.com/markets/article/ai-is-crushing-software-stocks--and-a-debt-wall-looms-chart-of-the-day-110000479.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T08:33:02+00:00",
+   "source_id": "src-2c3fcc37132923b6",
+   "ticker": "ADBE",
+   "title": "Adobe Stock Is About 67% Below Its 2021 Record. Here's What I Think It Will Be Worth in 2030.",
+   "url": "https://www.fool.com/investing/2026/11/25/adobe-stock-is-about-67-below-its-2021-record-here-s-what-i-think-it-will-be-worth-in-2030/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 944365877.9635216,
+    "avg_vol20": 3968840.05,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 357.5299987792969,
+    "last_close": 232.8300018310547,
+    "last_date": "2026-11-25",
+    "low52": 193.41000366210938,
+    "ret_12m": -0.2667233248706449,
+    "ret_1m": -0.06253019303080798,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-758c289a3e192254",
+   "ticker": "ADBE",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T21:45:58+00:00",
+   "source_id": "src-27f36ec79e141cda",
+   "ticker": "ADBE",
+   "title": "Anthropic falls below IPO price as Nvidia gives back gains",
+   "url": "https://finance.yahoo.com/video/anthropic-falls-below-ipo-price-as-nvidia-gives-back-gains-214558309.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T21:14:30+00:00",
+   "source_id": "src-cd19c31274008c84",
+   "ticker": "ADBE",
+   "title": "Fake online stores and other holiday shopping scams to watch out for",
+   "url": "https://finance.yahoo.com/personal-finance/banking/article/fake-online-stores-and-other-holiday-shopping-scams-to-watch-out-for-151843206.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T15:29:00+00:00",
+   "source_id": "src-6016108b83b74e5f",
+   "ticker": "ADBE",
+   "title": "Asia-Pacific Digital Transformation Market: Size, Trends, and Forecast (2026-2034) Featuring Intelligence on Accenture, Google (Alphabet), IBM, Microsoft, Oracle, HPE, SAP, EMC (Dell EMC), Cognex, Adobe and Siemens",
+   "url": "https://finance.yahoo.com/technology/articles/asia-pacific-digital-transformation-market-152900939.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T14:29:00+00:00",
+   "source_id": "src-7340d9245ac37c2f",
+   "ticker": "ADBE",
+   "title": "Global Document Collaboration Market Report 2026: Size, Share, Trends and Forecast to 2030 | Capitalize on AI, Cloud and Secure Workflows with Microsoft, Google, Adobe and Box",
+   "url": "https://finance.yahoo.com/technology/articles/global-document-collaboration-market-report-142900939.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T13:55:00+00:00",
+   "source_id": "src-9ea58c64be19f3ae",
+   "ticker": "ADBE",
+   "title": "RH-ISAC Report: Familiar Fraud Tactics Expected to Arrive Through AI-Driven Traffic This Holiday Season",
+   "url": "https://finance.yahoo.com/technology/ai/articles/rh-isac-report-familiar-fraud-135500312.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T12:48:30+00:00",
+   "source_id": "src-1cba5e899942d79c",
+   "ticker": "ADBE",
+   "title": "Investors Might Be Making a Big Mistake by Underestimating Adobe’s AI Opportunity",
+   "url": "https://247wallst.com/investing/2026/11/24/investors-might-be-making-a-big-mistake-by-underestimating-adobes-ai-opportunity/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "filing",
+   "published_at": "2026-09-22",
+   "source_id": "src-ac7884c2512bc2a2",
+   "ticker": "ADBE",
+   "title": "10-Q 2026-09-22",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "filing",
+   "published_at": "2026-09-10",
+   "source_id": "src-ea339a4627f1263d",
+   "ticker": "ADBE",
+   "title": "8-K 2026-09-10",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000147/adbe-20260910.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "filing",
+   "published_at": "2026-09-08",
+   "source_id": "src-a05b88199d24cc50",
+   "ticker": "ADBE",
+   "title": "8-K 2026-09-08",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000144/adbe-20260902.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-17",
+   "source_id": "src-c3dbe1f73b13bd26",
+   "ticker": "ADBE",
+   "title": "8-K 2026-07-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000120/adbe-20260714.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-15",
+   "source_id": "src-f5c2ffa3ce9e973a",
+   "ticker": "ADBE",
+   "title": "10-Q 2026-06-15",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000112/adbe-20260529.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-11",
+   "source_id": "src-37a3ee559203ff30",
+   "ticker": "ADBE",
+   "title": "8-K 2026-06-11",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000109/adbe-20260608.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "filing",
+   "published_at": "2026-04-21",
+   "source_id": "src-3782d4dcefe88f64",
+   "ticker": "ADBE",
+   "title": "8-K 2026-04-21",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000101/adbe-20260415.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "filing",
+   "published_at": "2026-03-25",
+   "source_id": "src-bf67aef0b50918c5",
+   "ticker": "ADBE",
+   "title": "10-Q 2026-03-25",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000056/adbe-20260227.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "filing",
+   "published_at": "2026-03-12",
+   "source_id": "src-862e1b1ce4f49d39",
+   "ticker": "ADBE",
+   "title": "8-K 2026-03-12",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000048/adbe-20260309.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "filing",
+   "published_at": "2026-01-27",
+   "source_id": "src-998a0c71306a7053",
+   "ticker": "ADBE",
+   "title": "8-K 2026-01-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000019/adbe-20260126.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 29496000000,
+    "capex": 179000000,
+    "cfo": 10031000000,
+    "equity": 11623000000,
+    "liabilities": 17873000000,
+    "mixed_periods": false,
+    "net_income": 7130000000,
+    "operating_income": 8706000000,
+    "period_end": "2025-11-28",
+    "revenue": 23769000000
+   },
+   "fetched_at": "2026-11-26T00:08:55.538731+00:00",
+   "kind": "financial",
+   "published_at": "2025-11-28",
+   "source_id": "src-44200ef1e92a8f49",
+   "ticker": "ADBE",
+   "title": "연간 재무 2025-11-28 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  }
+ ],
+ "ticker": "ADBE"
+}
