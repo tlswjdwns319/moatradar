@@ -102,7 +102,7 @@ def make_gate(cfg, ai_dir="ai"):
                 why = "공동 승인 서명 검증 실패: " + ", ".join(joint_signature_errors(d, J.load_keys(ai_dir)))
             elif d.get("market") not in lim["markets"]:
                 why = "허용 시장 밖"
-            elif d.get("action") == "buy" and d.get("ticker") in BENCHMARK_TICKERS:
+            elif d.get("action") == "buy" and d.get("ticker") in BENCHMARK_TICKERS and d.get("market") == "US" and d.get("currency") == "USD":
                 if d.get("target_weight") is None and d.get("target_amount") is None:
                     why = "매수 크기(target_weight나 target_amount) 없음"
             elif d.get("action") == "buy":

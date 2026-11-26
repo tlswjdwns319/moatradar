@@ -267,3 +267,50 @@ def test_sweep_needs_a_held_core_valid_analysis_and_quotes(tmp_path, monkeypatch
     for bad_pol in (dict(mode="split", reason="r" * 12, targets=[{"ticker": "TSLA", "share": 1}]), dict(mode="split", reason="r" * 12, targets=[{"ticker": "VOO", "share": 0.8}, {"ticker": "ADBE", "share": 0.5}]),
                     dict(mode="yolo", reason="r" * 12), dict(mode="core", reason="짧")):
         assert AN.validate_analysis(dict(a, reinvest=bad_pol))                                                   # 분석에 없는 종목, 합 초과, 모르는 모드, 이유 없음 거부
+
+
+def put_analysis(ai, name, **kw):
+    a, _ = approved(**kw)
+    json.dump(a, open(ai / "analysis" / "claude" / name, "w"))
+    return a
+
+
+def fund_surplus(data):
+    led = S.load_ledger(str(data), "claude")
+    led["cash_krw"] += 1500000
+    S.save_ledger(str(data), led)
+
+
+def test_only_the_latest_approved_analysis_reinvests_and_older_ones_cannot_double_allocate(tmp_path, monkeypatch):
+    data, ai = hold_adbe(tmp_path, monkeypatch)
+    put_analysis(ai, "b.json", analysis_id="claude-2026-11-27-second", created_at="2026-11-27T00:00:00+00:00")
+    fund_surplus(data)
+    RUN.decide_main(fetch=bars)
+    fs = sweeps(data)
+    assert len(fs) == 1 and "second" in fs[0]                                           # 같은 현금에 분석마다 sweep이 따로 붙지 않는다
+    RUN.decide_main(fetch=bars)
+    assert sweeps(data) == fs
+
+
+def test_latest_analysis_hold_cash_policy_wins_over_an_older_core_policy(tmp_path, monkeypatch):
+    data, ai = hold_adbe(tmp_path, monkeypatch)
+    put_analysis(ai, "b.json", analysis_id="claude-2026-11-27-second", created_at="2026-11-27T00:00:00+00:00", reinvest={"mode": "hold_cash", "reason": "당분간 현금을 유지한다"})
+    fund_surplus(data)
+    RUN.decide_main(fetch=bars)
+    assert sweeps(data) == []
+
+
+def test_no_reinvest_into_a_ticker_with_a_live_pending_order_and_pending_sweeps_count_as_committed(tmp_path, monkeypatch):
+    data, ai = hold_adbe(tmp_path, monkeypatch)
+    fund_surplus(data)
+    now = datetime.now(timezone.utc)
+    pend = {"decision_id": "claude-pending-voo-0001", "account_id": "claude", "author": "claude", "model_id": "m", "strategy_version": "v", "ticker": "VOO", "market": "US", "currency": "USD",
+            "action": "buy", "target_weight": 0.05, "order_type": "next_open", "observed_at": now.isoformat(), "expires_at": (now + timedelta(days=2)).isoformat(), "rationale": "r", "source_ids": [], "state": "proposed"}
+    json.dump(pend, open(data / "decisions" / "claude" / "claude-pending-voo-0001.json", "w"))
+    RUN.decide_main(fetch=bars)
+    assert sweeps(data) == []                                                           # VOO에 접수 전 매수가 살아 있으면 재투자를 얹지 않는다
+    os.remove(data / "decisions" / "claude" / "claude-pending-voo-0001.json")
+    RUN.decide_main(fetch=bars)
+    assert len(sweeps(data)) == 1
+    led = S.load_ledger(str(data), "claude")
+    assert AU.BENCHMARK_TICKERS and AU.make_gate(AU.load(str(ai / "AUTONOMY.json")), str(ai))("claude", [dict(pend, ticker="VOO", market="KR", currency="KRW", target_weight=0.85, decision_id="x1")], led, now)[0] == []
