@@ -186,6 +186,23 @@ def demo_main():
     return 0
 
 
+WATCH_MAX = 30
+
+
+def watchlist(authored, acc):
+    """AI가 직접 정한 조사 종목. 형식이 틀리면 조용히 무시하지 않고 비운다(증거 수집이 잘못된 입력으로 깨지지 않게). 티커 형식과 개수 상한만 확인한다."""
+    import re
+    try:
+        j = json.load(open(os.path.join(authored, "research", acc, "watchlist.json"), encoding="utf-8"))
+        ts = j["tickers"]
+        if not isinstance(ts, list) or not isinstance(j.get("why"), str) or len(j["why"].strip()) < 20:
+            return set()
+        ok = [x for x in ts if isinstance(x, str) and re.fullmatch(r"[A-Z0-9][A-Z0-9.\-]{0,9}", x)]
+        return set(ok[:WATCH_MAX])
+    except (OSError, ValueError, KeyError, TypeError):
+        return set()
+
+
 def _watch_tickers(root, authored="ai"):
     """증거를 모을 종목: 분석 파일에 적힌 종목과 AI 계좌 보유 종목. 사람이 지정하지 않아도 판단 대상이 자동으로 따라온다."""
     t = set()
@@ -196,6 +213,8 @@ def _watch_tickers(root, authored="ai"):
                 a = json.load(open(os.path.join(base, acc, fn), encoding="utf-8"))
                 t.add(a["core"]["ticker"])
                 t |= {s["ticker"] for s in a.get("satellite", [])}
+    for acc in ("gpt", "claude"):                                                   # 각 AI가 스스로 정한 조사 대상(ai/research/<계좌>/watchlist.json)
+        t |= watchlist(authored, acc)
     for acc in ("gpt", "claude"):
         p = os.path.join(root, "ledgers", acc + ".json")
         if os.path.exists(p):
@@ -228,6 +247,7 @@ def evidence_main():
             cc = kr_codes.get(tk.split(".")[0])
             if cc:
                 from datetime import timedelta
+                fetchers["facts"] = lambda t, c=cc: dart.annual_facts(c, now.year)
                 fetchers["filings"] = lambda t, c=cc: json.loads(dart._get("list.json", {"corp_code": c, "bgn_de": (now - timedelta(days=120)).strftime("%Y%m%d"), "end_de": now.strftime("%Y%m%d"), "page_count": 30}).decode("utf-8"))
         pack, errs = E.collect(tk, mk, fetchers, now)
         errors += errs
