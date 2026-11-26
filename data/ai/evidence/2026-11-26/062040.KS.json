@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T04:42:19.498768+00:00",
+ "built_at": "2026-11-26T06:20:01.876868+00:00",
  "items": [
   {
    "data": {
@@ -314,6 +314,31 @@
    "source_id": "src-c6fef7b3b8dd6541",
    "ticker": "062040.KS",
    "title": "시세 요약 2026-11-25",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 32919182745.0,
+    "avg_vol20": 271647.5,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 333500.0,
+    "last_close": 95000.0,
+    "last_date": "2026-11-26",
+    "low52": 95000.0,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.3165467625899281,
+    "ret_1m": -0.421084704448507,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-26T06:20:01.876868+00:00",
+   "kind": "market",
+   "published_at": "2026-11-26",
+   "source_id": "src-9512daa836d814b1",
+   "ticker": "062040.KS",
+   "title": "시세 요약 2026-11-26",
    "url": null,
    "verified": false
   }

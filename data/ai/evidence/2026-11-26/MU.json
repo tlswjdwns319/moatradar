@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T04:42:19.498768+00:00",
+ "built_at": "2026-11-26T06:20:01.876868+00:00",
  "items": [
   {
    "data": {},
@@ -659,6 +659,17 @@
    "ticker": "MU",
    "title": "시세 요약 2026-11-25",
    "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T06:20:01.876868+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T05:55:43+00:00",
+   "source_id": "src-0b70040ebf758468",
+   "ticker": "MU",
+   "title": "Micron faces Taiwan uncertainty as labor dispute threatens expansion, report warns",
+   "url": "https://finance.yahoo.com/technology/articles/micron-faces-taiwan-uncertainty-labor-055543451.html?.tsrc=rss",
    "verified": false
   }
  ],

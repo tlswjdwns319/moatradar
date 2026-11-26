@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-26T04:42:19.498768+00:00",
+ "built_at": "2026-11-26T06:20:01.876868+00:00",
  "items": [
   {
    "data": {},
@@ -993,6 +993,72 @@
    "ticker": "NVDA",
    "title": "시세 요약 2026-11-25",
    "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T06:20:01.876868+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T05:33:34+00:00",
+   "source_id": "src-2e8c422120f2062a",
+   "ticker": "NVDA",
+   "title": "ANT, NVDA Slide Tests Investor Resolve, Software Firms Post Sharp Growth",
+   "url": "https://stocktwits.com/news-articles/markets/equity/ant-nvda-slide-tests-investor-resolve-software-firms-post-sharp-growth/cNbxO5FR9ZX?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T06:20:01.876868+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T05:32:55+00:00",
+   "source_id": "src-78d5e56719c4192b",
+   "ticker": "NVDA",
+   "title": "SpaceX Reportedly Slashes Some Nvidia Chip Rents — AI Researcher Sees Musk’s Edge In A GPU Glut",
+   "url": "https://stocktwits.com/news-articles/markets/equity/spacex-reportedly-slashes-nvidia-chip-rents-ai-researcher-musk-edge-gpu-glut/cNbxOPgR9ZQ?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T06:20:01.876868+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T05:31:37+00:00",
+   "source_id": "src-fad0c58a6226aa97",
+   "ticker": "NVDA",
+   "title": "Asian stocks rally as Taiwan, South Korea rebound; Nvidia risks linger",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-rally-taiwan-south-053137366.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T06:20:01.876868+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T05:21:53+00:00",
+   "source_id": "src-f57b17dbf764af87",
+   "ticker": "NVDA",
+   "title": "Asian shares rebound led by AI stocks after Wall Street pares sharp losses",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/asian-shares-rebound-led-ai-052153058.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T06:20:01.876868+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T05:20:02+00:00",
+   "source_id": "src-e823fe9995bc186a",
+   "ticker": "NVDA",
+   "title": "2 Ways Anthropic's IPO Pays Off for Alphabet Investors",
+   "url": "https://www.fool.com/investing/2026/11/26/2-ways-anthropic-s-ipo-pays-off-for-alphabet-investors/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-26T06:20:01.876868+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T04:22:55+00:00",
+   "source_id": "src-ae8950c09a5ff007",
+   "ticker": "NVDA",
+   "title": "Nvidia Reportedly Sold Its Most Advanced AI Chips to US Firms Controlled by Chinese Parents as Jensen Huang Set to Face Congress",
+   "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-reportedly-sold-most-advanced-042255874.html?.tsrc=rss",
    "verified": false
   }
  ],
