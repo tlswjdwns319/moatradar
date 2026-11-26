@@ -225,13 +225,14 @@ def test_surplus_cash_from_dividends_or_sales_is_reinvested_in_core_but_planned_
     RUN.decide_main(fetch=bars)
     fs = sweeps(data)
     d = json.load(open(data / "decisions" / "claude" / fs[0]))
-    assert len(fs) == 1 and d["ticker"] == "VOO" and d["action"] == "buy" and 0.1 < d["target_weight"] < 0.16
+    assert len(fs) == 1 and d["ticker"] == "VOO" and d["action"] == "buy" and 0.04 < d["target_weight"] <= 0.05      # 큰 여분(15퍼센트)도 하루 재투자 상한(5퍼센트)만큼만
     RUN.decide_main(fetch=bars)
     assert sweeps(data) == fs                                                            # 같은 날 중복 없음
 
 
 def test_sweep_needs_a_held_core_valid_analysis_and_quotes(tmp_path, monkeypatch):
     from moatradar.aiinvest import ledger as LG, rules as RL
+    monkeypatch.setattr(RL, "SWEEP_DAILY_FRAC", 1.0)                                      # 이 테스트는 여분 계산 자체를 본다(하루 상한은 아래와 별도 테스트에서 검증)
     a, _ = approved()
     now = datetime.now(timezone.utc)
     led = LG.new_ledger("claude")

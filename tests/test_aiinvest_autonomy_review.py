@@ -40,7 +40,7 @@ def test_gate_caps_weight_market_and_daily_orders_and_skips_everything_in_draft_
     ok, skipped = AU.make_gate(None)("gpt", ds, led, NOW)
     assert ok == [] and len(skipped) == 3 and "초안 전용" in skipped[0]["reason"]
     gate = AU.make_gate(cfg())
-    small = [dict(d, target_weight=0.05, ticker=t) for d, t in zip(ds, ("AAPL", "MSFT", "NVDA"))]
+    small = [dict(d, target_weight=0.03, ticker=t) for d, t in zip(ds, ("AAPL", "MSFT", "NVDA"))]
     ok, sk = gate("gpt", small, led, NOW)
     assert [d["decision_id"] for d in ok] == ["gpt-x-0", "gpt-x-1"] and "하루 주문 한도" in sk[0]["reason"]
     split = [dict(d, target_weight=0.05) for d in ds]                                  # 같은 종목을 결정 id만 바꿔 쪼개면 종목별 하루 누적 한도에 걸린다
@@ -64,13 +64,16 @@ def test_gate_caps_weight_market_and_daily_orders_and_skips_everything_in_draft_
 def test_benchmark_core_is_exempt_from_per_order_cap_but_still_counts_as_an_order_and_needs_a_size():
     led = L.new_ledger("gpt")
     gate = AU.make_gate(cfg())
-    big = edec(decision_id="gpt-core-1", account_id="gpt", author="gpt", ticker="VOO", target_weight=0.85)
-    assert [d["decision_id"] for d in gate("gpt", [big], led, NOW)[0]] == ["gpt-core-1"]                       # 시장 자체를 사는 건 한 번에 허용
-    stock = dict(big, decision_id="gpt-core-2", ticker="AAPL")
+    big = edec(decision_id="gpt-core-1", account_id="gpt", author="gpt", ticker="VOO", target_weight=0.08)
+    assert [d["decision_id"] for d in gate("gpt", [big], led, NOW)[0]] == ["gpt-core-1"]                       # 시장 자체를 사는 건 주문당 한도 없이 허용(하루 총량 안에서)
+    huge = dict(big, decision_id="gpt-core-huge", target_weight=0.85)
+    ok, sk = gate("gpt", [huge], led, NOW)
+    assert ok == [] and "하루 총 매수" in sk[0]["reason"]                                                  # 첫날 85퍼센트를 한 번에 사는 결정은 벤치마크여도 막힌다(분할 진입으로만 채운다)
+    stock = dict(big, decision_id="gpt-core-2", ticker="AAPL", target_weight=0.85)
     assert gate("gpt", [stock], led, NOW)[0] == []                                                          # 개별 종목 85퍼센트는 불가
     nosize = {k: v for k, v in big.items() if k != "target_weight"}
     assert "크기" in gate("gpt", [nosize], led, NOW)[1][0]["reason"]
-    three = [dict(big, decision_id=f"gpt-core-{i}") for i in range(3)]
+    three = [dict(big, decision_id=f"gpt-core-{i}", target_weight=0.03) for i in range(3)]
     assert len(gate("gpt", three, led, NOW)[0]) == 2                                                        # 하루 주문 건수 한도(2)는 벤치마크에도 적용
     assert "VOO" in AU.BENCHMARK_TICKERS and "AAPL" not in AU.BENCHMARK_TICKERS
 
@@ -210,3 +213,19 @@ def test_joint_account_needs_verified_keys_and_engine_rechecks_both_signatures(t
         del a["signature"]
     assert AU.make_gate(j, str(ai))("joint", [nosig], led, NOW)[0] == []
     assert 'joint.auth_status("ai")["verified"]' in inspect.getsource(RUN.exec_main)       # 인증 전에는 공동 장부 자체가 만들어지지 않는다
+
+
+def test_daily_total_buy_cap_counts_every_ticker_and_todays_fills_and_received_decisions_pass():
+    led = L.new_ledger("gpt")
+    gate = AU.make_gate(cfg())
+    mk = lambda i, t, w: edec(decision_id=f"gpt-cap-{i}", account_id="gpt", author="gpt", ticker=t, target_weight=w)
+    ok, sk = gate("gpt", [mk(1, "VOO", 0.06), mk(2, "AAPL", 0.05)], led, NOW)
+    assert [d["decision_id"] for d in ok] == ["gpt-cap-1"] and "하루 총 매수" in sk[0]["reason"]          # 종목이 달라도 합계가 0.10을 넘으면 막힌다
+    led["fills"] = [{"recorded_at": ISO, "side": "buy", "ticker": "MSFT", "amount_krw": 800000.0}]
+    ok, sk = gate("gpt", [mk(3, "VOO", 0.03)], led, NOW)
+    assert ok == [] and "하루 총 매수" in sk[0]["reason"]                                                   # 오늘 이미 체결된 매수도 합계에 들어간다
+    assert [d["decision_id"] for d in gate("gpt", [mk(4, "VOO", 0.02)], led, NOW)[0]] == ["gpt-cap-4"]
+    led["received"] = {"gpt-cap-3": {"at": ISO, "hash": "h"}}
+    assert [d["decision_id"] for d in gate("gpt", [mk(3, "VOO", 0.03)], led, NOW)[0]] == ["gpt-cap-3"]   # 이미 접수된 결정은 재심사하지 않는다
+    amt = edec(decision_id="gpt-cap-5", account_id="gpt", author="gpt", ticker="VOO", target_weight=None, target_amount=1500000.0)
+    assert "하루 총 매수" in gate("gpt", [amt], L.new_ledger("gpt"), NOW)[1][0]["reason"]                   # 금액 기준 주문도 같은 총량으로 환산한다
