@@ -29,6 +29,16 @@ def test_rank_and_stage2_with_failures():
     assert out[0]["mcap"] == 1e11 and round(out[0]["fcf_yield"], 3) == 0.392 and out[0]["liquid"] and out[1]["stage2_error"] == "ValueError"
 
 
+def test_stage1_parallel_matches_serial():
+    rows = [{"sj_div": "IS", "account_nm": "매출액", "thstrm_amount": "1", "frmtrm_amount": "1", "bfefrmtrm_amount": "1"}]
+    f = lambda c, y, d: ("000", rows)
+    a, b = {}, {}
+    codes = [f"{i:06d}" for i in range(30)]
+    K.run_stage1(codes, {}, f, a, 2025, workers=1)
+    K.run_stage1(codes, {}, f, b, 2025, workers=6)
+    assert a == b and len(b) == 30
+
+
 def test_stage1_resumes_and_respects_budget():
     calls = []
     def fetch(c, y, div):

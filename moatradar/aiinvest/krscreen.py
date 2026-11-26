@@ -69,27 +69,40 @@ def stage2(cands, shares_fn, price_fn, min_value_krw=5e8):
     return out
 
 
+def _one(c, names, fin_fetch, year):
+    try:
+        years, used = {}, None
+        for div in ("CFS", "OFS"):
+            status, rows = fin_fetch(c, year, div)
+            if rows:
+                years, used = krfin.extract(rows, year), div
+                break
+        m, why = stage1_metrics(years, names.get(c, "")) if years else (None, "재무 없음")
+        return {"m": m, "err": why, "div": used}
+    except Exception as e:
+        return {"m": None, "err": type(e).__name__}
+
+
 def run_stage1(codes, names, fin_fetch, state, year, budget_s=900, now=time.time, workers=1):
-    """state: {code: {"m":..., "err":...}}. 이미 처리한 종목은 건너뛰고 시간 예산 안에서 이어서 처리한다(하루 호출 한도 때문에 여러 번에 나눠 돈다)."""
+    """state: {code: {"m":..., "err":...}}. 이미 처리한 종목은 건너뛰고 시간 예산 안에서 이어서 처리한다(하루 호출 한도 때문에 여러 번에 나눠 돌 수 있다).
+    workers가 1보다 크면 묶음 단위로 병렬 호출하고, 묶음 사이에서만 예산을 확인한다."""
+    from concurrent.futures import ThreadPoolExecutor
     t0 = now()
+    todo = [c for c in codes if c not in state]
     done = 0
-    for c in codes:
-        if c in state:
-            continue
+    step = 1 if workers <= 1 else workers * 4
+    for i in range(0, len(todo), step):
         if now() - t0 > budget_s:
             break
-        try:
-            years, used = {}, None
-            for div in ("CFS", "OFS"):
-                status, rows = fin_fetch(c, year, div)
-                if rows:
-                    years, used = krfin.extract(rows, year), div
-                    break
-            m, why = stage1_metrics(years, names.get(c, "")) if years else (None, "재무 없음")
-            state[c] = {"m": m, "err": why, "div": used}
-        except Exception as e:
-            state[c] = {"m": None, "err": type(e).__name__}
-        done += 1
+        chunk = todo[i:i + step]
+        if workers > 1:
+            with ThreadPoolExecutor(max_workers=workers) as ex:
+                res = list(ex.map(lambda c: _one(c, names, fin_fetch, year), chunk))
+        else:
+            res = [_one(c, names, fin_fetch, year) for c in chunk]
+        for c, r in zip(chunk, res):
+            state[c] = r
+            done += 1
     return done
 
 
