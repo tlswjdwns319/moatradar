@@ -4,54 +4,21 @@ on:
   workflow_dispatch: {}
 
 permissions:
-  contents: write
-
-concurrency:
-  group: moatradar-collect
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  hedgetest:
+  krverify:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install test deps
+      - name: Install deps
         run: pip install -r requirements-dev.txt
-      - name: Offline tests
-        run: python -m pytest -q
-      - name: Hedge asset test
-        run: |
-          python -m moatradar hedgetest | tee hedge.log
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          cat hedge.log >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-      - name: Recent bars (price sanity check)
-        run: python -m moatradar bars
-      - name: Cash asset test (EXPERIMENTAL)
-        run: |
-          python -m moatradar cashtest | tee cash.log
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          cat cash.log >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-      - name: Buy timing test (EXPERIMENTAL)
-        run: |
-          python -m moatradar buytest | tee buy.log
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          cat buy.log >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-      - name: Commit result
-        run: |
-          git config user.name "moatradar-bot"
-          git config user.email "moatradar-bot@users.noreply.github.com"
-          git add data
-          if git diff --cached --quiet; then
-            echo "변경 없음"
-          else
-            git commit -m "data: hedge test"
-            bash .github/scripts/push-data.sh
-          fi
-
+      - name: KR verify (read-only, nothing committed)
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          AIROOT: data/ai
+        run: python -m moatradar aikrverify
