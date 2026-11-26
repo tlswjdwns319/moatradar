@@ -71,3 +71,29 @@ def test_tampered_or_uncross_checked_analysis_produces_no_decision(tmp_path, mon
     json.dump(a2, open(p, "w"))
     RUN.decide_main()
     assert not (data / "decisions").exists()
+
+
+def test_price_and_loss_rules_trigger_sell_decisions_and_missing_quotes_hold(tmp_path, monkeypatch):
+    data, ai = setup(tmp_path, monkeypatch, autonomous=True)
+    RUN.decide_main()
+    gate = AU.make_gate(AU.load(str(ai / "AUTONOMY.json")), str(ai))
+    now = datetime.now(timezone.utc) + timedelta(days=2)
+    E.run(str(data), ["claude"], now, fetch=bars, fetch_events=lambda s: ({}, {}), received_at=lambda d: d["observed_at"], gate=gate)
+    assert "ADBE" in S.load_ledger(str(data), "claude")["positions"]
+    crash = lambda sym: {"2026-11-26": (1380.0, 1385.0)} if sym == "KRW=X" else {"2026-11-26": (250.0, 250.0)}      # 종가 250 < 청산선 300
+    RUN.decide_main(fetch=crash)
+    sells = [json.load(open(data / "decisions" / "claude" / f)) for f in os.listdir(data / "decisions" / "claude") if "exit" in f]
+    assert len(sells) == 1 and sells[0]["action"] == "sell" and sells[0]["ticker"] == "ADBE"
+    RUN.decide_main(fetch=crash)
+    assert len([f for f in os.listdir(data / "decisions" / "claude") if "exit" in f]) == 1          # 중복 청산 결정 없음
+
+
+def test_quote_failure_makes_no_exit_decision(tmp_path, monkeypatch, capsys):
+    data, ai = setup(tmp_path, monkeypatch, autonomous=True)
+    RUN.decide_main()
+    E.run(str(data), ["claude"], datetime.now(timezone.utc) + timedelta(days=2), fetch=bars, fetch_events=lambda s: ({}, {}),
+          received_at=lambda d: d["observed_at"], gate=AU.make_gate(AU.load(str(ai / "AUTONOMY.json")), str(ai)))
+    def boom(sym):
+        raise OSError("down")
+    RUN.decide_main(fetch=boom)
+    assert not [f for f in os.listdir(data / "decisions" / "claude") if "exit" in f] and "판단 불가" in capsys.readouterr().out

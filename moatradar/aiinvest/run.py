@@ -255,11 +255,35 @@ def export_main():
     return 0
 
 
-def decide_main():
+def latest_marks(ledger, fetch):
+    """보유 종목의 최신 종가(현지통화)와 원화 평가액. 시세를 못 받은 종목은 빠진다(규칙이 판단 불가로 보류하게)."""
+    last, val, fx = {}, {}, None
+    for t, p in ledger["positions"].items():
+        if p["shares"] <= 0:
+            continue
+        try:
+            bars = fetch(t)
+            px = bars[max(bars)][1]
+            if p["currency"] == "USD":
+                fxb = fx if fx is not None else fetch("KRW=X")
+                fx = fxb
+                rate = fxb[max(fxb)][1]
+            else:
+                rate = 1.0
+            if px and px > 0 and rate and rate > 0:
+                last[t], val[t] = px, p["shares"] * px * rate
+        except Exception as e:
+            print("시세 실패(규칙 판단 보류):", t, type(e).__name__)
+    return last, val
+
+
+def decide_main(fetch=None):
     """aidecide: 승인된(approved_for_decision + 상대 AI 교차검증 + 해시 잠금) 분석만 결정 파일로 바꾼다. LLM 호출 없음, 비용 없음.
-    자율 모드가 아닌 계좌는 파일을 쓰지 않고 만들어질 결정만 출력한다(초안 전용). 가격 청산 규칙은 시세가 없어 여기서는 판단하지 않고 보류로 보고한다."""
+    자율 모드가 아닌 계좌는 파일을 쓰지 않고 만들어질 결정만 출력한다(초안 전용). 보유 종목의 가격과 손실 청산 규칙은 최신 종가로 판단하고, 시세를 못 받으면 보류로 보고한다."""
     from datetime import datetime, timezone
     from . import autonomy, evidence as E, learning, rules, store
+    from . import execute
+    fetch = fetch or execute.yahoo_daily
     now = datetime.now(timezone.utc)
     root = os.environ.get("AIROOT", "data/ai")
     authored = os.environ.get("AI_AUTHORED", "ai")
@@ -284,7 +308,8 @@ def decide_main():
             if a.get("status") != "approved_for_decision":
                 continue
             ds, errs = rules.entry_decisions(a, now, known, lessons, existing)
-            hits = rules.triggered_exits(a, led, {}, {}, now.date().isoformat())
+            last, val = latest_marks(led, fetch) if led["positions"] else ({}, {})
+            hits = rules.triggered_exits(a, led, last, val, now.date().isoformat())
             ds += rules.exit_decisions(a, hits, now, existing)
             for h in hits:
                 if "판단 불가" in h[2]:
