@@ -36,11 +36,11 @@ def test_default_is_draft_only_and_config_must_be_user_approved_with_sane_limits
 
 def test_gate_caps_weight_market_and_daily_orders_and_skips_everything_in_draft_only():
     led = L.new_ledger("gpt")
-    ds = [edec(decision_id=f"gpt-x-{i}", account_id="gpt", author="gpt") for i in range(3)]
+    ds = [edec(decision_id=f"gpt-x-{i}", account_id="gpt", author="gpt", ticker="AAPL") for i in range(3)]
     ok, skipped = AU.make_gate(None)("gpt", ds, led, NOW)
     assert ok == [] and len(skipped) == 3 and "초안 전용" in skipped[0]["reason"]
     gate = AU.make_gate(cfg())
-    small = [dict(d, target_weight=0.05, ticker=t) for d, t in zip(ds, ("VOO", "AAPL", "MSFT"))]
+    small = [dict(d, target_weight=0.05, ticker=t) for d, t in zip(ds, ("AAPL", "MSFT", "NVDA"))]
     ok, sk = gate("gpt", small, led, NOW)
     assert [d["decision_id"] for d in ok] == ["gpt-x-0", "gpt-x-1"] and "하루 주문 한도" in sk[0]["reason"]
     split = [dict(d, target_weight=0.05) for d in ds]                                  # 같은 종목을 결정 id만 바꿔 쪼개면 종목별 하루 누적 한도에 걸린다
@@ -48,7 +48,7 @@ def test_gate_caps_weight_market_and_daily_orders_and_skips_everything_in_draft_
     assert [d["decision_id"] for d in ok] == ["gpt-x-0", "gpt-x-1"] and "누적" in sk[0]["reason"]
     ok, sk = gate("gpt", [{k: v for k, v in dict(ds[0]).items() if k != "target_weight"}], led, NOW)
     assert ok == [] and "크기" in sk[0]["reason"]                                      # 크기 없는 매수는 한도 계산이 불가능하니 보류
-    led["fills"] = [{"recorded_at": ISO, "side": "buy", "ticker": "VOO", "amount_krw": 900000.0}]
+    led["fills"] = [{"recorded_at": ISO, "side": "buy", "ticker": "AAPL", "amount_krw": 900000.0}]
     assert gate("gpt", [dict(ds[0], target_weight=0.05)], led, NOW)[0] == []             # 오늘 이미 체결된 매수도 누적에 포함
     led["fills"] = []
     ok, sk = gate("gpt", [dict(ds[0], target_weight=0.2)], led, NOW)
@@ -59,6 +59,20 @@ def test_gate_caps_weight_market_and_daily_orders_and_skips_everything_in_draft_
     assert gate("gpt", [dict(ds[0], target_weight=0.05)], led, NOW)[0] == []
     led["received"] = {"gpt-x-0": {"at": ISO, "hash": "h"}}                           # 이미 접수된 결정은 한도 재심사로 막지 않는다
     assert [d["decision_id"] for d in gate("gpt", [dict(ds[0], target_weight=0.05)], led, NOW)[0]] == ["gpt-x-0"]
+
+
+def test_benchmark_core_is_exempt_from_per_order_cap_but_still_counts_as_an_order_and_needs_a_size():
+    led = L.new_ledger("gpt")
+    gate = AU.make_gate(cfg())
+    big = edec(decision_id="gpt-core-1", account_id="gpt", author="gpt", ticker="VOO", target_weight=0.85)
+    assert [d["decision_id"] for d in gate("gpt", [big], led, NOW)[0]] == ["gpt-core-1"]                       # 시장 자체를 사는 건 한 번에 허용
+    stock = dict(big, decision_id="gpt-core-2", ticker="AAPL")
+    assert gate("gpt", [stock], led, NOW)[0] == []                                                          # 개별 종목 85퍼센트는 불가
+    nosize = {k: v for k, v in big.items() if k != "target_weight"}
+    assert "크기" in gate("gpt", [nosize], led, NOW)[1][0]["reason"]
+    three = [dict(big, decision_id=f"gpt-core-{i}") for i in range(3)]
+    assert len(gate("gpt", three, led, NOW)[0]) == 2                                                        # 하루 주문 건수 한도(2)는 벤치마크에도 적용
+    assert "VOO" in AU.BENCHMARK_TICKERS and "AAPL" not in AU.BENCHMARK_TICKERS
 
 
 def test_engine_run_executes_nothing_without_approval_and_does_after(tmp_path):

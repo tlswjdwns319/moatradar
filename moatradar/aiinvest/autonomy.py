@@ -14,6 +14,11 @@ ACCOUNTS = ("gpt", "claude", "joint")
 MARKETS = ("US", "KR")
 
 
+# 시장 자체를 사는 벤치마크는 개별 종목 베팅이 아니라서 주문당 한도와 종목별 하루 누적 한도에서 뺀다(하루 주문 건수 한도는 그대로).
+# 설정 파일로 늘릴 수 없다. 코드에 고정.
+BENCHMARK_TICKERS = ("VOO", "VT")
+
+
 def load(path):
     try:
         return json.load(open(path, encoding="utf-8"))
@@ -97,6 +102,9 @@ def make_gate(cfg, ai_dir="ai"):
                 why = "공동 승인 서명 검증 실패: " + ", ".join(joint_signature_errors(d, J.load_keys(ai_dir)))
             elif d.get("market") not in lim["markets"]:
                 why = "허용 시장 밖"
+            elif d.get("action") == "buy" and d.get("ticker") in BENCHMARK_TICKERS:
+                if d.get("target_weight") is None and d.get("target_amount") is None:
+                    why = "매수 크기(target_weight나 target_amount) 없음"
             elif d.get("action") == "buy":
                 w = d.get("target_weight")
                 amt = d.get("target_amount")

@@ -122,3 +122,37 @@ def exit_decisions(a, hits, now, existing_ids=()):
             continue                                   # 이 종목의 청산 결정이 이미 나갔으면(어느 규칙이든) 다시 내지 않는다
         out.append(d)
     return out
+
+
+SWEEP_MIN_FRAC = 0.01          # 자산의 1퍼센트 미만 잔돈은 재투자하지 않는다(수수료 낭비)
+SWEEP_MIN_KRW = 100000
+SWEEP_CUSHION = 0.005          # 수수료와 슬리피지 여유
+
+
+def sweep_decision(a, ledger, value_krw, now, existing_ids=()):
+    """배당, 매도 대금, 청산 수익으로 생긴 여분 현금을 승인된 분석의 코어 종목에 재투자한다.
+    계획된 현금(코어와 아직 보유하거나 진입 전인 위성을 뺀 나머지)은 건드리지 않고, 완전히 팔린 위성의 몫과 실제 현금 증가분만 쓴다.
+    코어를 아직 안 샀으면(첫 진입 대기) 만들지 않는다. 평가액을 모르는 보유 종목이 있으면 만들지 않는다. 하루 한 건."""
+    if A.validate_analysis(a) or a.get("status") != "approved_for_decision" or a.get("hash") != A.lock_hash(a):
+        return None, ["분석 검증 실패"]
+    core = a["core"]
+    pos = ledger["positions"]
+    if not pos.get(core["ticker"]) or pos[core["ticker"]]["shares"] <= 0:
+        return None, ["코어 미보유(첫 진입 전)"]
+    if any(p["shares"] > 0 and t not in value_krw for t, p in pos.items()):
+        return None, ["평가액 없는 보유 종목 있음"]
+    equity = ledger["cash_krw"] + sum(r["amount_krw"] for r in ledger.get("receivables", [])) + sum(value_krw.get(t, 0) for t, p in pos.items() if p["shares"] > 0)
+    sold = {f["ticker"] for f in ledger["fills"] if f["side"] == "sell"}
+    sats = a.get("satellite", [])
+    pending = sum(s["weight"] for s in sats if s["ticker"] not in sold and not (pos.get(s["ticker"]) and pos[s["ticker"]]["shares"] > 0))   # 아직 안 산 위성 몫은 진입용으로 남겨둔다
+    plan_cash = max(0.0, 1 - core["weight"] - sum(s["weight"] for s in sats) + pending) * equity               # 처음부터 계획한 현금 비중 + 진입 대기분
+    excess = ledger["cash_krw"] - plan_cash - SWEEP_CUSHION * equity
+    if equity <= 0 or excess < max(SWEEP_MIN_FRAC * equity, SWEEP_MIN_KRW):
+        return None, []
+    w = int(excess / equity * 10000) / 10000
+    d = _base_decision(a, core["ticker"], "buy", "sweep-" + now.strftime("%Y%m%d"), now, f"{a['analysis_id']} 여분 현금 재투자(배당, 매도 대금, 수익)", [])
+    d["target_weight"] = w
+    if d["decision_id"] in existing_ids:
+        return None, []
+    e = D.validate_decision(d, now)
+    return (d, []) if not e else (None, e)
