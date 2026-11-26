@@ -129,18 +129,20 @@ SWEEP_MIN_KRW = 100000
 SWEEP_CUSHION = 0.005          # 수수료와 슬리피지 여유
 
 
-def sweep_decision(a, ledger, value_krw, now, existing_ids=()):
-    """배당, 매도 대금, 청산 수익으로 생긴 여분 현금을 승인된 분석의 코어 종목에 재투자한다.
-    계획된 현금(코어와 아직 보유하거나 진입 전인 위성을 뺀 나머지)은 건드리지 않고, 완전히 팔린 위성의 몫과 실제 현금 증가분만 쓴다.
-    코어를 아직 안 샀으면(첫 진입 대기) 만들지 않는다. 평가액을 모르는 보유 종목이 있으면 만들지 않는다. 하루 한 건."""
+def sweep_decisions(a, ledger, value_krw, now, existing_ids=()):
+    """배당, 매도 대금, 청산 수익으로 생긴 여분 현금의 재투자 결정들. 어디에 쓸지는 분석의 reinvest 정책(AI가 정함)을 따른다: 기본은 코어, hold_cash는 현금 유지, split은 비율 분할.
+    계획한 현금 비중, 진입 대기 중인 위성 몫, 수수료 여유는 건드리지 않고 잔돈은 무시한다. 코어를 아직 안 샀거나 보유 종목 평가액을 모르면 만들지 않는다. 종목당 하루 한 건. 반환 (결정 목록, 사유 목록)."""
     if A.validate_analysis(a) or a.get("status") != "approved_for_decision" or a.get("hash") != A.lock_hash(a):
-        return None, ["분석 검증 실패"]
+        return [], ["분석 검증 실패"]
     core = a["core"]
     pos = ledger["positions"]
+    pol = a.get("reinvest") or {"mode": "core"}
+    if pol["mode"] == "hold_cash":
+        return [], []
     if not pos.get(core["ticker"]) or pos[core["ticker"]]["shares"] <= 0:
-        return None, ["코어 미보유(첫 진입 전)"]
+        return [], ["코어 미보유(첫 진입 전)"]
     if any(p["shares"] > 0 and t not in value_krw for t, p in pos.items()):
-        return None, ["평가액 없는 보유 종목 있음"]
+        return [], ["평가액 없는 보유 종목 있음"]
     equity = ledger["cash_krw"] + sum(r["amount_krw"] for r in ledger.get("receivables", [])) + sum(value_krw.get(t, 0) for t, p in pos.items() if p["shares"] > 0)
     sold = {f["ticker"] for f in ledger["fills"] if f["side"] == "sell"}
     sats = a.get("satellite", [])
@@ -148,11 +150,22 @@ def sweep_decision(a, ledger, value_krw, now, existing_ids=()):
     plan_cash = max(0.0, 1 - core["weight"] - sum(s["weight"] for s in sats) + pending) * equity               # 처음부터 계획한 현금 비중 + 진입 대기분
     excess = ledger["cash_krw"] - plan_cash - SWEEP_CUSHION * equity
     if equity <= 0 or excess < max(SWEEP_MIN_FRAC * equity, SWEEP_MIN_KRW):
-        return None, []
-    w = int(excess / equity * 10000) / 10000
-    d = _base_decision(a, core["ticker"], "buy", "sweep-" + now.strftime("%Y%m%d"), now, f"{a['analysis_id']} 여분 현금 재투자(배당, 매도 대금, 수익)", [])
-    d["target_weight"] = w
-    if d["decision_id"] in existing_ids:
-        return None, []
-    e = D.validate_decision(d, now)
-    return (d, []) if not e else (None, e)
+        return [], []
+    targets = pol["targets"] if pol["mode"] == "split" else [{"ticker": core["ticker"], "share": 1.0}]
+    out = []
+    for t in targets:
+        held = pos.get(t["ticker"])
+        if t["ticker"] != core["ticker"] and not (held and held["shares"] > 0):
+            continue                                   # 위성은 이미 보유 중일 때만 추가 매수(새 진입은 분석 승인 절차로만)
+        w = int(excess * t["share"] / equity * 10000) / 10000
+        if w * equity < SWEEP_MIN_KRW:
+            continue
+        d = _base_decision(a, t["ticker"], "buy", "sweep-" + now.strftime("%Y%m%d"), now, f"{a['analysis_id']} 여분 현금 재투자(정책 {pol['mode']})", [])
+        d["target_weight"] = w
+        if d["decision_id"] in existing_ids:
+            continue
+        e = D.validate_decision(d, now)
+        if e:
+            return [], e
+        out.append(d)
+    return out, []

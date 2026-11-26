@@ -341,9 +341,8 @@ def decide_main(fetch=None):
             for h in hits:
                 if "판단 불가" in h[2]:
                     print(acct, fn, "보류:", h[0], h[2])
-            sw, swerr = rules.sweep_decision(a, led, val, now, existing) if val or not led["positions"] else (None, ["시세 없음"])
-            if sw:
-                ds.append(sw)
+            sw, swerr = rules.sweep_decisions(a, led, val, now, existing) if val or not led["positions"] else ([], ["시세 없음"])
+            ds += sw
             for d in ds:
                 write(acct, mode, d)
                 existing.add(d["decision_id"])

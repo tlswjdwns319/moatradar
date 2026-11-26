@@ -236,15 +236,34 @@ def test_sweep_needs_a_held_core_valid_analysis_and_quotes(tmp_path, monkeypatch
     now = datetime.now(timezone.utc)
     led = LG.new_ledger("claude")
     led["cash_krw"] = 10000000.0
-    assert RL.sweep_decision(a, led, {}, now) == (None, ["코어 미보유(첫 진입 전)"])        # 첫 진입 전에 현금 전부를 재투자하면 진입 결정과 겹친다
+    assert RL.sweep_decisions(a, led, {}, now) == ([], ["코어 미보유(첫 진입 전)"])        # 첫 진입 전에 현금 전부를 재투자하면 진입 결정과 겹친다
     led["positions"]["VOO"] = {"shares": 10.0, "avg_cost_krw": 700000.0, "market": "US", "currency": "USD", "opened": "2026-11-20"}
     led["positions"]["ADBE"] = {"shares": 5.0, "avg_cost_krw": 300000.0, "market": "US", "currency": "USD", "opened": "2026-11-20"}
-    assert RL.sweep_decision(a, led, {"VOO": 7000000.0}, now)[0] is None               # 평가액을 모르는 보유 종목이 있으면 판단 보류
+    assert RL.sweep_decisions(a, led, {"VOO": 7000000.0}, now)[0] == []               # 평가액을 모르는 보유 종목이 있으면 판단 보류
     bad = dict(a, hash="0" * 64)
-    assert RL.sweep_decision(bad, led, {"VOO": 7e6, "ADBE": 1.5e6}, now)[0] is None
-    d, err = RL.sweep_decision(a, led, {"VOO": 7e6, "ADBE": 1.5e6}, now)
-    assert err == [] and d["ticker"] == "VOO"
+    assert RL.sweep_decisions(bad, led, {"VOO": 7e6, "ADBE": 1.5e6}, now)[0] == []
+    ds, err = RL.sweep_decisions(a, led, {"VOO": 7e6, "ADBE": 1.5e6}, now)
+    d = ds[0]
+    assert err == [] and len(ds) == 1 and d["ticker"] == "VOO"
     led["positions"]["ADBE"]["shares"] = 0.0                                             # 위성을 청산했고 매도 기록이 있으면 그 몫도 재투자 대상
     led["fills"] = [{"side": "sell", "ticker": "ADBE"}]
-    d2, _ = RL.sweep_decision(a, led, {"VOO": 7e6}, now)
-    assert d2["target_weight"] > d["target_weight"]
+    d2 = RL.sweep_decisions(a, led, {"VOO": 7e6}, now)[0][0]
+    assert d2["target_weight"] > 0.05
+
+    from moatradar.aiinvest import analysis as AN
+    led["positions"]["ADBE"]["shares"] = 5.0
+    led["fills"] = []
+    def pol(**r):
+        b = dict(a, reinvest=r)
+        b.pop("hash"); b["hash"] = AN.lock_hash(b)
+        b["cross_checks"] = [{"author": "gpt", "verdict": "approve", "analyzed_hash": b["hash"], "at": "2026-11-26T00:00:00+00:00"}]
+        return b
+    val = {"VOO": 7e6, "ADBE": 1.5e6}
+    assert RL.sweep_decisions(pol(mode="hold_cash", reason="현금을 유지하는 판단"), led, val, now) == ([], [])      # 현금 유지도 정책
+    sp = RL.sweep_decisions(pol(mode="split", reason="수익은 보유 종목에도 나눈다", targets=[{"ticker": "VOO", "share": 0.5}, {"ticker": "ADBE", "share": 0.3}]), led, val, now)[0]
+    assert sorted(x["ticker"] for x in sp) == ["ADBE", "VOO"] and abs(sum(x["target_weight"] for x in sp) - 0.8 * d["target_weight"]) < 0.002   # 나머지 20퍼센트는 현금으로 남는다
+    led["positions"]["ADBE"]["shares"] = 0.0
+    assert [x["ticker"] for x in RL.sweep_decisions(pol(mode="split", reason="수익은 보유 종목에도 나눈다", targets=[{"ticker": "VOO", "share": 0.5}, {"ticker": "ADBE", "share": 0.5}]), led, {"VOO": 7e6}, now)[0]] == ["VOO"]   # 안 가진 위성에는 새 진입 안 함
+    for bad_pol in (dict(mode="split", reason="r" * 12, targets=[{"ticker": "TSLA", "share": 1}]), dict(mode="split", reason="r" * 12, targets=[{"ticker": "VOO", "share": 0.8}, {"ticker": "ADBE", "share": 0.5}]),
+                    dict(mode="yolo", reason="r" * 12), dict(mode="core", reason="짧")):
+        assert AN.validate_analysis(dict(a, reinvest=bad_pol))                                                   # 분석에 없는 종목, 합 초과, 모르는 모드, 이유 없음 거부
