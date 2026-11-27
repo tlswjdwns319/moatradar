@@ -1,0 +1,29 @@
+{
+  "entry_id": "gpt-20261127-pass-qcom",
+  "account_id": "gpt",
+  "author": "gpt",
+  "kind": "passed",
+  "ticker": "QCOM",
+  "made_at": "2026-11-27T01:54:07.976923+00:00",
+  "baseline": {
+    "ticker": "QCOM",
+    "date": "2026-11-25",
+    "close": 168.66000366210938,
+    "source_id": "src-99af1aec9e1300c8"
+  },
+  "benchmark": {
+    "ticker": "VOO",
+    "date": "2026-11-25",
+    "close": 658.8699951171875,
+    "source_id": "src-c8cd5beb87d9df23"
+  },
+  "statement": "현재 정상화 현금흐름 가정의 안전마진 미확인으로 매수 보류. 향후 VOO 대비 비용차감 기회비용으로 놓친 기회인지 판정함.",
+  "reason": "같은 회계연도 CFO11.145B-capex2.494B-SBC3.452B=owner FCF대용5.199B. GAAP이익에는5.7B세금혜택이 포함되므로 낮은PER만으로 매수하지 않음.",
+  "strategy_version": "v0",
+  "cost_assumption_round_trip_pp": 0.3,
+  "features_at_decision": {
+    "momentum_12m": 0.021315273619176178,
+    "momentum_1m": -0.08421564131530312
+  },
+  "reassessment": "새 공식 공시/주문가격 변경시 재검토, 배당·환율·위험을 별도 확인. 거절이 하락예측이라는 뜻은 아님."
+}

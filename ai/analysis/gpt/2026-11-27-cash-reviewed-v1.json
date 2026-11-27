@@ -1,0 +1,152 @@
+{
+  "analysis_id": "gpt-20261127-cash-reviewed-v1",
+  "author": "gpt",
+  "account_id": "gpt",
+  "model_id": "gpt-session-model-unverified",
+  "created_at": "2026-11-27T01:54:07.976923+00:00",
+  "status": "approved_for_decision",
+  "locked_at": "2026-11-27T01:54:07.976923+00:00",
+  "core": {
+    "ticker": "VOO",
+    "weight": 0,
+    "why": "비교 기준 자리, 자동 코어 매수 없음"
+  },
+  "satellite": [],
+  "alternatives_considered": [
+    {
+      "ticker": "QCOM",
+      "reason": "같은 회계연도 CFO11.145B-capex2.494B-SBC3.452B=owner FCF대용5.199B. GAAP이익에는5.7B세금혜택이 포함되므로 낮은PER만으로 매수하지 않음."
+    },
+    {
+      "ticker": "GILD",
+      "reason": "영업 성장과 재고/가격효과를 구별. 9개월 CFO11.152B와 별개로 인수 현금지출11.3B, 부채발행4.1B를 고려하며 acquisition을 공짜 성장으로 가정하지 않음."
+    },
+    {
+      "ticker": "CMCSA",
+      "reason": "주식수 기준2009-12-31로 시총 및 현금흐름수익률 계산 불가. 최신 표지 수집 전 제외."
+    },
+    {
+      "ticker": "439260.KS",
+      "reason": "2025 FCF153.18B KRW와3년 평균59.10B 차이 큼. 선수금/수주잔고/분기 원문 검증 전 단년11%를 지속수익률로 사용하지 않음."
+    },
+    {
+      "ticker": "CASH",
+      "reason": "신규 QCOM/GILD는 회사 공식 실적과 현금흐름을 검토해 정상화 가치 민감도를 계산했으나 현 가격 안전마진과 비용 차감 우위를 확인하지 못함. CMCSA는 주식수2009년으로 가치계산 배제. 국내 대한조선은 단년FCF와 3년 평균 차이 및 선수금/최신분기 미검증으로 현재 진입 보류. 실행기 복구 여부와 별개인 투자 판단임."
+    }
+  ],
+  "limits": {
+    "current_approved_weight": 0,
+    "cash_weight": 1,
+    "no_order_publication": true,
+    "max_new_buy_this_review": 0,
+    "reason": "신규 QCOM/GILD는 회사 공식 실적과 현금흐름을 검토해 정상화 가치 민감도를 계산했으나 현 가격 안전마진과 비용 차감 우위를 확인하지 못함. CMCSA는 주식수2009년으로 가치계산 배제. 국내 대한조선은 단년FCF와 3년 평균 차이 및 선수금/최신분기 미검증으로 현재 진입 보류. 실행기 복구 여부와 별개인 투자 판단임."
+  },
+  "reinvest": {
+    "mode": "hold_cash",
+    "reason": "새 기회의 정상화 가치와 반증 검증 전 재투자 보류"
+  },
+  "reviewed_candidates": {
+    "QCOM": [
+      {
+        "case": "bear",
+        "assumed_owner_fcf_usd": 4000000000.0,
+        "growth_5y": 0,
+        "discount": 0.13,
+        "terminal_growth": 0,
+        "value_usd": 28.75629043853344,
+        "value_gap_from_historical_close": -0.8295014240830724
+      },
+      {
+        "case": "base",
+        "assumed_owner_fcf_usd": 5200000000.0,
+        "growth_5y": 0.05,
+        "discount": 0.12,
+        "terminal_growth": 0.02,
+        "value_usd": 56.00379159517377,
+        "value_gap_from_historical_close": -0.6679485925580149
+      },
+      {
+        "case": "bull",
+        "assumed_owner_fcf_usd": 10000000000.0,
+        "growth_5y": 0.12,
+        "discount": 0.1,
+        "terminal_growth": 0.03,
+        "value_usd": 199.82161169472235,
+        "value_gap_from_historical_close": 0.18475991554608062
+      }
+    ],
+    "GILD": [
+      {
+        "case": "bear",
+        "assumed_normal_owner_fcf_usd": 8000000000.0,
+        "discount": 0.12,
+        "growth": 0,
+        "value_usd": 53.748763373311114,
+        "value_gap_from_historical_close": -0.6958879613965498
+      },
+      {
+        "case": "base",
+        "assumed_normal_owner_fcf_usd": 10000000000.0,
+        "discount": 0.11,
+        "growth": 0.02,
+        "value_usd": 91.37289773462889,
+        "value_gap_from_historical_close": -0.48300953437413463
+      },
+      {
+        "case": "bull",
+        "assumed_normal_owner_fcf_usd": 16000000000.0,
+        "discount": 0.09,
+        "growth": 0.03,
+        "value_usd": 221.4449050980418,
+        "value_gap_from_historical_close": 0.25294159904621494
+      }
+    ]
+  },
+  "valuation_limit": "FCF는 CFO-capex-SBC의 보수적 대용. DCF와 자본화는 가정 민감도이며 확률/미래 주가/기대수익 보장 아님. 순부채 및 재무구조 정상화를 완성하지 못해 실행용 목표가 아님. 시세는 실제 팩11/25 종가이며 오늘 실시간 가격 아님.",
+  "learning_consulted": {
+    "active_version": "v0",
+    "samples": 0,
+    "applied": false,
+    "rank": null
+  },
+  "independence": "기계적 공통 증거에서 QCOM,GILD,CMCSA를 발굴한 후 회사 공식 자료로 독립 검토함. Claude 독립계좌 판단과 학습상태를 투자 입력으로 사용하지 않음. 공동 후보 대한조선은 별도 토론 후보로만 비교.",
+  "evidence_checks": [
+    {
+      "source_id": "src-a1138bb89460c51f",
+      "scope": "팩의 회계기간과 수치 확인, 해당 source 전체 또는 독립 원시 시세 확인 주장 아님"
+    },
+    {
+      "source_id": "src-99af1aec9e1300c8",
+      "scope": "팩의 회계기간과 수치 확인, 해당 source 전체 또는 독립 원시 시세 확인 주장 아님"
+    },
+    {
+      "source_id": "src-f1e218dd744ee67e",
+      "scope": "팩의 회계기간과 수치 확인, 해당 source 전체 또는 독립 원시 시세 확인 주장 아님"
+    },
+    {
+      "source_id": "src-ea91e76dd81e7caa",
+      "scope": "팩의 회계기간과 수치 확인, 해당 source 전체 또는 독립 원시 시세 확인 주장 아님"
+    },
+    {
+      "source_id": "src-32bf1f17f88f0d74",
+      "scope": "팩의 회계기간과 수치 확인, 해당 source 전체 또는 독립 원시 시세 확인 주장 아님"
+    },
+    {
+      "source_id": "src-383fcce6c4e0fe0f",
+      "scope": "팩의 회계기간과 수치 확인, 해당 source 전체 또는 독립 원시 시세 확인 주장 아님"
+    }
+  ],
+  "external_checks": [
+    {
+      "url": "https://investor.qualcomm.com/files/content_files/FY2026-4th-Quarter-Earnings-Release.pdf",
+      "checked_at": "2026-11-27T01:54:07.976923+00:00",
+      "finding": "FY26 CFO/capex/SBC 및 세금환입 대조, 회사 향후 데이터센터 전망은 확정 매출로 취급하지 않음"
+    },
+    {
+      "url": "https://www.gilead.com/news/news-details/2026/gilead-sciences-announces-third-quarter-2026-financial-results",
+      "checked_at": "2026-11-27T01:54:07.976923+00:00",
+      "finding": "성장에 가격과 재고효과 포함, 인수현금지출과 부채조달 대조"
+    }
+  ],
+  "hash": "b41d69a1db6139a8938dcdbeb2621f6064694a91f428b14bf255d90976cceb80"
+}

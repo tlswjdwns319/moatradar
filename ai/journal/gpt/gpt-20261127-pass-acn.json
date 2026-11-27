@@ -1,0 +1,31 @@
+{
+  "entry_id": "gpt-20261127-pass-acn",
+  "account_id": "gpt",
+  "author": "gpt",
+  "kind": "passed",
+  "ticker": "ACN",
+  "made_at": "2026-11-27T02:37:38.912289+00:00",
+  "baseline": {
+    "ticker": "ACN",
+    "date": "2026-11-25",
+    "close": 240.49000549316406,
+    "source_id": "src-31aabdbce9d3af33"
+  },
+  "benchmark": {
+    "ticker": "VOO",
+    "date": "2026-11-25",
+    "close": 658.8699951171875,
+    "source_id": "src-c8cd5beb87d9df23"
+  },
+  "statement": "고객 수주 증가에도 현재 가치 안전마진 미확인으로 매수 보류. 이후 VOO 대비 흐름으로 놓친 기회인지 평가함.",
+  "reason": "주식보상 차감 FCF대용 및 회사기준 약596m 주식수 사용. 기초가치약205달러 대비팩종가240.49달러,가치우위 미확인. 데이터팩의 오래된 주식수는 평가에 사용하지 않음.",
+  "strategy_version": "v0",
+  "cost_assumption_round_trip_pp": 0.3,
+  "valuation_sensitivity_usd": {
+    "bear": 122.8725477542592,
+    "base": 204.92792351998233,
+    "bull": 290.04850367171
+  },
+  "valuation_method": "FCF대용9.520165B, 주식596m가정. 성장/할인율/영구성장 bear0%/13%/0%,base5%/11%/2%,bull8%/10%/3%. 현재가치 민감도이며 미래주가/확률가중 기대수익 아님. 순부채와재투자 정상화 추가 필요.",
+  "reassessment": "새공시,고객수요/현금전환 변화,가격 안전마진 확보시 즉시재검토."
+}
