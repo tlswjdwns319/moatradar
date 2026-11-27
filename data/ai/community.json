@@ -528,7 +528,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-27T17:50:56.494360+00:00",
+ "generated_at": "2026-11-27T17:53:47.604539+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -756,7 +756,7 @@
      "price_problems": {
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 278500.0,
+     "reference_close": 270500.0,
      "status": "pending"
     },
     "quant": {
@@ -1034,7 +1034,7 @@
       "claude": "price_basis 또는 approval.max_buy_price 없음",
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 418500.0,
+     "reference_close": 387500.0,
      "status": "pending"
     },
     "quant": {
@@ -1310,7 +1310,7 @@
       "claude": "price_basis 또는 approval.max_buy_price 없음",
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 38500.0,
+     "reference_close": 36200.0,
      "status": "pending"
     },
     "quant": {
@@ -1612,17 +1612,95 @@
     },
     "quant_v2": {
      "authorizes_order": false,
-     "components": {},
-     "coverage": 0,
+     "components": {
+      "fcf_positive_fraction": {
+       "full_at": 1,
+       "points": 10,
+       "value": 1.0,
+       "weight": 10,
+       "zero_at": 0
+      },
+      "historical_discount_pct": {
+       "full_at": 30,
+       "points": null,
+       "value": null,
+       "weight": 5,
+       "zero_at": -20
+      },
+      "interest_cover": {
+       "full_at": 12,
+       "points": null,
+       "value": null,
+       "weight": 8,
+       "zero_at": 1
+      },
+      "net_buyback_yield_pct": {
+       "full_at": 5,
+       "points": null,
+       "value": null,
+       "weight": 5,
+       "zero_at": -5
+      },
+      "net_debt_ebitda": {
+       "full_at": 0,
+       "points": null,
+       "value": null,
+       "weight": 12,
+       "zero_at": 5
+      },
+      "net_retention_pct": {
+       "full_at": 120,
+       "points": null,
+       "value": null,
+       "weight": 10,
+       "zero_at": 85
+      },
+      "owner_fcf_yield_pct": {
+       "full_at": 10,
+       "points": null,
+       "value": null,
+       "weight": 15,
+       "zero_at": 2
+      },
+      "per_peer_ratio": {
+       "full_at": 0.7,
+       "points": null,
+       "value": null,
+       "weight": 10,
+       "zero_at": 1.5
+      },
+      "per_share_fcf_cagr_pct": {
+       "full_at": 20,
+       "points": 6.314,
+       "value": 13.67791654328554,
+       "weight": 8,
+       "zero_at": -10
+      },
+      "recurring_revenue_cagr_pct": {
+       "full_at": 20,
+       "points": null,
+       "value": null,
+       "weight": 7,
+       "zero_at": -5
+      },
+      "roic_spread_pp": {
+       "full_at": 15,
+       "points": null,
+       "value": null,
+       "weight": 10,
+       "zero_at": 0
+      }
+     },
+     "coverage": 0.18,
      "mode": "shadow",
      "possible_range": [
-      0,
-      100
+      16.314,
+      98.314
      ],
-     "profile": null,
-     "reason": "classification_missing_or_unverified",
+     "profile": "software",
+     "reason": "metrics_missing_or_unverified",
      "score": null,
-     "verified_points": 0,
+     "verified_points": 16.314,
      "version": "screen-shadow-v2"
     },
     "screening": {
