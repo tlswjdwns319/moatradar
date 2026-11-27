@@ -11,6 +11,10 @@ on:
       - "ai/analysis/**"
       - "ai/reviews/**"
       - "ai/joint/**"
+      - ".github/workflows/ai-community-live.yml"
+      - "moatradar/aiinvest/community.py"
+      - "moatradar/aiinvest/screen.py"
+      - "moatradar/aiinvest/decision_quality.py"
   workflow_dispatch: {}
 
 permissions:
