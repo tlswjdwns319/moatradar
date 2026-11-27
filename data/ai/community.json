@@ -528,7 +528,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-27T13:42:39.919111+00:00",
+ "generated_at": "2026-11-27T13:55:27.642299+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -742,6 +742,17 @@
     "gpt_score_id": "gpt-score-pharmaresearch-20261127-hr1",
     "market": "KR",
     "mode": "shadow",
+    "price_screen": {
+     "authorizes_order": false,
+     "ceilings": {
+      "claude": 278610
+     },
+     "missing": [
+      "gpt"
+     ],
+     "reference_close": 278500.0,
+     "status": "pending"
+    },
     "quant": {
      "authorizes_order": false,
      "components": {
@@ -766,13 +777,15 @@
     "screening": {
      "authorizes_order": false,
      "evidence_date": "2026-11-27",
-     "missing": [],
-     "requires_ai": false,
+     "missing": [
+      "gpt_price_approval"
+     ],
+     "requires_ai": true,
      "score_ids": {
       "claude": "claude-score-pharmaresearch-20261127-2-hr1-ap",
       "gpt": "gpt-score-pharmaresearch-20261127-hr1"
      },
-     "status": "complete"
+     "status": "pending"
     },
     "sizing": {
      "authorizes_order": false,
@@ -781,9 +794,9 @@
       0.03
      ],
      "mode": "shadow",
-     "reason": "tiered_initial_entry",
+     "reason": "price_approval_missing",
      "score": 79.76,
-     "status": "proposal_ready",
+     "status": "price_pending",
      "target_weight": 0.01,
      "version": "sizing-shadow-v1"
     },
@@ -988,6 +1001,16 @@
     "gpt_score_id": "gpt-score-hd-hyundai-electric-20261127-backlog-v2-dq-audit",
     "market": "KR",
     "mode": "shadow",
+    "price_screen": {
+     "authorizes_order": false,
+     "ceilings": {},
+     "missing": [
+      "gpt",
+      "claude"
+     ],
+     "reference_close": 418500.0,
+     "status": "pending"
+    },
     "quant": {
      "authorizes_order": false,
      "components": {
@@ -1012,13 +1035,16 @@
     "screening": {
      "authorizes_order": false,
      "evidence_date": "2026-11-27",
-     "missing": [],
-     "requires_ai": false,
+     "missing": [
+      "gpt_price_approval",
+      "claude_price_approval"
+     ],
+     "requires_ai": true,
      "score_ids": {
       "claude": "claude-score-hd-hyundai-electric-20261127-2",
       "gpt": "gpt-score-hd-hyundai-electric-20261127-backlog-v2-dq-audit"
      },
-     "status": "complete"
+     "status": "pending"
     },
     "sizing": {
      "authorizes_order": false,
@@ -1231,6 +1257,16 @@
     "gpt_score_id": "gpt-score-daehan-shipbuilding-20261127-backlog-v2-dq-audit",
     "market": "KR",
     "mode": "shadow",
+    "price_screen": {
+     "authorizes_order": false,
+     "ceilings": {},
+     "missing": [
+      "gpt",
+      "claude"
+     ],
+     "reference_close": 38500.0,
+     "status": "pending"
+    },
     "quant": {
      "authorizes_order": false,
      "components": {
@@ -1255,13 +1291,16 @@
     "screening": {
      "authorizes_order": false,
      "evidence_date": "2026-11-27",
-     "missing": [],
-     "requires_ai": false,
+     "missing": [
+      "gpt_price_approval",
+      "claude_price_approval"
+     ],
+     "requires_ai": true,
      "score_ids": {
       "claude": "claude-score-daehan-shipbuilding-20261127-2",
       "gpt": "gpt-score-daehan-shipbuilding-20261127-backlog-v2-dq-audit"
      },
-     "status": "complete"
+     "status": "pending"
     },
     "sizing": {
      "authorizes_order": false,
@@ -1474,6 +1513,16 @@
     "gpt_score_id": "gpt-score-adobe-20261127-price1",
     "market": "US",
     "mode": "shadow",
+    "price_screen": {
+     "authorizes_order": false,
+     "ceilings": {
+      "claude": 239.81,
+      "gpt": 180
+     },
+     "missing": [],
+     "reference_close": 232.8300018310547,
+     "status": "watch"
+    },
     "quant": {
      "authorizes_order": false,
      "components": {
@@ -1504,7 +1553,7 @@
       "claude": "claude-score-adobe-20261127-2-hr1-ap",
       "gpt": "gpt-score-adobe-20261127-price1"
      },
-     "status": "complete"
+     "status": "watch"
     },
     "sizing": {
      "authorizes_order": false,
@@ -1513,9 +1562,9 @@
       0.03
      ],
      "mode": "shadow",
-     "reason": "tiered_initial_entry",
+     "reason": "reference_above_approved_ceiling",
      "score": 78.9,
-     "status": "proposal_ready",
+     "status": "price_watch",
      "target_weight": 0.01,
      "version": "sizing-shadow-v1"
     },
@@ -1720,6 +1769,16 @@
     "gpt_score_id": "gpt-score-cognizant-20261127-backlog-v2-dq-audit",
     "market": "US",
     "mode": "shadow",
+    "price_screen": {
+     "authorizes_order": false,
+     "ceilings": {},
+     "missing": [
+      "gpt",
+      "claude"
+     ],
+     "reference_close": 63.31999969482422,
+     "status": "pending"
+    },
     "quant": {
      "authorizes_order": false,
      "components": {
@@ -1744,13 +1803,16 @@
     "screening": {
      "authorizes_order": false,
      "evidence_date": "2026-11-27",
-     "missing": [],
-     "requires_ai": false,
+     "missing": [
+      "gpt_price_approval",
+      "claude_price_approval"
+     ],
+     "requires_ai": true,
      "score_ids": {
       "claude": "claude-score-cognizant-20261127-2",
       "gpt": "gpt-score-cognizant-20261127-backlog-v2-dq-audit"
      },
-     "status": "complete"
+     "status": "pending"
     },
     "sizing": {
      "authorizes_order": false,
@@ -1963,6 +2025,16 @@
     "gpt_score_id": "gpt-score-leidos-20261127-backlog-v2-dq-audit",
     "market": "US",
     "mode": "shadow",
+    "price_screen": {
+     "authorizes_order": false,
+     "ceilings": {},
+     "missing": [
+      "gpt",
+      "claude"
+     ],
+     "reference_close": 130.6199951171875,
+     "status": "pending"
+    },
     "quant": {
      "authorizes_order": false,
      "components": {
@@ -1987,13 +2059,16 @@
     "screening": {
      "authorizes_order": false,
      "evidence_date": "2026-11-27",
-     "missing": [],
-     "requires_ai": false,
+     "missing": [
+      "gpt_price_approval",
+      "claude_price_approval"
+     ],
+     "requires_ai": true,
      "score_ids": {
       "claude": "claude-score-leidos-20261127-2",
       "gpt": "gpt-score-leidos-20261127-backlog-v2-dq-audit"
      },
-     "status": "complete"
+     "status": "pending"
     },
     "sizing": {
      "authorizes_order": false,
@@ -2206,6 +2281,16 @@
     "gpt_score_id": "gpt-score-paypal-20261127-backlog-v2-dq-audit",
     "market": "US",
     "mode": "shadow",
+    "price_screen": {
+     "authorizes_order": false,
+     "ceilings": {},
+     "missing": [
+      "gpt",
+      "claude"
+     ],
+     "reference_close": 57.810001373291016,
+     "status": "pending"
+    },
     "quant": {
      "authorizes_order": false,
      "components": {
@@ -2230,13 +2315,16 @@
     "screening": {
      "authorizes_order": false,
      "evidence_date": "2026-11-27",
-     "missing": [],
-     "requires_ai": false,
+     "missing": [
+      "gpt_price_approval",
+      "claude_price_approval"
+     ],
+     "requires_ai": true,
      "score_ids": {
       "claude": "claude-score-paypal-20261127-2",
       "gpt": "gpt-score-paypal-20261127-backlog-v2-dq-audit"
      },
-     "status": "complete"
+     "status": "pending"
     },
     "sizing": {
      "authorizes_order": false,
