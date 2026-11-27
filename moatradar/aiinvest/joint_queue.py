@@ -32,7 +32,28 @@ def _analysis_ref(authored, who, ticker):
     return best
 
 
-def build_threads(items, scores, authored, now, available, existing_ids=(), horizon_hours=36):
+def observed_prices(items, data):
+    """Use only the screen's evidence pack; never label a close as a live quote."""
+    out = {}
+    for it in items:
+        ticker, day = it.get("ticker"), it.get("evidence_date")
+        if not ticker or not day or not re.fullmatch(r"[A-Za-z0-9.^=-]+", ticker) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
+            continue
+        try:
+            with open(os.path.join(data, "evidence", day, ticker + ".json"), encoding="utf-8") as f:
+                pack = json.load(f)
+            rows = [x for x in pack.get("items", []) if x.get("kind") == "market" and x.get("ticker") == ticker]
+            if rows:
+                row = max(rows, key=lambda x: x.get("fetched_at") or "")
+                px = row.get("data", {}).get("last_close")
+                if D.num(px) and px > 0:
+                    out[ticker] = px
+        except (OSError, ValueError, TypeError):
+            continue
+    return out
+
+
+def build_threads(items, scores, authored, now, available, existing_ids=(), horizon_hours=36, reference_prices=None):
     """items: community.json joint_screen.items, scores: {(author, ticker): 점수기록}, available: {ticker: 가용 비중 또는 None}.
     반환 (threads, skipped). skipped는 [{ticker, reason}]로 왜 못 만들었는지 남긴다."""
     out, skipped = [], []
@@ -45,13 +66,24 @@ def build_threads(items, scores, authored, now, available, existing_ids=(), hori
         else:
             prices, weights = [], [sz["target_weight"]]
             for who in J.AUTHORS:
-                ap = ((scores.get((who, t)) or {}).get("approval") or {})
+                record = scores.get((who, t)) or {}
+                expected = it.get(who + "_score_id")
+                if expected and record.get("score_id") != expected:
+                    why = f"{who} 점수 export 갱신 대기"
+                    break
+                ap = record.get("approval") or {}
                 if not (D.num(ap.get("max_buy_price")) and ap["max_buy_price"] > 0):
                     why = f"{who}의 명시적 가격 상한 승인(approval.max_buy_price) 없음"
                     break
                 prices.append(ap["max_buy_price"])
                 if D.num(ap.get("max_weight")) and ap["max_weight"] > 0:
                     weights.append(ap["max_weight"])
+            if why is None and reference_prices is not None:
+                observed = reference_prices.get(t)
+                if not D.num(observed) or observed <= 0:
+                    why = "관측 가격 없음: 매수 적격 확인 대기"
+                elif observed > min(prices):
+                    why = f"관심종목/가격대기: 관측 종가 {observed:.2f}, 양측 승인 상한 {min(prices):.2f}"
             if why is None:
                 aw = (available or {}).get(t)
                 if not D.num(aw) or aw <= 0:
@@ -123,7 +155,7 @@ def main(authored="ai", data="data/ai", write=True):
     avail = {it["ticker"]: CP.available_weight(led, it["ticker"], now.strftime("%Y-%m-%d")) for it in items}
     jd = os.path.join(authored, "joint")
     existing = {fn[:-5] for fn in os.listdir(jd) if fn.endswith(".json")} if os.path.isdir(jd) else set()
-    th, skipped = build_threads(items, _latest_scores(authored), authored, now, avail, existing)
+    th, skipped = build_threads(items, _latest_scores(authored), authored, now, avail, existing, reference_prices=observed_prices(items, data))
     for t in th:
         if write:
             json.dump(t, open(os.path.join(jd, t["proposal_id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
