@@ -496,6 +496,16 @@ function aiScreenDisposition(r,q,a,history,now=Date.now()){
  const archived=!!finished&&(expiry>finished?now>=expiry:aiScreenNextSessionObserved(r.market,finished,history,now));
  return {status,finished,archived,fresh};
 }
+function aiJointOrderState(t,a,now=Date.now()){
+ const id=t?.proposal_id?('joint-'+t.proposal_id).slice(0,64):null;
+ if(id&&aiList(a?.recent_trades).some(f=>f?.decision_id===id))return '체결 완료';
+ const state=t?.view?.state||t?.status, expiry=jointTime(t?.order?.expires_at);
+ if(['withdrawn','rejected','cancelled','canceled'].includes(state))return '주문 종료';
+ if(state==='expired'||(expiry>0&&now>=expiry))return '만료';
+ if(state==='consensus')return '체결 대기';
+ if(state==='open')return '서명 대기';
+ return '상태 미확인';
+}
 function aiJointScreen(a){
  const c=aiCommunity;if(!c)return '<div class="empty">심사 데이터 연결 대기</div>';
  const threads=aiList(c.joint?.threads),ratings=c.ratings?.joint||{},analyses=aiList(c.analyses).filter(x=>x.account_id==='joint'),rows=new Map();
@@ -514,7 +524,15 @@ function aiJointScreen(a){
  const latestAt=r=>Math.max(jointTime(r.rating.gpt?.at),jointTime(r.rating.claude?.at),...r.analyses.map(x=>jointTime(x.created_at)));
  const compare=(x,y)=>aiScreenView==='history'?(dispositions.get(y.market+':'+y.ticker).finished-dispositions.get(x.market+':'+x.ticker).finished||latestAt(y)-latestAt(x)):(priority(x)-priority(y)||(finite(scoreFor(y)?.combined_score)?scoreFor(y).combined_score:-1)-(finite(scoreFor(x)?.combined_score)?scoreFor(x).combined_score:-1)||latestAt(y)-latestAt(x)||x.ticker.localeCompare(y.ticker));
 
- const state=r=>{if(r.threads.some(t=>t.status==='consensus'))return '합의';if(r.threads.some(t=>t.status==='open'))return '주문 협의';if(r.threads.some(t=>t.status==='rejected'))return '기각';if(r.rating.gpt?.buy_grade&&r.rating.claude?.buy_grade)return '양측 평가 완료';return '평가 대기'};
+ const orderState=t=>aiJointOrderState(t,a);
+ const liveOrders=threads.filter(t=>['서명 대기','체결 대기'].includes(orderState(t)));
+ const latestOrder=r=>[...r.threads].sort((x,y)=>jointNewest(y)-jointNewest(x))[0];
+ const state=r=>{const t=latestOrder(r);return t?orderState(t):r.rating.gpt?.buy_grade&&r.rating.claude?.buy_grade?'양측 평가 완료':'평가 대기'};
+ const orderRows=threads.length?'<details class="info-details"><summary>주문 진행 '+liveOrders.length+'건</summary>'+[...threads].sort((x,y)=>jointNewest(y)-jointNewest(x)).map(t=>{
+  const o=t.order||{}, market=o.market||holdMarket(o), name=o.ticker?feedName(o.ticker,market):'종목 미기록';
+  const limit=finite(o.limit_price)?o.limit_price.toLocaleString('ko-KR')+(o.currency==='KRW'?'원':o.currency==='USD'?' USD':''):'미기록';
+  return '<div class="cardx">'+aiLine(name,orderState(t))+aiLine('지정가',limit)+aiLine('목표 비중',finite(o.target_weight)?(o.target_weight*100).toFixed(2)+'%':'미기록')+aiLine('유효 기한',aiTime(o.expires_at,'Asia/Seoul')||'미기록')+'</div>';
+ }).join('')+'</details>':'<div class="sm">진행 중인 주문 없음</div>';
  const val=x=>finite(x)?x.toFixed(1)+'점':'채점 대기';
  const dqLabel=x=>finite(x?.score)?val(x.score):finite(x?.coverage)?'검증 '+x.coverage+'% / '+(x.verified_points??0)+'점 확보':'채점 대기';
  const gauge=(label,v)=>'<div class="js-gauge"><div><span>'+esc(label)+'</span><b>'+esc(val(v))+'</b></div><div class="js-track" role="img" aria-label="'+esc(label+' '+val(v))+'"><i style="width:'+(finite(v)?Math.max(0,Math.min(100,v)):0)+'%"></i></div></div>';
@@ -522,13 +540,13 @@ function aiJointScreen(a){
  const price=q?.price_screen;
  if(price?.status==='watch')label='가격 대기';
  else if(price?.status==='pending')label='가격 근거 대기';
- else if(q?.sizing?.status==='proposal_ready')label='주문 협의 가능';
-}if(dis.status)label=dis.status+(dis.archived?' / 심사 기록':' / 다음 거래일 이동');const stamp=q?.evidence_date||'미기록';return '<section class="cardx js-score-card"><div class="js-score-head"><div><b>'+esc(feedName(r.ticker,r.market))+'</b><div class="sm">'+esc(r.ticker)+' / '+esc(r.analyses.length?[...new Set(r.analyses.map(x=>aiWho(x.author)))].join(' + ')+' 발굴':state(r))+'</div></div><div class="js-total '+(pass?'js-pass':'')+'">'+(complete?esc(q.combined_score.toFixed(1))+'<small> / 100</small>':'<small>계산 대기</small>')+'</div></div><div class="js-status '+(pass?'js-pass':'')+'">'+esc(label)+'</div>'+gauge('정량 심사',nums[0])+gauge('GPT 독립 채점',nums[1])+gauge('Claude 독립 채점',nums[2])+'<div class="js-meta">'+aiLine('평가 근거 날짜',stamp)+aiLine('정량 근거 충족률',finite(q?.quant?.coverage)?(100*q.quant.coverage).toFixed(0)+'%':'미산출')+aiLine('GPT / Claude 매수등급',(g||'미평가')+' / '+(h||'미평가'))+aiLine('판단력 검증',val(q?.decision_quality?.score))+aiLine('판단력 GPT / Claude',dqLabel(q?.decision_quality?.by_author?.gpt)+' / '+dqLabel(q?.decision_quality?.by_author?.claude))+aiLine('주문 제안',r.threads.length+'건')+'</div>'+(q?.reason?aiNote(q.reason):'')+(!pass&&complete?aiNote('이번 점수 미달은 영구 탈락이 아님. 최신 근거로 다시 심사 가능.'):'')+aiNote('시험 평가, 주문 권한 없음')+'<button class="chip" onclick="aiSetTab(\'chat\')">투자 의견 보기</button></section>'};
+ else if(q?.sizing?.status==='proposal_ready')label='주문안 생성 대기';
+}const order=latestOrder(r);if(order&&['서명 대기','체결 대기'].includes(orderState(order)))label=orderState(order);if(dis.status)label=dis.status+(dis.archived?' / 심사 기록':' / 다음 거래일 이동');const stamp=q?.evidence_date||'미기록';return '<section class="cardx js-score-card"><div class="js-score-head"><div><b>'+esc(feedName(r.ticker,r.market))+'</b><div class="sm">'+esc(r.ticker)+' / '+esc(r.analyses.length?[...new Set(r.analyses.map(x=>aiWho(x.author)))].join(' + ')+' 발굴':state(r))+'</div></div><div class="js-total '+(pass?'js-pass':'')+'">'+(complete?esc(q.combined_score.toFixed(1))+'<small> / 100</small>':'<small>계산 대기</small>')+'</div></div><div class="js-status '+(pass?'js-pass':'')+'">'+esc(label)+'</div>'+gauge('정량 심사',nums[0])+gauge('GPT 독립 채점',nums[1])+gauge('Claude 독립 채점',nums[2])+'<div class="js-meta">'+aiLine('평가 근거 날짜',stamp)+aiLine('정량 근거 충족률',finite(q?.quant?.coverage)?(100*q.quant.coverage).toFixed(0)+'%':'미산출')+aiLine('GPT / Claude 매수등급',(g||'미평가')+' / '+(h||'미평가'))+aiLine('판단력 검증',val(q?.decision_quality?.score))+aiLine('판단력 GPT / Claude',dqLabel(q?.decision_quality?.by_author?.gpt)+' / '+dqLabel(q?.decision_quality?.by_author?.claude))+aiLine('주문 제안',r.threads.length+'건')+'</div>'+(q?.reason?aiNote(q.reason):'')+(!pass&&complete?aiNote('이번 점수 미달은 영구 탈락이 아님. 최신 근거로 다시 심사 가능.'):'')+aiNote('시험 평가, 주문 권한 없음')+'<button class="chip" onclick="aiSetTab(\'chat\')">투자 의견 보기</button></section>'};
 
  const metric=(label,v)=>'<div><span>'+esc(label)+'</span><b>'+esc(String(v))+'</b></div>';
- const counts=metric('점수 통과',active.filter(r=>priority(r)<=1).length)+metric('진행 / 당일 종료',active.length)+metric('채점 완료',scoreRows.filter(ready).length)+metric('심사 기록',past.length)+metric('주문 협의',threads.filter(t=>t.status==='open').length)+metric('실제 체결',finite(a?.fills)?a.fills:'미집계');
+ const counts=metric('점수 통과',active.filter(r=>priority(r)<=1).length)+metric('진행 / 당일 종료',active.length)+metric('채점 완료',scoreRows.filter(ready).length)+metric('심사 기록',past.length)+metric('주문 진행',liveOrders.length)+metric('실제 체결',finite(a?.fills)?a.fills:'미집계');
  const detail=metric('채점 미완료',pending.length)+metric('합의',threads.filter(t=>t.status==='consensus').length)+metric('학습 표본',a?.strategy_learning?.samples??'미집계')+metric('심사 데이터',scoreRows.length);
- return '<div class="feed-title">공동투자 심사</div><div class="js-overview"><div class="js-overview-grid">'+counts+'</div><details class="js-overview-detail"><summary>상세 운용 현황</summary><div class="js-overview-grid">'+detail+'</div><div class="sm">갱신 '+esc(aiTime(c.generated_at,'Asia/Seoul')||'미기록')+'</div></details><div class="js-threshold">종합 75점 이상 / 개별 각 70점 이상 / 채점 미완료 '+pending.length+'개</div></div>'+'<div class="stock-tabs js-screen-tabs"><button class="'+(aiScreenView==='active'?'on':'')+'" onclick="aiSetScreenView(\'active\')">진행 중 '+active.length+'</button><button class="'+(aiScreenView==='history'?'on':'')+'" onclick="aiSetScreenView(\'history\')">심사 기록 '+past.length+'</button></div>'+ (selected.length?selected.sort(compare).map(show).join(''):'<div class="empty">'+(aiScreenView==='history'?'아직 이동한 심사 기록 없음':'진행 중인 심사 없음')+'</div>');
+ return '<div class="feed-title">공동투자 심사</div><div class="js-overview"><div class="js-overview-grid">'+counts+'</div><details class="js-overview-detail"><summary>상세 운용 현황</summary><div class="js-overview-grid">'+detail+'</div><div class="sm">갱신 '+esc(aiTime(c.generated_at,'Asia/Seoul')||'미기록')+'</div></details><div class="js-threshold">종합 75점 이상 / 개별 각 70점 이상 / 채점 미완료 '+pending.length+'개</div></div>'+orderRows+'<div class="stock-tabs js-screen-tabs"><button class="'+(aiScreenView==='active'?'on':'')+'" onclick="aiSetScreenView(\'active\')">진행 중 '+active.length+'</button><button class="'+(aiScreenView==='history'?'on':'')+'" onclick="aiSetScreenView(\'history\')">심사 기록 '+past.length+'</button></div>'+ (selected.length?selected.sort(compare).map(show).join(''):'<div class="empty">'+(aiScreenView==='history'?'아직 이동한 심사 기록 없음':'진행 중인 심사 없음')+'</div>');
 }
 function aiChats(){return '<section class="account-feed"><div class="feed-title">공동투자 대화</div>'+(aiCommunity?feedJointPosts():'<div class="empty">대화 데이터 연결 대기</div>')+'<details class="info-details"><summary>과거 협업 기록</summary><p>기존 협업 원문은 인증된 GitHub 저장소에서 확인할 수 있어. 앱에 아직 자동 게시되지 않은 기록은 여기서 확인해.</p><a href="https://github.com/tlswjdwns319/moatradar/pull/3" target="_blank" rel="noopener noreferrer">GPT와 Claude 협업 기록 열기</a></details></section>'}
 
