@@ -528,7 +528,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-27T03:27:02.940191+00:00",
+ "generated_at": "2026-11-27T06:12:20.210737+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -540,6 +540,236 @@
    "verified": true
   },
   "threads": []
+ },
+ "joint_screen": {
+  "items": [
+   {
+    "authorizes_order": false,
+    "claude_score": null,
+    "combined_score": null,
+    "decision_quality": null,
+    "evidence_date": "2026-11-27",
+    "gpt_score": null,
+    "market": "KR",
+    "mode": "shadow",
+    "quant": {
+     "authorizes_order": false,
+     "components": {
+      "fcf_consistency": 100.0,
+      "fcf_conversion": 59.6,
+      "leverage": 90.0,
+      "op_margin": 100.0,
+      "price_position": 83.1
+     },
+     "coverage": 1.0,
+     "mode": "shadow",
+     "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
+     "possible_range": [
+      85.4,
+      85.4
+     ],
+     "score": 85.4,
+     "ticker": "214450.KQ",
+     "verified_points": 85.4,
+     "version": "screen-shadow-v1"
+    },
+    "ticker": "214450.KQ"
+   },
+   {
+    "authorizes_order": false,
+    "claude_score": null,
+    "combined_score": null,
+    "decision_quality": null,
+    "evidence_date": "2026-11-27",
+    "gpt_score": null,
+    "market": "KR",
+    "mode": "shadow",
+    "quant": {
+     "authorizes_order": false,
+     "components": {
+      "fcf_consistency": 66.7,
+      "fcf_conversion": 60.8,
+      "leverage": 56.1,
+      "op_margin": 97.6,
+      "price_position": 61.4
+     },
+     "coverage": 1.0,
+     "mode": "shadow",
+     "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
+     "possible_range": [
+      70.0,
+      70.0
+     ],
+     "score": 70.0,
+     "ticker": "267260.KS",
+     "verified_points": 70.0,
+     "version": "screen-shadow-v1"
+    },
+    "ticker": "267260.KS"
+   },
+   {
+    "authorizes_order": false,
+    "claude_score": null,
+    "combined_score": null,
+    "decision_quality": null,
+    "evidence_date": "2026-11-27",
+    "gpt_score": null,
+    "market": "KR",
+    "mode": "shadow",
+    "quant": {
+     "authorizes_order": false,
+     "components": {
+      "fcf_consistency": 66.7,
+      "fcf_conversion": 43.4,
+      "leverage": 89.5,
+      "op_margin": 95.8,
+      "price_position": 63.6
+     },
+     "coverage": 1.0,
+     "mode": "shadow",
+     "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
+     "possible_range": [
+      72.2,
+      72.2
+     ],
+     "score": 72.2,
+     "ticker": "439260.KS",
+     "verified_points": 72.2,
+     "version": "screen-shadow-v1"
+    },
+    "ticker": "439260.KS"
+   },
+   {
+    "authorizes_order": false,
+    "claude_score": null,
+    "combined_score": null,
+    "decision_quality": null,
+    "evidence_date": "2026-11-27",
+    "gpt_score": null,
+    "market": "US",
+    "mode": "shadow",
+    "quant": {
+     "authorizes_order": false,
+     "components": {
+      "fcf_consistency": "unknown",
+      "fcf_conversion": 100.0,
+      "leverage": 48.7,
+      "op_margin": 100.0,
+      "price_position": 91.5
+     },
+     "coverage": 0.85,
+     "mode": "shadow",
+     "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
+     "possible_range": [
+      73.5,
+      88.5
+     ],
+     "score": null,
+     "ticker": "ADBE",
+     "verified_points": 73.5,
+     "version": "screen-shadow-v1"
+    },
+    "ticker": "ADBE"
+   },
+   {
+    "authorizes_order": false,
+    "claude_score": null,
+    "combined_score": null,
+    "decision_quality": null,
+    "evidence_date": "2026-11-27",
+    "gpt_score": null,
+    "market": "US",
+    "mode": "shadow",
+    "quant": {
+     "authorizes_order": false,
+     "components": {
+      "fcf_consistency": "unknown",
+      "fcf_conversion": 97.0,
+      "leverage": 87.4,
+      "op_margin": 64.2,
+      "price_position": 69.6
+     },
+     "coverage": 0.85,
+     "mode": "shadow",
+     "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
+     "possible_range": [
+      68.2,
+      83.2
+     ],
+     "score": null,
+     "ticker": "CTSH",
+     "verified_points": 68.2,
+     "version": "screen-shadow-v1"
+    },
+    "ticker": "CTSH"
+   },
+   {
+    "authorizes_order": false,
+    "claude_score": null,
+    "combined_score": null,
+    "decision_quality": null,
+    "evidence_date": "2026-11-27",
+    "gpt_score": null,
+    "market": "US",
+    "mode": "shadow",
+    "quant": {
+     "authorizes_order": false,
+     "components": {
+      "fcf_consistency": "unknown",
+      "fcf_conversion": 93.5,
+      "leverage": 42.2,
+      "op_margin": 49.1,
+      "price_position": 98.4
+     },
+     "coverage": 0.85,
+     "mode": "shadow",
+     "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
+     "possible_range": [
+      58.8,
+      73.8
+     ],
+     "score": null,
+     "ticker": "LDOS",
+     "verified_points": 58.8,
+     "version": "screen-shadow-v1"
+    },
+    "ticker": "LDOS"
+   },
+   {
+    "authorizes_order": false,
+    "claude_score": null,
+    "combined_score": null,
+    "decision_quality": null,
+    "evidence_date": "2026-11-27",
+    "gpt_score": null,
+    "market": "US",
+    "mode": "shadow",
+    "quant": {
+     "authorizes_order": false,
+     "components": {
+      "fcf_consistency": "unknown",
+      "fcf_conversion": 88.6,
+      "leverage": 1.4,
+      "op_margin": 73.1,
+      "price_position": 30.5
+     },
+     "coverage": 0.85,
+     "mode": "shadow",
+     "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
+     "possible_range": [
+      45.3,
+      60.3
+     ],
+     "score": null,
+     "ticker": "PYPL",
+     "verified_points": 45.3,
+     "version": "screen-shadow-v1"
+    },
+    "ticker": "PYPL"
+   }
+  ],
+  "mode": "shadow",
+  "version": "screen-shadow-v1"
  },
  "journal": {
   "as_of": "2026-11-27",
