@@ -39,9 +39,6 @@ jobs:
         run: python -m moatradar.aiinvest.stock_history
       - name: Refresh company profiles for newly held symbols
         continue-on-error: true
-        env:
-          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
-          DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: python .github/scripts/update-stock-profiles.py .
       - name: Commit AI trading and display changes
         id: commit
