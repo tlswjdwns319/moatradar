@@ -293,19 +293,21 @@ def joint_screen(root, analyses, scores=None, capacity=None):
                 from .joint_queue import observed_prices
                 px = observed_prices([item], root).get(t)
                 ceilings = {}
+                sources = {}
                 missing_price = []
                 for au in ("gpt", "claude"):
-                    ap = ((scores or {}).get((au, t)) or {}).get("approval") or {}
-                    cap = ap.get("max_buy_price")
-                    if isinstance(cap, (int, float)) and not isinstance(cap, bool) and 0 < cap < float("inf"):
+                    from .joint_queue import price_cap
+                    cap, src = price_cap((scores or {}).get((au, t)))
+                    if cap is not None:
                         ceilings[au] = cap
+                        sources[au] = src
                     else:
                         missing_price.append(au)
                 price_status = "pending"
                 if px is not None and len(ceilings) == 2:
                     price_status = "eligible" if px <= min(ceilings.values()) else "watch"
                 item["price_screen"] = {"status": price_status, "reference_close": px,
-                                        "ceilings": ceilings, "missing": missing_price,
+                                        "ceilings": ceilings, "ceiling_sources": sources, "missing": missing_price,
                                         "authorizes_order": False}
                 if price_status != "eligible":
                     item["screening"]["status"] = "pending" if price_status == "pending" or missing else "watch"

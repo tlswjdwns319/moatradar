@@ -53,6 +53,23 @@ def observed_prices(items, data):
     return out
 
 
+BASIS_TOLERANCE = 0.02  # 점수를 준 가격(price_basis.reference_close)에서 이만큼 위까지는 같은 점수로 본다
+
+
+def price_cap(record):
+    """점수 기록이 허용하는 최대 매수가. 점수가 이미 가격을 반영한다는 원칙(2026-11-28 사용자 지시):
+    approval.max_buy_price가 있으면 그것, 없으면 price_basis.reference_close(점수를 준 날 종가)에 허용 오차를 더한 값.
+    둘 다 없으면 (None, None). 반환 (상한, 출처)."""
+    rec = record or {}
+    ap = (rec.get("approval") or {}).get("max_buy_price")
+    if D.num(ap) and 0 < ap < float("inf"):
+        return ap, "approval"
+    pb = (rec.get("price_basis") or {}).get("reference_close")
+    if D.num(pb) and 0 < pb < float("inf"):
+        return round(pb * (1 + BASIS_TOLERANCE), 6), "score_basis"
+    return None, None
+
+
 def build_threads(items, scores, authored, now, available, existing_ids=(), horizon_hours=36, reference_prices=None):
     """items: community.json joint_screen.items, scores: {(author, ticker): 점수기록}, available: {ticker: 가용 비중 또는 None}.
     반환 (threads, skipped). skipped는 [{ticker, reason}]로 왜 못 만들었는지 남긴다."""
@@ -72,10 +89,11 @@ def build_threads(items, scores, authored, now, available, existing_ids=(), hori
                     why = f"{who} 점수 export 갱신 대기"
                     break
                 ap = record.get("approval") or {}
-                if not (D.num(ap.get("max_buy_price")) and ap["max_buy_price"] > 0):
-                    why = f"{who}의 명시적 가격 상한 승인(approval.max_buy_price) 없음"
+                cap, _src = price_cap(record)
+                if cap is None:
+                    why = f"{who}의 점수 기준 가격(price_basis) 또는 가격 상한(approval.max_buy_price) 없음"
                     break
-                prices.append(ap["max_buy_price"])
+                prices.append(cap)
                 if D.num(ap.get("max_weight")) and ap["max_weight"] > 0:
                     weights.append(ap["max_weight"])
             if why is None and reference_prices is not None:

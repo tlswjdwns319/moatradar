@@ -92,3 +92,27 @@ def test_queue_price_readiness_and_export_identity(tmp_path):
     item = dict(_item(), gpt_score_id="different")
     th, sk = Q.build_threads([item], _scores(), str(ai), now, {"ADBE": 0.03})
     assert not th and "export" in sk[0]["reason"]
+
+
+def test_price_cap_prefers_approval_then_score_basis():
+    assert Q.price_cap({"approval": {"max_buy_price": 100}, "price_basis": {"reference_close": 50}}) == (100, "approval")
+    cap, src = Q.price_cap({"price_basis": {"reference_close": 100}})
+    assert src == "score_basis" and abs(cap - 102) < 1e-9
+    assert Q.price_cap({}) == (None, None)
+    assert Q.price_cap({"price_basis": {"reference_close": True}}) == (None, None)
+    assert Q.price_cap({"price_basis": {"reference_close": float("inf")}}) == (None, None)
+
+
+def test_queue_accepts_score_basis_without_separate_approval(tmp_path):
+    ai, *_ = setup(tmp_path)
+    joint_files(ai)
+    now = NOW + timedelta(hours=1)
+    sc = {k: {kk: vv for kk, vv in v.items() if kk != "approval"} | {"price_basis": {"reference_close": 200}} for k, v in _scores().items()}
+    args = ([_item()], sc, str(ai), now, {"ADBE": 0.03})
+    th, sk = Q.build_threads(*args, reference_prices={"ADBE": 203})
+    assert len(th) == 1 and th[0]["order"]["limit_price"] == 204.0
+    th, sk = Q.build_threads(*args, reference_prices={"ADBE": 210})
+    assert not th and "가격대기" in sk[0]["reason"]
+    sc2 = {k: {kk: vv for kk, vv in v.items() if kk not in ("approval", "price_basis")} for k, v in sc.items()}
+    th, sk = Q.build_threads([_item()], sc2, str(ai), now, {"ADBE": 0.03}, reference_prices={"ADBE": 203})
+    assert not th and "price_basis" in sk[0]["reason"]
