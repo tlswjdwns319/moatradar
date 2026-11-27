@@ -53,24 +53,32 @@ def observed_prices(items, data):
     return out
 
 
-BASIS_TOLERANCE = 0.02  # 점수를 준 가격(price_basis.reference_close)에서 이만큼 위까지는 같은 점수로 본다
-
-
-def price_cap(record):
-    """점수 기록이 허용하는 최대 매수가. 점수가 이미 가격을 반영한다는 원칙(2026-11-28 사용자 지시):
-    approval.max_buy_price가 있으면 그것, 없으면 price_basis.reference_close(점수를 준 날 종가)에 허용 오차를 더한 값.
-    둘 다 없으면 (None, None). 반환 (상한, 출처)."""
+def price_cap(record, evidence_date=None):
+    """점수 기록이 허용하는 최대 매수가. 점수는 관측 가격을 보고 준다(2026-11-28 사용자 지시).
+    새 방식: price_basis {reference_close, evidence_date, stance}가 있으면 이것만 쓴다. 상한은 reference_close 그대로(허용 오차 없음)이고
+      stance가 buy일 때만 유효하다. hold이거나 stance가 없으면 매수 승인이 아니다. 증거 날짜가 심사 항목의 증거 날짜와 다르면 재채점 대기다.
+    옛 방식: price_basis가 없고 approval.max_buy_price만 있으면 그 값(호환 분기). 두 경로를 섞지 않는다: price_basis가 있으면 approval은 무시한다.
+    반환 (상한 또는 None, 출처 또는 None, 사유 또는 None)."""
     rec = record or {}
+    pb = rec.get("price_basis")
+    if pb is not None:
+        if not isinstance(pb, dict):
+            return None, None, "price_basis 형식 오류"
+        px = pb.get("reference_close")
+        if not (D.num(px) and 0 < px < float("inf")):
+            return None, None, "price_basis.reference_close 없음"
+        if pb.get("stance") != "buy":
+            return None, None, "price_basis.stance가 buy가 아님(보류 또는 미기재)"
+        if evidence_date and pb.get("evidence_date") != evidence_date:
+            return None, None, f"price_basis 날짜 불일치(점수 {pb.get('evidence_date')}, 심사 {evidence_date}): 재채점 필요"
+        return px, "score_basis", None
     ap = (rec.get("approval") or {}).get("max_buy_price")
     if D.num(ap) and 0 < ap < float("inf"):
-        return ap, "approval"
-    pb = (rec.get("price_basis") or {}).get("reference_close")
-    if D.num(pb) and 0 < pb < float("inf"):
-        return round(pb * (1 + BASIS_TOLERANCE), 6), "score_basis"
-    return None, None
+        return ap, "approval", None
+    return None, None, "price_basis 또는 approval.max_buy_price 없음"
 
 
-def build_threads(items, scores, authored, now, available, existing_ids=(), horizon_hours=36, reference_prices=None):
+def build_threads(items, scores, authored, now, available, existing_ids=(), horizon_hours=36, reference_prices=None, active_tickers=()):
     """items: community.json joint_screen.items, scores: {(author, ticker): 점수기록}, available: {ticker: 가용 비중 또는 None}.
     반환 (threads, skipped). skipped는 [{ticker, reason}]로 왜 못 만들었는지 남긴다."""
     out, skipped = [], []
@@ -78,7 +86,9 @@ def build_threads(items, scores, authored, now, available, existing_ids=(), hori
         t = it.get("ticker")
         sz = it.get("sizing") or {}
         why = None
-        if sz.get("status") != "proposal_ready" or not D.num(sz.get("target_weight")):
+        if t in set(active_tickers):
+            why = "같은 종목의 유효한 공동 제안이 이미 있음(중복 방지)"
+        elif sz.get("status") != "proposal_ready" or not D.num(sz.get("target_weight")):
             why = "점수 통과 아님(" + str(sz.get("reason") or sz.get("status")) + ")"
         else:
             prices, weights = [], [sz["target_weight"]]
@@ -89,9 +99,9 @@ def build_threads(items, scores, authored, now, available, existing_ids=(), hori
                     why = f"{who} 점수 export 갱신 대기"
                     break
                 ap = record.get("approval") or {}
-                cap, _src = price_cap(record)
+                cap, _src, problem = price_cap(record, it.get("evidence_date"))
                 if cap is None:
-                    why = f"{who}의 점수 기준 가격(price_basis) 또는 가격 상한(approval.max_buy_price) 없음"
+                    why = f"{who} 가격 근거 미충족: {problem}"
                     break
                 prices.append(cap)
                 if D.num(ap.get("max_weight")) and ap["max_weight"] > 0:
@@ -187,7 +197,17 @@ def main(authored="ai", data="data/ai", write=True):
     avail = {it["ticker"]: CP.available_weight(led, it["ticker"], now.strftime("%Y-%m-%d")) for it in items}
     jd = os.path.join(authored, "joint")
     existing = {fn[:-5] for fn in os.listdir(jd) if fn.endswith(".json")} if os.path.isdir(jd) else set()
-    th, skipped = build_threads(items, _latest_scores(authored), authored, now, avail, existing, reference_prices=observed_prices(items, data))
+    active = set()
+    for fn in (os.listdir(jd) if os.path.isdir(jd) else []):
+        if not fn.endswith(".json") or fn in ("KEYS.json", "ACTORS.json"):
+            continue
+        try:
+            tj = json.load(open(os.path.join(jd, fn), encoding="utf-8"))
+            if J.view(tj, now)["state"] in ("open", "consensus"):
+                active.add(((tj.get("order") or {}).get("ticker")))
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    th, skipped = build_threads(items, _latest_scores(authored), authored, now, avail, existing, reference_prices=observed_prices(items, data), active_tickers=active)
     for t in th:
         if write:
             json.dump(t, open(os.path.join(jd, t["proposal_id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
