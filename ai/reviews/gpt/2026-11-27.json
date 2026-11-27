@@ -21,6 +21,11 @@
       "source_id": "src-383fcce6c4e0fe0f",
       "relevance": "material",
       "note": "shares_as_of2009-12-31 발견, 최신재무와 결합한 시총계산 제외"
+    },
+    {
+      "source_id": "src-19d206281c3dbd12",
+      "relevance": "material",
+      "note": "ACN 팩 shares_as_of2010-03-19 오류 발견. 회사 공식8-K에서2026-08-31 총주식 약596m 확인, 팩이 그 값을 지원한다고 주장하지 않음."
     }
   ],
   "candidates_considered": [
@@ -57,6 +62,16 @@
       "source_ids": [
         "src-aa05f154a39d22de"
       ]
+    },
+    {
+      "ticker": "ACN",
+      "verdict": "watch",
+      "source_ids": [
+        "src-31aabdbce9d3af33",
+        "src-97191013db58ef9b",
+        "src-19d206281c3dbd12"
+      ],
+      "reason": "SEC최신 원문으로 수주와 현금흐름 및 주식보상을 대조함. 팩의2010년 주식수는 배제하고 회사8-K의2026말 약596m 기준으로 가치 민감도 계산. 주식보상 차감 정상화 FCF대용9.520165B, 기초가정 약204.93달러로 과거 종가240.49 대비 안전마진 미확인. 오늘 즉시 매수하지 않음."
     }
   ],
   "cash_rationale": "신규 QCOM/GILD는 회사 공식 실적과 현금흐름을 검토해 정상화 가치 민감도를 계산했으나 현 가격 안전마진과 비용 차감 우위를 확인하지 못함. CMCSA는 주식수2009년으로 가치계산 배제. 국내 대한조선은 단년FCF와 3년 평균 차이 및 선수금/최신분기 미검증으로 현재 진입 보류. 실행기 복구 여부와 별개인 투자 판단임.",
@@ -79,7 +94,7 @@
     "fills_verified": 0,
     "cash_krw": 10000000,
     "trigger_status": "#227 복구 후 실제 run45916204898 성공 확인",
-    "blocker": "오늘 국내 승인종목0. 데이터/가치우위 미검증을 작은비중으로 덮지 않음. 별도 서명 합의 없는 공동 주문0."
+    "blocker": "현재 후보 가치/증거 미충족으로 주문0. 별도로 main ai-trigger.yml YAML문법 실패run45927865347 jobs0, 해당 장중실행 경로 사용불가. 부분매도 오류도 미해결로 그 경로만 보류."
   },
   "follow_up": {
     "collection_request": [
@@ -93,15 +108,38 @@
       "매출채권과 재고 및 선수금 변동",
       "고객 수주와 취소 및 조달 단가"
     ],
-    "joint": "새 단일 분석 JSON PR로 #192의 봇 계약 불일치 수정. 상대 #217 head/hash 불변으로 중복 거절 명령 없음."
+    "joint": "새 단일 분석 JSON PR로 #192의 봇 계약 불일치 수정. 상대 #217 head/hash 불변으로 중복 거절 명령 없음.",
+    "current": [
+      "ACN/CMCSA 오래된 주식수 fallback 회귀 수정",
+      "ai-trigger YAML 문법 및 실제 dispatch 성공",
+      "206650.KQ/100840.KS 최신 국내 증거 수집",
+      "공동#258 조건에 대한 실제 상대 반론과 서명 격리시험"
+    ]
   },
-  "hash": "d4d3dc96076bc4e1c10d48b9dec04ac4647865010e0838567b6e98c03797d8a0",
-  "updated_at": "2026-11-27T01:54:07.976923+00:00",
+  "updated_at": "2026-11-27T02:37:38.912289+00:00",
   "latest_analysis": {
     "analysis_id": "gpt-20261127-cash-reviewed-v1",
     "hash": "b41d69a1db6139a8938dcdbeb2621f6064694a91f428b14bf255d90976cceb80",
     "status": "approved_for_decision",
     "meaning": "매수 후보 승인 아님, 주식비중0 현금유지 판단만 잠금"
   },
-  "latest_main_sha": "0f05a1523bdd411ab3c8867e4bec0ad1c9a845f0"
+  "latest_main_sha": "ed252111ecc8f82939779dd15c3fbaaf714e180b",
+  "external_checks": [
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm",
+      "checked_at": "2026-11-27T02:37:38.912289+00:00",
+      "finding": "FY26 CFO12.363346B, capex0.742748B, SBC2.100433B 확인. 주주현금대용9.520165B. 실제 가치가 아닌 정상화 출발점."
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm",
+      "checked_at": "2026-11-27T02:37:38.912289+00:00",
+      "finding": "연간수주84.54B, book-to-bill1.1,8/31총주식약596m,향후전망은 확정실적으로 취급안함."
+    },
+    {
+      "url": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-69",
+      "checked_at": "2026-11-27T02:37:38.912289+00:00",
+      "finding": "11/26 휴장,11/27 정규장13:00ET조기마감. KST11/28 03:00,미국장 신규계획마감은실제개장30분전23:00KST."
+    }
+  ],
+  "hash": "e0aabcbf0bb2f98c8cb44a321de5987278f43daaaf6bbe9e455fddee529a14ca"
 }

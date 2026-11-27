@@ -77,6 +77,8 @@ def validate_decision(d, now):
             err.append("target_weight는 0 초과 1 이하")
         if a is not None and not (num(a) and a > 0):
             err.append("target_amount는 양수")
+    if d.get("sell_fraction") is not None and (d["action"] != "sell" or not (num(d["sell_fraction"]) and 0 < d["sell_fraction"] <= 1)):
+        err.append("sell_fraction은 sell에서만, 0 초과 1 이하")
     if not isinstance(d.get("source_ids", []), list):
         err.append("source_ids는 목록")
     try:

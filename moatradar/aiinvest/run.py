@@ -439,6 +439,20 @@ def decide_main(fetch=None):
             for d in ds:
                 write(acct, mode, d)
                 existing.add(d["decision_id"])
+        odir = os.path.join(authored, "orders", acct)                    # AI가 판단으로 직접 내는 주문(팔고 싶으면 팔고 사고 싶으면 산다)
+        orders = []
+        for fn in sorted(os.listdir(odir)) if os.path.isdir(odir) else []:
+            if fn.endswith(".json"):
+                try:
+                    orders.append(json.load(open(os.path.join(odir, fn), encoding="utf-8")))
+                except ValueError:
+                    print(acct, "orders", fn, "JSON 오류, 건너뜀")
+        ods, oerr = rules.discretionary_decisions(acct, orders, led, known, now, existing)
+        for e in oerr:
+            print(acct, "주문 거부:", e)
+        for d in ods:
+            write(acct, mode, d)
+            existing.add(d["decision_id"])
     jdir = os.path.join(authored, "joint")
     jmode = autonomy.mode(cfg, "joint", authored)
     for fn in sorted(os.listdir(jdir)) if os.path.isdir(jdir) else []:

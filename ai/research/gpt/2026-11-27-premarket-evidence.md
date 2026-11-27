@@ -60,3 +60,10 @@ QCOM,GILD,CMCSA를 공유 기계 증거에서 새로 발굴하고 회사 공식 
 새 공식 출처:
 - https://investor.qualcomm.com/files/content_files/FY2026-4th-Quarter-Earnings-Release.pdf
 - https://www.gilead.com/news/news-details/2026/gilead-sciences-announces-third-quarter-2026-financial-results
+
+
+## 11:30 업데이트
+ACN은 SEC 10-K와8-K 직접 확인: FY26 CFO12.363346B-capex0.742748B-SBC2.100433B=보수적 현금흐름대용9.520165B. 연간수주84.54B/book-to-bill1.1로 실제 고객 지불 수요가 완전히 무너졌다는 가설과 대조. 현금전환/인수/재투자/가격 압박은 추가 확인. 회사8-K 총주식약596m(2026-08-31)로 가정했으며 팩2010년637m 값을 사용하지 않음. 가치민감도122.87/204.93/290.05달러,과거종가240.49. 미래주가예측/확률가중수익 아님. 신규주문0,passed일지 추가.
+- https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm
+- https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/q4fy26earnings8-kexhibit.htm
+장중실행기는 mained252111 ai-trigger.yml line73 YAML ScannerError,실제run45927865347 jobs=[] 재현. #227 이후 또 생긴 별도오류로 수정요청. 부분매도 오류는 해당경로만 보류. 공동258 답변미도착. 기존복구247 실제mergeable=true/stateclean 확인, 일시적null을 충돌로 단정하지 않음.

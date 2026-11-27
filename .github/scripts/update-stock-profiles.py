@@ -29,6 +29,15 @@ def read_json(path):
     return json.loads(path.read_text(encoding='utf-8'))
 
 
+def ai_positions(root):
+    path = root / 'data/ai/summary.json'
+    if not path.exists():
+        return []
+    data = read_json(path)
+    accounts = data.get('accounts', {})
+    return [p for a in accounts.values() for p in a.get('positions', [])]
+
+ 
 def active_symbols(root):
     """Only current positions/waiting across ALL accounts; never trade history."""
     active = {'VOO'}  # App's permanent VOO reference account.
@@ -38,6 +47,7 @@ def active_symbols(root):
             raise ValueError('incomplete summary')
         for row in data['positions'] + data['waiting']:
             active.add(canonical(row['ticker']))
+    active.update(canonical(p['ticker']) for p in ai_positions(root))
     return active
 
 
@@ -48,6 +58,9 @@ def active_kinds(root):
         for row in data['positions'] + data['waiting']:
             if row.get('kind') == 'etf':
                 kinds[canonical(row['ticker'])] = 'ETF'
+    for p in ai_positions(root):
+        if p.get('instrument_type') == 'etf':
+            kinds[canonical(p['ticker'])] = 'ETF'
     return kinds
 
 
@@ -181,6 +194,23 @@ def collect_profile(ticker, issuer, getter, now):
     return profile
 
 
+def collect_korean(ticker, getter, now, kind):
+    from urllib.parse import quote
+    symbol = ticker[:-3] + '.' + ticker[-2:]
+    url = 'https://query1.finance.yahoo.com/v8/finance/chart/' + quote(symbol, safe='') + '?range=1d&interval=1d'
+    meta = getter(url)['chart']['result'][0]['meta']
+    if canonical(meta['symbol']) != ticker:
+        raise ValueError('issuer identity mismatch')
+    name = meta.get('longName') or meta.get('shortName')
+    if not isinstance(name, str) or not name.strip():
+        raise ValueError('name unavailable')
+    return {'name': name[:150], 'kind': kind, 'lead': '기업 사업 설명은 추가 확인 중.' if kind != 'ETF' else '상품 투자 대상은 추가 확인 중.',
+            'items': [['상장 종목명', name[:150]], ['거래시장', str(meta.get('fullExchangeName') or meta.get('exchangeName') or '')[:100]]],
+            'sources': [{'label': 'Yahoo Finance 상장 정보', 'url': url}],
+            'checked_at': datetime.fromtimestamp(now, timezone.utc).date().isoformat(),
+            'expires_at': now + RETRY, 'status': 'ready', 'method': 'kr-metadata'}
+
+
 def collect_fund(ticker, getter, now):
     from urllib.parse import quote
     source = 'https://query1.finance.yahoo.com/v8/finance/chart/' + quote(ticker, safe='') + '?range=1d&interval=1d'
@@ -232,7 +262,9 @@ def update(root, getter=http_json, now=None, offline=False):
         if not offline and calls < MAX_REFRESH:
             calls += 1
             try:
-                if kinds.get(ticker) == 'ETF':
+                if ticker.endswith(('-KS', '-KQ')):
+                    entry = collect_korean(ticker, getter, now, kinds.get(ticker, '기업'))
+                elif kinds.get(ticker) == 'ETF':
                     entry = collect_fund(ticker, getter, now)
                 else:
                     if index is None:
