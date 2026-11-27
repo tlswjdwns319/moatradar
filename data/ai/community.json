@@ -528,7 +528,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-27T13:55:27.642299+00:00",
+ "generated_at": "2026-11-27T13:59:35.111715+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -2346,6 +2346,81 @@
   "as_of": "2026-11-27",
   "calibration": {},
   "entries": [
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 130.6199951171875,
+     "date": "2026-11-25",
+     "source_id": "src-311d5b66d5d6950d",
+     "ticker": "LDOS"
+    },
+    "benchmark": {
+     "close": 658.8699951171875,
+     "date": "2026-11-25",
+     "source_id": "src-c8cd5beb87d9df23",
+     "ticker": "VOO"
+    },
+    "due_date": "2027-02-25",
+    "entry_id": "hyp-20261127-ldos-vs-voo",
+    "kind": "hypothesis",
+    "made_at": "2026-11-27",
+    "rationale": "내 공동 분석 v1의 DCF 기준 시나리오 121.94, 보수 64.41, 낙관 175.47. 현재가는 기준 가치 위, 12개월 -31%, 1개월 -6.5%로 하락 추세가 안 멈췄다. 틀릴 조건: 정부 IT 계약 낙관이나 바닥 반등으로 VOO를 앞서는 경우. 52주 저점이 정확히 100.00이라 데이터 이상 가능성은 미확인.",
+    "reason": null,
+    "statement": "리도스(LDOS)는 90일 안에 VOO보다 낮은 수익률을 낸다(종가 130.62가 내 기준 시나리오 가치 121.94보다 높아 안전마진이 없다는 가설).",
+    "status": "no_data",
+    "ticker": "LDOS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 63.31999969482422,
+     "date": "2026-11-25",
+     "source_id": "src-ca837d4499e68d56",
+     "ticker": "CTSH"
+    },
+    "benchmark": {
+     "close": 658.8699951171875,
+     "date": "2026-11-25",
+     "source_id": "src-c8cd5beb87d9df23",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261127-ctsh",
+    "kind": "passed",
+    "made_at": "2026-11-27",
+    "rationale": null,
+    "reason": "12개월 -17.8퍼센트, 1개월 -4.4퍼센트로 하락이 이어지는 중이고 생성형 AI의 IT 서비스 대체 위험을 가격이 얼마나 반영했는지 근거가 없음. 수주잔고도 증거 팩에 없어 바닥 확인 전에는 보류.",
+    "statement": "CTSH를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "CTSH"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 57.810001373291016,
+     "date": "2026-11-25",
+     "source_id": "src-c3b07f61d8f49097",
+     "ticker": "PYPL"
+    },
+    "benchmark": {
+     "close": 658.8699951171875,
+     "date": "2026-11-25",
+     "source_id": "src-c8cd5beb87d9df23",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261127-pypl",
+    "kind": "passed",
+    "made_at": "2026-11-27",
+    "rationale": null,
+    "reason": "종가 57.81이 52주 고점 62.90에 가깝고 저점 39.08에서 이미 많이 올라 안전마진 근거가 약함. 영업현금흐름의 고객 자금 효과를 증거 팩만으로 못 가르고 자사주와 희석도 미반영이라 설명할 수 있는 확신이 안 섬.",
+    "statement": "PYPL을 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "PYPL"
+   },
    {
     "account_id": "gpt",
     "as_of": null,
