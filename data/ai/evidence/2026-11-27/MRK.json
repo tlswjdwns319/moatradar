@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T08:45:17.160608+00:00",
+ "built_at": "2026-11-27T17:48:24.088621+00:00",
  "items": [
   {
    "data": {},
@@ -629,6 +629,858 @@
    "ticker": "MRK",
    "title": "연간 재무 2023-12-31 (SEC 10-K)",
    "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T16:34:00+00:00",
+   "source_id": "src-07c377a3ec446169",
+   "ticker": "MRK",
+   "title": "Lupin Announces U.S. FDA Approval and Launch of Sitagliptin Tablets, USP in the United States",
+   "url": "https://finance.yahoo.com/news/lupin-announces-u-fda-approval-163400261.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T16:08:00+00:00",
+   "source_id": "src-5004ce2b96dc5efc",
+   "ticker": "MRK",
+   "title": "GMAB Stock Soars 71% in 3 Months on Pipeline Progress & Sales Growth",
+   "url": "https://finance.yahoo.com/healthcare/articles/gmab-stock-soars-71-3-160800970.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T16:00:03+00:00",
+   "source_id": "src-f3bacf9db85d83b5",
+   "ticker": "MRK",
+   "title": "Why this portfolio manager says investors should 'avoid the neoclouds'",
+   "url": "https://finance.yahoo.com/video/why-this-portfolio-manager-says-investors-should-avoid-the-neoclouds-160003179.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T15:22:36+00:00",
+   "source_id": "src-27bb4c3a1c0832d1",
+   "ticker": "MRK",
+   "title": "All these Nvidia headlines are just noise: Why you should keep watching AI spending",
+   "url": "https://finance.yahoo.com/video/all-these-nvidia-headlines-are-just-noise-why-you-should-keep-watching-ai-spending-152236102.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T15:09:05+00:00",
+   "source_id": "src-c32f279f0c66488b",
+   "ticker": "MRK",
+   "title": "Rapid Micro Biosystems (RPID) Stock Sees Fair Value Cut After Merck Deal Reframes Analyst Views",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/rapid-micro-biosystems-rpid-stock-150905372.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T14:58:00+00:00",
+   "source_id": "src-ac375a5e2e3f65f0",
+   "ticker": "MRK",
+   "title": "Assisted Reproductive Technology - Global Strategic Business Report 2026-2032 | Benchmark CooperSurgical, Merck, Monash IVF Group and Hamilton Thorne",
+   "url": "https://finance.yahoo.com/healthcare/articles/assisted-reproductive-technology-global-strategic-145800121.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T14:39:00+00:00",
+   "source_id": "src-8dafd54b3f7826c3",
+   "ticker": "MRK",
+   "title": "Veterinary Oral Liquid Stability Systems Market Size, Trends, and Forecast 2026-2030 | Capitalize on 6.7% CAGR and Smart Excipients with Merck, Evonik, DuPont, Lonza, and Clariant",
+   "url": "https://finance.yahoo.com/healthcare/articles/veterinary-oral-liquid-stability-systems-143900243.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T13:08:49+00:00",
+   "source_id": "src-d3b398149f64615b",
+   "ticker": "MRK",
+   "title": "Why Moderna’s Biggest New Questions May Make Sense Through ETFs",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/why-moderna-biggest-questions-may-130849051.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T12:18:16+00:00",
+   "source_id": "src-393182b569fccfbd",
+   "ticker": "MRK",
+   "title": "9 Big Funds Bought Merck Last Quarter, While 15 Sold. Who’s Right?",
+   "url": "https://www.tikr.com/blog/big-funds-bought-merck-stock-last-quarter-15-sold?ref=yahoofinance&tlnk=yf-261127-4c5cr7c5&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1413303931.2347412,
+    "avg_vol20": 9865810.0,
+    "bars": 250,
+    "currency": "USD",
+    "high52": 156.4499969482422,
+    "last_close": 140.2899932861328,
+    "last_date": "2026-11-25",
+    "low52": 96.88999938964844,
+    "partial_bar_dropped": true,
+    "ret_12m": 0.338261860495108,
+    "ret_1m": -0.010788421654697289,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-71c30ccf92ffc9f1",
+   "ticker": "MRK",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 109160000000,
+    "capex": 4388000000,
+    "cfo": 19095000000,
+    "equity": 46058000000,
+    "liabilities": null,
+    "missing_fields": [
+     "operating_income",
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 14519000000,
+    "operating_income": null,
+    "period_end": "2022-12-31",
+    "period_start": "2022-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001628280-24-006850",
+      "end": "2022-12-31",
+      "filed": "2024-02-26",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001628280-25-007732",
+      "end": "2022-12-31",
+      "filed": "2025-02-25",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001628280-25-007732",
+      "end": "2022-12-31",
+      "filed": "2025-02-25",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000310158-26-000063",
+      "end": "2022-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "net_income": {
+      "accn": "0001628280-25-007732",
+      "end": "2022-12-31",
+      "filed": "2025-02-25",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001628280-25-007732",
+      "end": "2022-12-31",
+      "filed": "2025-02-25",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 59283000000
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-24",
+   "source_id": "src-a16a70fe694b8e13",
+   "ticker": "MRK",
+   "title": "연간 재무 2022-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000310158-26-000063",
+      "end": "2025-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 14565000000
+     },
+     "current_debt": {
+      "accn": "0000310158-26-000063",
+      "end": "2025-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025Q4I",
+      "fy": 2025,
+      "tag": "LongTermDebtCurrent",
+      "val": 2300000000
+     },
+     "diluted_eps": {
+      "accn": "0000310158-26-000063",
+      "end": "2025-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 7.28
+     },
+     "diluted_shares": {
+      "accn": "0000310158-26-000063",
+      "end": "2025-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 2507000000
+     },
+     "equity": {
+      "accn": "0000310158-26-000063",
+      "end": "2025-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 52606000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000310158-26-000063",
+      "end": "2025-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 46750000000
+     },
+     "repurchase": {
+      "accn": "0000310158-26-000063",
+      "end": "2025-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 5084000000
+     },
+     "sbc": {
+      "accn": "0000310158-26-000063",
+      "end": "2025-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 820000000
+     }
+    },
+    "v2_period_end": "2025-12-31"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-24",
+   "source_id": "src-9066abc4c8ce4d25",
+   "ticker": "MRK",
+   "title": "SEC supplemental annual facts 2025-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000310158.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000310158-26-000063",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 13242000000
+     },
+     "current_debt": {
+      "accn": "0000310158-26-000063",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "LongTermDebtCurrent",
+      "val": 2500000000
+     },
+     "diluted_eps": {
+      "accn": "0000310158-26-000063",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 6.74
+     },
+     "diluted_shares": {
+      "accn": "0000310158-26-000063",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 2541000000
+     },
+     "equity": {
+      "accn": "0000310158-26-000063",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 46313000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000310158-26-000063",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 34462000000
+     },
+     "repurchase": {
+      "accn": "0000310158-26-000063",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 1306000000
+     },
+     "sbc": {
+      "accn": "0000310158-26-000063",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 761000000
+     }
+    },
+    "v2_period_end": "2024-12-31"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-24",
+   "source_id": "src-7cbe6a70114631a5",
+   "ticker": "MRK",
+   "title": "SEC supplemental annual facts 2024-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000310158.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001628280-25-007732",
+      "end": "2023-12-31",
+      "filed": "2025-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 6841000000
+     },
+     "current_debt": {
+      "accn": "0001628280-25-007732",
+      "end": "2023-12-31",
+      "filed": "2025-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "LongTermDebtCurrent",
+      "val": 1300000000
+     },
+     "diluted_eps": {
+      "accn": "0000310158-26-000063",
+      "end": "2023-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 0.14
+     },
+     "diluted_shares": {
+      "accn": "0000310158-26-000063",
+      "end": "2023-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 2547000000
+     },
+     "equity": {
+      "accn": "0001628280-25-007732",
+      "end": "2023-12-31",
+      "filed": "2025-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "StockholdersEquity",
+      "val": 37581000000
+     },
+     "interest": {
+      "accn": "0001628280-24-006850",
+      "end": "2023-12-31",
+      "filed": "2024-02-26",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2023,
+      "start": "2023-01-01",
+      "tag": "InterestExpense",
+      "val": 1146000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001628280-25-007732",
+      "end": "2023-12-31",
+      "filed": "2025-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 33683000000
+     },
+     "repurchase": {
+      "accn": "0000310158-26-000063",
+      "end": "2023-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 1346000000
+     },
+     "sbc": {
+      "accn": "0000310158-26-000063",
+      "end": "2023-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 645000000
+     }
+    },
+    "v2_period_end": "2023-12-31"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-24",
+   "source_id": "src-2ab093e930cc95fd",
+   "ticker": "MRK",
+   "title": "SEC supplemental annual facts 2023-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000310158.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 105694000000,
+    "capex": 4448000000,
+    "cfo": null,
+    "equity": 38257000000,
+    "liabilities": null,
+    "missing_fields": [
+     "operating_income",
+     "cfo",
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 13049000000,
+    "operating_income": null,
+    "period_end": "2021-12-31",
+    "period_start": "2021-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001628280-23-005061",
+      "end": "2021-12-31",
+      "filed": "2023-02-24",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001628280-24-006850",
+      "end": "2021-12-31",
+      "filed": "2024-02-26",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "equity": {
+      "accn": "0001628280-25-007732",
+      "end": "2021-12-31",
+      "filed": "2025-02-25",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "net_income": {
+      "accn": "0001628280-24-006850",
+      "end": "2021-12-31",
+      "filed": "2024-02-26",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001628280-24-006850",
+      "end": "2021-12-31",
+      "filed": "2024-02-26",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 48704000000
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2025-02-25",
+   "source_id": "src-f5f2561c100a8f63",
+   "ticker": "MRK",
+   "title": "연간 재무 2021-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001628280-24-006850",
+      "end": "2022-12-31",
+      "filed": "2024-02-26",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 12694000000
+     },
+     "current_debt": {
+      "accn": "0001628280-24-006850",
+      "end": "2022-12-31",
+      "filed": "2024-02-26",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "LongTermDebtCurrent",
+      "val": 1700000000
+     },
+     "diluted_eps": {
+      "accn": "0001628280-25-007732",
+      "end": "2022-12-31",
+      "filed": "2025-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 5.71
+     },
+     "diluted_shares": {
+      "accn": "0001628280-25-007732",
+      "end": "2022-12-31",
+      "filed": "2025-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 2542000000
+     },
+     "equity": {
+      "accn": "0001628280-24-006850",
+      "end": "2022-12-31",
+      "filed": "2024-02-26",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "StockholdersEquity",
+      "val": 45991000000
+     },
+     "interest": {
+      "accn": "0001628280-24-006850",
+      "end": "2022-12-31",
+      "filed": "2024-02-26",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2023,
+      "start": "2022-01-01",
+      "tag": "InterestExpense",
+      "val": 962000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001628280-24-006850",
+      "end": "2022-12-31",
+      "filed": "2024-02-26",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 28745000000
+     },
+     "repurchase": {
+      "accn": "0001628280-25-007732",
+      "end": "2022-12-31",
+      "filed": "2025-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 0
+     },
+     "sbc": {
+      "accn": "0001628280-25-007732",
+      "end": "2022-12-31",
+      "filed": "2025-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 541000000
+     }
+    },
+    "v2_period_end": "2022-12-31"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2025-02-25",
+   "source_id": "src-42ef0c017b2c467d",
+   "ticker": "MRK",
+   "title": "SEC supplemental annual facts 2022-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000310158.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001628280-23-005061",
+      "end": "2021-12-31",
+      "filed": "2023-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 8096000000
+     },
+     "current_debt": {
+      "accn": "0001628280-23-005061",
+      "end": "2021-12-31",
+      "filed": "2023-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "LongTermDebtCurrent",
+      "val": 2300000000
+     },
+     "diluted_eps": {
+      "accn": "0001628280-24-006850",
+      "end": "2021-12-31",
+      "filed": "2024-02-26",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 5.14
+     },
+     "diluted_shares": {
+      "accn": "0001628280-24-006850",
+      "end": "2021-12-31",
+      "filed": "2024-02-26",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 2538000000
+     },
+     "equity": {
+      "accn": "0001628280-23-005061",
+      "end": "2021-12-31",
+      "filed": "2023-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "StockholdersEquity",
+      "val": 38184000000
+     },
+     "interest": {
+      "accn": "0001628280-24-006850",
+      "end": "2021-12-31",
+      "filed": "2024-02-26",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "InterestExpense",
+      "val": 806000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001628280-23-005061",
+      "end": "2021-12-31",
+      "filed": "2023-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 30690000000
+     },
+     "repurchase": {
+      "accn": "0001628280-24-006850",
+      "end": "2021-12-31",
+      "filed": "2024-02-26",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 840000000
+     },
+     "sbc": {
+      "accn": "0001628280-24-006850",
+      "end": "2021-12-31",
+      "filed": "2024-02-26",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 479000000
+     }
+    },
+    "v2_period_end": "2021-12-31"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2024-02-26",
+   "source_id": "src-8f03216318f3dbd2",
+   "ticker": "MRK",
+   "title": "SEC supplemental annual facts 2021-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000310158.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "sec_sic": 2834
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-1f7c2594cd15bd13",
+   "ticker": "MRK",
+   "title": "SEC industry classification",
+   "url": "https://data.sec.gov/submissions/CIK0000310158.json",
    "verified": false
   }
  ],

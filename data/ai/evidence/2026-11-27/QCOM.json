@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T08:45:17.160608+00:00",
+ "built_at": "2026-11-27T17:48:24.088621+00:00",
  "items": [
   {
    "data": {},
@@ -681,6 +681,939 @@
    "ticker": "QCOM",
    "title": "연간 재무 2024-09-29 (SEC 10-K)",
    "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T16:33:19+00:00",
+   "source_id": "src-3bdede98f9e02885",
+   "ticker": "QCOM",
+   "title": "Qualcomm Is Betting Big on a $5 Billion Opportunity. Here’s What It Could Mean for the Stock",
+   "url": "https://247wallst.com/investing/2026/11/27/qualcomm-is-betting-big-on-a-5-billion-opportunity-heres-what-it-could-mean-for-the-stock/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T13:40:36+00:00",
+   "source_id": "src-0cacafd48404f9c9",
+   "ticker": "QCOM",
+   "title": "Trump’s New Tariffs Hit Taiwan but Spare Its Chips. That’s Good News for TSMC and Apple",
+   "url": "https://www.tikr.com/blog/trumps-new-tariffs-hit-taiwan-but-spare-its-chips-thats-good-news-for-tsmc-and-apple?ref=yahoofinance&tlnk=yf-261127-wff3mmwm&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T12:52:41+00:00",
+   "source_id": "src-d962106e6f38bebe",
+   "ticker": "QCOM",
+   "title": "George Soros and 8 Other Big Funds Sold S&P Global Last Quarter, While 12 Bought. Who’s Right?",
+   "url": "https://www.tikr.com/blog/george-soros-and-8-other-big-funds-sold-sp-global-last-quarter-while-12-bought-whos-right?ref=yahoofinance&tlnk=yf-261127-mgcfr3j4&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T12:45:29+00:00",
+   "source_id": "src-d31258b973a340ac",
+   "ticker": "QCOM",
+   "title": "Does Qualcomm Stock Have A Future?",
+   "url": "https://www.trefis.com/stock/qcom/articles/629363/does-qualcomm-stock-have-a-future/2026-11-27?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T11:50:39+00:00",
+   "source_id": "src-2dde9f00dfb08c6d",
+   "ticker": "QCOM",
+   "title": "Why Is Qualcomm Stock Rallying Today?",
+   "url": "https://investorshub.advfn.com/market-news/article/40788/why-is-qualcomm-stock-rallying-today?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 2589814022.232132,
+    "avg_vol20": 15629065.0,
+    "bars": 250,
+    "currency": "USD",
+    "high52": 251.02000427246094,
+    "last_close": 168.66000366210938,
+    "last_date": "2026-11-25",
+    "low52": 124.06999969482422,
+    "partial_bar_dropped": true,
+    "ret_12m": 0.0033910841610880205,
+    "ret_1m": -0.08421564131530312,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-928fcb3ea5c91434",
+   "ticker": "QCOM",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 51040000000,
+    "capex": 1450000000,
+    "cfo": 11299000000,
+    "equity": 21581000000,
+    "liabilities": 29459000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 7232000000,
+    "operating_income": 7788000000,
+    "period_end": "2023-09-24",
+    "period_start": "2022-09-26",
+    "provenance": {
+     "assets": {
+      "accn": "0000804328-24-000075",
+      "end": "2023-09-24",
+      "filed": "2024-11-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000804328-25-000085",
+      "end": "2023-09-24",
+      "filed": "2025-11-05",
+      "form": "10-K",
+      "start": "2022-09-26",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0000804328-25-000085",
+      "end": "2023-09-24",
+      "filed": "2025-11-05",
+      "form": "10-K",
+      "start": "2022-09-26",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000804328-26-000128",
+      "end": "2023-09-24",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "liabilities": {
+      "accn": "0000804328-24-000075",
+      "end": "2023-09-24",
+      "filed": "2024-11-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000804328-25-000085",
+      "end": "2023-09-24",
+      "filed": "2025-11-05",
+      "form": "10-K",
+      "start": "2022-09-26",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000804328-25-000085",
+      "end": "2023-09-24",
+      "filed": "2025-11-05",
+      "form": "10-K",
+      "start": "2022-09-26",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000804328-25-000085",
+      "end": "2023-09-24",
+      "filed": "2025-11-05",
+      "form": "10-K",
+      "start": "2022-09-26",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 35820000000
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2026-11-04",
+   "source_id": "src-3635f9a0464afac6",
+   "ticker": "QCOM",
+   "title": "연간 재무 2023-09-24 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000804328-26-000128",
+      "end": "2026-09-27",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2026Q3I",
+      "fy": 2026,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 4636000000
+     },
+     "current_debt": {
+      "accn": "0000804328-26-000128",
+      "end": "2026-09-27",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2026Q3I",
+      "fy": 2026,
+      "tag": "LongTermDebtCurrent",
+      "val": 1993000000
+     },
+     "da": {
+      "accn": "0000804328-26-000128",
+      "end": "2026-09-27",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2026",
+      "fy": 2026,
+      "start": "2025-09-29",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 1630000000
+     },
+     "diluted_eps": {
+      "accn": "0000804328-26-000128",
+      "end": "2026-09-27",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2026",
+      "fy": 2026,
+      "start": "2025-09-29",
+      "tag": "EarningsPerShareDiluted",
+      "val": 12.7
+     },
+     "diluted_shares": {
+      "accn": "0000804328-26-000128",
+      "end": "2026-09-27",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2026",
+      "fy": 2026,
+      "start": "2025-09-29",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1073000000
+     },
+     "interest": {
+      "accn": "0000804328-26-000128",
+      "end": "2026-09-27",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2026",
+      "fy": 2026,
+      "start": "2025-09-29",
+      "tag": "InterestExpense",
+      "val": 689000000
+     },
+     "issuance": {
+      "accn": "0000804328-26-000128",
+      "end": "2026-09-27",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2026",
+      "fy": 2026,
+      "start": "2025-09-29",
+      "tag": "ProceedsFromIssuanceOfCommonStock",
+      "val": 224000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000804328-26-000128",
+      "end": "2026-09-27",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2026Q3I",
+      "fy": 2026,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 12620000000
+     },
+     "repurchase": {
+      "accn": "0000804328-26-000128",
+      "end": "2026-09-27",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2026",
+      "fy": 2026,
+      "start": "2025-09-29",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 7817000000
+     },
+     "sbc": {
+      "accn": "0000804328-26-000128",
+      "end": "2026-09-27",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2026",
+      "fy": 2026,
+      "start": "2025-09-29",
+      "tag": "ShareBasedCompensation",
+      "val": 3452000000
+     }
+    },
+    "v2_period_end": "2026-09-27"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2026-11-04",
+   "source_id": "src-2c064b08b4df53bd",
+   "ticker": "QCOM",
+   "title": "SEC supplemental annual facts 2026-09-27",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000804328.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000804328-26-000128",
+      "end": "2025-09-28",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025Q3I",
+      "fy": 2026,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 5520000000
+     },
+     "current_debt": {
+      "accn": "0000804328-26-000128",
+      "end": "2025-09-28",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025Q3I",
+      "fy": 2026,
+      "tag": "LongTermDebtCurrent",
+      "val": 0
+     },
+     "da": {
+      "accn": "0000804328-26-000128",
+      "end": "2025-09-28",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2026,
+      "start": "2024-09-30",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 1602000000
+     },
+     "diluted_eps": {
+      "accn": "0000804328-26-000128",
+      "end": "2025-09-28",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2026,
+      "start": "2024-09-30",
+      "tag": "EarningsPerShareDiluted",
+      "val": 5.01
+     },
+     "diluted_shares": {
+      "accn": "0000804328-26-000128",
+      "end": "2025-09-28",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2026,
+      "start": "2024-09-30",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1105000000
+     },
+     "interest": {
+      "accn": "0000804328-26-000128",
+      "end": "2025-09-28",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2026,
+      "start": "2024-09-30",
+      "tag": "InterestExpense",
+      "val": 664000000
+     },
+     "issuance": {
+      "accn": "0000804328-26-000128",
+      "end": "2025-09-28",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2026,
+      "start": "2024-09-30",
+      "tag": "ProceedsFromIssuanceOfCommonStock",
+      "val": 404000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000804328-26-000128",
+      "end": "2025-09-28",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025Q3I",
+      "fy": 2026,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 14811000000
+     },
+     "repurchase": {
+      "accn": "0000804328-26-000128",
+      "end": "2025-09-28",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2026,
+      "start": "2024-09-30",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 8791000000
+     },
+     "sbc": {
+      "accn": "0000804328-26-000128",
+      "end": "2025-09-28",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2026,
+      "start": "2024-09-30",
+      "tag": "ShareBasedCompensation",
+      "val": 2783000000
+     }
+    },
+    "v2_period_end": "2025-09-28"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2026-11-04",
+   "source_id": "src-a60e540ada1d71df",
+   "ticker": "QCOM",
+   "title": "SEC supplemental annual facts 2025-09-28",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000804328.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000804328-25-000085",
+      "end": "2024-09-29",
+      "filed": "2025-11-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q3I",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 7849000000
+     },
+     "current_debt": {
+      "accn": "0000804328-25-000085",
+      "end": "2024-09-29",
+      "filed": "2025-11-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q3I",
+      "fy": 2025,
+      "tag": "LongTermDebtCurrent",
+      "val": 1364000000
+     },
+     "da": {
+      "accn": "0000804328-26-000128",
+      "end": "2024-09-29",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2026,
+      "start": "2023-09-25",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 1706000000
+     },
+     "diluted_eps": {
+      "accn": "0000804328-26-000128",
+      "end": "2024-09-29",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2026,
+      "start": "2023-09-25",
+      "tag": "EarningsPerShareDiluted",
+      "val": 8.97
+     },
+     "diluted_shares": {
+      "accn": "0000804328-26-000128",
+      "end": "2024-09-29",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2026,
+      "start": "2023-09-25",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1130000000
+     },
+     "interest": {
+      "accn": "0000804328-26-000128",
+      "end": "2024-09-29",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2026,
+      "start": "2023-09-25",
+      "tag": "InterestExpense",
+      "val": 697000000
+     },
+     "issuance": {
+      "accn": "0000804328-26-000128",
+      "end": "2024-09-29",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2026,
+      "start": "2023-09-25",
+      "tag": "ProceedsFromIssuanceOfCommonStock",
+      "val": 383000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000804328-25-000085",
+      "end": "2024-09-29",
+      "filed": "2025-11-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q3I",
+      "fy": 2025,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 13270000000
+     },
+     "repurchase": {
+      "accn": "0000804328-26-000128",
+      "end": "2024-09-29",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2026,
+      "start": "2023-09-25",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 4121000000
+     },
+     "sbc": {
+      "accn": "0000804328-26-000128",
+      "end": "2024-09-29",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2026,
+      "start": "2023-09-25",
+      "tag": "ShareBasedCompensation",
+      "val": 2648000000
+     }
+    },
+    "v2_period_end": "2024-09-29"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2026-11-04",
+   "source_id": "src-f8769d091270011c",
+   "ticker": "QCOM",
+   "title": "SEC supplemental annual facts 2024-09-29",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000804328.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 49014000000,
+    "capex": 2262000000,
+    "cfo": 9096000000,
+    "equity": 18013000000,
+    "liabilities": 31001000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 12936000000,
+    "operating_income": 15860000000,
+    "period_end": "2022-09-25",
+    "period_start": "2021-09-27",
+    "provenance": {
+     "assets": {
+      "accn": "0000804328-23-000055",
+      "end": "2022-09-25",
+      "filed": "2023-11-01",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000804328-24-000075",
+      "end": "2022-09-25",
+      "filed": "2024-11-06",
+      "form": "10-K",
+      "start": "2021-09-27",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0000804328-24-000075",
+      "end": "2022-09-25",
+      "filed": "2024-11-06",
+      "form": "10-K",
+      "start": "2021-09-27",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000804328-25-000085",
+      "end": "2022-09-25",
+      "filed": "2025-11-05",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "liabilities": {
+      "accn": "0000804328-23-000055",
+      "end": "2022-09-25",
+      "filed": "2023-11-01",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000804328-24-000075",
+      "end": "2022-09-25",
+      "filed": "2024-11-06",
+      "form": "10-K",
+      "start": "2021-09-27",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000804328-24-000075",
+      "end": "2022-09-25",
+      "filed": "2024-11-06",
+      "form": "10-K",
+      "start": "2021-09-27",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000804328-24-000075",
+      "end": "2022-09-25",
+      "filed": "2024-11-06",
+      "form": "10-K",
+      "start": "2021-09-27",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 44200000000
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2025-11-05",
+   "source_id": "src-4fce6b42a3116265",
+   "ticker": "QCOM",
+   "title": "연간 재무 2022-09-25 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000804328-24-000075",
+      "end": "2023-09-24",
+      "filed": "2024-11-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q3I",
+      "fy": 2024,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 8450000000
+     },
+     "current_debt": {
+      "accn": "0000804328-24-000075",
+      "end": "2023-09-24",
+      "filed": "2024-11-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q3I",
+      "fy": 2024,
+      "tag": "LongTermDebtCurrent",
+      "val": 914000000
+     },
+     "da": {
+      "accn": "0000804328-25-000085",
+      "end": "2023-09-24",
+      "filed": "2025-11-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-09-26",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 1809000000
+     },
+     "diluted_eps": {
+      "accn": "0000804328-25-000085",
+      "end": "2023-09-24",
+      "filed": "2025-11-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-09-26",
+      "tag": "EarningsPerShareDiluted",
+      "val": 6.42
+     },
+     "diluted_shares": {
+      "accn": "0000804328-25-000085",
+      "end": "2023-09-24",
+      "filed": "2025-11-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-09-26",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1126000000
+     },
+     "interest": {
+      "accn": "0000804328-25-000085",
+      "end": "2023-09-24",
+      "filed": "2025-11-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-09-26",
+      "tag": "InterestExpense",
+      "val": 694000000
+     },
+     "issuance": {
+      "accn": "0000804328-25-000085",
+      "end": "2023-09-24",
+      "filed": "2025-11-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-09-26",
+      "tag": "ProceedsFromIssuanceOfCommonStock",
+      "val": 434000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000804328-24-000075",
+      "end": "2023-09-24",
+      "filed": "2024-11-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q3I",
+      "fy": 2024,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 14484000000
+     },
+     "repurchase": {
+      "accn": "0000804328-25-000085",
+      "end": "2023-09-24",
+      "filed": "2025-11-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-09-26",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 2973000000
+     },
+     "sbc": {
+      "accn": "0000804328-25-000085",
+      "end": "2023-09-24",
+      "filed": "2025-11-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-09-26",
+      "tag": "ShareBasedCompensation",
+      "val": 2484000000
+     }
+    },
+    "v2_period_end": "2023-09-24"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2025-11-05",
+   "source_id": "src-4a5607e09e963690",
+   "ticker": "QCOM",
+   "title": "SEC supplemental annual facts 2023-09-24",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000804328.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000804328-23-000055",
+      "end": "2022-09-25",
+      "filed": "2023-11-01",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q3I",
+      "fy": 2023,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 2773000000
+     },
+     "current_debt": {
+      "accn": "0000804328-23-000055",
+      "end": "2022-09-25",
+      "filed": "2023-11-01",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q3I",
+      "fy": 2023,
+      "tag": "LongTermDebtCurrent",
+      "val": 1446000000
+     },
+     "da": {
+      "accn": "0000804328-24-000075",
+      "end": "2022-09-25",
+      "filed": "2024-11-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-09-27",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 1762000000
+     },
+     "diluted_eps": {
+      "accn": "0000804328-24-000075",
+      "end": "2022-09-25",
+      "filed": "2024-11-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-09-27",
+      "tag": "EarningsPerShareDiluted",
+      "val": 11.37
+     },
+     "diluted_shares": {
+      "accn": "0000804328-24-000075",
+      "end": "2022-09-25",
+      "filed": "2024-11-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-09-27",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1137000000
+     },
+     "interest": {
+      "accn": "0000804328-24-000075",
+      "end": "2022-09-25",
+      "filed": "2024-11-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-09-27",
+      "tag": "InterestExpense",
+      "val": 490000000
+     },
+     "issuance": {
+      "accn": "0000804328-24-000075",
+      "end": "2022-09-25",
+      "filed": "2024-11-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-09-27",
+      "tag": "ProceedsFromIssuanceOfCommonStock",
+      "val": 356000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000804328-23-000055",
+      "end": "2022-09-25",
+      "filed": "2023-11-01",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q3I",
+      "fy": 2023,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 13537000000
+     },
+     "repurchase": {
+      "accn": "0000804328-24-000075",
+      "end": "2022-09-25",
+      "filed": "2024-11-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-09-27",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 3129000000
+     },
+     "sbc": {
+      "accn": "0000804328-24-000075",
+      "end": "2022-09-25",
+      "filed": "2024-11-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-09-27",
+      "tag": "ShareBasedCompensation",
+      "val": 2031000000
+     }
+    },
+    "v2_period_end": "2022-09-25"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2024-11-06",
+   "source_id": "src-9e0ef0fe02061601",
+   "ticker": "QCOM",
+   "title": "SEC supplemental annual facts 2022-09-25",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000804328.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "sec_sic": 3663
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-56febb257233dd82",
+   "ticker": "QCOM",
+   "title": "SEC industry classification",
+   "url": "https://data.sec.gov/submissions/CIK0000804328.json",
    "verified": false
   }
  ],

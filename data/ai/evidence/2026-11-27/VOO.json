@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T08:45:17.160608+00:00",
+ "built_at": "2026-11-27T17:48:24.088621+00:00",
  "items": [
   {
    "data": {},
@@ -189,6 +189,53 @@
    "ticker": "VOO",
    "title": "His Indexed Annuity Tracks the S&P 500. The Fine Print Says “Price Return,” Which Means It Leaves Out Every Dividend the 500 Companies Pay",
    "url": "https://247wallst.com/personal-finance/2026/11/21/his-indexed-annuity-tracks-the-sp-500-the-fine-print-says-price-return-which-means-it-leaves-out-every-dividend-the-500-companies-pay/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T11:08:00+00:00",
+   "source_id": "src-1836573382bbc0fc",
+   "ticker": "VOO",
+   "title": "BofA Sees S&P 500 Rising 8% in 2027: Are Your ETFs Ready for a Soft Landing?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/bofa-sees-p-500-rising-110800608.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T11:03:21+00:00",
+   "source_id": "src-180c6633cc4f9621",
+   "ticker": "VOO",
+   "title": "The 3 ETFs to Add at 52 When Your Only Investment Is the Company Stock You Buy Every Paycheck",
+   "url": "https://247wallst.com/investing/etf/2026/11/27/the-3-etfs-to-add-at-52-when-your-only-investment-is-the-company-stock-you-buy-every-paycheck/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 7241838464.300232,
+    "avg_vol20": 10784215.0,
+    "bars": 250,
+    "currency": "USD",
+    "high52": 716.2000122070312,
+    "last_close": 658.8699951171875,
+    "last_date": "2026-11-25",
+    "low52": 580.9299926757812,
+    "partial_bar_dropped": true,
+    "ret_12m": 0.04847157631861876,
+    "ret_1m": -0.06876133970922038,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-48f8cb31fa0d5726",
+   "ticker": "VOO",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
    "verified": false
   }
  ],

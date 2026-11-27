@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T08:45:17.160608+00:00",
+ "built_at": "2026-11-27T17:48:24.088621+00:00",
  "items": [
   {
    "data": {
@@ -733,6 +733,66 @@
    "source_id": "src-9e6d2120bba9c730",
    "ticker": "005930.KS",
    "title": "시세 요약 2026-11-27",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T17:13:28+00:00",
+   "source_id": "src-94fb93b855a4273e",
+   "ticker": "005930.KS",
+   "title": "Micron Faces New AI Memory Threat as Huawei Develops HBM Chip",
+   "url": "https://finance.yahoo.com/technology/ai/articles/micron-faces-ai-memory-threat-171328560.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T11:14:12+00:00",
+   "source_id": "src-51b80d9beedadd69",
+   "ticker": "005930.KS",
+   "title": "Micron Technology Has a New Threat -- Huawei Is Coming for the AI Memory Market",
+   "url": "https://finance.yahoo.com/technology/ai/articles/micron-technology-threat-huawei-coming-111412741.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-27",
+   "source_id": "src-fdd98474877c195d",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127002010",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 3628619969825.0,
+    "avg_vol20": 18390736.1,
+    "bars": 244,
+    "currency": "KRW",
+    "high52": 362500.0,
+    "last_close": 171300.0,
+    "last_date": "2026-11-26",
+    "low52": 100500.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.655072463768116,
+    "ret_1m": -0.29214876033057846,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "market",
+   "published_at": "2026-11-26",
+   "source_id": "src-922cd92fba9ed9df",
+   "ticker": "005930.KS",
+   "title": "시세 요약 2026-11-26",
    "url": null,
    "verified": false
   }

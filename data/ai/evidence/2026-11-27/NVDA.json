@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T08:45:17.160608+00:00",
+ "built_at": "2026-11-27T17:48:24.088621+00:00",
  "items": [
   {
    "data": {},
@@ -857,6 +857,1015 @@
    "ticker": "NVDA",
    "title": "European shares extend rally, but bruising November leaves AI scars",
    "url": "https://finance.yahoo.com/markets/stocks/articles/european-shares-extend-rally-bruising-083741729.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T17:47:57+00:00",
+   "source_id": "src-654cf0152872a565",
+   "ticker": "NVDA",
+   "title": "Stock Market Today: Dow, Nasdaq Pop In Post-Holiday Trade; Nvidia Falls, Sandisk Vaults Higher (Live Coverage)",
+   "url": "https://finance.yahoo.com/m/86a4597f-ee47-3048-ae92-1a56fa4711e5/stock-market-today%3A-dow%2C.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T17:35:02+00:00",
+   "source_id": "src-4c0c2179f808ed72",
+   "ticker": "NVDA",
+   "title": "Not AMD. This Is the 1 Company Nvidia Should Worry About Most.",
+   "url": "https://www.fool.com/investing/2026/11/27/not-amd-this-is-the-1-company-nvidia-should-worry-about-most/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T17:31:17+00:00",
+   "source_id": "src-3dd486f863d37cd9",
+   "ticker": "NVDA",
+   "title": "Stock Market Midday, Nov. 27: Tech Stocks Recover and Amazon Posts Black Friday Gains",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/11/27/stock-market-midday-nov-27-tech-stocks-recover-and-amazon-posts-black-friday-gains/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T17:30:40+00:00",
+   "source_id": "src-a00d575408e687a2",
+   "ticker": "NVDA",
+   "title": "Gold mining stocks hit oversold levels as fear grips markets",
+   "url": "https://investorshub.advfn.com/market-news/article/40827/gold-mining-stocks-oversold-market-fear?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T17:23:27+00:00",
+   "source_id": "src-9ca341f91bca1837",
+   "ticker": "NVDA",
+   "title": "Nvidia, CoreWeave Face New U.S. Restrictions on China AI Chip Access",
+   "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-coreweave-face-u-restrictions-172327378.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T17:20:02+00:00",
+   "source_id": "src-9e1d15fbf32f442a",
+   "ticker": "NVDA",
+   "title": "Did Billionaire Bill Ackman Lose Confidence in Microsoft? The Answer Might Surprise You",
+   "url": "https://www.fool.com/investing/2026/11/27/did-billionaire-bill-ackman-lose-confidence-in-microsoft-the-answer-might-surprise-you/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T17:12:29+00:00",
+   "source_id": "src-88459aa5cb198e23",
+   "ticker": "NVDA",
+   "title": "Dell Faces AI Server Shipment Halt as Nvidia Tightens Asia Restrictions",
+   "url": "https://finance.yahoo.com/technology/ai/articles/dell-faces-ai-server-shipment-171229537.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T17:10:55+00:00",
+   "source_id": "src-519876c4fab59a2a",
+   "ticker": "NVDA",
+   "title": "CoreWeave Default Insurance Costs Hit Record 15.34% Amid AI Debt Fears",
+   "url": "https://finance.yahoo.com/technology/ai/articles/coreweave-default-insurance-costs-hit-171055522.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T17:08:08+00:00",
+   "source_id": "src-06aadb6053fab12a",
+   "ticker": "NVDA",
+   "title": "Anthropic Shares Jump After Volatile First Week Since IPO",
+   "url": "https://finance.yahoo.com/technology/ai/articles/anthropic-shares-jump-volatile-first-170808947.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T17:07:23+00:00",
+   "source_id": "src-b44cf7ac5c7020f5",
+   "ticker": "NVDA",
+   "title": "Trump Says Market Selloff Briefly Worried Him as He Defends Nvidia CEO Jensen Huang",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/trump-says-market-selloff-briefly-170723440.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T17:05:52+00:00",
+   "source_id": "src-913ad124cb0b5791",
+   "ticker": "NVDA",
+   "title": "Stocks gain as tech rebound holds, but Nvidia dips",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-mostly-rise-markets-025702679.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T17:05:35+00:00",
+   "source_id": "src-2c0c982825e0dd4a",
+   "ticker": "NVDA",
+   "title": "Why Micron Investors Are Giving Thanks After Thanksgiving",
+   "url": "https://www.fool.com/investing/2026/11/27/why-micron-investors-are-giving-thanks-after-thanksgiving/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T17:05:02+00:00",
+   "source_id": "src-4a2262f0d5264eca",
+   "ticker": "NVDA",
+   "title": "American Express Expects Another Year of 10% Revenue Growth. Prediction: The Stock Hits $400 in 2028.",
+   "url": "https://www.fool.com/investing/2026/11/27/american-express-expects-another-year-of-10-revenue-growth-prediction-the-stock-hits-usd400-in-2028/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T17:03:38+00:00",
+   "source_id": "src-2c24f73e4a30fb62",
+   "ticker": "NVDA",
+   "title": "One Magnificent Seven Stock Could Be a Much Bigger Winner by 2030",
+   "url": "https://247wallst.com/investing/2026/11/27/one-magnificent-seven-stock-could-be-a-much-bigger-winner-by-2030/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T16:52:57+00:00",
+   "source_id": "src-ba7f15304ea9f42b",
+   "ticker": "NVDA",
+   "title": "Nvidia fans just got worrying news from China",
+   "url": "https://finance.yahoo.com/technology/articles/nvidia-fans-just-got-worrying-165257509.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 57494376349.61479,
+    "avg_vol20": 350980045.0,
+    "bars": 250,
+    "currency": "USD",
+    "high52": 239.24000549316406,
+    "last_close": 149.3000030517578,
+    "last_date": "2026-11-25",
+    "low52": 125.52999877929688,
+    "partial_bar_dropped": true,
+    "ret_12m": -0.15649715789967333,
+    "ret_1m": -0.3149490622223081,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-17f5c9865f775b69",
+   "ticker": "NVDA",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 41182000000,
+    "capex": 1833000000,
+    "cfo": 5641000000,
+    "equity": 22101000000,
+    "liabilities": 19081000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 4368000000,
+    "operating_income": 4224000000,
+    "period_end": "2023-01-29",
+    "period_start": "2022-01-31",
+    "provenance": {
+     "assets": {
+      "accn": "0001045810-24-000029",
+      "end": "2023-01-29",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001045810-25-000023",
+      "end": "2023-01-29",
+      "filed": "2025-02-26",
+      "form": "10-K",
+      "start": "2022-01-31",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0001045810-25-000023",
+      "end": "2023-01-29",
+      "filed": "2025-02-26",
+      "form": "10-K",
+      "start": "2022-01-31",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001045810-26-000021",
+      "end": "2023-01-29",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001045810-24-000029",
+      "end": "2023-01-29",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001045810-25-000023",
+      "end": "2023-01-29",
+      "filed": "2025-02-26",
+      "form": "10-K",
+      "start": "2022-01-31",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001045810-25-000023",
+      "end": "2023-01-29",
+      "filed": "2025-02-26",
+      "form": "10-K",
+      "start": "2022-01-31",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001045810-25-000023",
+      "end": "2023-01-29",
+      "filed": "2025-02-26",
+      "form": "10-K",
+      "start": "2022-01-31",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 26974000000
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-25",
+   "source_id": "src-bb3d451f7b271f1d",
+   "ticker": "NVDA",
+   "title": "연간 재무 2023-01-29 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2026,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 10605000000
+     },
+     "current_debt": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2026,
+      "tag": "LongTermDebtCurrent",
+      "val": 999000000
+     },
+     "da": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2026,
+      "start": "2025-01-27",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 2843000000
+     },
+     "diluted_eps": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2026,
+      "start": "2025-01-27",
+      "tag": "EarningsPerShareDiluted",
+      "val": 4.9
+     },
+     "diluted_shares": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2026,
+      "start": "2025-01-27",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 24514000000
+     },
+     "equity": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2026,
+      "tag": "StockholdersEquity",
+      "val": 157293000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2026,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 7469000000
+     },
+     "repurchase": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2026,
+      "start": "2025-01-27",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 40086000000
+     },
+     "sbc": {
+      "accn": "0001045810-26-000021",
+      "end": "2026-01-25",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2026,
+      "start": "2025-01-27",
+      "tag": "ShareBasedCompensation",
+      "val": 6386000000
+     }
+    },
+    "v2_period_end": "2026-01-25"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-25",
+   "source_id": "src-ecb6b236d2c1171d",
+   "ticker": "NVDA",
+   "title": "SEC supplemental annual facts 2026-01-25",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001045810-26-000021",
+      "end": "2025-01-26",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2026,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 8589000000
+     },
+     "current_debt": {
+      "accn": "0001045810-26-000021",
+      "end": "2025-01-26",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2026,
+      "tag": "LongTermDebtCurrent",
+      "val": 0
+     },
+     "da": {
+      "accn": "0001045810-26-000021",
+      "end": "2025-01-26",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2026,
+      "start": "2024-01-29",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 1864000000
+     },
+     "diluted_eps": {
+      "accn": "0001045810-26-000021",
+      "end": "2025-01-26",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2026,
+      "start": "2024-01-29",
+      "tag": "EarningsPerShareDiluted",
+      "val": 2.94
+     },
+     "diluted_shares": {
+      "accn": "0001045810-26-000021",
+      "end": "2025-01-26",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2026,
+      "start": "2024-01-29",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 24804000000
+     },
+     "equity": {
+      "accn": "0001045810-26-000021",
+      "end": "2025-01-26",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2026,
+      "tag": "StockholdersEquity",
+      "val": 79327000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001045810-26-000021",
+      "end": "2025-01-26",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2026,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 8463000000
+     },
+     "repurchase": {
+      "accn": "0001045810-26-000021",
+      "end": "2025-01-26",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2026,
+      "start": "2024-01-29",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 33706000000
+     },
+     "sbc": {
+      "accn": "0001045810-26-000021",
+      "end": "2025-01-26",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2026,
+      "start": "2024-01-29",
+      "tag": "ShareBasedCompensation",
+      "val": 4737000000
+     }
+    },
+    "v2_period_end": "2025-01-26"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-25",
+   "source_id": "src-26b70a33c2022529",
+   "ticker": "NVDA",
+   "title": "SEC supplemental annual facts 2025-01-26",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001045810-25-000023",
+      "end": "2024-01-28",
+      "filed": "2025-02-26",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 7280000000
+     },
+     "current_debt": {
+      "accn": "0001045810-25-000023",
+      "end": "2024-01-28",
+      "filed": "2025-02-26",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2025,
+      "tag": "LongTermDebtCurrent",
+      "val": 1250000000
+     },
+     "da": {
+      "accn": "0001045810-26-000021",
+      "end": "2024-01-28",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2026,
+      "start": "2023-01-30",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 1508000000
+     },
+     "diluted_eps": {
+      "accn": "0001045810-26-000021",
+      "end": "2024-01-28",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2026,
+      "start": "2023-01-30",
+      "tag": "EarningsPerShareDiluted",
+      "val": 1.19
+     },
+     "diluted_shares": {
+      "accn": "0001045810-26-000021",
+      "end": "2024-01-28",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2026,
+      "start": "2023-01-30",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 24940000000
+     },
+     "equity": {
+      "accn": "0001045810-26-000021",
+      "end": "2024-01-28",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2026,
+      "tag": "StockholdersEquity",
+      "val": 42978000000
+     },
+     "interest": {
+      "accn": "0001045810-24-000029",
+      "end": "2024-01-28",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2024,
+      "start": "2023-01-30",
+      "tag": "InterestExpense",
+      "val": 257000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001045810-25-000023",
+      "end": "2024-01-28",
+      "filed": "2025-02-26",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2025,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 8459000000
+     },
+     "repurchase": {
+      "accn": "0001045810-26-000021",
+      "end": "2024-01-28",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2026,
+      "start": "2023-01-30",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 9533000000
+     },
+     "sbc": {
+      "accn": "0001045810-26-000021",
+      "end": "2024-01-28",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2026,
+      "start": "2023-01-30",
+      "tag": "ShareBasedCompensation",
+      "val": 3549000000
+     }
+    },
+    "v2_period_end": "2024-01-28"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-25",
+   "source_id": "src-cb14c44945ddfd5c",
+   "ticker": "NVDA",
+   "title": "SEC supplemental annual facts 2024-01-28",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001045810-24-000029",
+      "end": "2023-01-29",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2024,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 3389000000
+     },
+     "current_debt": {
+      "accn": "0001045810-24-000029",
+      "end": "2023-01-29",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2024,
+      "tag": "LongTermDebtCurrent",
+      "val": 1250000000
+     },
+     "da": {
+      "accn": "0001045810-25-000023",
+      "end": "2023-01-29",
+      "filed": "2025-02-26",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2025,
+      "start": "2022-01-31",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 1544000000
+     },
+     "diluted_eps": {
+      "accn": "0001045810-25-000023",
+      "end": "2023-01-29",
+      "filed": "2025-02-26",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2025,
+      "start": "2022-01-31",
+      "tag": "EarningsPerShareDiluted",
+      "val": 0.17
+     },
+     "diluted_shares": {
+      "accn": "0001045810-25-000023",
+      "end": "2023-01-29",
+      "filed": "2025-02-26",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2025,
+      "start": "2022-01-31",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 25070000000
+     },
+     "equity": {
+      "accn": "0001045810-26-000021",
+      "end": "2023-01-29",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2026,
+      "tag": "StockholdersEquity",
+      "val": 22101000000
+     },
+     "interest": {
+      "accn": "0001045810-24-000029",
+      "end": "2023-01-29",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-31",
+      "tag": "InterestExpense",
+      "val": 262000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001045810-24-000029",
+      "end": "2023-01-29",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2024,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 9703000000
+     },
+     "repurchase": {
+      "accn": "0001045810-25-000023",
+      "end": "2023-01-29",
+      "filed": "2025-02-26",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2025,
+      "start": "2022-01-31",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 10039000000
+     },
+     "sbc": {
+      "accn": "0001045810-25-000023",
+      "end": "2023-01-29",
+      "filed": "2025-02-26",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2025,
+      "start": "2022-01-31",
+      "tag": "ShareBasedCompensation",
+      "val": 2709000000
+     }
+    },
+    "v2_period_end": "2023-01-29"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-25",
+   "source_id": "src-19ecbc2bfbbfd554",
+   "ticker": "NVDA",
+   "title": "SEC supplemental annual facts 2023-01-29",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 44187000000,
+    "capex": 976000000,
+    "cfo": 9108000000,
+    "equity": 26612000000,
+    "liabilities": 17575000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 9752000000,
+    "operating_income": 10041000000,
+    "period_end": "2022-01-30",
+    "period_start": "2021-02-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001045810-23-000017",
+      "end": "2022-01-30",
+      "filed": "2023-02-24",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001045810-24-000029",
+      "end": "2022-01-30",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "start": "2021-02-01",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0001045810-24-000029",
+      "end": "2022-01-30",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "start": "2021-02-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001045810-25-000023",
+      "end": "2022-01-30",
+      "filed": "2025-02-26",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001045810-23-000017",
+      "end": "2022-01-30",
+      "filed": "2023-02-24",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001045810-24-000029",
+      "end": "2022-01-30",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "start": "2021-02-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001045810-24-000029",
+      "end": "2022-01-30",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "start": "2021-02-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001045810-24-000029",
+      "end": "2022-01-30",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "start": "2021-02-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 26914000000
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2025-02-26",
+   "source_id": "src-ca7138d14eb2fb31",
+   "ticker": "NVDA",
+   "title": "연간 재무 2022-01-30 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001045810-23-000017",
+      "end": "2022-01-30",
+      "filed": "2023-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2023,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 1990000000
+     },
+     "current_debt": {
+      "accn": "0001045810-23-000017",
+      "end": "2022-01-30",
+      "filed": "2023-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2023,
+      "tag": "LongTermDebtCurrent",
+      "val": 0
+     },
+     "da": {
+      "accn": "0001045810-24-000029",
+      "end": "2022-01-30",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2024,
+      "start": "2021-02-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 1174000000
+     },
+     "diluted_eps": {
+      "accn": "0001045810-24-000029",
+      "end": "2022-01-30",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2024,
+      "start": "2021-02-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 3.85
+     },
+     "diluted_shares": {
+      "accn": "0001045810-24-000029",
+      "end": "2022-01-30",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2024,
+      "start": "2021-02-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 2535000000
+     },
+     "equity": {
+      "accn": "0001045810-25-000023",
+      "end": "2022-01-30",
+      "filed": "2025-02-26",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 26612000000
+     },
+     "interest": {
+      "accn": "0001045810-24-000029",
+      "end": "2022-01-30",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2024,
+      "start": "2021-02-01",
+      "tag": "InterestExpense",
+      "val": 236000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001045810-23-000017",
+      "end": "2022-01-30",
+      "filed": "2023-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2023,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 10946000000
+     },
+     "repurchase": {
+      "accn": "0001045810-24-000029",
+      "end": "2022-01-30",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2024,
+      "start": "2021-02-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 0
+     },
+     "sbc": {
+      "accn": "0001045810-24-000029",
+      "end": "2022-01-30",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2024,
+      "start": "2021-02-01",
+      "tag": "ShareBasedCompensation",
+      "val": 2004000000
+     }
+    },
+    "v2_period_end": "2022-01-30"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2025-02-26",
+   "source_id": "src-f3ed0aa17c4eb2f1",
+   "ticker": "NVDA",
+   "title": "SEC supplemental annual facts 2022-01-30",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "sec_sic": 3674
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-e5aa942257d8d90b",
+   "ticker": "NVDA",
+   "title": "SEC industry classification",
+   "url": "https://data.sec.gov/submissions/CIK0001045810.json",
    "verified": false
   }
  ],

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T08:45:17.160608+00:00",
+ "built_at": "2026-11-27T17:48:24.088621+00:00",
  "items": [
   {
    "data": {},
@@ -696,6 +696,764 @@
    "ticker": "TGT",
    "title": "연간 재무 2024-02-03 (SEC 10-K)",
    "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T15:55:58+00:00",
+   "source_id": "src-b8f77106db500af3",
+   "ticker": "TGT",
+   "title": "Target stock technicals amid Black Friday",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/target-stock-technicals-amid-black-155558089.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T15:48:08+00:00",
+   "source_id": "src-96c91ac09868800b",
+   "ticker": "TGT",
+   "title": "How AI is driving record holiday spending",
+   "url": "https://finance.yahoo.com/video/how-ai-is-driving-record-holiday-spending-154808415.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T15:43:16+00:00",
+   "source_id": "src-8875ed55c0f99b84",
+   "ticker": "TGT",
+   "title": "PacSun CEO talks brand resurgence, holiday shopping season boom",
+   "url": "https://finance.yahoo.com/video/pacsun-ceo-talks-brand-resurgence-holiday-shopping-season-boom-154316985.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T15:15:56+00:00",
+   "source_id": "src-61b2b30dc2faaa45",
+   "ticker": "TGT",
+   "title": "Wall Street Gravitates To Reliable Retailer Costco In Rocky Market. But This Test Looms.",
+   "url": "https://finance.yahoo.com/m/7a4a70d2-82a7-313f-b7bb-a323a8e6795c/wall-street-gravitates-to.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T15:08:34+00:00",
+   "source_id": "src-354bc3e6c1f81dc6",
+   "ticker": "TGT",
+   "title": "Target’s Former CEO Just Sold $4.4 Million of Stock Heading Into Black Friday",
+   "url": "https://247wallst.com/investing/2026/11/27/targets-former-ceo-just-sold-4-4-million-of-stock-heading-into-black-friday/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T14:37:52+00:00",
+   "source_id": "src-09d5e0cfca942dcd",
+   "ticker": "TGT",
+   "title": "3 Retail Dividend Stocks to Watch This Black Friday",
+   "url": "https://247wallst.com/investing/2026/11/27/3-retail-dividend-stocks-to-watch-this-black-friday/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T12:00:00+00:00",
+   "source_id": "src-98c766f1d6bfed6a",
+   "ticker": "TGT",
+   "title": "Black Friday Deals, Record Online Sales Put These ETFs in Focus",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/black-friday-deals-record-online-120000267.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T08:31:00+00:00",
+   "source_id": "src-a2901f71ded63709",
+   "ticker": "TGT",
+   "title": "Shoppers helped pay Trump’s tariffs. Now Target, Best Buy, and Kohl’s are booking $387 million in refunds",
+   "url": "https://finance.yahoo.com/economy/policy/articles/shoppers-helped-pay-trump-tariffs-083100398.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 786487666.6547394,
+    "avg_vol20": 4822740.0,
+    "bars": 250,
+    "currency": "USD",
+    "high52": 176.05999755859375,
+    "last_close": 172.22000122070312,
+    "last_date": "2026-11-25",
+    "low52": 90.47000122070312,
+    "partial_bar_dropped": true,
+    "ret_12m": 0.9004634297166676,
+    "ret_1m": 0.16357008048364619,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-d32d716604b45517",
+   "ticker": "TGT",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 53335000000,
+    "capex": 5528000000,
+    "cfo": 4018000000,
+    "equity": 11232000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 2780000000,
+    "operating_income": 3848000000,
+    "period_end": "2023-01-28",
+    "period_start": "2022-01-30",
+    "provenance": {
+     "assets": {
+      "accn": "0000027419-24-000032",
+      "end": "2023-01-28",
+      "filed": "2024-03-13",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000027419-25-000018",
+      "end": "2023-01-28",
+      "filed": "2025-03-12",
+      "form": "10-K",
+      "start": "2022-01-30",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000027419-25-000018",
+      "end": "2023-01-28",
+      "filed": "2025-03-12",
+      "form": "10-K",
+      "start": "2022-01-30",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000027419-26-000016",
+      "end": "2023-01-28",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0000027419-25-000018",
+      "end": "2023-01-28",
+      "filed": "2025-03-12",
+      "form": "10-K",
+      "start": "2022-01-30",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000027419-25-000018",
+      "end": "2023-01-28",
+      "filed": "2025-03-12",
+      "form": "10-K",
+      "start": "2022-01-30",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000027419-25-000018",
+      "end": "2023-01-28",
+      "filed": "2025-03-12",
+      "form": "10-K",
+      "start": "2022-01-30",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 109120000000
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-11",
+   "source_id": "src-acce80f97ccbe572",
+   "ticker": "TGT",
+   "title": "연간 재무 2023-01-28 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "da": {
+      "accn": "0000027419-26-000016",
+      "end": "2026-01-31",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-02-02",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 3134000000
+     },
+     "diluted_eps": {
+      "accn": "0000027419-26-000016",
+      "end": "2026-01-31",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-02-02",
+      "tag": "EarningsPerShareDiluted",
+      "val": 8.13
+     },
+     "diluted_shares": {
+      "accn": "0000027419-26-000016",
+      "end": "2026-01-31",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-02-02",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 455600000
+     },
+     "equity": {
+      "accn": "0000027419-26-000016",
+      "end": "2026-01-31",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 16165000000
+     },
+     "repurchase": {
+      "accn": "0000027419-26-000016",
+      "end": "2026-01-31",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-02-02",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 408000000
+     },
+     "sbc": {
+      "accn": "0000027419-26-000016",
+      "end": "2026-01-31",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-02-02",
+      "tag": "ShareBasedCompensation",
+      "val": 281000000
+     }
+    },
+    "v2_period_end": "2026-01-31"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-11",
+   "source_id": "src-2aa68292b21e01a4",
+   "ticker": "TGT",
+   "title": "SEC supplemental annual facts 2026-01-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000027419.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "da": {
+      "accn": "0000027419-26-000016",
+      "end": "2025-02-01",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-02-04",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 2981000000
+     },
+     "diluted_eps": {
+      "accn": "0000027419-26-000016",
+      "end": "2025-02-01",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-02-04",
+      "tag": "EarningsPerShareDiluted",
+      "val": 8.86
+     },
+     "diluted_shares": {
+      "accn": "0000027419-26-000016",
+      "end": "2025-02-01",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-02-04",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 461800000
+     },
+     "equity": {
+      "accn": "0000027419-26-000016",
+      "end": "2025-02-01",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 14666000000
+     },
+     "repurchase": {
+      "accn": "0000027419-26-000016",
+      "end": "2025-02-01",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-02-04",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 1007000000
+     },
+     "sbc": {
+      "accn": "0000027419-26-000016",
+      "end": "2025-02-01",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-02-04",
+      "tag": "ShareBasedCompensation",
+      "val": 304000000
+     }
+    },
+    "v2_period_end": "2025-02-01"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-11",
+   "source_id": "src-0ef86dba58f6c266",
+   "ticker": "TGT",
+   "title": "SEC supplemental annual facts 2025-02-01",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000027419.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "da": {
+      "accn": "0000027419-26-000016",
+      "end": "2024-02-03",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-29",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 2801000000
+     },
+     "diluted_eps": {
+      "accn": "0000027419-26-000016",
+      "end": "2024-02-03",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-29",
+      "tag": "EarningsPerShareDiluted",
+      "val": 8.94
+     },
+     "diluted_shares": {
+      "accn": "0000027419-26-000016",
+      "end": "2024-02-03",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-29",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 462800000
+     },
+     "equity": {
+      "accn": "0000027419-26-000016",
+      "end": "2024-02-03",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 13432000000
+     },
+     "interest": {
+      "accn": "0000027419-24-000032",
+      "end": "2024-02-03",
+      "filed": "2024-03-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2023,
+      "start": "2023-01-29",
+      "tag": "InterestExpense",
+      "val": 502000000
+     },
+     "repurchase": {
+      "accn": "0000027419-26-000016",
+      "end": "2024-02-03",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-29",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 0
+     },
+     "sbc": {
+      "accn": "0000027419-26-000016",
+      "end": "2024-02-03",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-29",
+      "tag": "ShareBasedCompensation",
+      "val": 251000000
+     }
+    },
+    "v2_period_end": "2024-02-03"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-11",
+   "source_id": "src-3c31c61205149ee2",
+   "ticker": "TGT",
+   "title": "SEC supplemental annual facts 2024-02-03",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000027419.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "da": {
+      "accn": "0000027419-25-000018",
+      "end": "2023-01-28",
+      "filed": "2025-03-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-30",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 2700000000
+     },
+     "diluted_eps": {
+      "accn": "0000027419-25-000018",
+      "end": "2023-01-28",
+      "filed": "2025-03-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-30",
+      "tag": "EarningsPerShareDiluted",
+      "val": 5.98
+     },
+     "diluted_shares": {
+      "accn": "0000027419-25-000018",
+      "end": "2023-01-28",
+      "filed": "2025-03-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-30",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 464700000
+     },
+     "equity": {
+      "accn": "0000027419-26-000016",
+      "end": "2023-01-28",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 11232000000
+     },
+     "interest": {
+      "accn": "0000027419-24-000032",
+      "end": "2023-01-28",
+      "filed": "2024-03-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2023,
+      "start": "2022-01-30",
+      "tag": "InterestExpense",
+      "val": 478000000
+     },
+     "repurchase": {
+      "accn": "0000027419-25-000018",
+      "end": "2023-01-28",
+      "filed": "2025-03-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-30",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 2646000000
+     },
+     "sbc": {
+      "accn": "0000027419-25-000018",
+      "end": "2023-01-28",
+      "filed": "2025-03-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-30",
+      "tag": "ShareBasedCompensation",
+      "val": 220000000
+     }
+    },
+    "v2_period_end": "2023-01-28"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-11",
+   "source_id": "src-4cf1ff11b91284f8",
+   "ticker": "TGT",
+   "title": "SEC supplemental annual facts 2023-01-28",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000027419.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 53811000000,
+    "capex": 3544000000,
+    "cfo": 8625000000,
+    "equity": 12827000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 6946000000,
+    "operating_income": 8946000000,
+    "period_end": "2022-01-29",
+    "period_start": "2021-01-31",
+    "provenance": {
+     "assets": {
+      "accn": "0000027419-23-000015",
+      "end": "2022-01-29",
+      "filed": "2023-03-08",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000027419-24-000032",
+      "end": "2022-01-29",
+      "filed": "2024-03-13",
+      "form": "10-K",
+      "start": "2021-01-31",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000027419-24-000032",
+      "end": "2022-01-29",
+      "filed": "2024-03-13",
+      "form": "10-K",
+      "start": "2021-01-31",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000027419-25-000018",
+      "end": "2022-01-29",
+      "filed": "2025-03-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0000027419-24-000032",
+      "end": "2022-01-29",
+      "filed": "2024-03-13",
+      "form": "10-K",
+      "start": "2021-01-31",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000027419-24-000032",
+      "end": "2022-01-29",
+      "filed": "2024-03-13",
+      "form": "10-K",
+      "start": "2021-01-31",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000027419-24-000032",
+      "end": "2022-01-29",
+      "filed": "2024-03-13",
+      "form": "10-K",
+      "start": "2021-01-31",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 106005000000
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2025-03-12",
+   "source_id": "src-7c50fb335bc3675a",
+   "ticker": "TGT",
+   "title": "연간 재무 2022-01-29 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "da": {
+      "accn": "0000027419-24-000032",
+      "end": "2022-01-29",
+      "filed": "2024-03-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-31",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 2642000000
+     },
+     "diluted_eps": {
+      "accn": "0000027419-24-000032",
+      "end": "2022-01-29",
+      "filed": "2024-03-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-31",
+      "tag": "EarningsPerShareDiluted",
+      "val": 14.1
+     },
+     "diluted_shares": {
+      "accn": "0000027419-24-000032",
+      "end": "2022-01-29",
+      "filed": "2024-03-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-31",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 492700000
+     },
+     "equity": {
+      "accn": "0000027419-25-000018",
+      "end": "2022-01-29",
+      "filed": "2025-03-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2024,
+      "tag": "StockholdersEquity",
+      "val": 12827000000
+     },
+     "interest": {
+      "accn": "0000027419-24-000032",
+      "end": "2022-01-29",
+      "filed": "2024-03-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-31",
+      "tag": "InterestExpense",
+      "val": 421000000
+     },
+     "repurchase": {
+      "accn": "0000027419-24-000032",
+      "end": "2022-01-29",
+      "filed": "2024-03-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-31",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 7188000000
+     },
+     "sbc": {
+      "accn": "0000027419-24-000032",
+      "end": "2022-01-29",
+      "filed": "2024-03-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-31",
+      "tag": "ShareBasedCompensation",
+      "val": 228000000
+     }
+    },
+    "v2_period_end": "2022-01-29"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2025-03-12",
+   "source_id": "src-1803aa3a12491b89",
+   "ticker": "TGT",
+   "title": "SEC supplemental annual facts 2022-01-29",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000027419.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "sec_sic": 5331
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-0859a116efa6c1cd",
+   "ticker": "TGT",
+   "title": "SEC industry classification",
+   "url": "https://data.sec.gov/submissions/CIK0000027419.json",
    "verified": false
   }
  ],

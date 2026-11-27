@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T08:45:17.160608+00:00",
+ "built_at": "2026-11-27T17:48:24.088621+00:00",
  "items": [
   {
    "data": {},
@@ -681,6 +681,797 @@
    "ticker": "CVS",
    "title": "연간 재무 2023-12-31 (SEC 10-K)",
    "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T16:52:45+00:00",
+   "source_id": "src-f1b7fca29ed965f5",
+   "ticker": "CVS",
+   "title": "Trump Opens Door to Universal Healthcare. Could “Trumpcare” Reshape America’s $5.3 Trillion Healthcare System?",
+   "url": "https://247wallst.com/investing/2026/11/27/trump-opens-door-to-universal-healthcare-could-trumpcare-reshape-americas-5-3-trillion-healthcare-system/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1175599235.7065964,
+    "avg_vol20": 13881590.0,
+    "bars": 250,
+    "currency": "USD",
+    "high52": 110.5999984741211,
+    "last_close": 81.05999755859375,
+    "last_date": "2026-11-25",
+    "low52": 70.08000183105469,
+    "partial_bar_dropped": true,
+    "ret_12m": 0.008710763351487794,
+    "ret_1m": -0.11050148138182381,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-7f8cd548180a90c6",
+   "ticker": "CVS",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 228275000000,
+    "capex": 2727000000,
+    "cfo": 16177000000,
+    "equity": 71769000000,
+    "liabilities": 156506000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 4311000000,
+    "operating_income": 7954000000,
+    "period_end": "2022-12-31",
+    "period_start": "2022-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000064803-24-000007",
+      "end": "2022-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000064803-25-000007",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000064803-25-000007",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000064803-26-000010",
+      "end": "2022-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "liabilities": {
+      "accn": "0000064803-24-000007",
+      "end": "2022-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000064803-25-000007",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000064803-25-000007",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000064803-25-000007",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 322467000000
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-10",
+   "source_id": "src-730ce39164c0a20c",
+   "ticker": "CVS",
+   "title": "연간 재무 2022-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000064803-26-000010",
+      "end": "2025-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 8453000000
+     },
+     "da": {
+      "accn": "0000064803-26-000010",
+      "end": "2025-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 4606000000
+     },
+     "diluted_eps": {
+      "accn": "0000064803-26-000010",
+      "end": "2025-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 1.39
+     },
+     "diluted_shares": {
+      "accn": "0000064803-26-000010",
+      "end": "2025-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1271000000
+     },
+     "equity": {
+      "accn": "0000064803-26-000010",
+      "end": "2025-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 75214000000
+     },
+     "repurchase": {
+      "accn": "0000064803-26-000010",
+      "end": "2025-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 0
+     },
+     "sbc": {
+      "accn": "0000064803-26-000010",
+      "end": "2025-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 535000000
+     },
+     "short_borrowings": {
+      "accn": "0000064803-26-000010",
+      "end": "2025-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025Q4I",
+      "fy": 2025,
+      "tag": "ShortTermBorrowings",
+      "val": 0
+     }
+    },
+    "v2_period_end": "2025-12-31"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-10",
+   "source_id": "src-627e161e7efcf8e8",
+   "ticker": "CVS",
+   "title": "SEC supplemental annual facts 2025-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000064803.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000064803-26-000010",
+      "end": "2024-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 8586000000
+     },
+     "da": {
+      "accn": "0000064803-26-000010",
+      "end": "2024-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 4597000000
+     },
+     "diluted_eps": {
+      "accn": "0000064803-26-000010",
+      "end": "2024-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 3.66
+     },
+     "diluted_shares": {
+      "accn": "0000064803-26-000010",
+      "end": "2024-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1262000000
+     },
+     "equity": {
+      "accn": "0000064803-26-000010",
+      "end": "2024-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 75560000000
+     },
+     "repurchase": {
+      "accn": "0000064803-26-000010",
+      "end": "2024-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 3023000000
+     },
+     "sbc": {
+      "accn": "0000064803-26-000010",
+      "end": "2024-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 540000000
+     },
+     "short_borrowings": {
+      "accn": "0000064803-26-000010",
+      "end": "2024-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "ShortTermBorrowings",
+      "val": 2119000000
+     }
+    },
+    "v2_period_end": "2024-12-31"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-10",
+   "source_id": "src-0715b538ed26d392",
+   "ticker": "CVS",
+   "title": "SEC supplemental annual facts 2024-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000064803.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000064803-26-000010",
+      "end": "2023-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 8196000000
+     },
+     "da": {
+      "accn": "0000064803-26-000010",
+      "end": "2023-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 4366000000
+     },
+     "diluted_eps": {
+      "accn": "0000064803-26-000010",
+      "end": "2023-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 6.47
+     },
+     "diluted_shares": {
+      "accn": "0000064803-26-000010",
+      "end": "2023-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1290000000
+     },
+     "equity": {
+      "accn": "0000064803-25-000007",
+      "end": "2023-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "StockholdersEquity",
+      "val": 76461000000
+     },
+     "interest": {
+      "accn": "0000064803-24-000007",
+      "end": "2023-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2023,
+      "start": "2023-01-01",
+      "tag": "InterestExpense",
+      "val": 2658000000
+     },
+     "repurchase": {
+      "accn": "0000064803-26-000010",
+      "end": "2023-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 2012000000
+     },
+     "sbc": {
+      "accn": "0000064803-26-000010",
+      "end": "2023-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 588000000
+     },
+     "short_borrowings": {
+      "accn": "0000064803-25-000007",
+      "end": "2023-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "ShortTermBorrowings",
+      "val": 200000000
+     }
+    },
+    "v2_period_end": "2023-12-31"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-10",
+   "source_id": "src-dea73cd76ca6be83",
+   "ticker": "CVS",
+   "title": "SEC supplemental annual facts 2023-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000064803.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 232999000000,
+    "capex": 2520000000,
+    "cfo": 18265000000,
+    "equity": 74841000000,
+    "liabilities": 157618000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 8001000000,
+    "operating_income": 13310000000,
+    "period_end": "2021-12-31",
+    "period_start": "2021-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000064803-23-000009",
+      "end": "2021-12-31",
+      "filed": "2023-02-08",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000064803-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000064803-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000064803-25-000007",
+      "end": "2021-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "liabilities": {
+      "accn": "0000064803-23-000009",
+      "end": "2021-12-31",
+      "filed": "2023-02-08",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000064803-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000064803-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000064803-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 292111000000
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2025-02-12",
+   "source_id": "src-e98f66b1de173080",
+   "ticker": "CVS",
+   "title": "연간 재무 2021-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000064803-25-000007",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2024,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 12945000000
+     },
+     "da": {
+      "accn": "0000064803-25-000007",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 4224000000
+     },
+     "diluted_eps": {
+      "accn": "0000064803-25-000007",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 3.26
+     },
+     "diluted_shares": {
+      "accn": "0000064803-25-000007",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1323000000
+     },
+     "equity": {
+      "accn": "0000064803-24-000007",
+      "end": "2022-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "StockholdersEquity",
+      "val": 71469000000
+     },
+     "interest": {
+      "accn": "0000064803-24-000007",
+      "end": "2022-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2023,
+      "start": "2022-01-01",
+      "tag": "InterestExpense",
+      "val": 2287000000
+     },
+     "repurchase": {
+      "accn": "0000064803-25-000007",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 3500000000
+     },
+     "sbc": {
+      "accn": "0000064803-25-000007",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 447000000
+     },
+     "short_borrowings": {
+      "accn": "0000064803-24-000007",
+      "end": "2022-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "ShortTermBorrowings",
+      "val": 0
+     }
+    },
+    "v2_period_end": "2022-12-31"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2025-02-12",
+   "source_id": "src-327d39a92d084ced",
+   "ticker": "CVS",
+   "title": "SEC supplemental annual facts 2022-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000064803.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000064803-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2023,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 9408000000
+     },
+     "da": {
+      "accn": "0000064803-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 4486000000
+     },
+     "diluted_eps": {
+      "accn": "0000064803-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 6.02
+     },
+     "diluted_shares": {
+      "accn": "0000064803-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1329000000
+     },
+     "equity": {
+      "accn": "0000064803-23-000009",
+      "end": "2021-12-31",
+      "filed": "2023-02-08",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2022,
+      "tag": "StockholdersEquity",
+      "val": 75075000000
+     },
+     "interest": {
+      "accn": "0000064803-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "InterestExpense",
+      "val": 2503000000
+     },
+     "repurchase": {
+      "accn": "0000064803-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 0
+     },
+     "sbc": {
+      "accn": "0000064803-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 484000000
+     }
+    },
+    "v2_period_end": "2021-12-31"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2024-02-07",
+   "source_id": "src-f9c353892da02790",
+   "ticker": "CVS",
+   "title": "SEC supplemental annual facts 2021-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000064803.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "sec_sic": 5912
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-5a6b7cb79f9367cb",
+   "ticker": "CVS",
+   "title": "SEC industry classification",
+   "url": "https://data.sec.gov/submissions/CIK0000064803.json",
    "verified": false
   }
  ],

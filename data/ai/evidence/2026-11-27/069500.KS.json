@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T08:45:17.160608+00:00",
+ "built_at": "2026-11-27T17:48:24.088621+00:00",
  "items": [
   {
    "data": {
@@ -46,6 +46,31 @@
    "kind": "market",
    "published_at": "2026-11-27",
    "source_id": "src-9ae3b9064f2bdd6e",
+   "ticker": "069500.KS",
+   "title": "시세 요약 2026-11-27",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 2025047567582.5,
+    "avg_vol20": 24976441.85,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 148355.0,
+    "last_close": 76705.0,
+    "last_date": "2026-11-27",
+    "low52": 55575.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.35821159805223557,
+    "ret_1m": -0.18800613984015246,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "market",
+   "published_at": "2026-11-27",
+   "source_id": "src-651fb3a9dc3926d7",
    "ticker": "069500.KS",
    "title": "시세 요약 2026-11-27",
    "url": null,

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T08:45:17.160608+00:00",
+ "built_at": "2026-11-27T17:48:24.088621+00:00",
  "items": [
   {
    "data": {
@@ -564,6 +564,97 @@
    "source_id": "src-53e96331a15ba6aa",
    "ticker": "000660.KS",
    "title": "시세 요약 2026-11-27",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T17:13:28+00:00",
+   "source_id": "src-984f53e55670bb2e",
+   "ticker": "000660.KS",
+   "title": "Micron Faces New AI Memory Threat as Huawei Develops HBM Chip",
+   "url": "https://finance.yahoo.com/technology/ai/articles/micron-faces-ai-memory-threat-171328560.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T15:32:00+00:00",
+   "source_id": "src-8979da5a5240e09d",
+   "ticker": "000660.KS",
+   "title": "Anthropic Stock Jumps to Reveal Its True Place in the AI Trade",
+   "url": "https://finance.yahoo.com/m/eac9c281-033c-3c73-8b9a-a27703a8cdc9/anthropic-stock-jumps-to.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T13:58:40+00:00",
+   "source_id": "src-1c68a2e38d91fb35",
+   "ticker": "000660.KS",
+   "title": "SanDisk Jumps 10% as Investors Return to Beaten-Down Memory Stocks; Micron and SK Hynix Rise 6% Despite TrendForce DRAM Warning",
+   "url": "https://247wallst.com/investing/2026/11/27/sandisk-jumps-10-as-investors-return-to-beaten-down-memory-stocks-micron-and-sk-hynix-rise-6-despite-trendforce-dram-warning/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T12:25:49+00:00",
+   "source_id": "src-021057942ab31e4e",
+   "ticker": "000660.KS",
+   "title": "David Tepper, George Soros and 2 Other Famous Investors Own Micron. Here’s Who Bought and Sold Recently",
+   "url": "https://www.tikr.com/blog/micron-stock-david-tepper-george-soros-investors?ref=yahoofinance&tlnk=yf-261127-3fj98j3p&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T11:14:12+00:00",
+   "source_id": "src-b30cc2d019c55df9",
+   "ticker": "000660.KS",
+   "title": "Micron Technology Has a New Threat -- Huawei Is Coming for the AI Memory Market",
+   "url": "https://finance.yahoo.com/technology/ai/articles/micron-technology-threat-huawei-coming-111412741.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T10:55:00+00:00",
+   "source_id": "src-2f8d0d882b7142e7",
+   "ticker": "000660.KS",
+   "title": "Micron's Higher FY27 CapEx: Can Supply Security Boost Its Growth Further?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/microns-higher-fy27-capex-supply-105500633.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 4598017930950.0,
+    "avg_vol20": 3835257.35,
+    "bars": 244,
+    "currency": "KRW",
+    "high52": 2919000.0,
+    "last_close": 1053000.0,
+    "last_date": "2026-11-26",
+    "low52": 530000.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.9356617647058822,
+    "ret_1m": -0.2918628110289173,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "market",
+   "published_at": "2026-11-26",
+   "source_id": "src-8cd32275b84435b9",
+   "ticker": "000660.KS",
+   "title": "시세 요약 2026-11-26",
    "url": null,
    "verified": false
   }

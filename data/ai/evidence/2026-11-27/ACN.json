@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T08:45:17.160608+00:00",
+ "built_at": "2026-11-27T17:48:24.088621+00:00",
  "items": [
   {
    "data": {},
@@ -663,6 +663,764 @@
    "ticker": "ACN",
    "title": "연간 재무 2024-08-31 (SEC 10-K)",
    "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T14:33:00+00:00",
+   "source_id": "src-ae07dfcdab30c93b",
+   "ticker": "ACN",
+   "title": "Content Filtering Market Report 2026: Global Forecast to 2030 | Capitalize on AI and Zero Trust as Cisco, Palo Alto Networks, Fortinet, and Zscaler Drive 12.2% CAGR",
+   "url": "https://finance.yahoo.com/technology/ai/articles/content-filtering-market-report-2026-143300378.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T11:03:41+00:00",
+   "source_id": "src-e0e4286102e4dfc6",
+   "ticker": "ACN",
+   "title": "Invesco S&P 500 Equal Weight (RSP) Buys $2.7 Million More Moderna on Nov. 25",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/invesco-p-500-equal-weight-110341275.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T11:03:02+00:00",
+   "source_id": "src-94b4d6dfc142a00a",
+   "ticker": "ACN",
+   "title": "ETFs Are Net Sellers of Accenture (ACN) on Wednesday",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/etfs-net-sellers-accenture-acn-110302708.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1238766766.699829,
+    "avg_vol20": 5006245.0,
+    "bars": 250,
+    "currency": "USD",
+    "high52": 288.5400085449219,
+    "last_close": 240.49000549316406,
+    "last_date": "2026-11-25",
+    "low52": 124.44000244140625,
+    "partial_bar_dropped": true,
+    "ret_12m": -0.03803997802734371,
+    "ret_1m": 0.02266542672245042,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-cc78721e847679bd",
+   "ticker": "ACN",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 51245305000,
+    "capex": 528172000,
+    "cfo": 9524268000,
+    "equity": 26458593000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 6871557000,
+    "operating_income": 8809889000,
+    "period_end": "2023-08-31",
+    "period_start": "2022-09-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001467373-24-000278",
+      "end": "2023-08-31",
+      "filed": "2024-10-10",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001467373-25-000217",
+      "end": "2023-08-31",
+      "filed": "2025-10-10",
+      "form": "10-K",
+      "start": "2022-09-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001467373-25-000217",
+      "end": "2023-08-31",
+      "filed": "2025-10-10",
+      "form": "10-K",
+      "start": "2022-09-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001467373-26-000049",
+      "end": "2023-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "net_income": {
+      "accn": "0001467373-25-000217",
+      "end": "2023-08-31",
+      "filed": "2025-10-10",
+      "form": "10-K",
+      "start": "2022-09-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001467373-25-000217",
+      "end": "2023-08-31",
+      "filed": "2025-10-10",
+      "form": "10-K",
+      "start": "2022-09-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001467373-25-000217",
+      "end": "2023-08-31",
+      "filed": "2025-10-10",
+      "form": "10-K",
+      "start": "2022-09-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 64111745000
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2026-10-16",
+   "source_id": "src-61d9abcb6971034b",
+   "ticker": "ACN",
+   "title": "연간 재무 2023-08-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001467373-26-000049",
+      "end": "2026-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2026Q3I",
+      "fy": 2026,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 12831471000
+     },
+     "diluted_eps": {
+      "accn": "0001467373-26-000049",
+      "end": "2026-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2026",
+      "fy": 2026,
+      "start": "2025-09-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 13.56
+     },
+     "diluted_shares": {
+      "accn": "0001467373-26-000049",
+      "end": "2026-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2026",
+      "fy": 2026,
+      "start": "2025-09-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 617498483
+     },
+     "equity": {
+      "accn": "0001467373-26-000049",
+      "end": "2026-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2026Q3I",
+      "fy": 2026,
+      "tag": "StockholdersEquity",
+      "val": 31567256000
+     },
+     "interest": {
+      "accn": "0001467373-26-000049",
+      "end": "2026-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2026",
+      "fy": 2026,
+      "start": "2025-09-01",
+      "tag": "InterestExpense",
+      "val": 303397000
+     },
+     "repurchase": {
+      "accn": "0001467373-26-000049",
+      "end": "2026-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2026",
+      "fy": 2026,
+      "start": "2025-09-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 7520965000
+     },
+     "sbc": {
+      "accn": "0001467373-26-000049",
+      "end": "2026-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2026",
+      "fy": 2026,
+      "start": "2025-09-01",
+      "tag": "ShareBasedCompensation",
+      "val": 2100433000
+     }
+    },
+    "v2_period_end": "2026-08-31"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2026-10-16",
+   "source_id": "src-ad6ab43a79140b2d",
+   "ticker": "ACN",
+   "title": "SEC supplemental annual facts 2026-08-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001467373.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001467373-26-000049",
+      "end": "2025-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025Q3I",
+      "fy": 2026,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 11478729000
+     },
+     "diluted_eps": {
+      "accn": "0001467373-26-000049",
+      "end": "2025-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2026,
+      "start": "2024-09-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 12.15
+     },
+     "diluted_shares": {
+      "accn": "0001467373-26-000049",
+      "end": "2025-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2026,
+      "start": "2024-09-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 632435108
+     },
+     "equity": {
+      "accn": "0001467373-26-000049",
+      "end": "2025-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025Q3I",
+      "fy": 2026,
+      "tag": "StockholdersEquity",
+      "val": 31195446000
+     },
+     "interest": {
+      "accn": "0001467373-26-000049",
+      "end": "2025-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2026,
+      "start": "2024-09-01",
+      "tag": "InterestExpense",
+      "val": 228555000
+     },
+     "repurchase": {
+      "accn": "0001467373-26-000049",
+      "end": "2025-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2026,
+      "start": "2024-09-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 4619497000
+     },
+     "sbc": {
+      "accn": "0001467373-26-000049",
+      "end": "2025-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2026,
+      "start": "2024-09-01",
+      "tag": "ShareBasedCompensation",
+      "val": 2093878000
+     }
+    },
+    "v2_period_end": "2025-08-31"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2026-10-16",
+   "source_id": "src-c0305fdb06103d05",
+   "ticker": "ACN",
+   "title": "SEC supplemental annual facts 2025-08-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001467373.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001467373-25-000217",
+      "end": "2024-08-31",
+      "filed": "2025-10-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q3I",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 5004469000
+     },
+     "da": {
+      "accn": "0001467373-24-000278",
+      "end": "2024-08-31",
+      "filed": "2024-10-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2024,
+      "start": "2023-09-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 1443225000
+     },
+     "diluted_eps": {
+      "accn": "0001467373-26-000049",
+      "end": "2024-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2026,
+      "start": "2023-09-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 11.44
+     },
+     "diluted_shares": {
+      "accn": "0001467373-26-000049",
+      "end": "2024-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2026,
+      "start": "2023-09-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 635940044
+     },
+     "equity": {
+      "accn": "0001467373-25-000217",
+      "end": "2024-08-31",
+      "filed": "2025-10-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q3I",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 28288646000
+     },
+     "interest": {
+      "accn": "0001467373-26-000049",
+      "end": "2024-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2026,
+      "start": "2023-09-01",
+      "tag": "InterestExpense",
+      "val": 58969000
+     },
+     "repurchase": {
+      "accn": "0001467373-26-000049",
+      "end": "2024-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2026,
+      "start": "2023-09-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 4524646000
+     },
+     "sbc": {
+      "accn": "0001467373-26-000049",
+      "end": "2024-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2026,
+      "start": "2023-09-01",
+      "tag": "ShareBasedCompensation",
+      "val": 1941590000
+     }
+    },
+    "v2_period_end": "2024-08-31"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2026-10-16",
+   "source_id": "src-f21a55ad6ef101ac",
+   "ticker": "ACN",
+   "title": "SEC supplemental annual facts 2024-08-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001467373.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 47263390000,
+    "capex": 717998000,
+    "cfo": 9541129000,
+    "equity": 22747088000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 6877169000,
+    "operating_income": 9367181000,
+    "period_end": "2022-08-31",
+    "period_start": "2021-09-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001467373-23-000324",
+      "end": "2022-08-31",
+      "filed": "2023-10-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001467373-24-000278",
+      "end": "2022-08-31",
+      "filed": "2024-10-10",
+      "form": "10-K",
+      "start": "2021-09-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001467373-24-000278",
+      "end": "2022-08-31",
+      "filed": "2024-10-10",
+      "form": "10-K",
+      "start": "2021-09-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001467373-25-000217",
+      "end": "2022-08-31",
+      "filed": "2025-10-10",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "net_income": {
+      "accn": "0001467373-24-000278",
+      "end": "2022-08-31",
+      "filed": "2024-10-10",
+      "form": "10-K",
+      "start": "2021-09-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001467373-24-000278",
+      "end": "2022-08-31",
+      "filed": "2024-10-10",
+      "form": "10-K",
+      "start": "2021-09-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001467373-24-000278",
+      "end": "2022-08-31",
+      "filed": "2024-10-10",
+      "form": "10-K",
+      "start": "2021-09-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 61594305000
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2025-10-10",
+   "source_id": "src-9962286b5c605b13",
+   "ticker": "ACN",
+   "title": "연간 재무 2022-08-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001467373-24-000278",
+      "end": "2023-08-31",
+      "filed": "2024-10-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q3I",
+      "fy": 2024,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 9045032000
+     },
+     "da": {
+      "accn": "0001467373-24-000278",
+      "end": "2023-08-31",
+      "filed": "2024-10-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2024,
+      "start": "2022-09-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 1412073000
+     },
+     "diluted_eps": {
+      "accn": "0001467373-25-000217",
+      "end": "2023-08-31",
+      "filed": "2025-10-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-09-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 10.77
+     },
+     "diluted_shares": {
+      "accn": "0001467373-25-000217",
+      "end": "2023-08-31",
+      "filed": "2025-10-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-09-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 638591616
+     },
+     "equity": {
+      "accn": "0001467373-24-000278",
+      "end": "2023-08-31",
+      "filed": "2024-10-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q3I",
+      "fy": 2024,
+      "tag": "StockholdersEquity",
+      "val": 25692839000
+     },
+     "interest": {
+      "accn": "0001467373-25-000217",
+      "end": "2023-08-31",
+      "filed": "2025-10-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-09-01",
+      "tag": "InterestExpense",
+      "val": 47525000
+     },
+     "repurchase": {
+      "accn": "0001467373-25-000217",
+      "end": "2023-08-31",
+      "filed": "2025-10-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-09-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 4330403000
+     },
+     "sbc": {
+      "accn": "0001467373-25-000217",
+      "end": "2023-08-31",
+      "filed": "2025-10-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-09-01",
+      "tag": "ShareBasedCompensation",
+      "val": 1913051000
+     }
+    },
+    "v2_period_end": "2023-08-31"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2025-10-10",
+   "source_id": "src-dad88348be2a6067",
+   "ticker": "ACN",
+   "title": "SEC supplemental annual facts 2023-08-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001467373.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001467373-23-000324",
+      "end": "2022-08-31",
+      "filed": "2023-10-12",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2023,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 7889833000
+     },
+     "da": {
+      "accn": "0001467373-24-000278",
+      "end": "2022-08-31",
+      "filed": "2024-10-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-09-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 1319186000
+     },
+     "diluted_eps": {
+      "accn": "0001467373-24-000278",
+      "end": "2022-08-31",
+      "filed": "2024-10-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-09-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 10.71
+     },
+     "diluted_shares": {
+      "accn": "0001467373-24-000278",
+      "end": "2022-08-31",
+      "filed": "2024-10-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-09-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 642839181
+     },
+     "equity": {
+      "accn": "0001467373-23-000324",
+      "end": "2022-08-31",
+      "filed": "2023-10-12",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2023,
+      "tag": "StockholdersEquity",
+      "val": 22106097000
+     },
+     "interest": {
+      "accn": "0001467373-24-000278",
+      "end": "2022-08-31",
+      "filed": "2024-10-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-09-01",
+      "tag": "InterestExpense",
+      "val": 47320000
+     },
+     "repurchase": {
+      "accn": "0001467373-24-000278",
+      "end": "2022-08-31",
+      "filed": "2024-10-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-09-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 4116378000
+     },
+     "sbc": {
+      "accn": "0001467373-24-000278",
+      "end": "2022-08-31",
+      "filed": "2024-10-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-09-01",
+      "tag": "ShareBasedCompensation",
+      "val": 1679789000
+     }
+    },
+    "v2_period_end": "2022-08-31"
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": "2024-10-10",
+   "source_id": "src-708199fd6a998c03",
+   "ticker": "ACN",
+   "title": "SEC supplemental annual facts 2022-08-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001467373.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "sec_sic": 7389
+   },
+   "fetched_at": "2026-11-27T17:48:24.088621+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-0036e61ef453c2fc",
+   "ticker": "ACN",
+   "title": "SEC industry classification",
+   "url": "https://data.sec.gov/submissions/CIK0001467373.json",
    "verified": false
   }
  ],
