@@ -1,0 +1,25 @@
+{
+ "decision_id": "claude-ord-claude-adbe-buy-20261127-1",
+ "account_id": "claude",
+ "author": "claude",
+ "model_id": "claude-sonnet-5-5",
+ "strategy_version": "claude-discretionary",
+ "ticker": "ADBE",
+ "market": "US",
+ "currency": "USD",
+ "action": "buy",
+ "order_type": "limit",
+ "observed_at": "2026-11-27T15:28:09.036352+00:00",
+ "expires_at": "2026-11-30T15:28:09.036352+00:00",
+ "rationale": "ADBE 독립 매수 1퍼센트. 점수 72, FY25 FCF 98.52억달러에서 주식보상 19.42억달러를 빼도 79.1억달러로 시총 대비 8.7퍼센트, 영업이익률 36.6퍼센트. 지정가 239.81달러(종가 232.83의 3퍼센트 위)를 넘으면 체결하지 않는다. AI 수요 위험은 열려 있어 1퍼센트만, 차감 FCF 수익률 6퍼센트 아래면 매도 검토.",
+ "source_ids": [
+  "src-63bcf7ad9b5d7a88",
+  "src-81bbbcef5bed93e6",
+  "src-f17e4844c6c5c77e"
+ ],
+ "state": "proposed",
+ "thesis_id": "claude-discretionary",
+ "source_order_hash": "dc0ece558e7c0602caefbeb4266a277502b614cc502960cde57a313e4b4d20bb",
+ "limit_price": 239.81,
+ "target_weight": 0.01
+}

@@ -2,13 +2,21 @@
  "accounts": {
   "claude": {
    "benchmarks": {
-    "VOO": null,
-    "VT": null,
+    "VOO": {
+     "from": "2026-11-27",
+     "return_pct": -0.98,
+     "to": "2026-11-27"
+    },
+    "VT": {
+     "from": "2026-11-27",
+     "return_pct": -0.88,
+     "to": "2026-11-27"
+    },
     "since": "2026-11-27"
    },
-   "cash_krw": 9840466,
-   "equity_krw": 10005064,
-   "fills": 4,
+   "cash_krw": 9699700,
+   "equity_krw": 9998037,
+   "fills": 5,
    "history": [
     {
      "date": "2026-11-25",
@@ -24,8 +32,8 @@
     },
     {
      "date": "2026-11-27",
-     "equity_krw": 10005064,
-     "return_pct": 0.05,
+     "equity_krw": 9998037,
+     "return_pct": -0.02,
      "valuation_complete": true
     }
    ],
@@ -37,7 +45,7 @@
      "market": "KR",
      "shares": 7.196862398293941,
      "ticker": "204620.KQ",
-     "value_krw": 47355
+     "value_krw": 46492
     },
     {
      "avg_cost_krw": 276138.0,
@@ -45,7 +53,7 @@
      "market": "KR",
      "shares": 0.16975208048149837,
      "ticker": "214450.KQ",
-     "value_krw": 47276
+     "value_krw": 45918
     },
     {
      "avg_cost_krw": 391695.75,
@@ -53,7 +61,7 @@
      "market": "KR",
      "shares": 0.07180317887033495,
      "ticker": "267260.KS",
-     "value_krw": 30050
+     "value_krw": 27824
     },
     {
      "avg_cost_krw": 36168.07,
@@ -61,11 +69,35 @@
      "market": "KR",
      "shares": 1.0368259853475752,
      "ticker": "439260.KS",
-     "value_krw": 39918
+     "value_krw": 37533
+    },
+    {
+     "avg_cost_krw": 887825.5,
+     "currency": "USD",
+     "market": "US",
+     "shares": 0.15839261290254789,
+     "ticker": "VOO",
+     "value_krw": 140571
     }
    ],
    "receivables_krw": 0,
    "recent_trades": [
+    {
+     "amount_krw": 140625.0,
+     "currency": "USD",
+     "date": "2026-11-27",
+     "effective_at": "2026-11-27T15:28:09.008994+00:00",
+     "fee_krw": 140.625,
+     "fill_id": "fill-7a69bfe7dea0fec1",
+     "market": "US",
+     "observed_at": "2026-11-26T14:07:06.537420+00:00",
+     "price_krw": 887825.4952869581,
+     "received_at": "2026-11-26T14:07:06.646094+00:00",
+     "recorded_at": "2026-11-27T15:28:09.008994+00:00",
+     "shares": 0.15839261290254789,
+     "side": "buy",
+     "ticker": "VOO"
+    },
     {
      "amount_krw": 37500.0,
      "currency": "KRW",
@@ -132,7 +164,7 @@
     }
    ],
    "rejects": 0,
-   "return_pct": 0.05,
+   "return_pct": -0.02,
    "skipped_decisions": [],
    "strategy_learning": {
     "active_version": "v0",
@@ -217,7 +249,7 @@
      "range_position": 0.25
     }
    },
-   "vs_voo_pp": null
+   "vs_voo_pp": 0.96
   },
   "gpt": {
    "benchmarks": null,
@@ -449,11 +481,19 @@
   }
  },
  "benchmarks": {
-  "VOO": null,
-  "VT": null,
+  "VOO": {
+   "from": "2026-11-27",
+   "return_pct": -0.98,
+   "to": "2026-11-27"
+  },
+  "VT": {
+   "from": "2026-11-27",
+   "return_pct": -0.88,
+   "to": "2026-11-27"
+  },
   "since": "2026-11-27"
  },
- "generated_at": "2026-11-27T08:34:16.890082+00:00",
+ "generated_at": "2026-11-27T15:28:09.008994+00:00",
  "history": [
   {
    "accounts": {
@@ -495,8 +535,8 @@
   {
    "accounts": {
     "claude": {
-     "equity_krw": 10005064,
-     "return_pct": 0.05,
+     "equity_krw": 9998037,
+     "return_pct": -0.02,
      "valuation_complete": true
     },
     "gpt": {
@@ -511,7 +551,7 @@
     }
    },
    "date": "2026-11-27",
-   "voo_return_pct": null
+   "voo_return_pct": -0.98
   }
  ]
 }
