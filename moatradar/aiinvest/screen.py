@@ -3,6 +3,7 @@
 bool, nan, inf, 0 이하 분모 등 비정상 입력은 해당 항목을 unknown으로 두고 errors에 남긴다.
 가중치와 구간은 실증 전 임시값이다(VERSION으로 고정)."""
 VERSION = "screen-shadow-v1"
+DAILY_BUY_CAP = 0.03      # 결정 단계 분할 매수 일일 상한(시드의 3퍼센트). 비중 추천의 가용 한도로만 쓴다
 WEIGHTS = {"op_margin": 25, "fcf_conversion": 25, "leverage": 20, "fcf_consistency": 15, "price_position": 15}
 
 

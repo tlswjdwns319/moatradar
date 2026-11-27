@@ -101,6 +101,24 @@ def _buy_grades(ai_dir, now):
     return out
 
 
+def _screen_pass(ai_dir, d):
+    """공동 심사 점수 통과 여부. 내보낸 data/ai/community.json의 joint_screen에서 sizing.status가 proposal_ready이고
+    결정 비중이 추천 비중 이하일 때만 True. 점수 통과가 B0 등급 대신 매수 자격이 된다(2026-11-27 사용자 지시: 점수 통과하면 사지게)."""
+    import json, os
+    fp = os.path.join(os.path.dirname(os.path.abspath(ai_dir)), "data", "ai", "community.json")
+    try:
+        with open(fp, encoding="utf-8") as f:
+            items = json.load(f).get("joint_screen", {}).get("items", [])
+    except (OSError, ValueError):
+        return False
+    for it in items:
+        sz = it.get("sizing") or {}
+        if it.get("ticker") == d.get("ticker") and sz.get("status") == "proposal_ready" and D.num(sz.get("target_weight")):
+            w = d.get("target_weight") if D.num(d.get("target_weight")) else None
+            return w is not None and w <= sz["target_weight"] + 1e-9
+    return False
+
+
 def make_gate(cfg, ai_dir="ai"):
     """execute.run에 넘기는 게이트. gate(account, decisions, ledger, now) -> (실행 가능, 보류 목록)."""
     def gate(account, decisions, ledger, now):
@@ -164,6 +182,8 @@ def make_gate(cfg, ai_dir="ai"):
             if why is None and d.get("action") == "buy" and did not in filled_ids:
                 missing = [a for a in (("gpt", "claude") if account == "joint" else (account,))
                            if not graded.get((account, f"{d.get('market')}:{d.get('ticker')}", a))]
+                if missing and account == "joint" and _screen_pass(ai_dir, d):
+                    missing = []                                           # 공동은 점수 통과(비중은 추천 이하)가 등급을 대신한다
                 if missing:
                     why = "매수 등급 없음 또는 B0 미만(" + ", ".join(missing) + "): 살 거면 B0 이상 buy_grade 의견이 먼저 기록돼야 한다. 점수와 행동이 모순이면 안 된다"
             if why is None and not already and size is not None and day_total + size > DAILY_BUY_CAP + 1e-9:
