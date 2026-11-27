@@ -1,0 +1,24 @@
+{
+  "score_id": "gpt-score-bmy-20261128-joint-review-v1",
+  "author": "gpt",
+  "ticker": "BMY",
+  "market": "US",
+  "as_of": "2026-11-28",
+  "score": 68,
+  "source_ids": [
+    "src-20b98990dee43df3",
+    "src-2eab4a8600a5e801",
+    "src-29e807652b04a2a9"
+  ],
+  "rationale": "사업 28, 가격 22, 위험·근거 18. FY25 FCF 약 128.45억 달러 대비 9개월 FCF 76.82억 달러. 단순 FY25 FCF 수익률 10.2%에도 특허 만료 이후 현금흐름 및 인수 비용 추정이 부족해 보류.",
+  "disconfirming": [
+    "특허 만료 노출과 대체 포트폴리오의 현금흐름을 원문으로 검증하면 재심사."
+  ],
+  "created_at": "2026-11-27T17:12:31.263Z",
+  "price_basis": {
+    "reference_close": 61.56,
+    "evidence_date": "2026-11-27",
+    "stance": "hold"
+  },
+  "note": "기존 11/27 독립 예비점수를 공동 심사 기록으로 등록. 증거 팩 날짜 11/27, 종가 거래일 11/25. 장중 현재가나 매수 승인이 아님."
+}
