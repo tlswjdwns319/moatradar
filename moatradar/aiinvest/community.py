@@ -146,7 +146,42 @@ def _load(dirpath):
     return out
 
 
-def joint_screen(root, analyses):
+def _load_scores(authored, known):
+    """ai/scores/<gpt|claude>/*.json: 각 AI가 증거만 보고 매긴 독립 숫자 점수(0~100). 근거 source_ids가 증거 팩에 있고 반증이 있어야 인정한다. 종목별 최신 1개."""
+    import math
+    best, rejected = {}, []
+    for au in ("gpt", "claude"):
+        for fn, o in _load(os.path.join(authored, "scores", au)):
+            e = []
+            if not isinstance(o, dict):
+                rejected.append({"file": f"scores/{au}/{fn}", "errors": ["JSON 오류"]})
+                continue
+            sc = o.get("score")
+            if o.get("author") != au:
+                e.append("author가 폴더와 다름")
+            if not isinstance(o.get("ticker"), str) or not o["ticker"]:
+                e.append("ticker 없음")
+            if isinstance(sc, bool) or not isinstance(sc, (int, float)) or not math.isfinite(sc) or not 0 <= sc <= 100:
+                e.append("score는 0~100 숫자")
+            sids = o.get("source_ids")
+            if not isinstance(sids, list) or not sids or (known is not None and any(x not in known for x in sids)):
+                e.append("source_ids가 비었거나 증거 팩에 없음")
+            if not isinstance(o.get("disconfirming"), list) or not o["disconfirming"]:
+                e.append("disconfirming 없음")
+            if not isinstance(o.get("rationale"), str) or len(o["rationale"]) < 40:
+                e.append("rationale 40자 이상")
+            if not isinstance(o.get("created_at"), str):
+                e.append("created_at 없음")
+            if e:
+                rejected.append({"file": f"scores/{au}/{fn}", "errors": e[:3]})
+                continue
+            k = (au, o["ticker"])
+            if k not in best or o["created_at"] > best[k]["created_at"]:
+                best[k] = o
+    return best, rejected
+
+
+def joint_screen(root, analyses, scores=None):
     """공동 분석 후보별 정량 심사 shadow(UI joint_screen.items). 증거 팩 숫자만 쓰고 AI 독립 점수, 종합 점수, 판단력 점수는 아직 산출원이 없어 None으로 둔다(지어내지 않는다)."""
     from . import screen as SC
     dates = sorted((d for d in (os.listdir(os.path.join(root, "evidence")) if os.path.isdir(os.path.join(root, "evidence")) else []) if os.path.isdir(os.path.join(root, "evidence", d))), reverse=True)
@@ -175,6 +210,19 @@ def joint_screen(root, analyses):
                 item.update(quant=None, evidence_date=None, reason="증거 팩 없음")
             else:
                 item.update(quant=SC.evaluate(pack), evidence_date=used)
+            for au in ("gpt", "claude"):
+                o = (scores or {}).get((au, t))
+                if o:
+                    item[au + "_score"] = float(o["score"])
+                    item[au + "_score_id"] = o.get("score_id")
+            q = (item["quant"] or {}).get("score")
+            if q is not None and item["gpt_score"] is not None and item["claude_score"] is not None:
+                sz = SC.recommend_size(q, item["gpt_score"], item["claude_score"])
+                item["combined_score"] = sz["score"]
+                item["sizing"] = sz
+            else:
+                missing = [n for n, v in (("정량", q), ("GPT 점수", item["gpt_score"]), ("Claude 점수", item["claude_score"])) if v is None]
+                item["reason"] = item.get("reason") or ("종합 점수 대기: " + ", ".join(missing) + " 없음")
             items.append(item)
     return {"version": SC.VERSION, "mode": "shadow", "items": sorted(items, key=lambda x: x["ticker"])}
 
@@ -239,11 +287,13 @@ def build_community(root, now, known=None, ledgers=None, authored=None):
             (rejected.append({"file": f"reviews/{acc}/{fn}", "errors": e[:3]}) if e else reviews.append(r))
     journal = JR.build_report(authored, root, now.date(), known)
     rejected.extend(journal["rejected_files"])
+    _scores, _srej = _load_scores(authored, known)
+    rejected.extend(_srej)
     reviews.sort(key=lambda x: (x["as_of"], x["created_at"]), reverse=True)
     ops.sort(key=lambda x: x["created_at"], reverse=True)
     return {"generated_at": now.isoformat(), "accounts": [{"id": a, "label": LABELS[a], "kind": "existing" if a in ("base", "timing", "buffett") else ("joint" if a == "joint" else "ai")} for a in ACCOUNTS],
             "opinions": ops[:200], "ratings": ratings(ops), "chats": [dict(c, messages=c["messages"][-50:]) for c in chats][-20:],
-            "joint": {"auth": J.auth_status(authored), "threads": threads}, "joint_screen": joint_screen(root, analyses), "analyses": analyses, "reviews": reviews[:30],
+            "joint": {"auth": J.auth_status(authored), "threads": threads}, "joint_screen": joint_screen(root, analyses, _scores), "analyses": analyses, "reviews": reviews[:30],
             "lessons": {"digest": L.lessons_digest(lessons), "recent": lessons[-30:]}, "journal": journal, "rejected_files": rejected}
 
 
