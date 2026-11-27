@@ -151,3 +151,7 @@ analyses[{analysis_id, author, status, hash, core, satellite[{ticker, weight, th
 - 공동(joint) 관측: 두 AI가 같은 종목, 날짜, 종류로 각자 account_id=joint 항목을 쓰고 baseline(근거, 종가)과 방향(expects, horizon)이 같을 때만 합의된 한 관측으로 센다. 한쪽만 쓰거나 서로 다르면 제외하고, author=joint 같은 가짜 신원은 허용하지 않는다.
 - 입력 검증 강화: baseline과 benchmark는 증거의 실제 종목, 종가 날짜, 종가와 일치하고 판단일 이전에 수집된 것이어야 하며, 종목과 기준의 평가일이 같은 날이어야 한다(다르면 제외). 초과수익은 그 같은 날 기준으로 다시 계산한다.
 - export 추가 필드(schema_version 1 유지, 기존 필드 불변): strategy_learning.features = [{id, label, weight, direction, unit, version, source}].
+
+## 실시간 체결과 공동 합의 시점 (2026-11-27 사용자 지시)
+- 장 마감 뒤에 한꺼번에 체결하지 않는다. 장중 실행기(ai-trigger, 15분 간격)가 now, limit, next_open 결정을 정규장 중 신선한 시세(30분 이내)로 바로 체결한다. 장 마감 뒤 실행(ai-exec)은 장중에 못 채운 결정의 보완 경로다.
+- 공동투자는 개장 전에 살 종목과 비중(0개 포함)을 합의로 정해둔다. 한국은 08:30 KST 전, 미국은 23:00 KST 전에 교차검증, 양측 등급, 서명이 끝나 있어야 한다. 합의가 없으면 관망이 기본이고 그 근거를 기록한다.
