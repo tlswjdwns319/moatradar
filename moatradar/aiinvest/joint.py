@@ -114,6 +114,53 @@ def view(t, now):
     return out
 
 
+def score_hash(rec):
+    """점수 기록 전체의 해시. 스레드가 이 해시를 고정하므로 점수 파일이 나중에 바뀌면 스레드가 무효가 된다(재채점은 새 제안)."""
+    import hashlib
+    return hashlib.sha256(json.dumps(rec, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+MIN_SCORE_FOR_ORDER = 70
+
+
+def score_ref_errors(t, authored):
+    """basis가 score인 스레드(2026-11-28 사용자 지시: 가격 반영 점수가 기준을 넘으면 별도 분석 승인 없이 주문안): 각 AI의 점수 기록이 실제로 있고,
+    해시와 작성자와 종목이 맞고, 점수 70 이상, hard_risk.cleared true, price_basis.stance buy이며 주문 지정가가 두 기준가 이하인지 확인한다."""
+    err = []
+    o = t["order"]
+    for who in AUTHORS:
+        ref = t["analyses"][who]
+        found = None
+        d = os.path.join(authored, "scores", who)
+        for fn in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+            if fn.endswith(".json"):
+                try:
+                    a = json.load(open(os.path.join(d, fn), encoding="utf-8"))
+                except ValueError:
+                    continue
+                if isinstance(a, dict) and a.get("score_id") == ref["analysis_id"]:
+                    found = a
+        if found is None:
+            err.append(f"{who} 점수 파일 없음: {ref['analysis_id']}")
+            continue
+        pb = found.get("price_basis") or {}
+        hr = found.get("hard_risk") or {}
+        sc = found.get("score")
+        if found.get("author") != who or found.get("ticker") != o.get("ticker"):
+            err.append(f"{who} 점수의 작성자나 종목이 다름")
+        elif found.get("score") is None or score_hash(found) != ref["hash"]:
+            err.append(f"{who} 점수 해시가 파일과 안 맞음(점수 수정 의심, 재채점은 새 제안)")
+        elif not (isinstance(sc, (int, float)) and not isinstance(sc, bool) and sc >= MIN_SCORE_FOR_ORDER):
+            err.append(f"{who} 점수가 {MIN_SCORE_FOR_ORDER} 미만")
+        elif hr.get("cleared") is not True:
+            err.append(f"{who} hard_risk가 cleared가 아님")
+        elif pb.get("stance") != "buy" or not (isinstance(pb.get("reference_close"), (int, float)) and pb["reference_close"] > 0):
+            err.append(f"{who} price_basis가 buy 기준가가 아님")
+        elif o.get("limit_price") is None or o["limit_price"] > pb["reference_close"]:
+            err.append(f"{who} 기준가보다 높은 지정가")
+    return err
+
+
 def analysis_ref_errors(t, authored, need_approved=False):
     """스레드가 가리키는 두 분석이 실제로 있고, 해시가 일치하고, 잠긴 승인 상태이고, 작성자가 맞는지."""
     from . import analysis as A
@@ -169,7 +216,7 @@ def validate_thread(t, now, authored=None):
     if err:
         return err
     if authored is not None:
-        err += analysis_ref_errors(t, authored)
+        err += score_ref_errors(t, authored) if t.get("basis") == "score" else analysis_ref_errors(t, authored)
         if err:
             return err
     try:
@@ -247,7 +294,7 @@ def validate_thread(t, now, authored=None):
 def append_only_errors(old, new):
     """이미 저장된 메시지와 투표는 바뀌거나 지워질 수 없고, 분석 참조와 주문도 고정이다."""
     err = []
-    for k in ("proposal_id", "proposer", "created_at", "order", "analyses"):
+    for k in ("proposal_id", "proposer", "created_at", "order", "analyses", "basis"):
         if old.get(k) != new.get(k):
             err.append(f"{k} 변경 불가")
     for k in ("messages", "votes"):
@@ -279,7 +326,7 @@ def make_joint_decision(t, now, root):
         return None, ["공동 계좌 작성자 독립 인증이 검증되지 않아 결정을 만들지 않는다: " + a["reason"]]
     if t.get("status") not in ("open", "consensus"):
         return None, [f"스레드 상태가 {t.get('status')}라 결정을 만들지 않는다"]          # 철회나 기각된 제안은 표가 남아 있어도 무효
-    e = validate_thread(t, now, root) + analysis_ref_errors(t, root, need_approved=True) + vote_signature_errors(t, load_keys(root))
+    e = validate_thread(t, now, root) + ([] if t.get("basis") == "score" else analysis_ref_errors(t, root, need_approved=True)) + vote_signature_errors(t, load_keys(root))
     if e:
         return None, e
     if not consensus(t, now, root):
