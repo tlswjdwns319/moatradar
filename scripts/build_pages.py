@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 PAPER_FILES = ("summary.json", "summary_buffett.json", "summary_timing.json", "market_history.json", "company_profiles.json", "position_history_seed.json")
-AI_FILES = ("summary.json", "community.json", "symbol_names.json", "stock_history.json")
+AI_FILES = ("summary.json", "community.json", "symbol_names.json", "stock_history.json", "account_valuations.json")
 ALLOWLIST = tuple("data/paper/" + n for n in PAPER_FILES) + tuple("data/ai/" + n for n in AI_FILES)
 GENERATED = ("data/build.json",)
 REQUIRED_SITE_FILES = ("app.html", "index.html", "app.webmanifest")
@@ -100,6 +100,29 @@ def _stock_history(d):
     return None
 
 
+def _account_valuations(d):
+    why = _versioned("accounts")(d)
+    if why:
+        return why
+    for name, rows in d["accounts"].items():
+        if name not in ("gpt", "claude", "joint") or not isinstance(rows, list):
+            return "invalid valuation account"
+        previous = None
+        for row in rows:
+            if not isinstance(row, dict) or not _fin(row.get("equity_krw")) or row["equity_krw"] < 0 or row.get("valuation_complete") is not True:
+                return "invalid valuation row"
+            try:
+                ts = datetime.fromisoformat(row["ts"])
+                if ts.tzinfo is None or (previous is not None and ts <= previous):
+                    return "invalid valuation order"
+                previous = ts
+            except (ValueError, KeyError, TypeError):
+                return "invalid valuation timestamp"
+            if any(k in row and (not _fin(row[k]) or row[k] < 0) for k in ("equity_usd", "voo_equity_krw", "voo_equity_usd", "fx_krw")):
+                return "invalid valuation amount"
+    return None
+
+
 CONTRACTS = {
     "data/paper/summary.json": _paper_summary,
     "data/paper/summary_buffett.json": _paper_summary,
@@ -111,6 +134,7 @@ CONTRACTS = {
     "data/ai/community.json": _community,
     "data/ai/symbol_names.json": _symbol_names,
     "data/ai/stock_history.json": _stock_history,
+    "data/ai/account_valuations.json": _account_valuations,
 }
 
 
