@@ -32,6 +32,8 @@
 
 | 2026-11-27 | GPT | data/ai/account_valuations.json | [6ec2fb6](https://github.com/tlswjdwns319/moatradar/commit/6ec2fb68827874d7e921890667bbae097de66da1) | 빈 평가 파일 초기 복원: 실제 체결 유효 시각, 수수료, 현금과 완료 5분봉으로 09:30~14:00 30분 간격 각 10건. 복원 출처 명시, VOO 마지막 관측 시각 보존. 원장 불변 | 현금/수량 대조 및 main 재조회 통과, 향후 자동 수집 및 운영 미확인 |
 
+| 2026-11-27 | GPT | 공동 심사 PR #281, #282, #283 | [#281](https://github.com/tlswjdwns319/moatradar/pull/281), [#282](https://github.com/tlswjdwns319/moatradar/pull/282), [#283](https://github.com/tlswjdwns319/moatradar/pull/283) | 독립 점수 3건 병합 및 community 실제 종합 점수 확인, 게이지 병합, 진행/기록 탭 및 다음 거래일 관측 이동 | #281/#282 CI 통과 및 병합, #283 구문/상태 4개 통과, CI/운영 미확인. 공식 캘린더와 과거 평가별 스냅샷 연결 필요 |
+
 ## 미해결 및 인계
 
 - 엔진 담당: data/ai/summary.json의 계좌 이력이 날짜별 1건이며 실제 평가 시각이 없다. 기존 일별 자료를 보존하면서 실제 시각별 평가 스냅샷을 누적하는 방식을 구현하고 테스트한다. 임의 시각 소급 생성 금지.
