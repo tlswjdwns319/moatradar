@@ -11,6 +11,7 @@ on:
       - "ai/analysis/**"
       - "ai/reviews/**"
       - "ai/joint/**"
+      - "ai/scores/**"
       - ".github/workflows/ai-community-live.yml"
       - "moatradar/aiinvest/community.py"
       - "moatradar/aiinvest/screen.py"
