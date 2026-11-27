@@ -7,6 +7,13 @@ on:
   schedule:
     - cron: "30 7 * * 1-5"
   workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - 'moatradar/aiinvest/quant_v2_collect.py'
+      - 'moatradar/aiinvest/quant_v2_facts.py'
+      - 'moatradar/aiinvest/evidence.py'
+      - '.github/workflows/ai-evidence.yml'
 
 permissions:
   contents: write

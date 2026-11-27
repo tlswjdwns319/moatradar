@@ -23,6 +23,9 @@ on:
       - ".github/workflows/ai-community-live.yml"
       - "moatradar/aiinvest/community.py"
       - "moatradar/aiinvest/screen.py"
+      - "moatradar/aiinvest/screen_v2.py"
+      - "moatradar/aiinvest/quant_v2_collect.py"
+      - "moatradar/aiinvest/quant_v2_facts.py"
       - "moatradar/aiinvest/decision_quality.py"
   workflow_dispatch: {}
 
