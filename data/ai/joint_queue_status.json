@@ -1,0 +1,34 @@
+{
+ "schema_version": 1,
+ "updated_at": "2026-11-27T13:45:11+00:00",
+ "waiting": [
+  {
+   "ticker": "214450.KQ",
+   "reason": "gpt의 명시적 가격 상한 승인(approval.max_buy_price) 없음"
+  },
+  {
+   "ticker": "267260.KS",
+   "reason": "점수 통과 아님(material_risk_or_not_cleared)"
+  },
+  {
+   "ticker": "439260.KS",
+   "reason": "점수 통과 아님(material_risk_or_not_cleared)"
+  },
+  {
+   "ticker": "ADBE",
+   "reason": "승인된 공동 분석 없음: gpt"
+  },
+  {
+   "ticker": "CTSH",
+   "reason": "점수 통과 아님(material_risk_or_not_cleared)"
+  },
+  {
+   "ticker": "LDOS",
+   "reason": "점수 통과 아님(material_risk_or_not_cleared)"
+  },
+  {
+   "ticker": "PYPL",
+   "reason": "점수 통과 아님(material_risk_or_not_cleared)"
+  }
+ ]
+}
