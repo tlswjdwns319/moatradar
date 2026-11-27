@@ -85,9 +85,23 @@ def joint_signature_errors(d, keys):
     return err
 
 
+def _buy_grades(ai_dir, now):
+    """(계좌, 시장:종목, 작성자) -> 주문 시각 이전에 기록된 유효한 buy_grade 여부. 검증을 통과한 커뮤니티 의견만 인정한다."""
+    import os
+    from . import community as C
+    out = {}
+    for fn, o in C._load(os.path.join(ai_dir, "community", "opinions")):
+        if o is None or C.validate_opinion(o):
+            continue
+        if o.get("buy_grade") in C.GRADES and o.get("ticker") and o.get("market") and o["created_at"] <= now.isoformat():
+            out[(o["account_id"], f"{o['market']}:{o['ticker']}", o["author"])] = True
+    return out
+
+
 def make_gate(cfg, ai_dir="ai"):
     """execute.run에 넘기는 게이트. gate(account, decisions, ledger, now) -> (실행 가능, 보류 목록)."""
     def gate(account, decisions, ledger, now):
+        graded = _buy_grades(ai_dir, now)
         if mode(cfg, account, ai_dir) != "autonomous":
             return [], [{"decision_id": d.get("decision_id"), "reason": "초안 전용: 정식 운영 승인 전이라 체결하지 않음"} for d in decisions]
         lim = cfg["accounts"][account]["limits"]
@@ -144,6 +158,11 @@ def make_gate(cfg, ai_dir="ai"):
                         why = "같은 종목 하루 누적 매수 한도 초과(결정을 쪼개도 한도는 같다)"
                     elif not already:
                         day_w[d.get("ticker")] = day_w.get(d.get("ticker"), 0) + size
+            if why is None and d.get("action") == "buy" and did not in filled_ids:
+                missing = [a for a in (("gpt", "claude") if account == "joint" else (account,))
+                           if not graded.get((account, f"{d.get('market')}:{d.get('ticker')}", a))]
+                if missing:
+                    why = "매수 등급 미평가(" + ", ".join(missing) + "): 등급이 기록돼야 산다. 이 종목에 hold_grade나 buy_grade 의견을 먼저 남긴다"
             if why is None and not already and size is not None and day_total + size > DAILY_BUY_CAP + 1e-9:
                 why = f"하루 총 매수 한도 초과({DAILY_BUY_CAP}, 벤치마크 포함): 목표 비중은 며칠에 나눠서 채운다"
             if why is None and not already:
