@@ -1,6 +1,7 @@
 """승인된 분석에서 결정 파일을 만들고(매수 시점), 분석이 미리 적어둔 청산 규칙으로 매도 결정을 만든다(매도 시점).
 LLM을 호출하지 않는다. 판단(종목, 비중, 청산 조건)은 각 AI가 분석 파일에 적고, 이 모듈은 그 판단을 기계적으로 옮기고 검사만 한다.
 엔진의 target_weight 매수는 추가 매수라서, 진입 결정은 분석 하나당 한 번만(결정 id 고정) 만든다. 리밸런싱은 아직 없다."""
+import json
 from datetime import timedelta
 
 from . import analysis as A
@@ -273,3 +274,63 @@ def sweep_decisions(a, ledger, value_krw, now, existing_ids=(), exclude=(), comm
             return [], e
         out.append(d)
     return out, []
+
+
+ORDER_FIELDS = ("order_id", "account_id", "author", "ticker", "action", "rationale", "created_at", "hash")
+
+
+def order_hash(o):
+    import hashlib
+    body = {k: v for k, v in o.items() if k != "hash"}
+    return hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def discretionary_decisions(acct, orders, ledger, known, now, existing_ids=()):
+    """AI가 분석 규칙과 별개로 직접 내는 매수, 매도 판단(2026-11-27 사용자 지시: 팔고 싶으면 팔고 사고 싶으면 산다).
+    ai/orders/<계좌>/*.json 한 건 = 결정 한 건. 형식과 증거만 검증하고 판단 자체는 AI의 몫이다. 한도, 등급 게이트, 체결 규칙은 일반 결정과 같다.
+    반환 (결정 목록, 오류 목록). 오류가 있는 주문은 결정을 만들지 않고 이유를 남긴다."""
+    out, errs = [], []
+    for o in orders:
+        oid = o.get("order_id") if isinstance(o, dict) else None
+        e = []
+        if not isinstance(o, dict) or any(o.get(k) in (None, "") for k in ORDER_FIELDS):
+            errs.append(f"{oid}: 필수 필드 없음"); continue
+        if o["account_id"] != acct or o["author"] != acct:
+            e.append("자기 계좌의 주문만 낼 수 있음")
+        if o["action"] not in ("buy", "sell"):
+            e.append("action은 buy 또는 sell")
+        if len(str(o["rationale"]).strip()) < 40:
+            e.append("rationale은 40자 이상(왜 지금 이 판단인지)")
+        if o.get("hash") != order_hash(o):
+            e.append("해시 불일치")
+        market, cur = infer_market(o["ticker"])
+        d_id = f"{acct}-ord-{_slug(o['order_id'])}"[:64]
+        if d_id in existing_ids:
+            continue
+        if o["action"] == "sell":
+            pos = ledger.get("positions", {}).get(o["ticker"])
+            if not pos or pos.get("shares", 0) <= 0:
+                e.append("보유하지 않은 종목은 팔 수 없음")
+            fr = o.get("sell_fraction", 1.0)
+            if not (isinstance(fr, (int, float)) and 0 < fr <= 1):
+                e.append("sell_fraction은 0 초과 1 이하")
+        else:
+            w = o.get("target_weight")
+            if not (isinstance(w, (int, float)) and 0 < w <= 0.1):
+                e.append("buy는 target_weight 0 초과 0.1 이하")
+            src = o.get("source_ids") or []
+            if not src or any(s not in known for s in src):
+                e.append("buy는 증거 팩에 있는 source_ids 필요")
+        if e:
+            errs.append(f"{oid}: " + "; ".join(e)); continue
+        d = {"decision_id": d_id, "account_id": acct, "author": acct, "model_id": o.get("model_id", "claude-sonnet-5-5" if acct == "claude" else "gpt-session-model-unverified"),
+             "strategy_version": f"{acct}-discretionary", "ticker": o["ticker"], "market": market, "currency": cur, "action": o["action"], "order_type": "now",
+             "observed_at": now.isoformat(), "expires_at": (now + LIFETIME).isoformat(), "rationale": o["rationale"].strip(),
+             "source_ids": sorted(set(o.get("source_ids") or [])), "state": "proposed", "thesis_id": f"{acct}-discretionary"}
+        if o["action"] == "sell":
+            if o.get("sell_fraction", 1.0) < 1.0:
+                d["sell_fraction"] = o["sell_fraction"]
+        else:
+            d["target_weight"] = o["target_weight"]
+        out.append(d)
+    return out, errs

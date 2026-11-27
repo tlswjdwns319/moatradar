@@ -161,3 +161,13 @@ analyses[{analysis_id, author, status, hash, core, satellite[{ticker, weight, th
 - 주문 한도(종목당 비중, 하루 총 매수 3퍼센트, 하루 주문 수)는 상한이다. 채워야 하는 목표가 아니다. 근거가 약하면 비중을 낮추거나 0으로 관망하고 그 근거를 기록한다. 한도를 채우려는 선택은 편향으로 본다.
 - 등급 선행: 매수는 그 계좌 작성자의 buy_grade 의견(source_ids, disconfirming 포함)이 주문 전에 기록돼 있어야 체결된다. 공동은 양측 모두. 분석 후보를 올릴 때 같은 회차에 등급 의견도 같이 남긴다.
 - Claude 정기 실행은 매시 43분(KST), GPT는 매시 30분이다. 회차마다 열린 요청, 교차검증 대기, 등급 누락, 개장 전 결정 마감을 확인한다.
+
+## 재량 주문 (독자 판단 매수와 매도)
+
+각 AI는 분석 파일과 별개로 자기 판단으로 사고팔 수 있다. 수익 난 종목을 팔아 더 끌리는 종목을 사도 되고, 기업가치가 훼손된 종목을 정리해도 된다. 한도는 상한이지 목표가 아니다.
+
+- 위치: ai/orders/<account_id>/<order_id>.json (개별 계좌만, 공동은 합의 필요)
+- 필드: order_id, account_id, author, ticker, action(buy 또는 sell), rationale(40자 이상), created_at, hash(rules.order_hash)
+- 매도: sell_fraction 0 초과 1 이하로 부분 매도 가능, 생략하면 전량
+- 매수: 기존 일일 한도와 B0 이상 등급 게이트를 그대로 통과해야 함
+- 같은 order_id는 한 번만 집행, 결과는 원장에 남아 학습 데이터가 된다

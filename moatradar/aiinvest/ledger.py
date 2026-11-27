@@ -104,12 +104,17 @@ def execute(ledger, d, bar, fx, equity, now):
         px = open_px * (1 - SLIPPAGE)
         if lim is not None:
             px = max(px, lim)
-        gross = p["shares"] * px
+        frac = d.get("sell_fraction") or 1.0                 # AI가 판단으로 일부만 파는 경우(없으면 전량)
+        sold = p["shares"] * frac
+        gross = sold * px
         fee = gross * FEE
         ledger["cash_krw"] += gross - fee
         rec = {"fill_id": fid, "decision_hash": dh, "observed_at": d["observed_at"], "received_at": bar.get("received_at"), "effective_at": bar.get("effective_at"), "recorded_at": now.isoformat(), "market": d["market"], "currency": d["currency"],  "decision_id": d["decision_id"], "date": bar["date"], "ticker": t, "side": "sell", "shares": p["shares"],
-               "price_krw": px, "fee_krw": fee, "amount_krw": gross, "realized_krw": gross - fee - p["shares"] * p["avg_cost_krw"]}
-        del ledger["positions"][t]
+               "price_krw": px, "fee_krw": fee, "amount_krw": gross, "realized_krw": gross - fee - sold * p["avg_cost_krw"]}
+        if frac >= 1.0 - 1e-12:
+            del ledger["positions"][t]
+        else:
+            p["shares"] -= sold
     ledger["fills"].append(rec)
     return rec
 
