@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 PAPER_FILES = ("summary.json", "summary_buffett.json", "summary_timing.json", "market_history.json", "company_profiles.json", "position_history_seed.json")
-AI_FILES = ("summary.json", "community.json")
+AI_FILES = ("summary.json", "community.json", "symbol_names.json", "stock_history.json")
 ALLOWLIST = tuple("data/paper/" + n for n in PAPER_FILES) + tuple("data/ai/" + n for n in AI_FILES)
 GENERATED = ("data/build.json",)
 REQUIRED_SITE_FILES = ("app.html", "index.html", "app.webmanifest")
@@ -82,6 +82,24 @@ def _community(d):
     return None
 
 
+def _symbol_names(d):
+    if not isinstance(d, dict) or not all(isinstance(k, str) and re.fullmatch(r"[A-Z0-9][A-Z0-9.\-]{0,9}", k) and isinstance(v, str) and 0 < len(v) <= 100 for k, v in d.items()):
+        return "invalid symbol names"
+    return None
+
+
+def _stock_history(d):
+    why = _versioned("symbols")(d)
+    if why:
+        return why
+    for t, v in d["symbols"].items():
+        if not isinstance(v, dict) or v.get("currency") not in ("KRW", "USD") or not isinstance(v.get("rows"), list):
+            return "invalid stock history symbol"
+        if any(not isinstance(q, dict) or not isinstance(q.get("date"), str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", q["date"]) or not _fin(q.get("price")) or q["price"] <= 0 for q in v["rows"]):
+            return "invalid stock history row"
+    return None
+
+
 CONTRACTS = {
     "data/paper/summary.json": _paper_summary,
     "data/paper/summary_buffett.json": _paper_summary,
@@ -91,6 +109,8 @@ CONTRACTS = {
     "data/paper/position_history_seed.json": _versioned("position_history"),
     "data/ai/summary.json": _ai_summary,
     "data/ai/community.json": _community,
+    "data/ai/symbol_names.json": _symbol_names,
+    "data/ai/stock_history.json": _stock_history,
 }
 
 
