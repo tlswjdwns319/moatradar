@@ -124,5 +124,7 @@
   "reinvest": {
     "mode": "hold_cash",
     "reason": "검증된 신규 주문 승인 전 현금 유지"
-  }
+  },
+  "hash": "b6c82eae7be9d3f7c5ba889cb84487408d6f83a55ee68822a8dd67da1264fe48",
+  "locked_at": "2026-11-27T14:01:49.066Z"
 }
