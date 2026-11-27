@@ -356,7 +356,7 @@ def collect(ticker, market, fetchers, now):
     at = now.isoformat()
     items, errors = [], []
     plan = [("summary", lambda r: [market_item(ticker, r, at)]), ("news", lambda r: parse_news_rss(r, ticker, at)),
-            ("facts", lambda r: (parse_sec_history(r, ticker, at) + parse_sec_extra(r, ticker, at)) if market != "KR" else parse_dart_facts(r, ticker, at)),
+            ("facts", lambda r: (parse_sec_history(r, ticker, at, years=5) + parse_sec_extra(r, ticker, at)) if market != "KR" else parse_dart_facts(r, ticker, at)),
             ("filings", lambda r: parse_sec_filings(r, ticker, at) if market == "US" else parse_dart_filings(r, ticker, at))]
     for name, parse in plan:
         f = fetchers.get(name)
