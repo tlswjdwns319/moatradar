@@ -181,18 +181,7 @@ def _published(rows):
     return max((u["filed"] for u in rows if u.get("filed")), default=None)
 
 
-def parse_sec_facts(j, ticker, fetched_at):
-    """Choose one annual period across all aliases; never substitute an older metric."""
-    gaap = ((j.get("facts") or {}).get("us-gaap")) or {}
-    candidates = {name: [u for u in _sec_rows(gaap, name, "10-K")
-                          if u.get("fp") == "FY" and (name not in DURATION_FIELDS
-                              or (_duration(u) is not None and 300 <= _duration(u) <= 380))]
-                  for name in FACT_TAGS}
-    flows = [u for name in DURATION_FIELDS for u in candidates[name]]
-    if not flows:
-        return []
-    anchor = max(flows, key=lambda u: (u["end"], -date.fromisoformat(u["start"]).toordinal()))
-    start, end = anchor["start"], anchor["end"]
+def _sec_annual_item(j, ticker, fetched_at, candidates, start, end):
     vals, selected = {}, {}
     for name, rows in candidates.items():
         aligned = [u for u in rows if u["end"] == end
@@ -205,8 +194,42 @@ def parse_sec_facts(j, ticker, fetched_at):
                 missing_fields=[name for name in FACT_TAGS if name not in selected],
                 provenance={name: _provenance(u) for name, u in selected.items()})
     rows = list(selected.values())
-    return [make_item("financial", ticker, f"sec-facts-{end}", f"연간 재무 {end} (SEC 10-K)",
-                      _sec_url(j, rows), _published(rows), fetched_at, data)]
+    return make_item("financial", ticker, f"sec-facts-{end}", f"연간 재무 {end} (SEC 10-K)",
+                     _sec_url(j, rows), _published(rows), fetched_at, data)
+
+
+def _sec_annual_candidates(j):
+    gaap = ((j.get("facts") or {}).get("us-gaap")) or {}
+    return {name: [u for u in _sec_rows(gaap, name, "10-K")
+                   if u.get("fp") == "FY" and (name not in DURATION_FIELDS
+                       or (_duration(u) is not None and 300 <= _duration(u) <= 380))]
+            for name in FACT_TAGS}
+
+
+def parse_sec_facts(j, ticker, fetched_at):
+    """Choose one annual period across all aliases; never substitute an older metric."""
+    candidates = _sec_annual_candidates(j)
+    flows = [u for name in DURATION_FIELDS for u in candidates[name]]
+    if not flows:
+        return []
+    anchor = max(flows, key=lambda u: (u["end"], -date.fromisoformat(u["start"]).toordinal()))
+    return [_sec_annual_item(j, ticker, fetched_at, candidates, anchor["start"], anchor["end"])]
+
+
+def parse_sec_history(j, ticker, fetched_at, years=3):
+    """최근 완결 회계연도 최대 years개를 연도마다 별도 재무 항목으로(최신 먼저). 각 항목은 한 기간(start, end)에 정렬된 값과 출처만 담고,
+    첫 항목은 parse_sec_facts와 같다. 연도 사이를 메우거나 다른 기간 값으로 대체하지 않는다(누락은 missing_fields)."""
+    candidates = _sec_annual_candidates(j)
+    periods = {}
+    for name in DURATION_FIELDS:
+        for u in candidates[name]:
+            cur = periods.get(u["end"])
+            if cur is None or u["start"] < cur:
+                periods[u["end"]] = u["start"]
+    out = []
+    for end in sorted(periods, reverse=True)[:years]:
+        out.append(_sec_annual_item(j, ticker, fetched_at, candidates, periods[end], end))
+    return out
 
 
 def parse_sec_extra(j, ticker, fetched_at):
@@ -331,7 +354,7 @@ def collect(ticker, market, fetchers, now):
     at = now.isoformat()
     items, errors = [], []
     plan = [("summary", lambda r: [market_item(ticker, r, at)]), ("news", lambda r: parse_news_rss(r, ticker, at)),
-            ("facts", lambda r: (parse_sec_facts(r, ticker, at) + parse_sec_extra(r, ticker, at)) if market != "KR" else parse_dart_facts(r, ticker, at)),
+            ("facts", lambda r: (parse_sec_history(r, ticker, at) + parse_sec_extra(r, ticker, at)) if market != "KR" else parse_dart_facts(r, ticker, at)),
             ("filings", lambda r: parse_sec_filings(r, ticker, at) if market == "US" else parse_dart_filings(r, ticker, at))]
     for name, parse in plan:
         f = fetchers.get(name)
