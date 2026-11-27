@@ -528,7 +528,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-27T16:44:35.943257+00:00",
+ "generated_at": "2026-11-27T16:45:14.172517+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -744,6 +744,9 @@
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
+     "ceiling_sources": {
+      "claude": "approval"
+     },
      "ceilings": {
       "claude": 278610
      },
@@ -1003,6 +1006,7 @@
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
+     "ceiling_sources": {},
      "ceilings": {},
      "missing": [
       "gpt",
@@ -1259,6 +1263,7 @@
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
+     "ceiling_sources": {},
      "ceilings": {},
      "missing": [
       "gpt",
@@ -1515,6 +1520,10 @@
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
+     "ceiling_sources": {
+      "claude": "approval",
+      "gpt": "approval"
+     },
      "ceilings": {
       "claude": 239.81,
       "gpt": 180
@@ -1771,6 +1780,7 @@
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
+     "ceiling_sources": {},
      "ceilings": {},
      "missing": [
       "gpt",
@@ -2027,6 +2037,7 @@
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
+     "ceiling_sources": {},
      "ceilings": {},
      "missing": [
       "gpt",
@@ -2283,6 +2294,7 @@
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
+     "ceiling_sources": {},
      "ceilings": {},
      "missing": [
       "gpt",
