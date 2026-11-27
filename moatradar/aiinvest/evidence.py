@@ -353,10 +353,11 @@ def has_primary_evidence(source_ids, known):
 def collect(ticker, market, fetchers, now):
     """fetchers: {"news": f(ticker)->xml, "filings": f(ticker)->json, "facts": f(ticker)->json, "summary": f(ticker)->dict}. 하나 실패해도 나머지는 계속.
     반환: (pack, errors). 실패는 숨기지 않고 errors에 남긴다."""
+    from . import quant_v2_facts
     at = now.isoformat()
     items, errors = [], []
     plan = [("summary", lambda r: [market_item(ticker, r, at)]), ("news", lambda r: parse_news_rss(r, ticker, at)),
-            ("facts", lambda r: (parse_sec_history(r, ticker, at, years=5) + parse_sec_extra(r, ticker, at)) if market != "KR" else parse_dart_facts(r, ticker, at)),
+            ("facts", lambda r: (parse_sec_history(r, ticker, at, years=5) + parse_sec_extra(r, ticker, at) + quant_v2_facts.parse(r, ticker, at)) if market != "KR" else parse_dart_facts(r, ticker, at)),
             ("filings", lambda r: parse_sec_filings(r, ticker, at) if market == "US" else parse_dart_filings(r, ticker, at))]
     for name, parse in plan:
         f = fetchers.get(name)
