@@ -29,6 +29,7 @@ def test_partial_sell_reduces_shares_and_full_sell_removes_position():
     bar = {"date": "2026-11-27", "open": 2000.0, "volume": 1, "effective_at": NOW.isoformat(), "received_at": NOW.isoformat()}
     rec = LG.execute(led, ds[0], bar, None, 1e7, NOW)
     assert rec and abs(led["positions"]["267260.KS"]["shares"] - 5.0) < 1e-9 and rec["realized_krw"] > 0
+    assert abs(rec["shares"] - 5.0) < 1e-9
     full, _ = R.discretionary_decisions("claude", [order(order_id="sell-hd-2", sell_fraction=1.0)], led, {}, NOW)
     LG.execute(led, full[0], dict(bar, effective_at=NOW.isoformat()), None, 1e7, NOW)
     assert "267260.KS" not in led["positions"]
@@ -51,3 +52,16 @@ def test_same_order_is_not_issued_twice():
     ds, _ = R.discretionary_decisions("claude", [order()], LED, {}, NOW)
     again, errs = R.discretionary_decisions("claude", [order()], LED, {}, NOW, {ds[0]["decision_id"]})
     assert again == [] and errs == []
+
+
+def test_partial_sell_fill_shares_and_learning_cost_split():
+    from moatradar.aiinvest import learning
+    led = {"fills": [
+        {"fill_id": "b1", "ticker": "X", "side": "buy", "date": "2026-11-01", "shares": 10.0, "amount_krw": 10000.0, "fee_krw": 0.0},
+        {"fill_id": "s1", "ticker": "X", "side": "sell", "date": "2026-11-10", "shares": 5.0, "amount_krw": 9995.0, "fee_krw": 0.0},
+        {"fill_id": "s2", "ticker": "X", "side": "sell", "date": "2026-11-20", "shares": 5.0, "amount_krw": 4000.0, "fee_krw": 0.0}]}
+    t = learning.closed_trades(led)
+    assert len(t) == 2
+    assert t[0]["cost_krw"] == 5000.0 and t[0]["pnl_krw"] == 4995.0 and t[0]["outcome"] == "win"
+    assert t[1]["cost_krw"] == 5000.0 and t[1]["pnl_krw"] == -1000.0
+    assert t[0]["sell_fill_id"] != t[1]["sell_fill_id"]
