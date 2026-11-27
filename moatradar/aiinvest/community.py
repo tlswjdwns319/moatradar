@@ -240,6 +240,24 @@ def joint_screen(root, analyses, scores=None):
             else:
                 missing = [n for n, v in (("정량", q), ("GPT 점수", item["gpt_score"]), ("Claude 점수", item["claude_score"])) if v is None]
                 item["reason"] = item.get("reason") or ("종합 점수 대기: " + ", ".join(missing) + " 없음")
+            # A deterministic work queue derived from actual records on every export.
+            # No model call, trade authorization or fabricated completion.
+            missing = []
+            if pack is None:
+                missing.append("evidence")
+            if q is None:
+                missing.append("quant")
+            for au in ("gpt", "claude"):
+                if item[au + "_score"] is None:
+                    missing.append(au + "_score")
+                if evaluations.get(au, {}).get("score") is None:
+                    missing.append(au + "_decision_quality")
+            item["screening"] = {"status": "complete" if not missing else "pending",
+                                 "missing": missing,
+                                 "authorizes_order": False,
+                                 "evidence_date": used,
+                                 "score_ids": {au: item.get(au + "_score_id") for au in ("gpt", "claude")},
+                                 "requires_ai": any(x.startswith(("gpt_", "claude_")) for x in missing)}
             items.append(item)
     return {"version": SC.VERSION, "mode": "shadow", "items": sorted(items, key=lambda x: x["ticker"])}
 
