@@ -528,7 +528,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-27T08:34:20.229790+00:00",
+ "generated_at": "2026-11-27T08:37:36.964039+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -763,6 +763,19 @@
      "verified_points": 85.4,
      "version": "screen-shadow-v1"
     },
+    "screening": {
+     "authorizes_order": false,
+     "evidence_date": "2026-11-27",
+     "missing": [
+      "gpt_decision_quality"
+     ],
+     "requires_ai": true,
+     "score_ids": {
+      "claude": "claude-score-pharmaresearch-20261127-2",
+      "gpt": "gpt-score-pharmaresearch-20261127-backlog-v2"
+     },
+     "status": "pending"
+    },
     "sizing": {
      "authorizes_order": false,
      "band": null,
@@ -995,6 +1008,19 @@
      "verified_points": 70.0,
      "version": "screen-shadow-v1"
     },
+    "screening": {
+     "authorizes_order": false,
+     "evidence_date": "2026-11-27",
+     "missing": [
+      "gpt_decision_quality"
+     ],
+     "requires_ai": true,
+     "score_ids": {
+      "claude": "claude-score-hd-hyundai-electric-20261127-2",
+      "gpt": "gpt-score-hd-hyundai-electric-20261127-backlog-v2"
+     },
+     "status": "pending"
+    },
     "sizing": {
      "authorizes_order": false,
      "band": null,
@@ -1226,6 +1252,19 @@
      "ticker": "439260.KS",
      "verified_points": 72.2,
      "version": "screen-shadow-v1"
+    },
+    "screening": {
+     "authorizes_order": false,
+     "evidence_date": "2026-11-27",
+     "missing": [
+      "gpt_decision_quality"
+     ],
+     "requires_ai": true,
+     "score_ids": {
+      "claude": "claude-score-daehan-shipbuilding-20261127-2",
+      "gpt": "gpt-score-daehan-shipbuilding-20261127-backlog-v2"
+     },
+     "status": "pending"
     },
     "sizing": {
      "authorizes_order": false,
@@ -1460,6 +1499,20 @@
      "version": "screen-shadow-v1"
     },
     "reason": "종합 점수 대기: 정량 없음",
+    "screening": {
+     "authorizes_order": false,
+     "evidence_date": "2026-11-27",
+     "missing": [
+      "quant",
+      "gpt_decision_quality"
+     ],
+     "requires_ai": true,
+     "score_ids": {
+      "claude": "claude-score-adobe-20261127-2",
+      "gpt": "gpt-score-adobe-20261127-backlog-v2"
+     },
+     "status": "pending"
+    },
     "ticker": "ADBE"
    },
    {
@@ -1683,6 +1736,20 @@
      "version": "screen-shadow-v1"
     },
     "reason": "종합 점수 대기: 정량 없음",
+    "screening": {
+     "authorizes_order": false,
+     "evidence_date": "2026-11-27",
+     "missing": [
+      "quant",
+      "gpt_decision_quality"
+     ],
+     "requires_ai": true,
+     "score_ids": {
+      "claude": "claude-score-cognizant-20261127-2",
+      "gpt": "gpt-score-cognizant-20261127-backlog-v2"
+     },
+     "status": "pending"
+    },
     "ticker": "CTSH"
    },
    {
@@ -1906,6 +1973,20 @@
      "version": "screen-shadow-v1"
     },
     "reason": "종합 점수 대기: 정량 없음",
+    "screening": {
+     "authorizes_order": false,
+     "evidence_date": "2026-11-27",
+     "missing": [
+      "quant",
+      "gpt_decision_quality"
+     ],
+     "requires_ai": true,
+     "score_ids": {
+      "claude": "claude-score-leidos-20261127-2",
+      "gpt": "gpt-score-leidos-20261127-backlog-v2"
+     },
+     "status": "pending"
+    },
     "ticker": "LDOS"
    },
    {
@@ -2129,6 +2210,20 @@
      "version": "screen-shadow-v1"
     },
     "reason": "종합 점수 대기: 정량 없음",
+    "screening": {
+     "authorizes_order": false,
+     "evidence_date": "2026-11-27",
+     "missing": [
+      "quant",
+      "gpt_decision_quality"
+     ],
+     "requires_ai": true,
+     "score_ids": {
+      "claude": "claude-score-paypal-20261127-2",
+      "gpt": "gpt-score-paypal-20261127-backlog-v2"
+     },
+     "status": "pending"
+    },
     "ticker": "PYPL"
    }
   ],
