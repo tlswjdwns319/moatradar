@@ -528,7 +528,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-27T08:39:50.304380+00:00",
+ "generated_at": "2026-11-27T08:53:52.818030+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -1276,7 +1276,7 @@
     "authorizes_order": false,
     "claude_score": 72.0,
     "claude_score_id": "claude-score-adobe-20261127-2",
-    "combined_score": null,
+    "combined_score": 78.9,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -1474,37 +1474,44 @@
     "quant": {
      "authorizes_order": false,
      "components": {
-      "fcf_consistency": "unknown",
+      "fcf_consistency": 100.0,
       "fcf_conversion": 100.0,
       "leverage": 48.7,
       "op_margin": 100.0,
       "price_position": 91.5
      },
-     "coverage": 0.85,
+     "coverage": 1.0,
      "mode": "shadow",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      73.5,
+      88.5,
       88.5
      ],
-     "score": null,
+     "score": 88.5,
      "ticker": "ADBE",
-     "verified_points": 73.5,
+     "verified_points": 88.5,
      "version": "screen-shadow-v1"
     },
-    "reason": "종합 점수 대기: 정량 없음",
     "screening": {
      "authorizes_order": false,
      "evidence_date": "2026-11-27",
-     "missing": [
-      "quant"
-     ],
+     "missing": [],
      "requires_ai": false,
      "score_ids": {
       "claude": "claude-score-adobe-20261127-2",
       "gpt": "gpt-score-adobe-20261127-backlog-v2-dq-audit"
      },
-     "status": "pending"
+     "status": "complete"
+    },
+    "sizing": {
+     "authorizes_order": false,
+     "band": null,
+     "mode": "shadow",
+     "reason": "material_risk_or_not_cleared",
+     "score": 78.9,
+     "status": "blocked",
+     "target_weight": 0.0,
+     "version": "sizing-shadow-v1"
     },
     "ticker": "ADBE"
    },
@@ -1512,7 +1519,7 @@
     "authorizes_order": false,
     "claude_score": 68.0,
     "claude_score_id": "claude-score-cognizant-20261127-2",
-    "combined_score": null,
+    "combined_score": 74.68,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -1710,37 +1717,44 @@
     "quant": {
      "authorizes_order": false,
      "components": {
-      "fcf_consistency": "unknown",
+      "fcf_consistency": 100.0,
       "fcf_conversion": 97.0,
       "leverage": 87.4,
       "op_margin": 64.2,
       "price_position": 69.6
      },
-     "coverage": 0.85,
+     "coverage": 1.0,
      "mode": "shadow",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      68.2,
+      83.2,
       83.2
      ],
-     "score": null,
+     "score": 83.2,
      "ticker": "CTSH",
-     "verified_points": 68.2,
+     "verified_points": 83.2,
      "version": "screen-shadow-v1"
     },
-    "reason": "종합 점수 대기: 정량 없음",
     "screening": {
      "authorizes_order": false,
      "evidence_date": "2026-11-27",
-     "missing": [
-      "quant"
-     ],
+     "missing": [],
      "requires_ai": false,
      "score_ids": {
       "claude": "claude-score-cognizant-20261127-2",
       "gpt": "gpt-score-cognizant-20261127-backlog-v2-dq-audit"
      },
-     "status": "pending"
+     "status": "complete"
+    },
+    "sizing": {
+     "authorizes_order": false,
+     "band": null,
+     "mode": "shadow",
+     "reason": "material_risk_or_not_cleared",
+     "score": 74.68,
+     "status": "blocked",
+     "target_weight": 0.0,
+     "version": "sizing-shadow-v1"
     },
     "ticker": "CTSH"
    },
@@ -1748,7 +1762,7 @@
     "authorizes_order": false,
     "claude_score": 66.0,
     "claude_score_id": "claude-score-leidos-20261127-2",
-    "combined_score": null,
+    "combined_score": 70.02,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -1946,37 +1960,44 @@
     "quant": {
      "authorizes_order": false,
      "components": {
-      "fcf_consistency": "unknown",
+      "fcf_consistency": 100.0,
       "fcf_conversion": 93.5,
       "leverage": 42.2,
       "op_margin": 49.1,
       "price_position": 98.4
      },
-     "coverage": 0.85,
+     "coverage": 1.0,
      "mode": "shadow",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      58.8,
+      73.8,
       73.8
      ],
-     "score": null,
+     "score": 73.8,
      "ticker": "LDOS",
-     "verified_points": 58.8,
+     "verified_points": 73.8,
      "version": "screen-shadow-v1"
     },
-    "reason": "종합 점수 대기: 정량 없음",
     "screening": {
      "authorizes_order": false,
      "evidence_date": "2026-11-27",
-     "missing": [
-      "quant"
-     ],
+     "missing": [],
      "requires_ai": false,
      "score_ids": {
       "claude": "claude-score-leidos-20261127-2",
       "gpt": "gpt-score-leidos-20261127-backlog-v2-dq-audit"
      },
-     "status": "pending"
+     "status": "complete"
+    },
+    "sizing": {
+     "authorizes_order": false,
+     "band": null,
+     "mode": "shadow",
+     "reason": "material_risk_or_not_cleared",
+     "score": 70.02,
+     "status": "blocked",
+     "target_weight": 0.0,
+     "version": "sizing-shadow-v1"
     },
     "ticker": "LDOS"
    },
@@ -1984,7 +2005,7 @@
     "authorizes_order": false,
     "claude_score": 62.0,
     "claude_score_id": "claude-score-paypal-20261127-2",
-    "combined_score": null,
+    "combined_score": 61.92,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -2182,37 +2203,44 @@
     "quant": {
      "authorizes_order": false,
      "components": {
-      "fcf_consistency": "unknown",
+      "fcf_consistency": 100.0,
       "fcf_conversion": 88.6,
       "leverage": 1.4,
       "op_margin": 73.1,
       "price_position": 30.5
      },
-     "coverage": 0.85,
+     "coverage": 1.0,
      "mode": "shadow",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      45.3,
+      60.3,
       60.3
      ],
-     "score": null,
+     "score": 60.3,
      "ticker": "PYPL",
-     "verified_points": 45.3,
+     "verified_points": 60.3,
      "version": "screen-shadow-v1"
     },
-    "reason": "종합 점수 대기: 정량 없음",
     "screening": {
      "authorizes_order": false,
      "evidence_date": "2026-11-27",
-     "missing": [
-      "quant"
-     ],
+     "missing": [],
      "requires_ai": false,
      "score_ids": {
       "claude": "claude-score-paypal-20261127-2",
       "gpt": "gpt-score-paypal-20261127-backlog-v2-dq-audit"
      },
-     "status": "pending"
+     "status": "complete"
+    },
+    "sizing": {
+     "authorizes_order": false,
+     "band": null,
+     "mode": "shadow",
+     "reason": "material_risk_or_not_cleared",
+     "score": 61.92,
+     "status": "blocked",
+     "target_weight": 0.0,
+     "version": "sizing-shadow-v1"
     },
     "ticker": "PYPL"
    }
