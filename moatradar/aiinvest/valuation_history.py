@@ -36,7 +36,7 @@ def snapshot(root, now, quote=execute.yahoo_quote):
                if os.path.isfile(os.path.join(root, "ledgers", a + ".json"))}
     if not ledgers:
         return out
-    markets = {"VOO": "US", "KRW=X": None}
+    markets = {"VOO": "US", "KRW=X": None, "069500.KS": "KR"}
     for led in ledgers.values():
         for t, p in led["positions"].items():
             markets[t] = p["market"]
