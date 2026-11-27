@@ -22,6 +22,15 @@ def derive(pack):
     classes = [(i,SIC.get(i.get("data",{}).get("sec_sic"))) for i in items
                if i.get("kind")=="financial" and str(i.get("url","")).startswith("https://data.sec.gov/submissions/")]
     classes = [(i,p) for i,p in classes if p]
+    # Korean KSIC mappings intentionally limited to clear business models.
+    kr_prefix={"21":"pharma","261":"semiconductor","471":"retail","612":"telecom","301":"auto","351":"utility","491":"transport","6511":"life_insurance","6512":"property_casualty","641":"bank","6612":"broker"}
+    for i in items:
+        d=i.get("data") or {}
+        code=d.get("induty_code")
+        if i.get("kind")!="financial" or i.get("url")!="https://opendart.fss.or.kr/guide/main.do" or not isinstance(code,str):
+            continue
+        matches=[(k,p) for k,p in kr_prefix.items() if code.startswith(k)]
+        if matches: classes.append((i,max(matches,key=lambda x:len(x[0]))[1]))
     if not classes or len({p for _,p in classes})!=1:
         return pack
     source, profile = max(classes,key=lambda x:x[0]["fetched_at"])
@@ -63,6 +72,42 @@ def derive(pack):
     rows=annual(("revenue",))[-4:]
     if len(rows)==4 and all(r["data"]["revenue"]>0 for r in rows):
         put("revenue_cagr_pct",100*((rows[-1]["data"]["revenue"]/rows[0]["data"]["revenue"])**(1/3)-1),rows,"Three-year CAGR from four consecutive SEC annual revenues")
+    # DART annual data: same accounting scope and identifiable dated report required.
+    kr={}
+    scopes=set()
+    conflict=False
+    for i in items:
+        d=i.get("data") or {}
+        if d.get("currency")!="KRW" or not isinstance(d.get("years"),dict) or not d.get("rcept_nos"):
+            continue
+        try:
+            published=date.fromisoformat(i["published_at"])
+            if published>v2.stamp(i["fetched_at"]).date() or d.get("fs_div") not in ("CFS","OFS"):
+                continue
+        except (KeyError,TypeError,ValueError):
+            continue
+        scopes.add(d["fs_div"])
+        for y,vals in d["years"].items():
+            if not str(y).isdigit() or int(y)>=published.year or not isinstance(vals,dict):
+                continue
+            y=int(y)
+            if y in kr and any(k in kr[y][1] and kr[y][1][k]!=val for k,val in vals.items()):
+                conflict=True
+            else:
+                kr[y]=(i,vals)
+    if kr and len(scopes)==1 and not conflict:
+        last=max(kr)
+        def kr_rows(n,keys):
+            ys=range(last-n+1,last+1)
+            if all(y in kr and all(v2.number(kr[y][1].get(k)) for k in keys) for y in ys):
+                return [kr[y] for y in ys]
+            return []
+        rr=kr_rows(5,("cfo","capex"))
+        if rr:
+            put("fcf_positive_fraction",sum(d["cfo"]>abs(d["capex"]) for _,d in rr)/5,[i for i,_ in rr],"DART five annual CFO less absolute tangible asset acquisition")
+        rr=kr_rows(4,("rev",))
+        if rr and all(d["rev"]>0 for _,d in rr):
+            put("revenue_cagr_pct",100*((rr[-1][1]["rev"]/rr[0][1]["rev"])**(1/3)-1),[i for i,_ in rr],"DART three-year annual revenue CAGR on same accounting scope")
     # Only compute from aligned published fiscal periods; never fill absent debt or issuance with zero.
     def supplemental(row, keys):
         end=row["data"]["period_end"]
