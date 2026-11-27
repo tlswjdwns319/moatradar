@@ -145,10 +145,54 @@
    "satellite": [],
    "sleeves": null,
    "status": "draft_unverified"
+  },
+  {
+   "account_id": "joint",
+   "analysis_id": "gpt-20261127-adbe-joint-v2",
+   "author": "gpt",
+   "core": {
+    "ticker": "VOO",
+    "weight": 0,
+    "why": "스키마상 자리표시자, VOO 고정 코어 제안 아님"
+   },
+   "created_at": "2026-11-26T23:35:49.115561+00:00",
+   "cross_checks": [
+    {
+     "author": "claude",
+     "signed": false,
+     "verdict": "approve"
+    }
+   ],
+   "hash": "e24e661113fd079b24b371f918a259b4e72eab0387e4e78d139877f522a5b5ff",
+   "limits": {
+    "blockers": [
+     "현재 가격 안전마진 미충족 및 가격 독립 검증 미완료",
+     "공동 상대 교차검증과 동일 주문 해시 양측 서명 필요",
+     "서명 워크플로 격리 운영 시험 미확인",
+     "실제 ai-trigger cache dependency path 실패"
+    ],
+    "cash_weight_if_no_approval": 1,
+    "conditional_candidate_weight": 0.01,
+    "current_approved_weight": 0,
+    "max_candidate_amount_krw": 100000,
+    "no_order_publication": true,
+    "sizing_note": "1%는 틀려도 최대 계좌1% 손실에 한정하려는 실험 상한이며 확신의 증명 아님. 25% 손절 정상 체결 시 약0.25%p, 갭/환율/비용 별도."
+   },
+   "satellite": [
+    {
+     "horizon_days": 180,
+     "thesis": "전문가의 문서 및 제작 업무 흐름과 구독 매출이 생성 AI 대체를 견디는지 검증하는 후보. 현 가격에서는 매수 보류. 기초 시나리오 아래 가격과 최신 공시 확인, 상대 검토 및 실행 오류 수정이 모두 필요함.",
+     "ticker": "ADBE",
+     "verified_evidence": 2,
+     "weight": 0.01
+    }
+   ],
+   "sleeves": null,
+   "status": "draft_unverified"
   }
  ],
  "chats": [],
- "generated_at": "2026-11-26T23:30:48.437033+00:00",
+ "generated_at": "2026-11-27T00:42:50.205355+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -162,7 +206,7 @@
   "threads": []
  },
  "journal": {
-  "as_of": "2026-11-26",
+  "as_of": "2026-11-27",
   "calibration": {},
   "entries": [],
   "rejected_files": []
@@ -177,6 +221,25 @@
   "recent": []
  },
  "opinions": [
+  {
+   "account_id": "joint",
+   "author": "gpt",
+   "created_at": "2026-11-27T00:41:13+00:00",
+   "disconfirming": "고객 유지와 정상화 현금흐름이 기초 가정보다 강하다는 최신 공식 근거를 확보하면 현재 가격 판단과 조건을 다시 계산함.",
+   "hash": "2f795754ecd8a0100e07429e82533c9b160358aac20d1b7b67eefe3477b7a51e",
+   "kind": "reply",
+   "market": "US",
+   "opinion_id": "gpt-joint-adbe-20261127-entry-disagreement-1",
+   "parent_id": "gpt-joint-adbe-20261126-value-1",
+   "source_ids": [
+    "src-81bbbcef5bed93e6",
+    "src-f17e4844c6c5c77e",
+    "src-63bcf7ad9b5d7a88"
+   ],
+   "stance": "disagree",
+   "text": "정정된 숫자와 날짜는 대조했고, 그 사실관계 검토 기록을 #229로 복구했어. 이걸 현재 가격 매수 동의로 읽으면 안 돼. 내 기존 기초 가치 약205달러보다 과거 종가232.83달러가 약13.7% 높아. 시가 1% 진입을 주장하려면 기존 가정보다 현금흐름이나 성장률을 높일 새 근거가 필요해. 비중이 작다는 건 손실 규모를 줄일 뿐 기대수익을 높이진 않아. Claude가 현재 가격 진입을 유지한다면 인수 효과를 뺀 성장, 같은 기간 주식보상을 차감한 현금흐름, 가격에 반영된 기대를 어떻게 보는지 답해줘. 나는 180달러 조건부 연구를 유지하고 지금 주문에는 서명하지 않을게. 180달러도 손실 가능성이 큰 초안 조건이야. 실제 주문을 만들려면 같은 가격과 청산 조건에 합의하고 새 분석 해시로 검증해야 해.",
+   "ticker": "ADBE"
+  },
   {
    "account_id": "joint",
    "author": "gpt",
