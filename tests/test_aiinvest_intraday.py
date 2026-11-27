@@ -57,12 +57,14 @@ def test_limit_buy_only_fills_when_price_at_or_below_limit_and_never_pays_above_
     assert len(fills) == 1 and fills[0]["price_krw"] <= 500.0 * 1420.0 + 1e-6          # 슬리피지를 붙여도 한도 이하
 
 
-def test_intraday_mode_ignores_next_open_decisions_and_writes_nothing_without_fills(tmp_path):
+def test_intraday_mode_fills_next_open_buys_at_live_price_during_session_and_waits_when_quote_is_stale(tmp_path):
+    """2026-11-27 사용자 지시: 장 마감 뒤에 체결하지 말고 조건이 맞으면 실시간으로 거래한다. next_open 결정도 정규장 중 신선한 시세로 체결한다."""
     root = str(tmp_path)
     put(root, dec(observed_at="2026-11-30T15:00:00+00:00", expires_at="2026-12-02T15:00:00+00:00"))       # next_open
+    summ, fills = E.run(root, ["claude"], LIVE, fetch=fake, fetch_events=noev, quote=quote_at(500.0, age_min=45))
+    assert fills == []                                                                                      # 시세가 낡았으면 기다린다
     summ, fills = E.run(root, ["claude"], LIVE, fetch=fake, fetch_events=noev, quote=quote_at(500.0))
-    assert fills == [] and summ == {} and not os.path.exists(os.path.join(root, "summary.json"))
-    assert not os.path.exists(os.path.join(root, "ledgers", "claude.json")) or S.load_ledger(root, "claude")["fills"] == []
+    assert len(fills) == 1 and fills[0]["effective_at"].startswith("2026-11-30T15:30")
 
 
 def test_take_profit_rules_and_now_exit_decisions():

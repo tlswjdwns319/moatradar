@@ -161,7 +161,7 @@ def run(root, accounts, now, fetch=yahoo_daily, fetch_events=yahoo_events, recei
             skipped_all[a] = held
         if quote is not None:
             filled = {f["fill_id"] for f in led["fills"]}
-            decs = [d for d in decs if isinstance(d, dict) and d.get("order_type") in ("now", "limit") and d.get("state") in ("proposed", "approved")
+            decs = [d for d in decs if isinstance(d, dict) and d.get("order_type") in ("now", "limit", "next_open") and d.get("state") in ("proposed", "approved")
                     and d.get("decision_id") and D.fill_id(d["decision_id"]) not in filled and not D.validate_decision(d, now)]
             if not decs:
                 continue
