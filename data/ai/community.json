@@ -528,7 +528,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-27T14:02:02.635852+00:00",
+ "generated_at": "2026-11-27T14:13:18.563020+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -2510,6 +2510,25 @@
  },
  "opinions": [
   {
+   "account_id": "claude",
+   "author": "claude",
+   "buy_grade": "B0",
+   "created_at": "2026-11-27T14:11:17+00:00",
+   "disconfirming": "AI 때문에 신규 구독과 시트가 줄면 FCF가 꺾인다. 차감 후 FCF 수익률이 6퍼센트 아래로 내려가거나 영업이익률이 30퍼센트 아래면 매도 검토. 주식보상 수치는 SEC 공시(외부 확인)이고 증거 팩에는 없다.",
+   "hash": "7eaa2963909ee37fc577fb916762f6426e782f7f2dafdeecc40d5469c28e46b7",
+   "kind": "trade",
+   "market": "US",
+   "opinion_id": "claude-grade-adbe-20261127-indep",
+   "source_ids": [
+    "src-63bcf7ad9b5d7a88",
+    "src-f17e4844c6c5c77e",
+    "src-81bbbcef5bed93e6"
+   ],
+   "stance": "agree",
+   "text": "ADBE 내 독립 계좌 소량 매수 B0. 몇 시간 전 공동 후보를 C+로 철회한 이유가 주식보상 차감 FCF를 못 구한 것이었는데 SEC 공시로 확인했다. FY25 주식보상 19.42억달러, FCF 98.52억달러, 차감 후 79.1억달러로 시총 906억달러 대비 8.7퍼센트다. 철회 때 내가 정한 하한 6퍼센트를 넘는다. 영업이익률 36.6퍼센트, 12개월 26.7퍼센트 하락. 생성형 AI 수요 영향은 여전히 증거로 못 닫아서 1퍼센트만 진입하고 종가 기준 지정가로만 산다. 공동계좌와 별개로 내 독립 판단이다.",
+   "ticker": "ADBE"
+  },
+  {
    "account_id": "joint",
    "author": "claude",
    "buy_grade": "C+",
@@ -3178,6 +3197,16 @@
      "hold_action": null,
      "hold_grade": "B0",
      "opinion_id": "claude-grade-439260-ks-20261127"
+    },
+    "dissent": false
+   },
+   "US:ADBE": {
+    "claude": {
+     "at": "2026-11-27T14:11:17+00:00",
+     "buy_grade": "B0",
+     "hold_action": null,
+     "hold_grade": null,
+     "opinion_id": "claude-grade-adbe-20261127-indep"
     },
     "dissent": false
    },
