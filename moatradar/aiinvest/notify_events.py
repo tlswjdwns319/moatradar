@@ -90,7 +90,7 @@ def fmt(f, ratings=None, names=None):
     return "\n".join(lines)
 
 
-def load_names(authored="ai"):
+def load_names(authored="ai", root="data/ai"):
     """티커 -> 종목명. 분석 파일 satellite thesis의 앞부분('종목명: ...' 또는 '티커(회사명): ...')에서 읽는다."""
     names = {}
     base = os.path.join(authored, "analysis")
@@ -109,6 +109,14 @@ def load_names(authored="ai"):
                     if t and head and len(head) <= 40:
                         names[t] = head
     except OSError:
+        pass
+    # Explicit display metadata wins over free-form analysis prose.
+    try:
+        with open(os.path.join(root, "symbol_names.json"), encoding="utf-8") as fh:
+            catalog = json.load(fh)
+        if isinstance(catalog, dict):
+            names.update({k: v for k, v in catalog.items() if isinstance(v, str) and v.strip()})
+    except (OSError, ValueError):
         pass
     return names
 
@@ -131,7 +139,7 @@ def notify_new_fills(root, sender, accounts=("gpt", "claude", "joint")):
         seen, first = set(), False
     sent = 0
     ratings = load_ratings(root)
-    names = load_names()
+    names = load_names(root=root)
     for a in accounts:
         for f in store.load_ledger(root, a).get("fills", []):
             fid = f.get("fill_id")
