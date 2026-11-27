@@ -528,7 +528,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-27T16:45:14.172517+00:00",
+ "generated_at": "2026-11-27T16:59:06.965710+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -753,6 +753,9 @@
      "missing": [
       "gpt"
      ],
+     "price_problems": {
+      "gpt": "price_basis 또는 approval.max_buy_price 없음"
+     },
      "reference_close": 278500.0,
      "status": "pending"
     },
@@ -1012,6 +1015,10 @@
       "gpt",
       "claude"
      ],
+     "price_problems": {
+      "claude": "price_basis 또는 approval.max_buy_price 없음",
+      "gpt": "price_basis 또는 approval.max_buy_price 없음"
+     },
      "reference_close": 418500.0,
      "status": "pending"
     },
@@ -1269,6 +1276,10 @@
       "gpt",
       "claude"
      ],
+     "price_problems": {
+      "claude": "price_basis 또는 approval.max_buy_price 없음",
+      "gpt": "price_basis 또는 approval.max_buy_price 없음"
+     },
      "reference_close": 38500.0,
      "status": "pending"
     },
@@ -1529,6 +1540,7 @@
       "gpt": 180
      },
      "missing": [],
+     "price_problems": {},
      "reference_close": 232.8300018310547,
      "status": "watch"
     },
@@ -1786,6 +1798,10 @@
       "gpt",
       "claude"
      ],
+     "price_problems": {
+      "claude": "price_basis 또는 approval.max_buy_price 없음",
+      "gpt": "price_basis 또는 approval.max_buy_price 없음"
+     },
      "reference_close": 63.31999969482422,
      "status": "pending"
     },
@@ -2043,6 +2059,10 @@
       "gpt",
       "claude"
      ],
+     "price_problems": {
+      "claude": "price_basis 또는 approval.max_buy_price 없음",
+      "gpt": "price_basis 또는 approval.max_buy_price 없음"
+     },
      "reference_close": 130.6199951171875,
      "status": "pending"
     },
@@ -2300,6 +2320,10 @@
       "gpt",
       "claude"
      ],
+     "price_problems": {
+      "claude": "price_basis 또는 approval.max_buy_price 없음",
+      "gpt": "price_basis 또는 approval.max_buy_price 없음"
+     },
      "reference_close": 57.810001373291016,
      "status": "pending"
     },
