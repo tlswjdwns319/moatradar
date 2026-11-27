@@ -36,3 +36,10 @@ def test_grade_gate_joint_needs_both_authors(tmp_path):
     put(tmp_path, "claude", "joint", "LDOS", "US", "B+")
     g = AU._buy_grades(str(tmp_path), NOW)
     assert ("joint", "US:LDOS", "claude") in g and ("joint", "US:LDOS", "gpt") not in g
+
+
+def test_grade_gate_below_b0_does_not_count_as_a_buy_grade(tmp_path):
+    put(tmp_path, "claude", "claude", "LOW", "KR", "C+")
+    put(tmp_path, "claude", "claude", "OK", "KR", "B0")
+    g = AU._buy_grades(str(tmp_path), NOW)
+    assert ("claude", "KR:LOW", "claude") not in g and g[("claude", "KR:OK", "claude")]
