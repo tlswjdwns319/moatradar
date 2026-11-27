@@ -113,3 +113,18 @@ def test_joint_sell_design_and_realized_return():
     assert "GPT 매수 등급: C0" in msg and "Claude 보유 등급: D" in msg
     assert "+19,000원" in msg and "+19.00%" in msg
     assert "실현 수익률" not in NE.fmt(dict(f, realized_krw=None), r)
+
+
+def test_fill_alert_shows_company_name_with_ticker():
+    f = {"account": "claude", "market": "KR", "ticker": "267260.KS", "side": "buy", "shares": 1, "price_krw": 1000,
+         "amount_krw": 1000, "fee_krw": 1, "effective_at": "2026-11-27T00:00:00+00:00"}
+    assert "종목: HD현대일렉트릭 (267260.KS)" in NE.fmt(f, {}, {"267260.KS": "HD현대일렉트릭"})
+    assert "종목: 뱅가드 S&P500 ETF (VOO)" in NE.fmt(dict(f, market="US", ticker="VOO"), {}, {})
+    assert "종목: 123456.KS" in NE.fmt(dict(f, ticker="123456.KS"), {}, {})
+
+
+def test_shared_symbol_names_for_actual_korean_fills(tmp_path):
+    names = NE.load_names(authored=str(tmp_path / "missing"), root="data/ai")
+    for ticker, name in {"204620.KQ": "글로벌텍스프리", "214450.KQ": "파마리서치",
+                         "267260.KS": "HD현대일렉트릭", "439260.KS": "대한조선"}.items():
+        assert name + " (" + ticker + ")" in NE.fmt({"ticker": ticker, "market": "KR", "side": "buy"}, {}, names)

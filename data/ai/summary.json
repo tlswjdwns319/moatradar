@@ -1,9 +1,14 @@
 {
  "accounts": {
   "claude": {
-   "cash_krw": 10000000,
-   "equity_krw": 10000000,
-   "fills": 0,
+   "benchmarks": {
+    "VOO": null,
+    "VT": null,
+    "since": "2026-11-27"
+   },
+   "cash_krw": 9840466,
+   "equity_krw": 10003909,
+   "fills": 4,
    "history": [
     {
      "date": "2026-11-25",
@@ -16,14 +21,118 @@
      "equity_krw": 10000000,
      "return_pct": 0.0,
      "valuation_complete": true
+    },
+    {
+     "date": "2026-11-27",
+     "equity_krw": 10003909,
+     "return_pct": 0.04,
+     "valuation_complete": true
     }
    ],
    "marks_missing": [],
-   "positions": [],
+   "positions": [
+    {
+     "avg_cost_krw": 6513.25,
+     "currency": "KRW",
+     "market": "KR",
+     "shares": 7.196862398293941,
+     "ticker": "204620.KQ",
+     "value_krw": 47715
+    },
+    {
+     "avg_cost_krw": 276138.0,
+     "currency": "KRW",
+     "market": "KR",
+     "shares": 0.16975208048149837,
+     "ticker": "214450.KQ",
+     "value_krw": 47276
+    },
+    {
+     "avg_cost_krw": 391695.75,
+     "currency": "KRW",
+     "market": "KR",
+     "shares": 0.07180317887033495,
+     "ticker": "267260.KS",
+     "value_krw": 29260
+    },
+    {
+     "avg_cost_krw": 36168.07,
+     "currency": "KRW",
+     "market": "KR",
+     "shares": 1.0368259853475752,
+     "ticker": "439260.KS",
+     "value_krw": 39192
+    }
+   ],
    "receivables_krw": 0,
-   "recent_trades": [],
+   "recent_trades": [
+    {
+     "amount_krw": 37500.0,
+     "currency": "KRW",
+     "date": "2026-11-27",
+     "effective_at": "2026-11-27T00:00:00+00:00",
+     "fee_krw": 37.5,
+     "fill_id": "fill-c46e8ac4eb2390c6",
+     "market": "KR",
+     "observed_at": "2026-11-26T14:07:06.537420+00:00",
+     "price_krw": 36168.075,
+     "received_at": "2026-11-26T14:07:06.646094+00:00",
+     "recorded_at": "2026-11-27T01:01:07.980831+00:00",
+     "shares": 1.0368259853475752,
+     "side": "buy",
+     "ticker": "439260.KS"
+    },
+    {
+     "amount_krw": 28125.0,
+     "currency": "KRW",
+     "date": "2026-11-27",
+     "effective_at": "2026-11-27T00:00:00+00:00",
+     "fee_krw": 28.125,
+     "fill_id": "fill-7e7407616d854988",
+     "market": "KR",
+     "observed_at": "2026-11-26T14:07:06.537420+00:00",
+     "price_krw": 391695.75,
+     "received_at": "2026-11-26T14:07:06.646094+00:00",
+     "recorded_at": "2026-11-27T01:01:07.980831+00:00",
+     "shares": 0.07180317887033495,
+     "side": "buy",
+     "ticker": "267260.KS"
+    },
+    {
+     "amount_krw": 46875.0,
+     "currency": "KRW",
+     "date": "2026-11-27",
+     "effective_at": "2026-11-27T00:00:00+00:00",
+     "fee_krw": 46.875,
+     "fill_id": "fill-305d1de8ff3a726b",
+     "market": "KR",
+     "observed_at": "2026-11-26T14:07:06.537420+00:00",
+     "price_krw": 276138.0,
+     "received_at": "2026-11-26T14:07:06.646094+00:00",
+     "recorded_at": "2026-11-27T01:01:07.980831+00:00",
+     "shares": 0.16975208048149837,
+     "side": "buy",
+     "ticker": "214450.KQ"
+    },
+    {
+     "amount_krw": 46875.0,
+     "currency": "KRW",
+     "date": "2026-11-27",
+     "effective_at": "2026-11-27T00:00:00+00:00",
+     "fee_krw": 46.875,
+     "fill_id": "fill-f44f88d87f9ce8ca",
+     "market": "KR",
+     "observed_at": "2026-11-26T14:07:06.537420+00:00",
+     "price_krw": 6513.254999999999,
+     "received_at": "2026-11-26T14:07:06.646094+00:00",
+     "recorded_at": "2026-11-27T01:01:07.980831+00:00",
+     "shares": 7.196862398293941,
+     "side": "buy",
+     "ticker": "204620.KQ"
+    }
+   ],
    "rejects": 0,
-   "return_pct": 0.0,
+   "return_pct": 0.04,
    "skipped_decisions": [],
    "strategy_learning": {
     "active_version": "v0",
@@ -107,9 +216,11 @@
      "momentum_1m": 0.25,
      "range_position": 0.25
     }
-   }
+   },
+   "vs_voo_pp": null
   },
   "gpt": {
+   "benchmarks": null,
    "cash_krw": 10000000,
    "equity_krw": 10000000,
    "fills": 0,
@@ -125,106 +236,9 @@
      "equity_krw": 10000000,
      "return_pct": 0.0,
      "valuation_complete": true
-    }
-   ],
-   "marks_missing": [],
-   "positions": [],
-   "receivables_krw": 0,
-   "recent_trades": [],
-   "rejects": 0,
-   "return_pct": 0.0,
-   "skipped_decisions": [],
-   "strategy_learning": {
-    "active_version": "v0",
-    "features": [
-     {
-      "direction": 1,
-      "id": "momentum_12m",
-      "label": "12개월 모멘텀",
-      "source": "price",
-      "unit": "비율",
-      "version": 1,
-      "weight": 0.25
-     },
-     {
-      "direction": 1,
-      "id": "momentum_1m",
-      "label": "1개월 모멘텀",
-      "source": "price",
-      "unit": "비율",
-      "version": 1,
-      "weight": 0.25
-     },
-     {
-      "direction": 1,
-      "id": "drawdown_from_high",
-      "label": "고점 대비 낙폭",
-      "source": "price",
-      "unit": "비율",
-      "version": 1,
-      "weight": 0.25
-     },
-     {
-      "direction": 1,
-      "id": "range_position",
-      "label": "52주 가격 범위 위치",
-      "source": "price",
-      "unit": "0~1",
-      "version": 1,
-      "weight": 0.25
-     },
-     {
-      "direction": 1,
-      "id": "op_margin",
-      "label": "영업이익률",
-      "source": "financial",
-      "unit": "비율",
-      "version": 1,
-      "weight": 0.0
-     },
-     {
-      "direction": 1,
-      "id": "fcf_margin",
-      "label": "FCF 마진(영업현금흐름 - 설비투자) / 매출",
-      "source": "financial",
-      "unit": "비율",
-      "version": 1,
-      "weight": 0.0
-     },
-     {
-      "direction": 1,
-      "id": "liabilities_to_equity",
-      "label": "부채총계 / 자본(SEC 연간만, DART는 정의가 달라 제외)",
-      "source": "financial",
-      "unit": "배",
-      "version": 1,
-      "weight": 0.0
-     }
-    ],
-    "last_applied": null,
-    "reason": "표본 부족 0/30: 가중치 균등 유지, 순위 보정과 배분 조정 없음",
-    "samples": 0,
-    "schema_version": 1,
-    "shadow_version": null,
-    "status": "collecting",
-    "updated_at": null,
-    "updates": 0,
-    "validation_excess_pp": null,
-    "weights": {
-     "drawdown_from_high": 0.25,
-     "momentum_12m": 0.25,
-     "momentum_1m": 0.25,
-     "range_position": 0.25
-    }
-   }
-  },
-  "joint": {
-   "cash_krw": 10000000,
-   "equity_krw": 10000000,
-   "fills": 0,
-   "history": [
+    },
     {
-     "date": "2026-11-26",
+     "date": "2026-11-27",
      "equity_krw": 10000000,
      "return_pct": 0.0,
      "valuation_complete": true
@@ -319,10 +333,127 @@
      "momentum_1m": 0.25,
      "range_position": 0.25
     }
-   }
+   },
+   "vs_voo_pp": null
+  },
+  "joint": {
+   "benchmarks": null,
+   "cash_krw": 10000000,
+   "equity_krw": 10000000,
+   "fills": 0,
+   "history": [
+    {
+     "date": "2026-11-26",
+     "equity_krw": 10000000,
+     "return_pct": 0.0,
+     "valuation_complete": true
+    },
+    {
+     "date": "2026-11-27",
+     "equity_krw": 10000000,
+     "return_pct": 0.0,
+     "valuation_complete": true
+    }
+   ],
+   "marks_missing": [],
+   "positions": [],
+   "receivables_krw": 0,
+   "recent_trades": [],
+   "rejects": 0,
+   "return_pct": 0.0,
+   "skipped_decisions": [],
+   "strategy_learning": {
+    "active_version": "v0",
+    "features": [
+     {
+      "direction": 1,
+      "id": "momentum_12m",
+      "label": "12개월 모멘텀",
+      "source": "price",
+      "unit": "비율",
+      "version": 1,
+      "weight": 0.25
+     },
+     {
+      "direction": 1,
+      "id": "momentum_1m",
+      "label": "1개월 모멘텀",
+      "source": "price",
+      "unit": "비율",
+      "version": 1,
+      "weight": 0.25
+     },
+     {
+      "direction": 1,
+      "id": "drawdown_from_high",
+      "label": "고점 대비 낙폭",
+      "source": "price",
+      "unit": "비율",
+      "version": 1,
+      "weight": 0.25
+     },
+     {
+      "direction": 1,
+      "id": "range_position",
+      "label": "52주 가격 범위 위치",
+      "source": "price",
+      "unit": "0~1",
+      "version": 1,
+      "weight": 0.25
+     },
+     {
+      "direction": 1,
+      "id": "op_margin",
+      "label": "영업이익률",
+      "source": "financial",
+      "unit": "비율",
+      "version": 1,
+      "weight": 0.0
+     },
+     {
+      "direction": 1,
+      "id": "fcf_margin",
+      "label": "FCF 마진(영업현금흐름 - 설비투자) / 매출",
+      "source": "financial",
+      "unit": "비율",
+      "version": 1,
+      "weight": 0.0
+     },
+     {
+      "direction": 1,
+      "id": "liabilities_to_equity",
+      "label": "부채총계 / 자본(SEC 연간만, DART는 정의가 달라 제외)",
+      "source": "financial",
+      "unit": "배",
+      "version": 1,
+      "weight": 0.0
+     }
+    ],
+    "last_applied": null,
+    "reason": "표본 부족 0/30: 가중치 균등 유지, 순위 보정과 배분 조정 없음",
+    "samples": 0,
+    "schema_version": 1,
+    "shadow_version": null,
+    "status": "collecting",
+    "updated_at": null,
+    "updates": 0,
+    "validation_excess_pp": null,
+    "weights": {
+     "drawdown_from_high": 0.25,
+     "momentum_12m": 0.25,
+     "momentum_1m": 0.25,
+     "range_position": 0.25
+    }
+   },
+   "vs_voo_pp": null
   }
  },
- "generated_at": "2026-11-26T23:30:45.933044+00:00",
+ "benchmarks": {
+  "VOO": null,
+  "VT": null,
+  "since": "2026-11-27"
+ },
+ "generated_at": "2026-11-27T01:01:07.980831+00:00",
  "history": [
   {
    "accounts": {
@@ -359,6 +490,27 @@
     }
    },
    "date": "2026-11-26",
+   "voo_return_pct": null
+  },
+  {
+   "accounts": {
+    "claude": {
+     "equity_krw": 10003909,
+     "return_pct": 0.04,
+     "valuation_complete": true
+    },
+    "gpt": {
+     "equity_krw": 10000000,
+     "return_pct": 0.0,
+     "valuation_complete": true
+    },
+    "joint": {
+     "equity_krw": 10000000,
+     "return_pct": 0.0,
+     "valuation_complete": true
+    }
+   },
+   "date": "2026-11-27",
    "voo_return_pct": null
   }
  ]

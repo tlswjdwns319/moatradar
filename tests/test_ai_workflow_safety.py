@@ -65,3 +65,14 @@ def test_intraday_trigger_workflow_is_scoped():
     import re as _re
     # 시세만 읽으므로 거래, 서명 관련 비밀은 없어야 한다. 텔레그램 알림용 두 개만 허용
     assert set(_re.findall(r"secrets\.([A-Z0-9_]+)", t)) <= {"MOATRADAR_TG_TOKEN", "MOATRADAR_TG_CHAT_ID", "MOATRADAR_TG_ALERT_CHAT_ID"}
+
+
+def test_every_pip_cache_workflow_names_an_existing_dependency_file():
+    # ai-trigger가 cache: pip만 쓰고 requirements.txt가 없어 setup-python 단계에서 연속 실패했다(2026-11-27)
+    root = pathlib.Path(__file__).resolve().parents[1]
+    for wf in (root / ".github" / "workflows").glob("*.y*ml"):
+        text = wf.read_text(encoding="utf-8")
+        if re.search(r"^\s*cache:\s*pip\s*$", text, re.M):
+            m = re.search(r"cache-dependency-path:\s*(\S+)", text)
+            assert m, f"{wf.name}: cache: pip 인데 cache-dependency-path 없음"
+            assert (root / m.group(1)).is_file(), f"{wf.name}: {m.group(1)} 없음"

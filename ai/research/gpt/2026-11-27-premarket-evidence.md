@@ -52,3 +52,11 @@ crosscheck run45843885767은 reject 기록 후 approved 공동 분석이 approve
 
 최신 community generated_at2026-11-26T23:30:48.437033Z, rejected_files빈 목록, 기존 GPT 공동 의견 id gpt-joint-adbe-20261126-value-1 존재 확인.
 summary도2026-11-26T23:30:45.933044Z로 갱신 확인. 새 체결 없음. 실제 Cloudflare 렌더링과 로그인 상태는 이번 회차 미확인.
+
+
+## 10시대 후속 독립 판단
+QCOM,GILD,CMCSA를 공유 기계 증거에서 새로 발굴하고 회사 공식 실적을 대조함. 정상화 현금흐름과 SBC 및 인수지출을 반영한 가정 민감도, 가격/반증은 cash-reviewed-v1.json에 기록. 현재 주식비중0 현금유지 판단만 approved_for_decision으로 잠금. 매수 후보 승인이나 과거 시가 소급 주문 없음. QCOM/GILD passed 일지로 실제 사지 않은 판단을 향후 채점, 표본0/활성v0 유지. CMCSA 2009년 주식수 문제는 PR3에 수집/파서 수정 요청. CONTRACT 하루3%와 실제 하드캡10% 의미 불일치도 담당자 확인 요청. 기존 08:30 기록은 당시 상태이며 아래 수정이 현재 판단임.
+
+새 공식 출처:
+- https://investor.qualcomm.com/files/content_files/FY2026-4th-Quarter-Earnings-Release.pdf
+- https://www.gilead.com/news/news-details/2026/gilead-sciences-announces-third-quarter-2026-financial-results

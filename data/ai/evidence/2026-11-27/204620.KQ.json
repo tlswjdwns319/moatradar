@@ -1,0 +1,281 @@
+{
+ "built_at": "2026-11-27T00:53:22.884238+00:00",
+ "items": [
+  {
+   "data": {
+    "avg_dollar_vol20": 6998881930.5,
+    "avg_vol20": 1192669.4,
+    "bars": 244,
+    "currency": "KRW",
+    "high52": 6460.0,
+    "last_close": 6460.0,
+    "last_date": "2026-11-26",
+    "low52": 4000.0,
+    "partial_bar_dropped": true,
+    "ret_12m": 0.03858520900321549,
+    "ret_1m": 0.16817359855334546,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "market",
+   "published_at": "2026-11-26",
+   "source_id": "src-2bb593f077886335",
+   "ticker": "204620.KQ",
+   "title": "시세 요약 2026-11-26",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-26",
+   "source_id": "src-763c6a8079c87359",
+   "ticker": "204620.KQ",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-26",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261126000867",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "주식등의대량보유상황보고서(약식)"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-17",
+   "source_id": "src-3c7ca84e0a4e7d4b",
+   "ticker": "204620.KQ",
+   "title": "주식등의대량보유상황보고서(약식) 2026-11-17",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261117000063",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "분기보고서 (2026.09)"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-16",
+   "source_id": "src-9592361b8a3b2fe0",
+   "ticker": "204620.KQ",
+   "title": "분기보고서 (2026.09) 2026-11-16",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261116001444",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "주식등의대량보유상황보고서(약식)"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-03",
+   "source_id": "src-bb4ecc677f156c74",
+   "ticker": "204620.KQ",
+   "title": "주식등의대량보유상황보고서(약식) 2026-11-03",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261103000062",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-28",
+   "source_id": "src-de292080ab2ce877",
+   "ticker": "204620.KQ",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-10-28",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261028000458",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-16",
+   "source_id": "src-4a5d2265f09aef8a",
+   "ticker": "204620.KQ",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-10-16",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261016000403",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "[기재정정]반기보고서 (2026.06)"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-02",
+   "source_id": "src-afdeb43a7935f1fe",
+   "ticker": "204620.KQ",
+   "title": "[기재정정]반기보고서 (2026.06) 2026-10-02",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261002000565",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "주식등의대량보유상황보고서(약식)"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-02",
+   "source_id": "src-b678a84a6291108e",
+   "ticker": "204620.KQ",
+   "title": "주식등의대량보유상황보고서(약식) 2026-10-02",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261002000222",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "주식등의대량보유상황보고서(약식)"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-09-08",
+   "source_id": "src-edd9319ea1f52745",
+   "ticker": "204620.KQ",
+   "title": "주식등의대량보유상황보고서(약식) 2026-09-08",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20260908000146",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "[첨부추가]반기보고서 (2026.06)"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-14",
+   "source_id": "src-c929a499df1a54db",
+   "ticker": "204620.KQ",
+   "title": "[첨부추가]반기보고서 (2026.06) 2026-08-14",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20260814002806",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "주식등의대량보유상황보고서(약식)"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-10",
+   "source_id": "src-a922323c48de28e7",
+   "ticker": "204620.KQ",
+   "title": "주식등의대량보유상황보고서(약식) 2026-08-10",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20260810000489",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "주식등의대량보유상황보고서(약식)"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-07",
+   "source_id": "src-bee3d9703ac315a5",
+   "ticker": "204620.KQ",
+   "title": "주식등의대량보유상황보고서(약식) 2026-08-07",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20260807000349",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-05-25T22:32:59+00:00",
+   "source_id": "src-8692f5672bf490a8",
+   "ticker": "204620.KQ",
+   "title": "Undiscovered Gems in Asia for May 2026",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/undiscovered-gems-asia-may-2026-223259467.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2025-11-27T04:37:49+00:00",
+   "source_id": "src-e5d4a513ababc26e",
+   "ticker": "204620.KQ",
+   "title": "Asian Value Stocks With Estimated Attractive Pricing In November 2025",
+   "url": "https://finance.yahoo.com/news/asian-value-stocks-estimated-attractive-043749831.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "fs_div": "CFS",
+    "last_year": 2025,
+    "period_end": "2025-12-31",
+    "rcept_nos": [
+     "20260323001065"
+    ],
+    "reprt_code": "11011",
+    "years": {
+     "2023": {
+      "capex": 805907246.0,
+      "cash": 48823216563.0,
+      "cfo": -8091471639.0,
+      "debt": 58336854863.0,
+      "equity": 108595058656.0,
+      "op": 9812485992.0,
+      "rev": 81675692376.0
+     },
+     "2024": {
+      "capex": 1227008037.0,
+      "cash": 76272942726.0,
+      "cfo": 14514325416.0,
+      "debt": 46165978691.0,
+      "equity": 128371067905.0,
+      "op": 21584089077.0,
+      "rev": 108359046176.0
+     },
+     "2025": {
+      "capex": 1533391414.0,
+      "cash": 105934412047.0,
+      "cfo": 40486752594.0,
+      "debt": 44203217716.0,
+      "equity": 139865918165.0,
+      "op": 28985101394.0,
+      "rev": 154056520360.0
+     }
+    }
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-bbab4a70cce7f18a",
+   "ticker": "204620.KQ",
+   "title": "연간 재무 2025 (DART 사업보고서, 원화)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001065",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "rcept_nos": [
+     "20260323001065"
+    ],
+    "reprt_code": "11011",
+    "shares_as_of": "2025-12-31",
+    "shares_issued": 70283330.0,
+    "shares_outstanding": 70272633.0,
+    "treasury_shares": 10697.0
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-fd5d94cab4921b67",
+   "ticker": "204620.KQ",
+   "title": "보통주 주식수 2025-12-31 (DART)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001065",
+   "verified": false
+  }
+ ],
+ "ticker": "204620.KQ"
+}

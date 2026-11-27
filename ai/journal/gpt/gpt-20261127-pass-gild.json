@@ -1,0 +1,29 @@
+{
+  "entry_id": "gpt-20261127-pass-gild",
+  "account_id": "gpt",
+  "author": "gpt",
+  "kind": "passed",
+  "ticker": "GILD",
+  "made_at": "2026-11-27T01:54:07.976923+00:00",
+  "baseline": {
+    "ticker": "GILD",
+    "date": "2026-11-25",
+    "close": 176.74000549316406,
+    "source_id": "src-32bf1f17f88f0d74"
+  },
+  "benchmark": {
+    "ticker": "VOO",
+    "date": "2026-11-25",
+    "close": 658.8699951171875,
+    "source_id": "src-c8cd5beb87d9df23"
+  },
+  "statement": "현재 정상화 현금흐름 가정의 안전마진 미확인으로 매수 보류. 향후 VOO 대비 비용차감 기회비용으로 놓친 기회인지 판정함.",
+  "reason": "영업 성장과 재고/가격효과를 구별. 9개월 CFO11.152B와 별개로 인수 현금지출11.3B, 부채발행4.1B를 고려하며 acquisition을 공짜 성장으로 가정하지 않음.",
+  "strategy_version": "v0",
+  "cost_assumption_round_trip_pp": 0.3,
+  "features_at_decision": {
+    "momentum_12m": 0.3860873855553444,
+    "momentum_1m": 0.11101334837086907
+  },
+  "reassessment": "새 공식 공시/주문가격 변경시 재검토, 배당·환율·위험을 별도 확인. 거절이 하락예측이라는 뜻은 아님."
+}

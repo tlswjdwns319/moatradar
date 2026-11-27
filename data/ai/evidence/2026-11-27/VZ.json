@@ -1,0 +1,482 @@
+{
+ "built_at": "2026-11-27T00:53:22.884238+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T18:20:24+00:00",
+   "source_id": "src-a47287a47ba4033e",
+   "ticker": "VZ",
+   "title": "An $850,000 Portfolio in Park Hotels & Resorts, Healthpeak and Verizon Pays $51,477 a Year in Dividends. Here’s What Happens if One Cuts",
+   "url": "https://www.tikr.com/blog/an-850000-portfolio-in-park-hotels-resorts-healthpeak-and-verizon-pays-52056-a-year-in-dividends-heres-what-happens-if-one-cuts?ref=yahoofinancedividend&tlnk=yf-261126-rg7ghxjj&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T15:26:00+00:00",
+   "source_id": "src-4c12ee6b1dd7bbef",
+   "ticker": "VZ",
+   "title": "Can VZ's New Apple Deals and Loyalty Benefits Drive Subscriber Growth?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/vzs-apple-deals-loyalty-benefits-152600217.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T18:00:17+00:00",
+   "source_id": "src-3d1da8032ee8ab31",
+   "ticker": "VZ",
+   "title": "Charter Communications (CHTR) Stock Is Up 7.4% Today Without Company News",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/charter-communications-chtr-stock-7-180017476.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T16:33:00+00:00",
+   "source_id": "src-2bb0c0540f6dfda6",
+   "ticker": "VZ",
+   "title": "T-Mobile customers are in line for a significant network boost",
+   "url": "https://www.thestreet.com/retail/t-mobile-buying-600-mhz-spectrum-from-bluewater-wireless?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T15:30:05+00:00",
+   "source_id": "src-e6fd6070f4d00de4",
+   "ticker": "VZ",
+   "title": "Why Is Verizon (VZ) Up 7.4% Since Last Earnings Report?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/why-verizon-vz-7-4-153005447.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T15:15:17+00:00",
+   "source_id": "src-1ec8979252c31d24",
+   "ticker": "VZ",
+   "title": "Liberty Global (LBTYB) Stock Is Up 6.4% Today Without Company News",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/liberty-global-lbtyb-stock-6-151517039.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T15:00:00+00:00",
+   "source_id": "src-b087b6e6fe135dd5",
+   "ticker": "VZ",
+   "title": "‘Claude Was My First Employee’: Her Tasty Side Hustle Sold Out Fast and Makes $15,000 a Month",
+   "url": "https://www.entrepreneur.com/side-hustle/claude-was-my-first-employee-her-tasty-side-hustle-sold-out-fast-and-makes-15000-a-month?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T13:03:34+00:00",
+   "source_id": "src-fac2957e4b4f6c76",
+   "ticker": "VZ",
+   "title": "These 5 Dividend Stocks Are Brands You Use Every Day",
+   "url": "https://247wallst.com/investing/2026/11/25/these-5-dividend-stocks-are-brands-you-use-every-day/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T13:00:04+00:00",
+   "source_id": "src-f991c8949e089724",
+   "ticker": "VZ",
+   "title": "Verizon Communications Inc. (VZ) is Attracting Investor Attention: Here is What You Should Know",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/verizon-communications-inc-vz-attracting-130004286.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 994848755.1601028,
+    "avg_vol20": 21661470.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 51.45000076293945,
+    "last_close": 47.279998779296875,
+    "last_date": "2026-11-25",
+    "low52": 38.90999984741211,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.1565557129149242,
+    "ret_1m": 0.0762576474129093,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-cc0a56af83f2eea2",
+   "ticker": "VZ",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T18:31:01+00:00",
+   "source_id": "src-f322f1719fd3fbf5",
+   "ticker": "VZ",
+   "title": "3 Absurdly Cheap Stocks You Can Buy for Less Than $100 Right Now",
+   "url": "https://www.fool.com/investing/2026/11/24/3-absurdly-cheap-stocks-you-can-buy-for-less-than-100-right-now/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T17:35:24+00:00",
+   "source_id": "src-13968efef303c3cd",
+   "ticker": "VZ",
+   "title": "Is Cheap Verizon Stock A Real Bargain?",
+   "url": "https://www.trefis.com/stock/vz/articles/628307/is-cheap-verizon-stock-a-real-bargain/2026-11-24?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T14:32:32+00:00",
+   "source_id": "src-d25878bcc01a6ccf",
+   "ticker": "VZ",
+   "title": "Retire on Dividends: 5 Ultra-High-Yield Stocks Boomers Are Buying and Holding Forever",
+   "url": "https://247wallst.com/investing/2026/11/24/retire-on-dividends-5-ultra-high-yield-stocks-boomers-are-buying-and-holding-forever/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T12:55:45+00:00",
+   "source_id": "src-b2e420fa12935785",
+   "ticker": "VZ",
+   "title": "Meta’s $300 AI Muse Could Be a Breakthrough as Wall Street Sees 52% Upside",
+   "url": "https://www.barchart.com/story/news/8982264/metas-300-ai-muse-could-be-a-breakthrough-as-wall-street-sees-52-upside?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T05:06:42+00:00",
+   "source_id": "src-c3bca6732d022d9a",
+   "ticker": "VZ",
+   "title": "The Dates That Matter Most For Verizon Shareholders",
+   "url": "https://www.trefis.com/stock/vz/articles/627590/the-dates-that-matter-most-for-verizon-shareholders/2026-11-23?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T01:37:00+00:00",
+   "source_id": "src-6f74435cb77155e0",
+   "ticker": "VZ",
+   "title": "Verizon customers hit with an unexpected monthly price hike",
+   "url": "https://www.thestreet.com/retail/verizon-has-a-sneaky-price-hike-that-hits-rate-locked-customers?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "cfo": {
+      "accn": "0000732712-26-000052",
+      "end": "2026-09-30",
+      "filed": "2026-10-29",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0000732712-26-000052",
+      "end": "2026-09-30",
+      "filed": "2026-10-29",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000732712-26-000052",
+      "end": "2026-09-30",
+      "filed": "2026-10-29",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000732712-26-000052",
+      "end": "2026-09-30",
+      "filed": "2026-10-29",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "shares_as_of": "2026-09-30",
+    "shares_outstanding": 4144598336,
+    "shares_provenance": {
+     "accn": "0000732712-26-000052",
+     "end": "2026-09-30",
+     "filed": "2026-10-29",
+     "form": "10-Q",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "cfo": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 29936000000
+     },
+     "net_income": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 14078000000
+     },
+     "operating_income": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 24071000000
+     },
+     "revenue": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 103006000000
+     }
+    },
+    "ytd_quarter_end": "2026-09-30"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "financial",
+   "published_at": "2026-10-29",
+   "source_id": "src-841820921291d044",
+   "ticker": "VZ",
+   "title": "주식수와 최근 10-Q 누계 2026-09-30 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000052/",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-29",
+   "source_id": "src-ae1acf1d469aafba",
+   "ticker": "VZ",
+   "title": "10-Q 2026-10-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000052/vz-20260930.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-26",
+   "source_id": "src-b497dc0715162678",
+   "ticker": "VZ",
+   "title": "8-K 2026-10-26",
+   "url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000049/vz-20261026.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-09-29",
+   "source_id": "src-c9be1a06837d7031",
+   "ticker": "VZ",
+   "title": "8-K 2026-09-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312526407520/d130372d8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-31",
+   "source_id": "src-1962c92398e71982",
+   "ticker": "VZ",
+   "title": "10-Q 2026-07-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000046/vz-20260630.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-24",
+   "source_id": "src-14ae31050d596e7a",
+   "ticker": "VZ",
+   "title": "8-K 2026-07-24",
+   "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312526315236/d174102d8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-24",
+   "source_id": "src-153ad0ec8ae86aea",
+   "ticker": "VZ",
+   "title": "8-K 2026-07-24",
+   "url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000040/vz-20260724.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-29",
+   "source_id": "src-17773d6a7d7be4d0",
+   "ticker": "VZ",
+   "title": "8-K 2026-06-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312526286771/d165697d8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-17",
+   "source_id": "src-25ba606c1a7857f9",
+   "ticker": "VZ",
+   "title": "8-K 2026-06-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312526273410/d15574d8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-02",
+   "source_id": "src-d57d662cf03b1607",
+   "ticker": "VZ",
+   "title": "8-K 2026-06-02",
+   "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312526252577/d157846d8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-05-28",
+   "source_id": "src-4bc5a4db1f852ea8",
+   "ticker": "VZ",
+   "title": "8-K 2026-05-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/732712/000119312526245230/d48210d8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 404258000000,
+    "capex": null,
+    "cfo": 37137000000,
+    "equity": 105741000000,
+    "liabilities": null,
+    "missing_fields": [
+     "capex",
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 17174000000,
+    "operating_income": 29259000000,
+    "period_end": "2025-12-31",
+    "period_start": "2025-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000732712-26-000007",
+      "end": "2025-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "cfo": {
+      "accn": "0000732712-26-000007",
+      "end": "2025-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000732712-26-000007",
+      "end": "2025-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "net_income": {
+      "accn": "0000732712-26-000007",
+      "end": "2025-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000732712-26-000007",
+      "end": "2025-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000732712-26-000007",
+      "end": "2025-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 138191000000
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-17",
+   "source_id": "src-d671ede1ea83abe6",
+   "ticker": "VZ",
+   "title": "연간 재무 2025-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/",
+   "verified": false
+  }
+ ],
+ "ticker": "VZ"
+}

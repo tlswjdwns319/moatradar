@@ -1,0 +1,508 @@
+{
+ "built_at": "2026-11-27T00:53:22.884238+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T16:23:00+00:00",
+   "source_id": "src-ceb9fe10427e0a7b",
+   "ticker": "CTSH",
+   "title": "Innodata vs. Cognizant: Which AI Services Stock Is a Better Buy?",
+   "url": "https://finance.yahoo.com/technology/ai/articles/innodata-vs-cognizant-ai-services-162300683.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T02:03:52+00:00",
+   "source_id": "src-d7f2d33440256878",
+   "ticker": "CTSH",
+   "title": "Cognizant: 3 Key Takeaways for Long-Term Investors",
+   "url": "https://www.fool.com/earnings/takeaways/2026/11/25/cognizant-3-key-takeaways-for-long-term-investors/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T14:07:44+00:00",
+   "source_id": "src-91e12e1a263bf89f",
+   "ticker": "CTSH",
+   "title": "S&P Global may sell parts of Capital IQ unit to Cognizant - report",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/p-global-may-sell-parts-140744300.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T13:00:00+00:00",
+   "source_id": "src-8a3f043d8b245159",
+   "ticker": "CTSH",
+   "title": "Cognizant to Present at the 30th Annual UBS Global Technology and AI Conference",
+   "url": "https://finance.yahoo.com/technology/ai/articles/cognizant-present-30th-annual-ubs-130000175.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 362590373.6732483,
+    "avg_vol20": 5796785.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 86.69999694824219,
+    "last_close": 63.31999969482422,
+    "last_date": "2026-11-25",
+    "low52": 38.72999954223633,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.1781960131488971,
+    "ret_1m": -0.04379343812171732,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-ca837d4499e68d56",
+   "ticker": "CTSH",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T20:31:15+00:00",
+   "source_id": "src-c1ed0c4bf99f32f2",
+   "ticker": "CTSH",
+   "title": "Leidos (LDOS) Stock Is Up 5.0% Today Without Company News",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/leidos-ldos-stock-5-0-203115769.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T17:01:12+00:00",
+   "source_id": "src-4bafc792ad63ed70",
+   "ticker": "CTSH",
+   "title": "Clarivate (CLVT) Stock Is Up 8.8% Today Without Company News",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/clarivate-clvt-stock-8-8-170112510.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T16:01:04+00:00",
+   "source_id": "src-36f91e1b4f078329",
+   "ticker": "CTSH",
+   "title": "Globant (GLOB) Stock Is Up 12.4% Today Without Company News",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/globant-glob-stock-12-4-160104786.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T13:56:14+00:00",
+   "source_id": "src-908f45a8a5ff9cd8",
+   "ticker": "CTSH",
+   "title": "The Single Most Important Metric For Accenture Stock",
+   "url": "https://www.trefis.com/stock/acn/articles/628410/the-single-most-important-metric-for-accenture-stock/2026-11-24?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-22T19:06:39+00:00",
+   "source_id": "src-5ba8735abb2f6f66",
+   "ticker": "CTSH",
+   "title": "Cognizant Technology Solutions (CTSH) Puts AI To Work In Healthcare And Cybersecurity",
+   "url": "https://finance.yahoo.com/technology/ai/articles/cognizant-technology-solutions-ctsh-puts-190639419.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-19T21:55:11+00:00",
+   "source_id": "src-59bcc30575ae40ba",
+   "ticker": "CTSH",
+   "title": "How Did IBM Stock Leave Cognizant Behind?",
+   "url": "https://www.trefis.com/stock/ctsh/articles/626884/how-did-ibm-stock-leave-cognizant-behind/2026-11-19?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-18T23:21:33+00:00",
+   "source_id": "src-b4d7410d15dffd7f",
+   "ticker": "CTSH",
+   "title": "Why Qualys Stock Is In Focus After Earnings Beat And Partner Expansion",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/why-qualys-stock-focus-earnings-232133896.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-18T17:12:33+00:00",
+   "source_id": "src-6d0a10762f79d087",
+   "ticker": "CTSH",
+   "title": "Here Is Why Investors Should Pay Attention to Cognizant Technology (CTSH)",
+   "url": "https://finance.yahoo.com/technology/articles/why-investors-pay-attention-cognizant-171233409.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-18T16:12:01+00:00",
+   "source_id": "src-2692efd432b271f0",
+   "ticker": "CTSH",
+   "title": "What Changed for Deutsche Bank on Cognizant (CTSH)?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/changed-deutsche-bank-cognizant-ctsh-161201078.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-18T15:33:00+00:00",
+   "source_id": "src-74e3709e78227e67",
+   "ticker": "CTSH",
+   "title": "Real World Evidence (RWE) Solutions - Global Strategic Business Report 2026",
+   "url": "https://finance.yahoo.com/healthcare/articles/real-world-evidence-rwe-solutions-153300000.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-18T14:00:00+00:00",
+   "source_id": "src-f7246ad403f6de02",
+   "ticker": "CTSH",
+   "title": "Introducing Cognizant® Patient Hub Operations: AI-enabled patient access offering designed to shorten the path from prescription to therapy",
+   "url": "https://finance.yahoo.com/healthcare/articles/introducing-cognizant-patient-hub-operations-140000249.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0001058290-26-000041",
+      "end": "2026-09-30",
+      "filed": "2026-10-29",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001058290-26-000041",
+      "end": "2026-09-30",
+      "filed": "2026-10-29",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0001058290-26-000041",
+      "end": "2026-09-30",
+      "filed": "2026-10-29",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001058290-26-000041",
+      "end": "2026-09-30",
+      "filed": "2026-10-29",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001058290-26-000041",
+      "end": "2026-09-30",
+      "filed": "2026-10-29",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "shares_as_of": "2026-10-23",
+    "shares_outstanding": 447030425,
+    "shares_provenance": {
+     "accn": "0001058290-26-000041",
+     "end": "2026-10-23",
+     "filed": "2026-10-29",
+     "form": "10-Q",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "capex": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 254000000
+     },
+     "cfo": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 1836000000
+     },
+     "net_income": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 1925000000
+     },
+     "operating_income": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 2589000000
+     },
+     "revenue": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 16558000000
+     }
+    },
+    "ytd_quarter_end": "2026-09-30"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "financial",
+   "published_at": "2026-10-29",
+   "source_id": "src-431b14139fd866f6",
+   "ticker": "CTSH",
+   "title": "주식수와 최근 10-Q 누계 2026-09-30 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000041/",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-29",
+   "source_id": "src-d077218dc4efdbe6",
+   "ticker": "CTSH",
+   "title": "10-Q 2026-10-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000041/ctsh-20260930.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-29",
+   "source_id": "src-17921fe321cf7edb",
+   "ticker": "CTSH",
+   "title": "8-K 2026-10-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000039/ctsh-20261029.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-06",
+   "source_id": "src-56103b45ea10d348",
+   "ticker": "CTSH",
+   "title": "8-K 2026-10-06",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000033/ctsh-20261005.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-29",
+   "source_id": "src-be78f22ee2d42652",
+   "ticker": "CTSH",
+   "title": "10-Q 2026-07-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000031/ctsh-20260630.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-29",
+   "source_id": "src-476605487a5c5a8b",
+   "ticker": "CTSH",
+   "title": "8-K 2026-07-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000030/ctsh-20260729.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-10",
+   "source_id": "src-6c99022292a9eb1c",
+   "ticker": "CTSH",
+   "title": "8-K 2026-07-10",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000025/ctsh-20260630.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-03",
+   "source_id": "src-28846475d5c7ea31",
+   "ticker": "CTSH",
+   "title": "8-K 2026-06-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000022/ctsh-20260602.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-05-21",
+   "source_id": "src-d123ec3babb2a082",
+   "ticker": "CTSH",
+   "title": "8-K 2026-05-21",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000020/ctsh-20260515.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-05-18",
+   "source_id": "src-6c90398af86dfb59",
+   "ticker": "CTSH",
+   "title": "8-K 2026-05-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000018/ctsh-20260517.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-04-29",
+   "source_id": "src-49a7d346d886f881",
+   "ticker": "CTSH",
+   "title": "10-Q 2026-04-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000016/ctsh-20260331.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 20692000000,
+    "capex": 288000000,
+    "cfo": 2883000000,
+    "equity": 15015000000,
+    "liabilities": 5677000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 2230000000,
+    "operating_income": 3389000000,
+    "period_end": "2025-12-31",
+    "period_start": "2025-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001058290-26-000008",
+      "end": "2025-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001058290-26-000008",
+      "end": "2025-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001058290-26-000008",
+      "end": "2025-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001058290-26-000008",
+      "end": "2025-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001058290-26-000008",
+      "end": "2025-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001058290-26-000008",
+      "end": "2025-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001058290-26-000008",
+      "end": "2025-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001058290-26-000008",
+      "end": "2025-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 21108000000
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-12",
+   "source_id": "src-0336b261e885d330",
+   "ticker": "CTSH",
+   "title": "연간 재무 2025-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000008/",
+   "verified": false
+  }
+ ],
+ "ticker": "CTSH"
+}

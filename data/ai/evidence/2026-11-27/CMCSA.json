@@ -1,0 +1,502 @@
+{
+ "built_at": "2026-11-27T00:53:22.884238+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T19:20:32+00:00",
+   "source_id": "src-c31016d2d5e038d9",
+   "ticker": "CMCSA",
+   "title": "A 72-Year-Old With $1,000,000 in Comcast, Noble and First Interstate BancSystem Collects $4,323 a Month in Dividends. How Safe Is Each Check?",
+   "url": "https://www.tikr.com/blog/a-72-year-old-with-1000000-in-comcast-noble-and-first-interstate-bancsystem-collects-4385-a-month-in-dividends-how-safe-is-each-check?ref=yahoofinancedividend&tlnk=yf-261126-hrr93vmw&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T17:42:28+00:00",
+   "source_id": "src-c2ca1cca6b848663",
+   "ticker": "CMCSA",
+   "title": "NFL's Thanksgiving Boom Raises Stakes for Disney, Netflix",
+   "url": "https://finance.yahoo.com/media-advertising/articles/nfls-thanksgiving-boom-raises-stakes-174228885.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T14:11:00+00:00",
+   "source_id": "src-e868016b366f2026",
+   "ticker": "CMCSA",
+   "title": "Netflix Stock and Higher Content Spend: Can Margins Hold Firm in 2027?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/netflix-stock-higher-content-spend-141100397.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T04:39:02+00:00",
+   "source_id": "src-517e9f5f1db8b7bf",
+   "ticker": "CMCSA",
+   "title": "Comcast (CMCSA) Stock May Be A Bargain After Gaming Network News",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/comcast-cmcsa-stock-may-bargain-043902377.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T01:18:44+00:00",
+   "source_id": "src-3bb3fbe62a5d2925",
+   "ticker": "CMCSA",
+   "title": "Comcast (CMCSA) Expands Xfinity Fiber Network, Is It Still 9% Below Fair Value?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/comcast-cmcsa-expands-xfinity-fiber-011844020.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T20:12:32+00:00",
+   "source_id": "src-19c1606fbd085257",
+   "ticker": "CMCSA",
+   "title": "Xfinity Price Increase Could Be A Game Changer For Comcast (CMCSA)",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/xfinity-price-increase-could-game-201232882.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T18:00:17+00:00",
+   "source_id": "src-6bd278821abe66b3",
+   "ticker": "CMCSA",
+   "title": "Charter Communications (CHTR) Stock Is Up 7.4% Today Without Company News",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/charter-communications-chtr-stock-7-180017476.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T15:58:18+00:00",
+   "source_id": "src-6d8575e18e0fac84",
+   "ticker": "CMCSA",
+   "title": "Do Comcast's Dividends Make Up For A Lagging Stock?",
+   "url": "https://www.trefis.com/stock/cmcsa/articles/628949/do-comcast-s-dividends-make-up-for-a-lagging-stock/2026-11-25?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 700748461.9840527,
+    "avg_vol20": 28527800.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 32.47999954223633,
+    "last_close": 25.729999542236328,
+    "last_date": "2026-11-25",
+    "low52": 20.65999984741211,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.03326724167380668,
+    "ret_1m": 0.17811352392264057,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-d001a0a321482b44",
+   "ticker": "CMCSA",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T20:10:27+00:00",
+   "source_id": "src-327d8825119a0a86",
+   "ticker": "CMCSA",
+   "title": "Billionaire David Einhorn’s Greenlight Has Nearly 18% of Its $3.55 Billion Portfolio in One Homebuilder",
+   "url": "https://247wallst.com/investing/2026/11/24/billionaire-david-einhorns-greenlight-has-nearly-18-of-its-3-55-billion-portfolio-in-one-homebuilder/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T20:06:04+00:00",
+   "source_id": "src-4aaf1f65302b7894",
+   "ticker": "CMCSA",
+   "title": "What Could Send T-Mobile Stock Higher?",
+   "url": "https://www.trefis.com/stock/tmus/articles/628381/what-could-send-t-mobile-stock-higher/2026-11-24?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T17:58:54+00:00",
+   "source_id": "src-824d6dbc7adab486",
+   "ticker": "CMCSA",
+   "title": "Is Netflix Stock Worth More Than Its Competitors?",
+   "url": "https://www.trefis.com/stock/nflx/articles/628356/is-netflix-stock-worth-more-than-its-competitors-2/2026-11-24?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T17:37:00+00:00",
+   "source_id": "src-b951f565b12d1b68",
+   "ticker": "CMCSA",
+   "title": "Comcast customers face unexpected change to their monthly bills",
+   "url": "https://www.thestreet.com/retail/comcast-xfinity-price-increases-december-2026?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T17:31:02+00:00",
+   "source_id": "src-a51c5bb926bdd7bf",
+   "ticker": "CMCSA",
+   "title": "Liberty Global (LBTYB) Stock Is Down 6.2% Today Without Company News",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/liberty-global-lbtyb-stock-down-173102557.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T16:59:26+00:00",
+   "source_id": "src-25a4538ccdf5d4f3",
+   "ticker": "CMCSA",
+   "title": "The 3 Highest-Yielding Dividend Stocks Among David Einhorn’s Top Holdings",
+   "url": "https://www.tikr.com/blog/the-3-highest-yielding-dividend-stocks-among-david-einhorns-top-holdings?ref=yahoofinancedividend&tlnk=yf-261124-g79vjjw7&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T15:54:27+00:00",
+   "source_id": "src-1b541adf4f3d0d45",
+   "ticker": "CMCSA",
+   "title": "Is Disney World's Top Rival Making an \"Epic\" Mistake?",
+   "url": "https://www.fool.com/investing/2026/11/24/is-disney-world-s-top-rival-making-an-epic-mistake/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0001628280-26-066863",
+      "end": "2026-09-30",
+      "filed": "2026-10-22",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001628280-26-066863",
+      "end": "2026-09-30",
+      "filed": "2026-10-22",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0001628280-26-066863",
+      "end": "2026-09-30",
+      "filed": "2026-10-22",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001628280-26-066863",
+      "end": "2026-09-30",
+      "filed": "2026-10-22",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001628280-26-066863",
+      "end": "2026-09-30",
+      "filed": "2026-10-22",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "shares_as_of": "2009-12-31",
+    "shares_outstanding": 2063073161,
+    "shares_provenance": {
+     "accn": "0001193125-10-037551",
+     "end": "2009-12-31",
+     "filed": "2010-02-23",
+     "form": "10-K",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "capex": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 8311000000
+     },
+     "cfo": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 22886000000
+     },
+     "net_income": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 9148000000
+     },
+     "operating_income": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 14616000000
+     },
+     "revenue": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 90695000000
+     }
+    },
+    "ytd_quarter_end": "2026-09-30"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "financial",
+   "published_at": "2026-10-22",
+   "source_id": "src-383fcce6c4e0fe0f",
+   "ticker": "CMCSA",
+   "title": "주식수와 최근 10-Q 누계 2026-09-30 (SEC)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-22",
+   "source_id": "src-f8c2167a86a438dd",
+   "ticker": "CMCSA",
+   "title": "10-Q 2026-10-22",
+   "url": "https://www.sec.gov/Archives/edgar/data/1166691/000162828026066863/cmcsa-20260930.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-22",
+   "source_id": "src-46091bcd92e9a459",
+   "ticker": "CMCSA",
+   "title": "8-K 2026-10-22",
+   "url": "https://www.sec.gov/Archives/edgar/data/1166691/000162828026066783/cmcsa-20261022.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-23",
+   "source_id": "src-0ce18a39105280f9",
+   "ticker": "CMCSA",
+   "title": "10-Q 2026-07-23",
+   "url": "https://www.sec.gov/Archives/edgar/data/1166691/000162828026049360/cmcsa-20260630.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-23",
+   "source_id": "src-755c6102559e6397",
+   "ticker": "CMCSA",
+   "title": "8-K 2026-07-23",
+   "url": "https://www.sec.gov/Archives/edgar/data/1166691/000162828026049274/cmcsa-20260723.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-29",
+   "source_id": "src-c81f033827bccf44",
+   "ticker": "CMCSA",
+   "title": "8-K 2026-06-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010326009591/dp249094_8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-12",
+   "source_id": "src-b467f20c3e59719f",
+   "ticker": "CMCSA",
+   "title": "8-K 2026-06-12",
+   "url": "https://www.sec.gov/Archives/edgar/data/1166691/000162828026042848/cmcsa-20260610.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-03",
+   "source_id": "src-431a496240b673d9",
+   "ticker": "CMCSA",
+   "title": "8-K 2026-06-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010326008429/dp247907_8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-02",
+   "source_id": "src-4a3cc1d3d513a637",
+   "ticker": "CMCSA",
+   "title": "8-K 2026-06-02",
+   "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010326008329/dp247761_8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-05-27",
+   "source_id": "src-6788ef70c2a310cd",
+   "ticker": "CMCSA",
+   "title": "8-K 2026-05-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010326007759/dp247217_8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-04-23",
+   "source_id": "src-efa1f32be63e9e17",
+   "ticker": "CMCSA",
+   "title": "10-Q 2026-04-23",
+   "url": "https://www.sec.gov/Archives/edgar/data/1166691/000162828026026805/cmcsa-20260331.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 272631000000,
+    "capex": 11750000000,
+    "cfo": 33643000000,
+    "equity": 96903000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 19998000000,
+    "operating_income": 20672000000,
+    "period_end": "2025-12-31",
+    "period_start": "2025-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001628280-26-004994",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001628280-26-004994",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001628280-26-004994",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001628280-26-004994",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0001628280-26-004994",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001628280-26-004994",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001628280-26-004994",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 123707000000
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-03",
+   "source_id": "src-d142b17ca8fb15ae",
+   "ticker": "CMCSA",
+   "title": "연간 재무 2025-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1166691/000162828026004994/",
+   "verified": false
+  }
+ ],
+ "ticker": "CMCSA"
+}

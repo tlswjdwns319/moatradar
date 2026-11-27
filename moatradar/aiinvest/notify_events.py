@@ -55,7 +55,16 @@ def grade_lines(f, ratings):
     return result
 
 
-def fmt(f, ratings=None):
+FIXED_NAMES = {"VOO": "뱅가드 S&P500 ETF", "069500.KS": "KODEX 200", "229200.KS": "KODEX 코스닥150"}
+
+
+def label_ticker(ticker, names=None):
+    t = ticker or "미기록"
+    n = (names or {}).get(ticker) or FIXED_NAMES.get(ticker)
+    return f"{n} ({t})" if n else t
+
+
+def fmt(f, ratings=None, names=None):
     side = f.get("side")
     title = {"buy": "🟢 SONAR | 모의 매수 체결", "sell": "🔴 SONAR | 모의 매도 체결"}.get(side, "⚪ SONAR | 모의 체결")
     account = f.get("account")
@@ -66,7 +75,7 @@ def fmt(f, ratings=None):
     shares = f.get("shares")
     qty = f"{shares:.10f}".rstrip("0").rstrip(".") + "주" if number(shares) else "미기록"
     lines = [title, "━━━━━━━━━━━━━━", f"{'🤝' if account == 'joint' else '🤖'} 계좌: {label}",
-             f"{flag} 종목: {f.get('ticker') or '미기록'}", "", *grade_lines(f, ratings), "",
+             f"{flag} 종목: {label_ticker(f.get('ticker'), names)}", "", *grade_lines(f, ratings), "",
              "💵 체결 단가(원화): " + money(f.get("price_krw")),
              "📦 수량: " + qty, "💰 체결 금액: " + money(f.get("amount_krw")),
              "🧾 수수료: " + money(f.get("fee_krw"))]
@@ -79,6 +88,37 @@ def fmt(f, ratings=None):
                 lines.append(f"📊 실현 수익률: {realized / cost * 100:+.2f}%")
     lines.extend(["🕒 " + when, "━━━━━━━━━━━━━━", "📱 " + SITE])
     return "\n".join(lines)
+
+
+def load_names(authored="ai", root="data/ai"):
+    """티커 -> 종목명. 분석 파일 satellite thesis의 앞부분('종목명: ...' 또는 '티커(회사명): ...')에서 읽는다."""
+    names = {}
+    base = os.path.join(authored, "analysis")
+    try:
+        for acc in os.listdir(base):
+            for fn in sorted(os.listdir(os.path.join(base, acc))):
+                if not fn.endswith(".json"):
+                    continue
+                try:
+                    a = json.load(open(os.path.join(base, acc, fn), encoding="utf-8"))
+                except (OSError, ValueError):
+                    continue
+                for sat in a.get("satellite", []) if isinstance(a, dict) else []:
+                    head = str(sat.get("thesis", "")).split(":")[0].strip()
+                    t = sat.get("ticker")
+                    if t and head and len(head) <= 40:
+                        names[t] = head
+    except OSError:
+        pass
+    # Explicit display metadata wins over free-form analysis prose.
+    try:
+        with open(os.path.join(root, "symbol_names.json"), encoding="utf-8") as fh:
+            catalog = json.load(fh)
+        if isinstance(catalog, dict):
+            names.update({k: v for k, v in catalog.items() if isinstance(v, str) and v.strip()})
+    except (OSError, ValueError):
+        pass
+    return names
 
 
 def load_ratings(root):
@@ -99,6 +139,7 @@ def notify_new_fills(root, sender, accounts=("gpt", "claude", "joint")):
         seen, first = set(), False
     sent = 0
     ratings = load_ratings(root)
+    names = load_names(root=root)
     for a in accounts:
         for f in store.load_ledger(root, a).get("fills", []):
             fid = f.get("fill_id")
@@ -106,7 +147,7 @@ def notify_new_fills(root, sender, accounts=("gpt", "claude", "joint")):
                 continue
             if not first:
                 try:
-                    sender(fmt(dict(f, account=a), ratings))
+                    sender(fmt(dict(f, account=a), ratings, names))
                     sent += 1
                 except Exception as ex:
                     print(f"[ainotify] 발송 실패 {type(ex).__name__}, 다음 실행에서 재시도")

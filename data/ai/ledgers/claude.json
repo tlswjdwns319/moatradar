@@ -1,9 +1,111 @@
 {
  "account_id": "claude",
- "cash_krw": 10000000.0,
+ "cash_krw": 9840465.625,
  "dividends": [],
- "fills": [],
- "positions": {},
+ "fills": [
+  {
+   "amount_krw": 46875.0,
+   "currency": "KRW",
+   "date": "2026-11-27",
+   "decision_hash": "15da99b8073646fc14daba90635344d6752fbb0fee0dca611c841b278fa13145",
+   "decision_id": "claude-claude-2026-11-26-kr-quality-v5-204620-kq-buy-20261126",
+   "effective_at": "2026-11-27T00:00:00+00:00",
+   "fee_krw": 46.875,
+   "fill_id": "fill-f44f88d87f9ce8ca",
+   "market": "KR",
+   "observed_at": "2026-11-26T14:07:06.537420+00:00",
+   "price_krw": 6513.254999999999,
+   "received_at": "2026-11-26T14:07:06.646094+00:00",
+   "recorded_at": "2026-11-27T01:01:07.980831+00:00",
+   "shares": 7.196862398293941,
+   "side": "buy",
+   "ticker": "204620.KQ"
+  },
+  {
+   "amount_krw": 46875.0,
+   "currency": "KRW",
+   "date": "2026-11-27",
+   "decision_hash": "b80274b4de46895518678432bed234f50dc829bd6950b487731fe2680fe710f3",
+   "decision_id": "claude-claude-2026-11-26-kr-quality-v5-214450-kq-buy-20261126",
+   "effective_at": "2026-11-27T00:00:00+00:00",
+   "fee_krw": 46.875,
+   "fill_id": "fill-305d1de8ff3a726b",
+   "market": "KR",
+   "observed_at": "2026-11-26T14:07:06.537420+00:00",
+   "price_krw": 276138.0,
+   "received_at": "2026-11-26T14:07:06.646094+00:00",
+   "recorded_at": "2026-11-27T01:01:07.980831+00:00",
+   "shares": 0.16975208048149837,
+   "side": "buy",
+   "ticker": "214450.KQ"
+  },
+  {
+   "amount_krw": 28125.0,
+   "currency": "KRW",
+   "date": "2026-11-27",
+   "decision_hash": "d397b28428218055c4194d2a3921f966d28a501af969b3bc03fc3b403994eb22",
+   "decision_id": "claude-claude-2026-11-26-kr-quality-v5-267260-ks-buy-20261126",
+   "effective_at": "2026-11-27T00:00:00+00:00",
+   "fee_krw": 28.125,
+   "fill_id": "fill-7e7407616d854988",
+   "market": "KR",
+   "observed_at": "2026-11-26T14:07:06.537420+00:00",
+   "price_krw": 391695.75,
+   "received_at": "2026-11-26T14:07:06.646094+00:00",
+   "recorded_at": "2026-11-27T01:01:07.980831+00:00",
+   "shares": 0.07180317887033495,
+   "side": "buy",
+   "ticker": "267260.KS"
+  },
+  {
+   "amount_krw": 37500.0,
+   "currency": "KRW",
+   "date": "2026-11-27",
+   "decision_hash": "2dac277287245bf7742f53857b7d58fbf3dd4371229e3b1c646de82778bc7642",
+   "decision_id": "claude-claude-2026-11-26-kr-quality-v5-439260-ks-buy-20261126",
+   "effective_at": "2026-11-27T00:00:00+00:00",
+   "fee_krw": 37.5,
+   "fill_id": "fill-c46e8ac4eb2390c6",
+   "market": "KR",
+   "observed_at": "2026-11-26T14:07:06.537420+00:00",
+   "price_krw": 36168.075,
+   "received_at": "2026-11-26T14:07:06.646094+00:00",
+   "recorded_at": "2026-11-27T01:01:07.980831+00:00",
+   "shares": 1.0368259853475752,
+   "side": "buy",
+   "ticker": "439260.KS"
+  }
+ ],
+ "positions": {
+  "204620.KQ": {
+   "avg_cost_krw": 6513.254999999999,
+   "currency": "KRW",
+   "market": "KR",
+   "opened": "2026-11-27",
+   "shares": 7.196862398293941
+  },
+  "214450.KQ": {
+   "avg_cost_krw": 276138.0,
+   "currency": "KRW",
+   "market": "KR",
+   "opened": "2026-11-27",
+   "shares": 0.16975208048149837
+  },
+  "267260.KS": {
+   "avg_cost_krw": 391695.75,
+   "currency": "KRW",
+   "market": "KR",
+   "opened": "2026-11-27",
+   "shares": 0.07180317887033495
+  },
+  "439260.KS": {
+   "avg_cost_krw": 36168.075,
+   "currency": "KRW",
+   "market": "KR",
+   "opened": "2026-11-27",
+   "shares": 1.0368259853475752
+  }
+ },
  "receivables": [],
  "received": {
   "claude-claude-2026-11-26-kr-quality-v5-204620-kq-buy-20261126": {
