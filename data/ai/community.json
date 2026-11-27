@@ -528,7 +528,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-27T06:59:45.223225+00:00",
+ "generated_at": "2026-11-27T07:26:58.250468+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -548,7 +548,12 @@
     "claude_score": 78.0,
     "claude_score_id": "claude-score-pharmaresearch-20261127-1",
     "combined_score": 79.76,
-    "decision_quality": null,
+    "decision_quality": {
+     "authorizes_order": false,
+     "by_author": {},
+     "mode": "shadow",
+     "score": null
+    },
     "evidence_date": "2026-11-27",
     "gpt_score": 74.0,
     "gpt_score_id": "gpt-score-pharmaresearch-20261127-1",
@@ -592,7 +597,12 @@
     "claude_score": 70.0,
     "claude_score_id": "claude-score-hd-hyundai-electric-20261127-1",
     "combined_score": 67.6,
-    "decision_quality": null,
+    "decision_quality": {
+     "authorizes_order": false,
+     "by_author": {},
+     "mode": "shadow",
+     "score": null
+    },
     "evidence_date": "2026-11-27",
     "gpt_score": 62.0,
     "gpt_score_id": "gpt-score-hd-hyundai-electric-20261127-1",
@@ -636,7 +646,12 @@
     "claude_score": 66.0,
     "claude_score_id": "claude-score-daehan-shipbuilding-20261127-1",
     "combined_score": 68.18,
-    "decision_quality": null,
+    "decision_quality": {
+     "authorizes_order": false,
+     "by_author": {},
+     "mode": "shadow",
+     "score": null
+    },
     "evidence_date": "2026-11-27",
     "gpt_score": 65.0,
     "gpt_score_id": "gpt-score-daehan-shipbuilding-20261127-1",
@@ -679,7 +694,12 @@
     "authorizes_order": false,
     "claude_score": null,
     "combined_score": null,
-    "decision_quality": null,
+    "decision_quality": {
+     "authorizes_order": false,
+     "by_author": {},
+     "mode": "shadow",
+     "score": null
+    },
     "evidence_date": "2026-11-27",
     "gpt_score": null,
     "market": "US",
@@ -712,7 +732,12 @@
     "authorizes_order": false,
     "claude_score": null,
     "combined_score": null,
-    "decision_quality": null,
+    "decision_quality": {
+     "authorizes_order": false,
+     "by_author": {},
+     "mode": "shadow",
+     "score": null
+    },
     "evidence_date": "2026-11-27",
     "gpt_score": null,
     "market": "US",
@@ -745,7 +770,12 @@
     "authorizes_order": false,
     "claude_score": null,
     "combined_score": null,
-    "decision_quality": null,
+    "decision_quality": {
+     "authorizes_order": false,
+     "by_author": {},
+     "mode": "shadow",
+     "score": null
+    },
     "evidence_date": "2026-11-27",
     "gpt_score": null,
     "market": "US",
@@ -778,7 +808,12 @@
     "authorizes_order": false,
     "claude_score": null,
     "combined_score": null,
-    "decision_quality": null,
+    "decision_quality": {
+     "authorizes_order": false,
+     "by_author": {},
+     "mode": "shadow",
+     "score": null
+    },
     "evidence_date": "2026-11-27",
     "gpt_score": null,
     "market": "US",
