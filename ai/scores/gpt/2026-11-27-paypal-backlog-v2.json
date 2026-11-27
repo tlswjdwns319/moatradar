@@ -1,0 +1,62 @@
+{
+  "score_id": "gpt-score-paypal-20261127-backlog-v2",
+  "author": "gpt",
+  "ticker": "PYPL",
+  "market": "US",
+  "as_of": "2026-11-27",
+  "score": 64,
+  "source_ids": [
+    "src-c3b07f61d8f49097",
+    "src-08dc83baafa3f8e1",
+    "src-3d4d7d7fe53eafea"
+  ],
+  "rationale": "FY25 FCF 55.64억달러, 시총 480억달러 대비 11.59%. 2026 9개월 FCF 41.09억달러. 경쟁 압력 및 거래 믹스, 정상화 이익과 현금흐름 검증 부족.",
+  "disconfirming": [
+    "브랜드 결제 점유율 하락, 거래 마진 감소, 경쟁 심화"
+  ],
+  "created_at": "2026-11-27T07:31:14.884Z",
+  "note": "실제 저장소 증거팩 기반 재검토. 원문 미검증, 상대 점수 일부 노출. 판단력은 이번 검토의 부분 평가이며 미확인 항목은 unknown, 종합 평가나 주문 승인 아님.",
+  "decision_quality": {
+    "author": "gpt",
+    "action": "pass",
+    "observed_at": "2026-11-27T07:31:14.884Z",
+    "checks": {
+      "causal_thesis": {
+        "status": "pass",
+        "rationale": "FY25 FCF 55.64억달러, 시총 480억달러 대비 11.59%. 2026 9개월 FCF 41.09억달러. 경쟁 압력 및 거래 믹스, 정상화 이익과 현금흐름 검증 부족.",
+        "source_ids": [
+          "src-c3b07f61d8f49097",
+          "src-08dc83baafa3f8e1",
+          "src-3d4d7d7fe53eafea"
+        ]
+      },
+      "anchoring": {
+        "status": "pass",
+        "rationale": "고점 대비 낙폭 자체를 매수 근거로 사용하지 않고 현금흐름 수익률과 재무 위험을 별도로 비교했다.",
+        "source_ids": [
+          "src-c3b07f61d8f49097",
+          "src-08dc83baafa3f8e1",
+          "src-3d4d7d7fe53eafea"
+        ]
+      },
+      "falsifier": {
+        "status": "pass",
+        "rationale": "다음 반증 조건을 명시하고 발생하면 재평가한다: 브랜드 결제 점유율 하락, 거래 마진 감소, 경쟁 심화",
+        "source_ids": [
+          "src-c3b07f61d8f49097",
+          "src-08dc83baafa3f8e1",
+          "src-3d4d7d7fe53eafea"
+        ]
+      },
+      "cash_comparison": {
+        "status": "fail",
+        "rationale": "현금의 현재 수익률과 해당 종목의 비용 차감 기대수익을 같은 기간으로 정량 비교하지 못했다.",
+        "source_ids": [
+          "src-c3b07f61d8f49097",
+          "src-08dc83baafa3f8e1",
+          "src-3d4d7d7fe53eafea"
+        ]
+      }
+    }
+  }
+}
