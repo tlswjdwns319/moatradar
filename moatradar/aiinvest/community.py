@@ -240,8 +240,8 @@ def joint_screen(root, analyses, scores=None, capacity=None):
                 item.update(quant=None, evidence_date=None, reason="증거 팩 없음")
             else:
                 item.update(quant=SC.evaluate(pack), evidence_date=used)
-            from . import screen_v2
-            item['quant_v2'] = screen_v2.evaluate(pack)
+            from . import screen_v2, quant_v2_collect
+            item['quant_v2'] = screen_v2.evaluate(quant_v2_collect.derive(pack))
             for au in ("gpt", "claude"):
                 o = (scores or {}).get((au, t))
                 if o:
