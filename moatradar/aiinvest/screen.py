@@ -31,6 +31,51 @@ def _us_fin(pack):
     return best
 
 
+def _us_fcf_consistency(pack, latest):
+    """Three consecutive completed SEC fiscal years, matched cash-flow durations.
+    Missing/ambiguous periods are not assumed positive. The separate historical
+    financial items retain the original SEC filing provenance."""
+    from datetime import date
+    try:
+        observed = date.fromisoformat(str(pack.get("built_at", ""))[:10])
+        anchor = date.fromisoformat(latest["period_end"])
+    except (TypeError, ValueError, KeyError):
+        return None
+    periods = {}
+    for item in _items(pack, "financial"):
+        d = item.get("data") or {}
+        if d.get("mixed_periods") or not _all_ok(d.get("cfo"), d.get("capex")) or d["capex"] < 0:
+            continue
+        try:
+            start, end = date.fromisoformat(d["period_start"]), date.fromisoformat(d["period_end"])
+            fetched = date.fromisoformat(item["fetched_at"][:10])
+            if not (330 <= (end-start).days <= 380 and end <= anchor and fetched <= observed):
+                continue
+            prov = d["provenance"]
+            for name in ("cfo", "capex"):
+                p = prov[name]
+                if p.get("form") != "10-K" or p.get("start") != d["period_start"] or p.get("end") != d["period_end"] or not p.get("accn"):
+                    raise ValueError("unaligned SEC fact")
+                filed = date.fromisoformat(p["filed"])
+                if not end <= filed <= fetched:
+                    raise ValueError("invalid filing date")
+        except (TypeError, ValueError, KeyError, AttributeError):
+            continue
+        val = (start, d["cfo"], d["capex"])
+        if end in periods and periods[end] != val:
+            return None
+        periods[end] = val
+    ends = sorted(periods, reverse=True)
+    if len(ends) < 3 or ends[0] != anchor:
+        return None
+    ends = ends[:3]
+    if any(not 350 <= (a-b).days <= 380 for a,b in zip(ends,ends[1:])):
+        return None
+    if any(abs((periods[a][0]-b).days-1)>7 for a,b in zip(ends,ends[1:])):
+        return None
+    return 100 * sum(periods[e][1] > periods[e][2] for e in ends) / 3
+
+
 def _kr_years(pack):
     for i in _items(pack, "financial"):
         y = (i.get("data") or {}).get("years")
@@ -59,6 +104,7 @@ def evaluate(pack):
             comp["fcf_conversion"] = _scale((cfo - cap) / ni, 0.0, 1.2)
         if _all_ok(us.get("equity"), us.get("liabilities")) and us["equity"] > 0:
             comp["leverage"] = _scale(3.0 - us["liabilities"] / us["equity"], 0.0, 3.0)
+        comp["fcf_consistency"] = _us_fcf_consistency(pack, us)
     elif kr:
         ys = sorted(kr)
         last = kr[ys[-1]]
