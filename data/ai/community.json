@@ -528,7 +528,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-27T07:26:58.250468+00:00",
+ "generated_at": "2026-11-27T07:38:02.624020+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -550,13 +550,105 @@
     "combined_score": 79.76,
     "decision_quality": {
      "authorizes_order": false,
-     "by_author": {},
+     "by_author": {
+      "gpt": {
+       "authorizes_order": false,
+       "coverage": 25,
+       "criteria": {
+        "alternative_asset": {
+         "status": "unknown",
+         "weight": 8
+        },
+        "anchoring": {
+         "status": "pass",
+         "weight": 3
+        },
+        "base": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "cash_comparison": {
+         "status": "fail",
+         "weight": 6
+        },
+        "causal_thesis": {
+         "status": "pass",
+         "weight": 8
+        },
+        "chasing": {
+         "status": "unknown",
+         "weight": 2
+        },
+        "costs": {
+         "status": "unknown",
+         "weight": 4
+        },
+        "downside": {
+         "status": "unknown",
+         "weight": 8
+        },
+        "exit_trigger": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "falsifier": {
+         "status": "pass",
+         "weight": 8
+        },
+        "horizon": {
+         "status": "unknown",
+         "weight": 4
+        },
+        "loss_aversion": {
+         "status": "unknown",
+         "weight": 3
+        },
+        "portfolio_exposure": {
+         "status": "unknown",
+         "weight": 5
+        },
+        "post_exit_alternative": {
+         "status": "unknown",
+         "weight": 5
+        },
+        "relative_expected_return": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "review_date": {
+         "status": "unknown",
+         "weight": 4
+        },
+        "sizing": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "turnover": {
+         "status": "unknown",
+         "weight": 2
+        },
+        "upside": {
+         "status": "unknown",
+         "weight": 6
+        }
+       },
+       "errors": [],
+       "mode": "shadow",
+       "possible_range": [
+        19,
+        94
+       ],
+       "score": null,
+       "verified_points": 19,
+       "version": "dq-shadow-v1"
+      }
+     },
      "mode": "shadow",
      "score": null
     },
     "evidence_date": "2026-11-27",
     "gpt_score": 74.0,
-    "gpt_score_id": "gpt-score-pharmaresearch-20261127-1",
+    "gpt_score_id": "gpt-score-pharmaresearch-20261127-backlog-v2",
     "market": "KR",
     "mode": "shadow",
     "quant": {
@@ -599,13 +691,105 @@
     "combined_score": 67.6,
     "decision_quality": {
      "authorizes_order": false,
-     "by_author": {},
+     "by_author": {
+      "gpt": {
+       "authorizes_order": false,
+       "coverage": 25,
+       "criteria": {
+        "alternative_asset": {
+         "status": "unknown",
+         "weight": 8
+        },
+        "anchoring": {
+         "status": "pass",
+         "weight": 3
+        },
+        "base": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "cash_comparison": {
+         "status": "fail",
+         "weight": 6
+        },
+        "causal_thesis": {
+         "status": "pass",
+         "weight": 8
+        },
+        "chasing": {
+         "status": "unknown",
+         "weight": 2
+        },
+        "costs": {
+         "status": "unknown",
+         "weight": 4
+        },
+        "downside": {
+         "status": "unknown",
+         "weight": 8
+        },
+        "exit_trigger": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "falsifier": {
+         "status": "pass",
+         "weight": 8
+        },
+        "horizon": {
+         "status": "unknown",
+         "weight": 4
+        },
+        "loss_aversion": {
+         "status": "unknown",
+         "weight": 3
+        },
+        "portfolio_exposure": {
+         "status": "unknown",
+         "weight": 5
+        },
+        "post_exit_alternative": {
+         "status": "unknown",
+         "weight": 5
+        },
+        "relative_expected_return": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "review_date": {
+         "status": "unknown",
+         "weight": 4
+        },
+        "sizing": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "turnover": {
+         "status": "unknown",
+         "weight": 2
+        },
+        "upside": {
+         "status": "unknown",
+         "weight": 6
+        }
+       },
+       "errors": [],
+       "mode": "shadow",
+       "possible_range": [
+        19,
+        94
+       ],
+       "score": null,
+       "verified_points": 19,
+       "version": "dq-shadow-v1"
+      }
+     },
      "mode": "shadow",
      "score": null
     },
     "evidence_date": "2026-11-27",
     "gpt_score": 62.0,
-    "gpt_score_id": "gpt-score-hd-hyundai-electric-20261127-1",
+    "gpt_score_id": "gpt-score-hd-hyundai-electric-20261127-backlog-v2",
     "market": "KR",
     "mode": "shadow",
     "quant": {
@@ -648,13 +832,105 @@
     "combined_score": 68.18,
     "decision_quality": {
      "authorizes_order": false,
-     "by_author": {},
+     "by_author": {
+      "gpt": {
+       "authorizes_order": false,
+       "coverage": 25,
+       "criteria": {
+        "alternative_asset": {
+         "status": "unknown",
+         "weight": 8
+        },
+        "anchoring": {
+         "status": "pass",
+         "weight": 3
+        },
+        "base": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "cash_comparison": {
+         "status": "fail",
+         "weight": 6
+        },
+        "causal_thesis": {
+         "status": "pass",
+         "weight": 8
+        },
+        "chasing": {
+         "status": "unknown",
+         "weight": 2
+        },
+        "costs": {
+         "status": "unknown",
+         "weight": 4
+        },
+        "downside": {
+         "status": "unknown",
+         "weight": 8
+        },
+        "exit_trigger": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "falsifier": {
+         "status": "pass",
+         "weight": 8
+        },
+        "horizon": {
+         "status": "unknown",
+         "weight": 4
+        },
+        "loss_aversion": {
+         "status": "unknown",
+         "weight": 3
+        },
+        "portfolio_exposure": {
+         "status": "unknown",
+         "weight": 5
+        },
+        "post_exit_alternative": {
+         "status": "unknown",
+         "weight": 5
+        },
+        "relative_expected_return": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "review_date": {
+         "status": "unknown",
+         "weight": 4
+        },
+        "sizing": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "turnover": {
+         "status": "unknown",
+         "weight": 2
+        },
+        "upside": {
+         "status": "unknown",
+         "weight": 6
+        }
+       },
+       "errors": [],
+       "mode": "shadow",
+       "possible_range": [
+        19,
+        94
+       ],
+       "score": null,
+       "verified_points": 19,
+       "version": "dq-shadow-v1"
+      }
+     },
      "mode": "shadow",
      "score": null
     },
     "evidence_date": "2026-11-27",
     "gpt_score": 65.0,
-    "gpt_score_id": "gpt-score-daehan-shipbuilding-20261127-1",
+    "gpt_score_id": "gpt-score-daehan-shipbuilding-20261127-backlog-v2",
     "market": "KR",
     "mode": "shadow",
     "quant": {
@@ -696,12 +972,105 @@
     "combined_score": null,
     "decision_quality": {
      "authorizes_order": false,
-     "by_author": {},
+     "by_author": {
+      "gpt": {
+       "authorizes_order": false,
+       "coverage": 25,
+       "criteria": {
+        "alternative_asset": {
+         "status": "unknown",
+         "weight": 8
+        },
+        "anchoring": {
+         "status": "pass",
+         "weight": 3
+        },
+        "base": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "cash_comparison": {
+         "status": "fail",
+         "weight": 6
+        },
+        "causal_thesis": {
+         "status": "pass",
+         "weight": 8
+        },
+        "chasing": {
+         "status": "unknown",
+         "weight": 2
+        },
+        "costs": {
+         "status": "unknown",
+         "weight": 4
+        },
+        "downside": {
+         "status": "unknown",
+         "weight": 8
+        },
+        "exit_trigger": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "falsifier": {
+         "status": "pass",
+         "weight": 8
+        },
+        "horizon": {
+         "status": "unknown",
+         "weight": 4
+        },
+        "loss_aversion": {
+         "status": "unknown",
+         "weight": 3
+        },
+        "portfolio_exposure": {
+         "status": "unknown",
+         "weight": 5
+        },
+        "post_exit_alternative": {
+         "status": "unknown",
+         "weight": 5
+        },
+        "relative_expected_return": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "review_date": {
+         "status": "unknown",
+         "weight": 4
+        },
+        "sizing": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "turnover": {
+         "status": "unknown",
+         "weight": 2
+        },
+        "upside": {
+         "status": "unknown",
+         "weight": 6
+        }
+       },
+       "errors": [],
+       "mode": "shadow",
+       "possible_range": [
+        19,
+        94
+       ],
+       "score": null,
+       "verified_points": 19,
+       "version": "dq-shadow-v1"
+      }
+     },
      "mode": "shadow",
      "score": null
     },
     "evidence_date": "2026-11-27",
-    "gpt_score": null,
+    "gpt_score": 73.0,
+    "gpt_score_id": "gpt-score-adobe-20261127-backlog-v2",
     "market": "US",
     "mode": "shadow",
     "quant": {
@@ -725,7 +1094,7 @@
      "verified_points": 73.5,
      "version": "screen-shadow-v1"
     },
-    "reason": "종합 점수 대기: 정량, GPT 점수, Claude 점수 없음",
+    "reason": "종합 점수 대기: 정량, Claude 점수 없음",
     "ticker": "ADBE"
    },
    {
@@ -734,12 +1103,105 @@
     "combined_score": null,
     "decision_quality": {
      "authorizes_order": false,
-     "by_author": {},
+     "by_author": {
+      "gpt": {
+       "authorizes_order": false,
+       "coverage": 25,
+       "criteria": {
+        "alternative_asset": {
+         "status": "unknown",
+         "weight": 8
+        },
+        "anchoring": {
+         "status": "pass",
+         "weight": 3
+        },
+        "base": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "cash_comparison": {
+         "status": "fail",
+         "weight": 6
+        },
+        "causal_thesis": {
+         "status": "pass",
+         "weight": 8
+        },
+        "chasing": {
+         "status": "unknown",
+         "weight": 2
+        },
+        "costs": {
+         "status": "unknown",
+         "weight": 4
+        },
+        "downside": {
+         "status": "unknown",
+         "weight": 8
+        },
+        "exit_trigger": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "falsifier": {
+         "status": "pass",
+         "weight": 8
+        },
+        "horizon": {
+         "status": "unknown",
+         "weight": 4
+        },
+        "loss_aversion": {
+         "status": "unknown",
+         "weight": 3
+        },
+        "portfolio_exposure": {
+         "status": "unknown",
+         "weight": 5
+        },
+        "post_exit_alternative": {
+         "status": "unknown",
+         "weight": 5
+        },
+        "relative_expected_return": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "review_date": {
+         "status": "unknown",
+         "weight": 4
+        },
+        "sizing": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "turnover": {
+         "status": "unknown",
+         "weight": 2
+        },
+        "upside": {
+         "status": "unknown",
+         "weight": 6
+        }
+       },
+       "errors": [],
+       "mode": "shadow",
+       "possible_range": [
+        19,
+        94
+       ],
+       "score": null,
+       "verified_points": 19,
+       "version": "dq-shadow-v1"
+      }
+     },
      "mode": "shadow",
      "score": null
     },
     "evidence_date": "2026-11-27",
-    "gpt_score": null,
+    "gpt_score": 70.0,
+    "gpt_score_id": "gpt-score-cognizant-20261127-backlog-v2",
     "market": "US",
     "mode": "shadow",
     "quant": {
@@ -763,7 +1225,7 @@
      "verified_points": 68.2,
      "version": "screen-shadow-v1"
     },
-    "reason": "종합 점수 대기: 정량, GPT 점수, Claude 점수 없음",
+    "reason": "종합 점수 대기: 정량, Claude 점수 없음",
     "ticker": "CTSH"
    },
    {
@@ -772,12 +1234,105 @@
     "combined_score": null,
     "decision_quality": {
      "authorizes_order": false,
-     "by_author": {},
+     "by_author": {
+      "gpt": {
+       "authorizes_order": false,
+       "coverage": 25,
+       "criteria": {
+        "alternative_asset": {
+         "status": "unknown",
+         "weight": 8
+        },
+        "anchoring": {
+         "status": "pass",
+         "weight": 3
+        },
+        "base": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "cash_comparison": {
+         "status": "fail",
+         "weight": 6
+        },
+        "causal_thesis": {
+         "status": "pass",
+         "weight": 8
+        },
+        "chasing": {
+         "status": "unknown",
+         "weight": 2
+        },
+        "costs": {
+         "status": "unknown",
+         "weight": 4
+        },
+        "downside": {
+         "status": "unknown",
+         "weight": 8
+        },
+        "exit_trigger": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "falsifier": {
+         "status": "pass",
+         "weight": 8
+        },
+        "horizon": {
+         "status": "unknown",
+         "weight": 4
+        },
+        "loss_aversion": {
+         "status": "unknown",
+         "weight": 3
+        },
+        "portfolio_exposure": {
+         "status": "unknown",
+         "weight": 5
+        },
+        "post_exit_alternative": {
+         "status": "unknown",
+         "weight": 5
+        },
+        "relative_expected_return": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "review_date": {
+         "status": "unknown",
+         "weight": 4
+        },
+        "sizing": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "turnover": {
+         "status": "unknown",
+         "weight": 2
+        },
+        "upside": {
+         "status": "unknown",
+         "weight": 6
+        }
+       },
+       "errors": [],
+       "mode": "shadow",
+       "possible_range": [
+        19,
+        94
+       ],
+       "score": null,
+       "verified_points": 19,
+       "version": "dq-shadow-v1"
+      }
+     },
      "mode": "shadow",
      "score": null
     },
     "evidence_date": "2026-11-27",
-    "gpt_score": null,
+    "gpt_score": 69.0,
+    "gpt_score_id": "gpt-score-leidos-20261127-backlog-v2",
     "market": "US",
     "mode": "shadow",
     "quant": {
@@ -801,7 +1356,7 @@
      "verified_points": 58.8,
      "version": "screen-shadow-v1"
     },
-    "reason": "종합 점수 대기: 정량, GPT 점수, Claude 점수 없음",
+    "reason": "종합 점수 대기: 정량, Claude 점수 없음",
     "ticker": "LDOS"
    },
    {
@@ -810,12 +1365,105 @@
     "combined_score": null,
     "decision_quality": {
      "authorizes_order": false,
-     "by_author": {},
+     "by_author": {
+      "gpt": {
+       "authorizes_order": false,
+       "coverage": 25,
+       "criteria": {
+        "alternative_asset": {
+         "status": "unknown",
+         "weight": 8
+        },
+        "anchoring": {
+         "status": "pass",
+         "weight": 3
+        },
+        "base": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "cash_comparison": {
+         "status": "fail",
+         "weight": 6
+        },
+        "causal_thesis": {
+         "status": "pass",
+         "weight": 8
+        },
+        "chasing": {
+         "status": "unknown",
+         "weight": 2
+        },
+        "costs": {
+         "status": "unknown",
+         "weight": 4
+        },
+        "downside": {
+         "status": "unknown",
+         "weight": 8
+        },
+        "exit_trigger": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "falsifier": {
+         "status": "pass",
+         "weight": 8
+        },
+        "horizon": {
+         "status": "unknown",
+         "weight": 4
+        },
+        "loss_aversion": {
+         "status": "unknown",
+         "weight": 3
+        },
+        "portfolio_exposure": {
+         "status": "unknown",
+         "weight": 5
+        },
+        "post_exit_alternative": {
+         "status": "unknown",
+         "weight": 5
+        },
+        "relative_expected_return": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "review_date": {
+         "status": "unknown",
+         "weight": 4
+        },
+        "sizing": {
+         "status": "unknown",
+         "weight": 6
+        },
+        "turnover": {
+         "status": "unknown",
+         "weight": 2
+        },
+        "upside": {
+         "status": "unknown",
+         "weight": 6
+        }
+       },
+       "errors": [],
+       "mode": "shadow",
+       "possible_range": [
+        19,
+        94
+       ],
+       "score": null,
+       "verified_points": 19,
+       "version": "dq-shadow-v1"
+      }
+     },
      "mode": "shadow",
      "score": null
     },
     "evidence_date": "2026-11-27",
-    "gpt_score": null,
+    "gpt_score": 64.0,
+    "gpt_score_id": "gpt-score-paypal-20261127-backlog-v2",
     "market": "US",
     "mode": "shadow",
     "quant": {
@@ -839,7 +1487,7 @@
      "verified_points": 45.3,
      "version": "screen-shadow-v1"
     },
-    "reason": "종합 점수 대기: 정량, GPT 점수, Claude 점수 없음",
+    "reason": "종합 점수 대기: 정량, Claude 점수 없음",
     "ticker": "PYPL"
    }
   ],
