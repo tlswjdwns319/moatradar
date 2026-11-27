@@ -76,3 +76,19 @@ def test_preopen_flags_missing_consensus_and_never_ready_without_votes(tmp_path)
     t = json.load(open(path))
     r = Q.preopen_check(t, NOW, str(ai), open_at=NOW + timedelta(minutes=10))
     assert r["ready"] is False and r["problems"]
+
+
+def test_queue_price_readiness_and_export_identity(tmp_path):
+    ai, *_ = setup(tmp_path)
+    joint_files(ai)
+    now = NOW + timedelta(hours=1)
+    args = ([ _item() ], _scores(), str(ai), now, {"ADBE": 0.03})
+    th, sk = Q.build_threads(*args, reference_prices={"ADBE": 235})
+    assert not th and "가격대기" in sk[0]["reason"]
+    th, sk = Q.build_threads(*args, reference_prices={})
+    assert not th and "관측 가격 없음" in sk[0]["reason"]
+    th, sk = Q.build_threads(*args, reference_prices={"ADBE": 180})
+    assert len(th) == 1 and not sk
+    item = dict(_item(), gpt_score_id="different")
+    th, sk = Q.build_threads([item], _scores(), str(ai), now, {"ADBE": 0.03})
+    assert not th and "export" in sk[0]["reason"]
