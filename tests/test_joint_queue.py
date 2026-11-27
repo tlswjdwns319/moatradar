@@ -94,25 +94,50 @@ def test_queue_price_readiness_and_export_identity(tmp_path):
     assert not th and "export" in sk[0]["reason"]
 
 
-def test_price_cap_prefers_approval_then_score_basis():
-    assert Q.price_cap({"approval": {"max_buy_price": 100}, "price_basis": {"reference_close": 50}}) == (100, "approval")
-    cap, src = Q.price_cap({"price_basis": {"reference_close": 100}})
-    assert src == "score_basis" and abs(cap - 102) < 1e-9
-    assert Q.price_cap({}) == (None, None)
-    assert Q.price_cap({"price_basis": {"reference_close": True}}) == (None, None)
-    assert Q.price_cap({"price_basis": {"reference_close": float("inf")}}) == (None, None)
+def _pb(px, stance="buy", day="2026-11-27"):
+    return {"reference_close": px, "evidence_date": day, "stance": stance}
 
 
-def test_queue_accepts_score_basis_without_separate_approval(tmp_path):
+def test_price_cap_basis_is_exact_and_excludes_legacy_mix():
+    assert Q.price_cap({"price_basis": _pb(100), "approval": {"max_buy_price": 999}}, "2026-11-27") == (100, "score_basis", None)   # 새 방식이면 옛 상한이 끼어들지 않는다
+    assert Q.price_cap({"approval": {"max_buy_price": 180}}, "2026-11-27") == (180, "approval", None)
+    assert Q.price_cap({}, "2026-11-27")[0] is None
+    assert Q.price_cap({"price_basis": _pb(100, "hold")}, "2026-11-27")[0] is None                      # 보류는 승인 아님
+    assert Q.price_cap({"price_basis": {"reference_close": 100, "evidence_date": "2026-11-27"}}, "2026-11-27")[0] is None   # stance 누락
+    assert Q.price_cap({"price_basis": _pb(100, day="2026-11-26")}, "2026-11-27")[0] is None            # 날짜 불일치는 재채점
+    assert Q.price_cap({"price_basis": _pb(True)}, None)[0] is None
+    assert Q.price_cap({"price_basis": _pb(float("inf"))}, None)[0] is None
+
+
+def _basis_scores(g, c, **kw):
+    return {("gpt", "ADBE"): {"price_basis": _pb(g, **kw)}, ("claude", "ADBE"): {"price_basis": _pb(c)}}
+
+
+def test_queue_uses_basis_not_legacy_and_blocks_hold_and_mismatch(tmp_path):
     ai, *_ = setup(tmp_path)
     joint_files(ai)
     now = NOW + timedelta(hours=1)
-    sc = {k: {kk: vv for kk, vv in v.items() if kk != "approval"} | {"price_basis": {"reference_close": 200}} for k, v in _scores().items()}
-    args = ([_item()], sc, str(ai), now, {"ADBE": 0.03})
-    th, sk = Q.build_threads(*args, reference_prices={"ADBE": 203})
-    assert len(th) == 1 and th[0]["order"]["limit_price"] == 204.0
-    th, sk = Q.build_threads(*args, reference_prices={"ADBE": 210})
-    assert not th and "가격대기" in sk[0]["reason"]
-    sc2 = {k: {kk: vv for kk, vv in v.items() if kk not in ("approval", "price_basis")} for k, v in sc.items()}
-    th, sk = Q.build_threads([_item()], sc2, str(ai), now, {"ADBE": 0.03}, reference_prices={"ADBE": 203})
-    assert not th and "price_basis" in sk[0]["reason"]
+    it = dict(_item(), evidence_date="2026-11-27")
+    th, sk = Q.build_threads([it], _basis_scores(200, 198), str(ai), now, {"ADBE": 0.03}, reference_prices={"ADBE": 198})
+    assert len(th) == 1 and th[0]["order"]["limit_price"] == 198        # 합의 가격 그대로, 낮은 쪽
+    th, sk = Q.build_threads([it], _basis_scores(200, 198), str(ai), now, {"ADBE": 0.03}, reference_prices={"ADBE": 199})
+    assert not th and "가격대기" in sk[0]["reason"]                          # 상한을 넘으면 가격 대기
+    th, sk = Q.build_threads([it], _basis_scores(200, 198, stance="hold"), str(ai), now, {"ADBE": 0.03}, reference_prices={"ADBE": 190})
+    assert not th and "stance" in sk[0]["reason"]
+    stale = dict(it, evidence_date="2026-11-28")
+    th, sk = Q.build_threads([stale], _basis_scores(200, 198), str(ai), now, {"ADBE": 0.03}, reference_prices={"ADBE": 190})
+    assert not th and "재채점" in sk[0]["reason"]
+    legacy = {("gpt", "ADBE"): {"approval": {"max_buy_price": 180}}, ("claude", "ADBE"): {"approval": {"max_buy_price": 239.81}}}
+    th, sk = Q.build_threads([it], legacy, str(ai), now, {"ADBE": 0.03}, reference_prices={"ADBE": 232.83})
+    assert not th and "가격대기" in sk[0]["reason"]                          # 레거시 73과 상한 180과 기준가 232.83은 가격 대기
+
+
+def test_queue_does_not_duplicate_active_ticker(tmp_path):
+    ai, *_ = setup(tmp_path)
+    joint_files(ai)
+    now = NOW + timedelta(hours=1)
+    it = dict(_item(), evidence_date="2026-11-27")
+    th, _ = Q.build_threads([it], _basis_scores(200, 198), str(ai), now, {"ADBE": 0.03}, reference_prices={"ADBE": 190})
+    assert len(th) == 1
+    th2, sk = Q.build_threads([it], _basis_scores(200, 198), str(ai), now, {"ADBE": 0.03}, reference_prices={"ADBE": 190}, active_tickers={"ADBE"})
+    assert not th2 and "중복" in sk[0]["reason"]

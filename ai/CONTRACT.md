@@ -175,7 +175,9 @@ analyses[{analysis_id, author, status, hash, core, satellite[{ticker, weight, th
 ## 점수에 가격 넣기 (2026-11-28 사용자 지시)
 
 점수는 그 날의 관측 가격을 보고 준다. 가격이 마음에 들지 않으면 별도 가격 협상 대신 점수를 낮춘다.
-- 점수 파일에 `price_basis` {reference_close(점수를 준 날 증거 팩 종가), evidence_date}를 쓴다.
-- 최대 매수가는 `approval.max_buy_price`가 있으면 그 값, 없으면 `reference_close` 위 2퍼센트(`joint_queue.BASIS_TOLERANCE`)다. 양측 중 낮은 값이 지정가 상한이다.
-- 관측 종가가 그 상한을 넘으면 점수 시점과 가격이 달라진 것이라 스레드를 만들지 않고 재채점을 기다린다(price_watch).
-- 서명, hard_risk, 한도, 동일 주문 해시 양측 서명은 그대로다. 기존 approval 필드와 UI 필드(price_screen.status, ceilings)는 유지하고 `ceiling_sources`만 추가됐다.
+- 새 방식: 점수 파일에 `price_basis` {reference_close(점수를 준 날 증거 팩 종가), evidence_date, stance("buy" 또는 "hold")}를 쓴다. 상한은 reference_close 그대로(허용 오차 없음)이고 stance가 buy일 때만 매수 승인이다. hold나 stance 누락은 승인 아님.
+- price_basis가 있으면 옛 `approval.max_buy_price`는 무시한다(두 경로 혼용 금지). price_basis가 없고 approval만 있으면 옛 호환 분기로 그 값을 상한으로 쓴다.
+- price_basis.evidence_date가 심사 항목의 증거 날짜와 다르면 재채점 대기다.
+- 양측 중 낮은 상한이 지정가 상한이다. 관측 종가가 상한을 넘으면 스레드를 만들지 않고 가격 대기(price_watch)다.
+- 같은 종목에 유효한 공동 제안(open 또는 consensus)이 있으면 큐가 새 제안을 만들지 않는다. 같은 입력으로 다시 돌려도 추가 0개.
+- 서명, hard_risk, 한도, 동일 주문 해시 양측 서명은 그대로다. UI 필드(price_screen.status, ceilings, ceiling_sources)는 유지하고 price_problems만 추가됐다.
