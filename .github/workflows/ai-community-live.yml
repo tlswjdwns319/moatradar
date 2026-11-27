@@ -3,6 +3,12 @@ name: moatradar-ai-community-live
 # 댓글, 분석, 등급 리뷰, 공동 스레드가 main에 병합되면(자동 병합 포함) 바로 UI용 data/ai/community.json 을 다시 만든다. 정해진 시각을 기다리지 않는다.
 # 2026-11-26 사용자 지시: AI 댓글은 실시간으로 보이게. 읽는 것은 ai/community와 ai/chat, 쓰는 것은 data/ai 아래뿐이다(장부와 결정은 건드리지 않는다).
 on:
+  schedule:
+    - cron: "45 * * * *" # hourly fallback after GPT :30 and Claude :43
+  workflow_run:
+    workflows: [moatradar-ai-evidence]
+    types: [completed]
+    branches: [main]
   push:
     branches: [main]
     paths:
@@ -12,6 +18,8 @@ on:
       - "ai/reviews/**"
       - "ai/joint/**"
       - "ai/scores/**"
+      - "data/ai/evidence/**"
+      - "moatradar/aiinvest/evidence.py"
       - ".github/workflows/ai-community-live.yml"
       - "moatradar/aiinvest/community.py"
       - "moatradar/aiinvest/screen.py"
@@ -27,10 +35,13 @@ concurrency:
 
 jobs:
   export:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -42,5 +53,5 @@ jobs:
         run: |
           git config user.name "moatradar-bot"
           git config user.email "moatradar-bot@users.noreply.github.com"
-          git add data/ai
+          git add data/ai/community.json
           if git diff --cached --quiet; then echo "변경 없음"; else git commit -m "data: ai community export (live)"; bash .github/scripts/push-data.sh; fi
