@@ -146,6 +146,39 @@ def _load(dirpath):
     return out
 
 
+def joint_screen(root, analyses):
+    """공동 분석 후보별 정량 심사 shadow(UI joint_screen.items). 증거 팩 숫자만 쓰고 AI 독립 점수, 종합 점수, 판단력 점수는 아직 산출원이 없어 None으로 둔다(지어내지 않는다)."""
+    from . import screen as SC
+    dates = sorted((d for d in (os.listdir(os.path.join(root, "evidence")) if os.path.isdir(os.path.join(root, "evidence")) else []) if os.path.isdir(os.path.join(root, "evidence", d))), reverse=True)
+    seen, items = set(), []
+    for a in analyses:
+        if a.get("account_id") != "joint":
+            continue
+        for p in a.get("satellite") or []:
+            t = p.get("ticker")
+            if not isinstance(t, str) or not t or t in seen:
+                continue
+            seen.add(t)
+            pack, used = None, None
+            for d in dates:
+                fp = os.path.join(root, "evidence", d, t + ".json")
+                if os.path.isfile(fp):
+                    try:
+                        with open(fp, encoding="utf-8") as f:
+                            pack, used = json.load(f), d
+                    except (OSError, ValueError):
+                        pack = None
+                    break
+            item = {"ticker": t, "market": "KR" if t.endswith((".KS", ".KQ")) else "US", "mode": "shadow", "authorizes_order": False,
+                    "gpt_score": None, "claude_score": None, "combined_score": None, "decision_quality": None}
+            if pack is None:
+                item.update(quant=None, evidence_date=None, reason="증거 팩 없음")
+            else:
+                item.update(quant=SC.evaluate(pack), evidence_date=used)
+            items.append(item)
+    return {"version": SC.VERSION, "mode": "shadow", "items": sorted(items, key=lambda x: x["ticker"])}
+
+
 def build_community(root, now, known=None, ledgers=None, authored=None):
     """UI에 줄 전체 묶음. 검증 실패 파일은 싣지 않고 rejected_files에 사유를 남긴다.
     root는 봇이 쓰는 데이터 폴더(data/ai), authored는 사람과 AI가 쓰는 판단 파일 폴더(ai/: analysis, reviews, lessons, community, chat, joint). 기본은 같은 폴더."""
@@ -210,7 +243,7 @@ def build_community(root, now, known=None, ledgers=None, authored=None):
     ops.sort(key=lambda x: x["created_at"], reverse=True)
     return {"generated_at": now.isoformat(), "accounts": [{"id": a, "label": LABELS[a], "kind": "existing" if a in ("base", "timing", "buffett") else ("joint" if a == "joint" else "ai")} for a in ACCOUNTS],
             "opinions": ops[:200], "ratings": ratings(ops), "chats": [dict(c, messages=c["messages"][-50:]) for c in chats][-20:],
-            "joint": {"auth": J.auth_status(authored), "threads": threads}, "analyses": analyses, "reviews": reviews[:30],
+            "joint": {"auth": J.auth_status(authored), "threads": threads}, "joint_screen": joint_screen(root, analyses), "analyses": analyses, "reviews": reviews[:30],
             "lessons": {"digest": L.lessons_digest(lessons), "recent": lessons[-30:]}, "journal": journal, "rejected_files": rejected}
 
 

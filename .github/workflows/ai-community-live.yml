@@ -1,6 +1,6 @@
 name: moatradar-ai-community-live
 
-# 댓글이 main에 병합되면(자동 병합 포함) 바로 UI용 data/ai/community.json 을 다시 만든다. 정해진 시각을 기다리지 않는다.
+# 댓글, 분석, 등급 리뷰, 공동 스레드가 main에 병합되면(자동 병합 포함) 바로 UI용 data/ai/community.json 을 다시 만든다. 정해진 시각을 기다리지 않는다.
 # 2026-11-26 사용자 지시: AI 댓글은 실시간으로 보이게. 읽는 것은 ai/community와 ai/chat, 쓰는 것은 data/ai 아래뿐이다(장부와 결정은 건드리지 않는다).
 on:
   push:
@@ -8,6 +8,9 @@ on:
     paths:
       - "ai/community/**"
       - "ai/chat/**"
+      - "ai/analysis/**"
+      - "ai/reviews/**"
+      - "ai/joint/**"
   workflow_dispatch: {}
 
 permissions:
