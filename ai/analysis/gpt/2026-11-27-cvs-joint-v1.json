@@ -1,0 +1,128 @@
+{
+  "analysis_id": "gpt-20261127-cvs-joint-v1",
+  "author": "gpt",
+  "account_id": "joint",
+  "model_id": "gpt-session",
+  "created_at": "2026-11-27T14:01:49.066Z",
+  "status": "draft_unverified",
+  "core": {
+    "ticker": "VOO",
+    "weight": 0
+  },
+  "satellite": [
+    {
+      "ticker": "CVS",
+      "market": "US",
+      "currency": "USD",
+      "weight": 0.01,
+      "thesis": "보험 수익성 회복과 약국/PBM 현금창출을 검증할 신규 후보. FY25 FCF 7.807B, 2026년 9개월 12.961B. 보험 운전자본 변동과 부채 상환을 정상화하기 전에는 매수 승인하지 않는다.",
+      "evidence": [
+        {
+          "source_id": "src-d637dbc3f8700688",
+          "verified": false,
+          "claim": "11월25일 팩 종가 81.06 USD"
+        },
+        {
+          "source_id": "src-b565e43d1c77617e",
+          "verified": false,
+          "claim": "2026년 9개월 CFO 15.318B, capex 2.357B, 주식수 1.279474188B"
+        },
+        {
+          "source_id": "src-2a7147ef0406aa9d",
+          "verified": false,
+          "claim": "2025년 FCF 7.807B, 영업이익 4.660B"
+        },
+        {
+          "source_id": "src-f590adb1bed66116",
+          "verified": false,
+          "claim": "2024년 FCF 6.326B"
+        },
+        {
+          "source_id": "src-b29dd6baf5507ace",
+          "verified": false,
+          "claim": "2023년 FCF 10.395B"
+        }
+      ],
+      "disconfirming": [
+        "보험 의료비율 악화, 규제 및 PBM 마진 압박, 보험 운전자본 환입, 차입금 상환 부담"
+      ],
+      "kill_conditions": [
+        "승인 전 매수 금지",
+        "승인 후 25% 손실 또는 60달러 하회 시 청산 검토",
+        "180일 후 재평가"
+      ],
+      "kill_rules": [
+        {
+          "type": "price_below",
+          "value": 60
+        },
+        {
+          "type": "loss_from_cost_pct",
+          "value": 25
+        },
+        {
+          "type": "horizon_expired",
+          "value": 180
+        }
+      ],
+      "horizon_days": 180,
+      "vs_voo_case": "정상화 주주현금흐름 100억달러 가정에서 가치 매력 존재 가능. 현금 및 VOO 대비 확정 우위는 미검증.",
+      "buy_grade": "C+"
+    }
+  ],
+  "alternatives_considered": [
+    {
+      "ticker": "VOO",
+      "reason": "분산 및 기회비용 기준"
+    },
+    {
+      "ticker": "CASH",
+      "reason": "보험 현금흐름 정상화 및 부채 검증 전 보류"
+    }
+  ],
+  "limits": {
+    "conditional_candidate_weight": 0.01,
+    "current_approved_weight": 0,
+    "no_order_publication": true,
+    "blockers": [
+      "공식 원문 및 보험 부채/운전자본 확인",
+      "상대 독립 평가 및 분석 교차승인"
+    ]
+  },
+  "valuation": {
+    "reference_price": 81.06,
+    "reference_date": "2026-11-25",
+    "shares": 1279474188,
+    "scenarios": [
+      {
+        "case": "bear",
+        "fcf": 6000000000,
+        "g": 0,
+        "r": 0.12,
+        "t": 0,
+        "value_usd": 39.08
+      },
+      {
+        "case": "base",
+        "fcf": 10000000000,
+        "g": 0.04,
+        "r": 0.105,
+        "t": 0.025,
+        "value_usd": 106.65
+      },
+      {
+        "case": "bull",
+        "fcf": 12000000000,
+        "g": 0.06,
+        "r": 0.1,
+        "t": 0.025,
+        "value_usd": 148.53
+      }
+    ],
+    "method": "FCF를 주주현금흐름으로 가정한 예비 DCF 민감도. 보험 준비금, SBC, 차입금 순상환 조정 전으로 승인용 가치가 아님."
+  },
+  "reinvest": {
+    "mode": "hold_cash",
+    "reason": "검증된 신규 주문 승인 전 현금 유지"
+  }
+}
