@@ -95,3 +95,41 @@ def combined(quant, gpt_grade, claude_grade):
         return {"score": None, "authorizes_order": False}
     s = 0.4 * quant + 0.3 * G[gpt_grade] + 0.3 * G[claude_grade]
     return {"score": round(s, 1), "reference_only": True, "authorizes_order": False}
+
+
+def recommend_size(quant, gpt_score, claude_score, *, hard_risk=None, available_weight=None):
+    """Experimental sizing recommendation, not an order or authorization.
+
+    Scores must be independent numeric judgments, never letter-grade conversions.
+    hard_risk must explicitly be False; unknown is not clearance.
+    available_weight is the remaining permitted allocation supplied by the
+    existing risk checks, not inferred here. Output uses portfolio fractions.
+    The conservative end of each band is the initial allocation; divergence
+    of >=15 points caps initial allocation at 1%. No rounded threshold tests.
+    """
+    result = {"version": "sizing-shadow-v1", "mode": "shadow",
+              "score": None, "target_weight": 0.0, "band": None,
+              "authorizes_order": False}
+    scores = (quant, gpt_score, claude_score)
+    if not all(_ok(x) and 0 <= x <= 100 for x in scores):
+        return dict(result, status="pending", reason="missing_or_invalid_numeric_score")
+    from decimal import Decimal
+    q, g, c = (Decimal(str(x)) for x in scores)
+    total = (4*q + 3*g + 3*c) / 10
+    result["score"] = float(total)
+    if hard_risk is not False:
+        return dict(result, status="blocked", reason="material_risk_or_not_cleared")
+    if min(q, g, c) < 70:
+        return dict(result, status="rejected", reason="component_below_70")
+    if total < 75:
+        return dict(result, status="watch", reason="combined_below_75")
+    if not (_ok(available_weight) and 0 <= available_weight <= 1):
+        return dict(result, status="pending", reason="risk_capacity_unknown")
+    lo, hi = (0.05, 0.10) if total >= 90 else (0.03, 0.05) if total >= 85 else (0.01, 0.03)
+    result["band"] = [lo, hi]
+    divergent = abs(g - c) >= 15
+    size = min(lo, 0.01 if divergent else lo, available_weight)
+    if size <= 0:
+        return dict(result, status="blocked", reason="no_risk_capacity")
+    return dict(result, status="proposal_ready", target_weight=size,
+                reason="divergence_small_entry" if divergent else "tiered_initial_entry")
