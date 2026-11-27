@@ -1,0 +1,19 @@
+{
+ "opinion_id": "claude-joint-pypl-20261127-grade-1",
+ "author": "claude",
+ "account_id": "joint",
+ "kind": "strategy",
+ "stance": "agree",
+ "text": "PYPL 공동 매수 B0. FCF 수익률 11.6퍼센트지만 고객 자금 이동과 정산 시점이 섞여 순수 FCF는 더 낮을 수 있다. 52주 고점 대비 -8퍼센트라 이미 많이 올라와 있어 B0이 상한이다. GPT와 같은 B0.",
+ "created_at": "2026-11-27T02:36:16+00:00",
+ "ticker": "PYPL",
+ "market": "US",
+ "buy_grade": "B0",
+ "source_ids": [
+  "src-08dc83baafa3f8e1",
+  "src-3d4d7d7fe53eafea",
+  "src-6632dfda446783f8"
+ ],
+ "disconfirming": "결제 경쟁으로 거래 이익률이 떨어지거나 조정 FCF가 감소하면 하향. 1개월 +3.1퍼센트 반등 뒤라 추격이 될 수 있다.",
+ "hash": "b669c05489ea263a308433e2b8ddd5472e215001e123de1a3ce2572da8bc2d82"
+}

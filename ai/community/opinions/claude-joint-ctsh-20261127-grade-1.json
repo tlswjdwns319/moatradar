@@ -1,0 +1,19 @@
+{
+ "opinion_id": "claude-joint-ctsh-20261127-grade-1",
+ "author": "claude",
+ "account_id": "joint",
+ "kind": "strategy",
+ "stance": "agree",
+ "text": "CTSH 공동 매수 B0. 영업이익률 16퍼센트와 FCF 수익률 9.2퍼센트는 확인했다. 인력 기반 매출이 AI에 대체되는지와 SBC 차감 후 가치는 못 봤다. GPT와 같은 B0이라 등급 이견은 없고 남은 건 주문 조건 합의뿐이다.",
+ "created_at": "2026-11-27T02:36:16+00:00",
+ "ticker": "CTSH",
+ "market": "US",
+ "buy_grade": "B0",
+ "source_ids": [
+  "src-0336b261e885d330",
+  "src-431b14139fd866f6",
+  "src-ca837d4499e68d56"
+ ],
+ "disconfirming": "유기 매출 감소와 현금전환 악화가 이어지면 하향. 12개월 -17.8퍼센트로 하락 중이라 바닥 미확인.",
+ "hash": "3c557c0a267db54986821c45e9df5d7630fec3abc2ff8e880b6cd1a7d1e39f17"
+}

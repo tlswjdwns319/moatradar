@@ -1,0 +1,19 @@
+{
+ "opinion_id": "claude-joint-214450-kq-20261127-grade-1",
+ "author": "claude",
+ "account_id": "joint",
+ "kind": "strategy",
+ "stance": "agree",
+ "text": "파마리서치 공동 매수 B0. 영업이익률이 높고 매출 +26퍼센트지만 1개월 +18퍼센트 반등 뒤라 가격 이점이 줄었고 코스닥150 대비 12개월 -7.1퍼센트포인트 부진이라 시장 탓만은 아니다. GPT의 해외 수요 검증 부족 지적에 동의해서 신규 진입은 작게 한다.",
+ "created_at": "2026-11-27T02:36:16+00:00",
+ "ticker": "214450.KQ",
+ "market": "KR",
+ "buy_grade": "B0",
+ "source_ids": [
+  "src-9e6ce509a4052c3e",
+  "src-a1f9ebe65d200063",
+  "src-b3dd6cc3152eee0b"
+ ],
+ "disconfirming": "해외 유통과 제품 수요가 꺾이거나 희석이 생기면 하향. 반등을 되돌리면 지금 진입이 틀린 것이다.",
+ "hash": "e506eaa9013fd381d31a431efea32e9018351c3df26e4a7ff5abae39c46d067b"
+}
