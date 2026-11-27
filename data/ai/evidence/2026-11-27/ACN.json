@@ -1,0 +1,502 @@
+{
+ "built_at": "2026-11-27T00:53:22.884238+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T13:00:03+00:00",
+   "source_id": "src-cc4870be37f3a5cb",
+   "ticker": "ACN",
+   "title": "Accenture PLC (ACN) is Attracting Investor Attention: Here is What You Should Know",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/accenture-plc-acn-attracting-investor-130003602.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T11:02:09+00:00",
+   "source_id": "src-dd3b9e49e932aa78",
+   "ticker": "ACN",
+   "title": "50 ETFs Add to Accenture (ACN) Holdings on Tuesday",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/50-etfs-add-accenture-acn-110209157.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T14:26:00+00:00",
+   "source_id": "src-79d8d839cd2cd11b",
+   "ticker": "ACN",
+   "title": "Global Risk Advisory Services Market Report 2026 | Capitalize on 11.2% CAGR to $151.31 Billion by 2030 as Accenture, Deloitte, KPMG and Aon Accelerate Cyber Risk Innovation",
+   "url": "https://finance.yahoo.com/technology/articles/global-risk-advisory-services-market-142600306.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T12:41:00+00:00",
+   "source_id": "src-7cab84b77971d884",
+   "ticker": "ACN",
+   "title": "MCO Embeds Connected Intelligence in AI Platforms to Support Growth",
+   "url": "https://finance.yahoo.com/technology/ai/articles/mco-embeds-connected-intelligence-ai-124100043.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T11:16:00+00:00",
+   "source_id": "src-8f22f4211c4d13b0",
+   "ticker": "ACN",
+   "title": "Indian startup Intrinsic Foundries crowned winner of L'Oréal's 2026 Big Bang Beauty Tech Innovation Program; Hector earns Special Mention",
+   "url": "https://finance.yahoo.com/small-business/articles/indian-startup-intrinsic-foundries-crowned-111600256.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1238766766.699829,
+    "avg_vol20": 5006245.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 288.5400085449219,
+    "last_close": 240.49000549316406,
+    "last_date": "2026-11-25",
+    "low52": 124.44000244140625,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.02969538200163535,
+    "ret_1m": 0.02266542672245042,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-31aabdbce9d3af33",
+   "ticker": "ACN",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T20:31:15+00:00",
+   "source_id": "src-87a96379742799f1",
+   "ticker": "ACN",
+   "title": "Leidos (LDOS) Stock Is Up 5.0% Today Without Company News",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/leidos-ldos-stock-5-0-203115769.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T19:08:06+00:00",
+   "source_id": "src-16dd4b97ce089f52",
+   "ticker": "ACN",
+   "title": "Accenture (ACN) Pushes Deeper Into AI Compliance Tools As Undervalued Narrative Builds",
+   "url": "https://finance.yahoo.com/technology/ai/articles/accenture-acn-pushes-deeper-ai-190806006.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T17:01:12+00:00",
+   "source_id": "src-0e7edd22053601ae",
+   "ticker": "ACN",
+   "title": "Clarivate (CLVT) Stock Is Up 8.8% Today Without Company News",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/clarivate-clvt-stock-8-8-170112510.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T16:01:04+00:00",
+   "source_id": "src-467a652ff2e630bb",
+   "ticker": "ACN",
+   "title": "Globant (GLOB) Stock Is Up 12.4% Today Without Company News",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/globant-glob-stock-12-4-160104786.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T15:29:00+00:00",
+   "source_id": "src-469961d81224a63f",
+   "ticker": "ACN",
+   "title": "Asia-Pacific Digital Transformation Market: Size, Trends, and Forecast (2026-2034) Featuring Intelligence on Accenture, Google (Alphabet), IBM, Microsoft, Oracle, HPE, SAP, EMC (Dell EMC), Cognex, Adobe and Siemens",
+   "url": "https://finance.yahoo.com/technology/articles/asia-pacific-digital-transformation-market-152900939.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T13:56:14+00:00",
+   "source_id": "src-50bbad0d632dda6c",
+   "ticker": "ACN",
+   "title": "The Single Most Important Metric For Accenture Stock",
+   "url": "https://www.trefis.com/stock/acn/articles/628410/the-single-most-important-metric-for-accenture-stock/2026-11-24?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T13:00:00+00:00",
+   "source_id": "src-30db726047d6f904",
+   "ticker": "ACN",
+   "title": "Fortune Announces Speakers and Partners for Brainstorm AI 2026 in San Francisco Dec. 7 and 8",
+   "url": "https://finance.yahoo.com/technology/ai/articles/fortune-announces-speakers-partners-brainstorm-130000069.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T12:28:02+00:00",
+   "source_id": "src-d54d87789faf49b1",
+   "ticker": "ACN",
+   "title": "Accenture vs. Palo Alto Networks: Which Tech Stock Is a Better Buy for 2027?",
+   "url": "https://www.fool.com/coverage/better-buy/2026/11/24/accenture-vs-palo-alto-networks-which-tech-stock-is-a-better-buy-for-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T00:01:00+00:00",
+   "source_id": "src-329909d16cff2a89",
+   "ticker": "ACN",
+   "title": "Fashion’s Resale Supply Hunt Leads to Shoppers’ Closets",
+   "url": "https://wwd.com/sourcing-journal/sustainability/ellen-macarthur-foundation-wardrobe-clearouts-resale-1239460502/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-23T21:25:00+00:00",
+   "source_id": "src-349a46466755f194",
+   "ticker": "ACN",
+   "title": "Leading CHROs and Business Executives to Convene at i4cp's 2027 Next Practices Now Conference",
+   "url": "https://finance.yahoo.com/small-business/articles/leading-chros-business-executives-convene-212500658.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 73597792000,
+    "capex": 742748000,
+    "cfo": 12363346000,
+    "equity": 31567256000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 8367056000,
+    "operating_income": 11405960000,
+    "period_end": "2026-08-31",
+    "period_start": "2025-09-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001467373-26-000049",
+      "end": "2026-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001467373-26-000049",
+      "end": "2026-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "start": "2025-09-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001467373-26-000049",
+      "end": "2026-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "start": "2025-09-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001467373-26-000049",
+      "end": "2026-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0001467373-26-000049",
+      "end": "2026-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "start": "2025-09-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001467373-26-000049",
+      "end": "2026-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "start": "2025-09-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001467373-26-000049",
+      "end": "2026-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "start": "2025-09-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 74183445000
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "financial",
+   "published_at": "2026-10-16",
+   "source_id": "src-97191013db58ef9b",
+   "ticker": "ACN",
+   "title": "연간 재무 2026-08-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-16",
+   "source_id": "src-e859d7a4b75b286b",
+   "ticker": "ACN",
+   "title": "10-K 2026-10-16",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-14",
+   "source_id": "src-568776a36ce6176c",
+   "ticker": "ACN",
+   "title": "8-K 2026-10-14",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000042/acn-20261014.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-01",
+   "source_id": "src-cf7a988c695a3e54",
+   "ticker": "ACN",
+   "title": "8-K 2026-10-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000037/acn-20261001.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-10",
+   "source_id": "src-93508c1f52b85f8e",
+   "ticker": "ACN",
+   "title": "8-K 2026-07-10",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467373/000119312526300813/d181172d8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-23",
+   "source_id": "src-a596f0fd2d21b969",
+   "ticker": "ACN",
+   "title": "8-K 2026-06-23",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000035/acn-20260623.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0001467373-26-000032",
+      "end": "2026-05-31",
+      "filed": "2026-06-18",
+      "form": "10-Q",
+      "start": "2025-09-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001467373-26-000032",
+      "end": "2026-05-31",
+      "filed": "2026-06-18",
+      "form": "10-Q",
+      "start": "2025-09-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0001467373-26-000032",
+      "end": "2026-05-31",
+      "filed": "2026-06-18",
+      "form": "10-Q",
+      "start": "2025-09-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001467373-26-000032",
+      "end": "2026-05-31",
+      "filed": "2026-06-18",
+      "form": "10-Q",
+      "start": "2025-09-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001467373-26-000032",
+      "end": "2026-05-31",
+      "filed": "2026-06-18",
+      "form": "10-Q",
+      "start": "2025-09-01",
+      "tag": "Revenues"
+     }
+    },
+    "shares_as_of": "2010-03-19",
+    "shares_outstanding": 637016143,
+    "shares_provenance": {
+     "accn": "0001193125-10-068566",
+     "end": "2010-03-19",
+     "filed": "2010-03-26",
+     "form": "10-Q",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "capex": {
+      "end": "2026-05-31",
+      "start": "2025-09-01",
+      "val": 492491000
+     },
+     "cfo": {
+      "end": "2026-05-31",
+      "start": "2025-09-01",
+      "val": 9267947000
+     },
+     "net_income": {
+      "end": "2026-05-31",
+      "start": "2025-09-01",
+      "val": 6375789000
+     },
+     "operating_income": {
+      "end": "2026-05-31",
+      "start": "2025-09-01",
+      "val": 8542543000
+     },
+     "revenue": {
+      "end": "2026-05-31",
+      "start": "2025-09-01",
+      "val": 55504334000
+     }
+    },
+    "ytd_quarter_end": "2026-05-31"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "financial",
+   "published_at": "2026-06-18",
+   "source_id": "src-19d206281c3dbd12",
+   "ticker": "ACN",
+   "title": "주식수와 최근 10-Q 누계 2026-05-31 (SEC)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-18",
+   "source_id": "src-62d1e973c91851a8",
+   "ticker": "ACN",
+   "title": "10-Q 2026-06-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000032/acn-20260531.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-18",
+   "source_id": "src-983fe2f6e921d532",
+   "ticker": "ACN",
+   "title": "8-K 2026-06-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000031/acn-20260618.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-04-24",
+   "source_id": "src-c97c8f0a3c008dd4",
+   "ticker": "ACN",
+   "title": "8-K 2026-04-24",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000019/acn-20260422.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-03-19",
+   "source_id": "src-8de0cf18f00d52d8",
+   "ticker": "ACN",
+   "title": "10-Q 2026-03-19",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000014/acn-20260228.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-03-19",
+   "source_id": "src-b616c719f42fbdf0",
+   "ticker": "ACN",
+   "title": "8-K 2026-03-19",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000013/acn-20260319.htm",
+   "verified": false
+  }
+ ],
+ "ticker": "ACN"
+}

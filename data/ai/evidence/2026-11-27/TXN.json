@@ -1,0 +1,508 @@
+{
+ "built_at": "2026-11-27T00:53:22.884238+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T12:13:00+00:00",
+   "source_id": "src-e39ff29e92585e4f",
+   "ticker": "TXN",
+   "title": "Can Capacity Expansion help Vicor Meet Rising AI Power Demand?",
+   "url": "https://finance.yahoo.com/technology/ai/articles/capacity-expansion-help-vicor-meet-121300058.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T11:05:14+00:00",
+   "source_id": "src-17cd5b8e5e22205f",
+   "ticker": "TXN",
+   "title": "Avantis U.S. Large Cap Value ETF (AVLV) Adds AT&T and Micron on Tuesday",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/avantis-u-large-cap-value-110514185.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T20:23:30+00:00",
+   "source_id": "src-9bf16407335dc017",
+   "ticker": "TXN",
+   "title": "What Sent Qualcomm Stock Higher?",
+   "url": "https://www.trefis.com/stock/qcom/articles/628621/what-sent-qualcomm-stock-higher/2026-11-25?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T18:47:51+00:00",
+   "source_id": "src-9ef77be9f28d0361",
+   "ticker": "TXN",
+   "title": "Analog Devices Just Plunged After Earnings. Is Its Dividend Now a Bargain?",
+   "url": "https://247wallst.com/investing/2026/11/25/analog-devices-just-plunged-after-earnings-is-its-dividend-now-a-bargain/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T16:32:56+00:00",
+   "source_id": "src-5493cfac40cde04f",
+   "ticker": "TXN",
+   "title": "Should You Buy The Dip In Texas Instruments Stock?",
+   "url": "https://www.trefis.com/stock/txn/articles/628760/should-you-buy-the-dip-in-texas-instruments-stock/2026-11-25?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T13:22:43+00:00",
+   "source_id": "src-b20e551fbdb3c498",
+   "ticker": "TXN",
+   "title": "Analog Devices Stock Just Had Its Worst Day Since 1998",
+   "url": "https://247wallst.com/investing/2026/11/25/analog-devices-stock-just-had-its-worst-day-since-1998/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T13:00:02+00:00",
+   "source_id": "src-5138fa7a89156658",
+   "ticker": "TXN",
+   "title": "Texas Instruments Incorporated (TXN) is Attracting Investor Attention: Here is What You Should Know",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/texas-instruments-incorporated-txn-attracting-130002775.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T11:00:50+00:00",
+   "source_id": "src-e5a535b6ea6e169d",
+   "ticker": "TXN",
+   "title": "41 ETFs Add to Texas Instruments (TXN) on Nov. 23",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/41-etfs-add-texas-instruments-110050012.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T09:49:00+00:00",
+   "source_id": "src-fd05608385dd98c4",
+   "ticker": "TXN",
+   "title": "Best Income Stocks to Buy for November 25th",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/best-income-stocks-buy-november-094900239.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 2780694734.481659,
+    "avg_vol20": 9595100.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 332.2799987792969,
+    "last_close": 270.19000244140625,
+    "last_date": "2026-11-25",
+    "low52": 165.35000610351562,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.6340489414451951,
+    "ret_1m": -0.1253439537783816,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "market",
+   "published_at": "2026-11-25",
+   "source_id": "src-256ad151e2ed28b8",
+   "ticker": "TXN",
+   "title": "시세 요약 2026-11-25",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T22:23:18+00:00",
+   "source_id": "src-c667780ef85bf1c7",
+   "ticker": "TXN",
+   "title": "Texas Instruments (TXN) Remains A Preferred Pick Despite Chip Oversupply Risk",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/texas-instruments-txn-remains-preferred-222318529.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T21:03:53+00:00",
+   "source_id": "src-07e02f04ce1d5e51",
+   "ticker": "TXN",
+   "title": "What Is The True Hidden Price Of Texas Instruments Stock?",
+   "url": "https://www.trefis.com/stock/txn/articles/628309/what-is-the-true-hidden-price-of-texas-instruments-stock/2026-11-24?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T20:46:53+00:00",
+   "source_id": "src-aefd4ade9f4cf35c",
+   "ticker": "TXN",
+   "title": "Why Is CEVA (CEVA) Stock Down Today? AI Chip Selloff Drags Shares",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/why-ceva-ceva-stock-down-204653822.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T17:31:12+00:00",
+   "source_id": "src-495a5a45425eca30",
+   "ticker": "TXN",
+   "title": "Why Is AMD (AMD) Stock Down Today? Hunterbrook Short Report Hits Shares",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/why-amd-amd-stock-down-173112516.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T17:31:09+00:00",
+   "source_id": "src-aef2e931eebf1f37",
+   "ticker": "TXN",
+   "title": "Why Is Microchip Technology (MCHP) Stock Down Today? Chip Sector Selloff Hits Peers",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/why-microchip-technology-mchp-stock-173109296.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T15:32:45+00:00",
+   "source_id": "src-b50a37ef7328425b",
+   "ticker": "TXN",
+   "title": "Texas Instruments (TXN) Stock Is Down 8.1% Today: Chip Sector Sell-Off",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/texas-instruments-txn-stock-down-153245668.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-09",
+   "source_id": "src-e2c3ef2dc5ea185f",
+   "ticker": "TXN",
+   "title": "8-K 2026-11-09",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000119312526453606/d180182d8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0000097476-26-000169",
+      "end": "2026-09-30",
+      "filed": "2026-10-23",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000097476-26-000169",
+      "end": "2026-09-30",
+      "filed": "2026-10-23",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0000097476-26-000169",
+      "end": "2026-09-30",
+      "filed": "2026-10-23",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000097476-26-000169",
+      "end": "2026-09-30",
+      "filed": "2026-10-23",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000097476-26-000169",
+      "end": "2026-09-30",
+      "filed": "2026-10-23",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "shares_as_of": "2026-10-14",
+    "shares_outstanding": 913770316,
+    "shares_provenance": {
+     "accn": "0000097476-26-000169",
+     "end": "2026-10-14",
+     "filed": "2026-10-23",
+     "form": "10-Q",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "capex": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 1653000000
+     },
+     "cfo": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 7642000000
+     },
+     "net_income": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 5950000000
+     },
+     "operating_income": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 6992000000
+     },
+     "revenue": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 16343000000
+     }
+    },
+    "ytd_quarter_end": "2026-09-30"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "financial",
+   "published_at": "2026-10-23",
+   "source_id": "src-b2c9e05ea40ff645",
+   "ticker": "TXN",
+   "title": "주식수와 최근 10-Q 누계 2026-09-30 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000169/",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-23",
+   "source_id": "src-10a8be54abbb6429",
+   "ticker": "TXN",
+   "title": "10-Q 2026-10-23",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000169/txn-20260930.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-21",
+   "source_id": "src-efe37b88c80fe546",
+   "ticker": "TXN",
+   "title": "8-K 2026-10-21",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000165/txn-20261021.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-09-17",
+   "source_id": "src-32146f8343066582",
+   "ticker": "TXN",
+   "title": "8-K 2026-09-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000095010326014118/dp253473_8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-24",
+   "source_id": "src-5ff50645f4884fab",
+   "ticker": "TXN",
+   "title": "10-Q 2026-07-24",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000152/txn-20260630.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-22",
+   "source_id": "src-f0762256b8f88669",
+   "ticker": "TXN",
+   "title": "8-K 2026-07-22",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000148/txn-20260722.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-02",
+   "source_id": "src-e34782336add8e8f",
+   "ticker": "TXN",
+   "title": "8-K 2026-06-02",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000095010326008325/dp247795_8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-04-24",
+   "source_id": "src-8b0856794f76b80f",
+   "ticker": "TXN",
+   "title": "10-Q 2026-04-24",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000101/txn-20260331.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-04-22",
+   "source_id": "src-5f2f4863d22ea5e9",
+   "ticker": "TXN",
+   "title": "8-K 2026-04-22",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000097/txn-20260422.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "filing",
+   "published_at": "2026-04-17",
+   "source_id": "src-1117d492c106281f",
+   "ticker": "TXN",
+   "title": "8-K 2026-04-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000094/txn-20260416.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 34585000000,
+    "capex": 4550000000,
+    "cfo": 7153000000,
+    "equity": 16273000000,
+    "liabilities": 18312000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 5001000000,
+    "operating_income": 6023000000,
+    "period_end": "2025-12-31",
+    "period_start": "2025-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000097476-26-000059",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000097476-26-000059",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000097476-26-000059",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000097476-26-000059",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000097476-26-000059",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000097476-26-000059",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000097476-26-000059",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000097476-26-000059",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 17682000000
+   },
+   "fetched_at": "2026-11-27T00:53:22.884238+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-06",
+   "source_id": "src-1691dc04703c4313",
+   "ticker": "TXN",
+   "title": "연간 재무 2025-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000059/",
+   "verified": false
+  }
+ ],
+ "ticker": "TXN"
+}
