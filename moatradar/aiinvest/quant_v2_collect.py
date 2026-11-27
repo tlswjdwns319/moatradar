@@ -20,7 +20,7 @@ def derive(pack):
              i.get("ticker")==pack.get("ticker") and v2.stamp(i.get("fetched_at")) and
              v2.stamp(i["fetched_at"])<=built]
     classes = [(i,SIC.get(i.get("data",{}).get("sec_sic"))) for i in items
-               if i.get("kind")=="filing" and str(i.get("url","")).startswith("https://www.sec.gov/")]
+               if i.get("kind")=="financial" and str(i.get("url","")).startswith("https://data.sec.gov/submissions/")]
     classes = [(i,p) for i,p in classes if p]
     if not classes or len({p for _,p in classes})!=1:
         return pack
