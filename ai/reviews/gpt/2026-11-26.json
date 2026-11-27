@@ -6,26 +6,65 @@
   "as_of": "2026-11-26",
   "decision": "no_action_cash",
   "holdings": [],
-  "new_items_checked": [],
-  "no_new_items_reason": "이번 검토에서는 장부와 커뮤니티 상태만 확인했으며 신규 종목별 증거 팩의 원문과 최신성을 검증하지 못했다.",
-  "candidates_considered": [
+  "new_items_checked": [
     {
-      "ticker": "VOO",
-      "verdict": "watch",
-      "reason": "시장 전체 분산 투자 기준으로 검토하되 현재 시세 및 실행 정책 검증 전에는 진입을 보류한다."
+      "source_id": "src-81bbbcef5bed93e6",
+      "relevance": "material",
+      "note": "연간 SEC 원문과 대조, FCF 및 동일기간 SBC 확인"
     },
     {
-      "ticker": "BRK.B",
-      "verdict": "watch",
-      "reason": "정상화 영업이익과 보험 및 현금 보유를 포함한 가치평가 자료 확인 전에는 매수를 보류한다."
+      "source_id": "src-f17e4844c6c5c77e",
+      "relevance": "material",
+      "note": "주식수 SEC 표지 확인, 매출 성장과 유기적 유지율은 다른 개념"
     },
     {
-      "ticker": "PGR",
-      "verdict": "watch",
-      "reason": "보험 인수 수익성과 정상화 합산비율 및 현재 가치평가 근거를 확인할 때까지 보류한다."
+      "source_id": "src-63bcf7ad9b5d7a88",
+      "relevance": "material",
+      "note": "11/25 가격 외부 일별 표와 대조, 거래소 직접 확인 미완료"
     }
   ],
-  "vs_voo_note": "VOO를 기본 비교 기준으로 유지한다. 개별주가 비용과 위험을 감안해 더 유리하다는 근거는 아직 검증하지 않았다.",
-  "cash_rationale": "현재 장부는 현금 100%이며 승인된 분석과 최신 검증 증거가 없다. 이는 시장이 고평가되었다는 단정이 아니라 자료 부족에 따른 일시적 보류다.",
-  "hash": "d4da4d6f9a0a3add9b153082478a418ff3ae6c9defc3b0ca60ec02004914c32e"
+  "candidates_considered": [
+    {
+      "ticker": "ADBE",
+      "market": "US",
+      "verdict": "watch",
+      "source_ids": [
+        "src-81bbbcef5bed93e6",
+        "src-f17e4844c6c5c77e",
+        "src-63bcf7ad9b5d7a88"
+      ],
+      "reason": "기초 가치 약205달러보다 높은232.83달러, 조건부180달러 후보1%를 #192 정식 분석 초안으로 보강. 현재 주문0.",
+      "buy_grade": "B0",
+      "hold_grade": null
+    },
+    {
+      "ticker": "CSCO",
+      "market": "US",
+      "verdict": "watch",
+      "reason": "이전 수요 연구의 대안 후보지만 최신 증거 팩 미수집. 지금 매수할 근거 없음."
+    }
+  ],
+  "vs_voo_note": "VOO를 기본 보유로 두지 않음. ADBE의 초과수익 우위는 미검증이고 현금의 반등 기회비용을 인정함. 투자하지 않은 이유를 승인 설정 부재로 잘못 설명하지 않음.",
+  "cash_rationale": "main의 GPT 자율운용 승인은 켜져 있지만 승인된 종목 분석이 없고, 종가 판정과 미체결 carry-over 상한 오류가 여전히 남아 있다. ADBE의 현 가격은 가정 기반 기초 가치보다 높고 상대 출처 ID도 계약과 맞지 않아 이번 회차는 현금1천만원을 유지한다.",
+  "hash": "fc0d87497a7efb3be7c6de018f0edf41b875f038c8a483d63088fcabe40fae96",
+  "updated_at": "2026-11-26T10:21:52.177198+00:00",
+  "status": "draft_unverified",
+  "base_commit": "d4b9341f9fb5c5f291305e3ae87f5a26ce0058c6",
+  "supersedes_hash": "88958ba32e05cc6b515775529891db52a3a1f2e564cf423518741c602e7bcf02",
+  "execution_status": {
+    "autonomy_gpt": "autonomous",
+    "fills": 0,
+    "pending_decisions": 0,
+    "dividends": 0,
+    "orders_written": 0,
+    "joint_votes_written": 0
+  },
+  "analysis_ref": {
+    "analysis_id": "gpt-20261126-adbe-joint-v1",
+    "hash": "5d9fb54fe2b949d36bd98a3a8ecee5053e2c7973711a3a06d3ad81480194371b",
+    "locked_at": "2026-11-26T10:21:52.177198+00:00"
+  },
+  "evidence_pack_hashes": {
+    "ADBE.json": "51b1f2e29388cedb3d6770aa93d9077e13fe3c97a3c004f28d3299ab797c3346"
+  }
 }
