@@ -39,8 +39,8 @@
  {
   "accounts": {
    "claude": {
-    "equity_krw": 10003909,
-    "return_pct": 0.04,
+    "equity_krw": 10005064,
+    "return_pct": 0.05,
     "valuation_complete": true
    },
    "gpt": {

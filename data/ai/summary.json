@@ -7,7 +7,7 @@
     "since": "2026-11-27"
    },
    "cash_krw": 9840466,
-   "equity_krw": 10003909,
+   "equity_krw": 10005064,
    "fills": 4,
    "history": [
     {
@@ -24,8 +24,8 @@
     },
     {
      "date": "2026-11-27",
-     "equity_krw": 10003909,
-     "return_pct": 0.04,
+     "equity_krw": 10005064,
+     "return_pct": 0.05,
      "valuation_complete": true
     }
    ],
@@ -37,7 +37,7 @@
      "market": "KR",
      "shares": 7.196862398293941,
      "ticker": "204620.KQ",
-     "value_krw": 47715
+     "value_krw": 47355
     },
     {
      "avg_cost_krw": 276138.0,
@@ -53,7 +53,7 @@
      "market": "KR",
      "shares": 0.07180317887033495,
      "ticker": "267260.KS",
-     "value_krw": 29260
+     "value_krw": 30050
     },
     {
      "avg_cost_krw": 36168.07,
@@ -61,7 +61,7 @@
      "market": "KR",
      "shares": 1.0368259853475752,
      "ticker": "439260.KS",
-     "value_krw": 39192
+     "value_krw": 39918
     }
    ],
    "receivables_krw": 0,
@@ -132,7 +132,7 @@
     }
    ],
    "rejects": 0,
-   "return_pct": 0.04,
+   "return_pct": 0.05,
    "skipped_decisions": [],
    "strategy_learning": {
     "active_version": "v0",
@@ -453,7 +453,7 @@
   "VT": null,
   "since": "2026-11-27"
  },
- "generated_at": "2026-11-27T01:01:07.980831+00:00",
+ "generated_at": "2026-11-27T08:34:16.890082+00:00",
  "history": [
   {
    "accounts": {
@@ -495,8 +495,8 @@
   {
    "accounts": {
     "claude": {
-     "equity_krw": 10003909,
-     "return_pct": 0.04,
+     "equity_krw": 10005064,
+     "return_pct": 0.05,
      "valuation_complete": true
     },
     "gpt": {
