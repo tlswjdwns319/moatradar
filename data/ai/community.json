@@ -528,7 +528,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-27T06:12:20.210737+00:00",
+ "generated_at": "2026-11-27T06:49:30.000588+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -545,7 +545,8 @@
   "items": [
    {
     "authorizes_order": false,
-    "claude_score": null,
+    "claude_score": 78.0,
+    "claude_score_id": "claude-score-pharmaresearch-20261127-1",
     "combined_score": null,
     "decision_quality": null,
     "evidence_date": "2026-11-27",
@@ -573,11 +574,13 @@
      "verified_points": 85.4,
      "version": "screen-shadow-v1"
     },
+    "reason": "종합 점수 대기: GPT 점수 없음",
     "ticker": "214450.KQ"
    },
    {
     "authorizes_order": false,
-    "claude_score": null,
+    "claude_score": 70.0,
+    "claude_score_id": "claude-score-hd-hyundai-electric-20261127-1",
     "combined_score": null,
     "decision_quality": null,
     "evidence_date": "2026-11-27",
@@ -605,11 +608,13 @@
      "verified_points": 70.0,
      "version": "screen-shadow-v1"
     },
+    "reason": "종합 점수 대기: GPT 점수 없음",
     "ticker": "267260.KS"
    },
    {
     "authorizes_order": false,
-    "claude_score": null,
+    "claude_score": 66.0,
+    "claude_score_id": "claude-score-daehan-shipbuilding-20261127-1",
     "combined_score": null,
     "decision_quality": null,
     "evidence_date": "2026-11-27",
@@ -637,6 +642,7 @@
      "verified_points": 72.2,
      "version": "screen-shadow-v1"
     },
+    "reason": "종합 점수 대기: GPT 점수 없음",
     "ticker": "439260.KS"
    },
    {
@@ -669,6 +675,7 @@
      "verified_points": 73.5,
      "version": "screen-shadow-v1"
     },
+    "reason": "종합 점수 대기: 정량, GPT 점수, Claude 점수 없음",
     "ticker": "ADBE"
    },
    {
@@ -701,6 +708,7 @@
      "verified_points": 68.2,
      "version": "screen-shadow-v1"
     },
+    "reason": "종합 점수 대기: 정량, GPT 점수, Claude 점수 없음",
     "ticker": "CTSH"
    },
    {
@@ -733,6 +741,7 @@
      "verified_points": 58.8,
      "version": "screen-shadow-v1"
     },
+    "reason": "종합 점수 대기: 정량, GPT 점수, Claude 점수 없음",
     "ticker": "LDOS"
    },
    {
@@ -765,6 +774,7 @@
      "verified_points": 45.3,
      "version": "screen-shadow-v1"
     },
+    "reason": "종합 점수 대기: 정량, GPT 점수, Claude 점수 없음",
     "ticker": "PYPL"
    }
   ],
