@@ -2,7 +2,7 @@
 import json
 import os
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from . import decision as D, ledger as L, store
 
@@ -47,16 +47,34 @@ SESSION = {"US": ("America/New_York", (9, 30), (16, 0)), "KR": ("Asia/Seoul", (9
 QUOTE_MAX_AGE = timedelta(minutes=30)       # 이보다 오래된 시세는 장중 체결에 쓰지 않는다(휴장일, 거래정지, 지연)
 
 
+def _us_early_close(d):
+    """미국 정규장 조기 마감일(13:00 ET): 추수감사절 다음 날, 12/24와 7/3(평일일 때)."""
+    if d.weekday() >= 5:
+        return False
+    if (d.month, d.day) in ((12, 24), (7, 3)):
+        return True
+    thanksgiving = [x for x in (date(d.year, 11, n) for n in range(1, 31)) if x.weekday() == 3][3]
+    return d == thanksgiving + timedelta(days=1)
+
+
+def _close_hm(market, local_day):
+    if market == "US" and _us_early_close(local_day):
+        return (13, 0)
+    return SESSION[market][2]
+
+
 def session_open(market, now):
-    """정규장 시간대인가(평일, 거래소 현지 시각 기준, 서머타임 반영). 공휴일은 시세 신선도 검사가 걸러낸다."""
+    """정규장 시간대인가(평일, 거래소 현지 시각 기준, 서머타임과 미국 조기 마감 반영). 공휴일은 시세 신선도 검사가 걸러낸다."""
     from zoneinfo import ZoneInfo
-    tz, (h0, m0), (h1, m1) = SESSION[market]
+    tz, (h0, m0), _ = SESSION[market]
     t = now.astimezone(ZoneInfo(tz))
-    return t.weekday() < 5 and (h0, m0) <= (t.hour, t.minute) < (h1, m1)
+    return t.weekday() < 5 and (h0, m0) <= (t.hour, t.minute) < _close_hm(market, t.date())
 
 
 def quote_usable(market, now, q):
-    return bool(q) and session_open(market, now) and timedelta(0) <= now - q["time"] <= QUOTE_MAX_AGE and q["price"] > 0
+    """지금이 정규장이고 시세 자체의 시각도 같은 정규장 안에 있어야 한다(마감 뒤 마지막 값, 전일 값 배제)."""
+    return bool(q) and session_open(market, now) and session_open(market, q["time"]) \
+        and q["time"].date() == now.date() and timedelta(0) <= now - q["time"] <= QUOTE_MAX_AGE and q["price"] > 0
 
 
 def live_fetch(fetch, quote, now):

@@ -97,3 +97,15 @@ def test_mark_fetch_values_positions_with_live_quote_while_fills_stay_on_daily_b
     base, _ = E.run(root, ["claude"], LIVE, fetch=fake, fetch_events=noev)
     pos = lambda s: s["accounts"]["claude"]["equity_krw"]
     assert pos(summ) > pos(base)                                                       # 평가는 실시간 600 기준으로 올라간다(기준 봉 종가보다 높게 가정)
+
+
+def test_us_early_close_and_quote_time_in_session():
+    day = lambda h, m: datetime(2026, 11, 27, h, m, tzinfo=UTC)          # 추수감사절 다음 날, EST 13:00 = 18:00 UTC 조기 마감
+    assert E.session_open("US", day(17, 59)) and not E.session_open("US", day(18, 0)) and not E.session_open("US", day(19, 0))
+    assert E.session_open("US", datetime(2026, 11, 30, 20, 0, tzinfo=UTC))                              # 다음 월요일은 정상 16:00 마감
+    assert E.session_open("US", datetime(2026, 12, 24, 17, 0, tzinfo=UTC)) and not E.session_open("US", datetime(2026, 12, 24, 19, 0, tzinfo=UTC))
+    assert not E.session_open("US", datetime(2026, 7, 3, 18, 30, tzinfo=UTC)) and E.session_open("US", datetime(2026, 7, 3, 16, 0, tzinfo=UTC))
+    assert not E.quote_usable("US", day(18, 10), {"price": 100.0, "time": day(18, 5)})                 # 조기 마감 뒤 시세
+    assert not E.quote_usable("US", day(15, 0), {"price": 100.0, "time": day(14, 20)})                 # 시세 시각이 개장 전(전일 값 따위)
+    assert E.quote_usable("US", day(15, 0), {"price": 100.0, "time": day(14, 40)})
+    assert not E.quote_usable("US", datetime(2026, 11, 30, 15, 0, tzinfo=UTC), {"price": 100.0, "time": datetime(2026, 11, 27, 17, 50, tzinfo=UTC)})  # 전 거래일 장중 값
