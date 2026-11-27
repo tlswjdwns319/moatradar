@@ -528,7 +528,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-27T17:38:23.235864+00:00",
+ "generated_at": "2026-11-27T17:40:15.214486+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -779,6 +779,21 @@
      "ticker": "214450.KQ",
      "verified_points": 85.4,
      "version": "screen-shadow-v1"
+    },
+    "quant_v2": {
+     "authorizes_order": false,
+     "components": {},
+     "coverage": 0,
+     "mode": "shadow",
+     "possible_range": [
+      0,
+      100
+     ],
+     "profile": null,
+     "reason": "classification_missing_or_unverified",
+     "score": null,
+     "verified_points": 0,
+     "version": "screen-shadow-v2"
     },
     "screening": {
      "authorizes_order": false,
@@ -1043,6 +1058,21 @@
      "verified_points": 70.0,
      "version": "screen-shadow-v1"
     },
+    "quant_v2": {
+     "authorizes_order": false,
+     "components": {},
+     "coverage": 0,
+     "mode": "shadow",
+     "possible_range": [
+      0,
+      100
+     ],
+     "profile": null,
+     "reason": "classification_missing_or_unverified",
+     "score": null,
+     "verified_points": 0,
+     "version": "screen-shadow-v2"
+    },
     "screening": {
      "authorizes_order": false,
      "evidence_date": "2026-11-27",
@@ -1303,6 +1333,21 @@
      "ticker": "439260.KS",
      "verified_points": 72.2,
      "version": "screen-shadow-v1"
+    },
+    "quant_v2": {
+     "authorizes_order": false,
+     "components": {},
+     "coverage": 0,
+     "mode": "shadow",
+     "possible_range": [
+      0,
+      100
+     ],
+     "profile": null,
+     "reason": "classification_missing_or_unverified",
+     "score": null,
+     "verified_points": 0,
+     "version": "screen-shadow-v2"
     },
     "screening": {
      "authorizes_order": false,
@@ -1565,6 +1610,21 @@
      "verified_points": 88.5,
      "version": "screen-shadow-v1"
     },
+    "quant_v2": {
+     "authorizes_order": false,
+     "components": {},
+     "coverage": 0,
+     "mode": "shadow",
+     "possible_range": [
+      0,
+      100
+     ],
+     "profile": null,
+     "reason": "classification_missing_or_unverified",
+     "score": null,
+     "verified_points": 0,
+     "version": "screen-shadow-v2"
+    },
     "screening": {
      "authorizes_order": false,
      "evidence_date": "2026-11-27",
@@ -1825,6 +1885,21 @@
      "ticker": "CTSH",
      "verified_points": 83.2,
      "version": "screen-shadow-v1"
+    },
+    "quant_v2": {
+     "authorizes_order": false,
+     "components": {},
+     "coverage": 0,
+     "mode": "shadow",
+     "possible_range": [
+      0,
+      100
+     ],
+     "profile": null,
+     "reason": "classification_missing_or_unverified",
+     "score": null,
+     "verified_points": 0,
+     "version": "screen-shadow-v2"
     },
     "screening": {
      "authorizes_order": false,
@@ -2087,6 +2162,21 @@
      "verified_points": 73.8,
      "version": "screen-shadow-v1"
     },
+    "quant_v2": {
+     "authorizes_order": false,
+     "components": {},
+     "coverage": 0,
+     "mode": "shadow",
+     "possible_range": [
+      0,
+      100
+     ],
+     "profile": null,
+     "reason": "classification_missing_or_unverified",
+     "score": null,
+     "verified_points": 0,
+     "version": "screen-shadow-v2"
+    },
     "screening": {
      "authorizes_order": false,
      "evidence_date": "2026-11-27",
@@ -2347,6 +2437,21 @@
      "ticker": "PYPL",
      "verified_points": 60.3,
      "version": "screen-shadow-v1"
+    },
+    "quant_v2": {
+     "authorizes_order": false,
+     "components": {},
+     "coverage": 0,
+     "mode": "shadow",
+     "possible_range": [
+      0,
+      100
+     ],
+     "profile": null,
+     "reason": "classification_missing_or_unverified",
+     "score": null,
+     "verified_points": 0,
+     "version": "screen-shadow-v2"
     },
     "screening": {
      "authorizes_order": false,
