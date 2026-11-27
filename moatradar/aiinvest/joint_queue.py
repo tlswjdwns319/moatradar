@@ -10,7 +10,7 @@ from datetime import timedelta
 
 from . import decision as D, joint as J
 
-STRATEGY = "joint-screen-v1"
+STRATEGY = "joint-screen-v2"
 
 
 def _slug(t):
@@ -118,10 +118,13 @@ def build_threads(items, scores, authored, now, available, existing_ids=(), hori
                     why = "가용 비중 없음 또는 불명"
                 else:
                     weights.append(aw)
-                    refs = {w: _analysis_ref(authored, w, t) for w in J.AUTHORS}
-                    missing = [w for w, r in refs.items() if r is None]
-                    if missing:
-                        why = "승인된 공동 분석 없음: " + ", ".join(missing)
+                    refs = {}
+                    for w_ in J.AUTHORS:
+                        rec = scores.get((w_, t)) or {}
+                        if not rec.get("score_id") or not rec.get("created_at"):
+                            why = f"{w_} 점수 기록 식별 정보 없음"
+                            break
+                        refs[w_] = {"analysis_id": rec["score_id"], "hash": J.score_hash(rec), "locked_at": rec["created_at"]}
         if why:
             skipped.append({"ticker": t, "reason": why})
             continue
@@ -133,7 +136,7 @@ def build_threads(items, scores, authored, now, available, existing_ids=(), hori
         pid = f"screen-{_slug(t)}-{now.strftime('%Y%m%d')}-{digest}"[:64]
         if pid in existing_ids:
             continue
-        th = {"proposal_id": pid, "proposer": "claude", "created_at": now.isoformat(), "order": order, "analyses": refs, "messages": [], "votes": [], "status": "open"}
+        th = {"proposal_id": pid, "proposer": "claude", "created_at": now.isoformat(), "order": order, "analyses": refs, "basis": "score", "messages": [], "votes": [], "status": "open"}
         errs = [e for e in J.validate_thread(th, now, authored)]
         if errs:
             skipped.append({"ticker": t, "reason": "스레드 검증 실패: " + "; ".join(errs[:2])})
