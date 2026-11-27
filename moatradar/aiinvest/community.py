@@ -181,6 +181,20 @@ def _load_scores(authored, known):
     return best, rejected
 
 
+def _hard_risk(scores, t):
+    """양측 독립 점수 기록의 hard_risk.cleared가 모두 true일 때만 False(중대 위험 없음 확인). 한쪽이라도 false면 True, 그 외는 None(미확인, 통과 아님).
+    cleared=true에는 무엇을 확인했는지 notes 20자 이상이 있어야 한다."""
+    vals = []
+    for au in ("gpt", "claude"):
+        h = ((scores or {}).get((au, t)) or {}).get("hard_risk")
+        if not isinstance(h, dict) or not isinstance(h.get("cleared"), bool):
+            return None
+        if h["cleared"] and not (isinstance(h.get("notes"), str) and len(h["notes"].strip()) >= 20):
+            return None
+        vals.append(h["cleared"])
+    return False if all(vals) else True
+
+
 def joint_screen(root, analyses, scores=None):
     """공동 분석 후보별 정량 심사 shadow(UI joint_screen.items). 실제 증거와 독립 점수 및 판단력 기록만 사용한다. 결측 점수를 만들지 않는다."""
     from . import screen as SC
@@ -234,7 +248,7 @@ def joint_screen(root, analyses, scores=None):
                 "score": sum(values) / 2 if all(v is not None for v in values) else None}
             q = (item["quant"] or {}).get("score")
             if q is not None and item["gpt_score"] is not None and item["claude_score"] is not None:
-                sz = SC.recommend_size(q, item["gpt_score"], item["claude_score"])
+                sz = SC.recommend_size(q, item["gpt_score"], item["claude_score"], hard_risk=_hard_risk(scores, t), available_weight=SC.DAILY_BUY_CAP)
                 item["combined_score"] = sz["score"]
                 item["sizing"] = sz
             else:
