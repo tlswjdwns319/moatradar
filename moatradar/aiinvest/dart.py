@@ -76,3 +76,20 @@ def corp_names():
 def filings(corp_code, bgn, end, page_count=100):
     j = json.loads(_get("list.json", {"corp_code": corp_code, "bgn_de": bgn, "end_de": end, "page_count": page_count}).decode("utf-8"))
     return j.get("status"), j.get("list") or []
+
+
+def v2_history(corp_code, now_year):
+    """Separate historical observations; retain actual filing receipts and accounting scope."""
+    latest=annual_facts(corp_code,now_year)
+    yr,div=latest["year"],latest["fs_div"]
+    out=[latest]
+    status,_,rows=financials(corp_code,yr-3,div)
+    if status=="000" and rows:
+        out.append({"year":yr-3,"fs_div":div,"fin_rows":rows,"shares_rows":[]})
+    return out
+
+def industry(corp_code):
+    j=json.loads(_get("company.json",{"corp_code":corp_code}).decode("utf-8"))
+    if j.get("status")!="000" or not j.get("induty_code"):
+        raise ValueError("DART industry unavailable")
+    return {"induty_code":str(j["induty_code"]),"corp_code":corp_code}
