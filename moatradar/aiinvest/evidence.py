@@ -81,6 +81,8 @@ def parse_sec_filings(j, ticker, fetched_at, forms=("10-K", "10-Q", "8-K", "20-F
         out.append(make_item("filing", ticker, acc, f"{form} {date}", url, date, fetched_at, {"form": form}))
         if len(out) >= limit:
             break
+    if str(j.get("sic","")).isdigit() and cik:
+        out.append(make_item("financial", ticker, "sec-sic", "SEC industry classification", f"https://data.sec.gov/submissions/CIK{cik.zfill(10)}.json", None, fetched_at, {"sec_sic": int(j["sic"])}))
     return out
 
 
