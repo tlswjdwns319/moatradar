@@ -37,6 +37,9 @@ jobs:
       - name: Refresh display prices independently of fills
         continue-on-error: true
         run: python -m moatradar.aiinvest.stock_history
+      - name: Record read-only account valuations independently of fills
+        continue-on-error: true
+        run: python -m moatradar.aiinvest.valuation_history
       - name: Refresh company profiles for newly held symbols
         continue-on-error: true
         run: python .github/scripts/update-stock-profiles.py .
@@ -49,7 +52,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "filled=no" >> "$GITHUB_OUTPUT"
           else
-            if git diff --cached --name-only | grep -Ev '^(data/ai/stock_history\.json|data/paper/company_profiles\.json)$' | grep -q .; then
+            if git diff --cached --name-only | grep -Ev '^(data/ai/stock_history\.json|data/ai/account_valuations\.json|data/paper/company_profiles\.json)$' | grep -q .; then
               echo "filled=yes" >> "$GITHUB_OUTPUT"
             else
               echo "filled=no" >> "$GITHUB_OUTPUT"
