@@ -153,6 +153,11 @@ def exec_main():
     from . import joint
     accounts = ["gpt", "claude"] + (["joint"] if joint.auth_status("ai")["verified"] else [])      # 공동 계좌는 서명 인증이 검증된 뒤에만 장부가 생긴다
     summ, fills = execute.run(root, accounts, datetime.now(timezone.utc), gate=gate)
+    from . import stock_history
+    try:
+        stock_history.update(root, datetime.now(timezone.utc), lambda t: execute.yahoo_daily(t, rng="5y"))
+    except Exception as exc:
+        print("[stock_history]", type(exc).__name__)
     print(f"체결 {len(fills)}건")
     print(json.dumps(summ, ensure_ascii=False, indent=1)[:3000])
     return 0
