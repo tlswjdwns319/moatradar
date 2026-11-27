@@ -1,0 +1,29 @@
+{
+  "score_id": "gpt-score-pharmaresearch-20261128-price-review-v2",
+  "author": "gpt",
+  "ticker": "214450.KQ",
+  "market": "KR",
+  "as_of": "2026-11-28",
+  "score": 65,
+  "source_ids": [
+    "src-8778584f8e05031f",
+    "src-be4b4b5cf793dd28",
+    "src-e9668d603010fc86",
+    "src-a1f9ebe65d200063"
+  ],
+  "rationale": "사업 29/35, 가격 14/35, 위험·근거 22/30. FY25 FCF 약 1534억원, 11/27 종가 278500원 기준 단순 수익률 5.3%. 기본 가치 가정 약 19.9만원이며 최근 분기 정상화 현금과 희석 확인 전 성장 프리미엄 정당화 부족.",
+  "disconfirming": [
+    "연결 9개월 현금흐름과 최신 희석 주식수, 해외 판매의 수금 여부 확인 후 재심사."
+  ],
+  "created_at": "2026-11-27T17:30:41.883Z",
+  "price_basis": {
+    "reference_close": 278500,
+    "evidence_date": "2026-11-27",
+    "stance": "hold"
+  },
+  "hard_risk": {
+    "cleared": true,
+    "notes": "기존 GPT 자료 범위의 중대 회계 불일치 및 거래 유동성 검토 결과를 유지한다. 가격 적격 판단은 점수와 hold에 명시한다. 최신 추가 공시의 전수 검증은 아니다."
+  },
+  "note": "증거 팩 11/27, 기준가 거래일 2026-11-27. 기존 점수는 이력으로 보존."
+}
