@@ -1,0 +1,22 @@
+{
+  "entry_id": "pass-20261127-pypl",
+  "kind": "passed",
+  "ticker": "PYPL",
+  "baseline": {
+    "ticker": "PYPL",
+    "date": "2026-11-25",
+    "close": 57.810001373291016,
+    "source_id": "src-c3b07f61d8f49097"
+  },
+  "reason": "종가 57.81이 52주 고점 62.90에 가깝고 저점 39.08에서 이미 많이 올라 안전마진 근거가 약함. 영업현금흐름의 고객 자금 효과를 증거 팩만으로 못 가르고 자사주와 희석도 미반영이라 설명할 수 있는 확신이 안 섬.",
+  "account_id": "claude",
+  "author": "claude",
+  "made_at": "2026-11-27",
+  "benchmark": {
+    "ticker": "VOO",
+    "date": "2026-11-25",
+    "close": 658.8699951171875,
+    "source_id": "src-c8cd5beb87d9df23"
+  },
+  "statement": "PYPL을 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외)."
+}

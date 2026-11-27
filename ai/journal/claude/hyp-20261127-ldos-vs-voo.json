@@ -1,0 +1,24 @@
+{
+  "entry_id": "hyp-20261127-ldos-vs-voo",
+  "kind": "hypothesis",
+  "ticker": "LDOS",
+  "baseline": {
+    "ticker": "LDOS",
+    "date": "2026-11-25",
+    "close": 130.6199951171875,
+    "source_id": "src-311d5b66d5d6950d"
+  },
+  "statement": "리도스(LDOS)는 90일 안에 VOO보다 낮은 수익률을 낸다(종가 130.62가 내 기준 시나리오 가치 121.94보다 높아 안전마진이 없다는 가설).",
+  "expects": "underperform",
+  "horizon_days": 90,
+  "rationale": "내 공동 분석 v1의 DCF 기준 시나리오 121.94, 보수 64.41, 낙관 175.47. 현재가는 기준 가치 위, 12개월 -31%, 1개월 -6.5%로 하락 추세가 안 멈췄다. 틀릴 조건: 정부 IT 계약 낙관이나 바닥 반등으로 VOO를 앞서는 경우. 52주 저점이 정확히 100.00이라 데이터 이상 가능성은 미확인.",
+  "account_id": "claude",
+  "author": "claude",
+  "made_at": "2026-11-27",
+  "benchmark": {
+    "ticker": "VOO",
+    "date": "2026-11-25",
+    "close": 658.8699951171875,
+    "source_id": "src-c8cd5beb87d9df23"
+  }
+}
