@@ -65,3 +65,12 @@ def test_partial_sell_fill_shares_and_learning_cost_split():
     assert t[0]["cost_krw"] == 5000.0 and t[0]["pnl_krw"] == 4995.0 and t[0]["outcome"] == "win"
     assert t[1]["cost_krw"] == 5000.0 and t[1]["pnl_krw"] == -1000.0
     assert t[0]["sell_fill_id"] != t[1]["sell_fill_id"]
+
+
+def test_decision_hash_distinguishes_partial_and_full_sell_and_keeps_legacy():
+    from moatradar.aiinvest import decision as D
+    base = {"account_id": "claude", "ticker": "X", "market": "KR", "currency": "KRW", "action": "sell", "order_type": "now", "strategy_version": "v"}
+    legacy = D.decision_hash(base)
+    assert legacy == D.decision_hash({**base, "sell_fraction": None})        # 필드가 없으면 옛 해시와 동일
+    assert D.decision_hash({**base, "sell_fraction": 0.5}) != D.decision_hash({**base, "sell_fraction": 1.0}) != legacy
+    assert D.decision_hash({**base, "sell_fraction": 0.5}) != D.decision_hash({**base, "sell_fraction": 0.5, "source_order_hash": "a" * 64})
