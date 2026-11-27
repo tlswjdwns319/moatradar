@@ -288,6 +288,34 @@ def joint_screen(root, analyses, scores=None, capacity=None):
                                  "evidence_date": used,
                                  "score_ids": {au: item.get(au + "_score_id") for au in ("gpt", "claude")},
                                  "requires_ai": any(x.startswith(("gpt_", "claude_")) for x in missing)}
+            if pack is not None and q is not None and all(item[au + '_score'] is not None for au in ('gpt', 'claude')):
+                # Price approval belongs to the screening record, not a later valuation round.
+                from .joint_queue import observed_prices
+                px = observed_prices([item], root).get(t)
+                ceilings = {}
+                missing_price = []
+                for au in ("gpt", "claude"):
+                    ap = ((scores or {}).get((au, t)) or {}).get("approval") or {}
+                    cap = ap.get("max_buy_price")
+                    if isinstance(cap, (int, float)) and not isinstance(cap, bool) and 0 < cap < float("inf"):
+                        ceilings[au] = cap
+                    else:
+                        missing_price.append(au)
+                price_status = "pending"
+                if px is not None and len(ceilings) == 2:
+                    price_status = "eligible" if px <= min(ceilings.values()) else "watch"
+                item["price_screen"] = {"status": price_status, "reference_close": px,
+                                        "ceilings": ceilings, "missing": missing_price,
+                                        "authorizes_order": False}
+                if price_status != "eligible":
+                    item["screening"]["status"] = "pending" if price_status == "pending" or missing else "watch"
+                    item["screening"]["missing"].extend(au + "_price_approval" for au in missing_price)
+                    if px is None:
+                        item["screening"]["missing"].append("reference_price")
+                    item["screening"]["requires_ai"] = bool(missing_price) or item["screening"]["requires_ai"]
+                    if (item.get("sizing") or {}).get("status") == "proposal_ready":
+                        item["sizing"]["status"] = "price_pending" if price_status == "pending" else "price_watch"
+                        item["sizing"]["reason"] = "price_approval_missing" if price_status == "pending" else "reference_above_approved_ceiling"
             items.append(item)
     return {"version": SC.VERSION, "mode": "shadow", "items": sorted(items, key=lambda x: x["ticker"])}
 
