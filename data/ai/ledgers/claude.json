@@ -1,6 +1,6 @@
 {
  "account_id": "claude",
- "cash_krw": 9699700.0,
+ "cash_krw": 9599614.58081177,
  "dividends": [],
  "fills": [
   {
@@ -92,6 +92,24 @@
    "shares": 0.15839261290254789,
    "side": "buy",
    "ticker": "VOO"
+  },
+  {
+   "amount_krw": 99985.43375447446,
+   "currency": "USD",
+   "date": "2026-11-27",
+   "decision_hash": "087d3575bb769059a1f2f0d83c45bbe45107ae33b267f7a38892dab2d5edd37d",
+   "decision_id": "claude-ord-claude-adbe-buy-20261127-1",
+   "effective_at": "2026-11-27T16:37:12.396545+00:00",
+   "fee_krw": 99.98543375447447,
+   "fill_id": "fill-66abe6cbaaae8d0e",
+   "market": "US",
+   "observed_at": "2026-11-27T15:28:09.036352+00:00",
+   "price_krw": 314209.2734698645,
+   "received_at": "2026-11-27T15:28:09.008994+00:00",
+   "recorded_at": "2026-11-27T16:37:12.396545+00:00",
+   "shares": 0.3182128670179557,
+   "side": "buy",
+   "ticker": "ADBE"
   }
  ],
  "positions": {
@@ -122,6 +140,13 @@
    "market": "KR",
    "opened": "2026-11-27",
    "shares": 1.0368259853475752
+  },
+  "ADBE": {
+   "avg_cost_krw": 314209.2734698645,
+   "currency": "USD",
+   "market": "US",
+   "opened": "2026-11-27",
+   "shares": 0.3182128670179557
   },
   "VOO": {
    "avg_cost_krw": 887825.4952869581,

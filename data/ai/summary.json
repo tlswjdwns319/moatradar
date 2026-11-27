@@ -4,19 +4,19 @@
    "benchmarks": {
     "VOO": {
      "from": "2026-11-27",
-     "return_pct": -0.98,
+     "return_pct": -0.61,
      "to": "2026-11-27"
     },
     "VT": {
      "from": "2026-11-27",
-     "return_pct": -0.88,
+     "return_pct": -0.61,
      "to": "2026-11-27"
     },
     "since": "2026-11-27"
    },
-   "cash_krw": 9699700,
-   "equity_krw": 9998037,
-   "fills": 5,
+   "cash_krw": 9599615,
+   "equity_krw": 9998385,
+   "fills": 6,
    "history": [
     {
      "date": "2026-11-25",
@@ -32,7 +32,7 @@
     },
     {
      "date": "2026-11-27",
-     "equity_krw": 9998037,
+     "equity_krw": 9998385,
      "return_pct": -0.02,
      "valuation_complete": true
     }
@@ -72,16 +72,40 @@
      "value_krw": 37533
     },
     {
+     "avg_cost_krw": 314209.27,
+     "currency": "USD",
+     "market": "US",
+     "shares": 0.3182128670179557,
+     "ticker": "ADBE",
+     "value_krw": 99935
+    },
+    {
      "avg_cost_krw": 887825.5,
      "currency": "USD",
      "market": "US",
      "shares": 0.15839261290254789,
      "ticker": "VOO",
-     "value_krw": 140571
+     "value_krw": 141068
     }
    ],
    "receivables_krw": 0,
    "recent_trades": [
+    {
+     "amount_krw": 99985.43375447446,
+     "currency": "USD",
+     "date": "2026-11-27",
+     "effective_at": "2026-11-27T16:37:12.396545+00:00",
+     "fee_krw": 99.98543375447447,
+     "fill_id": "fill-66abe6cbaaae8d0e",
+     "market": "US",
+     "observed_at": "2026-11-27T15:28:09.036352+00:00",
+     "price_krw": 314209.2734698645,
+     "received_at": "2026-11-27T15:28:09.008994+00:00",
+     "recorded_at": "2026-11-27T16:37:12.396545+00:00",
+     "shares": 0.3182128670179557,
+     "side": "buy",
+     "ticker": "ADBE"
+    },
     {
      "amount_krw": 140625.0,
      "currency": "USD",
@@ -249,7 +273,7 @@
      "range_position": 0.25
     }
    },
-   "vs_voo_pp": 0.96
+   "vs_voo_pp": 0.59
   },
   "gpt": {
    "benchmarks": null,
@@ -483,17 +507,17 @@
  "benchmarks": {
   "VOO": {
    "from": "2026-11-27",
-   "return_pct": -0.98,
+   "return_pct": -0.61,
    "to": "2026-11-27"
   },
   "VT": {
    "from": "2026-11-27",
-   "return_pct": -0.88,
+   "return_pct": -0.61,
    "to": "2026-11-27"
   },
   "since": "2026-11-27"
  },
- "generated_at": "2026-11-27T15:28:09.008994+00:00",
+ "generated_at": "2026-11-27T16:37:12.396545+00:00",
  "history": [
   {
    "accounts": {
@@ -535,7 +559,7 @@
   {
    "accounts": {
     "claude": {
-     "equity_krw": 9998037,
+     "equity_krw": 9998385,
      "return_pct": -0.02,
      "valuation_complete": true
     },
@@ -551,7 +575,7 @@
     }
    },
    "date": "2026-11-27",
-   "voo_return_pct": -0.98
+   "voo_return_pct": -0.61
   }
  ]
 }
