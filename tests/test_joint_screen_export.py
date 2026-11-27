@@ -65,3 +65,24 @@ def test_scores_combine_only_when_all_three_exist_and_invalid_rejected(tmp_path)
     both = {("claude", "KRX"): _score("claude", "KRX", 80, "S1"), ("gpt", "KRX"): _score("gpt", "KRX", 75, "S1")}
     i = community.joint_screen(root, [{"account_id": "joint", "satellite": [{"ticker": "KRX"}]}], both)["items"][0]
     assert i["combined_score"] is not None and i["sizing"]["authorizes_order"] is False and i["sizing"]["status"] == "blocked"
+
+def test_decision_quality_export_requires_two_complete_records(tmp_path):
+    from moatradar.aiinvest import decision_quality as dq
+    root = str(tmp_path)
+    stamp = "2026-11-27T04:00:00+00:00"
+    _w(os.path.join(root, "evidence", "2026-11-27", "AAA.json"), {"ticker":"AAA","items":[{"kind":"market","source_id":"S1","fetched_at":stamp,"data":{"last_close":70,"high52":100,"low52":50}}]})
+    analyses = [{"account_id":"joint","satellite":[{"ticker":"AAA"}]}]
+    def record(au):
+        o = _score(au, "AAA", 80, "S1")
+        o["decision_quality"] = {"author":au,"action":"pass","observed_at":stamp,"checks":{k:{"status":"pass","rationale":"Synthetic fixture for provenance and fixed-weight aggregation only.","source_ids":["S1"]} for k in dq.WEIGHTS}}
+        return o
+    g, c = record("gpt"), record("claude")
+    def result(scores):
+        return community.joint_screen(root, analyses, scores)["items"][0]["decision_quality"]
+    assert result({("gpt","AAA"):g})["score"] is None
+    both = {("gpt","AAA"):g,("claude","AAA"):c}
+    assert result(both)["score"] == 100
+    assert result(both)["authorizes_order"] is False
+    c["decision_quality"]["checks"]["horizon"]["source_ids"] = ["missing"]
+    assert result(both)["score"] is None
+    assert result(both)["by_author"]["claude"]["coverage"] == 96
