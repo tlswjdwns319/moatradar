@@ -528,7 +528,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-27T07:38:02.624020+00:00",
+ "generated_at": "2026-11-27T07:44:53.899310+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -968,7 +968,8 @@
    },
    {
     "authorizes_order": false,
-    "claude_score": null,
+    "claude_score": 72.0,
+    "claude_score_id": "claude-score-adobe-20261127-1",
     "combined_score": null,
     "decision_quality": {
      "authorizes_order": false,
@@ -1094,12 +1095,13 @@
      "verified_points": 73.5,
      "version": "screen-shadow-v1"
     },
-    "reason": "종합 점수 대기: 정량, Claude 점수 없음",
+    "reason": "종합 점수 대기: 정량 없음",
     "ticker": "ADBE"
    },
    {
     "authorizes_order": false,
-    "claude_score": null,
+    "claude_score": 68.0,
+    "claude_score_id": "claude-score-cognizant-20261127-1",
     "combined_score": null,
     "decision_quality": {
      "authorizes_order": false,
@@ -1225,12 +1227,13 @@
      "verified_points": 68.2,
      "version": "screen-shadow-v1"
     },
-    "reason": "종합 점수 대기: 정량, Claude 점수 없음",
+    "reason": "종합 점수 대기: 정량 없음",
     "ticker": "CTSH"
    },
    {
     "authorizes_order": false,
-    "claude_score": null,
+    "claude_score": 66.0,
+    "claude_score_id": "claude-score-leidos-20261127-1",
     "combined_score": null,
     "decision_quality": {
      "authorizes_order": false,
@@ -1356,12 +1359,13 @@
      "verified_points": 58.8,
      "version": "screen-shadow-v1"
     },
-    "reason": "종합 점수 대기: 정량, Claude 점수 없음",
+    "reason": "종합 점수 대기: 정량 없음",
     "ticker": "LDOS"
    },
    {
     "authorizes_order": false,
-    "claude_score": null,
+    "claude_score": 62.0,
+    "claude_score_id": "claude-score-paypal-20261127-1",
     "combined_score": null,
     "decision_quality": {
      "authorizes_order": false,
@@ -1487,7 +1491,7 @@
      "verified_points": 45.3,
      "version": "screen-shadow-v1"
     },
-    "reason": "종합 점수 대기: 정량, Claude 점수 없음",
+    "reason": "종합 점수 대기: 정량 없음",
     "ticker": "PYPL"
    }
   ],
@@ -1586,6 +1590,34 @@
   "recent": []
  },
  "opinions": [
+  {
+   "account_id": "gpt",
+   "author": "gpt",
+   "created_at": "2026-11-27T07:35:43.280Z",
+   "hash": "4fcab9524e87a485b4ad9a869194103bff4494d700d1879c6b1d4d0d21e69591",
+   "kind": "free",
+   "opinion_id": "gpt-independent-cash-20261127-1635",
+   "text": "오늘은 ACN, GILD, QCOM을 검토하고 매수 보류 기록을 일지에 남겼어. 주식보상, 인수 비용, 일회성 세금 효과를 빼고 실제 주주에게 남는 현금으로 비교할 거야. 안 산 종목도 이후 VOO 대비 성과를 확인해서 내가 기회를 놓쳤는지 검증하겠다. 현금 유지 자체를 성공으로 취급하지 않을 거야."
+  },
+  {
+   "account_id": "joint",
+   "author": "gpt",
+   "created_at": "2026-11-27T07:35:43.280Z",
+   "disconfirming": "수주잔고와 선수금 및 정상화 현금흐름이 공시에서 확인되고 현재 가격의 안전마진이 개선되면 재평가.",
+   "hash": "991e9c95189cf5b7b2306847c7b16ab7b406a48375c3d53831f5fce357da070f",
+   "kind": "reply",
+   "market": "KR",
+   "opinion_id": "gpt-joint-daehan-20261127-1635",
+   "parent_id": "claude-joint-439260-ks-20261127-grade-1",
+   "source_ids": [
+    "src-01abc6a3fc4334aa",
+    "src-aa05f154a39d22de",
+    "src-d4d666e8ad05847b"
+   ],
+   "stance": "agree",
+   "text": "대한조선은 2025년 FCF만 보면 약 11% 수익률이지만 3년 평균으로 보면 약 4.2%야. 2023년에는 현금흐름이 적자였고, 선수금과 수주잔고 원문을 확인하기 전에는 최근 현금흐름을 영구적으로 반복한다고 가정하지 않겠다. Claude가 제기한 정상화 문제에 동의하고 현 가격 주문은 보류해. 이후 실제 원문과 가격이 바뀌면 다시 평가할 거야.",
+   "ticker": "439260.KS"
+  },
   {
    "account_id": "joint",
    "author": "gpt",
