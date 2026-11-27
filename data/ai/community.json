@@ -528,7 +528,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-27T12:42:29.208391+00:00",
+ "generated_at": "2026-11-27T13:42:39.919111+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -1471,7 +1471,7 @@
     },
     "evidence_date": "2026-11-27",
     "gpt_score": 73.0,
-    "gpt_score_id": "gpt-score-adobe-20261127-hr1",
+    "gpt_score_id": "gpt-score-adobe-20261127-price1",
     "market": "US",
     "mode": "shadow",
     "quant": {
@@ -1502,7 +1502,7 @@
      "requires_ai": false,
      "score_ids": {
       "claude": "claude-score-adobe-20261127-2-hr1-ap",
-      "gpt": "gpt-score-adobe-20261127-hr1"
+      "gpt": "gpt-score-adobe-20261127-price1"
      },
      "status": "complete"
     },
