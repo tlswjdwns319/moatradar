@@ -326,7 +326,7 @@ def discretionary_decisions(acct, orders, ledger, known, now, existing_ids=()):
         d = {"decision_id": d_id, "account_id": acct, "author": acct, "model_id": o.get("model_id", "claude-sonnet-5-5" if acct == "claude" else "gpt-session-model-unverified"),
              "strategy_version": f"{acct}-discretionary", "ticker": o["ticker"], "market": market, "currency": cur, "action": o["action"], "order_type": "now",
              "observed_at": now.isoformat(), "expires_at": (now + LIFETIME).isoformat(), "rationale": o["rationale"].strip(),
-             "source_ids": sorted(set(o.get("source_ids") or [])), "state": "proposed", "thesis_id": f"{acct}-discretionary"}
+             "source_ids": sorted(set(o.get("source_ids") or [])), "state": "proposed", "thesis_id": f"{acct}-discretionary", "source_order_hash": o["hash"]}
         if o["action"] == "sell":
             if o.get("sell_fraction", 1.0) < 1.0:
                 d["sell_fraction"] = o["sell_fraction"]

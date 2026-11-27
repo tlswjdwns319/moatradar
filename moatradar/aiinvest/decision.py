@@ -17,6 +17,7 @@ ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{5,63}$")
 # 주문 조건 필드. 이 중 하나라도 바뀌면 해시가 달라져 기존 승인은 무효가 된다(근거 문구는 포함하지 않는다).
 ORDER_FIELDS = ("account_id", "ticker", "market", "currency", "action", "target_weight", "target_amount",
                 "order_type", "limit_price", "expires_at", "strategy_version")
+OPTIONAL_HASH_FIELDS = ("sell_fraction", "source_order_hash")
 
 
 def num(x):
@@ -30,6 +31,10 @@ def parse_time(s):
 
 def decision_hash(d):
     order = {k: d.get(k) for k in ORDER_FIELDS}
+    # 부분 매도 조건과 원본 재량 주문 해시는 있을 때만 해시에 넣는다. 없으면(전량 매도, 기존 결정) 옛 해시가 그대로 유지된다.
+    for k in OPTIONAL_HASH_FIELDS:
+        if d.get(k) is not None:
+            order[k] = d[k]
     return hashlib.sha256(json.dumps(order, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
 
 

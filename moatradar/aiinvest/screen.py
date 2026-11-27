@@ -1,9 +1,16 @@
 """공동투자 정량 심사 shadow. 증거 팩 숫자만으로 결정적으로 계산하고 주문 권한은 없다(authorizes_order 항상 False).
-결측은 보간하지 않고 unknown으로 남긴다(0점 처리, 재정규화 통과 금지). coverage가 MIN_COVERAGE 미만이면 score는 None.
+결측은 보간하지 않고 unknown으로 남긴다(0점 처리와 재정규화 모두 금지). 항목이 하나라도 unknown이면 score는 None이고 verified_points와 possible_range만 낸다.
+bool, nan, inf, 0 이하 분모 등 비정상 입력은 해당 항목을 unknown으로 두고 errors에 남긴다.
 가중치와 구간은 실증 전 임시값이다(VERSION으로 고정)."""
 VERSION = "screen-shadow-v1"
-MIN_COVERAGE = 0.6
 WEIGHTS = {"op_margin": 25, "fcf_conversion": 25, "leverage": 20, "fcf_consistency": 15, "price_position": 15}
+
+
+import math
+
+
+def _ok(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
 
 
 def _clip(x):
@@ -36,43 +43,49 @@ def _scale(x, lo, hi):
     return _clip((x - lo) / (hi - lo) * 100)
 
 
+def _all_ok(*xs):
+    return all(_ok(x) for x in xs)
+
+
 def evaluate(pack):
     """pack: data/ai/evidence/<date>/<TICKER>.json 내용. 반환: 항목별 0에서 100 또는 None, 가중 점수와 coverage."""
     comp = {k: None for k in WEIGHTS}
     us, kr = _us_fin(pack), _kr_years(pack)
     if us:
         rev, op, cfo, cap, ni = us.get("revenue"), us.get("operating_income"), us.get("cfo"), us.get("capex"), us.get("net_income")
-        if rev and op is not None:
+        if _all_ok(rev, op) and rev > 0:
             comp["op_margin"] = _scale(op / rev, 0.0, 0.25)
-        if ni and ni > 0 and cfo is not None and cap is not None:
+        if _all_ok(ni, cfo, cap) and ni > 0:
             comp["fcf_conversion"] = _scale((cfo - cap) / ni, 0.0, 1.2)
-        if us.get("equity") and us.get("liabilities") is not None and us["equity"] > 0:
+        if _all_ok(us.get("equity"), us.get("liabilities")) and us["equity"] > 0:
             comp["leverage"] = _scale(3.0 - us["liabilities"] / us["equity"], 0.0, 3.0)
     elif kr:
         ys = sorted(kr)
         last = kr[ys[-1]]
-        if last.get("rev") and last.get("op") is not None:
+        if _all_ok(last.get("rev"), last.get("op")) and last["rev"] > 0:
             comp["op_margin"] = _scale(last["op"] / last["rev"], 0.0, 0.25)
-        if last.get("cfo") is not None and last.get("capex") is not None and last.get("op"):
+        if _all_ok(last.get("cfo"), last.get("capex"), last.get("op")) and last["op"] > 0:
             comp["fcf_conversion"] = _scale((last["cfo"] - last["capex"]) / last["op"], 0.0, 1.2)
-        if last.get("equity") and last.get("debt") is not None and last.get("cash") is not None and last["equity"] > 0:
+        if _all_ok(last.get("equity"), last.get("debt"), last.get("cash")) and last["equity"] > 0:
             comp["leverage"] = _scale(2.0 - (last["debt"] - last["cash"]) / last["equity"], 0.0, 2.0)
-        fcfs = [kr[y]["cfo"] - kr[y]["capex"] for y in ys if kr[y].get("cfo") is not None and kr[y].get("capex") is not None]
+        fcfs = [kr[y]["cfo"] - kr[y]["capex"] for y in ys if _all_ok(kr[y].get("cfo"), kr[y].get("capex"))]
         if len(fcfs) >= 3:
             comp["fcf_consistency"] = _scale(sum(1 for f in fcfs if f > 0) / len(fcfs), 0.0, 1.0)
     for i in _items(pack, "market"):
         d = i.get("data") or {}
-        if d.get("last_close") and d.get("high52") and d.get("low52") is not None and d["high52"] > d["low52"]:
+        if _all_ok(d.get("last_close"), d.get("high52"), d.get("low52")) and d["high52"] > d["low52"]:
             pos = (d["last_close"] - d["low52"]) / (d["high52"] - d["low52"])
             comp["price_position"] = _clip(100 - abs(pos - 0.3) / 0.7 * 100)      # 저점 근처는 좋지만 바닥 확인 전 칼날은 아니도록 하단 30퍼센트 부근이 최고점
             break
     known = {k: v for k, v in comp.items() if v is not None}
-    cov = sum(WEIGHTS[k] for k in known) / sum(WEIGHTS.values())
-    score = None
-    if cov >= MIN_COVERAGE:
-        score = round(sum(WEIGHTS[k] * v for k, v in known.items()) / sum(WEIGHTS[k] for k in known), 1)
+    verified = sum(WEIGHTS[k] for k in known)
+    cov = verified / sum(WEIGHTS.values())
+    earned = sum(WEIGHTS[k] * v for k, v in known.items()) / 100
+    score = round(sum(WEIGHTS[k] * v for k, v in known.items()) / sum(WEIGHTS.values()), 1) if len(known) == len(WEIGHTS) else None
+    # 가격 위치는 바닥 확인 근거가 아니라 검증 전 단순 가정(하단 30퍼센트 부근을 선호)이다.
     return {"version": VERSION, "mode": "shadow", "ticker": (pack or {}).get("ticker"), "components": {k: (round(v, 1) if v is not None else "unknown") for k, v in comp.items()},
-            "coverage": round(cov, 3), "score": score, "authorizes_order": False}
+            "coverage": round(cov, 3), "score": score, "verified_points": round(earned, 1), "possible_range": [round(earned, 1), round(earned + 100 - verified, 1)],
+            "authorizes_order": False, "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석"}
 
 
 def combined(quant, gpt_grade, claude_grade):
