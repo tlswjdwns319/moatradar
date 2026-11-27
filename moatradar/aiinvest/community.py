@@ -182,7 +182,7 @@ def _load_scores(authored, known):
 
 
 def joint_screen(root, analyses, scores=None):
-    """공동 분석 후보별 정량 심사 shadow(UI joint_screen.items). 증거 팩 숫자만 쓰고 AI 독립 점수, 종합 점수, 판단력 점수는 아직 산출원이 없어 None으로 둔다(지어내지 않는다)."""
+    """공동 분석 후보별 정량 심사 shadow(UI joint_screen.items). 실제 증거와 독립 점수 및 판단력 기록만 사용한다. 결측 점수를 만들지 않는다."""
     from . import screen as SC
     dates = sorted((d for d in (os.listdir(os.path.join(root, "evidence")) if os.path.isdir(os.path.join(root, "evidence")) else []) if os.path.isdir(os.path.join(root, "evidence", d))), reverse=True)
     seen, items = set(), []
@@ -215,6 +215,23 @@ def joint_screen(root, analyses, scores=None):
                 if o:
                     item[au + "_score"] = float(o["score"])
                     item[au + "_score_id"] = o.get("score_id")
+            # Independent rubric records are optional; only actual time-valid evidence earns credit.
+            from . import decision_quality as DQ
+            evidence = {x["source_id"]: x.get("fetched_at") for x in (pack or {}).get("items", [])
+                        if isinstance(x, dict) and isinstance(x.get("source_id"), str)}
+            evaluations = {}
+            for au in ("gpt", "claude"):
+                o = (scores or {}).get((au, t)) or {}
+                record = o.get("decision_quality")
+                if isinstance(record, dict) and record.get("author") == au:
+                    observed = DQ._time(record.get("observed_at"))
+                    created = DQ._time(o.get("created_at"))
+                    if observed is not None and created is not None and observed <= created:
+                        evaluations[au] = DQ.evaluate(record, evidence)
+            values = [evaluations.get(au, {}).get("score") for au in ("gpt", "claude")]
+            item["decision_quality"] = {"mode": "shadow", "authorizes_order": False,
+                "by_author": evaluations,
+                "score": sum(values) / 2 if all(v is not None for v in values) else None}
             q = (item["quant"] or {}).get("score")
             if q is not None and item["gpt_score"] is not None and item["claude_score"] is not None:
                 sz = SC.recommend_size(q, item["gpt_score"], item["claude_score"])
