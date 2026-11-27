@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T00:53:22.884238+00:00",
+ "built_at": "2026-11-27T08:40:13.292722+00:00",
  "items": [
   {
    "data": {},
@@ -501,6 +501,186 @@
    "ticker": "CVS",
    "title": "연간 재무 2025-12-31 (SEC 10-K)",
    "url": "https://www.sec.gov/Archives/edgar/data/64803/000006480326000010/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 253215000000,
+    "capex": 2781000000,
+    "cfo": 9107000000,
+    "equity": 75560000000,
+    "liabilities": 177485000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 4614000000,
+    "operating_income": 8516000000,
+    "period_end": "2024-12-31",
+    "period_start": "2024-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000064803-26-000010",
+      "end": "2024-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000064803-26-000010",
+      "end": "2024-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000064803-26-000010",
+      "end": "2024-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000064803-26-000010",
+      "end": "2024-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000064803-26-000010",
+      "end": "2024-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000064803-26-000010",
+      "end": "2024-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000064803-26-000010",
+      "end": "2024-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000064803-26-000010",
+      "end": "2024-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 372809000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-10",
+   "source_id": "src-f590adb1bed66116",
+   "ticker": "CVS",
+   "title": "연간 재무 2024-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/64803/000006480326000010/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 249728000000,
+    "capex": 3031000000,
+    "cfo": 13426000000,
+    "equity": 76636000000,
+    "liabilities": 173092000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 8344000000,
+    "operating_income": 13743000000,
+    "period_end": "2023-12-31",
+    "period_start": "2023-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000064803-25-000007",
+      "end": "2023-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000064803-26-000010",
+      "end": "2023-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000064803-26-000010",
+      "end": "2023-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000064803-26-000010",
+      "end": "2023-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "liabilities": {
+      "accn": "0000064803-25-000007",
+      "end": "2023-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000064803-26-000010",
+      "end": "2023-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000064803-26-000010",
+      "end": "2023-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000064803-26-000010",
+      "end": "2023-12-31",
+      "filed": "2026-02-10",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 357776000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-10",
+   "source_id": "src-b29dd6baf5507ace",
+   "ticker": "CVS",
+   "title": "연간 재무 2023-12-31 (SEC 10-K)",
+   "url": null,
    "verified": false
   }
  ],

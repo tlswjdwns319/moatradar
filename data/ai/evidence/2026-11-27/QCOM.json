@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T00:53:22.884238+00:00",
+ "built_at": "2026-11-27T08:40:13.292722+00:00",
  "items": [
   {
    "data": {},
@@ -501,6 +501,186 @@
    "ticker": "QCOM",
    "title": "10-Q 2026-04-29",
    "url": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000061/qcom-20260329.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 50143000000,
+    "capex": 1192000000,
+    "cfo": 14012000000,
+    "equity": 21206000000,
+    "liabilities": 28937000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 5541000000,
+    "operating_income": 12355000000,
+    "period_end": "2025-09-28",
+    "period_start": "2024-09-30",
+    "provenance": {
+     "assets": {
+      "accn": "0000804328-26-000128",
+      "end": "2025-09-28",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000804328-26-000128",
+      "end": "2025-09-28",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "start": "2024-09-30",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0000804328-26-000128",
+      "end": "2025-09-28",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "start": "2024-09-30",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000804328-26-000128",
+      "end": "2025-09-28",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "liabilities": {
+      "accn": "0000804328-26-000128",
+      "end": "2025-09-28",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000804328-26-000128",
+      "end": "2025-09-28",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "start": "2024-09-30",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000804328-26-000128",
+      "end": "2025-09-28",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "start": "2024-09-30",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000804328-26-000128",
+      "end": "2025-09-28",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "start": "2024-09-30",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 44284000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-11-04",
+   "source_id": "src-6f98e7ca46626045",
+   "ticker": "QCOM",
+   "title": "연간 재무 2025-09-28 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 55154000000,
+    "capex": 1041000000,
+    "cfo": 12202000000,
+    "equity": 26274000000,
+    "liabilities": 28880000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 10142000000,
+    "operating_income": 10071000000,
+    "period_end": "2024-09-29",
+    "period_start": "2023-09-25",
+    "provenance": {
+     "assets": {
+      "accn": "0000804328-25-000085",
+      "end": "2024-09-29",
+      "filed": "2025-11-05",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000804328-26-000128",
+      "end": "2024-09-29",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "start": "2023-09-25",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0000804328-26-000128",
+      "end": "2024-09-29",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "start": "2023-09-25",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000804328-26-000128",
+      "end": "2024-09-29",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "liabilities": {
+      "accn": "0000804328-25-000085",
+      "end": "2024-09-29",
+      "filed": "2025-11-05",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000804328-26-000128",
+      "end": "2024-09-29",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "start": "2023-09-25",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000804328-26-000128",
+      "end": "2024-09-29",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "start": "2023-09-25",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000804328-26-000128",
+      "end": "2024-09-29",
+      "filed": "2026-11-04",
+      "form": "10-K",
+      "start": "2023-09-25",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 38962000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-11-04",
+   "source_id": "src-38c15742185ba32d",
+   "ticker": "QCOM",
+   "title": "연간 재무 2024-09-29 (SEC 10-K)",
+   "url": null,
    "verified": false
   }
  ],

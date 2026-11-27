@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T00:53:22.884238+00:00",
+ "built_at": "2026-11-27T08:40:13.292722+00:00",
  "items": [
   {
    "data": {},
@@ -495,6 +495,174 @@
    "ticker": "HPQ",
    "title": "연간 재무 2025-10-31 (SEC 10-K)",
    "url": "https://www.sec.gov/Archives/edgar/data/47217/000004721725000071/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 39909000000,
+    "capex": 592000000,
+    "cfo": 3749000000,
+    "equity": -1323000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 2775000000,
+    "operating_income": 3818000000,
+    "period_end": "2024-10-31",
+    "period_start": "2023-11-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000047217-25-000071",
+      "end": "2024-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000047217-25-000071",
+      "end": "2024-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": "2023-11-01",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0000047217-25-000071",
+      "end": "2024-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": "2023-11-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000047217-25-000071",
+      "end": "2024-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0000047217-25-000071",
+      "end": "2024-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": "2023-11-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000047217-25-000071",
+      "end": "2024-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": "2023-11-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000047217-25-000071",
+      "end": "2024-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": "2023-11-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 53559000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2025-12-10",
+   "source_id": "src-9dbba437c49c2c96",
+   "ticker": "HPQ",
+   "title": "연간 재무 2024-10-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/47217/000004721725000071/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 37004000000,
+    "capex": 593000000,
+    "cfo": 3571000000,
+    "equity": -1069000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 3263000000,
+    "operating_income": 3456000000,
+    "period_end": "2023-10-31",
+    "period_start": "2022-11-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000047217-24-000080",
+      "end": "2023-10-31",
+      "filed": "2024-12-13",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000047217-25-000071",
+      "end": "2023-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": "2022-11-01",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0000047217-25-000071",
+      "end": "2023-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": "2022-11-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000047217-25-000071",
+      "end": "2023-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0000047217-25-000071",
+      "end": "2023-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": "2022-11-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000047217-25-000071",
+      "end": "2023-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": "2022-11-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000047217-25-000071",
+      "end": "2023-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": "2022-11-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 53718000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2025-12-10",
+   "source_id": "src-a6bfa4c493f932d9",
+   "ticker": "HPQ",
+   "title": "연간 재무 2023-10-31 (SEC 10-K)",
+   "url": null,
    "verified": false
   }
  ],

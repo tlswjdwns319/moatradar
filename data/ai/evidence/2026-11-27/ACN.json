@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T00:53:22.884238+00:00",
+ "built_at": "2026-11-27T08:40:13.292722+00:00",
  "items": [
   {
    "data": {},
@@ -495,6 +495,174 @@
    "ticker": "ACN",
    "title": "8-K 2026-03-19",
    "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000013/acn-20260319.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 65394897000,
+    "capex": 600039000,
+    "cfo": 11474399000,
+    "equity": 31195446000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 7678433000,
+    "operating_income": 10225664000,
+    "period_end": "2025-08-31",
+    "period_start": "2024-09-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001467373-26-000049",
+      "end": "2025-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001467373-26-000049",
+      "end": "2025-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "start": "2024-09-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001467373-26-000049",
+      "end": "2025-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "start": "2024-09-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001467373-26-000049",
+      "end": "2025-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0001467373-26-000049",
+      "end": "2025-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "start": "2024-09-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001467373-26-000049",
+      "end": "2025-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "start": "2024-09-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001467373-26-000049",
+      "end": "2025-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "start": "2024-09-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 69672977000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-10-16",
+   "source_id": "src-3c0b6e5363f715fa",
+   "ticker": "ACN",
+   "title": "연간 재무 2025-08-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 55932363000,
+    "capex": 516509000,
+    "cfo": 9131027000,
+    "equity": 29168248000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 7264787000,
+    "operating_income": 9595847000,
+    "period_end": "2024-08-31",
+    "period_start": "2023-09-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001467373-25-000217",
+      "end": "2024-08-31",
+      "filed": "2025-10-10",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001467373-26-000049",
+      "end": "2024-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "start": "2023-09-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001467373-26-000049",
+      "end": "2024-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "start": "2023-09-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001467373-26-000049",
+      "end": "2024-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "net_income": {
+      "accn": "0001467373-26-000049",
+      "end": "2024-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "start": "2023-09-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001467373-26-000049",
+      "end": "2024-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "start": "2023-09-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001467373-26-000049",
+      "end": "2024-08-31",
+      "filed": "2026-10-16",
+      "form": "10-K",
+      "start": "2023-09-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 64896464000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-10-16",
+   "source_id": "src-6e3f86ac6d71745f",
+   "ticker": "ACN",
+   "title": "연간 재무 2024-08-31 (SEC 10-K)",
+   "url": null,
    "verified": false
   }
  ],

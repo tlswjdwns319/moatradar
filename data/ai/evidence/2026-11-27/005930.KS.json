@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T00:53:22.884238+00:00",
+ "built_at": "2026-11-27T08:40:13.292722+00:00",
  "items": [
   {
    "data": {
@@ -456,6 +456,259 @@
    "ticker": "005930.KS",
    "title": "보통주 주식수 2025-12-31 (DART)",
    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002820",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T08:32:53+00:00",
+   "source_id": "src-917ff434673a63fe",
+   "ticker": "005930.KS",
+   "title": "Asian stocks mostly rise as markets calm after tech rout",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-mostly-rise-markets-025702679.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T06:44:55+00:00",
+   "source_id": "src-06bc2750608ed21d",
+   "ticker": "005930.KS",
+   "title": "Elon Musk Offers Samsung Long-Term Chip Deals and Factory Funding, Gets Brushed Off: 'Everyone Else Was Offering That'",
+   "url": "https://finance.yahoo.com/technology/articles/elon-musk-offers-samsung-long-064455133.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T00:45:53+00:00",
+   "source_id": "src-349ddba43ad1cf20",
+   "ticker": "005930.KS",
+   "title": "Samsung, SK Hynix adopt China’s YMTC memory technology, Nikkei reports",
+   "url": "https://finance.yahoo.com/technology/articles/samsung-sk-hynix-adopt-china-004553544.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 3545407334360.0,
+    "avg_vol20": 18178148.7,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 362500.0,
+    "last_close": 179100.0,
+    "last_date": "2026-11-27",
+    "low52": 100500.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.7304347826086957,
+    "ret_1m": -0.22801724137931034,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "market",
+   "published_at": "2026-11-27",
+   "source_id": "src-45bfadd80876c03d",
+   "ticker": "005930.KS",
+   "title": "시세 요약 2026-11-27",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-27",
+   "source_id": "src-f0f631955b603f91",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127001958",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-27",
+   "source_id": "src-4f0d593a0919a774",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127001928",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "기타경영사항(자율공시)"
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-27",
+   "source_id": "src-0c51d84c1f984d24",
+   "ticker": "005930.KS",
+   "title": "기타경영사항(자율공시) 2026-11-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127800973",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "기타경영사항(자율공시)"
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-27",
+   "source_id": "src-71c9ad46e21f7f19",
+   "ticker": "005930.KS",
+   "title": "기타경영사항(자율공시) 2026-11-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127800969",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-27",
+   "source_id": "src-a88fdb699734b980",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127001860",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "특수관계인과의보험거래"
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-27",
+   "source_id": "src-260c30aaa92a7025",
+   "ticker": "005930.KS",
+   "title": "특수관계인과의보험거래 2026-11-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127001858",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "특수관계인과의보험거래"
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-27",
+   "source_id": "src-304794c3690fd711",
+   "ticker": "005930.KS",
+   "title": "특수관계인과의보험거래 2026-11-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127001851",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "[기재정정]특수관계인과의보험거래"
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-27",
+   "source_id": "src-cee5bb8a24b1f1e9",
+   "ticker": "005930.KS",
+   "title": "[기재정정]특수관계인과의보험거래 2026-11-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127001842",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "[기재정정]특수관계인과의보험거래"
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-27",
+   "source_id": "src-ff4e78ea8dd546a3",
+   "ticker": "005930.KS",
+   "title": "[기재정정]특수관계인과의보험거래 2026-11-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127001820",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-27",
+   "source_id": "src-b1fec1dc255d62a7",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127001789",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "동일인등출자계열회사와의상품ㆍ용역거래"
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-27",
+   "source_id": "src-c19099430b1ab0cc",
+   "ticker": "005930.KS",
+   "title": "동일인등출자계열회사와의상품ㆍ용역거래 2026-11-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127001771",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-27",
+   "source_id": "src-3cda6f732ead1747",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127001284",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-27",
+   "source_id": "src-c4050e2e3ff6197f",
+   "ticker": "005930.KS",
+   "title": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서 2026-11-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127001233",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-27",
+   "source_id": "src-c550494712685353",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127000959",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-27",
+   "source_id": "src-3eb455bebf00961e",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127000388",
    "verified": false
   }
  ],

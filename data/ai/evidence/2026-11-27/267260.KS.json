@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T00:53:22.884238+00:00",
+ "built_at": "2026-11-27T08:40:13.292722+00:00",
  "items": [
   {
    "data": {
@@ -302,6 +302,44 @@
    "ticker": "267260.KS",
    "title": "보통주 주식수 2025-12-31 (DART)",
    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316000940",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 67474227550.0,
+    "avg_vol20": 167644.6,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 1420000.0,
+    "last_close": 418500.0,
+    "last_date": "2026-11-27",
+    "low52": 356000.0,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.4755639097744361,
+    "ret_1m": -0.049943246311010214,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "market",
+   "published_at": "2026-11-27",
+   "source_id": "src-96b617a071dae110",
+   "ticker": "267260.KS",
+   "title": "시세 요약 2026-11-27",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "대규모기업집단현황공시[분기별공시(개별회사용)]"
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-27",
+   "source_id": "src-c7e4696f0f154c4c",
+   "ticker": "267260.KS",
+   "title": "대규모기업집단현황공시[분기별공시(개별회사용)] 2026-11-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127001644",
    "verified": false
   }
  ],

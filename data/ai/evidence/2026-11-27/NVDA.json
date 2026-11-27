@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T00:53:22.884238+00:00",
+ "built_at": "2026-11-27T08:40:13.292722+00:00",
  "items": [
   {
    "data": {},
@@ -501,6 +501,351 @@
    "ticker": "NVDA",
    "title": "연간 재무 2026-01-25 (SEC 10-K)",
    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T08:20:02+00:00",
+   "source_id": "src-42d9c85235adb1f8",
+   "ticker": "NVDA",
+   "title": "Billionaire David Tepper of Appaloosa Management Has 65% of His Portfolio Invested in These 7 Artificial Intelligence (AI) Stocks. Here Are the 3 I’d Buy Hand Over Fist Right Now",
+   "url": "https://www.fool.com/investing/2026/11/27/billionaire-david-tepper-of-appaloosa-management-has-65-of-his-portfolio-invested-in-these-7-artificial-intelligence-ai-stocks-here-are-the-3-i-d-buy-hand-over-fist-right-now/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T07:23:02+00:00",
+   "source_id": "src-883c3e47e4f4e06d",
+   "ticker": "NVDA",
+   "title": "Prediction: This Will Be Anthropic’s Stock Price by the End of 2026",
+   "url": "https://www.fool.com/investing/2026/11/27/prediction-this-will-be-anthropic-s-stock-price-by-the-end-of-2026/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T07:20:02+00:00",
+   "source_id": "src-266c4b3987f70bdf",
+   "ticker": "NVDA",
+   "title": "History Says Investing $200 a Month in This Vanguard ETF Could Build Life-Changing Wealth Without a Single Stock Pick",
+   "url": "https://www.fool.com/investing/2026/11/27/history-says-investing-200-a-month-in-this-vanguard-etf-could-build-life-changing-wealth-without-a-single-stock-pick/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T07:11:00+00:00",
+   "source_id": "src-e0f8e22f0a460d1d",
+   "ticker": "NVDA",
+   "title": "Top 3 Undervalued Tech Stocks To Watch In November 2026",
+   "url": "https://finance.yahoo.com/technology/articles/top-3-undervalued-tech-stocks-071100555.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T06:31:28+00:00",
+   "source_id": "src-52b1529278397fee",
+   "ticker": "NVDA",
+   "title": "Michael Burry Shares Stark Warning About AI Boom, as Nvidia, Oracle and Meta Face Surging Debt Insurance Costs",
+   "url": "https://finance.yahoo.com/technology/ai/articles/michael-burry-shares-stark-warning-063128312.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T06:00:00+00:00",
+   "source_id": "src-79438ffb2ad84c9a",
+   "ticker": "NVDA",
+   "title": "The tiny Dutch town being overwhelmed by an AI boom",
+   "url": "https://uk.finance.yahoo.com/news/tiny-dutch-town-being-overwhelmed-060000999.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T05:14:09+00:00",
+   "source_id": "src-dcbce7f69310df57",
+   "ticker": "NVDA",
+   "title": "Learn Why The Bull Case For Nvidia Stock Could Change Following CEO Reinstatement",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/learn-why-bull-case-nvidia-051409281.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T04:23:58+00:00",
+   "source_id": "src-64b186172a73dede",
+   "ticker": "NVDA",
+   "title": "Dow Jones Futures Rise; Look For This Bullish Market Signal On Black Friday",
+   "url": "https://finance.yahoo.com/m/158e82fc-b889-34b6-8704-99a49e9a83ae/dow-jones-futures-rise%3B-look.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T04:23:01+00:00",
+   "source_id": "src-60353226f7b8e414",
+   "ticker": "NVDA",
+   "title": "Nvidia (NVDA) Stock Fair Value Falls After Analysts Reassess Leadership And Regulatory Risks",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-nvda-stock-fair-value-042301514.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T04:14:19+00:00",
+   "source_id": "src-7f6cff6bde01b399",
+   "ticker": "NVDA",
+   "title": "Singapore yet to confirm if Nvidia has halted advanced chip shipments- deputy PM",
+   "url": "https://finance.yahoo.com/technology/articles/singapore-yet-confirm-nvidia-halted-041419330.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T04:11:20+00:00",
+   "source_id": "src-e55eb58fabf2f728",
+   "ticker": "NVDA",
+   "title": "Neoclouds Told To Choose: Nvidia Chips Or Chinese Customers",
+   "url": "https://finance.yahoo.com/technology/articles/neoclouds-told-choose-nvidia-chips-041120920.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T03:53:02+00:00",
+   "source_id": "src-7e43fde2c4288180",
+   "ticker": "NVDA",
+   "title": "Amazon Lost 40 Satellites on a Boeing-Lockheed Rocket in November. SpaceX Is the Only Company That Can Fix Amazon’s Problem. Is the Stock a Buy Near $130?",
+   "url": "https://www.fool.com/investing/2026/11/26/amazon-lost-40-satellites-on-a-boeing-lockheed-rocket-in-november-spacex-is-the-only-company-that-can-fix-amazon-s-problem-is-the-stock-a-buy-near-usd130/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T03:21:49+00:00",
+   "source_id": "src-354134726ca3103e",
+   "ticker": "NVDA",
+   "title": "5 Best Quantum Computing Stocks To Buy for 2027",
+   "url": "https://finance.yahoo.com/technology/articles/5-best-quantum-computing-stocks-032149616.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T03:20:02+00:00",
+   "source_id": "src-d024f1bb89d2df51",
+   "ticker": "NVDA",
+   "title": "Nvidia Is Down 35% From Its All-Time High, Tied for Its Biggest Drop Since the AI Boom Began. Is It a Buy?",
+   "url": "https://www.fool.com/investing/2026/11/26/nvidia-is-down-35-from-its-all-time-high-tied-for-its-biggest-drop-since-the-ai-boom-began-is-it-a-buy/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T03:08:56+00:00",
+   "source_id": "src-2dfe87cd00f9f228",
+   "ticker": "NVDA",
+   "title": "5 Best Tech Stocks to Buy for 2027 According to Hedge Funds",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/5-best-tech-stocks-buy-030856400.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 111601000000,
+    "capex": 3236000000,
+    "cfo": 64089000000,
+    "equity": 79327000000,
+    "liabilities": 32274000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 72880000000,
+    "operating_income": 81453000000,
+    "period_end": "2025-01-26",
+    "period_start": "2024-01-29",
+    "provenance": {
+     "assets": {
+      "accn": "0001045810-26-000021",
+      "end": "2025-01-26",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001045810-26-000021",
+      "end": "2025-01-26",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": "2024-01-29",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0001045810-26-000021",
+      "end": "2025-01-26",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": "2024-01-29",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001045810-26-000021",
+      "end": "2025-01-26",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001045810-26-000021",
+      "end": "2025-01-26",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001045810-26-000021",
+      "end": "2025-01-26",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": "2024-01-29",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001045810-26-000021",
+      "end": "2025-01-26",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": "2024-01-29",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001045810-26-000021",
+      "end": "2025-01-26",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": "2024-01-29",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 130497000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-25",
+   "source_id": "src-6088166ab54f5075",
+   "ticker": "NVDA",
+   "title": "연간 재무 2025-01-26 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 65728000000,
+    "capex": 1069000000,
+    "cfo": 28090000000,
+    "equity": 42978000000,
+    "liabilities": 22750000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 29760000000,
+    "operating_income": 32972000000,
+    "period_end": "2024-01-28",
+    "period_start": "2023-01-30",
+    "provenance": {
+     "assets": {
+      "accn": "0001045810-25-000023",
+      "end": "2024-01-28",
+      "filed": "2025-02-26",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001045810-26-000021",
+      "end": "2024-01-28",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": "2023-01-30",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0001045810-26-000021",
+      "end": "2024-01-28",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": "2023-01-30",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001045810-26-000021",
+      "end": "2024-01-28",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001045810-25-000023",
+      "end": "2024-01-28",
+      "filed": "2025-02-26",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001045810-26-000021",
+      "end": "2024-01-28",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": "2023-01-30",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001045810-26-000021",
+      "end": "2024-01-28",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": "2023-01-30",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001045810-26-000021",
+      "end": "2024-01-28",
+      "filed": "2026-02-25",
+      "form": "10-K",
+      "start": "2023-01-30",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 60922000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-25",
+   "source_id": "src-b15fc1d6995bdbc1",
+   "ticker": "NVDA",
+   "title": "연간 재무 2024-01-28 (SEC 10-K)",
+   "url": null,
    "verified": false
   }
  ],

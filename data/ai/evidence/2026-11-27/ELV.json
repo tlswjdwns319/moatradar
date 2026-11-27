@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T00:53:22.884238+00:00",
+ "built_at": "2026-11-27T08:40:13.292722+00:00",
  "items": [
   {
    "data": {},
@@ -501,6 +501,186 @@
    "ticker": "ELV",
    "title": "연간 재무 2025-12-31 (SEC 10-K)",
    "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000013/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 116889000000,
+    "capex": 1256000000,
+    "cfo": 5808000000,
+    "equity": 41315000000,
+    "liabilities": 75463000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 5980000000,
+    "operating_income": 7862000000,
+    "period_end": "2024-12-31",
+    "period_start": "2024-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001156039-26-000013",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001156039-26-000013",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001156039-26-000013",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001156039-26-000013",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001156039-26-000013",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001156039-26-000013",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001156039-26-000013",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001156039-26-000013",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 177011000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-06",
+   "source_id": "src-cbe840c71a2d1e06",
+   "ticker": "ELV",
+   "title": "연간 재무 2024-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000013/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 108928000000,
+    "capex": 1296000000,
+    "cfo": 8061000000,
+    "equity": 39405000000,
+    "liabilities": 69523000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 5987000000,
+    "operating_income": 8499000000,
+    "period_end": "2023-12-31",
+    "period_start": "2023-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001156039-25-000010",
+      "end": "2023-12-31",
+      "filed": "2025-02-20",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001156039-26-000013",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001156039-26-000013",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001156039-26-000013",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "liabilities": {
+      "accn": "0001156039-25-000010",
+      "end": "2023-12-31",
+      "filed": "2025-02-20",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001156039-26-000013",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001156039-26-000013",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001156039-26-000013",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 171340000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-06",
+   "source_id": "src-c9790c4f599efeb9",
+   "ticker": "ELV",
+   "title": "연간 재무 2023-12-31 (SEC 10-K)",
+   "url": null,
    "verified": false
   }
  ],

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T00:53:22.884238+00:00",
+ "built_at": "2026-11-27T08:40:13.292722+00:00",
  "items": [
   {
    "data": {},
@@ -475,6 +475,160 @@
    "ticker": "MRK",
    "title": "연간 재무 2025-12-31 (SEC 10-K)",
    "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 117106000000,
+    "capex": 3372000000,
+    "cfo": 21468000000,
+    "equity": 46313000000,
+    "liabilities": null,
+    "missing_fields": [
+     "operating_income",
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 17117000000,
+    "operating_income": null,
+    "period_end": "2024-12-31",
+    "period_start": "2024-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000310158-26-000063",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000310158-26-000063",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000310158-26-000063",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000310158-26-000063",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0000310158-26-000063",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000310158-26-000063",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 64168000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-24",
+   "source_id": "src-9388a78b99e4e8db",
+   "ticker": "MRK",
+   "title": "연간 재무 2024-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 106675000000,
+    "capex": 3863000000,
+    "cfo": 13006000000,
+    "equity": 37635000000,
+    "liabilities": null,
+    "missing_fields": [
+     "operating_income",
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 365000000,
+    "operating_income": null,
+    "period_end": "2023-12-31",
+    "period_start": "2023-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001628280-25-007732",
+      "end": "2023-12-31",
+      "filed": "2025-02-25",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000310158-26-000063",
+      "end": "2023-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000310158-26-000063",
+      "end": "2023-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000310158-26-000063",
+      "end": "2023-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "net_income": {
+      "accn": "0000310158-26-000063",
+      "end": "2023-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000310158-26-000063",
+      "end": "2023-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 60115000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-24",
+   "source_id": "src-4e79b568b63c37a9",
+   "ticker": "MRK",
+   "title": "연간 재무 2023-12-31 (SEC 10-K)",
+   "url": null,
    "verified": false
   }
  ],

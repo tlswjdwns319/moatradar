@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T00:53:22.884238+00:00",
+ "built_at": "2026-11-27T08:40:13.292722+00:00",
  "items": [
   {
    "data": {},
@@ -475,6 +475,160 @@
    "ticker": "VZ",
    "title": "연간 재무 2025-12-31 (SEC 10-K)",
    "url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 384711000000,
+    "capex": null,
+    "cfo": 36912000000,
+    "equity": 100575000000,
+    "liabilities": null,
+    "missing_fields": [
+     "capex",
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 17506000000,
+    "operating_income": 28686000000,
+    "period_end": "2024-12-31",
+    "period_start": "2024-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000732712-26-000007",
+      "end": "2024-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "cfo": {
+      "accn": "0000732712-26-000007",
+      "end": "2024-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000732712-26-000007",
+      "end": "2024-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "net_income": {
+      "accn": "0000732712-26-000007",
+      "end": "2024-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000732712-26-000007",
+      "end": "2024-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000732712-26-000007",
+      "end": "2024-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 134788000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-17",
+   "source_id": "src-d92137e102de536e",
+   "ticker": "VZ",
+   "title": "연간 재무 2024-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 380255000000,
+    "capex": null,
+    "cfo": 37475000000,
+    "equity": 93799000000,
+    "liabilities": null,
+    "missing_fields": [
+     "capex",
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 11614000000,
+    "operating_income": 22877000000,
+    "period_end": "2023-12-31",
+    "period_start": "2023-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000732712-25-000006",
+      "end": "2023-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "cfo": {
+      "accn": "0000732712-26-000007",
+      "end": "2023-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000732712-26-000007",
+      "end": "2023-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "net_income": {
+      "accn": "0000732712-26-000007",
+      "end": "2023-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000732712-26-000007",
+      "end": "2023-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000732712-26-000007",
+      "end": "2023-12-31",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 133974000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-17",
+   "source_id": "src-9d32a007f1b84ae3",
+   "ticker": "VZ",
+   "title": "연간 재무 2023-12-31 (SEC 10-K)",
+   "url": null,
    "verified": false
   }
  ],

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T00:53:22.884238+00:00",
+ "built_at": "2026-11-27T08:40:13.292722+00:00",
  "items": [
   {
    "data": {},
@@ -501,6 +501,208 @@
    "ticker": "CSCO",
    "title": "10-Q 2026-02-17",
    "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000021/csco-20260124.htm",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T06:39:00+00:00",
+   "source_id": "src-0ab209ca7a8ae644",
+   "ticker": "CSCO",
+   "title": "Best Income Stocks to Buy for November 27th",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/best-income-stocks-buy-november-063900516.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T04:12:34+00:00",
+   "source_id": "src-c59f4b755873584f",
+   "ticker": "CSCO",
+   "title": "Is Cisco Among the Morgan Stanley’s 8 Best Networking & Optical Communications Stocks to Buy for 2027?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/cisco-among-morgan-stanley-8-041234343.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 122291000000,
+    "capex": 905000000,
+    "cfo": 14193000000,
+    "equity": 46843000000,
+    "liabilities": 75448000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 10180000000,
+    "operating_income": 11760000000,
+    "period_end": "2025-07-26",
+    "period_start": "2024-07-28",
+    "provenance": {
+     "assets": {
+      "accn": "0000858877-26-000132",
+      "end": "2025-07-26",
+      "filed": "2026-09-02",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000858877-26-000132",
+      "end": "2025-07-26",
+      "filed": "2026-09-02",
+      "form": "10-K",
+      "start": "2024-07-28",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000858877-26-000132",
+      "end": "2025-07-26",
+      "filed": "2026-09-02",
+      "form": "10-K",
+      "start": "2024-07-28",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000858877-26-000132",
+      "end": "2025-07-26",
+      "filed": "2026-09-02",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000858877-26-000132",
+      "end": "2025-07-26",
+      "filed": "2026-09-02",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000858877-26-000132",
+      "end": "2025-07-26",
+      "filed": "2026-09-02",
+      "form": "10-K",
+      "start": "2024-07-28",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000858877-26-000132",
+      "end": "2025-07-26",
+      "filed": "2026-09-02",
+      "form": "10-K",
+      "start": "2024-07-28",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000858877-26-000132",
+      "end": "2025-07-26",
+      "filed": "2026-09-02",
+      "form": "10-K",
+      "start": "2024-07-28",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 56654000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-09-02",
+   "source_id": "src-74e2ba99f6916142",
+   "ticker": "CSCO",
+   "title": "연간 재무 2025-07-26 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 124413000000,
+    "capex": 670000000,
+    "cfo": 10880000000,
+    "equity": 45457000000,
+    "liabilities": 78956000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 10320000000,
+    "operating_income": 12181000000,
+    "period_end": "2024-07-27",
+    "period_start": "2023-07-30",
+    "provenance": {
+     "assets": {
+      "accn": "0000858877-25-000111",
+      "end": "2024-07-27",
+      "filed": "2025-09-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000858877-26-000132",
+      "end": "2024-07-27",
+      "filed": "2026-09-02",
+      "form": "10-K",
+      "start": "2023-07-30",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000858877-26-000132",
+      "end": "2024-07-27",
+      "filed": "2026-09-02",
+      "form": "10-K",
+      "start": "2023-07-30",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000858877-26-000132",
+      "end": "2024-07-27",
+      "filed": "2026-09-02",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000858877-25-000111",
+      "end": "2024-07-27",
+      "filed": "2025-09-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000858877-26-000132",
+      "end": "2024-07-27",
+      "filed": "2026-09-02",
+      "form": "10-K",
+      "start": "2023-07-30",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000858877-26-000132",
+      "end": "2024-07-27",
+      "filed": "2026-09-02",
+      "form": "10-K",
+      "start": "2023-07-30",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000858877-26-000132",
+      "end": "2024-07-27",
+      "filed": "2026-09-02",
+      "form": "10-K",
+      "start": "2023-07-30",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 53803000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-09-02",
+   "source_id": "src-3b736d655547606c",
+   "ticker": "CSCO",
+   "title": "연간 재무 2024-07-27 (SEC 10-K)",
+   "url": null,
    "verified": false
   }
  ],

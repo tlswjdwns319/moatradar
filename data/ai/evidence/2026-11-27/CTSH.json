@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T00:53:22.884238+00:00",
+ "built_at": "2026-11-27T08:40:13.292722+00:00",
  "items": [
   {
    "data": {},
@@ -501,6 +501,186 @@
    "ticker": "CTSH",
    "title": "연간 재무 2025-12-31 (SEC 10-K)",
    "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000008/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 19966000000,
+    "capex": 297000000,
+    "cfo": 2124000000,
+    "equity": 14408000000,
+    "liabilities": 5558000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 2240000000,
+    "operating_income": 2892000000,
+    "period_end": "2024-12-31",
+    "period_start": "2024-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001058290-26-000008",
+      "end": "2024-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001058290-26-000008",
+      "end": "2024-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001058290-26-000008",
+      "end": "2024-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001058290-26-000008",
+      "end": "2024-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001058290-26-000008",
+      "end": "2024-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001058290-26-000008",
+      "end": "2024-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001058290-26-000008",
+      "end": "2024-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001058290-26-000008",
+      "end": "2024-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 19736000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-12",
+   "source_id": "src-02e270d995c495ee",
+   "ticker": "CTSH",
+   "title": "연간 재무 2024-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000008/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 18483000000,
+    "capex": 317000000,
+    "cfo": 2330000000,
+    "equity": 13227000000,
+    "liabilities": 5256000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 2126000000,
+    "operating_income": 2689000000,
+    "period_end": "2023-12-31",
+    "period_start": "2023-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001058290-25-000017",
+      "end": "2023-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001058290-26-000008",
+      "end": "2023-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001058290-26-000008",
+      "end": "2023-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001058290-26-000008",
+      "end": "2023-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001058290-25-000017",
+      "end": "2023-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001058290-26-000008",
+      "end": "2023-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001058290-26-000008",
+      "end": "2023-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001058290-26-000008",
+      "end": "2023-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 19353000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-12",
+   "source_id": "src-506bd38e35214385",
+   "ticker": "CTSH",
+   "title": "연간 재무 2023-12-31 (SEC 10-K)",
+   "url": null,
    "verified": false
   }
  ],

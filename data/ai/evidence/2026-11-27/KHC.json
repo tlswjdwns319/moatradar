@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T00:53:22.884238+00:00",
+ "built_at": "2026-11-27T08:40:13.292722+00:00",
  "items": [
   {
    "data": {},
@@ -501,6 +501,186 @@
    "ticker": "KHC",
    "title": "연간 재무 2025-12-27 (SEC 10-K)",
    "url": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000009/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 88287000000,
+    "capex": 1024000000,
+    "cfo": 4184000000,
+    "equity": 49185000000,
+    "liabilities": 38962000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 2744000000,
+    "operating_income": 1683000000,
+    "period_end": "2024-12-28",
+    "period_start": "2023-12-31",
+    "provenance": {
+     "assets": {
+      "accn": "0001637459-26-000009",
+      "end": "2024-12-28",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001637459-26-000009",
+      "end": "2024-12-28",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-12-31",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001637459-26-000009",
+      "end": "2024-12-28",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-12-31",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001637459-26-000009",
+      "end": "2024-12-28",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001637459-26-000009",
+      "end": "2024-12-28",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001637459-26-000009",
+      "end": "2024-12-28",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-12-31",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001637459-26-000009",
+      "end": "2024-12-28",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-12-31",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001637459-26-000009",
+      "end": "2024-12-28",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-12-31",
+      "tag": "RevenueFromContractWithCustomerIncludingAssessedTax"
+     }
+    },
+    "revenue": 25846000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-12",
+   "source_id": "src-aa4a9e1e30c8f414",
+   "ticker": "KHC",
+   "title": "연간 재무 2024-12-28 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000009/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 90339000000,
+    "capex": 1013000000,
+    "cfo": 3976000000,
+    "equity": 49688000000,
+    "liabilities": 40617000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 2855000000,
+    "operating_income": 4572000000,
+    "period_end": "2023-12-30",
+    "period_start": "2023-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001637459-25-000011",
+      "end": "2023-12-30",
+      "filed": "2025-02-13",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001637459-26-000009",
+      "end": "2023-12-30",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001637459-26-000009",
+      "end": "2023-12-30",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001637459-26-000009",
+      "end": "2023-12-30",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "liabilities": {
+      "accn": "0001637459-25-000011",
+      "end": "2023-12-30",
+      "filed": "2025-02-13",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001637459-26-000009",
+      "end": "2023-12-30",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001637459-26-000009",
+      "end": "2023-12-30",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001637459-26-000009",
+      "end": "2023-12-30",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "RevenueFromContractWithCustomerIncludingAssessedTax"
+     }
+    },
+    "revenue": 26640000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-12",
+   "source_id": "src-5617d3a51e3fb3d1",
+   "ticker": "KHC",
+   "title": "연간 재무 2023-12-30 (SEC 10-K)",
+   "url": null,
    "verified": false
   }
  ],

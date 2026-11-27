@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T00:53:22.884238+00:00",
+ "built_at": "2026-11-27T08:40:13.292722+00:00",
  "items": [
   {
    "data": {},
@@ -501,6 +501,197 @@
    "ticker": "TXN",
    "title": "연간 재무 2025-12-31 (SEC 10-K)",
    "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000059/",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T06:39:00+00:00",
+   "source_id": "src-5fab8f98f825b85c",
+   "ticker": "TXN",
+   "title": "Best Income Stocks to Buy for November 27th",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/best-income-stocks-buy-november-063900516.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 35509000000,
+    "capex": 4820000000,
+    "cfo": 6318000000,
+    "equity": 16903000000,
+    "liabilities": 18606000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 4799000000,
+    "operating_income": 5465000000,
+    "period_end": "2024-12-31",
+    "period_start": "2024-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000097476-26-000059",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000097476-26-000059",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000097476-26-000059",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000097476-26-000059",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000097476-26-000059",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000097476-26-000059",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000097476-26-000059",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000097476-26-000059",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 15641000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-06",
+   "source_id": "src-151f3081094c1123",
+   "ticker": "TXN",
+   "title": "연간 재무 2024-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000059/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 32348000000,
+    "capex": 5071000000,
+    "cfo": 6420000000,
+    "equity": 16897000000,
+    "liabilities": 15451000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 6510000000,
+    "operating_income": 7331000000,
+    "period_end": "2023-12-31",
+    "period_start": "2023-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000097476-25-000007",
+      "end": "2023-12-31",
+      "filed": "2025-02-14",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000097476-26-000059",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000097476-26-000059",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000097476-25-000007",
+      "end": "2023-12-31",
+      "filed": "2025-02-14",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000097476-25-000007",
+      "end": "2023-12-31",
+      "filed": "2025-02-14",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000097476-26-000059",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000097476-26-000059",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000097476-26-000059",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 17519000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-06",
+   "source_id": "src-0ece3a924a772f5e",
+   "ticker": "TXN",
+   "title": "연간 재무 2023-12-31 (SEC 10-K)",
+   "url": null,
    "verified": false
   }
  ],

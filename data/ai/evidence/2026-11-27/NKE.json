@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T00:53:22.884238+00:00",
+ "built_at": "2026-11-27T08:40:13.292722+00:00",
  "items": [
   {
    "data": {},
@@ -475,6 +475,171 @@
    "ticker": "NKE",
    "title": "8-K 2026-06-30",
    "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000076/nke-20260630.htm",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T02:22:10+00:00",
+   "source_id": "src-9f6f88eee687eb8b",
+   "ticker": "NKE",
+   "title": "Forget Walmart: Nike Has More to Lose From Vietnam’s Proposed Tariff of Up to 35%",
+   "url": "https://www.tikr.com/blog/forget-walmart-nike-has-more-to-lose-from-vietnams-proposed-tariff-of-up-to-35?ref=yahoofinance&tlnk=yf-261126-xh7cp5rc&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 36579000000,
+    "capex": 430000000,
+    "cfo": 3698000000,
+    "equity": 13213000000,
+    "liabilities": null,
+    "missing_fields": [
+     "operating_income",
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 3219000000,
+    "operating_income": null,
+    "period_end": "2025-05-31",
+    "period_start": "2024-06-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000320187-26-000088",
+      "end": "2025-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000320187-26-000088",
+      "end": "2025-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": "2024-06-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000320187-26-000088",
+      "end": "2025-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": "2024-06-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000320187-26-000088",
+      "end": "2025-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0000320187-26-000088",
+      "end": "2025-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": "2024-06-01",
+      "tag": "NetIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000320187-26-000088",
+      "end": "2025-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": "2024-06-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 46309000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-07-15",
+   "source_id": "src-703648245ee46164",
+   "ticker": "NKE",
+   "title": "연간 재무 2025-05-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 38110000000,
+    "capex": 812000000,
+    "cfo": 7429000000,
+    "equity": 14430000000,
+    "liabilities": null,
+    "missing_fields": [
+     "operating_income",
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 5700000000,
+    "operating_income": null,
+    "period_end": "2024-05-31",
+    "period_start": "2023-06-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000320187-25-000047",
+      "end": "2024-05-31",
+      "filed": "2025-07-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000320187-26-000088",
+      "end": "2024-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": "2023-06-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000320187-26-000088",
+      "end": "2024-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": "2023-06-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000320187-26-000088",
+      "end": "2024-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0000320187-26-000088",
+      "end": "2024-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": "2023-06-01",
+      "tag": "NetIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000320187-26-000088",
+      "end": "2024-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": "2023-06-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 51362000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-07-15",
+   "source_id": "src-34aff3774a9fe3e9",
+   "ticker": "NKE",
+   "title": "연간 재무 2024-05-31 (SEC 10-K)",
+   "url": null,
    "verified": false
   }
  ],

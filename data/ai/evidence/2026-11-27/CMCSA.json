@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T00:53:22.884238+00:00",
+ "built_at": "2026-11-27T08:40:13.292722+00:00",
  "items": [
   {
    "data": {},
@@ -495,6 +495,174 @@
    "ticker": "CMCSA",
    "title": "연간 재무 2025-12-31 (SEC 10-K)",
    "url": "https://www.sec.gov/Archives/edgar/data/1166691/000162828026004994/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 266211000000,
+    "capex": 12181000000,
+    "cfo": 27673000000,
+    "equity": 85560000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 16192000000,
+    "operating_income": 23297000000,
+    "period_end": "2024-12-31",
+    "period_start": "2024-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001628280-26-004994",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001628280-26-004994",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001628280-26-004994",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001628280-26-004994",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0001628280-26-004994",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001628280-26-004994",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001628280-26-004994",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 123731000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-03",
+   "source_id": "src-6c52f6867e8a3acc",
+   "ticker": "CMCSA",
+   "title": "연간 재무 2024-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1166691/000162828026004994/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 264811000000,
+    "capex": 12242000000,
+    "cfo": 28501000000,
+    "equity": 83226000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 15388000000,
+    "operating_income": 23314000000,
+    "period_end": "2023-12-31",
+    "period_start": "2023-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001166691-25-000011",
+      "end": "2023-12-31",
+      "filed": "2025-01-31",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001628280-26-004994",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001628280-26-004994",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001628280-26-004994",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "net_income": {
+      "accn": "0001628280-26-004994",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001628280-26-004994",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001628280-26-004994",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 121572000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-03",
+   "source_id": "src-24982891884c4f99",
+   "ticker": "CMCSA",
+   "title": "연간 재무 2023-12-31 (SEC 10-K)",
+   "url": null,
    "verified": false
   }
  ],

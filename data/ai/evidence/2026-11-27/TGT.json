@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T00:53:22.884238+00:00",
+ "built_at": "2026-11-27T08:40:13.292722+00:00",
  "items": [
   {
    "data": {},
@@ -495,6 +495,207 @@
    "ticker": "TGT",
    "title": "연간 재무 2026-01-31 (SEC 10-K)",
    "url": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000016/",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T03:17:00+00:00",
+   "source_id": "src-5c21583e744f8c96",
+   "ticker": "TGT",
+   "title": "Target cut its Apple Black Friday discount in half",
+   "url": "https://www.thestreet.com/retail/target-cut-its-apple-black-friday-discount-in-half?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T02:20:29+00:00",
+   "source_id": "src-30940f96bb23dc56",
+   "ticker": "TGT",
+   "title": "Best Buy, Target, Kohl’s bring back classic Black Friday tradition",
+   "url": "https://www.thestreet.com/retail/best-buy-target-and-kohls-try-to-bring-black-friday-back-to-stores?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T02:07:25+00:00",
+   "source_id": "src-9d68ec10b53b1706",
+   "ticker": "TGT",
+   "title": "Target, Kohl’s and JCPenney use Black Friday freebies to lure shoppers",
+   "url": "https://www.thestreet.com/retail/black-friday-deals-freebies-2026?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 57769000000,
+    "capex": 2891000000,
+    "cfo": 7367000000,
+    "equity": 14666000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 4091000000,
+    "operating_income": 5566000000,
+    "period_end": "2025-02-01",
+    "period_start": "2024-02-04",
+    "provenance": {
+     "assets": {
+      "accn": "0000027419-26-000016",
+      "end": "2025-02-01",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000027419-26-000016",
+      "end": "2025-02-01",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "start": "2024-02-04",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000027419-26-000016",
+      "end": "2025-02-01",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "start": "2024-02-04",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000027419-26-000016",
+      "end": "2025-02-01",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0000027419-26-000016",
+      "end": "2025-02-01",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "start": "2024-02-04",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000027419-26-000016",
+      "end": "2025-02-01",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "start": "2024-02-04",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000027419-26-000016",
+      "end": "2025-02-01",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "start": "2024-02-04",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 106566000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-11",
+   "source_id": "src-65ff2032ba9fc835",
+   "ticker": "TGT",
+   "title": "연간 재무 2025-02-01 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000016/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 55356000000,
+    "capex": 4806000000,
+    "cfo": 8621000000,
+    "equity": 13432000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 4138000000,
+    "operating_income": 5707000000,
+    "period_end": "2024-02-03",
+    "period_start": "2023-01-29",
+    "provenance": {
+     "assets": {
+      "accn": "0000027419-25-000018",
+      "end": "2024-02-03",
+      "filed": "2025-03-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000027419-26-000016",
+      "end": "2024-02-03",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "start": "2023-01-29",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000027419-26-000016",
+      "end": "2024-02-03",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "start": "2023-01-29",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000027419-26-000016",
+      "end": "2024-02-03",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0000027419-26-000016",
+      "end": "2024-02-03",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "start": "2023-01-29",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000027419-26-000016",
+      "end": "2024-02-03",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "start": "2023-01-29",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000027419-26-000016",
+      "end": "2024-02-03",
+      "filed": "2026-03-11",
+      "form": "10-K",
+      "start": "2023-01-29",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 107412000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-11",
+   "source_id": "src-1ee13fdd87f306e5",
+   "ticker": "TGT",
+   "title": "연간 재무 2024-02-03 (SEC 10-K)",
+   "url": null,
    "verified": false
   }
  ],

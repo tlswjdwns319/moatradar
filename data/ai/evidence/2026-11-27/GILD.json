@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T00:53:22.884238+00:00",
+ "built_at": "2026-11-27T08:40:13.292722+00:00",
  "items": [
   {
    "data": {},
@@ -495,6 +495,174 @@
    "ticker": "GILD",
    "title": "10-K 2026-02-24",
    "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000006/gild-20251231.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 58995000000,
+    "capex": 523000000,
+    "cfo": 10828000000,
+    "equity": 19330000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 480000000,
+    "operating_income": 1662000000,
+    "period_end": "2024-12-31",
+    "period_start": "2024-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000882095-26-000006",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000882095-26-000006",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000882095-26-000006",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000882095-26-000006",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0000882095-26-000006",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000882095-26-000006",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000882095-26-000006",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 28754000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-24",
+   "source_id": "src-eef4702daec07746",
+   "ticker": "GILD",
+   "title": "연간 재무 2024-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000006/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 62125000000,
+    "capex": 585000000,
+    "cfo": 8006000000,
+    "equity": 22749000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 5665000000,
+    "operating_income": 7605000000,
+    "period_end": "2023-12-31",
+    "period_start": "2023-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000882095-25-000006",
+      "end": "2023-12-31",
+      "filed": "2025-02-28",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000882095-26-000006",
+      "end": "2023-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000882095-26-000006",
+      "end": "2023-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000882095-26-000006",
+      "end": "2023-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "net_income": {
+      "accn": "0000882095-26-000006",
+      "end": "2023-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000882095-26-000006",
+      "end": "2023-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000882095-26-000006",
+      "end": "2023-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 27116000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-24",
+   "source_id": "src-18812bd9bcab738e",
+   "ticker": "GILD",
+   "title": "연간 재무 2023-12-31 (SEC 10-K)",
+   "url": null,
    "verified": false
   }
  ],

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T00:53:22.884238+00:00",
+ "built_at": "2026-11-27T08:40:13.292722+00:00",
  "items": [
   {
    "data": {},
@@ -501,6 +501,186 @@
    "ticker": "LDOS",
    "title": "연간 재무 2026-01-02 (SEC 10-K)",
    "url": "https://www.sec.gov/Archives/edgar/data/1336920/000133692026000030/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 13010000000,
+    "capex": 149000000,
+    "cfo": 1435000000,
+    "equity": 4412000000,
+    "liabilities": 8550000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 1254000000,
+    "operating_income": 1827000000,
+    "period_end": "2025-01-03",
+    "period_start": "2023-12-30",
+    "provenance": {
+     "assets": {
+      "accn": "0001336920-26-000030",
+      "end": "2025-01-03",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001336920-26-000030",
+      "end": "2025-01-03",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2023-12-30",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0001336920-26-000030",
+      "end": "2025-01-03",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2023-12-30",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001336920-26-000030",
+      "end": "2025-01-03",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001336920-26-000030",
+      "end": "2025-01-03",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001336920-26-000030",
+      "end": "2025-01-03",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2023-12-30",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001336920-26-000030",
+      "end": "2025-01-03",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2023-12-30",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001336920-26-000030",
+      "end": "2025-01-03",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2023-12-30",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 16662000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-17",
+   "source_id": "src-1b103e56f5c85688",
+   "ticker": "LDOS",
+   "title": "연간 재무 2025-01-03 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1336920/000133692026000030/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 12695000000,
+    "capex": 207000000,
+    "cfo": 1187000000,
+    "equity": 4258000000,
+    "liabilities": 8437000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 199000000,
+    "operating_income": 621000000,
+    "period_end": "2023-12-29",
+    "period_start": "2022-12-31",
+    "provenance": {
+     "assets": {
+      "accn": "0001336920-25-000006",
+      "end": "2023-12-29",
+      "filed": "2025-02-11",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001336920-26-000030",
+      "end": "2023-12-29",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2022-12-31",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0001336920-26-000030",
+      "end": "2023-12-29",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2022-12-31",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001336920-26-000030",
+      "end": "2023-12-29",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "liabilities": {
+      "accn": "0001336920-25-000006",
+      "end": "2023-12-29",
+      "filed": "2025-02-11",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001336920-26-000030",
+      "end": "2023-12-29",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2022-12-31",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001336920-26-000030",
+      "end": "2023-12-29",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2022-12-31",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001336920-26-000030",
+      "end": "2023-12-29",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2022-12-31",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 15438000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-17",
+   "source_id": "src-178f2fccc0f03f2c",
+   "ticker": "LDOS",
+   "title": "연간 재무 2023-12-29 (SEC 10-K)",
+   "url": null,
    "verified": false
   }
  ],

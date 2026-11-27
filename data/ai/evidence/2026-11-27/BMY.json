@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T00:53:22.884238+00:00",
+ "built_at": "2026-11-27T08:40:13.292722+00:00",
  "items": [
   {
    "data": {},
@@ -482,6 +482,174 @@
    "ticker": "BMY",
    "title": "8-K 2026-02-05",
    "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000002/bmy-20260205.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 92603000000,
+    "capex": 1248000000,
+    "cfo": 15190000000,
+    "equity": 16335000000,
+    "liabilities": 76215000000,
+    "missing_fields": [
+     "operating_income"
+    ],
+    "mixed_periods": false,
+    "net_income": -8948000000,
+    "operating_income": null,
+    "period_end": "2024-12-31",
+    "period_start": "2024-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000014272-26-000004",
+      "end": "2024-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000014272-26-000004",
+      "end": "2024-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000014272-26-000004",
+      "end": "2024-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000014272-26-000004",
+      "end": "2024-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000014272-26-000004",
+      "end": "2024-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000014272-26-000004",
+      "end": "2024-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000014272-26-000004",
+      "end": "2024-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 48300000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-11",
+   "source_id": "src-1f171ce975360502",
+   "ticker": "BMY",
+   "title": "연간 재무 2024-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 95159000000,
+    "capex": 1209000000,
+    "cfo": 13860000000,
+    "equity": 29430000000,
+    "liabilities": 65674000000,
+    "missing_fields": [
+     "operating_income"
+    ],
+    "mixed_periods": false,
+    "net_income": 8025000000,
+    "operating_income": null,
+    "period_end": "2023-12-31",
+    "period_start": "2023-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000014272-25-000039",
+      "end": "2023-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000014272-26-000004",
+      "end": "2023-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000014272-26-000004",
+      "end": "2023-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000014272-25-000039",
+      "end": "2023-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000014272-25-000039",
+      "end": "2023-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000014272-26-000004",
+      "end": "2023-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000014272-26-000004",
+      "end": "2023-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 45006000000
+   },
+   "fetched_at": "2026-11-27T08:40:13.292722+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-11",
+   "source_id": "src-b69abf0a1a0cbafb",
+   "ticker": "BMY",
+   "title": "연간 재무 2023-12-31 (SEC 10-K)",
+   "url": null,
    "verified": false
   }
  ],
