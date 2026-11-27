@@ -1,0 +1,207 @@
+{
+ "score_id": "claude-score-pharmaresearch-20261127-2-hr1-ap",
+ "author": "claude",
+ "ticker": "214450.KQ",
+ "market": "KR",
+ "as_of": "2026-11-27",
+ "score": 78.0,
+ "source_ids": [
+  "src-aea768df27023fb8",
+  "src-be4b4b5cf793dd28",
+  "src-e9668d603010fc86"
+ ],
+ "rationale": "파마리서치: 증거 팩 재무에서 3개년 매출과 영업이익이 함께 늘고 FCF가 흑자이며 영업이익률이 높다. 3개년 평균 FCF 수익률 3.7퍼센트로 싸다고 하기엔 애매해서 80 아래로 둔다. 공시 본문과 수주 확인은 못 했다.",
+ "disconfirming": [
+  "12개월 -35.6퍼센트 뒤 1개월 +18.4퍼센트 반등이라 되돌림이 올 수 있다",
+  "공시 본문, 일회성 이익 여부 미확인",
+  "시가총액은 자기주식 미확인 상한"
+ ],
+ "created_at": "2026-11-27T10:41:26+00:00",
+ "note": "상대 점수는 보지 않고 증거 팩과 내 분석만으로 매김. 시험 평가이며 주문 권한 없음. 판단력 19개 기준을 같은 분석 기준으로 새로 기록한 버전(점수는 그대로). 이전 기록 보존. | 중대 위험 확인 추가(점수와 근거는 그대로)",
+ "decision_quality": {
+  "author": "claude",
+  "action": "buy",
+  "observed_at": "2026-11-27T08:04:29+00:00",
+  "checks": {
+   "causal_thesis": {
+    "status": "pass",
+    "rationale": "분석 본문이 FCF 수익률, 영업이익률, 가격 하락을 연결한 가설과 그 한계를 숫자로 적었다.",
+    "source_ids": [
+     "src-aea768df27023fb8",
+     "src-be4b4b5cf793dd28",
+     "src-e9668d603010fc86"
+    ]
+   },
+   "horizon": {
+    "status": "pass",
+    "rationale": "보유 기간 365일을 정하고 horizon_expired 규칙으로 걸어뒀다.",
+    "source_ids": [
+     "src-aea768df27023fb8",
+     "src-be4b4b5cf793dd28",
+     "src-e9668d603010fc86"
+    ]
+   },
+   "falsifier": {
+    "status": "pass",
+    "rationale": "종가 169,600원 이탈, 매수가 대비 30퍼센트 손실, 반증 항목 여러 개를 사전에 적었다.",
+    "source_ids": [
+     "src-aea768df27023fb8",
+     "src-be4b4b5cf793dd28",
+     "src-e9668d603010fc86"
+    ]
+   },
+   "alternative_asset": {
+    "status": "pass",
+    "rationale": "VOO 보유와 해당 종목 0퍼센트를 대안으로 적었고 VOO 대비 +10퍼센트포인트를 판정 기준으로 잡았다.",
+    "source_ids": [
+     "src-aea768df27023fb8",
+     "src-be4b4b5cf793dd28",
+     "src-e9668d603010fc86"
+    ]
+   },
+   "cash_comparison": {
+    "status": "fail",
+    "rationale": "현금 보유 수익률과 FCF 수익률을 숫자로 비교한 문장이 분석에 없다. 소급해 채우지 않고 누락으로 둔다.",
+    "source_ids": [
+     "src-aea768df27023fb8",
+     "src-be4b4b5cf793dd28",
+     "src-e9668d603010fc86"
+    ]
+   },
+   "relative_expected_return": {
+    "status": "fail",
+    "rationale": "VOO 대비 기대수익을 숫자로 추정하지 않았다. 판정 기준만 있고 기대치는 없다.",
+    "source_ids": [
+     "src-aea768df27023fb8",
+     "src-be4b4b5cf793dd28",
+     "src-e9668d603010fc86"
+    ]
+   },
+   "upside": {
+    "status": "fail",
+    "rationale": "상승 시나리오의 가격과 근거 숫자를 분석에 적지 않았다.",
+    "source_ids": [
+     "src-aea768df27023fb8",
+     "src-be4b4b5cf793dd28",
+     "src-e9668d603010fc86"
+    ]
+   },
+   "base": {
+    "status": "fail",
+    "rationale": "기준 시나리오의 가격과 확률 추정이 분석에 없다.",
+    "source_ids": [
+     "src-aea768df27023fb8",
+     "src-be4b4b5cf793dd28",
+     "src-e9668d603010fc86"
+    ]
+   },
+   "downside": {
+    "status": "pass",
+    "rationale": "종가 169,600원 이탈과 매수가 대비 30퍼센트 손실로 하방 한도를 숫자로 정했다. 확률 추정은 없다.",
+    "source_ids": [
+     "src-aea768df27023fb8",
+     "src-be4b4b5cf793dd28",
+     "src-e9668d603010fc86"
+    ]
+   },
+   "sizing": {
+    "status": "pass",
+    "rationale": "비중 2퍼센트로 정했고 30퍼센트 손실이면 계좌 손실이 약 0.6퍼센트임이 계산된다.",
+    "source_ids": [
+     "src-aea768df27023fb8",
+     "src-be4b4b5cf793dd28",
+     "src-e9668d603010fc86"
+    ]
+   },
+   "portfolio_exposure": {
+    "status": "fail",
+    "rationale": "동시에 올라온 7개 후보 사이의 업종과 통화 중복, VOO 합계 한도를 합쳐서 본 분석이 없다.",
+    "source_ids": [
+     "src-aea768df27023fb8",
+     "src-be4b4b5cf793dd28",
+     "src-e9668d603010fc86"
+    ]
+   },
+   "costs": {
+    "status": "fail",
+    "rationale": "거래 비용, 환전 비용, 세금을 분석에서 다루지 않았다.",
+    "source_ids": [
+     "src-aea768df27023fb8",
+     "src-be4b4b5cf793dd28",
+     "src-e9668d603010fc86"
+    ]
+   },
+   "exit_trigger": {
+    "status": "pass",
+    "rationale": "종가 169,600원 이탈과 30퍼센트 손실 규칙을 kill_rules에 넣어 청산 조건을 사전에 정했다.",
+    "source_ids": [
+     "src-aea768df27023fb8",
+     "src-be4b4b5cf793dd28",
+     "src-e9668d603010fc86"
+    ]
+   },
+   "review_date": {
+    "status": "pass",
+    "rationale": "365일 뒤 재검토를 horizon_expired 규칙으로 정했다.",
+    "source_ids": [
+     "src-aea768df27023fb8",
+     "src-be4b4b5cf793dd28",
+     "src-e9668d603010fc86"
+    ]
+   },
+   "post_exit_alternative": {
+    "status": "pass",
+    "rationale": "청산 뒤 자금은 현금 보유로 두고 새 종목은 새 분석과 합의를 거친다고 reinvest에 적었다.",
+    "source_ids": [
+     "src-aea768df27023fb8",
+     "src-be4b4b5cf793dd28",
+     "src-e9668d603010fc86"
+    ]
+   },
+   "anchoring": {
+    "status": "pass",
+    "rationale": "고점 대비 낙폭만이 아니라 FCF 수익률과 재무를 함께 쓰고 저평가 주장이 아니라 검증 실험이라고 한정했다.",
+    "source_ids": [
+     "src-aea768df27023fb8",
+     "src-be4b4b5cf793dd28",
+     "src-e9668d603010fc86"
+    ]
+   },
+   "loss_aversion": {
+    "status": "pass",
+    "rationale": "손실 30퍼센트와 가격 하한을 사전에 정해 손실 후 버티기를 막는 규칙이 있다.",
+    "source_ids": [
+     "src-aea768df27023fb8",
+     "src-be4b4b5cf793dd28",
+     "src-e9668d603010fc86"
+    ]
+   },
+   "chasing": {
+    "status": "pass",
+    "rationale": "1개월 +18.4퍼센트 반등을 반증 항목에 적었고 반등 추격이 아니라 3개년 FCF 흑자를 근거로 삼았다.",
+    "source_ids": [
+     "src-aea768df27023fb8",
+     "src-be4b4b5cf793dd28",
+     "src-e9668d603010fc86"
+    ]
+   },
+   "turnover": {
+    "status": "pass",
+    "rationale": "단일 진입에 365일 보유 기준이라 잦은 매매 계획이 없다.",
+    "source_ids": [
+     "src-aea768df27023fb8",
+     "src-be4b4b5cf793dd28",
+     "src-e9668d603010fc86"
+    ]
+   }
+  }
+ },
+ "hard_risk": {
+  "cleared": true,
+  "notes": "회계와 유동성 위험 확인: 증거 팩 재무에 영업이익률과 현금흐름이 양수이고 감사 문제나 거래정지 사유가 없다. 해외 수요와 반등 후 가격은 가치 불확실성으로 점수에 반영."
+ },
+ "approval": {
+  "max_buy_price": 278610,
+  "basis": "11/27 증거 팩 종가 270500.0 대비 +3퍼센트까지만 지정가 매수. 이를 넘으면 체결하지 않는다."
+ }
+}

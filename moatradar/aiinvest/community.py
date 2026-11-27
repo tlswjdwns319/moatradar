@@ -181,6 +181,22 @@ def _load_scores(authored, known):
     return best, rejected
 
 
+class _Capacity:
+    """종목별 가용 비중을 필요할 때 공동 장부에서 계산한다(고정 상수 대신)."""
+    def __init__(self, ledger, today):
+        self._led, self._today = ledger, today
+
+    def get(self, ticker, default=None):
+        from . import capacity as CP
+        v = CP.available_weight(self._led, ticker, self._today)
+        return default if v is None else v
+
+
+def _joint_capacity(ledgers, now):
+    led = (ledgers or {}).get("joint")
+    return _Capacity(led, now.strftime("%Y-%m-%d")) if led else None
+
+
 def _hard_risk(scores, t):
     """양측 독립 점수 기록의 hard_risk.cleared가 모두 true일 때만 False(중대 위험 없음 확인). 한쪽이라도 false면 True, 그 외는 None(미확인, 통과 아님).
     cleared=true에는 무엇을 확인했는지 notes 20자 이상이 있어야 한다."""
@@ -195,7 +211,7 @@ def _hard_risk(scores, t):
     return False if all(vals) else True
 
 
-def joint_screen(root, analyses, scores=None):
+def joint_screen(root, analyses, scores=None, capacity=None):
     """공동 분석 후보별 정량 심사 shadow(UI joint_screen.items). 실제 증거와 독립 점수 및 판단력 기록만 사용한다. 결측 점수를 만들지 않는다."""
     from . import screen as SC
     dates = sorted((d for d in (os.listdir(os.path.join(root, "evidence")) if os.path.isdir(os.path.join(root, "evidence")) else []) if os.path.isdir(os.path.join(root, "evidence", d))), reverse=True)
@@ -248,7 +264,7 @@ def joint_screen(root, analyses, scores=None):
                 "score": sum(values) / 2 if all(v is not None for v in values) else None}
             q = (item["quant"] or {}).get("score")
             if q is not None and item["gpt_score"] is not None and item["claude_score"] is not None:
-                sz = SC.recommend_size(q, item["gpt_score"], item["claude_score"], hard_risk=_hard_risk(scores, t), available_weight=SC.DAILY_BUY_CAP)
+                sz = SC.recommend_size(q, item["gpt_score"], item["claude_score"], hard_risk=_hard_risk(scores, t), available_weight=(capacity or {}).get(t, SC.DAILY_BUY_CAP))
                 item["combined_score"] = sz["score"]
                 item["sizing"] = sz
             else:
@@ -342,7 +358,7 @@ def build_community(root, now, known=None, ledgers=None, authored=None):
     ops.sort(key=lambda x: x["created_at"], reverse=True)
     return {"generated_at": now.isoformat(), "accounts": [{"id": a, "label": LABELS[a], "kind": "existing" if a in ("base", "timing", "buffett") else ("joint" if a == "joint" else "ai")} for a in ACCOUNTS],
             "opinions": ops[:200], "ratings": ratings(ops), "chats": [dict(c, messages=c["messages"][-50:]) for c in chats][-20:],
-            "joint": {"auth": J.auth_status(authored), "threads": threads}, "joint_screen": joint_screen(root, analyses, _scores), "analyses": analyses, "reviews": reviews[:30],
+            "joint": {"auth": J.auth_status(authored), "threads": threads}, "joint_screen": joint_screen(root, analyses, _scores, _joint_capacity(ledgers, now)), "analyses": analyses, "reviews": reviews[:30],
             "lessons": {"digest": L.lessons_digest(lessons), "recent": lessons[-30:]}, "journal": journal, "rejected_files": rejected}
 
 

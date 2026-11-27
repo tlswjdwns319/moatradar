@@ -1,0 +1,137 @@
+"""공동 심사 통과 종목에서 결정적인 공동 주문 제안 스레드를 만든다(멱등). 주문 권한도 서명도 만들지 않는다.
+조건: 비중 추천이 proposal_ready이고, 양측 점수 기록에 명시적 승인(approval.max_buy_price)과 hard_risk 확인이 있고,
+양측의 잠긴 승인 분석(approved_for_decision)이 있을 것. 주문은 양측 승인의 교집합(작은 비중, 낮은 상한가, 지정가).
+같은 입력이면 같은 proposal_id라 다시 돌려도 중복이 안 생긴다. 주문 조건이 바뀌면 해시가 달라져 기존 투표는 무효이고 새 스레드가 필요하다."""
+import hashlib
+import json
+import os
+import re
+from datetime import timedelta
+
+from . import decision as D, joint as J
+
+STRATEGY = "joint-screen-v1"
+
+
+def _slug(t):
+    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
+
+
+def _analysis_ref(authored, who, ticker):
+    d = os.path.join(authored, "analysis", who)
+    best = None
+    for fn in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        try:
+            a = json.load(open(os.path.join(d, fn), encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(a, dict) and a.get("account_id") == "joint" and a.get("status") == "approved_for_decision" \
+                and any(s.get("ticker") == ticker for s in a.get("satellite") or []) and a.get("hash") and a.get("locked_at"):
+            if best is None or a["locked_at"] > best["locked_at"]:
+                best = {"analysis_id": a["analysis_id"], "hash": a["hash"], "locked_at": a["locked_at"]}
+    return best
+
+
+def build_threads(items, scores, authored, now, available, existing_ids=(), horizon_hours=36):
+    """items: community.json joint_screen.items, scores: {(author, ticker): 점수기록}, available: {ticker: 가용 비중 또는 None}.
+    반환 (threads, skipped). skipped는 [{ticker, reason}]로 왜 못 만들었는지 남긴다."""
+    out, skipped = [], []
+    for it in items:
+        t = it.get("ticker")
+        sz = it.get("sizing") or {}
+        why = None
+        if sz.get("status") != "proposal_ready" or not D.num(sz.get("target_weight")):
+            why = "점수 통과 아님(" + str(sz.get("reason") or sz.get("status")) + ")"
+        else:
+            prices, weights = [], [sz["target_weight"]]
+            for who in J.AUTHORS:
+                ap = ((scores.get((who, t)) or {}).get("approval") or {})
+                if not (D.num(ap.get("max_buy_price")) and ap["max_buy_price"] > 0):
+                    why = f"{who}의 명시적 가격 상한 승인(approval.max_buy_price) 없음"
+                    break
+                prices.append(ap["max_buy_price"])
+                if D.num(ap.get("max_weight")) and ap["max_weight"] > 0:
+                    weights.append(ap["max_weight"])
+            if why is None:
+                aw = (available or {}).get(t)
+                if not D.num(aw) or aw <= 0:
+                    why = "가용 비중 없음 또는 불명"
+                else:
+                    weights.append(aw)
+                    refs = {w: _analysis_ref(authored, w, t) for w in J.AUTHORS}
+                    missing = [w for w, r in refs.items() if r is None]
+                    if missing:
+                        why = "승인된 공동 분석 없음: " + ", ".join(missing)
+        if why:
+            skipped.append({"ticker": t, "reason": why})
+            continue
+        w, px = round(min(weights), 6), min(prices)
+        cur = "KRW" if it.get("market") == "KR" else "USD"
+        order = {"ticker": t, "market": it["market"], "currency": cur, "action": "buy", "order_type": "limit", "target_weight": w, "limit_price": px,
+                 "expires_at": (now + timedelta(hours=horizon_hours)).isoformat(), "strategy_version": STRATEGY}
+        digest = hashlib.sha256(json.dumps([order["ticker"], w, px, refs["gpt"]["hash"], refs["claude"]["hash"], now.strftime("%Y-%m-%d")], sort_keys=True).encode()).hexdigest()[:8]
+        pid = f"screen-{_slug(t)}-{now.strftime('%Y%m%d')}-{digest}"[:64]
+        if pid in existing_ids:
+            continue
+        th = {"proposal_id": pid, "proposer": "claude", "created_at": now.isoformat(), "order": order, "analyses": refs, "messages": [], "votes": [], "status": "open"}
+        errs = [e for e in J.validate_thread(th, now, authored)]
+        if errs:
+            skipped.append({"ticker": t, "reason": "스레드 검증 실패: " + "; ".join(errs[:2])})
+            continue
+        out.append(th)
+    return out, skipped
+
+
+def preopen_check(thread, now, authored, minutes_before_open=30, open_at=None):
+    """개장 전 점검. 만료, 해시 변경, 서명, 합의 상태를 본다. 반환 {ready, problems}. 결정이나 장부는 만들지 않는다."""
+    problems = []
+    v = J.view(thread, now)
+    if v["state"] in ("expired", "rejected", "withdrawn"):
+        problems.append(f"스레드 상태 {v['state']}")
+    problems += J.validate_thread(dict(thread, status="open"), now, authored)
+    if v["state"] == "open":
+        problems += [f"{a['who']} {a['needs']} 대기" for a in v["awaiting"]]
+    if open_at is not None and now > open_at - timedelta(minutes=minutes_before_open) and v["state"] == "open":
+        problems.append("개장 30분 전 시점에 합의 미성립")
+    return {"ready": not problems and v["state"] == "consensus", "problems": problems}
+
+
+def _latest_scores(authored):
+    """ai/scores/<author>/*.json 중 종목별 최신 기록. 검증은 community export가 하고 여기서는 승인 필드만 읽는다."""
+    best = {}
+    for who in J.AUTHORS:
+        d = os.path.join(authored, "scores", who)
+        for fn in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+            try:
+                o = json.load(open(os.path.join(d, fn), encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if isinstance(o, dict) and o.get("ticker") and o.get("created_at"):
+                k = (who, o["ticker"])
+                if k not in best or o["created_at"] > best[k]["created_at"]:
+                    best[k] = o
+    return best
+
+
+def main(authored="ai", data="data/ai", write=True):
+    """community.json의 공동 심사 결과로 제안 스레드를 만든다. 이미 있는 제안은 건너뛴다. 서명과 결정은 만들지 않는다."""
+    from datetime import datetime, timezone
+    from . import capacity as CP
+    now = datetime.now(timezone.utc).replace(microsecond=0)
+    items = json.load(open(os.path.join(data, "community.json"), encoding="utf-8")).get("joint_screen", {}).get("items", [])
+    led = json.load(open(os.path.join(data, "ledgers", "joint.json"), encoding="utf-8"))
+    avail = {it["ticker"]: CP.available_weight(led, it["ticker"], now.strftime("%Y-%m-%d")) for it in items}
+    jd = os.path.join(authored, "joint")
+    existing = {fn[:-5] for fn in os.listdir(jd) if fn.endswith(".json")} if os.path.isdir(jd) else set()
+    th, skipped = build_threads(items, _latest_scores(authored), authored, now, avail, existing)
+    for t in th:
+        if write:
+            json.dump(t, open(os.path.join(jd, t["proposal_id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print("만듦:", t["proposal_id"], t["order"]["ticker"], t["order"]["target_weight"], t["order"]["limit_price"])
+    for s in skipped:
+        print("건너뜀:", s["ticker"], s["reason"])
+    return th, skipped
+
+
+if __name__ == "__main__":
+    main()
