@@ -177,7 +177,7 @@ function chart(timeline=pts(),currency=cur,reference=D?.reference_account,option
  const delta=h[h.length-1][ke]-h[0][ke],color=delta>0?'#f04452':delta<0?'#3182f6':'#8b95a1';
  chartState={h,ke,kb,krw,X,Y,W,H,options,color};
  const path=(k,series=h)=>{let pen=false;return series.map(x=>{if(!finite(x[k])){pen=false;return ''}const cmd=pen?'L':'M';pen=true;return cmd+pointX(x).toFixed(1)+' '+Y(x[k]).toFixed(1)}).join(' ')};
- const bench=!reference&&timeline.some(x=>finite(x[kb]))?'<path d="'+path(kb,timeline)+'" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 5"/>':'';
+ const bench=!reference&&timeline.some(x=>finite(x[kb]))?'<path d="'+path(kb,options?.independentBenchmark?timeline.filter(x=>finite(x[kb])):timeline)+'" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 5"/>':'';
  const lastX=X(h.length-1),lastY=Y(h[h.length-1][ke]);
  return `<div id="chart-readout" class="chart-readout" aria-live="polite"></div>
  <div id="chart-plot" class="chart-plot" role="slider" tabindex="0" aria-label="계좌 평가액 기록 탐색" aria-valuemin="1" aria-valuemax="${h.length}" aria-valuenow="${h.length}">
@@ -544,7 +544,33 @@ function uiBindChart(){const el=document.getElementById('ai-interactive-chart'),
 
 let aiAccountChartMode='compare';
 function aiSetAccountChartMode(k){if(!['compare','equity'].includes(k))return;aiAccountChartMode=k;chartSelection=null;aiDraw()}
-function aiChart(a){const all=aiHistory(a),days={'1d':1,'1w':7,'1m':30,'3m':90,'6m':183,'1y':365,'5y':1826}[aiRange],last=all.at(-1)?.t,h=aiRange==='1d'?all.filter(p=>!p.date_only&&p.t>=last-86400000):days?all.filter(p=>p.t>=last-days*86400000):all;const currency=uiCurrency==='USD'?'USD':'KRW',compare=aiAccountChartMode==='compare',intradayVoo=new Map(aiList(aiStockHistory.VOO?.intraday).filter(q=>finite(q.price)&&q.price>0&&Number.isFinite(Date.parse(q.date))).map(q=>[Date.parse(q.date),q]));const timeline=h.map(p=>{const q=!p.date_only?intradayVoo.get(p.t):null,v=q&&p.t>=Date.parse(VOO_REFERENCE.ts)?commonVooValue(q):null;return {...p,equity:finite(p.equity_usd)?p.equity_usd:null,bench_equity:compare?(finite(p.voo_equity_usd)?p.voo_equity_usd:v?.usd??null):null,bench_equity_krw:compare?(finite(p.voo_equity_krw)?p.voo_equity_krw:v?.krw??null):null}});const hasBench=compare&&timeline.some(p=>finite(currency==='KRW'?p.bench_equity_krw:p.bench_equity));const modes='<div class="stock-tabs"><button class="'+(compare?'on':'')+'" aria-pressed="'+compare+'" onclick="aiSetAccountChartMode(\'compare\')">VOO 비교</button><button class="'+(!compare?'on':'')+'" aria-pressed="'+(!compare)+'" onclick="aiSetAccountChartMode(\'equity\')">자산 평가액</button></div>';const ranges='<div class="chart-ranges">'+RANGES.map(([k,n])=>'<button class="'+(aiRange===k?'on':'')+'" aria-pressed="'+(aiRange===k)+'" onclick="aiSetRange(\''+k+'\')">'+n+'</button>').join('')+'</div>';const graph=aiRange==='1d'&&!h.length?'<div class="empty">실제 시간별 평가 기록 수집 대기 중</div>':chart(timeline,currency,!compare,{compare});const color=chartState?.color||'#8b95a1';return modes+graph+ranges+'<div class="chart-legend-short"><span><i style="background:'+color+'"></i>내 계좌</span>'+(hasBench?'<span><i class="bench"></i>VOO</span>':'')+'</div>'+(compare&&!hasBench?'<div class="sm">동일 시점 VOO 평가 기록 연결 대기 중</div>':'')+(h.some(p=>p.date_only)?'<div class="sm">일별 기록은 날짜만 표시합니다.</div>':'')+infoDetails('차트 기준','실제 평가 기록만 표시. 날짜만 있는 기록은 장중 시각으로 표시하지 않음. VOO 비교는 동일 시각 기록 기준.') }
+function aiAccountComparisonTimeline(h,compare,voo){
+ const points=h.map(p=>({...p,equity:finite(p.equity_usd)?p.equity_usd:null,bench_equity:null,bench_equity_krw:null}));
+ if(!compare||!points.length)return points;
+ const reference=Date.parse(VOO_REFERENCE.ts),first=points[0].t,last=points.at(-1).t,quotes=new Map();
+ const add=(stamp,price)=>{const t=Date.parse(stamp);if(Number.isFinite(t)&&t>=reference&&t<=last&&finite(price)&&price>0)quotes.set(t,{t,price})};
+ add(VOO_REFERENCE.ts,VOO_REFERENCE.price);
+ for(const q of (STOCK_SEED.VOO||[]))add(q.ts,q.price);
+ for(const q of aiList(voo.intraday))add(q.date,q.price);
+ // Completed daily close is placed at the *following UTC date boundary*, not an invented trade time.
+ // It is only available after that US trading date is over, and never used for a same-day earlier observation.
+ for(const q of aiList(voo.rows)){if(typeof q.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(q.date)){const closeDay=Date.parse(q.date+'T00:00:00Z')+86400000;if(!Number.isFinite(closeDay))continue;const hasTimed=[...quotes.keys()].some(t=>new Date(t).toISOString().slice(0,10)===q.date);if(!hasTimed)add(new Date(closeDay).toISOString(),q.price)}}
+ const ordered=[...quotes.values()].sort((a,b)=>a.t-b.t);
+ const value=q=>q?commonVooValue(q):null;
+ let n=0,prior=null;
+ for(const p of points){
+  while(n<ordered.length&&ordered[n].t<=p.t)prior=ordered[n++];
+  const v=prior&&p.t-prior.t<=7*86400000?value(prior):null;
+  const explicit=finite(p.voo_equity_krw)||finite(p.voo_equity_usd);
+  p.bench_equity=finite(p.voo_equity_usd)?p.voo_equity_usd:v?.usd??null;
+  p.bench_equity_krw=finite(p.voo_equity_krw)?p.voo_equity_krw:v?.krw??null;
+  p.bench_quote_ts=explicit?(p.voo_quote_ts||null):v?new Date(prior.t).toISOString():null;
+ }
+ const accountTimes=new Set(points.map(p=>p.t));
+ for(const q of ordered){if(q.t<first||q.t>last||accountTimes.has(q.t))continue;const v=value(q);points.push({t:q.t,ts:new Date(q.t).toISOString(),benchmark_only:true,bench_equity:v.usd,bench_equity_krw:v.krw})}
+ return points.sort((a,b)=>a.t-b.t);
+}
+function aiChart(a){const all=aiHistory(a),days={'1d':1,'1w':7,'1m':30,'3m':90,'6m':183,'1y':365,'5y':1826}[aiRange],last=all.at(-1)?.t,h=aiRange==='1d'?all.filter(p=>!p.date_only&&p.t>=last-86400000):days?all.filter(p=>p.t>=last-days*86400000):all;const currency=uiCurrency==='USD'?'USD':'KRW',compare=aiAccountChartMode==='compare';const timeline=aiAccountComparisonTimeline(h,compare,aiStockHistory.VOO||{});const hasBench=compare&&timeline.some(p=>finite(currency==='KRW'?p.bench_equity_krw:p.bench_equity));const modes='<div class="stock-tabs"><button class="'+(compare?'on':'')+'" aria-pressed="'+compare+'" onclick="aiSetAccountChartMode(\'compare\')">VOO 비교</button><button class="'+(!compare?'on':'')+'" aria-pressed="'+(!compare)+'" onclick="aiSetAccountChartMode(\'equity\')">자산 평가액</button></div>';const ranges='<div class="chart-ranges">'+RANGES.map(([k,n])=>'<button class="'+(aiRange===k?'on':'')+'" aria-pressed="'+(aiRange===k)+'" onclick="aiSetRange(\''+k+'\')">'+n+'</button>').join('')+'</div>';const graph=aiRange==='1d'&&!h.length?'<div class="empty">실제 시간별 평가 기록 수집 대기 중</div>':chart(timeline,currency,!compare,{compare,independentBenchmark:true});const color=chartState?.color||'#8b95a1';return modes+graph+ranges+'<div class="chart-legend-short"><span><i style="background:'+color+'"></i>내 계좌</span>'+(hasBench?'<span><i class="bench"></i>VOO</span>':'')+'</div>'+(compare&&!hasBench?'<div class="sm">동일 시점 VOO 평가 기록 연결 대기 중</div>':'')+(h.some(p=>p.date_only)?'<div class="sm">일별 기록은 날짜만 표시합니다.</div>':'')+infoDetails('차트 기준','실제 평가 기록만 표시. 날짜만 있는 기록은 장중 시각으로 표시하지 않음. VOO는 실제 시세 기록과 평가 시점 이전에 확인된 비교값을 사용. 휴장 중 마지막 확인 가격 유지. 날짜만 있는 계좌 기록은 날짜 시작 경계의 직전 확인값이며 실제 장중 시각이 아님.') }
 function aiAllocation(a){if(!a||!finite(a.equity_krw)||a.equity_krw<=0)return '';const parts=[['현금',a.cash_krw,'#778698'],['보유 종목',a.positions.reduce((n,p)=>n+p.value_krw,0),'#3182f6'],['미지급 배당',a.receivables_krw??0,'#c8a46a']];if(parts.some(p=>!finite(p[1])||p[1]<0)||Math.abs(parts.reduce((n,p)=>n+p[1],0)-a.equity_krw)>Math.max(3,a.positions.length+2))return '<div class="sm">자산 구성 합계 확인 필요</div>';return '<div style="display:flex;height:8px;border-radius:6px;overflow:hidden" aria-label="자산 비중">'+parts.map(([n,v,c])=>'<div style="background:'+c+';width:'+(100*v/a.equity_krw).toFixed(3)+'%"></div>').join('')+'</div>'+parts.map(([n,v])=>'<div class="kv"><span>'+n+'</span><b>'+(100*v/a.equity_krw).toFixed(1)+'%</b></div>').join('')}
 
 
