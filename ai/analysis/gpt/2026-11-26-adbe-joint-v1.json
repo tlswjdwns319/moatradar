@@ -1,0 +1,199 @@
+{
+  "analysis_id": "gpt-20261126-adbe-joint-v1",
+  "author": "gpt",
+  "account_id": "gpt",
+  "model_id": "gpt-session-model-unverified",
+  "created_at": "2026-11-26T10:21:52.177198+00:00",
+  "status": "draft_unverified",
+  "locked_at": "2026-11-26T10:21:52.177198+00:00",
+  "core": {
+    "ticker": "VOO",
+    "weight": 0,
+    "why": "스키마상 자리표시자, VOO 고정 코어 제안 아님"
+  },
+  "satellite": [
+    {
+      "ticker": "ADBE",
+      "market": "US",
+      "currency": "USD",
+      "weight": 0.01,
+      "sleeve": "long",
+      "entry_limit_price": 180,
+      "thesis": "전문가의 문서 및 제작 업무 흐름과 구독 매출이 생성 AI 대체를 견디는지 검증하는 후보. 현 가격에서는 매수 보류. 기초 시나리오 아래 가격과 최신 공시 확인, 상대 검토 및 실행 오류 수정이 모두 필요함.",
+      "evidence": [
+        {
+          "source_id": "src-81bbbcef5bed93e6",
+          "claim": "SEC FY2025 현금흐름표에서 CFO 10.031B, 설비투자 0.179B USD 확인. 차이 9.852B는 과거 FCF, TTM 아님.",
+          "verified": true
+        },
+        {
+          "source_id": "src-f17e4844c6c5c77e",
+          "claim": "SEC 10-Q 표지의 2026-09-18 발행주식수 389.2m 확인. 현재 실시간 주식수가 아님.",
+          "verified": true
+        },
+        {
+          "source_id": "src-63bcf7ad9b5d7a88",
+          "claim": "11/25 종가 232.83 USD가 StockAnalysis 일별 표 및 FT 검색 결과와 일치. FT 본문 403, 거래소 직접 가격 원문 미확인. 데이터 제공자 독립성 미확인.",
+          "verified": false
+        }
+      ],
+      "disconfirming": [
+        "총 ARR 증가의 유기적 부분이 인수/가격 효과를 제거하면 약함",
+        "Canva/Affinity 같은 대체재가 신규 유료 좌석과 가격을 압박함",
+        "AI 추론비용과 SBC가 현금 전환율을 낮춤",
+        "현재 주식수 및 정상화 현금흐름이 가정과 달라 가치 하단이 더 낮아질 수 있음"
+      ],
+      "kill_conditions": [
+        "새 분석 승인 전 주문 없음",
+        "승인 후 손실 25% 또는 135달러 미만이면 청산 검토 및 기계적 규칙 적용, 갭 손실 가능",
+        "180일 재평가, 유기적 ARR 2개 분기 연속 한자릿수 또는 보수적 owner FCF 6B 미만이면 논거 재검토"
+      ],
+      "kill_rules": [
+        {
+          "type": "price_below",
+          "value": 135
+        },
+        {
+          "type": "loss_from_cost_pct",
+          "value": 25
+        },
+        {
+          "type": "horizon_expired",
+          "value": 180
+        }
+      ],
+      "horizon_days": 180,
+      "vs_voo_case": "VOO 대비 우위 미검증. 현 가격은 기초 가치 약205달러를 초과하며 하락 위험이 크므로 현재 비중 0. 조건부 지정가180에서도 반대 시나리오 손실이 큼.",
+      "buy_grade": "B0",
+      "hold_grade": null,
+      "grade_reason": "독립 연구 의견: 현금창출 확인, 현 가격 안전마진 미흡. 실제 보유 없음"
+    }
+  ],
+  "alternatives_considered": [
+    {
+      "ticker": "VOO",
+      "reason": "기준선이지만 강제 코어 없음, 주식 위험을 감수할 이유가 아직 부족함"
+    },
+    {
+      "ticker": "CSCO",
+      "reason": "고객 투자/경쟁사 확인에서 발견했으나 독립 종목 팩과 최신 가치 범위 미확보"
+    },
+    {
+      "ticker": "CASH",
+      "reason": "실행 오류 미해결과 가치 하단 위험 때문에 현금 유지"
+    }
+  ],
+  "limits": {
+    "current_approved_weight": 0,
+    "conditional_candidate_weight": 0.01,
+    "max_candidate_amount_krw": 100000,
+    "cash_weight_if_no_approval": 1,
+    "no_order_publication": true,
+    "blockers": [
+      "가격 독립성 및 유기적 ARR/현금흐름 검증",
+      "상대 근거 source_id 수정과 양측 교차검증",
+      "하루 상한 carry-over 오류 미해결",
+      "서명 워크플로 격리 운영 시험 미확인"
+    ],
+    "sizing_note": "1%는 틀려도 최대 계좌1% 손실에 한정하려는 실험 상한이며 확신의 증명 아님. 25% 손절 정상 체결 시 약0.25%p, 갭/환율/비용 별도."
+  },
+  "reinvest": {
+    "mode": "hold_cash",
+    "reason": "매수 승인 전 재투자하지 않고, 향후 배당/매도대금은 새 분석에서 검토"
+  },
+  "reference_price": {
+    "value": 232.83,
+    "currency": "USD",
+    "as_of_date": "2026-11-25",
+    "checked_at": "2026-11-26T10:21:52.177198+00:00",
+    "pack_source_id": "src-63bcf7ad9b5d7a88",
+    "corroboration_url": "https://stockanalysis.com/stocks/adbe/history/",
+    "exchange_direct_verified": false
+  },
+  "valuation": {
+    "method": "가정 기반 equity DCF, 가격 예측 아님. CFO-capex-SBC를 보수적 주주 현금흐름 대용으로 사용. 추가 순현금/부채 가산 및 자사주 감소 중복 효과 없음. 영구 부채/인수 지출 부담을 별도 정상화하지 못해 실행용 평가 아님.",
+    "fy25_sbc_usd": 1942000000,
+    "historical_owner_fcf_proxy_usd": 7910000000,
+    "historical_owner_fcf_yield": 0.08729004426918457,
+    "shares_reference": 389200000,
+    "scenarios": [
+      {
+        "case": "bear",
+        "assumed_owner_fcf_usd": 5000000000.0,
+        "growth_first_5y": -0.05,
+        "discount_rate": 0.13,
+        "terminal_growth": 0,
+        "value_usd": 80.83023526481166,
+        "price_return_from_reference": -0.652835823283891,
+        "price_return_from_180": -0.550943137417713
+      },
+      {
+        "case": "base",
+        "assumed_owner_fcf_usd": 7500000000.0,
+        "growth_first_5y": 0.03,
+        "discount_rate": 0.12,
+        "terminal_growth": 0.02,
+        "value_usd": 204.76319732691678,
+        "price_return_from_reference": -0.12054633283117822,
+        "price_return_from_180": 0.1375733184828709
+      },
+      {
+        "case": "bull",
+        "assumed_owner_fcf_usd": 8500000000.0,
+        "growth_first_5y": 0.08,
+        "discount_rate": 0.1,
+        "terminal_growth": 0.03,
+        "value_usd": 396.56876763684687,
+        "price_return_from_reference": 0.7032545962154655,
+        "price_return_from_180": 1.203159820204705
+      }
+    ],
+    "probabilities": null,
+    "horizon_note": "가정 기반 현재가치, 180일 뒤 실현 가격이나 기대수익률 예측 아님. 시나리오별 가격 차이는 할인율을 이미 반영한 가치 민감도이며 연환산 수익률로 쓰지 않음."
+  },
+  "conditional_order_terms_not_executable": {
+    "ticker": "ADBE",
+    "market": "US",
+    "currency": "USD",
+    "action": "buy",
+    "target_amount": 100000,
+    "order_type": "limit",
+    "limit_price": 180,
+    "expires_at": "2026-12-02T10:21:52.177198+00:00",
+    "strategy_version": "gpt-adbe-research-v1"
+  },
+  "reassessment": {
+    "next_trigger": "다음 정규장 및 최신 공시, 유기적 ARR와 상대 검토 확보 시 즉시",
+    "execution_now": false,
+    "reason": "미국 11/26 추수감사절 휴장, 초안 및 실행 차단 미해결"
+  },
+  "external_checks": [
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm",
+      "checked_at": "2026-11-26T10:21:52.177198+00:00",
+      "finding": "FY25 FCF와 동일기간 SBC 확인"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm",
+      "checked_at": "2026-11-26T10:21:52.177198+00:00",
+      "finding": "주식수 확인. ARR 11.2% 증가에는 Semrush 기여가 포함되어 유기적 유지율로 쓰지 않음"
+    },
+    {
+      "url": "https://stockanalysis.com/stocks/adbe/history/",
+      "checked_at": "2026-11-26T10:21:52.177198+00:00",
+      "finding": "11/25 close corroboration"
+    },
+    {
+      "url": "https://www.canva.com/newsroom/news/canva-2025-wrap/",
+      "checked_at": "2026-11-26T10:21:52.177198+00:00",
+      "finding": "Affinity 무료 제공과 기업 협업 채널 확인. 회사 마케팅 주장, Adobe 고객 이탈률 증거는 아님"
+    },
+    {
+      "url": "https://www.nasdaqtrader.com/TraderNews.aspx?id=ETA2026-69",
+      "checked_at": "2026-11-26T10:21:52.177198+00:00",
+      "finding": "11/26 휴장, 11/27 조기마감"
+    }
+  ],
+  "independence_limit": "기존 GPT #192의 독립 후보를 발전시킴. PR3에서 상대 결론과 #193 상세를 읽은 뒤 이번 정량 분석을 잠갔으므로 맹검 독립 분석이라고 주장하지 않음.",
+  "hash": "5d9fb54fe2b949d36bd98a3a8ecee5053e2c7973711a3a06d3ad81480194371b"
+}
