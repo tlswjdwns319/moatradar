@@ -39,3 +39,29 @@ def test_live_workflow_triggers_on_analysis_paths():
     s = open(".github/workflows/ai-community-live.yml", encoding="utf-8").read()
     for p in ("ai/analysis/**", "ai/reviews/**", "ai/joint/**"):
         assert p in s
+
+
+def _score(au, t, sc, sid):
+    return {"score_id": f"{au}-{t}-1", "author": au, "ticker": t, "score": sc, "source_ids": [sid], "disconfirming": ["반증 하나"],
+            "rationale": "증거 팩의 영업이익률과 현금흐름을 직접 보고 독립적으로 매긴 점수다. 상대 점수는 보지 않았다.", "created_at": "2026-11-27T05:00:00+00:00"}
+
+
+def test_scores_combine_only_when_all_three_exist_and_invalid_rejected(tmp_path):
+    root = str(tmp_path)
+    pk = {"ticker": "KRX", "items": [{"kind": "financial", "data": {"years": {"2023": {"rev": 100, "op": 20, "cfo": 18, "capex": 2},
+          "2024": {"rev": 100, "op": 20, "cfo": 18, "capex": 2}, "2025": {"rev": 100, "op": 20, "cfo": 18, "capex": 2, "equity": 100, "debt": 10, "cash": 20}}}},
+          {"kind": "market", "data": {"last_close": 70, "high52": 100, "low52": 50}}]}
+    _w(os.path.join(root, "evidence", "2026-11-27", "KRX.json"), pk)
+    A = os.path.join(root, "auth")
+    _w(os.path.join(A, "scores", "claude", "a.json"), _score("claude", "KRX", 80, "S1"))
+    _w(os.path.join(A, "scores", "gpt", "b.json"), _score("gpt", "KRX", 120, "S1"))          # 범위 밖 거부
+    _w(os.path.join(A, "scores", "gpt", "c.json"), dict(_score("gpt", "KRX", 75, "NOPE")))   # 없는 근거 거부
+    out = community.build_community(root, datetime.now(timezone.utc), {"S1"}, None, A)
+    it = {i["ticker"]: i for i in out["joint_screen"]["items"]}
+    assert out["joint_screen"]["items"] == [] and len(out["rejected_files"]) == 2
+    out2 = community.joint_screen(root, [{"account_id": "joint", "satellite": [{"ticker": "KRX"}]}], {("claude", "KRX"): _score("claude", "KRX", 80, "S1")})
+    i = out2["items"][0]
+    assert i["claude_score"] == 80.0 and i["combined_score"] is None and "GPT 점수" in i["reason"]
+    both = {("claude", "KRX"): _score("claude", "KRX", 80, "S1"), ("gpt", "KRX"): _score("gpt", "KRX", 75, "S1")}
+    i = community.joint_screen(root, [{"account_id": "joint", "satellite": [{"ticker": "KRX"}]}], both)["items"][0]
+    assert i["combined_score"] is not None and i["sizing"]["authorizes_order"] is False and i["sizing"]["status"] == "blocked"
