@@ -321,16 +321,30 @@ def discretionary_decisions(acct, orders, ledger, known, now, existing_ids=()):
             src = o.get("source_ids") or []
             if not src or any(s not in known for s in src):
                 e.append("buy는 증거 팩에 있는 source_ids 필요")
+        order_type = o.get("order_type", "now")
+        limit_price = o.get("limit_price")
+        if order_type not in ("now", "limit"):
+            e.append("재량 주문 order_type은 now 또는 limit")
+        if order_type == "limit" and not (D.num(limit_price) and limit_price > 0):
+            e.append("지정가 주문에는 유한한 양수 limit_price 필요")
+        if order_type == "now" and limit_price is not None:
+            e.append("시장가 주문에 limit_price 지정 불가")
         if e:
             errs.append(f"{oid}: " + "; ".join(e)); continue
         d = {"decision_id": d_id, "account_id": acct, "author": acct, "model_id": o.get("model_id", "claude-sonnet-5-5" if acct == "claude" else "gpt-session-model-unverified"),
-             "strategy_version": f"{acct}-discretionary", "ticker": o["ticker"], "market": market, "currency": cur, "action": o["action"], "order_type": "now",
+             "strategy_version": f"{acct}-discretionary", "ticker": o["ticker"], "market": market, "currency": cur, "action": o["action"], "order_type": order_type,
              "observed_at": now.isoformat(), "expires_at": (now + LIFETIME).isoformat(), "rationale": o["rationale"].strip(),
              "source_ids": sorted(set(o.get("source_ids") or [])), "state": "proposed", "thesis_id": f"{acct}-discretionary"}
+        if order_type == "limit":
+            d["limit_price"] = limit_price
         if o["action"] == "sell":
             if o.get("sell_fraction", 1.0) < 1.0:
                 d["sell_fraction"] = o["sell_fraction"]
         else:
             d["target_weight"] = o["target_weight"]
+        validation = D.validate_decision(d, now)
+        if validation:
+            errs.append(f"{oid}: " + "; ".join(validation))
+            continue
         out.append(d)
     return out, errs
