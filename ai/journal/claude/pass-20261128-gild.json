@@ -1,0 +1,22 @@
+{
+  "entry_id": "pass-20261128-gild",
+  "kind": "passed",
+  "ticker": "GILD",
+  "baseline": {
+    "ticker": "GILD",
+    "date": "2026-11-25",
+    "close": 176.74000549316406,
+    "source_id": "src-32bf1f17f88f0d74"
+  },
+  "reason": "12개월 +38.6퍼센트, 1개월 +11.1퍼센트로 52주 고점(178.29달러) 바로 아래다. 영업이익률과 FCF 전환은 좋지만 가격 위치 점수가 3.7이고 부채 자료가 없어 근거 부족. 급등 뒤 추격이라 보류.",
+  "account_id": "claude",
+  "author": "claude",
+  "made_at": "2026-11-28",
+  "benchmark": {
+    "ticker": "VOO",
+    "date": "2026-11-25",
+    "close": 658.8699951171875,
+    "source_id": "src-c8cd5beb87d9df23"
+  },
+  "statement": "GILD를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외)."
+}
