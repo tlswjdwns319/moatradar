@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T08:40:13.292722+00:00",
+ "built_at": "2026-11-27T08:45:17.160608+00:00",
  "items": [
   {
    "data": {},
@@ -846,6 +846,17 @@
    "ticker": "NVDA",
    "title": "연간 재무 2024-01-28 (SEC 10-K)",
    "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-27T08:45:17.160608+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T08:37:41+00:00",
+   "source_id": "src-88a28a56af6bfb23",
+   "ticker": "NVDA",
+   "title": "European shares extend rally, but bruising November leaves AI scars",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/european-shares-extend-rally-bruising-083741729.html?.tsrc=rss",
    "verified": false
   }
  ],

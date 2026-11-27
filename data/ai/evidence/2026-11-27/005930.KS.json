@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T08:40:13.292722+00:00",
+ "built_at": "2026-11-27T08:45:17.160608+00:00",
  "items": [
   {
    "data": {
@@ -709,6 +709,31 @@
    "ticker": "005930.KS",
    "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-27",
    "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127000388",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 3545739269345.0,
+    "avg_vol20": 18180002.05,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 362500.0,
+    "last_close": 179100.0,
+    "last_date": "2026-11-27",
+    "low52": 100500.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.7304347826086957,
+    "ret_1m": -0.22801724137931034,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-27T08:45:17.160608+00:00",
+   "kind": "market",
+   "published_at": "2026-11-27",
+   "source_id": "src-9e6d2120bba9c730",
+   "ticker": "005930.KS",
+   "title": "시세 요약 2026-11-27",
+   "url": null,
    "verified": false
   }
  ],

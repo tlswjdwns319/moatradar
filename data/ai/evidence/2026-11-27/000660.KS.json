@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-27T08:40:13.292722+00:00",
+ "built_at": "2026-11-27T08:45:17.160608+00:00",
  "items": [
   {
    "data": {
@@ -540,6 +540,31 @@
    "ticker": "000660.KS",
    "title": "특수관계인에대한증여 2026-11-27",
    "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127000377",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 4502121637250.0,
+    "avg_vol20": 3802416.1,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 2919000.0,
+    "last_close": 1110000.0,
+    "last_date": "2026-11-27",
+    "low52": 530000.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 1.0404411764705883,
+    "ret_1m": -0.27260812581913496,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-27T08:45:17.160608+00:00",
+   "kind": "market",
+   "published_at": "2026-11-27",
+   "source_id": "src-53e96331a15ba6aa",
+   "ticker": "000660.KS",
+   "title": "시세 요약 2026-11-27",
+   "url": null,
    "verified": false
   }
  ],
