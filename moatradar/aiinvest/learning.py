@@ -20,11 +20,21 @@ def closed_trades(ledger, voo_return=None):
     for f in ledger["fills"]:
         t = f["ticker"]
         if f["side"] == "buy":
-            o = open_lots.setdefault(t, {"ticker": t, "opened": f["date"], "buy_fill_ids": [], "cost_krw": 0.0})
+            o = open_lots.setdefault(t, {"ticker": t, "opened": f["date"], "buy_fill_ids": [], "cost_krw": 0.0, "shares": 0.0})
             o["buy_fill_ids"].append(f["fill_id"])
+            o["shares"] += f.get("shares", 0.0)
             o["cost_krw"] += f["amount_krw"] + f.get("fee_krw", 0.0)
         elif t in open_lots:
-            o = open_lots.pop(t)
+            o = open_lots[t]
+            sh = f.get("shares") or o["shares"]
+            frac = min(1.0, sh / o["shares"]) if o["shares"] else 1.0       # 부분 매도면 판 수량만큼의 원가만 이 거래로 묶는다
+            cost = o["cost_krw"] * frac
+            if frac >= 1.0 - 1e-9:
+                open_lots.pop(t)
+            else:
+                o["cost_krw"] -= cost
+                o["shares"] -= sh
+            o = {**o, "cost_krw": cost}
             proceeds = f["amount_krw"] - f.get("fee_krw", 0.0)
             pnl = proceeds - o["cost_krw"]
             pct = pnl / o["cost_krw"] * 100 if o["cost_krw"] else None

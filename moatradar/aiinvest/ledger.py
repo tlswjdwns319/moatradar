@@ -109,7 +109,7 @@ def execute(ledger, d, bar, fx, equity, now):
         gross = sold * px
         fee = gross * FEE
         ledger["cash_krw"] += gross - fee
-        rec = {"fill_id": fid, "decision_hash": dh, "observed_at": d["observed_at"], "received_at": bar.get("received_at"), "effective_at": bar.get("effective_at"), "recorded_at": now.isoformat(), "market": d["market"], "currency": d["currency"],  "decision_id": d["decision_id"], "date": bar["date"], "ticker": t, "side": "sell", "shares": p["shares"],
+        rec = {"fill_id": fid, "decision_hash": dh, "observed_at": d["observed_at"], "received_at": bar.get("received_at"), "effective_at": bar.get("effective_at"), "recorded_at": now.isoformat(), "market": d["market"], "currency": d["currency"],  "decision_id": d["decision_id"], "date": bar["date"], "ticker": t, "side": "sell", "shares": sold,
                "price_krw": px, "fee_krw": fee, "amount_krw": gross, "realized_krw": gross - fee - sold * p["avg_cost_krw"]}
         if frac >= 1.0 - 1e-12:
             del ledger["positions"][t]
