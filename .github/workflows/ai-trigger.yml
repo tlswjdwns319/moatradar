@@ -37,12 +37,17 @@ jobs:
       - name: Refresh display prices independently of fills
         continue-on-error: true
         run: python -m moatradar.aiinvest.stock_history
+      - name: Refresh company profiles for newly held symbols
+        continue-on-error: true
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python .github/scripts/update-stock-profiles.py .
       - name: Commit AI trading and display changes
         id: commit
         run: |
           git config user.name "moatradar-bot"
           git config user.email "moatradar-bot@users.noreply.github.com"
-          git add data/ai
+          git add data/ai data/paper/company_profiles.json
           if git diff --cached --quiet; then echo "변경 없음"; echo "filled=no" >> "$GITHUB_OUTPUT"; else
             if git diff --cached --name-only | grep -qv '^data/ai/stock_history.json
       # 체결이 있었던 실행에서만 알림과 고정 패널을 갱신한다(15분마다 불필요한 호출 방지). 실패해도 장부에는 영향 없음.
