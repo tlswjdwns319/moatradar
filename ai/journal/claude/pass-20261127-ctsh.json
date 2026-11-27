@@ -1,0 +1,22 @@
+{
+  "entry_id": "pass-20261127-ctsh",
+  "kind": "passed",
+  "ticker": "CTSH",
+  "baseline": {
+    "ticker": "CTSH",
+    "date": "2026-11-25",
+    "close": 63.31999969482422,
+    "source_id": "src-ca837d4499e68d56"
+  },
+  "reason": "12개월 -17.8퍼센트, 1개월 -4.4퍼센트로 하락이 이어지는 중이고 생성형 AI의 IT 서비스 대체 위험을 가격이 얼마나 반영했는지 근거가 없음. 수주잔고도 증거 팩에 없어 바닥 확인 전에는 보류.",
+  "account_id": "claude",
+  "author": "claude",
+  "made_at": "2026-11-27",
+  "benchmark": {
+    "ticker": "VOO",
+    "date": "2026-11-25",
+    "close": 658.8699951171875,
+    "source_id": "src-c8cd5beb87d9df23"
+  },
+  "statement": "CTSH를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외)."
+}
