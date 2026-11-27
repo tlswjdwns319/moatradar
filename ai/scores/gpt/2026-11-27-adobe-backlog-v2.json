@@ -1,0 +1,62 @@
+{
+  "score_id": "gpt-score-adobe-20261127-backlog-v2",
+  "author": "gpt",
+  "ticker": "ADBE",
+  "market": "US",
+  "as_of": "2026-11-27",
+  "score": 73,
+  "source_ids": [
+    "src-63bcf7ad9b5d7a88",
+    "src-81bbbcef5bed93e6",
+    "src-f17e4844c6c5c77e"
+  ],
+  "rationale": "FY25 FCF 98.52억달러, 시총 약 906억달러 대비 10.87%, 영업마진 36.6%. SBC 차감과 AI 대체 위험, 3년 정상화 자료 부족으로 매수 보류.",
+  "disconfirming": [
+    "구독 유지율 및 가격 하락, SBC 증가, AI 대체"
+  ],
+  "created_at": "2026-11-27T07:31:14.884Z",
+  "note": "실제 저장소 증거팩 기반 재검토. 원문 미검증, 상대 점수 일부 노출. 판단력은 이번 검토의 부분 평가이며 미확인 항목은 unknown, 종합 평가나 주문 승인 아님.",
+  "decision_quality": {
+    "author": "gpt",
+    "action": "pass",
+    "observed_at": "2026-11-27T07:31:14.884Z",
+    "checks": {
+      "causal_thesis": {
+        "status": "pass",
+        "rationale": "FY25 FCF 98.52억달러, 시총 약 906억달러 대비 10.87%, 영업마진 36.6%. SBC 차감과 AI 대체 위험, 3년 정상화 자료 부족으로 매수 보류.",
+        "source_ids": [
+          "src-63bcf7ad9b5d7a88",
+          "src-81bbbcef5bed93e6",
+          "src-f17e4844c6c5c77e"
+        ]
+      },
+      "anchoring": {
+        "status": "pass",
+        "rationale": "고점 대비 낙폭 자체를 매수 근거로 사용하지 않고 현금흐름 수익률과 재무 위험을 별도로 비교했다.",
+        "source_ids": [
+          "src-63bcf7ad9b5d7a88",
+          "src-81bbbcef5bed93e6",
+          "src-f17e4844c6c5c77e"
+        ]
+      },
+      "falsifier": {
+        "status": "pass",
+        "rationale": "다음 반증 조건을 명시하고 발생하면 재평가한다: 구독 유지율 및 가격 하락, SBC 증가, AI 대체",
+        "source_ids": [
+          "src-63bcf7ad9b5d7a88",
+          "src-81bbbcef5bed93e6",
+          "src-f17e4844c6c5c77e"
+        ]
+      },
+      "cash_comparison": {
+        "status": "fail",
+        "rationale": "현금의 현재 수익률과 해당 종목의 비용 차감 기대수익을 같은 기간으로 정량 비교하지 못했다.",
+        "source_ids": [
+          "src-63bcf7ad9b5d7a88",
+          "src-81bbbcef5bed93e6",
+          "src-f17e4844c6c5c77e"
+        ]
+      }
+    }
+  }
+}
