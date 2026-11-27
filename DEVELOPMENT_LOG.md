@@ -24,6 +24,8 @@
 | 2026-11-27 | GPT | docs/app.html | [99d5d40](../commit/99d5d40c6ad998ea1497fba515c6696f8aa35ec3) | 기존 종목 차트 렌더러와 탐색 기능 재사용 | 구문 통과, 운영 미확인 |
 | 2026-11-27 | GPT | docs/app.html | [6c9735c](../commit/6c9735c62cad28ce2dd79b8801661b3f22da30ca) | KST 접미사 7곳 제거, 한국 시간 유지 | 구문 통과, 운영 미확인 |
 
+| 2026-11-27 | GPT | docs/app.html | [092fb9c](https://github.com/tlswjdwns319/moatradar/commit/092fb9c9a551cde0f058030b5b42c5bd3cc41001) | AI 자산 구성 카드를 보유 종목 아래, 운용 성과 위로 이동 | 구문 및 배치 순서 검사 통과, 운영 미확인 |
+
 ## 미해결 및 인계
 
 - 엔진 담당: data/ai/summary.json의 계좌 이력이 날짜별 1건이며 실제 평가 시각이 없다. 기존 일별 자료를 보존하면서 실제 시각별 평가 스냅샷을 누적하는 방식을 구현하고 테스트한다. 임의 시각 소급 생성 금지.
