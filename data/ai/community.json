@@ -528,7 +528,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-27T10:36:19.224938+00:00",
+ "generated_at": "2026-11-27T10:43:35.550072+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -546,7 +546,7 @@
    {
     "authorizes_order": false,
     "claude_score": 78.0,
-    "claude_score_id": "claude-score-pharmaresearch-20261127-2-hr1",
+    "claude_score_id": "claude-score-pharmaresearch-20261127-2-hr1-ap",
     "combined_score": 79.76,
     "decision_quality": {
      "authorizes_order": false,
@@ -769,7 +769,7 @@
      "missing": [],
      "requires_ai": false,
      "score_ids": {
-      "claude": "claude-score-pharmaresearch-20261127-2-hr1",
+      "claude": "claude-score-pharmaresearch-20261127-2-hr1-ap",
       "gpt": "gpt-score-pharmaresearch-20261127-backlog-v2-dq-audit"
      },
      "status": "complete"
@@ -1275,7 +1275,7 @@
    {
     "authorizes_order": false,
     "claude_score": 72.0,
-    "claude_score_id": "claude-score-adobe-20261127-2-hr1",
+    "claude_score_id": "claude-score-adobe-20261127-2-hr1-ap",
     "combined_score": 78.9,
     "decision_quality": {
      "authorizes_order": false,
@@ -1498,7 +1498,7 @@
      "missing": [],
      "requires_ai": false,
      "score_ids": {
-      "claude": "claude-score-adobe-20261127-2-hr1",
+      "claude": "claude-score-adobe-20261127-2-hr1-ap",
       "gpt": "gpt-score-adobe-20261127-backlog-v2-dq-audit"
      },
      "status": "complete"
