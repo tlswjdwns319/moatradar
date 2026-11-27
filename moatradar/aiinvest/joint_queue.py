@@ -113,6 +113,20 @@ def _latest_scores(authored):
     return best
 
 
+def write_status(skipped, data="data/ai", now=None):
+    """건너뜀 사유를 data/ai/joint_queue_status.json로 남긴다(UI가 이유를 보여주는 용도). 사유가 같으면 파일을 다시 쓰지 않는다."""
+    path = os.path.join(data, "joint_queue_status.json")
+    items = sorted(({"ticker": s["ticker"], "reason": s["reason"]} for s in skipped), key=lambda x: x["ticker"])
+    try:
+        if json.load(open(path, encoding="utf-8")).get("waiting") == items:
+            return False
+    except (OSError, ValueError):
+        pass
+    json.dump({"schema_version": 1, "updated_at": (now.isoformat() if now else None), "waiting": items},
+              open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return True
+
+
 def main(authored="ai", data="data/ai", write=True):
     """community.json의 공동 심사 결과로 제안 스레드를 만든다. 이미 있는 제안은 건너뛴다. 서명과 결정은 만들지 않는다."""
     from datetime import datetime, timezone
@@ -130,6 +144,8 @@ def main(authored="ai", data="data/ai", write=True):
         print("만듦:", t["proposal_id"], t["order"]["ticker"], t["order"]["target_weight"], t["order"]["limit_price"])
     for s in skipped:
         print("건너뜀:", s["ticker"], s["reason"])
+    if write:
+        write_status(skipped, data, now)
     return th, skipped
 
 
