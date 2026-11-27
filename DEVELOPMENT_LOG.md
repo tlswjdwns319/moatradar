@@ -28,6 +28,8 @@
 
 | 2026-11-27 | GPT | docs/app.html | [683247e](https://github.com/tlswjdwns319/moatradar/commit/683247eeb46bd0714c8c88606f7bec351279019a) | AI 전체 계좌 VOO 비교/자산 평가액 탭, 날짜만 있는 기록의 09시 표시 제거, 실제 시각별 기록 수용 | 구문 및 일별/시간별 혼합 데이터 검사 통과, 운영 미확인 |
 
+| 2026-11-27 | GPT | PR #279, valuation_history.py, ai-trigger.yml, app.html, build_pages.py | [ad7643f](https://github.com/tlswjdwns319/moatradar/commit/ad7643fad961bdb05a1bf3525fd76f0780254bea) | 장중 15분 주기 읽기 전용 평가 수집, 공통 VOO 비교, 실제 시각별 누적 및 배포 허용 목록 연결 | Python 및 Playwright CI 통과, main 병합, 운영 배포/실제 수집 미확인 |
+
 ## 미해결 및 인계
 
 - 엔진 담당: data/ai/summary.json의 계좌 이력이 날짜별 1건이며 실제 평가 시각이 없다. 기존 일별 자료를 보존하면서 실제 시각별 평가 스냅샷을 누적하는 방식을 구현하고 테스트한다. 임의 시각 소급 생성 금지.
