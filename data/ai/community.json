@@ -528,7 +528,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-27T06:49:57.928720+00:00",
+ "generated_at": "2026-11-27T06:59:45.223225+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -547,10 +547,11 @@
     "authorizes_order": false,
     "claude_score": 78.0,
     "claude_score_id": "claude-score-pharmaresearch-20261127-1",
-    "combined_score": null,
+    "combined_score": 79.76,
     "decision_quality": null,
     "evidence_date": "2026-11-27",
-    "gpt_score": null,
+    "gpt_score": 74.0,
+    "gpt_score_id": "gpt-score-pharmaresearch-20261127-1",
     "market": "KR",
     "mode": "shadow",
     "quant": {
@@ -574,17 +575,27 @@
      "verified_points": 85.4,
      "version": "screen-shadow-v1"
     },
-    "reason": "종합 점수 대기: GPT 점수 없음",
+    "sizing": {
+     "authorizes_order": false,
+     "band": null,
+     "mode": "shadow",
+     "reason": "material_risk_or_not_cleared",
+     "score": 79.76,
+     "status": "blocked",
+     "target_weight": 0.0,
+     "version": "sizing-shadow-v1"
+    },
     "ticker": "214450.KQ"
    },
    {
     "authorizes_order": false,
     "claude_score": 70.0,
     "claude_score_id": "claude-score-hd-hyundai-electric-20261127-1",
-    "combined_score": null,
+    "combined_score": 67.6,
     "decision_quality": null,
     "evidence_date": "2026-11-27",
-    "gpt_score": null,
+    "gpt_score": 62.0,
+    "gpt_score_id": "gpt-score-hd-hyundai-electric-20261127-1",
     "market": "KR",
     "mode": "shadow",
     "quant": {
@@ -608,17 +619,27 @@
      "verified_points": 70.0,
      "version": "screen-shadow-v1"
     },
-    "reason": "종합 점수 대기: GPT 점수 없음",
+    "sizing": {
+     "authorizes_order": false,
+     "band": null,
+     "mode": "shadow",
+     "reason": "material_risk_or_not_cleared",
+     "score": 67.6,
+     "status": "blocked",
+     "target_weight": 0.0,
+     "version": "sizing-shadow-v1"
+    },
     "ticker": "267260.KS"
    },
    {
     "authorizes_order": false,
     "claude_score": 66.0,
     "claude_score_id": "claude-score-daehan-shipbuilding-20261127-1",
-    "combined_score": null,
+    "combined_score": 68.18,
     "decision_quality": null,
     "evidence_date": "2026-11-27",
-    "gpt_score": null,
+    "gpt_score": 65.0,
+    "gpt_score_id": "gpt-score-daehan-shipbuilding-20261127-1",
     "market": "KR",
     "mode": "shadow",
     "quant": {
@@ -642,7 +663,16 @@
      "verified_points": 72.2,
      "version": "screen-shadow-v1"
     },
-    "reason": "종합 점수 대기: GPT 점수 없음",
+    "sizing": {
+     "authorizes_order": false,
+     "band": null,
+     "mode": "shadow",
+     "reason": "material_risk_or_not_cleared",
+     "score": 68.18,
+     "status": "blocked",
+     "target_weight": 0.0,
+     "version": "sizing-shadow-v1"
+    },
     "ticker": "439260.KS"
    },
    {
