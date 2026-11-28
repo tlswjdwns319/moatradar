@@ -1,0 +1,28 @@
+{
+  "score_id": "gpt-score-adobe-20261128-price-review-v3",
+  "author": "gpt",
+  "ticker": "ADBE",
+  "market": "US",
+  "as_of": "2026-11-28",
+  "score": 68,
+  "source_ids": [
+    "src-41711a7744aba505",
+    "src-f17e4844c6c5c77e",
+    "src-81bbbcef5bed93e6"
+  ],
+  "rationale": "사업 30/35, 가격 17/35, 위험·근거 21/30. SEC 10-Q 9개월 CFO 76.46억달러 - 설비투자 1.80억달러 - 주식보상 15.82억달러 = 58.84억달러. 11/27 종가 234.79달러는 이전 232.83달러보다 높고 기존 기본 가치 가정 246달러 대비 할인 약 4.6%. AI 수익화와 인수 부담을 감안하면 가격 점수 상향 근거가 부족함.",
+  "disconfirming": [
+    "AI 신제품 유료 전환과 갱신이 인수 효과를 제외한 현금흐름에 기여하거나 가격에 의미 있는 안전마진이 생기면 재심사."
+  ],
+  "created_at": "2026-11-28T01:28:39.520Z",
+  "price_basis": {
+    "reference_close": 234.7899932861328,
+    "evidence_date": "2026-11-28",
+    "stance": "hold"
+  },
+  "hard_risk": {
+    "cleared": true,
+    "notes": "기존 중대 회계·거래 유동성 검토 범위를 유지. 최신 공시 전수 검증은 수행하지 않았으며 매수 판단은 HOLD."
+  },
+  "note": "증거 팩 2026-11-28, 팩 종가 거래일 2026-11-27. SEC 10-Q https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm"
+}
