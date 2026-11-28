@@ -28,3 +28,18 @@ def test_no_guess_and_future_filing():
     p=fixture()
     p["items"][-1]["data"]["provenance"]["cfo"]["filed"]="2027-01-01"
     assert v2.evaluate(c.derive(p))["components"]["fcf_positive_fraction"]["points"] is None
+
+
+def test_verified_korean_industrial_codes_preserve_missing_metrics():
+    for code, expected in (("281", "industrial"), ("3111", "industrial"),
+                           ("9999", None)):
+        p = {"ticker": "X.KS", "built_at": AT, "items": [{
+            "kind": "financial", "ticker": "X.KS", "source_id": "ksic",
+            "fetched_at": AT, "url": "https://opendart.fss.or.kr/guide/main.do",
+            "data": {"induty_code": code},
+        }]}
+        result = v2.evaluate(c.derive(p))
+        assert result["profile"] == expected
+        assert result["coverage"] == 0
+        assert result["score"] is None
+        assert result["authorizes_order"] is False
