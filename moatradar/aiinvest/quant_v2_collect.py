@@ -159,4 +159,46 @@ def derive(pack):
         x,y=[supplemental(r,("diluted_eps",)) for r in (rows[0],rows[-1])]
         if x and y and min(x[1]["diluted_eps"],y[1]["diluted_eps"])>0:
             put("eps_cagr_pct",100*((y[1]["diluted_eps"]/x[1]["diluted_eps"])**(1/3)-1),rows+[x[0],y[0]],"Three-year CAGR of SEC annual diluted EPS")
+    # Annual owner-FCF proxy uses actual reported SBC, not an assumed zero.
+    # Market cap uses the latest disclosed actual shares, never diluted averages.
+    caps=[]
+    for m in items:
+        md=m.get("data") or {}
+        if m.get("kind")!="market" or md.get("currency")!="USD" or md.get("type")!="EQUITY":
+            continue
+        try:
+            day=date.fromisoformat(md["last_date"])
+            price=md["last_close"]
+            if not v2.number(price) or price<=0 or not 0<=(built.date()-day).days<=7:
+                continue
+            for s in items:
+                sd=s.get("data") or {}
+                sp=sd.get("shares_provenance") or {}
+                if s.get("kind")!="financial" or not str(s.get("url","")).startswith("https://www.sec.gov/Archives/edgar/data/"):
+                    continue
+                try:
+                    asof=date.fromisoformat(sd["shares_as_of"])
+                    filed=date.fromisoformat(sp["filed"])
+                    shares=sd["shares_outstanding"]
+                    if not v2.number(shares) or shares<=0 or sp.get("form") not in ("10-K","10-Q") or not sp.get("accn") or sp.get("end")!=str(asof) or not asof<=filed<=day or filed>v2.stamp(s["fetched_at"]).date() or (day-asof).days>150:
+                        continue
+                    caps.append((day,asof,price*shares,m,s))
+                except (KeyError,TypeError,ValueError):
+                    continue
+        except (KeyError,TypeError,ValueError):
+            continue
+    if caps:
+        key=max((c[0],c[1]) for c in caps)
+        recent=[c for c in caps if c[:2]==key]
+        if all(c[2]==recent[0][2] for c in recent):
+            _,_,cap,m,s=recent[0]
+            rows=annual(("cfo","capex"))[-1:]
+            if rows:
+                r=rows[0]; d=r["data"]
+                x=supplemental(r,("sbc",))
+                if x and d["capex"]>=0 and x[1]["sbc"]>=0:
+                    put("owner_fcf_yield_pct",100*(d["cfo"]-d["capex"]-x[1]["sbc"])/cap,[r,x[0],m,s],"Last annual CFO minus capex minus reported SBC divided by current disclosed market capitalization; owner FCF proxy")
+                x=supplemental(r,("repurchase","issuance"))
+                if x and min(x[1].values())>=0:
+                    put("net_buyback_yield_pct",100*(x[1]["repurchase"]-x[1]["issuance"])/cap,[r,x[0],m,s],"Annual reported cash repurchases less cash share issuance divided by current disclosed market capitalization")
     return dict(pack,quant_v2={"profile":profile,"classification_source_ids":[source["source_id"]],"metrics":metrics})
