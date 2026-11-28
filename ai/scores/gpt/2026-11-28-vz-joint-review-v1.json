@@ -1,0 +1,24 @@
+{
+  "score_id": "gpt-score-vz-20261128-joint-review-v1",
+  "author": "gpt",
+  "ticker": "VZ",
+  "market": "US",
+  "as_of": "2026-11-28",
+  "score": 62,
+  "source_ids": [
+    "src-cc0a56af83f2eea2",
+    "src-841820921291d044",
+    "src-d671ede1ea83abe6"
+  ],
+  "rationale": "사업 25, 가격 20, 위험·근거 17. 9개월 영업현금흐름은 299.36억 달러지만 증거 팩에서 연간 CAPEX가 빠졌고 Frontier 인수 이후 차입 부담을 정상화하기 전이라 보류.",
+  "disconfirming": [
+    "동일 기간 CAPEX와 인수 이후 순차입금 및 가입자 질 확인 시 재심사."
+  ],
+  "created_at": "2026-11-27T17:12:31.263Z",
+  "price_basis": {
+    "reference_close": 47.28,
+    "evidence_date": "2026-11-27",
+    "stance": "hold"
+  },
+  "note": "기존 11/27 독립 예비점수를 공동 심사 기록으로 등록. 증거 팩 날짜 11/27, 종가 거래일 11/25. 장중 현재가나 매수 승인이 아님."
+}

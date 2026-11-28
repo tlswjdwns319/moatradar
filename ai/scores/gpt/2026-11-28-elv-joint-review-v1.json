@@ -1,0 +1,24 @@
+{
+  "score_id": "gpt-score-elv-20261128-joint-review-v1",
+  "author": "gpt",
+  "ticker": "ELV",
+  "market": "US",
+  "as_of": "2026-11-28",
+  "score": 65,
+  "source_ids": [
+    "src-ea80729497ba9100",
+    "src-03120b10d52a3165",
+    "src-b29358d9c82c9233"
+  ],
+  "rationale": "사업 26, 가격 21, 위험·근거 18. FY25 FCF 31.74억 달러에서 최신 9개월 67.23억 달러로 반등했으나 보험금 지급 시점 효과와 지속 가능한 개선을 분리하지 못해 보류.",
+  "disconfirming": [
+    "지급 시점과 의료비율을 정상화한 현금흐름 확인 시 재심사."
+  ],
+  "created_at": "2026-11-27T17:12:31.263Z",
+  "price_basis": {
+    "reference_close": 389.7,
+    "evidence_date": "2026-11-27",
+    "stance": "hold"
+  },
+  "note": "기존 11/27 독립 예비점수를 공동 심사 기록으로 등록. 증거 팩 날짜 11/27, 종가 거래일 11/25. 장중 현재가나 매수 승인이 아님."
+}
