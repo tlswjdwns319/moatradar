@@ -60,3 +60,34 @@ def test_nan_inf_bool_are_unknown_not_full_marks():
         r = screen.evaluate(us_pack(operating_income=bad, revenue=1000 if bad != 0 else 0))
         assert r["components"]["op_margin"] == "unknown", bad
         assert r["score"] is None
+
+
+def test_v1_valuation_only_reduces_the_existing_price_score():
+    ticker, when = "TEST.KQ", "2026-11-28"
+    receipt = "20260319001417"
+    url = f"https://dart.fss.or.kr/dsaf001/main.do?rcpNo={receipt}"
+    annual = {"rcept_nos": [receipt], "period_end": "2025-12-31", "fs_div": "CFS", "reprt_code": "11011",
+              "years": {str(y): {"rev": 1000, "op": 150, "cfo": 300, "capex": 50, "equity": 800, "debt": 300, "cash": 200}
+                        for y in (2023, 2024, 2025)}}
+    report = {"kind": "financial", "data": annual, "url": url, "published_at": "2026-03-19"}
+    shares = {"kind": "financial", "url": url, "data": {"shares_outstanding": 100, "shares_as_of": "2025-12-31",
+              "rcept_nos": [receipt], "reprt_code": "11011"}}
+    industry = {"kind": "financial", "url": "https://opendart.fss.or.kr/guide/main.do", "data": {"induty_code": "213"}}
+    market = {"kind": "market", "data": {"type": "EQUITY", "currency": "KRW", "last_date": "2026-11-27",
+                                       "last_close": 65, "high52": 100, "low52": 50}}
+    pack = {"ticker": ticker, "built_at": when, "items": [report, shares, industry, market]}
+    for item in pack["items"]:
+        item.update(ticker=ticker, fetched_at=when)
+
+    result = screen.evaluate(pack)
+    assert result["valuation"]["fcf_yield_pct"] == 3.85
+    assert result["components"]["price_position"] < 100
+    assert result["valuation"]["position_only"] == 100
+    assert result["authorizes_order"] is False
+
+    report["published_at"] = "2026-11-28"
+    fallback = screen.evaluate(pack)
+    assert fallback["valuation"] is None
+    assert fallback["components"]["price_position"] == 100
+    assert fallback["coverage"] == result["coverage"] == 1
+    assert all(v == fallback["components"][k] for k, v in result["components"].items() if k != "price_position")
