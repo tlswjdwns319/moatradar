@@ -477,7 +477,7 @@ function aiScreenNextSessionObserved(market,done,history,now=Date.now()){
   return aiList(h?.intraday).some(p=>{const t=Date.parse(p.date);return Number.isFinite(t)&&t<=now&&finite(p.price)&&p.price>0&&aiScreenLocalDay(t,market)>day});
  });
 }
-function aiScreenDisposition(r,q,a,history,now=Date.now()){
+function aiScreenDisposition(r,q,a,history,now=Date.now(),includeLegacyScore=true){
  const candidateAt=Math.max(0,...r.analyses.map(x=>jointTime(x.created_at)));
  const scoredAt=Math.max(jointTime(q?.gpt_score_at),jointTime(q?.claude_score_at),jointTime(q?.evaluated_at));
  const evidenceDay=typeof q?.evidence_date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(q.evidence_date)?q.evidence_date:null;
@@ -491,7 +491,7 @@ function aiScreenDisposition(r,q,a,history,now=Date.now()){
  let status='',finished=0;
  if(!fresh&&fill){status='체결 완료';finished=fill}
  else if(!fresh&&latestThread&&['rejected','withdrawn','cancelled','canceled','expired'].includes(latestThread.view?.state||latestThread.status)&&threadAt>=candidateAt){status='주문 종료';finished=threadAt}
- else if(!fresh&&!pendingThread&&complete&&(nums.some(v=>v<70)||q.combined_score<75)){status='기준 미달';finished=doneAt}
+ else if(includeLegacyScore&&!fresh&&!pendingThread&&complete&&(nums.some(v=>v<70)||q.combined_score<75)){status='기준 미달';finished=doneAt}
  const expiry=jointTime(q?.archive_after);
  const archived=!!finished&&(expiry>finished?now>=expiry:aiScreenNextSessionObserved(r.market,finished,history,now));
  return {status,finished,archived,fresh};
@@ -506,61 +506,63 @@ function aiJointOrderState(t,a,now=Date.now()){
  if(state==='open')return '서명 대기';
  return '상태 미확인';
 }
+function aiV2Score(q){
+ const v=q?.quant_v2;
+ return v?.coverage===1&&finite(v.score)&&v.score>=0&&v.score<=100?v.score:null;
+}
+function aiV2Status(q){
+ const v=q?.quant_v2;
+ if(aiV2Score(q)!==null)return 'v2 채점 완료';
+ if(!v?.profile)return v?'업종 분류 대기':'근거 수집 대기';
+ return '지표 확인 대기';
+}
 function aiV2Detail(q){
  const v=q?.quant_v2;
  if(!v)return '<div class="sm">정량 v2 데이터 연결 대기</div>';
  const names={software:'소프트웨어',semiconductor:'반도체',retail:'유통',consumer_staples:'필수소비재',pharma:'제약',energy:'에너지',industrial:'산업재',telecom:'통신',holding:'지주회사',utility:'공공사업',auto:'자동차',platform:'플랫폼',materials:'소재',transport:'운송',property_casualty:'손해보험',health_insurance:'건강보험',life_insurance:'생명보험',bank:'은행',broker:'증권',asset_manager:'자산운용',payment_network:'결제',reit:'리츠',etf_broad:'시장 지수 ETF',etf_growth:'성장 ETF',etf_dividend_growth:'배당성장 ETF',etf_high_dividend:'고배당 ETF',etf_covered_call:'커버드콜 ETF',etf_short_treasury:'초단기 국채 ETF',etf_long_treasury:'중장기 국채 ETF',etf_corporate_ig:'투자등급 회사채 ETF',etf_high_yield:'하이일드 ETF',etf_aggregate_bond:'종합채권 ETF',etf_gold:'금 ETF',etf_commodity_futures:'원자재 선물 ETF',etf_sector_theme:'섹터 ETF',etf_factor:'팩터 ETF',etf_leveraged_inverse:'레버리지/인버스 ETF'};
  const metricNames={per_peer_ratio:'동종 기업 PER 비교',owner_fcf_yield_pct:'주식보상 차감 현금흐름 수익률',historical_discount_pct:'과거 평가 대비 할인율',interest_cover:'이자보상배율',net_debt_ebitda:'순부채 / EBITDA',net_buyback_yield_pct:'순자사주 매입 수익률',fcf_positive_fraction:'잉여현금흐름 흑자 비율',per_share_fcf_cagr_pct:'주당 잉여현금흐름 성장률',net_retention_pct:'순매출 유지율',recurring_revenue_cagr_pct:'반복 매출 성장률',roic_spread_pp:'투하자본수익률과 자본비용 차이',revenue_cagr_pct:'매출 성장률',backlog_cagr_pct:'수주잔고 성장률',rd_productivity_percentile:'연구개발 생산성',patent_expiry_revenue_pct:'특허 만료 노출 매출 비중',margin_percentile:'이익률 순위'};
- const hasScore=finite(v.score), coverage=finite(v.coverage)&&v.coverage>=0&&v.coverage<=1?(v.coverage*100).toFixed(0)+'%':'미확인';
- const status=hasScore?v.score.toFixed(1)+'점':v.reason==='classification_missing_or_unverified'?'업종 분류 대기':v.reason==='metrics_missing_or_unverified'?'지표 확인 대기':'점수 산출 대기';
+ const coverage=finite(v.coverage)&&v.coverage>=0&&v.coverage<=1?(v.coverage*100).toFixed(0)+'%':'미확인';
  const components=Object.entries(v.components||{});
  const available=components.filter(([,x])=>finite(x?.points)), missing=components.filter(([,x])=>!finite(x?.points));
  const label=k=>Object.hasOwn(metricNames,k)?metricNames[k]:k.replaceAll('_',' ');
  const rows=available.map(([k,x])=>aiLine(label(k),x.points.toFixed(2)+' / '+x.weight)).join('');
  const gaps=missing.length?'<details class="info-details"><summary>미확인 지표 '+missing.length+'개</summary>'+missing.map(([k])=>aiLine(label(k),'자료 확인 대기')).join('')+'</details>':'';
- return '<details class="js-meta"><summary>'+esc('정량 v2 / '+status+' / 근거 '+coverage)+'</summary>'+aiLine('업종',Object.hasOwn(names,v.profile)?names[v.profile]:'미확인')+aiLine('근거 충족률',coverage)+(components.length?aiLine('확인한 지표',available.length+' / '+components.length):'')+(available.length?aiLine('확보 점수',finite(v.verified_points)?v.verified_points.toFixed(2):'미확인'):'')+rows+gaps+aiNote('정량 v2는 시험 평가입니다. 주문 심사는 v1 점수를 사용합니다.')+'</details>';
+ return '<details class="js-meta"><summary>'+esc('채점 근거 / '+coverage)+'</summary>'+aiLine('업종',Object.hasOwn(names,v.profile)?names[v.profile]:'미확인')+aiLine('근거 충족률',coverage)+(components.length?aiLine('확인한 지표',available.length+' / '+components.length):'')+(available.length&&aiV2Score(q)===null?aiLine('현재 확인된 점수',finite(v.verified_points)?v.verified_points.toFixed(2):'미확인'):'')+rows+gaps+'</details>';
 }
 function aiJointScreen(a){
  const c=aiCommunity;if(!c)return '<div class="empty">심사 데이터 연결 대기</div>';
- const threads=aiList(c.joint?.threads),ratings=c.ratings?.joint||{},analyses=aiList(c.analyses).filter(x=>x.account_id==='joint'),rows=new Map();
- const get=(ticker,market)=>{const key=market+':'+ticker;if(!rows.has(key))rows.set(key,{ticker,market,analyses:[],threads:[],rating:ratings[key]||{}});return rows.get(key)};
+ const threads=aiList(c.joint?.threads),analyses=aiList(c.analyses).filter(x=>x.account_id==='joint'),rows=new Map();
+ const get=(ticker,market)=>{const key=market+':'+ticker;if(!rows.has(key))rows.set(key,{ticker,market,analyses:[],threads:[]});return rows.get(key)};
  for(const x of analyses)for(const p of aiList(x.satellite))if(p.ticker)get(p.ticker,holdMarket(p)).analyses.push(x);
  for(const t of threads)if(t.order?.ticker)get(t.order.ticker,t.order.market||holdMarket(t.order)).threads.push(t);
  const scoreRows=aiList(c.joint_screen?.items),scoreMap=new Map(scoreRows.map(x=>[x.market+':'+x.ticker,x]));
  for(const x of scoreRows)if(x.ticker&&x.market)get(x.ticker,x.market);
- const dispositions=new Map([...rows.entries()].map(([key,r])=>[key,aiScreenDisposition(r,scoreMap.get(key),a,aiStockHistory)]));
- const ready=q=>[q?.quant?.score,q?.gpt_score,q?.claude_score,q?.combined_score,q?.decision_quality?.score].every(finite);
- const pending=[...rows.entries()].filter(([k])=>!dispositions.get(k).archived&&(!ready(scoreMap.get(k))||dispositions.get(k).fresh));
+ const dispositions=new Map([...rows.entries()].map(([key,r])=>[key,aiScreenDisposition(r,scoreMap.get(key),a,aiStockHistory,Date.now(),false)]));
  const active=[...rows.entries()].filter(([k])=>!dispositions.get(k).archived).map(([,r])=>r),past=[...rows.entries()].filter(([k])=>dispositions.get(k).archived).map(([,r])=>r);
  const selected=aiScreenView==='history'?past:active;
  const scoreFor=r=>scoreMap.get(r.market+':'+r.ticker);
- const priority=r=>{const q=scoreFor(r),d=dispositions.get(r.market+':'+r.ticker),nums=[q?.quant?.score,q?.gpt_score,q?.claude_score];if(d.status)return 3;if(!d.fresh&&nums.every(finite)&&finite(q?.combined_score)&&nums.every(v=>v>=70)&&q.combined_score>=75)return q?.sizing?.status==='proposal_ready'?0:1;return 2};
- const latestAt=r=>Math.max(jointTime(r.rating.gpt?.at),jointTime(r.rating.claude?.at),...r.analyses.map(x=>jointTime(x.created_at)));
- const compare=(x,y)=>aiScreenView==='history'?(dispositions.get(y.market+':'+y.ticker).finished-dispositions.get(x.market+':'+x.ticker).finished||latestAt(y)-latestAt(x)):(priority(x)-priority(y)||(finite(scoreFor(y)?.combined_score)?scoreFor(y).combined_score:-1)-(finite(scoreFor(x)?.combined_score)?scoreFor(x).combined_score:-1)||latestAt(y)-latestAt(x)||x.ticker.localeCompare(y.ticker));
+ const completed=active.filter(r=>aiV2Score(scoreFor(r))!==null).length;
+ const latestAt=r=>Math.max(...r.analyses.map(x=>jointTime(x.created_at)),0);
+ const compare=(x,y)=>aiScreenView==='history'?(dispositions.get(y.market+':'+y.ticker).finished-dispositions.get(x.market+':'+x.ticker).finished||latestAt(y)-latestAt(x)):((aiV2Score(scoreFor(y))??-1)-(aiV2Score(scoreFor(x))??-1)||latestAt(y)-latestAt(x)||x.ticker.localeCompare(y.ticker));
 
  const orderState=t=>aiJointOrderState(t,a);
  const liveOrders=threads.filter(t=>['서명 대기','체결 대기'].includes(orderState(t)));
  const latestOrder=r=>[...r.threads].sort((x,y)=>jointNewest(y)-jointNewest(x))[0];
- const state=r=>{const t=latestOrder(r);return t?orderState(t):r.rating.gpt?.buy_grade&&r.rating.claude?.buy_grade?'양측 평가 완료':'평가 대기'};
  const orderRows=threads.length?'<details class="info-details"><summary>주문 진행 '+liveOrders.length+'건</summary>'+[...threads].sort((x,y)=>jointNewest(y)-jointNewest(x)).map(t=>{
   const o=t.order||{}, market=o.market||holdMarket(o), name=o.ticker?feedName(o.ticker,market):'종목 미기록';
   const limit=finite(o.limit_price)?o.limit_price.toLocaleString('ko-KR')+(o.currency==='KRW'?'원':o.currency==='USD'?' USD':''):'미기록';
   return '<div class="cardx">'+aiLine(name,orderState(t))+aiLine('지정가',limit)+aiLine('목표 비중',finite(o.target_weight)?(o.target_weight*100).toFixed(2)+'%':'미기록')+aiLine('유효 기한',aiTime(o.expires_at,'Asia/Seoul')||'미기록')+'</div>';
  }).join('')+'</details>':'<div class="sm">진행 중인 주문 없음</div>';
- const val=x=>finite(x)?x.toFixed(1)+'점':'채점 대기';
- const dqLabel=x=>finite(x?.score)?val(x.score):finite(x?.coverage)?'검증 '+x.coverage+'% / '+(x.verified_points??0)+'점 확보':'채점 대기';
- const gauge=(label,v)=>'<div class="js-gauge"><div><span>'+esc(label)+'</span><b>'+esc(val(v))+'</b></div><div class="js-track" role="img" aria-label="'+esc(label+' '+val(v))+'"><i style="width:'+(finite(v)?Math.max(0,Math.min(100,v)):0)+'%"></i></div></div>';
- const show=r=>{const q=scoreMap.get(r.market+':'+r.ticker),g=r.rating.gpt?.buy_grade,h=r.rating.claude?.buy_grade,nums=[q?.quant?.score,q?.gpt_score,q?.claude_score],complete=nums.every(finite)&&finite(q?.combined_score),dis=dispositions.get(r.market+':'+r.ticker),stale=dis.fresh,pass=complete&&!stale&&nums.every(v=>v>=70)&&q.combined_score>=75;let label=stale?'재채점 대기':!complete?'채점 진행 중':pass?'점수 통과 · 위험 검증 필요':'관찰 · 재심사 대상';if(pass){
- const price=q?.price_screen;
- if(price?.status==='watch')label='가격 대기';
- else if(price?.status==='pending')label='가격 근거 대기';
- else if(q?.sizing?.status==='proposal_ready')label='주문안 생성 대기';
-}const order=latestOrder(r);if(order&&['서명 대기','체결 대기'].includes(orderState(order)))label=orderState(order);if(dis.status)label=dis.status+(dis.archived?' / 심사 기록':' / 다음 거래일 이동');const stamp=q?.evidence_date||'미기록';return '<section class="cardx js-score-card"><div class="js-score-head"><div><b>'+esc(feedName(r.ticker,r.market))+'</b><div class="sm">'+esc(r.ticker)+' / '+esc(r.analyses.length?[...new Set(r.analyses.map(x=>aiWho(x.author)))].join(' + ')+' 발굴':state(r))+'</div></div><div class="js-total '+(pass?'js-pass':'')+'">'+(complete?esc(q.combined_score.toFixed(1))+'<small> / 100</small>':'<small>계산 대기</small>')+'</div></div><div class="js-status '+(pass?'js-pass':'')+'">'+esc(label)+'</div>'+gauge('정량 심사 v1',nums[0])+aiV2Detail(q)+gauge('GPT 독립 채점',nums[1])+gauge('Claude 독립 채점',nums[2])+'<div class="js-meta">'+aiLine('평가 근거 날짜',stamp)+aiLine('정량 근거 충족률',finite(q?.quant?.coverage)?(100*q.quant.coverage).toFixed(0)+'%':'미산출')+aiLine('GPT / Claude 매수등급',(g||'미평가')+' / '+(h||'미평가'))+aiLine('판단력 검증',val(q?.decision_quality?.score))+aiLine('판단력 GPT / Claude',dqLabel(q?.decision_quality?.by_author?.gpt)+' / '+dqLabel(q?.decision_quality?.by_author?.claude))+aiLine('주문 제안',r.threads.length+'건')+'</div>'+(q?.reason?aiNote(q.reason):'')+(!pass&&complete?aiNote('이번 점수 미달은 영구 탈락이 아님. 최신 근거로 다시 심사 가능.'):'')+aiNote('시험 평가, 주문 권한 없음')+'<button class="chip" onclick="aiSetTab(\'chat\')">투자 의견 보기</button></section>'};
-
+ const show=r=>{
+  const q=scoreFor(r),score=aiV2Score(q),order=latestOrder(r),dis=dispositions.get(r.market+':'+r.ticker);
+  const orderLabel=order&&orderState(order),hasLiveOrder=['서명 대기','체결 대기'].includes(orderLabel);
+  const authors=[...new Set(r.analyses.map(x=>aiWho(x.author)))].join(' + ');
+  const status=hasLiveOrder?orderLabel:dis.status||'';
+  return '<section class="cardx js-score-card"><div class="js-score-head"><div><b>'+esc(feedName(r.ticker,r.market))+'</b><div class="sm">'+esc(r.ticker+(authors?' / '+authors+' 발굴':''))+'</div></div><div class="js-total">'+(score===null?'<small>'+esc(aiV2Status(q))+'</small>':esc(score.toFixed(1))+'<small> / 100</small>')+'</div></div>'+ (status?'<div class="js-status">'+esc(status)+'</div>':'')+aiV2Detail(q)+'<div class="js-meta">'+aiLine('증거 팩 기준일',q?.evidence_date||'미기록')+'</div><button class="chip" onclick="aiSetTab(\'chat\')">투자 의견 보기</button></section>';
+ };
  const metric=(label,v)=>'<div><span>'+esc(label)+'</span><b>'+esc(String(v))+'</b></div>';
- const counts=metric('점수 통과',active.filter(r=>priority(r)<=1).length)+metric('진행 / 당일 종료',active.length)+metric('채점 완료',scoreRows.filter(ready).length)+metric('심사 기록',past.length)+metric('주문 진행',liveOrders.length)+metric('실제 체결',finite(a?.fills)?a.fills:'미집계');
- const detail=metric('채점 미완료',pending.length)+metric('합의',threads.filter(t=>t.status==='consensus').length)+metric('학습 표본',a?.strategy_learning?.samples??'미집계')+metric('심사 데이터',scoreRows.length);
- return '<div class="feed-title">공동투자 심사</div><div class="js-overview"><div class="js-overview-grid">'+counts+'</div><details class="js-overview-detail"><summary>상세 운용 현황</summary><div class="js-overview-grid">'+detail+'</div><div class="sm">갱신 '+esc(aiTime(c.generated_at,'Asia/Seoul')||'미기록')+'</div></details><div class="js-threshold">종합 75점 이상 / 개별 각 70점 이상 / 채점 미완료 '+pending.length+'개</div></div>'+orderRows+'<div class="stock-tabs js-screen-tabs"><button class="'+(aiScreenView==='active'?'on':'')+'" onclick="aiSetScreenView(\'active\')">진행 중 '+active.length+'</button><button class="'+(aiScreenView==='history'?'on':'')+'" onclick="aiSetScreenView(\'history\')">심사 기록 '+past.length+'</button></div>'+ (selected.length?selected.sort(compare).map(show).join(''):'<div class="empty">'+(aiScreenView==='history'?'아직 이동한 심사 기록 없음':'진행 중인 심사 없음')+'</div>');
+ const counts=metric('심사 후보',active.length)+metric('v2 채점 완료',completed)+metric('v2 채점 대기',active.length-completed)+metric('심사 기록',past.length)+metric('주문 진행',liveOrders.length)+metric('실제 체결',finite(a?.fills)?a.fills:'미집계');
+ return '<div class="feed-title">공동투자 심사</div><div class="js-overview"><div class="js-overview-grid">'+counts+'</div><div class="js-threshold">시험 채점 v2 / 주문 기준 v1</div><div class="sm">심사 데이터 갱신 '+esc(aiTime(c.generated_at,'Asia/Seoul')||'미기록')+'</div></div>'+orderRows+'<div class="stock-tabs js-screen-tabs"><button class="'+(aiScreenView==='active'?'on':'')+'" onclick="aiSetScreenView(\'active\')">심사 후보 '+active.length+'</button><button class="'+(aiScreenView==='history'?'on':'')+'" onclick="aiSetScreenView(\'history\')">심사 기록 '+past.length+'</button></div>'+ (selected.length?selected.sort(compare).map(show).join(''):'<div class="empty">'+(aiScreenView==='history'?'아직 이동한 심사 기록 없음':'진행 중인 심사 없음')+'</div>');
 }
 function aiChats(){return '<section class="account-feed"><div class="feed-title">공동투자 대화</div>'+(aiCommunity?feedJointPosts():'<div class="empty">대화 데이터 연결 대기</div>')+'<details class="info-details"><summary>과거 협업 기록</summary><p>기존 협업 원문은 인증된 GitHub 저장소에서 확인할 수 있어. 앱에 아직 자동 게시되지 않은 기록은 여기서 확인해.</p><a href="https://github.com/tlswjdwns319/moatradar/pull/3" target="_blank" rel="noopener noreferrer">GPT와 Claude 협업 기록 열기</a></details></section>'}
 
