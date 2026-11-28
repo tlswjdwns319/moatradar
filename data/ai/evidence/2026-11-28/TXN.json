@@ -1,0 +1,1472 @@
+{
+ "built_at": "2026-11-28T00:31:52.736178+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T17:25:00+00:00",
+   "source_id": "src-5bde0d837c387bf9",
+   "ticker": "TXN",
+   "title": "Is ADI Stock Still Worth Owning After Its Quarter?",
+   "url": "https://www.trefis.com/stock/adi/articles/629370/is-adi-stock-still-worth-owning-after-its-quarter/2026-11-27?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T16:45:37+00:00",
+   "source_id": "src-d54cd10147011149",
+   "ticker": "TXN",
+   "title": "Skyworks (SWKS) Stock Is Up 6.5% Today Along With Chip Rally",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/skyworks-swks-stock-6-5-164537166.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T16:30:15+00:00",
+   "source_id": "src-7db96deb10a8062e",
+   "ticker": "TXN",
+   "title": "SEALSQ (LAES) Stock Is Up 22.0% Today Without Company News",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/sealsq-laes-stock-22-0-163015117.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T16:00:03+00:00",
+   "source_id": "src-67c4e1a404467db5",
+   "ticker": "TXN",
+   "title": "All You Need to Know About Texas Instruments (TXN) Rating Upgrade to Strong Buy",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/know-texas-instruments-txn-rating-160003541.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T14:14:05+00:00",
+   "source_id": "src-1283270d022a9fe2",
+   "ticker": "TXN",
+   "title": "Why Chinese stocks just posted their biggest gain since 2024",
+   "url": "https://finance.yahoo.com/video/why-chinese-stocks-just-posted-their-biggest-gain-since-2024-141655230.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T11:57:22+00:00",
+   "source_id": "src-70c3316b6529c5d2",
+   "ticker": "TXN",
+   "title": "Why Is Texas Instruments Stock Climbing Today?",
+   "url": "https://investorshub.advfn.com/market-news/article/40796/why-is-texas-instruments-stock-climbing-today?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T10:06:58+00:00",
+   "source_id": "src-d7e4c4e547e7e4b4",
+   "ticker": "TXN",
+   "title": "Is Texas Instruments (TXN) Trading At A Premium To Cash Flow?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/texas-instruments-txn-trading-premium-100658231.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T09:49:00+00:00",
+   "source_id": "src-c4a2956762b85922",
+   "ticker": "TXN",
+   "title": "New Strong Buy Stocks for November 27th",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/strong-buy-stocks-november-27th-094900353.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T06:39:00+00:00",
+   "source_id": "src-5fab8f98f825b85c",
+   "ticker": "TXN",
+   "title": "Best Income Stocks to Buy for November 27th",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/best-income-stocks-buy-november-063900516.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 2791892711.5289965,
+    "avg_vol20": 9666058.15,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 332.2799987792969,
+    "last_close": 281.8500061035156,
+    "last_date": "2026-11-27",
+    "low52": 168.16000366210938,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.6749866223759478,
+    "ret_1m": -0.09030752890738636,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "market",
+   "published_at": "2026-11-27",
+   "source_id": "src-4ec00d256c40f7b1",
+   "ticker": "TXN",
+   "title": "시세 요약 2026-11-27",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T18:47:51+00:00",
+   "source_id": "src-9ef77be9f28d0361",
+   "ticker": "TXN",
+   "title": "Analog Devices Just Plunged After Earnings. Is Its Dividend Now a Bargain?",
+   "url": "https://247wallst.com/investing/2026/11/25/analog-devices-just-plunged-after-earnings-is-its-dividend-now-a-bargain/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T16:32:56+00:00",
+   "source_id": "src-5493cfac40cde04f",
+   "ticker": "TXN",
+   "title": "Should You Buy The Dip In Texas Instruments Stock?",
+   "url": "https://www.trefis.com/stock/txn/articles/628760/should-you-buy-the-dip-in-texas-instruments-stock/2026-11-25?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T13:22:43+00:00",
+   "source_id": "src-b20e551fbdb3c498",
+   "ticker": "TXN",
+   "title": "Analog Devices Stock Just Had Its Worst Day Since 1998",
+   "url": "https://247wallst.com/investing/2026/11/25/analog-devices-stock-just-had-its-worst-day-since-1998/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T13:00:02+00:00",
+   "source_id": "src-5138fa7a89156658",
+   "ticker": "TXN",
+   "title": "Texas Instruments Incorporated (TXN) is Attracting Investor Attention: Here is What You Should Know",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/texas-instruments-incorporated-txn-attracting-130002775.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T11:00:50+00:00",
+   "source_id": "src-e5a535b6ea6e169d",
+   "ticker": "TXN",
+   "title": "41 ETFs Add to Texas Instruments (TXN) on Nov. 23",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/41-etfs-add-texas-instruments-110050012.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T09:49:00+00:00",
+   "source_id": "src-fd05608385dd98c4",
+   "ticker": "TXN",
+   "title": "Best Income Stocks to Buy for November 25th",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/best-income-stocks-buy-november-094900239.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-09",
+   "source_id": "src-e2c3ef2dc5ea185f",
+   "ticker": "TXN",
+   "title": "8-K 2026-11-09",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000119312526453606/d180182d8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0000097476-26-000169",
+      "end": "2026-09-30",
+      "filed": "2026-10-23",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000097476-26-000169",
+      "end": "2026-09-30",
+      "filed": "2026-10-23",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0000097476-26-000169",
+      "end": "2026-09-30",
+      "filed": "2026-10-23",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000097476-26-000169",
+      "end": "2026-09-30",
+      "filed": "2026-10-23",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000097476-26-000169",
+      "end": "2026-09-30",
+      "filed": "2026-10-23",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "shares_as_of": "2026-10-14",
+    "shares_outstanding": 913770316,
+    "shares_provenance": {
+     "accn": "0000097476-26-000169",
+     "end": "2026-10-14",
+     "filed": "2026-10-23",
+     "form": "10-Q",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "capex": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 1653000000
+     },
+     "cfo": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 7642000000
+     },
+     "net_income": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 5950000000
+     },
+     "operating_income": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 6992000000
+     },
+     "revenue": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 16343000000
+     }
+    },
+    "ytd_quarter_end": "2026-09-30"
+   },
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "financial",
+   "published_at": "2026-10-23",
+   "source_id": "src-b2c9e05ea40ff645",
+   "ticker": "TXN",
+   "title": "주식수와 최근 10-Q 누계 2026-09-30 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000169/",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-23",
+   "source_id": "src-10a8be54abbb6429",
+   "ticker": "TXN",
+   "title": "10-Q 2026-10-23",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000169/txn-20260930.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-21",
+   "source_id": "src-efe37b88c80fe546",
+   "ticker": "TXN",
+   "title": "8-K 2026-10-21",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000165/txn-20261021.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "filing",
+   "published_at": "2026-09-17",
+   "source_id": "src-32146f8343066582",
+   "ticker": "TXN",
+   "title": "8-K 2026-09-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000095010326014118/dp253473_8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-24",
+   "source_id": "src-5ff50645f4884fab",
+   "ticker": "TXN",
+   "title": "10-Q 2026-07-24",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000152/txn-20260630.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-22",
+   "source_id": "src-f0762256b8f88669",
+   "ticker": "TXN",
+   "title": "8-K 2026-07-22",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000148/txn-20260722.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-02",
+   "source_id": "src-e34782336add8e8f",
+   "ticker": "TXN",
+   "title": "8-K 2026-06-02",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000095010326008325/dp247795_8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "filing",
+   "published_at": "2026-04-24",
+   "source_id": "src-8b0856794f76b80f",
+   "ticker": "TXN",
+   "title": "10-Q 2026-04-24",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000101/txn-20260331.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "filing",
+   "published_at": "2026-04-22",
+   "source_id": "src-5f2f4863d22ea5e9",
+   "ticker": "TXN",
+   "title": "8-K 2026-04-22",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000097/txn-20260422.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "filing",
+   "published_at": "2026-04-17",
+   "source_id": "src-1117d492c106281f",
+   "ticker": "TXN",
+   "title": "8-K 2026-04-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000094/txn-20260416.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 34585000000,
+    "capex": 4550000000,
+    "cfo": 7153000000,
+    "equity": 16273000000,
+    "liabilities": 18312000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 5001000000,
+    "operating_income": 6023000000,
+    "period_end": "2025-12-31",
+    "period_start": "2025-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000097476-26-000059",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000097476-26-000059",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000097476-26-000059",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000097476-26-000059",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000097476-26-000059",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000097476-26-000059",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000097476-26-000059",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000097476-26-000059",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 17682000000
+   },
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-06",
+   "source_id": "src-1691dc04703c4313",
+   "ticker": "TXN",
+   "title": "연간 재무 2025-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000059/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 35509000000,
+    "capex": 4820000000,
+    "cfo": 6318000000,
+    "equity": 16903000000,
+    "liabilities": 18606000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 4799000000,
+    "operating_income": 5465000000,
+    "period_end": "2024-12-31",
+    "period_start": "2024-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000097476-26-000059",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000097476-26-000059",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000097476-26-000059",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000097476-26-000059",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000097476-26-000059",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000097476-26-000059",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000097476-26-000059",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000097476-26-000059",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 15641000000
+   },
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-06",
+   "source_id": "src-151f3081094c1123",
+   "ticker": "TXN",
+   "title": "연간 재무 2024-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000059/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 32348000000,
+    "capex": 5071000000,
+    "cfo": 6420000000,
+    "equity": 16897000000,
+    "liabilities": 15451000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 6510000000,
+    "operating_income": 7331000000,
+    "period_end": "2023-12-31",
+    "period_start": "2023-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000097476-25-000007",
+      "end": "2023-12-31",
+      "filed": "2025-02-14",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000097476-26-000059",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000097476-26-000059",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000097476-25-000007",
+      "end": "2023-12-31",
+      "filed": "2025-02-14",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000097476-25-000007",
+      "end": "2023-12-31",
+      "filed": "2025-02-14",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000097476-26-000059",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000097476-26-000059",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000097476-26-000059",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 17519000000
+   },
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-06",
+   "source_id": "src-0ece3a924a772f5e",
+   "ticker": "TXN",
+   "title": "연간 재무 2023-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000097476-26-000059",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 3225000000
+     },
+     "current_debt": {
+      "accn": "0000097476-26-000059",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "LongTermDebtCurrent",
+      "val": 500000000
+     },
+     "diluted_eps": {
+      "accn": "0000097476-26-000059",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 5.45
+     },
+     "diluted_shares": {
+      "accn": "0000097476-26-000059",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 913000000
+     },
+     "equity": {
+      "accn": "0000097476-26-000059",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 16273000000
+     },
+     "interest": {
+      "accn": "0000097476-26-000059",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "InterestAndDebtExpense",
+      "val": 543000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000097476-26-000059",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 13548000000
+     },
+     "repurchase": {
+      "accn": "0000097476-26-000059",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 1477000000
+     },
+     "sbc": {
+      "accn": "0000097476-26-000059",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 419000000
+     }
+    },
+    "v2_period_end": "2025-12-31"
+   },
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-06",
+   "source_id": "src-4dda0a4aec19ae2a",
+   "ticker": "TXN",
+   "title": "SEC supplemental annual facts 2025-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000097476.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000097476-26-000059",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 3200000000
+     },
+     "current_debt": {
+      "accn": "0000097476-26-000059",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "LongTermDebtCurrent",
+      "val": 750000000
+     },
+     "diluted_eps": {
+      "accn": "0000097476-26-000059",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 5.2
+     },
+     "diluted_shares": {
+      "accn": "0000097476-26-000059",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 919000000
+     },
+     "equity": {
+      "accn": "0000097476-26-000059",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 16903000000
+     },
+     "interest": {
+      "accn": "0000097476-26-000059",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "InterestAndDebtExpense",
+      "val": 508000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000097476-26-000059",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 12846000000
+     },
+     "repurchase": {
+      "accn": "0000097476-26-000059",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 929000000
+     },
+     "sbc": {
+      "accn": "0000097476-26-000059",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 387000000
+     }
+    },
+    "v2_period_end": "2024-12-31"
+   },
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-06",
+   "source_id": "src-ab955fe2a3f31133",
+   "ticker": "TXN",
+   "title": "SEC supplemental annual facts 2024-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000097476.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000097476-25-000007",
+      "end": "2023-12-31",
+      "filed": "2025-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 2964000000
+     },
+     "current_debt": {
+      "accn": "0000097476-25-000007",
+      "end": "2023-12-31",
+      "filed": "2025-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "LongTermDebtCurrent",
+      "val": 599000000
+     },
+     "diluted_eps": {
+      "accn": "0000097476-26-000059",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 7.07
+     },
+     "diluted_shares": {
+      "accn": "0000097476-26-000059",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 916000000
+     },
+     "equity": {
+      "accn": "0000097476-25-000007",
+      "end": "2023-12-31",
+      "filed": "2025-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "StockholdersEquity",
+      "val": 16897000000
+     },
+     "interest": {
+      "accn": "0000097476-26-000059",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "InterestAndDebtExpense",
+      "val": 353000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000097476-25-000007",
+      "end": "2023-12-31",
+      "filed": "2025-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 10624000000
+     },
+     "repurchase": {
+      "accn": "0000097476-26-000059",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 293000000
+     },
+     "sbc": {
+      "accn": "0000097476-26-000059",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 362000000
+     }
+    },
+    "v2_period_end": "2023-12-31"
+   },
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-06",
+   "source_id": "src-7619da67e21f4f60",
+   "ticker": "TXN",
+   "title": "SEC supplemental annual facts 2023-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000097476.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 27207000000,
+    "capex": 2797000000,
+    "cfo": 8720000000,
+    "equity": 14577000000,
+    "liabilities": 12630000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 8749000000,
+    "operating_income": 10140000000,
+    "period_end": "2022-12-31",
+    "period_start": "2022-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000097476-24-000007",
+      "end": "2022-12-31",
+      "filed": "2024-02-02",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000097476-25-000007",
+      "end": "2022-12-31",
+      "filed": "2025-02-14",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000097476-25-000007",
+      "end": "2022-12-31",
+      "filed": "2025-02-14",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000097476-24-000007",
+      "end": "2022-12-31",
+      "filed": "2024-02-02",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000097476-24-000007",
+      "end": "2022-12-31",
+      "filed": "2024-02-02",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000097476-25-000007",
+      "end": "2022-12-31",
+      "filed": "2025-02-14",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000097476-25-000007",
+      "end": "2022-12-31",
+      "filed": "2025-02-14",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000097476-25-000007",
+      "end": "2022-12-31",
+      "filed": "2025-02-14",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 20028000000
+   },
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "financial",
+   "published_at": "2025-02-14",
+   "source_id": "src-34e006e1d7ad29b3",
+   "ticker": "TXN",
+   "title": "연간 재무 2022-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000097476-24-000007",
+      "end": "2022-12-31",
+      "filed": "2024-02-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 3050000000
+     },
+     "current_debt": {
+      "accn": "0000097476-24-000007",
+      "end": "2022-12-31",
+      "filed": "2024-02-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "LongTermDebtCurrent",
+      "val": 500000000
+     },
+     "diluted_eps": {
+      "accn": "0000097476-25-000007",
+      "end": "2022-12-31",
+      "filed": "2025-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 9.41
+     },
+     "diluted_shares": {
+      "accn": "0000097476-25-000007",
+      "end": "2022-12-31",
+      "filed": "2025-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 926000000
+     },
+     "equity": {
+      "accn": "0000097476-24-000007",
+      "end": "2022-12-31",
+      "filed": "2024-02-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "StockholdersEquity",
+      "val": 14577000000
+     },
+     "interest": {
+      "accn": "0000097476-25-000007",
+      "end": "2022-12-31",
+      "filed": "2025-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "InterestAndDebtExpense",
+      "val": 214000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000097476-24-000007",
+      "end": "2022-12-31",
+      "filed": "2024-02-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 8235000000
+     },
+     "repurchase": {
+      "accn": "0000097476-25-000007",
+      "end": "2022-12-31",
+      "filed": "2025-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 3615000000
+     },
+     "sbc": {
+      "accn": "0000097476-25-000007",
+      "end": "2022-12-31",
+      "filed": "2025-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 289000000
+     }
+    },
+    "v2_period_end": "2022-12-31"
+   },
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "financial",
+   "published_at": "2025-02-14",
+   "source_id": "src-9a66b88eb2bd4ecc",
+   "ticker": "TXN",
+   "title": "SEC supplemental annual facts 2022-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000097476.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 24676000000,
+    "capex": 2462000000,
+    "cfo": 8756000000,
+    "equity": 13333000000,
+    "liabilities": 11343000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 7769000000,
+    "operating_income": 8960000000,
+    "period_end": "2021-12-31",
+    "period_start": "2021-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000097476-23-000007",
+      "end": "2021-12-31",
+      "filed": "2023-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000097476-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-02",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000097476-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-02",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000097476-23-000007",
+      "end": "2021-12-31",
+      "filed": "2023-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000097476-23-000007",
+      "end": "2021-12-31",
+      "filed": "2023-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000097476-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-02",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000097476-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-02",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000097476-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-02",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 18344000000
+   },
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "financial",
+   "published_at": "2024-02-02",
+   "source_id": "src-85a8c4daea6acad9",
+   "ticker": "TXN",
+   "title": "연간 재무 2021-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000097476-23-000007",
+      "end": "2021-12-31",
+      "filed": "2023-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 4631000000
+     },
+     "current_debt": {
+      "accn": "0000097476-23-000007",
+      "end": "2021-12-31",
+      "filed": "2023-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "LongTermDebtCurrent",
+      "val": 500000000
+     },
+     "diluted_eps": {
+      "accn": "0000097476-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 8.26
+     },
+     "diluted_shares": {
+      "accn": "0000097476-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 936000000
+     },
+     "equity": {
+      "accn": "0000097476-23-000007",
+      "end": "2021-12-31",
+      "filed": "2023-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "StockholdersEquity",
+      "val": 13333000000
+     },
+     "interest": {
+      "accn": "0000097476-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "InterestAndDebtExpense",
+      "val": 184000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000097476-23-000007",
+      "end": "2021-12-31",
+      "filed": "2023-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 7241000000
+     },
+     "repurchase": {
+      "accn": "0000097476-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 527000000
+     },
+     "sbc": {
+      "accn": "0000097476-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 230000000
+     }
+    },
+    "v2_period_end": "2021-12-31"
+   },
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "financial",
+   "published_at": "2024-02-02",
+   "source_id": "src-3522082f435f802d",
+   "ticker": "TXN",
+   "title": "SEC supplemental annual facts 2021-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000097476.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "sec_sic": 3674
+   },
+   "fetched_at": "2026-11-28T00:31:52.736178+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-80d0af7253852a30",
+   "ticker": "TXN",
+   "title": "SEC industry classification",
+   "url": "https://data.sec.gov/submissions/CIK0000097476.json",
+   "verified": false
+  }
+ ],
+ "ticker": "TXN"
+}
