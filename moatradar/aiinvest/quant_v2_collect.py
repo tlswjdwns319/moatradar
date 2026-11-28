@@ -23,7 +23,7 @@ def derive(pack):
                if i.get("kind")=="financial" and str(i.get("url","")).startswith("https://data.sec.gov/submissions/")]
     classes = [(i,p) for i,p in classes if p]
     # Korean KSIC mappings intentionally limited to clear business models.
-    kr_prefix={"21":"pharma","261":"semiconductor","471":"retail","612":"telecom","301":"auto","351":"utility","491":"transport","6511":"life_insurance","6512":"property_casualty","641":"bank","6612":"broker"}
+    kr_prefix={"21":"pharma","261":"semiconductor","281":"industrial","3111":"industrial","471":"retail","612":"telecom","301":"auto","351":"utility","491":"transport","6511":"life_insurance","6512":"property_casualty","641":"bank","6612":"broker"}
     for i in items:
         d=i.get("data") or {}
         code=d.get("induty_code")
