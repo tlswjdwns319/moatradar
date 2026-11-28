@@ -78,15 +78,51 @@ def filings(corp_code, bgn, end, page_count=100):
     return j.get("status"), j.get("list") or []
 
 
+def _with_annual_filing_dates(corp_code, record):
+    """Join actual disclosure dates by receipt number; preserve rows on lookup failure."""
+    fields = ("fin_rows", "shares_rows")
+    receipts = {str(row["rcept_no"]) for key in fields for row in record.get(key, [])
+                if row.get("rcept_no") and not row.get("rcept_dt")}
+    if not receipts:
+        return record
+    year = record["year"] + 1
+    try:
+        response = json.loads(_get("list.json", {
+            "corp_code": corp_code, "bgn_de": f"{year}0101", "end_de": f"{year}1231",
+            "pblntf_detail_ty": "A001", "page_count": 100,
+        }).decode("utf-8"))
+    except (OSError, ValueError):
+        return record
+    if response.get("status") != "000":
+        return record
+    matches = {}
+    for entry in response.get("list") or []:
+        receipt, day = str(entry.get("rcept_no", "")), str(entry.get("rcept_dt", ""))
+        if receipt not in receipts or not re.fullmatch(r"[0-9]{8}", day):
+            continue
+        matches.setdefault(receipt, set()).add(day)
+
+    def dated(row):
+        dates = matches.get(str(row.get("rcept_no")), set())
+        if row.get("rcept_dt") or len(dates) != 1:
+            return row
+        return {**row, "rcept_dt": next(iter(dates))}
+
+    return {**record, **{key: [dated(row) for row in record.get(key, [])] for key in fields}}
+
+
 def v2_history(corp_code, now_year):
     """Separate historical observations; retain actual filing receipts and accounting scope."""
     latest=annual_facts(corp_code,now_year)
     yr,div=latest["year"],latest["fs_div"]
     out=[latest]
-    status,_,rows=financials(corp_code,yr-3,div)
-    if status=="000" and rows:
+    try:
+        status, _, rows = financials(corp_code, yr - 3, div)
+    except (OSError, ValueError):
+        status, rows = None, []
+    if status == "000" and rows:
         out.append({"year":yr-3,"fs_div":div,"fin_rows":rows,"shares_rows":[]})
-    return out
+    return [_with_annual_filing_dates(corp_code, record) for record in out]
 
 def industry(corp_code):
     j=json.loads(_get("company.json",{"corp_code":corp_code}).decode("utf-8"))
