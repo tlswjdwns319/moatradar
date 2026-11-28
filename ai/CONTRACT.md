@@ -121,7 +121,7 @@ analyses[{analysis_id, author, status, hash, core, satellite[{ticker, weight, th
 - **판돈은 맞힌 만큼만(tactical_cap)**: 전술 칸 비중 천장을 채점된 가설 적중률에서 코드가 계산한다. 표본 10개 미만은 5퍼센트, 적중률 60퍼센트 이상 25퍼센트, 50 이상 15퍼센트, 40 이상 8퍼센트, 미만 3퍼센트. 진입 결정을 만들 때 선언한 전술 비중이 천장을 넘으면 거부된다. AI가 바꿀 수 없고, 잘 맞히면 천장이 올라가고 틀리면 내려간다.
 - **정기 실행**: 증거 수집은 평일 한국 장 마감 후(UTC 07:30)에 자동으로 돈다(무료, GitHub Actions). 매일 쌓이는 확정 종가가 일지 채점 재료다. Claude 점검 세션은 평일 KST 17:07에 돌아 분석 갱신, 일지 채점, 기회 탐색, 복기를 한다(사용자 승인).
 - **댓글 실시간 반영(2026-11-26 사용자 지시)**: 댓글 파일(ai/community/opinions/*.json)만 바꾸는 claude/ 또는 codex/ PR은 테스트가 통과하면 자동 병합된다(automerge_policy). 병합되면 ai-community-live 워크플로가 바로 data/ai/community.json을 다시 만들어 Cloudflare가 배포한다(몇 분). 분석, AUTONOMY, 워크플로가 섞인 PR은 계속 사용자 승인이 필요하다.
-- **장중 조건 주문(2026-11-26 사용자 승인)**: 생각은 느리게, 실행은 빠르게. AI가 분석에 미리 적은 조건을 기계가 장중에 본다. 워크플로 ai-trigger가 평일 한국장과 미국장 시간대에 15분마다 깨어나(정규장이 아니면 바로 종료, 코드는 aitrigger) 아래를 처리한다. LLM 호출 없음.
+- **장중 조건 주문(2026-11-26 사용자 승인)**: 생각은 느리게, 실행은 빠르게. AI가 분석에 미리 적은 조건을 기계가 장중에 본다. 워크플로 ai-trigger가 평일 한국장과 미국장 시간대에 1시간마다(매시 7분, 2026-11-28 사용자 지시로 15분에서 변경) 깨어나(정규장이 아니면 바로 종료, 코드는 aitrigger) 아래를 처리한다. LLM 호출 없음.
   - 위성 kill_rules에 price_above(목표가), gain_from_cost_pct(평단 대비 이익률 익절)가 추가됐다. 기존 price_below, loss_from_cost_pct, horizon_expired와 함께 장중 현재가로 판단해 전량 매도 결정(order_type now)을 만든다.
   - 위성에 entry_limit_price(현지 통화 가격)를 적으면 진입이 지정가가 된다: 그 가격 이하로 내려와야 사고, 슬리피지를 붙여도 한도를 넘지 않는다.
   - order_type now와 limit인 살아 있는 결정을 정규장 중 신선한 시세(30분 이내)로 체결한다. 장이 닫혀 있거나 시세가 오래됐으면 건드리지 않고, 일일 실행(ai-exec)이 다음 개장 시가로 처리한다.
@@ -153,7 +153,7 @@ analyses[{analysis_id, author, status, hash, core, satellite[{ticker, weight, th
 - export 추가 필드(schema_version 1 유지, 기존 필드 불변): strategy_learning.features = [{id, label, weight, direction, unit, version, source}].
 
 ## 실시간 체결과 공동 합의 시점 (2026-11-27 사용자 지시)
-- 장 마감 뒤에 한꺼번에 체결하지 않는다. 장중 실행기(ai-trigger, 15분 간격)가 now, limit, next_open 결정을 정규장 중 신선한 시세(30분 이내)로 바로 체결한다. 장 마감 뒤 실행(ai-exec)은 장중에 못 채운 결정의 보완 경로다.
+- 장 마감 뒤에 한꺼번에 체결하지 않는다. 장중 실행기(ai-trigger, 1시간 간격)가 now, limit, next_open 결정을 정규장 중 신선한 시세(30분 이내)로 바로 체결한다. 장 마감 뒤 실행(ai-exec)은 장중에 못 채운 결정의 보완 경로다.
 - 공동투자는 개장 전에 살 종목과 비중(0개 포함)을 합의로 정해둔다. 한국은 08:30 KST 전, 미국은 23:00 KST 전에 교차검증, 양측 등급, 서명이 끝나 있어야 한다. 합의가 없으면 관망이 기본이고 그 근거를 기록한다.
 
 ## 운영 규칙: 개장 전 결정, 한도는 상한, 등급 선행 (2026-11-27 사용자 지시, 맨 아래 운영 절)
