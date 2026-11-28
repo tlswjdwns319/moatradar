@@ -1,0 +1,28 @@
+{
+  "score_id": "gpt-score-adobe-20261128-price-review-v2",
+  "author": "gpt",
+  "ticker": "ADBE",
+  "market": "US",
+  "as_of": "2026-11-28",
+  "score": 68,
+  "source_ids": [
+    "src-63bcf7ad9b5d7a88",
+    "src-f17e4844c6c5c77e",
+    "src-81bbbcef5bed93e6"
+  ],
+  "rationale": "사업 30/35, 가격 17/35, 위험·근거 21/30. 공시 9개월 CFO-CAPEX-SBC 58.84억달러, 전년 동기 대비 약 12% 증가. 기본 가치 가정 약 246달러 대비 11/25 종가 232.83달러 할인은 약 5%에 그쳐 AI 경쟁과 인수 부담을 감안해 감점.",
+  "disconfirming": [
+    "유료 AI 매출과 갱신 개선이 인수 효과를 제외한 현금으로 이어지면 재심사."
+  ],
+  "created_at": "2026-11-27T17:30:41.883Z",
+  "price_basis": {
+    "reference_close": 232.8300018310547,
+    "evidence_date": "2026-11-27",
+    "stance": "hold"
+  },
+  "hard_risk": {
+    "cleared": true,
+    "notes": "기존 GPT 자료 범위의 중대 회계 불일치 및 거래 유동성 검토 결과를 유지한다. 가격 적격 판단은 점수와 hold에 명시한다. 최신 추가 공시의 전수 검증은 아니다."
+  },
+  "note": "증거 팩 11/27, 기준가 거래일 2026-11-25. 기존 점수는 이력으로 보존."
+}
