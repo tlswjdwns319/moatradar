@@ -6,7 +6,7 @@ def assess(q, g, c, **kw):
     return recommend_size(q, g, c, **args)
 
 def test_band_boundaries():
-    for score, expected in [(75,.01),(84.99,.01),(85,.03),(89.99,.03),(90,.05),(100,.05)]:
+    for score, expected in [(73,.01),(75,.01),(84.99,.01),(85,.03),(89.99,.03),(90,.05),(100,.05)]:
         r = assess(score,score,score)
         assert r["target_weight"] == expected and r["status"] == "proposal_ready"
         assert r["authorizes_order"] is False
@@ -24,6 +24,9 @@ def test_missing_and_invalid():
 def test_hard_risk_and_thresholds():
     for x in (None,True):
         assert assess(100,100,100,hard_risk=x)["status"] == "blocked"
-    assert assess(100,69,100)["status"] == "rejected"
-    assert assess(74.99,74.99,74.99)["status"] == "watch"
-    assert assess(70,70,70)["target_weight"] == 0
+    for values in [(67.99,100,100),(100,67.99,100),(100,100,67.99)]:
+        assert assess(*values)["status"] == "rejected"
+    assert assess(72.99,72.99,72.99)["status"] == "watch"
+    assert assess(73,73,73)["status"] == "proposal_ready"
+    assert assess(80.4,68,72)["status"] == "proposal_ready"
+    assert assess(80.4,68,72,hard_risk=None)["status"] == "blocked"

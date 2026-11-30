@@ -323,7 +323,9 @@ def joint_screen(root, analyses, scores=None, capacity=None):
                         item["sizing"]["status"] = "price_pending" if price_status == "pending" else "price_watch"
                         item["sizing"]["reason"] = "price_approval_missing" if price_status == "pending" else "reference_above_approved_ceiling"
             items.append(item)
-    return {"version": SC.VERSION, "mode": "shadow", "items": sorted(items, key=lambda x: x["ticker"])}
+    return {"version": SC.VERSION, "mode": "shadow",
+            "thresholds": {"component_min": SC.JOINT_COMPONENT_MIN, "combined_min": SC.JOINT_COMBINED_MIN},
+            "items": sorted(items, key=lambda x: x["ticker"])}
 
 
 def build_community(root, now, known=None, ledgers=None, authored=None):

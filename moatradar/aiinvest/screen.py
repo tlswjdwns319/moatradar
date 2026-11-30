@@ -6,6 +6,8 @@ VERSION = "screen-shadow-v1.1"
 VALUE_WEIGHTS = {"op_margin": 15, "fcf_conversion": 15, "leverage": 20,
                  "fcf_consistency": 15, "price_position": 5, "fcf_valuation": 30}
 VALUE_YIELD_BAND = (2, 12)
+JOINT_COMPONENT_MIN = 68
+JOINT_COMBINED_MIN = 73
 DAILY_BUY_CAP = 0.03      # 결정 단계 분할 매수 일일 상한(시드의 3퍼센트). 비중 추천의 가용 한도로만 쓴다
 WEIGHTS = {"op_margin": 25, "fcf_conversion": 25, "leverage": 20, "fcf_consistency": 15, "price_position": 15}
 
@@ -284,10 +286,10 @@ def recommend_size(quant, gpt_score, claude_score, *, hard_risk=None, available_
     result["score"] = float(total)
     if hard_risk is not False:
         return dict(result, status="blocked", reason="material_risk_or_not_cleared")
-    if min(q, g, c) < 70:
-        return dict(result, status="rejected", reason="component_below_70")
-    if total < 75:
-        return dict(result, status="watch", reason="combined_below_75")
+    if min(q, g, c) < JOINT_COMPONENT_MIN:
+        return dict(result, status="rejected", reason=f"component_below_{JOINT_COMPONENT_MIN}")
+    if total < JOINT_COMBINED_MIN:
+        return dict(result, status="watch", reason=f"combined_below_{JOINT_COMBINED_MIN}")
     if not (_ok(available_weight) and 0 <= available_weight <= 1):
         return dict(result, status="pending", reason="risk_capacity_unknown")
     lo, hi = (0.05, 0.10) if total >= 90 else (0.03, 0.05) if total >= 85 else (0.01, 0.03)
