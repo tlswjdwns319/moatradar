@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261130-042700",
+ "kind": "passed",
+ "ticker": "042700.KS",
+ "baseline": {
+  "ticker": "042700.KS",
+  "date": "2026-11-27",
+  "close": 161200.0,
+  "source_id": "src-757a54d5b1c0e3de"
+ },
+ "reason": "증거 팩 스크린 61.6점으로 70 미만이고 12개월 +32.5퍼센트 올라 추격에 가깝다. 시총 약 15.3조원(종가 161,200원 곱하기 9,485만주). 심층 재무 분석은 하지 않았다. 점수 미달과 추격이라 보류.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-11-30",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-11-27",
+  "close": 669.7899780273438,
+  "source_id": "src-13a8b1afe5e9bb53"
+ },
+ "statement": "042700.KS를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외)."
+}
