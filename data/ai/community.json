@@ -570,7 +570,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-30T21:34:49.182498+00:00",
+ "generated_at": "2026-11-30T22:48:49.975952+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -3786,6 +3786,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 114600.0,
+     "date": "2026-11-30",
+     "source_id": "src-f3df6527f45bd896",
+     "ticker": "062040.KS"
+    },
+    "benchmark": {
+     "close": 669.7899780273438,
+     "date": "2026-11-27",
+     "source_id": "src-13a8b1afe5e9bb53",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261201-062040",
+    "kind": "passed",
+    "made_at": "2026-12-01",
+    "rationale": null,
+    "reason": "2025 FCF는 영업현금 1155억원에서 설비투자 153억원을 뺀 1002억원이다. 시총 약 3조 4800억원(종가 114600원 곱하기 3038만주) 대비 FCF 수익률 약 2.9퍼센트다. 매출 5019억(+50퍼센트)과 영업이익 1786억으로 성장은 강하지만 1개월 -22퍼센트, 12개월 -14퍼센트로 변동이 크고 가격이 성장 지속을 이미 많이 깔고 있다. 현금 대비 우위가 안 보여 보류.",
+    "statement": "062040.KS를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "062040.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 91400.0,
      "date": "2026-11-30",
      "source_id": "src-8c52a3162a18eb59",
@@ -3806,6 +3831,31 @@
     "statement": "095610.KQ를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "095610.KQ"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 241.83999633789062,
+     "date": "2026-11-27",
+     "source_id": "src-64ac9aa61ee6b7ec",
+     "ticker": "ACN"
+    },
+    "benchmark": {
+     "close": 669.7899780273438,
+     "date": "2026-11-27",
+     "source_id": "src-13a8b1afe5e9bb53",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261201-acn",
+    "kind": "passed",
+    "made_at": "2026-12-01",
+    "rationale": null,
+    "reason": "FY2026 FCF는 영업현금 123.6억에서 설비투자 7.4억달러를 뺀 116.2억달러다. 시총 약 1493억달러(종가 241.84 곱하기 희석주식 6.175억주) 대비 FCF 수익률 약 7.8퍼센트, 주식보상 21.0억을 빼면 약 6.4퍼센트로 싸 보인다. 그래도 증거 팩에 매출 추이와 부채가 없고 가격이 11/27 종가라 IT서비스 수요 둔화 리스크를 숫자로 못 가렸다. 지금은 보류하고 매출과 부채가 확인되면 다시 본다.",
+    "statement": "ACN를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "ACN"
    },
    {
     "account_id": "claude",
