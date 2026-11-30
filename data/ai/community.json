@@ -570,7 +570,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-30T01:47:14.968640+00:00",
+ "generated_at": "2026-11-30T01:52:17.542320+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -589,7 +589,7 @@
     "authorizes_order": false,
     "claude_score": 78.0,
     "claude_score_id": "claude-score-214450-20261130-pb2",
-    "combined_score": 77.26,
+    "combined_score": 69.26,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -715,21 +715,36 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 59.6,
+      "fcf_valuation": 15.5,
       "leverage": 90.0,
       "op_margin": 100.0,
       "price_position": 86.6
      },
      "coverage": 1.0,
      "mode": "shadow",
+     "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      85.9,
-      85.9
+      65.9,
+      65.9
      ],
-     "score": 85.9,
+     "score": 65.9,
      "ticker": "214450.KQ",
-     "verified_points": 85.9,
-     "version": "screen-shadow-v1"
+     "valuation": {
+      "fcf_yield_pct": 3.55,
+      "share_basis": "shares_issued",
+      "valuation_score": 15.5
+     },
+     "verified_points": 65.9,
+     "version": "screen-shadow-v1.1",
+     "weights": {
+      "fcf_consistency": 15,
+      "fcf_conversion": 15,
+      "fcf_valuation": 30,
+      "leverage": 20,
+      "op_margin": 15,
+      "price_position": 5
+     }
     },
     "quant_v2": {
      "authorizes_order": false,
@@ -843,7 +858,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "component_below_70",
-     "score": 77.26,
+     "score": 69.26,
      "status": "rejected",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -854,7 +869,7 @@
     "authorizes_order": false,
     "claude_score": 70.0,
     "claude_score_id": "claude-score-267260-20261128-pb",
-    "combined_score": 67.84,
+    "combined_score": 60.6,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -998,21 +1013,36 @@
      "components": {
       "fcf_consistency": 66.7,
       "fcf_conversion": 60.8,
+      "fcf_valuation": 14.1,
       "leverage": 56.1,
       "op_margin": 97.6,
       "price_position": 65.5
      },
      "coverage": 1.0,
      "mode": "shadow",
+     "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      70.6,
-      70.6
+      52.5,
+      52.5
      ],
-     "score": 70.6,
+     "score": 52.5,
      "ticker": "267260.KS",
-     "verified_points": 70.6,
-     "version": "screen-shadow-v1"
+     "valuation": {
+      "fcf_yield_pct": 3.41,
+      "share_basis": "shares_outstanding",
+      "valuation_score": 14.1
+     },
+     "verified_points": 52.5,
+     "version": "screen-shadow-v1.1",
+     "weights": {
+      "fcf_consistency": 15,
+      "fcf_conversion": 15,
+      "fcf_valuation": 30,
+      "leverage": 20,
+      "op_margin": 15,
+      "price_position": 5
+     }
     },
     "quant_v2": {
      "authorizes_order": false,
@@ -1128,7 +1158,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 67.84,
+     "score": 60.6,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -1139,7 +1169,7 @@
     "authorizes_order": false,
     "claude_score": 66.0,
     "claude_score_id": "claude-score-439260-20261128-pb",
-    "combined_score": 68.46,
+    "combined_score": 62.54,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -1283,21 +1313,36 @@
      "components": {
       "fcf_consistency": 66.7,
       "fcf_conversion": 43.4,
+      "fcf_valuation": 19.9,
       "leverage": 89.5,
       "op_margin": 95.8,
       "price_position": 68.1
      },
      "coverage": 1.0,
      "mode": "shadow",
+     "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      72.9,
-      72.9
+      58.1,
+      58.1
      ],
-     "score": 72.9,
+     "score": 58.1,
      "ticker": "439260.KS",
-     "verified_points": 72.9,
-     "version": "screen-shadow-v1"
+     "valuation": {
+      "fcf_yield_pct": 3.99,
+      "share_basis": "shares_issued",
+      "valuation_score": 19.9
+     },
+     "verified_points": 58.1,
+     "version": "screen-shadow-v1.1",
+     "weights": {
+      "fcf_consistency": 15,
+      "fcf_conversion": 15,
+      "fcf_valuation": 30,
+      "leverage": 20,
+      "op_margin": 15,
+      "price_position": 5
+     }
     },
     "quant_v2": {
      "authorizes_order": false,
@@ -1413,7 +1458,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 68.46,
+     "score": 62.54,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -1424,7 +1469,7 @@
     "authorizes_order": false,
     "claude_score": 72.0,
     "claude_score_id": "claude-score-adbe-20261130-pb2",
-    "combined_score": 77.48,
+    "combined_score": 74.16,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -1550,21 +1595,36 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 100.0,
+      "fcf_valuation": 70.0,
       "leverage": 48.7,
       "op_margin": 100.0,
       "price_position": 93.2
      },
      "coverage": 1.0,
      "mode": "shadow",
+     "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      88.7,
-      88.7
+      80.4,
+      80.4
      ],
-     "score": 88.7,
+     "score": 80.4,
      "ticker": "ADBE",
-     "verified_points": 88.7,
-     "version": "screen-shadow-v1"
+     "valuation": {
+      "fcf_yield_pct": 9.0,
+      "share_basis": "shares_outstanding",
+      "valuation_score": 70.0
+     },
+     "verified_points": 80.4,
+     "version": "screen-shadow-v1.1",
+     "weights": {
+      "fcf_consistency": 15,
+      "fcf_conversion": 15,
+      "fcf_valuation": 30,
+      "leverage": 20,
+      "op_margin": 15,
+      "price_position": 5
+     }
     },
     "quant_v2": {
      "authorizes_order": false,
@@ -1678,7 +1738,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "component_below_70",
-     "score": 77.48,
+     "score": 74.16,
      "status": "rejected",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -1706,21 +1766,36 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 100.0,
+      "fcf_valuation": 85.2,
       "leverage": 0.0,
       "op_margin": "unknown",
       "price_position": 50.2
      },
-     "coverage": 0.75,
+     "coverage": 0.85,
      "mode": "shadow",
+     "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      47.5,
-      72.5
+      58.1,
+      73.1
      ],
      "score": null,
      "ticker": "BMY",
-     "verified_points": 47.5,
-     "version": "screen-shadow-v1"
+     "valuation": {
+      "fcf_yield_pct": 10.52,
+      "share_basis": "shares_outstanding",
+      "valuation_score": 85.2
+     },
+     "verified_points": 58.1,
+     "version": "screen-shadow-v1.1",
+     "weights": {
+      "fcf_consistency": 15,
+      "fcf_conversion": 15,
+      "fcf_valuation": 30,
+      "leverage": 20,
+      "op_margin": 15,
+      "price_position": 5
+     }
     },
     "quant_v2": {
      "authorizes_order": false,
@@ -1837,7 +1912,7 @@
     "authorizes_order": false,
     "claude_score": 68.0,
     "claude_score_id": "claude-score-ctsh-20261128-pb",
-    "combined_score": 74.68,
+    "combined_score": 72.12,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -1981,21 +2056,36 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 97.0,
+      "fcf_valuation": 55.7,
       "leverage": 87.4,
       "op_margin": 64.2,
       "price_position": 69.3
      },
      "coverage": 1.0,
      "mode": "shadow",
+     "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      83.2,
-      83.2
+      76.8,
+      76.8
      ],
-     "score": 83.2,
+     "score": 76.8,
      "ticker": "CTSH",
-     "verified_points": 83.2,
-     "version": "screen-shadow-v1"
+     "valuation": {
+      "fcf_yield_pct": 7.57,
+      "share_basis": "shares_outstanding",
+      "valuation_score": 55.7
+     },
+     "verified_points": 76.8,
+     "version": "screen-shadow-v1.1",
+     "weights": {
+      "fcf_consistency": 15,
+      "fcf_conversion": 15,
+      "fcf_valuation": 30,
+      "leverage": 20,
+      "op_margin": 15,
+      "price_position": 5
+     }
     },
     "quant_v2": {
      "authorizes_order": false,
@@ -2033,7 +2123,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 74.68,
+     "score": 72.12,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -2044,7 +2134,7 @@
     "authorizes_order": false,
     "claude_score": 52.0,
     "claude_score_id": "claude-score-elv-20261127-1",
-    "combined_score": 53.26,
+    "combined_score": null,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {},
@@ -2056,41 +2146,35 @@
     "gpt_score_id": "gpt-score-elv-20261128-joint-review-v1",
     "market": "US",
     "mode": "shadow",
-    "price_screen": {
-     "authorizes_order": false,
-     "ceiling_sources": {},
-     "ceilings": {},
-     "missing": [
-      "gpt",
-      "claude"
-     ],
-     "price_problems": {
-      "claude": "price_basis.stance가 buy가 아님(보류 또는 미기재)",
-      "gpt": "price_basis.stance가 buy가 아님(보류 또는 미기재)"
-     },
-     "reference_close": 393.2200012207031,
-     "status": "pending"
-    },
     "quant": {
      "authorizes_order": false,
      "components": {
       "fcf_consistency": 100.0,
-      "fcf_conversion": 46.7,
-      "leverage": 41.2,
+      "fcf_conversion": "unknown",
+      "leverage": "unknown",
       "op_margin": 14.5,
       "price_position": 45.8
      },
-     "coverage": 1.0,
+     "coverage": 0.55,
      "mode": "shadow",
+     "model": "industry_model_required",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      45.4,
-      45.4
+      25.5,
+      70.5
      ],
-     "score": 45.4,
+     "score": null,
      "ticker": "ELV",
-     "verified_points": 45.4,
-     "version": "screen-shadow-v1"
+     "valuation": null,
+     "verified_points": 25.5,
+     "version": "screen-shadow-v1.1",
+     "weights": {
+      "fcf_consistency": 15,
+      "fcf_conversion": 25,
+      "leverage": 20,
+      "op_margin": 25,
+      "price_position": 15
+     }
     },
     "quant_v2": {
      "authorizes_order": false,
@@ -2107,14 +2191,14 @@
      "verified_points": 0,
      "version": "screen-shadow-v2"
     },
+    "reason": "종합 점수 대기: 정량 없음",
     "screening": {
      "authorizes_order": false,
      "evidence_date": "2026-11-30",
      "missing": [
+      "quant",
       "gpt_decision_quality",
-      "claude_decision_quality",
-      "gpt_price_approval",
-      "claude_price_approval"
+      "claude_decision_quality"
      ],
      "requires_ai": true,
      "score_ids": {
@@ -2123,23 +2207,13 @@
      },
      "status": "pending"
     },
-    "sizing": {
-     "authorizes_order": false,
-     "band": null,
-     "mode": "shadow",
-     "reason": "material_risk_or_not_cleared",
-     "score": 53.26,
-     "status": "blocked",
-     "target_weight": 0.0,
-     "version": "sizing-shadow-v1"
-    },
     "ticker": "ELV"
    },
    {
     "authorizes_order": false,
     "claude_score": 66.0,
     "claude_score_id": "claude-score-ldos-20261128-pb",
-    "combined_score": 69.94,
+    "combined_score": 67.66,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -2283,21 +2357,36 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 93.5,
+      "fcf_valuation": 60.7,
       "leverage": 42.2,
       "op_margin": 49.1,
       "price_position": 96.7
      },
      "coverage": 1.0,
      "mode": "shadow",
+     "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      73.6,
-      73.6
+      67.9,
+      67.9
      ],
-     "score": 73.6,
+     "score": 67.9,
      "ticker": "LDOS",
-     "verified_points": 73.6,
-     "version": "screen-shadow-v1"
+     "valuation": {
+      "fcf_yield_pct": 8.07,
+      "share_basis": "shares_outstanding",
+      "valuation_score": 60.7
+     },
+     "verified_points": 67.9,
+     "version": "screen-shadow-v1.1",
+     "weights": {
+      "fcf_consistency": 15,
+      "fcf_conversion": 15,
+      "fcf_valuation": 30,
+      "leverage": 20,
+      "op_margin": 15,
+      "price_position": 5
+     }
     },
     "quant_v2": {
      "authorizes_order": false,
@@ -2335,7 +2424,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 69.94,
+     "score": 67.66,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -2346,7 +2435,7 @@
     "authorizes_order": false,
     "claude_score": 62.0,
     "claude_score_id": "claude-score-pypl-20261128-pb",
-    "combined_score": 61.44,
+    "combined_score": 65.16,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -2490,21 +2579,36 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 88.6,
+      "fcf_valuation": 92.3,
       "leverage": 1.4,
       "op_margin": 73.1,
       "price_position": 22.6
      },
      "coverage": 1.0,
      "mode": "shadow",
+     "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      59.1,
-      59.1
+      68.4,
+      68.4
      ],
-     "score": 59.1,
+     "score": 68.4,
      "ticker": "PYPL",
-     "verified_points": 59.1,
-     "version": "screen-shadow-v1"
+     "valuation": {
+      "fcf_yield_pct": 11.23,
+      "share_basis": "shares_outstanding",
+      "valuation_score": 92.3
+     },
+     "verified_points": 68.4,
+     "version": "screen-shadow-v1.1",
+     "weights": {
+      "fcf_consistency": 15,
+      "fcf_conversion": 15,
+      "fcf_valuation": 30,
+      "leverage": 20,
+      "op_margin": 15,
+      "price_position": 5
+     }
     },
     "quant_v2": {
      "authorizes_order": false,
@@ -2542,7 +2646,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 61.44,
+     "score": 65.16,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -2576,6 +2680,7 @@
      },
      "coverage": 0.15,
      "mode": "shadow",
+     "model": "v1_legacy",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
       6.7,
@@ -2583,8 +2688,16 @@
      ],
      "score": null,
      "ticker": "VZ",
+     "valuation": null,
      "verified_points": 6.7,
-     "version": "screen-shadow-v1"
+     "version": "screen-shadow-v1.1",
+     "weights": {
+      "fcf_consistency": 15,
+      "fcf_conversion": 25,
+      "leverage": 20,
+      "op_margin": 25,
+      "price_position": 15
+     }
     },
     "quant_v2": {
      "authorizes_order": false,
@@ -2699,7 +2812,7 @@
    }
   ],
   "mode": "shadow",
-  "version": "screen-shadow-v1"
+  "version": "screen-shadow-v1.1"
  },
  "journal": {
   "as_of": "2026-11-30",
