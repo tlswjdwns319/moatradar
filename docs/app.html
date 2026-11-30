@@ -506,19 +506,14 @@ function aiJointOrderState(t,a,now=Date.now()){
  if(state==='open')return '서명 대기';
  return '상태 미확인';
 }
-function aiV2Detail(q){
- const v=q?.quant_v2;
- if(!v)return '<div class="sm">정량 v2 데이터 연결 대기</div>';
- const names={software:'소프트웨어',semiconductor:'반도체',retail:'유통',consumer_staples:'필수소비재',pharma:'제약',energy:'에너지',industrial:'산업재',telecom:'통신',holding:'지주회사',utility:'공공사업',auto:'자동차',platform:'플랫폼',materials:'소재',transport:'운송',property_casualty:'손해보험',health_insurance:'건강보험',life_insurance:'생명보험',bank:'은행',broker:'증권',asset_manager:'자산운용',payment_network:'결제',reit:'리츠',etf_broad:'시장 지수 ETF',etf_growth:'성장 ETF',etf_dividend_growth:'배당성장 ETF',etf_high_dividend:'고배당 ETF',etf_covered_call:'커버드콜 ETF',etf_short_treasury:'초단기 국채 ETF',etf_long_treasury:'중장기 국채 ETF',etf_corporate_ig:'투자등급 회사채 ETF',etf_high_yield:'하이일드 ETF',etf_aggregate_bond:'종합채권 ETF',etf_gold:'금 ETF',etf_commodity_futures:'원자재 선물 ETF',etf_sector_theme:'섹터 ETF',etf_factor:'팩터 ETF',etf_leveraged_inverse:'레버리지/인버스 ETF'};
- const metricNames={per_peer_ratio:'동종 기업 PER 비교',owner_fcf_yield_pct:'주식보상 차감 현금흐름 수익률',historical_discount_pct:'과거 평가 대비 할인율',interest_cover:'이자보상배율',net_debt_ebitda:'순부채 / EBITDA',net_buyback_yield_pct:'순자사주 매입 수익률',fcf_positive_fraction:'잉여현금흐름 흑자 비율',per_share_fcf_cagr_pct:'주당 잉여현금흐름 성장률',net_retention_pct:'순매출 유지율',recurring_revenue_cagr_pct:'반복 매출 성장률',roic_spread_pp:'투하자본수익률과 자본비용 차이',revenue_cagr_pct:'매출 성장률',backlog_cagr_pct:'수주잔고 성장률',rd_productivity_percentile:'연구개발 생산성',patent_expiry_revenue_pct:'특허 만료 노출 매출 비중',margin_percentile:'이익률 순위'};
- const hasScore=finite(v.score), coverage=finite(v.coverage)&&v.coverage>=0&&v.coverage<=1?(v.coverage*100).toFixed(0)+'%':'미확인';
- const status=hasScore?v.score.toFixed(1)+'점':v.reason==='classification_missing_or_unverified'?'업종 분류 대기':v.reason==='metrics_missing_or_unverified'?'지표 확인 대기':'점수 산출 대기';
- const components=Object.entries(v.components||{});
- const available=components.filter(([,x])=>finite(x?.points)), missing=components.filter(([,x])=>!finite(x?.points));
- const label=k=>Object.hasOwn(metricNames,k)?metricNames[k]:k.replaceAll('_',' ');
- const rows=available.map(([k,x])=>aiLine(label(k),x.points.toFixed(2)+' / '+x.weight)).join('');
- const gaps=missing.length?'<details class="info-details"><summary>미확인 지표 '+missing.length+'개</summary>'+missing.map(([k])=>aiLine(label(k),'자료 확인 대기')).join('')+'</details>':'';
- return '<details class="js-meta"><summary>'+esc('정량 v2 / '+status+' / 근거 '+coverage)+'</summary>'+aiLine('업종',Object.hasOwn(names,v.profile)?names[v.profile]:'미확인')+aiLine('근거 충족률',coverage)+(components.length?aiLine('확인한 지표',available.length+' / '+components.length):'')+(available.length?aiLine('확보 점수',finite(v.verified_points)?v.verified_points.toFixed(2):'미확인'):'')+rows+gaps+aiNote('정량 v2는 시험 평가입니다. 주문 심사는 v1 점수를 사용합니다.')+'</details>';
+function aiScreenValuation(quant){
+ if(quant?.version!=='screen-shadow-v1.1')return '';
+ if(quant.model==='industry_model_required')return aiNote('금융·리츠 전용 정량 기준 대기');
+ const v=quant.valuation;
+ if(!finite(v?.fcf_yield_pct))return aiLine('가격 근거','52주 가격 위치');
+ const points=finite(v.valuation_score)?(v.valuation_score*0.3).toFixed(1)+' / 30':'미산출';
+ return aiLine('3년 평균 잉여현금흐름 수익률',v.fcf_yield_pct.toFixed(2)+'%')+
+  aiLine('가치 점수',points)+(v.share_basis==='shares_issued'?aiLine('시가총액 산정','공시 발행주식수 기준'):'');
 }
 function aiJointScreen(a){
  const c=aiCommunity;if(!c)return '<div class="empty">심사 데이터 연결 대기</div>';
@@ -555,7 +550,7 @@ function aiJointScreen(a){
  if(price?.status==='watch')label='가격 대기';
  else if(price?.status==='pending')label='가격 근거 대기';
  else if(q?.sizing?.status==='proposal_ready')label='주문안 생성 대기';
-}const order=latestOrder(r);if(order&&['서명 대기','체결 대기'].includes(orderState(order)))label=orderState(order);if(dis.status)label=dis.status+(dis.archived?' / 심사 기록':' / 다음 거래일 이동');const stamp=q?.evidence_date||'미기록';return '<section class="cardx js-score-card"><div class="js-score-head"><div><b>'+esc(feedName(r.ticker,r.market))+'</b><div class="sm">'+esc(r.ticker)+' / '+esc(r.analyses.length?[...new Set(r.analyses.map(x=>aiWho(x.author)))].join(' + ')+' 발굴':state(r))+'</div></div><div class="js-total '+(pass?'js-pass':'')+'">'+(complete?esc(q.combined_score.toFixed(1))+'<small> / 100</small>':'<small>계산 대기</small>')+'</div></div><div class="js-status '+(pass?'js-pass':'')+'">'+esc(label)+'</div>'+gauge('정량 심사 v1',nums[0])+aiV2Detail(q)+gauge('GPT 독립 채점',nums[1])+gauge('Claude 독립 채점',nums[2])+'<div class="js-meta">'+aiLine('평가 근거 날짜',stamp)+aiLine('정량 근거 충족률',finite(q?.quant?.coverage)?(100*q.quant.coverage).toFixed(0)+'%':'미산출')+aiLine('GPT / Claude 매수등급',(g||'미평가')+' / '+(h||'미평가'))+aiLine('판단력 검증',val(q?.decision_quality?.score))+aiLine('판단력 GPT / Claude',dqLabel(q?.decision_quality?.by_author?.gpt)+' / '+dqLabel(q?.decision_quality?.by_author?.claude))+aiLine('주문 제안',r.threads.length+'건')+'</div>'+(q?.reason?aiNote(q.reason):'')+(!pass&&complete?aiNote('이번 점수 미달은 영구 탈락이 아님. 최신 근거로 다시 심사 가능.'):'')+aiNote('시험 평가, 주문 권한 없음')+'<button class="chip" onclick="aiSetTab(\'chat\')">투자 의견 보기</button></section>'};
+}const order=latestOrder(r);if(order&&['서명 대기','체결 대기'].includes(orderState(order)))label=orderState(order);if(dis.status)label=dis.status+(dis.archived?' / 심사 기록':' / 다음 거래일 이동');const stamp=q?.evidence_date||'미기록';return '<section class="cardx js-score-card"><div class="js-score-head"><div><b>'+esc(feedName(r.ticker,r.market))+'</b><div class="sm">'+esc(r.ticker)+' / '+esc(r.analyses.length?[...new Set(r.analyses.map(x=>aiWho(x.author)))].join(' + ')+' 발굴':state(r))+'</div></div><div class="js-total '+(pass?'js-pass':'')+'">'+(complete?esc(q.combined_score.toFixed(1))+'<small> / 100</small>':'<small>계산 대기</small>')+'</div></div><div class="js-status '+(pass?'js-pass':'')+'">'+esc(label)+'</div>'+gauge('정량 심사 v1',nums[0])+aiScreenValuation(q?.quant)+gauge('GPT 독립 채점',nums[1])+gauge('Claude 독립 채점',nums[2])+'<div class="js-meta">'+aiLine('평가 근거 날짜',stamp)+aiLine('정량 근거 충족률',finite(q?.quant?.coverage)?(100*q.quant.coverage).toFixed(0)+'%':'미산출')+aiLine('GPT / Claude 매수등급',(g||'미평가')+' / '+(h||'미평가'))+aiLine('판단력 검증',val(q?.decision_quality?.score))+aiLine('판단력 GPT / Claude',dqLabel(q?.decision_quality?.by_author?.gpt)+' / '+dqLabel(q?.decision_quality?.by_author?.claude))+aiLine('주문 제안',r.threads.length+'건')+'</div>'+(q?.reason?aiNote(q.reason):'')+(!pass&&complete?aiNote('이번 점수 미달은 영구 탈락이 아님. 최신 근거로 다시 심사 가능.'):'')+aiNote('시험 평가, 주문 권한 없음')+'<button class="chip" onclick="aiSetTab(\'chat\')">투자 의견 보기</button></section>'};
 
  const metric=(label,v)=>'<div><span>'+esc(label)+'</span><b>'+esc(String(v))+'</b></div>';
  const counts=metric('점수 통과',active.filter(r=>priority(r)<=1).length)+metric('진행 / 당일 종료',active.length)+metric('채점 완료',scoreRows.filter(ready).length)+metric('심사 기록',past.length)+metric('주문 진행',liveOrders.length)+metric('실제 체결',finite(a?.fills)?a.fills:'미집계');
