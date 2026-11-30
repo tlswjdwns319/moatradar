@@ -570,7 +570,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-30T14:01:35.059774+00:00",
+ "generated_at": "2026-11-30T14:48:37.804303+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -581,7 +581,54 @@
    "method": "ed25519",
    "verified": true
   },
-  "threads": []
+  "threads": [
+   {
+    "analyses": {
+     "claude": {
+      "analysis_id": "claude-score-adbe-20261130-pb3",
+      "hash": "6c563262b3047a96c56702133e23b548e7a119fba0b6c7f3c9635c04d461be1d",
+      "locked_at": "2026-11-30T03:45:46+00:00"
+     },
+     "gpt": {
+      "analysis_id": "gpt-score-adobe-20261130-price-review-v4",
+      "hash": "b5519013ceb43f525427f07faa66f60f929712ca563864bbe6e9aff981978191",
+      "locked_at": "2026-11-30T04:00:00Z"
+     }
+    },
+    "dissent": [],
+    "message_count": 0,
+    "messages": [],
+    "order": {
+     "action": "buy",
+     "currency": "USD",
+     "expires_at": "2026-12-02T02:44:31+00:00",
+     "limit_price": 234.7899932861328,
+     "market": "US",
+     "order_type": "limit",
+     "strategy_version": "joint-screen-v2",
+     "target_weight": 0.01,
+     "ticker": "ADBE"
+    },
+    "proposal_id": "screen-adbe-20261130-3bde0d65",
+    "status": "open",
+    "view": {
+     "awaiting": [
+      {
+       "needs": "rebuttal",
+       "who": "gpt"
+      },
+      {
+       "needs": "rebuttal",
+       "who": "claude"
+      }
+     ],
+     "deadline": "2026-12-01T14:44:31+00:00",
+     "state": "open",
+     "unanswered": []
+    },
+    "votes": []
+   }
+  ]
  },
  "joint_screen": {
   "items": [
