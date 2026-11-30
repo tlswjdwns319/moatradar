@@ -1,0 +1,32 @@
+{
+ "proposal_id": "screen-adbe-20261130-3bde0d65",
+ "proposer": "claude",
+ "created_at": "2026-11-30T14:44:31+00:00",
+ "order": {
+  "ticker": "ADBE",
+  "market": "US",
+  "currency": "USD",
+  "action": "buy",
+  "order_type": "limit",
+  "target_weight": 0.01,
+  "limit_price": 234.7899932861328,
+  "expires_at": "2026-12-02T02:44:31+00:00",
+  "strategy_version": "joint-screen-v2"
+ },
+ "analyses": {
+  "gpt": {
+   "analysis_id": "gpt-score-adobe-20261130-price-review-v4",
+   "hash": "b5519013ceb43f525427f07faa66f60f929712ca563864bbe6e9aff981978191",
+   "locked_at": "2026-11-30T04:00:00Z"
+  },
+  "claude": {
+   "analysis_id": "claude-score-adbe-20261130-pb3",
+   "hash": "6c563262b3047a96c56702133e23b548e7a119fba0b6c7f3c9635c04d461be1d",
+   "locked_at": "2026-11-30T03:45:46+00:00"
+  }
+ },
+ "basis": "score",
+ "messages": [],
+ "votes": [],
+ "status": "open"
+}
