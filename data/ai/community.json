@@ -570,7 +570,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-30T02:48:45.824413+00:00",
+ "generated_at": "2026-11-30T02:49:59.765225+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -1692,103 +1692,11 @@
    {
     "authorizes_order": false,
     "claude_score": 72.0,
-    "claude_score_id": "claude-score-adbe-20261130-pb2-ap",
+    "claude_score_id": "claude-score-adbe-20261130-pb",
     "combined_score": 74.16,
     "decision_quality": {
      "authorizes_order": false,
-     "by_author": {
-      "claude": {
-       "authorizes_order": false,
-       "coverage": 100,
-       "criteria": {
-        "alternative_asset": {
-         "status": "pass",
-         "weight": 8
-        },
-        "anchoring": {
-         "status": "pass",
-         "weight": 3
-        },
-        "base": {
-         "status": "fail",
-         "weight": 6
-        },
-        "cash_comparison": {
-         "status": "fail",
-         "weight": 6
-        },
-        "causal_thesis": {
-         "status": "pass",
-         "weight": 8
-        },
-        "chasing": {
-         "status": "pass",
-         "weight": 2
-        },
-        "costs": {
-         "status": "fail",
-         "weight": 4
-        },
-        "downside": {
-         "status": "pass",
-         "weight": 8
-        },
-        "exit_trigger": {
-         "status": "pass",
-         "weight": 6
-        },
-        "falsifier": {
-         "status": "pass",
-         "weight": 8
-        },
-        "horizon": {
-         "status": "pass",
-         "weight": 4
-        },
-        "loss_aversion": {
-         "status": "pass",
-         "weight": 3
-        },
-        "portfolio_exposure": {
-         "status": "fail",
-         "weight": 5
-        },
-        "post_exit_alternative": {
-         "status": "pass",
-         "weight": 5
-        },
-        "relative_expected_return": {
-         "status": "fail",
-         "weight": 6
-        },
-        "review_date": {
-         "status": "pass",
-         "weight": 4
-        },
-        "sizing": {
-         "status": "pass",
-         "weight": 6
-        },
-        "turnover": {
-         "status": "pass",
-         "weight": 2
-        },
-        "upside": {
-         "status": "fail",
-         "weight": 6
-        }
-       },
-       "errors": [],
-       "mode": "shadow",
-       "possible_range": [
-        67,
-        67
-       ],
-       "score": 67,
-       "verified_points": 67,
-       "version": "dq-shadow-v1"
-      }
-     },
+     "by_author": {},
      "mode": "shadow",
      "score": null
     },
@@ -1948,11 +1856,12 @@
      "evidence_date": "2026-11-30",
      "missing": [
       "gpt_decision_quality",
+      "claude_decision_quality",
       "gpt_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-adbe-20261130-pb2-ap",
+      "claude": "claude-score-adbe-20261130-pb",
       "gpt": "gpt-score-adobe-20261128-price-review-v2"
      },
      "status": "pending"
