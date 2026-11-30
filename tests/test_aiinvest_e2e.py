@@ -165,10 +165,14 @@ def test_joint_decision_is_written_only_with_consensus_signatures_and_autonomy(t
     json.dump({"keys": {"gpt": {"public": gpub, "fingerprint": SG.fingerprint(gpub)}, "claude": {"public": cpub, "fingerprint": SG.fingerprint(cpub)}},
                "custody_attested_by": "user", "custody_attested_at": "2026-11-26T00:00:00+00:00", "custody_note": "GPT 비밀키는 GPT 환경에만, Claude 비밀키는 Claude 환경에만 있다고 사용자가 확인함"}, open(ai / "joint" / "KEYS.json", "w"))
     refs = {w: dict(r, locked_at="2026-11-25T01:00:00+00:00") for w, r in refs.items()}
-    t = thread(analyses=refs, messages=[msg(1, "gpt", at="2026-11-25T02:10:00+00:00"), msg(2, "claude", at="2026-11-25T02:11:00+00:00")], status="consensus")
-    t["order"]["expires_at"] = (datetime.now(timezone.utc) + timedelta(days=2)).isoformat()
-    t["created_at"] = "2026-11-25T02:00:00+00:00"
-    t["votes"] = [J.sign_vote(t, "gpt", "support", "gpt 지지", "2026-11-25T02:30:00+00:00", gp), J.sign_vote(t, "claude", "support", "claude 지지", "2026-11-25T02:31:00+00:00", cp)]
+    now = datetime.now(timezone.utc)
+    created = now - timedelta(hours=1)
+    t = thread(analyses=refs, created_at=created.isoformat(), status="consensus",
+               messages=[msg(1, "gpt", at=(created + timedelta(minutes=10)).isoformat()),
+                         msg(2, "claude", at=(created + timedelta(minutes=11)).isoformat())])
+    t["order"]["expires_at"] = (now + timedelta(days=2)).isoformat()
+    t["votes"] = [J.sign_vote(t, "gpt", "support", "gpt 지지", (created + timedelta(minutes=30)).isoformat(), gp),
+                  J.sign_vote(t, "claude", "support", "claude 지지", (created + timedelta(minutes=31)).isoformat(), cp)]
     json.dump(t, open(ai / "joint" / "p-nvda-01.json", "w"))
     RUN.decide_main()
     fs = os.listdir(data / "decisions" / "joint")
@@ -190,8 +194,8 @@ def test_export_does_not_show_joint_thread_pointing_at_missing_or_altered_analys
     refs = {w: dict(r, locked_at="2026-11-25T01:00:00+00:00") for w, r in write_joint_analyses(ai).items()}
     now = datetime.now(timezone.utc)
     def mk(**kw):
-        th = dict(thread(**dict({"analyses": refs}, **kw)), created_at="2026-11-25T02:00:00+00:00")
-        th["order"] = dict(th["order"], expires_at=(now + timedelta(days=2)).isoformat())   # 고정 날짜는 시간이 지나면 만료돼 테스트가 깨진다
+        th = thread(**{"analyses": refs, "created_at": (now - timedelta(hours=1)).isoformat(), **kw})
+        th["order"] = dict(th["order"], expires_at=(now + timedelta(days=2)).isoformat())
         return th
     json.dump(mk(), open(ai / "joint" / "ok.json", "w"))
     json.dump(mk(analyses=dict(refs, gpt=dict(refs["gpt"], hash="0" * 64)), proposal_id="p-fake"), open(ai / "joint" / "fake.json", "w"))
