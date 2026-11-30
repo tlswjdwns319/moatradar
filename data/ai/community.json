@@ -570,7 +570,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-30T01:26:39.907346+00:00",
+ "generated_at": "2026-11-30T01:31:16.153759+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -596,23 +596,21 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-11-28",
+    "evidence_date": "2026-11-30",
     "gpt_score": 65.0,
     "gpt_score_id": "gpt-score-pharmaresearch-20261128-price-review-v2",
     "market": "KR",
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
-     "ceiling_sources": {
-      "claude": "score_basis"
-     },
-     "ceilings": {
-      "claude": 278500.0
-     },
+     "ceiling_sources": {},
+     "ceilings": {},
      "missing": [
-      "gpt"
+      "gpt",
+      "claude"
      ],
      "price_problems": {
+      "claude": "price_basis 날짜 불일치(점수 2026-11-28, 심사 2026-11-30): 재채점 필요",
       "gpt": "price_basis.stance가 buy가 아님(보류 또는 미기재)"
      },
      "reference_close": 278500.0,
@@ -707,8 +705,8 @@
       },
       "revenue_cagr_pct": {
        "full_at": 15,
-       "points": null,
-       "value": null,
+       "points": 7,
+       "value": 40.16322485141757,
        "weight": 7,
        "zero_at": -5
       },
@@ -720,25 +718,26 @@
        "zero_at": 0
       }
      },
-     "coverage": 0.0,
+     "coverage": 0.07,
      "mode": "shadow",
      "possible_range": [
-      0,
+      7,
       100
      ],
      "profile": "pharma",
      "reason": "metrics_missing_or_unverified",
      "score": null,
-     "verified_points": 0,
+     "verified_points": 7,
      "version": "screen-shadow-v2"
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-11-28",
+     "evidence_date": "2026-11-30",
      "missing": [
       "gpt_decision_quality",
       "claude_decision_quality",
-      "gpt_price_approval"
+      "gpt_price_approval",
+      "claude_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
@@ -882,7 +881,7 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-11-28",
+    "evidence_date": "2026-11-30",
     "gpt_score": 62.0,
     "gpt_score_id": "gpt-score-hd-hyundai-electric-20261127-backlog-v2-dq-audit",
     "market": "KR",
@@ -1018,7 +1017,7 @@
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-11-28",
+     "evidence_date": "2026-11-30",
      "missing": [
       "gpt_decision_quality",
       "claude_decision_quality",
@@ -1167,7 +1166,7 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-11-28",
+    "evidence_date": "2026-11-30",
     "gpt_score": 65.0,
     "gpt_score_id": "gpt-score-daehan-shipbuilding-20261127-backlog-v2-dq-audit",
     "market": "KR",
@@ -1303,7 +1302,7 @@
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-11-28",
+     "evidence_date": "2026-11-30",
      "missing": [
       "gpt_decision_quality",
       "claude_decision_quality",
@@ -1340,23 +1339,21 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-11-28",
+    "evidence_date": "2026-11-30",
     "gpt_score": 68.0,
     "gpt_score_id": "gpt-score-adobe-20261128-price-review-v2",
     "market": "US",
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
-     "ceiling_sources": {
-      "claude": "score_basis"
-     },
-     "ceilings": {
-      "claude": 234.7899932861328
-     },
+     "ceiling_sources": {},
+     "ceilings": {},
      "missing": [
-      "gpt"
+      "gpt",
+      "claude"
      ],
      "price_problems": {
+      "claude": "price_basis 날짜 불일치(점수 2026-11-28, 심사 2026-11-30): 재채점 필요",
       "gpt": "price_basis.stance가 buy가 아님(보류 또는 미기재)"
      },
      "reference_close": 234.7899932861328,
@@ -1478,11 +1475,12 @@
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-11-28",
+     "evidence_date": "2026-11-30",
      "missing": [
       "gpt_decision_quality",
       "claude_decision_quality",
-      "gpt_price_approval"
+      "gpt_price_approval",
+      "claude_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
@@ -1514,7 +1512,7 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-11-28",
+    "evidence_date": "2026-11-30",
     "gpt_score": 68.0,
     "gpt_score_id": "gpt-score-bmy-20261128-joint-review-v1",
     "market": "US",
@@ -1636,7 +1634,7 @@
     "reason": "종합 점수 대기: 정량 없음",
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-11-28",
+     "evidence_date": "2026-11-30",
      "missing": [
       "quant",
       "gpt_decision_quality",
@@ -1774,7 +1772,7 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-11-28",
+    "evidence_date": "2026-11-30",
     "gpt_score": 70.0,
     "gpt_score_id": "gpt-score-cognizant-20261127-backlog-v2-dq-audit",
     "market": "US",
@@ -1832,7 +1830,7 @@
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-11-28",
+     "evidence_date": "2026-11-30",
      "missing": [
       "gpt_decision_quality",
       "claude_decision_quality",
@@ -1869,7 +1867,7 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-11-28",
+    "evidence_date": "2026-11-30",
     "gpt_score": 65.0,
     "gpt_score_id": "gpt-score-elv-20261128-joint-review-v1",
     "market": "US",
@@ -1927,7 +1925,7 @@
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-11-28",
+     "evidence_date": "2026-11-30",
      "missing": [
       "gpt_decision_quality",
       "claude_decision_quality",
@@ -2076,7 +2074,7 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-11-28",
+    "evidence_date": "2026-11-30",
     "gpt_score": 69.0,
     "gpt_score_id": "gpt-score-leidos-20261127-backlog-v2-dq-audit",
     "market": "US",
@@ -2134,7 +2132,7 @@
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-11-28",
+     "evidence_date": "2026-11-30",
      "missing": [
       "gpt_decision_quality",
       "claude_decision_quality",
@@ -2283,7 +2281,7 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-11-28",
+    "evidence_date": "2026-11-30",
     "gpt_score": 64.0,
     "gpt_score_id": "gpt-score-paypal-20261127-backlog-v2-dq-audit",
     "market": "US",
@@ -2341,7 +2339,7 @@
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-11-28",
+     "evidence_date": "2026-11-30",
      "missing": [
       "gpt_decision_quality",
       "claude_decision_quality",
@@ -2378,7 +2376,7 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-11-28",
+    "evidence_date": "2026-11-30",
     "gpt_score": 62.0,
     "gpt_score_id": "gpt-score-vz-20261128-joint-review-v1",
     "market": "US",
@@ -2500,7 +2498,7 @@
     "reason": "종합 점수 대기: 정량 없음",
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-11-28",
+     "evidence_date": "2026-11-30",
      "missing": [
       "quant",
       "gpt_decision_quality",
