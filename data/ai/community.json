@@ -570,7 +570,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-30T05:45:24.474131+00:00",
+ "generated_at": "2026-11-30T05:50:03.601908+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -1933,17 +1933,17 @@
    {
     "authorizes_order": false,
     "claude_score": 62.0,
-    "claude_score_id": "claude-score-bmy-20261130-pb",
+    "claude_score_id": "claude-score-bmy-20261130-pb2",
     "combined_score": null,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 26,
+       "coverage": 74,
        "criteria": {
         "alternative_asset": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 8
         },
         "anchoring": {
@@ -1951,11 +1951,11 @@
          "weight": 3
         },
         "base": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         },
         "causal_thesis": {
@@ -1967,11 +1967,11 @@
          "weight": 2
         },
         "costs": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 4
         },
         "downside": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 8
         },
         "exit_trigger": {
@@ -1983,7 +1983,7 @@
          "weight": 8
         },
         "horizon": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 4
         },
         "loss_aversion": {
@@ -1999,7 +1999,7 @@
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         },
         "review_date": {
@@ -2015,24 +2015,15 @@
          "weight": 2
         },
         "upside": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         }
        },
-       "errors": [
-        "unverified criterion: horizon",
-        "unverified criterion: alternative_asset",
-        "unverified criterion: cash_comparison",
-        "unverified criterion: relative_expected_return",
-        "unverified criterion: upside",
-        "unverified criterion: base",
-        "unverified criterion: downside",
-        "unverified criterion: costs"
-       ],
+       "errors": [],
        "mode": "shadow",
        "possible_range": [
         13,
-        87
+        39
        ],
        "score": null,
        "verified_points": 13,
@@ -2187,7 +2178,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-bmy-20261130-pb",
+      "claude": "claude-score-bmy-20261130-pb2",
       "gpt": "gpt-score-bmy-20261128-joint-review-v1"
      },
      "status": "pending"
@@ -2510,17 +2501,17 @@
    {
     "authorizes_order": false,
     "claude_score": 52.0,
-    "claude_score_id": "claude-score-elv-20261130-pb",
+    "claude_score_id": "claude-score-elv-20261130-pb2",
     "combined_score": null,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 21,
+       "coverage": 74,
        "criteria": {
         "alternative_asset": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 8
         },
         "anchoring": {
@@ -2528,11 +2519,11 @@
          "weight": 3
         },
         "base": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         },
         "causal_thesis": {
@@ -2544,11 +2535,11 @@
          "weight": 2
         },
         "costs": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 4
         },
         "downside": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 8
         },
         "exit_trigger": {
@@ -2560,7 +2551,7 @@
          "weight": 8
         },
         "horizon": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 4
         },
         "loss_aversion": {
@@ -2568,7 +2559,7 @@
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 5
         },
         "post_exit_alternative": {
@@ -2576,7 +2567,7 @@
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         },
         "review_date": {
@@ -2592,25 +2583,15 @@
          "weight": 2
         },
         "upside": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         }
        },
-       "errors": [
-        "unverified criterion: horizon",
-        "unverified criterion: alternative_asset",
-        "unverified criterion: cash_comparison",
-        "unverified criterion: relative_expected_return",
-        "unverified criterion: upside",
-        "unverified criterion: base",
-        "unverified criterion: downside",
-        "unverified criterion: portfolio_exposure",
-        "unverified criterion: costs"
-       ],
+       "errors": [],
        "mode": "shadow",
        "possible_range": [
         13,
-        92
+        39
        ],
        "score": null,
        "verified_points": 13,
@@ -2681,7 +2662,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-elv-20261130-pb",
+      "claude": "claude-score-elv-20261130-pb2",
       "gpt": "gpt-score-elv-20261128-joint-review-v1"
      },
      "status": "pending"
@@ -3317,17 +3298,17 @@
    {
     "authorizes_order": false,
     "claude_score": 58.0,
-    "claude_score_id": "claude-score-vz-20261130-pb",
+    "claude_score_id": "claude-score-vz-20261130-pb2",
     "combined_score": null,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 19,
+       "coverage": 72,
        "criteria": {
         "alternative_asset": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 8
         },
         "anchoring": {
@@ -3335,11 +3316,11 @@
          "weight": 3
         },
         "base": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         },
         "causal_thesis": {
@@ -3351,11 +3332,11 @@
          "weight": 2
         },
         "costs": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 4
         },
         "downside": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 8
         },
         "exit_trigger": {
@@ -3367,7 +3348,7 @@
          "weight": 8
         },
         "horizon": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 4
         },
         "loss_aversion": {
@@ -3375,7 +3356,7 @@
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 5
         },
         "post_exit_alternative": {
@@ -3383,7 +3364,7 @@
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         },
         "review_date": {
@@ -3399,25 +3380,15 @@
          "weight": 2
         },
         "upside": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         }
        },
-       "errors": [
-        "unverified criterion: horizon",
-        "unverified criterion: alternative_asset",
-        "unverified criterion: cash_comparison",
-        "unverified criterion: relative_expected_return",
-        "unverified criterion: upside",
-        "unverified criterion: base",
-        "unverified criterion: downside",
-        "unverified criterion: portfolio_exposure",
-        "unverified criterion: costs"
-       ],
+       "errors": [],
        "mode": "shadow",
        "possible_range": [
         8,
-        89
+        36
        ],
        "score": null,
        "verified_points": 8,
@@ -3566,7 +3537,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-vz-20261130-pb",
+      "claude": "claude-score-vz-20261130-pb2",
       "gpt": "gpt-score-vz-20261128-joint-review-v1"
      },
      "status": "pending"
