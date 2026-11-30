@@ -570,7 +570,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-30T03:45:33.973861+00:00",
+ "generated_at": "2026-11-30T03:47:37.775565+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -868,120 +868,100 @@
    {
     "authorizes_order": false,
     "claude_score": 70.0,
-    "claude_score_id": "claude-score-267260-20261130-pb2",
+    "claude_score_id": "claude-score-267260-20261130-pb3",
     "combined_score": 60.6,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 0,
+       "coverage": 100,
        "criteria": {
         "alternative_asset": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 8
         },
         "anchoring": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 3
         },
         "base": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         },
         "causal_thesis": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 8
         },
         "chasing": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 2
         },
         "costs": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 4
         },
         "downside": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 8
         },
         "exit_trigger": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 6
         },
         "falsifier": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 8
         },
         "horizon": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 4
         },
         "loss_aversion": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 5
         },
         "post_exit_alternative": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         },
         "review_date": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 4
         },
         "sizing": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 6
         },
         "turnover": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 2
         },
         "upside": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         }
        },
-       "errors": [
-        "unverified criterion: causal_thesis",
-        "unverified criterion: horizon",
-        "unverified criterion: falsifier",
-        "unverified criterion: alternative_asset",
-        "unverified criterion: cash_comparison",
-        "unverified criterion: relative_expected_return",
-        "unverified criterion: upside",
-        "unverified criterion: base",
-        "unverified criterion: downside",
-        "unverified criterion: sizing",
-        "unverified criterion: portfolio_exposure",
-        "unverified criterion: costs",
-        "unverified criterion: exit_trigger",
-        "unverified criterion: review_date",
-        "unverified criterion: post_exit_alternative",
-        "unverified criterion: anchoring",
-        "unverified criterion: loss_aversion",
-        "unverified criterion: chasing",
-        "unverified criterion: turnover"
-       ],
+       "errors": [],
        "mode": "shadow",
        "possible_range": [
-        0,
-        100
+        67,
+        67
        ],
-       "score": null,
-       "verified_points": 0,
+       "score": 67,
+       "verified_points": 67,
        "version": "dq-shadow-v1"
       },
       "gpt": {
@@ -1255,12 +1235,11 @@
      "evidence_date": "2026-11-30",
      "missing": [
       "gpt_decision_quality",
-      "claude_decision_quality",
       "gpt_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-267260-20261130-pb2",
+      "claude": "claude-score-267260-20261130-pb3",
       "gpt": "gpt-score-hd-hyundai-electric-20261127-backlog-v2-dq-audit"
      },
      "status": "pending"
@@ -1280,120 +1259,100 @@
    {
     "authorizes_order": false,
     "claude_score": 66.0,
-    "claude_score_id": "claude-score-439260-20261130-pb2",
+    "claude_score_id": "claude-score-439260-20261130-pb3",
     "combined_score": 62.54,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 0,
+       "coverage": 100,
        "criteria": {
         "alternative_asset": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 8
         },
         "anchoring": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 3
         },
         "base": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         },
         "causal_thesis": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 8
         },
         "chasing": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 2
         },
         "costs": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 4
         },
         "downside": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 8
         },
         "exit_trigger": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 6
         },
         "falsifier": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 8
         },
         "horizon": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 4
         },
         "loss_aversion": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 5
         },
         "post_exit_alternative": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         },
         "review_date": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 4
         },
         "sizing": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 6
         },
         "turnover": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 2
         },
         "upside": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         }
        },
-       "errors": [
-        "unverified criterion: causal_thesis",
-        "unverified criterion: horizon",
-        "unverified criterion: falsifier",
-        "unverified criterion: alternative_asset",
-        "unverified criterion: cash_comparison",
-        "unverified criterion: relative_expected_return",
-        "unverified criterion: upside",
-        "unverified criterion: base",
-        "unverified criterion: downside",
-        "unverified criterion: sizing",
-        "unverified criterion: portfolio_exposure",
-        "unverified criterion: costs",
-        "unverified criterion: exit_trigger",
-        "unverified criterion: review_date",
-        "unverified criterion: post_exit_alternative",
-        "unverified criterion: anchoring",
-        "unverified criterion: loss_aversion",
-        "unverified criterion: chasing",
-        "unverified criterion: turnover"
-       ],
+       "errors": [],
        "mode": "shadow",
        "possible_range": [
-        0,
-        100
+        67,
+        67
        ],
-       "score": null,
-       "verified_points": 0,
+       "score": 67,
+       "verified_points": 67,
        "version": "dq-shadow-v1"
       },
       "gpt": {
@@ -1667,12 +1626,11 @@
      "evidence_date": "2026-11-30",
      "missing": [
       "gpt_decision_quality",
-      "claude_decision_quality",
       "gpt_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-439260-20261130-pb2",
+      "claude": "claude-score-439260-20261130-pb3",
       "gpt": "gpt-score-daehan-shipbuilding-20261127-backlog-v2-dq-audit"
      },
      "status": "pending"
@@ -1692,11 +1650,103 @@
    {
     "authorizes_order": false,
     "claude_score": 72.0,
-    "claude_score_id": "claude-score-adbe-20261130-pb",
+    "claude_score_id": "claude-score-adbe-20261130-pb3",
     "combined_score": 74.16,
     "decision_quality": {
      "authorizes_order": false,
-     "by_author": {},
+     "by_author": {
+      "claude": {
+       "authorizes_order": false,
+       "coverage": 100,
+       "criteria": {
+        "alternative_asset": {
+         "status": "pass",
+         "weight": 8
+        },
+        "anchoring": {
+         "status": "pass",
+         "weight": 3
+        },
+        "base": {
+         "status": "fail",
+         "weight": 6
+        },
+        "cash_comparison": {
+         "status": "fail",
+         "weight": 6
+        },
+        "causal_thesis": {
+         "status": "pass",
+         "weight": 8
+        },
+        "chasing": {
+         "status": "pass",
+         "weight": 2
+        },
+        "costs": {
+         "status": "fail",
+         "weight": 4
+        },
+        "downside": {
+         "status": "pass",
+         "weight": 8
+        },
+        "exit_trigger": {
+         "status": "pass",
+         "weight": 6
+        },
+        "falsifier": {
+         "status": "pass",
+         "weight": 8
+        },
+        "horizon": {
+         "status": "pass",
+         "weight": 4
+        },
+        "loss_aversion": {
+         "status": "pass",
+         "weight": 3
+        },
+        "portfolio_exposure": {
+         "status": "fail",
+         "weight": 5
+        },
+        "post_exit_alternative": {
+         "status": "pass",
+         "weight": 5
+        },
+        "relative_expected_return": {
+         "status": "fail",
+         "weight": 6
+        },
+        "review_date": {
+         "status": "pass",
+         "weight": 4
+        },
+        "sizing": {
+         "status": "pass",
+         "weight": 6
+        },
+        "turnover": {
+         "status": "pass",
+         "weight": 2
+        },
+        "upside": {
+         "status": "fail",
+         "weight": 6
+        }
+       },
+       "errors": [],
+       "mode": "shadow",
+       "possible_range": [
+        67,
+        67
+       ],
+       "score": 67,
+       "verified_points": 67,
+       "version": "dq-shadow-v1"
+      }
+     },
      "mode": "shadow",
      "score": null
     },
@@ -1856,12 +1906,11 @@
      "evidence_date": "2026-11-30",
      "missing": [
       "gpt_decision_quality",
-      "claude_decision_quality",
       "gpt_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-adbe-20261130-pb",
+      "claude": "claude-score-adbe-20261130-pb3",
       "gpt": "gpt-score-adobe-20261128-price-review-v2"
      },
      "status": "pending"
@@ -2047,120 +2096,100 @@
    {
     "authorizes_order": false,
     "claude_score": 68.0,
-    "claude_score_id": "claude-score-ctsh-20261130-pb2",
+    "claude_score_id": "claude-score-ctsh-20261130-pb3",
     "combined_score": 72.12,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 0,
+       "coverage": 100,
        "criteria": {
         "alternative_asset": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 8
         },
         "anchoring": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 3
         },
         "base": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         },
         "causal_thesis": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 8
         },
         "chasing": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 2
         },
         "costs": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 4
         },
         "downside": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 8
         },
         "exit_trigger": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 6
         },
         "falsifier": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 8
         },
         "horizon": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 4
         },
         "loss_aversion": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 5
         },
         "post_exit_alternative": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         },
         "review_date": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 4
         },
         "sizing": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 6
         },
         "turnover": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 2
         },
         "upside": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         }
        },
-       "errors": [
-        "unverified criterion: causal_thesis",
-        "unverified criterion: horizon",
-        "unverified criterion: falsifier",
-        "unverified criterion: alternative_asset",
-        "unverified criterion: cash_comparison",
-        "unverified criterion: relative_expected_return",
-        "unverified criterion: upside",
-        "unverified criterion: base",
-        "unverified criterion: downside",
-        "unverified criterion: sizing",
-        "unverified criterion: portfolio_exposure",
-        "unverified criterion: costs",
-        "unverified criterion: exit_trigger",
-        "unverified criterion: review_date",
-        "unverified criterion: post_exit_alternative",
-        "unverified criterion: anchoring",
-        "unverified criterion: loss_aversion",
-        "unverified criterion: chasing",
-        "unverified criterion: turnover"
-       ],
+       "errors": [],
        "mode": "shadow",
        "possible_range": [
-        0,
-        100
+        67,
+        67
        ],
-       "score": null,
-       "verified_points": 0,
+       "score": 67,
+       "verified_points": 67,
        "version": "dq-shadow-v1"
       },
       "gpt": {
@@ -2356,12 +2385,11 @@
      "evidence_date": "2026-11-30",
      "missing": [
       "gpt_decision_quality",
-      "claude_decision_quality",
       "gpt_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-ctsh-20261130-pb2",
+      "claude": "claude-score-ctsh-20261130-pb3",
       "gpt": "gpt-score-cognizant-20261127-backlog-v2-dq-audit"
      },
      "status": "pending"
@@ -2460,120 +2488,100 @@
    {
     "authorizes_order": false,
     "claude_score": 66.0,
-    "claude_score_id": "claude-score-ldos-20261130-pb2",
+    "claude_score_id": "claude-score-ldos-20261130-pb3",
     "combined_score": 67.66,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 0,
+       "coverage": 100,
        "criteria": {
         "alternative_asset": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 8
         },
         "anchoring": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 3
         },
         "base": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         },
         "causal_thesis": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 8
         },
         "chasing": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 2
         },
         "costs": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 4
         },
         "downside": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 8
         },
         "exit_trigger": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 6
         },
         "falsifier": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 8
         },
         "horizon": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 4
         },
         "loss_aversion": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 5
         },
         "post_exit_alternative": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         },
         "review_date": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 4
         },
         "sizing": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 6
         },
         "turnover": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 2
         },
         "upside": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         }
        },
-       "errors": [
-        "unverified criterion: causal_thesis",
-        "unverified criterion: horizon",
-        "unverified criterion: falsifier",
-        "unverified criterion: alternative_asset",
-        "unverified criterion: cash_comparison",
-        "unverified criterion: relative_expected_return",
-        "unverified criterion: upside",
-        "unverified criterion: base",
-        "unverified criterion: downside",
-        "unverified criterion: sizing",
-        "unverified criterion: portfolio_exposure",
-        "unverified criterion: costs",
-        "unverified criterion: exit_trigger",
-        "unverified criterion: review_date",
-        "unverified criterion: post_exit_alternative",
-        "unverified criterion: anchoring",
-        "unverified criterion: loss_aversion",
-        "unverified criterion: chasing",
-        "unverified criterion: turnover"
-       ],
+       "errors": [],
        "mode": "shadow",
        "possible_range": [
-        0,
-        100
+        67,
+        67
        ],
-       "score": null,
-       "verified_points": 0,
+       "score": 67,
+       "verified_points": 67,
        "version": "dq-shadow-v1"
       },
       "gpt": {
@@ -2769,12 +2777,11 @@
      "evidence_date": "2026-11-30",
      "missing": [
       "gpt_decision_quality",
-      "claude_decision_quality",
       "gpt_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-ldos-20261130-pb2",
+      "claude": "claude-score-ldos-20261130-pb3",
       "gpt": "gpt-score-leidos-20261127-backlog-v2-dq-audit"
      },
      "status": "pending"
@@ -2794,120 +2801,100 @@
    {
     "authorizes_order": false,
     "claude_score": 62.0,
-    "claude_score_id": "claude-score-pypl-20261130-pb2",
+    "claude_score_id": "claude-score-pypl-20261130-pb3",
     "combined_score": 65.16,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 0,
+       "coverage": 100,
        "criteria": {
         "alternative_asset": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 8
         },
         "anchoring": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 3
         },
         "base": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         },
         "causal_thesis": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 8
         },
         "chasing": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 2
         },
         "costs": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 4
         },
         "downside": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 8
         },
         "exit_trigger": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 6
         },
         "falsifier": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 8
         },
         "horizon": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 4
         },
         "loss_aversion": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 5
         },
         "post_exit_alternative": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         },
         "review_date": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 4
         },
         "sizing": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 6
         },
         "turnover": {
-         "status": "unknown",
+         "status": "pass",
          "weight": 2
         },
         "upside": {
-         "status": "unknown",
+         "status": "fail",
          "weight": 6
         }
        },
-       "errors": [
-        "unverified criterion: causal_thesis",
-        "unverified criterion: horizon",
-        "unverified criterion: falsifier",
-        "unverified criterion: alternative_asset",
-        "unverified criterion: cash_comparison",
-        "unverified criterion: relative_expected_return",
-        "unverified criterion: upside",
-        "unverified criterion: base",
-        "unverified criterion: downside",
-        "unverified criterion: sizing",
-        "unverified criterion: portfolio_exposure",
-        "unverified criterion: costs",
-        "unverified criterion: exit_trigger",
-        "unverified criterion: review_date",
-        "unverified criterion: post_exit_alternative",
-        "unverified criterion: anchoring",
-        "unverified criterion: loss_aversion",
-        "unverified criterion: chasing",
-        "unverified criterion: turnover"
-       ],
+       "errors": [],
        "mode": "shadow",
        "possible_range": [
-        0,
-        100
+        67,
+        67
        ],
-       "score": null,
-       "verified_points": 0,
+       "score": 67,
+       "verified_points": 67,
        "version": "dq-shadow-v1"
       },
       "gpt": {
@@ -3103,12 +3090,11 @@
      "evidence_date": "2026-11-30",
      "missing": [
       "gpt_decision_quality",
-      "claude_decision_quality",
       "gpt_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-pypl-20261130-pb2",
+      "claude": "claude-score-pypl-20261130-pb3",
       "gpt": "gpt-score-paypal-20261127-backlog-v2-dq-audit"
      },
      "status": "pending"
