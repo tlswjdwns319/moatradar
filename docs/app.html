@@ -524,7 +524,7 @@ function aiJointScreen(a){
  const scoreRows=aiList(c.joint_screen?.items),scoreMap=new Map(scoreRows.map(x=>[x.market+':'+x.ticker,x]));
  for(const x of scoreRows)if(x.ticker&&x.market)get(x.ticker,x.market);
  const dispositions=new Map([...rows.entries()].map(([key,r])=>[key,aiScreenDisposition(r,scoreMap.get(key),a,aiStockHistory)]));
- const ready=q=>[q?.quant?.score,q?.gpt_score,q?.claude_score,q?.combined_score,q?.decision_quality?.score].every(finite);
+ const ready=q=>[q?.quant?.score,q?.gpt_score,q?.claude_score,q?.combined_score].every(finite);
  const pending=[...rows.entries()].filter(([k])=>!dispositions.get(k).archived&&(!ready(scoreMap.get(k))||dispositions.get(k).fresh));
  const active=[...rows.entries()].filter(([k])=>!dispositions.get(k).archived).map(([,r])=>r),past=[...rows.entries()].filter(([k])=>dispositions.get(k).archived).map(([,r])=>r);
  const selected=aiScreenView==='history'?past:active;
