@@ -59,7 +59,7 @@ def test_krverify_workflow_is_manual_only_and_writes_only_screen():
 
 def test_intraday_trigger_workflow_is_scoped():
     t = open(".github/workflows/ai-trigger.yml", encoding="utf-8").read()
-    assert t.count("cron:") == 2 and 'cron: "*/15 0-6 * * 1-5"' in t and 'cron: "*/15 13-21 * * 1-5"' in t
+    assert t.count("cron:") == 2 and 'cron: "*/10 0-6 * * 1-5"' in t and 'cron: "*/10 13-21 * * 1-5"' in t
     assert "python -m moatradar aitrigger" in t and "git add data/ai" in t and "git add ." not in t and "git add -A" not in t
     assert "moatradar-ai-exec" in t and "cancel-in-progress: false" in t
     import re as _re

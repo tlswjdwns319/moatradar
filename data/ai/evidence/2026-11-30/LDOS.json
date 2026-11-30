@@ -1,0 +1,1409 @@
+{
+ "built_at": "2026-11-30T01:29:34.516230+00:00",
+ "items": [
+  {
+   "data": {
+    "avg_dollar_vol20": 149699064.00299072,
+    "avg_vol20": 1130610.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 198.33999633789062,
+    "last_close": 131.77999877929688,
+    "last_date": "2026-11-27",
+    "low52": 100.0,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.3104134245400605,
+    "ret_1m": -0.056017241993672195,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "market",
+   "published_at": "2026-11-27",
+   "source_id": "src-18b2cbb42192e7d2",
+   "ticker": "LDOS",
+   "title": "시세 요약 2026-11-27",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T05:15:07+00:00",
+   "source_id": "src-7354a563022e69ab",
+   "ticker": "LDOS",
+   "title": "Can Leidos Holdings (LDOS) Justify Its Price On Earnings?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/leidos-holdings-ldos-justify-price-051507490.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T01:10:22+00:00",
+   "source_id": "src-2694650c4cd0acf2",
+   "ticker": "LDOS",
+   "title": "Leidos Holdings (LDOS) Could Be 15% Undervalued After Its Conference Spotlight",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/leidos-holdings-ldos-could-15-011022564.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T20:31:15+00:00",
+   "source_id": "src-83b58895f56036cb",
+   "ticker": "LDOS",
+   "title": "Leidos (LDOS) Stock Is Up 5.0% Today Without Company News",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/leidos-ldos-stock-5-0-203115769.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T18:07:31+00:00",
+   "source_id": "src-93ea2380f168567e",
+   "ticker": "LDOS",
+   "title": "The Dates That Matter Most For Planet Labs Stock",
+   "url": "https://www.trefis.com/stock/pl/articles/628294/the-dates-that-matter-most-for-planet-labs-stock/2026-11-24?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T13:00:00+00:00",
+   "source_id": "src-612c876df9800a1c",
+   "ticker": "LDOS",
+   "title": "Leidos to participate in the Goldman Sachs 2026 Industrials and Materials Conference",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/leidos-participate-goldman-sachs-2026-130000083.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-20T10:16:28+00:00",
+   "source_id": "src-3327668c8a8c87f7",
+   "ticker": "LDOS",
+   "title": "Is Wall Street Bullish or Bearish on Leidos Holdings Stock?",
+   "url": "https://www.barchart.com/story/news/8932036/is-wall-street-bullish-or-bearish-on-leidos-holdings-stock?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-19T15:05:00+00:00",
+   "source_id": "src-367d53d9b278abcf",
+   "ticker": "LDOS",
+   "title": "Can MRADR Deployment Strengthen Leidos' Defense Technology Growth?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/mradr-deployment-strengthen-leidos-defense-150500182.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-18T13:00:00+00:00",
+   "source_id": "src-0fcf17bb73d3cc05",
+   "ticker": "LDOS",
+   "title": "Leidos building low-signature air defense for Marines",
+   "url": "https://finance.yahoo.com/technology/articles/leidos-building-low-signature-air-130000262.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-18T11:16:32+00:00",
+   "source_id": "src-d17d51973772cd71",
+   "ticker": "LDOS",
+   "title": "Has Buying Planet Labs Stock Dips Paid Off?",
+   "url": "https://www.trefis.com/stock/pl/articles/626128/has-buying-planet-labs-stock-dips-paid-off/2026-11-18?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-17T16:00:00+00:00",
+   "source_id": "src-868b8766c6fe4a42",
+   "ticker": "LDOS",
+   "title": "Leidos continuing support for NASA flight hardware, logistics",
+   "url": "https://finance.yahoo.com/technology/articles/leidos-continuing-support-nasa-flight-160000363.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-17T13:00:00+00:00",
+   "source_id": "src-e5893e1445bf2106",
+   "ticker": "LDOS",
+   "title": "PlantPredict® Adds Three New Independent Engineer Reviews to a Decade of Bankable Solar Energy Modeling",
+   "url": "https://finance.yahoo.com/energy/articles/plantpredict-adds-three-independent-engineer-130000494.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-17T11:29:48+00:00",
+   "source_id": "src-9de8771cef543003",
+   "ticker": "LDOS",
+   "title": "What Will Decide L3Harris Stock Over The Next Six Months?",
+   "url": "https://www.trefis.com/stock/lhx/articles/625173/what-will-decide-l3harris-stock-over-the-next-six-months/2026-11-16?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-10T15:35:00+00:00",
+   "source_id": "src-34f285e23f31c28c",
+   "ticker": "LDOS",
+   "title": "Leidos Launches Agentic AI Platform To Speed Response to Cyber Threats",
+   "url": "https://finance.yahoo.com/technology/ai/articles/leidos-launches-agentic-ai-platform-153500530.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-04T14:00:00+00:00",
+   "source_id": "src-cbf4fe8b8f28b2ea",
+   "ticker": "LDOS",
+   "title": "Leidos introduces HeadWay Dispatch for AI agent oversight",
+   "url": "https://finance.yahoo.com/technology/ai/articles/leidos-introduces-headway-dispatch-ai-140000109.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-04T08:17:43+00:00",
+   "source_id": "src-8e0b95ff9c2c78c3",
+   "ticker": "LDOS",
+   "title": "Leidos Stock Gets An Earnings Beat As Full Year Profit Outlook Rises",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/leidos-stock-gets-earnings-beat-081743859.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0001336920-26-000293",
+      "end": "2026-10-02",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "start": "2026-01-03",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0001336920-26-000293",
+      "end": "2026-10-02",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "start": "2026-01-03",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0001336920-26-000293",
+      "end": "2026-10-02",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "start": "2026-01-03",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001336920-26-000293",
+      "end": "2026-10-02",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "start": "2026-01-03",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001336920-26-000293",
+      "end": "2026-10-02",
+      "filed": "2026-11-03",
+      "form": "10-Q",
+      "start": "2026-01-03",
+      "tag": "Revenues"
+     }
+    },
+    "shares_as_of": "2026-10-27",
+    "shares_outstanding": 121994697,
+    "shares_provenance": {
+     "accn": "0001336920-26-000293",
+     "end": "2026-10-27",
+     "filed": "2026-11-03",
+     "form": "10-Q",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "capex": {
+      "end": "2026-10-02",
+      "start": "2026-01-03",
+      "val": 110000000
+     },
+     "cfo": {
+      "end": "2026-10-02",
+      "start": "2026-01-03",
+      "val": 1617000000
+     },
+     "net_income": {
+      "end": "2026-10-02",
+      "start": "2026-01-03",
+      "val": 1092000000
+     },
+     "operating_income": {
+      "end": "2026-10-02",
+      "start": "2026-01-03",
+      "val": 1575000000
+     },
+     "revenue": {
+      "end": "2026-10-02",
+      "start": "2026-01-03",
+      "val": 13588000000
+     }
+    },
+    "ytd_quarter_end": "2026-10-02"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2026-11-03",
+   "source_id": "src-783e7ab0d3e889a7",
+   "ticker": "LDOS",
+   "title": "주식수와 최근 10-Q 누계 2026-10-02 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1336920/000133692026000293/",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-03",
+   "source_id": "src-297e4b7808a2763a",
+   "ticker": "LDOS",
+   "title": "10-Q 2026-11-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1336920/000133692026000293/ldos-20261002.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-03",
+   "source_id": "src-54dc42014ff1981d",
+   "ticker": "LDOS",
+   "title": "8-K 2026-11-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1336920/000133692026000290/ldos-20261103.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-05",
+   "source_id": "src-c092dc4e5d3f32db",
+   "ticker": "LDOS",
+   "title": "8-K 2026-10-05",
+   "url": "https://www.sec.gov/Archives/edgar/data/1336920/000119312526413208/d157380d8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-01",
+   "source_id": "src-935f79e36233f6e5",
+   "ticker": "LDOS",
+   "title": "8-K 2026-10-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1336920/000133692026000265/ldos-20261001.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-04",
+   "source_id": "src-1a3b9088ee178090",
+   "ticker": "LDOS",
+   "title": "10-Q 2026-08-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/1336920/000133692026000246/ldos-20260703.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-04",
+   "source_id": "src-e4c5eebb2a138988",
+   "ticker": "LDOS",
+   "title": "8-K 2026-08-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/1336920/000133692026000243/ldos-20260804.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-05-06",
+   "source_id": "src-239cac5b454ffe71",
+   "ticker": "LDOS",
+   "title": "8-K 2026-05-06",
+   "url": "https://www.sec.gov/Archives/edgar/data/1336920/000133692026000177/ldos-20260501.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-05-05",
+   "source_id": "src-4ab3bce57279891d",
+   "ticker": "LDOS",
+   "title": "10-Q 2026-05-05",
+   "url": "https://www.sec.gov/Archives/edgar/data/1336920/000133692026000169/ldos-20260403.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-05-05",
+   "source_id": "src-31cf856928d8997a",
+   "ticker": "LDOS",
+   "title": "8-K 2026-05-05",
+   "url": "https://www.sec.gov/Archives/edgar/data/1336920/000133692026000167/ldos-20260505.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-04-15",
+   "source_id": "src-d3d88b0b4601cff5",
+   "ticker": "LDOS",
+   "title": "8-K 2026-04-15",
+   "url": "https://www.sec.gov/Archives/edgar/data/1336920/000119312526155884/d148240d8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 13493000000,
+    "capex": 125000000,
+    "cfo": 1750000000,
+    "equity": 4916000000,
+    "liabilities": 8531000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 1448000000,
+    "operating_income": 2109000000,
+    "period_end": "2026-01-02",
+    "period_start": "2025-01-04",
+    "provenance": {
+     "assets": {
+      "accn": "0001336920-26-000030",
+      "end": "2026-01-02",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001336920-26-000030",
+      "end": "2026-01-02",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2025-01-04",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0001336920-26-000030",
+      "end": "2026-01-02",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2025-01-04",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001336920-26-000030",
+      "end": "2026-01-02",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001336920-26-000030",
+      "end": "2026-01-02",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001336920-26-000030",
+      "end": "2026-01-02",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2025-01-04",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001336920-26-000030",
+      "end": "2026-01-02",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2025-01-04",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001336920-26-000030",
+      "end": "2026-01-02",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2025-01-04",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 17174000000
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-17",
+   "source_id": "src-88baa76b7c6f81c1",
+   "ticker": "LDOS",
+   "title": "연간 재무 2026-01-02 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1336920/000133692026000030/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 13010000000,
+    "capex": 149000000,
+    "cfo": 1435000000,
+    "equity": 4412000000,
+    "liabilities": 8550000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 1254000000,
+    "operating_income": 1827000000,
+    "period_end": "2025-01-03",
+    "period_start": "2023-12-30",
+    "provenance": {
+     "assets": {
+      "accn": "0001336920-26-000030",
+      "end": "2025-01-03",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001336920-26-000030",
+      "end": "2025-01-03",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2023-12-30",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0001336920-26-000030",
+      "end": "2025-01-03",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2023-12-30",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001336920-26-000030",
+      "end": "2025-01-03",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001336920-26-000030",
+      "end": "2025-01-03",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001336920-26-000030",
+      "end": "2025-01-03",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2023-12-30",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001336920-26-000030",
+      "end": "2025-01-03",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2023-12-30",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001336920-26-000030",
+      "end": "2025-01-03",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2023-12-30",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 16662000000
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-17",
+   "source_id": "src-1b103e56f5c85688",
+   "ticker": "LDOS",
+   "title": "연간 재무 2025-01-03 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1336920/000133692026000030/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 12695000000,
+    "capex": 207000000,
+    "cfo": 1187000000,
+    "equity": 4258000000,
+    "liabilities": 8437000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 199000000,
+    "operating_income": 621000000,
+    "period_end": "2023-12-29",
+    "period_start": "2022-12-31",
+    "provenance": {
+     "assets": {
+      "accn": "0001336920-25-000006",
+      "end": "2023-12-29",
+      "filed": "2025-02-11",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001336920-26-000030",
+      "end": "2023-12-29",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2022-12-31",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0001336920-26-000030",
+      "end": "2023-12-29",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2022-12-31",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001336920-26-000030",
+      "end": "2023-12-29",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "liabilities": {
+      "accn": "0001336920-25-000006",
+      "end": "2023-12-29",
+      "filed": "2025-02-11",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001336920-26-000030",
+      "end": "2023-12-29",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2022-12-31",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001336920-26-000030",
+      "end": "2023-12-29",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2022-12-31",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001336920-26-000030",
+      "end": "2023-12-29",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": "2022-12-31",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 15438000000
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-17",
+   "source_id": "src-178f2fccc0f03f2c",
+   "ticker": "LDOS",
+   "title": "연간 재무 2023-12-29 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 13071000000,
+    "capex": 129000000,
+    "cfo": 992000000,
+    "equity": 4353000000,
+    "liabilities": 8718000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 685000000,
+    "operating_income": 1088000000,
+    "period_end": "2022-12-30",
+    "period_start": "2022-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001336920-24-000008",
+      "end": "2022-12-30",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001336920-25-000006",
+      "end": "2022-12-30",
+      "filed": "2025-02-11",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0001336920-25-000006",
+      "end": "2022-12-30",
+      "filed": "2025-02-11",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001336920-26-000030",
+      "end": "2022-12-30",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "liabilities": {
+      "accn": "0001336920-24-000008",
+      "end": "2022-12-30",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001336920-25-000006",
+      "end": "2022-12-30",
+      "filed": "2025-02-11",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001336920-25-000006",
+      "end": "2022-12-30",
+      "filed": "2025-02-11",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001336920-25-000006",
+      "end": "2022-12-30",
+      "filed": "2025-02-11",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 14396000000
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-17",
+   "source_id": "src-d258d706fef4a339",
+   "ticker": "LDOS",
+   "title": "연간 재무 2022-12-30 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001336920-26-000030",
+      "end": "2026-01-02",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 1108000000
+     },
+     "da": {
+      "accn": "0001336920-26-000030",
+      "end": "2026-01-02",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-04",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 290000000
+     },
+     "diluted_eps": {
+      "accn": "0001336920-26-000030",
+      "end": "2026-01-02",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-04",
+      "tag": "EarningsPerShareDiluted",
+      "val": 11.14
+     },
+     "diluted_shares": {
+      "accn": "0001336920-26-000030",
+      "end": "2026-01-02",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-04",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 130000000
+     },
+     "equity": {
+      "accn": "0001336920-26-000030",
+      "end": "2026-01-02",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 4916000000
+     },
+     "repurchase": {
+      "accn": "0001336920-26-000030",
+      "end": "2026-01-02",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-04",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 400000000
+     },
+     "sbc": {
+      "accn": "0001336920-26-000030",
+      "end": "2026-01-02",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-04",
+      "tag": "ShareBasedCompensation",
+      "val": 95000000
+     }
+    },
+    "v2_period_end": "2026-01-02"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-17",
+   "source_id": "src-0b502abe749ae1d2",
+   "ticker": "LDOS",
+   "title": "SEC supplemental annual facts 2026-01-02",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001336920.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001336920-26-000030",
+      "end": "2025-01-03",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 849000000
+     },
+     "da": {
+      "accn": "0001336920-26-000030",
+      "end": "2025-01-03",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2023-12-30",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 290000000
+     },
+     "diluted_eps": {
+      "accn": "0001336920-26-000030",
+      "end": "2025-01-03",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2023-12-30",
+      "tag": "EarningsPerShareDiluted",
+      "val": 9.22
+     },
+     "diluted_shares": {
+      "accn": "0001336920-26-000030",
+      "end": "2025-01-03",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2023-12-30",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 136000000
+     },
+     "equity": {
+      "accn": "0001336920-26-000030",
+      "end": "2025-01-03",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 4412000000
+     },
+     "repurchase": {
+      "accn": "0001336920-26-000030",
+      "end": "2025-01-03",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2023-12-30",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 850000000
+     },
+     "sbc": {
+      "accn": "0001336920-26-000030",
+      "end": "2025-01-03",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2023-12-30",
+      "tag": "ShareBasedCompensation",
+      "val": 85000000
+     }
+    },
+    "v2_period_end": "2025-01-03"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-17",
+   "source_id": "src-0b2583b9908a371f",
+   "ticker": "LDOS",
+   "title": "SEC supplemental annual facts 2025-01-03",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001336920.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001336920-26-000030",
+      "end": "2023-12-29",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 641000000
+     },
+     "da": {
+      "accn": "0001336920-26-000030",
+      "end": "2023-12-29",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-12-31",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 331000000
+     },
+     "diluted_eps": {
+      "accn": "0001336920-26-000030",
+      "end": "2023-12-29",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-12-31",
+      "tag": "EarningsPerShareDiluted",
+      "val": 1.44
+     },
+     "diluted_shares": {
+      "accn": "0001336920-26-000030",
+      "end": "2023-12-29",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-12-31",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 138000000
+     },
+     "equity": {
+      "accn": "0001336920-25-000006",
+      "end": "2023-12-29",
+      "filed": "2025-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "StockholdersEquity",
+      "val": 4201000000
+     },
+     "repurchase": {
+      "accn": "0001336920-26-000030",
+      "end": "2023-12-29",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-12-31",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 225000000
+     },
+     "sbc": {
+      "accn": "0001336920-26-000030",
+      "end": "2023-12-29",
+      "filed": "2026-02-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-12-31",
+      "tag": "ShareBasedCompensation",
+      "val": 77000000
+     },
+     "short_borrowings": {
+      "accn": "0001336920-24-000008",
+      "end": "2023-12-29",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2023,
+      "tag": "ShortTermBorrowings",
+      "val": 18000000
+     }
+    },
+    "v2_period_end": "2023-12-29"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-17",
+   "source_id": "src-9d3100277f9af7d9",
+   "ticker": "LDOS",
+   "title": "SEC supplemental annual facts 2023-12-29",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001336920.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 13261000000,
+    "capex": 104000000,
+    "cfo": 1033000000,
+    "equity": 4344000000,
+    "liabilities": 8917000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 753000000,
+    "operating_income": 1152000000,
+    "period_end": "2021-12-31",
+    "period_start": "2021-01-02",
+    "provenance": {
+     "assets": {
+      "accn": "0001336920-23-000015",
+      "end": "2021-12-31",
+      "filed": "2023-02-14",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001336920-24-000008",
+      "end": "2021-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "start": "2021-01-02",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0001336920-24-000008",
+      "end": "2021-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "start": "2021-01-02",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001336920-25-000006",
+      "end": "2021-12-31",
+      "filed": "2025-02-11",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "liabilities": {
+      "accn": "0001336920-23-000015",
+      "end": "2021-12-31",
+      "filed": "2023-02-14",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001336920-24-000008",
+      "end": "2021-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "start": "2021-01-02",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001336920-24-000008",
+      "end": "2021-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "start": "2021-01-02",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001336920-24-000008",
+      "end": "2021-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "start": "2021-01-02",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 13737000000
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2025-02-11",
+   "source_id": "src-80862eee7caaacc3",
+   "ticker": "LDOS",
+   "title": "연간 재무 2021-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001336920-25-000006",
+      "end": "2022-12-30",
+      "filed": "2025-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2024,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 516000000
+     },
+     "da": {
+      "accn": "0001336920-25-000006",
+      "end": "2022-12-30",
+      "filed": "2025-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 333000000
+     },
+     "diluted_eps": {
+      "accn": "0001336920-25-000006",
+      "end": "2022-12-30",
+      "filed": "2025-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 4.96
+     },
+     "diluted_shares": {
+      "accn": "0001336920-25-000006",
+      "end": "2022-12-30",
+      "filed": "2025-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 138000000
+     },
+     "equity": {
+      "accn": "0001336920-24-000008",
+      "end": "2022-12-30",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "StockholdersEquity",
+      "val": 4299000000
+     },
+     "repurchase": {
+      "accn": "0001336920-25-000006",
+      "end": "2022-12-30",
+      "filed": "2025-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 0
+     },
+     "sbc": {
+      "accn": "0001336920-25-000006",
+      "end": "2022-12-30",
+      "filed": "2025-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 73000000
+     },
+     "short_borrowings": {
+      "accn": "0001336920-24-000008",
+      "end": "2022-12-30",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "ShortTermBorrowings",
+      "val": 992000000
+     }
+    },
+    "v2_period_end": "2022-12-30"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2025-02-11",
+   "source_id": "src-cc1a93c3dd9da778",
+   "ticker": "LDOS",
+   "title": "SEC supplemental annual facts 2022-12-30",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001336920.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001336920-24-000008",
+      "end": "2021-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2023,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 727000000
+     },
+     "da": {
+      "accn": "0001336920-24-000008",
+      "end": "2021-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-02",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 325000000
+     },
+     "diluted_eps": {
+      "accn": "0001336920-24-000008",
+      "end": "2021-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-02",
+      "tag": "EarningsPerShareDiluted",
+      "val": 5.27
+     },
+     "diluted_shares": {
+      "accn": "0001336920-24-000008",
+      "end": "2021-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-02",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 143000000
+     },
+     "equity": {
+      "accn": "0001336920-23-000015",
+      "end": "2021-12-31",
+      "filed": "2023-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "StockholdersEquity",
+      "val": 4291000000
+     },
+     "interest": {
+      "accn": "0001336920-22-000007",
+      "end": "2021-12-31",
+      "filed": "2022-02-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2021,
+      "start": "2021-01-02",
+      "tag": "InterestExpense",
+      "val": 185000000
+     },
+     "repurchase": {
+      "accn": "0001336920-24-000008",
+      "end": "2021-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-02",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 237000000
+     },
+     "sbc": {
+      "accn": "0001336920-24-000008",
+      "end": "2021-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-02",
+      "tag": "ShareBasedCompensation",
+      "val": 67000000
+     },
+     "short_borrowings": {
+      "accn": "0001336920-23-000015",
+      "end": "2021-12-31",
+      "filed": "2023-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "ShortTermBorrowings",
+      "val": 483000000
+     }
+    },
+    "v2_period_end": "2021-12-31"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2024-02-13",
+   "source_id": "src-27c335833288e70e",
+   "ticker": "LDOS",
+   "title": "SEC supplemental annual facts 2021-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001336920.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "sec_sic": 7373
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-4293959be821dd29",
+   "ticker": "LDOS",
+   "title": "SEC industry classification",
+   "url": "https://data.sec.gov/submissions/CIK0001336920.json",
+   "verified": false
+  }
+ ],
+ "ticker": "LDOS"
+}

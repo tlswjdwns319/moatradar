@@ -62,7 +62,7 @@ def test_nan_inf_bool_are_unknown_not_full_marks():
         assert r["score"] is None
 
 
-def test_v1_valuation_only_reduces_the_existing_price_score():
+def test_v1_prices_cash_flow_separately_and_keeps_v1_for_missing_provenance():
     ticker, when = "TEST.KQ", "2026-11-28"
     receipt = "20260319001417"
     url = f"https://dart.fss.or.kr/dsaf001/main.do?rcpNo={receipt}"
@@ -81,8 +81,15 @@ def test_v1_valuation_only_reduces_the_existing_price_score():
 
     result = screen.evaluate(pack)
     assert result["valuation"]["fcf_yield_pct"] == 3.85
-    assert result["components"]["price_position"] < 100
-    assert result["valuation"]["position_only"] == 100
+    assert result["components"]["price_position"] == 100
+    assert result["components"]["fcf_valuation"] == 18.5
+    assert result["weights"]["fcf_valuation"] == 30
+    assert sum(result["weights"].values()) == 100
+    market["data"]["last_close"] *= 1.2
+    dearer = screen.evaluate(pack)
+    assert dearer["components"]["fcf_valuation"] < result["components"]["fcf_valuation"]
+    assert dearer["score"] < result["score"]
+    market["data"]["last_close"] = 65
     assert result["authorizes_order"] is False
 
     report["published_at"] = "2026-11-28"
@@ -90,4 +97,11 @@ def test_v1_valuation_only_reduces_the_existing_price_score():
     assert fallback["valuation"] is None
     assert fallback["components"]["price_position"] == 100
     assert fallback["coverage"] == result["coverage"] == 1
-    assert all(v == fallback["components"][k] for k, v in result["components"].items() if k != "price_position")
+    assert all(v == fallback["components"][k] for k, v in result["components"].items() if k != "fcf_valuation")
+
+
+    industry["data"]["induty_code"] = "641"
+    bank = screen.evaluate(pack)
+    assert bank["model"] == "industry_model_required"
+    assert bank["score"] is None
+    assert bank["components"]["leverage"] == "unknown"

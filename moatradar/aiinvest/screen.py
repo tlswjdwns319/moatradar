@@ -3,6 +3,9 @@
 bool, nan, inf, 0 이하 분모 등 비정상 입력은 해당 항목을 unknown으로 두고 errors에 남긴다.
 가중치와 구간은 실증 전 임시값이다(VERSION으로 고정)."""
 VERSION = "screen-shadow-v1.1"
+VALUE_WEIGHTS = {"op_margin": 15, "fcf_conversion": 15, "leverage": 20,
+                 "fcf_consistency": 15, "price_position": 5, "fcf_valuation": 30}
+VALUE_YIELD_BAND = (2, 12)
 DAILY_BUY_CAP = 0.03      # 결정 단계 분할 매수 일일 상한(시드의 3퍼센트). 비중 추천의 가용 한도로만 쓴다
 WEIGHTS = {"op_margin": 25, "fcf_conversion": 25, "leverage": 20, "fcf_consistency": 15, "price_position": 15}
 
@@ -98,7 +101,7 @@ def _dart_receipt(item):
     return None
 
 
-def _operating_industry(pack, ticker, korean):
+def _industry_model(pack, ticker, korean):
     codes = set()
     for item in _items(pack, "financial"):
         if item.get("ticker") != ticker:
@@ -109,10 +112,10 @@ def _operating_industry(pack, ticker, korean):
         elif not korean and url.startswith("https://data.sec.gov/submissions/"):
             codes.add(str(data.get("sec_sic")))
     if len(codes) != 1 or not (code := next(iter(codes))).isdigit():
-        return False
+        return None
     if korean:
-        return not code.startswith(("64", "65", "66", "68"))
-    return not 6000 <= int(code) < 6800
+        return "financial_or_real_estate" if code.startswith(("64", "65", "66", "68")) else "operating"
+    return "financial_or_real_estate" if 6000 <= int(code) < 6800 else "operating"
 
 
 def _price_fcf_yield(pack, quote, us, kr):
@@ -127,8 +130,7 @@ def _price_fcf_yield(pack, quote, us, kr):
         return None
     ticker = pack.get("ticker") or ""
     korean = ticker.endswith((".KS", ".KQ"))
-    if (quote.get("ticker") != ticker or d.get("currency") != ("KRW" if korean else "USD")
-            or not _operating_industry(pack, ticker, korean)):
+    if quote.get("ticker") != ticker or d.get("currency") != ("KRW" if korean else "USD"):
         return None
     if korean:
         if not kr or not (receipt := _dart_receipt(kr)):
@@ -194,7 +196,10 @@ def _all_ok(*xs):
 
 def evaluate(pack):
     """pack: data/ai/evidence/<date>/<TICKER>.json 내용. 반환: 항목별 0에서 100 또는 None, 가중 점수와 coverage."""
-    comp = {k: None for k in WEIGHTS}
+    weights = WEIGHTS
+    comp = {k: None for k in weights}
+    ticker = (pack or {}).get("ticker") or ""
+    industry = _industry_model(pack, ticker, ticker.endswith((".KS", ".KQ")))
     us, kr_report = _us_fin(pack), _kr_annual(pack)
     kr = kr_report["data"]["years"] if kr_report else None
     if us:
@@ -220,28 +225,32 @@ def evaluate(pack):
         if len(fcfs) >= 3:
             comp["fcf_consistency"] = _scale(sum(1 for f in fcfs if f > 0) / len(fcfs), 0.0, 1.0)
     valuation = None
+    model = "v1_legacy"
+    if industry == "financial_or_real_estate":
+        comp.update(fcf_conversion=None, leverage=None)
+        model = "industry_model_required"
     for i in _items(pack, "market"):
         d = i.get("data") or {}
         if _all_ok(d.get("last_close"), d.get("high52"), d.get("low52")) and d["high52"] > d["low52"]:
             pos = (d["last_close"] - d["low52"]) / (d["high52"] - d["low52"])
             comp["price_position"] = _clip(100 - abs(pos - 0.3) / 0.7 * 100)      # 저점 근처는 좋지만 바닥 확인 전 칼날은 아니도록 하단 30퍼센트 부근이 최고점
-            # Price position still sets the ceiling. Valuation can only reduce it.
-            if value := _price_fcf_yield(pack, i, us, kr_report):
+            if industry == "operating" and (value := _price_fcf_yield(pack, i, us, kr_report)):
                 yield_pct, basis = value
-                position = comp["price_position"]
-                comp["price_position"] = min(position, _scale(yield_pct, 0, 10))
+                weights = VALUE_WEIGHTS
+                model = "v1_fcf_valuation"
+                comp["fcf_valuation"] = _scale(yield_pct, *VALUE_YIELD_BAND)
                 valuation = {"fcf_yield_pct": round(yield_pct, 2), "share_basis": basis,
-                             "position_only": round(position, 1), "price_score": round(comp["price_position"], 1)}
+                             "valuation_score": round(comp["fcf_valuation"], 1)}
             break
     known = {k: v for k, v in comp.items() if v is not None}
-    verified = sum(WEIGHTS[k] for k in known)
-    cov = verified / sum(WEIGHTS.values())
-    earned = sum(WEIGHTS[k] * v for k, v in known.items()) / 100
-    score = round(sum(WEIGHTS[k] * v for k, v in known.items()) / sum(WEIGHTS.values()), 1) if len(known) == len(WEIGHTS) else None
+    verified = sum(weights[k] for k in known)
+    cov = verified / sum(weights.values())
+    earned = sum(weights[k] * v for k, v in known.items()) / 100
+    score = round(sum(weights[k] * v for k, v in known.items()) / sum(weights.values()), 1) if len(known) == len(weights) else None
     # 가격 위치는 바닥 확인 근거가 아니라 검증 전 단순 가정(하단 30퍼센트 부근을 선호)이다.
     return {"version": VERSION, "mode": "shadow", "ticker": (pack or {}).get("ticker"), "components": {k: (round(v, 1) if v is not None else "unknown") for k, v in comp.items()},
             "coverage": round(cov, 3), "score": score, "verified_points": round(earned, 1), "possible_range": [round(earned, 1), round(earned + 100 - verified, 1)],
-            "authorizes_order": False, "valuation": valuation, "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석"}
+            "authorizes_order": False, "valuation": valuation, "model": model, "weights": weights, "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석"}
 
 
 def combined(quant, gpt_grade, claude_grade):
