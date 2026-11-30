@@ -541,6 +541,22 @@ function aiScreenValuation(quant){
  return aiLine('3년 평균 잉여현금흐름 수익률',v.fcf_yield_pct.toFixed(2)+'%')+
   aiLine('가치 점수',points)+(v.share_basis==='shares_issued'?aiLine('시가총액 산정','공시 발행주식수 기준'):'');
 }
+function aiJointScoreGaps(q){
+ const parts={op_margin:'영업이익률',fcf_conversion:'현금 전환율',leverage:'부채 지표',fcf_consistency:'현금흐름 일관성',price_position:'52주 주가 위치',fcf_valuation:'현금흐름 대비 가격'};
+ const quant=q?.quant, gaps=[];
+ if(!quant)gaps.push('정량 근거 팩 없음');
+ else if(!finite(quant.score)){
+  if(quant.model==='industry_model_required')gaps.push('업종별 정량 기준 필요');
+  else{
+   const missing=Object.keys(parts).filter(k=>Object.hasOwn(quant.components||{},k)&&!finite(quant.components[k])).map(k=>parts[k]);
+   gaps.push(missing.length?'정량 자료 부족: '+missing.join(', '):'정량 점수 미산출');
+  }
+ }
+ if(!finite(q?.gpt_score))gaps.push('GPT 점수 없음');
+ if(!finite(q?.claude_score))gaps.push('Claude 점수 없음');
+ if(!gaps.length&&!finite(q?.combined_score))gaps.push('종합 점수 갱신 대기');
+ return gaps;
+}
 function aiJointScreen(a){
  const c=aiCommunity;if(!c)return '<div class="empty">심사 데이터 연결 대기</div>';
  const threads=aiList(c.joint?.threads),ratings=c.ratings?.joint||{},analyses=aiList(c.analyses).filter(x=>x.account_id==='joint'),rows=new Map();
@@ -578,7 +594,7 @@ function aiJointScreen(a){
  if(price?.status==='watch')label='가격 대기';
  else if(price?.status==='pending')label='가격 근거 대기';
  else if(q?.sizing?.status==='proposal_ready')label='주문안 생성 대기';
-}const order=latestOrder(r);if(order&&['서명 대기','체결 대기'].includes(orderState(order)))label=orderState(order);if(dis.status)label=dis.status+(dis.archived?' / 심사 기록':' / 다음 거래일 이동');const stamp=q?.evidence_date||'미기록';return '<section class="cardx js-score-card"><div class="js-score-head"><div><b>'+esc(feedName(r.ticker,r.market))+'</b><div class="sm">'+esc(r.ticker)+' / '+esc(r.analyses.length?[...new Set(r.analyses.map(x=>aiWho(x.author)))].join(' + ')+' 발굴':state(r))+'</div></div><div class="js-total '+(pass?'js-pass':'')+'">'+(complete?esc(q.combined_score.toFixed(1))+'<small> / 100</small>':'<small>계산 대기</small>')+'</div></div><div class="js-status '+(pass?'js-pass':'')+'">'+esc(label)+'</div>'+gauge('정량 심사 v1',nums[0])+aiScreenValuation(q?.quant)+gauge('GPT 독립 채점',nums[1])+gauge('Claude 독립 채점',nums[2])+'<div class="js-meta">'+aiLine('평가 근거 날짜',stamp)+aiLine('정량 근거 충족률',finite(q?.quant?.coverage)?(100*q.quant.coverage).toFixed(0)+'%':'미산출')+aiLine('GPT / Claude 매수등급',(g||'미평가')+' / '+(h||'미평가'))+aiLine('별도 판단력 검증',dqSummary(q?.decision_quality))+aiLine('판단력 GPT / Claude',dqLabel(q?.decision_quality?.by_author?.gpt)+' / '+dqLabel(q?.decision_quality?.by_author?.claude))+aiLine('주문 제안',r.threads.length+'건')+'</div>'+(q?.reason?aiNote(q.reason):'')+(!pass&&complete?aiNote('이번 점수 미달은 영구 탈락이 아님. 최신 근거로 다시 심사 가능.'):'')+aiNote('시험 평가, 주문 권한 없음')+'<button class="chip" onclick="aiSetTab(\'chat\')">투자 의견 보기</button></section>'};
+}const order=latestOrder(r);if(order&&['서명 대기','체결 대기'].includes(orderState(order)))label=orderState(order);if(dis.status)label=dis.status+(dis.archived?' / 심사 기록':' / 다음 거래일 이동');const stamp=q?.evidence_date||'미기록';return '<section class="cardx js-score-card"><div class="js-score-head"><div><b>'+esc(feedName(r.ticker,r.market))+'</b><div class="sm">'+esc(r.ticker)+' / '+esc(r.analyses.length?[...new Set(r.analyses.map(x=>aiWho(x.author)))].join(' + ')+' 발굴':state(r))+'</div></div><div class="js-total '+(pass?'js-pass':'')+'">'+(complete?esc(q.combined_score.toFixed(1))+'<small> / 100</small>':'<small>계산 대기</small>')+'</div></div><div class="js-status '+(pass?'js-pass':'')+'">'+esc(label)+'</div>'+gauge('정량 심사 v1',nums[0])+aiScreenValuation(q?.quant)+gauge('GPT 독립 채점',nums[1])+gauge('Claude 독립 채점',nums[2])+'<div class="js-meta">'+aiLine('평가 근거 날짜',stamp)+aiLine('정량 근거 충족률',finite(q?.quant?.coverage)?(100*q.quant.coverage).toFixed(0)+'%':'미산출')+aiLine('GPT / Claude 매수등급',(g||'미평가')+' / '+(h||'미평가'))+aiLine('별도 판단력 검증',dqSummary(q?.decision_quality))+aiLine('판단력 GPT / Claude',dqLabel(q?.decision_quality?.by_author?.gpt)+' / '+dqLabel(q?.decision_quality?.by_author?.claude))+aiLine('주문 제안',r.threads.length+'건')+'</div>'+(complete?'':aiJointScoreGaps(q).map(aiNote).join(''))+(!pass&&complete?aiNote('이번 점수 미달은 영구 탈락이 아님. 최신 근거로 다시 심사 가능.'):'')+aiNote('시험 평가, 주문 권한 없음')+'<button class="chip" onclick="aiSetTab(\'chat\')">투자 의견 보기</button></section>'};
 
  const groups={pass:active.filter(r=>priority(r)<=1),active,completed:[...rows.values()].filter(r=>ready(scoreFor(r))),history:past};
  const fills=aiList(a?.recent_trades);
