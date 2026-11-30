@@ -33,6 +33,10 @@ jobs:
           info=$(gh api "repos/$R/pulls/$PR")
           state=$(echo "$info" | jq -r .state); draft=$(echo "$info" | jq -r .draft); sha=$(echo "$info" | jq -r .head.sha)
           [ "$state" = open ] && [ "$draft" = false ] || { echo "열린 일반 PR이 아님"; exit 0; }
+          # 저장소를 공개해도 외부인이 브랜치 이름만 흉내 내서 병합되지 못하게: 같은 저장소 브랜치이고 작성자가 허용 목록일 때만 본다.
+          head_repo=$(echo "$info" | jq -r '.head.repo.full_name // ""'); author=$(echo "$info" | jq -r .user.login)
+          [ "$head_repo" = "$R" ] || { echo "포크 PR은 자동 병합하지 않는다"; exit 0; }
+          case "$author" in tlswjdwns319|wjdwnsl319|moatradar-bot) ;; *) echo "허용되지 않은 작성자: $author"; exit 0;; esac
           [ "$sha" = "$HEAD_SHA" ] || { echo "테스트 이후 커밋이 더 올라옴, 다음 실행을 기다림"; exit 0; }
           files=$(gh api "repos/$R/pulls/$PR/files?per_page=100" --jq '[.[].filename]')
           out=$(jq -n --arg b "$(echo "$info" | jq -r .head.ref)" --argjson f "$files" --arg body "$(echo "$info" | jq -r '.body // ""')" '{branch:$b,files:$f,body:$body}' | python3 .github/scripts/automerge_policy.py)

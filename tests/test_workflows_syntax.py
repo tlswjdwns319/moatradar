@@ -25,3 +25,10 @@ def test_workflow_parses_and_runs_are_valid_bash(path):
                 tmp = f.name
             r = subprocess.run(["bash", "-n", tmp], capture_output=True, text=True)
             assert r.returncode == 0, f"{path.name}:{jname}:{step.get('name')}: {r.stderr}"
+
+
+def test_automerge_refuses_forks_and_unknown_authors():
+    """저장소 공개 대비(2026-11-30): 포크 PR이나 허용 목록 밖 작성자는 브랜치 이름이 codex/여도 자동 병합하지 않는다."""
+    t = open(".github/workflows/automerge.yml", encoding="utf-8").read()
+    assert '.head.repo.full_name' in t and '"$head_repo" = "$R"' in t
+    assert "tlswjdwns319|wjdwnsl319|moatradar-bot" in t and "허용되지 않은 작성자" in t

@@ -189,7 +189,10 @@ def test_export_does_not_show_joint_thread_pointing_at_missing_or_altered_analys
     data.mkdir()
     refs = {w: dict(r, locked_at="2026-11-25T01:00:00+00:00") for w, r in write_joint_analyses(ai).items()}
     now = datetime.now(timezone.utc)
-    mk = lambda **kw: dict(thread(**dict({"analyses": refs}, **kw)), created_at="2026-11-25T02:00:00+00:00")
+    def mk(**kw):
+        th = dict(thread(**dict({"analyses": refs}, **kw)), created_at="2026-11-25T02:00:00+00:00")
+        th["order"] = dict(th["order"], expires_at=(now + timedelta(days=2)).isoformat())   # 고정 날짜는 시간이 지나면 만료돼 테스트가 깨진다
+        return th
     json.dump(mk(), open(ai / "joint" / "ok.json", "w"))
     json.dump(mk(analyses=dict(refs, gpt=dict(refs["gpt"], hash="0" * 64)), proposal_id="p-fake"), open(ai / "joint" / "fake.json", "w"))
     out = C.build_community(str(data), now, {}, {}, authored=str(ai))
