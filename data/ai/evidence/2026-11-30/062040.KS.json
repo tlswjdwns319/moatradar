@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-30T01:29:34.516230+00:00",
+ "built_at": "2026-11-30T09:04:07.718762+00:00",
  "items": [
   {
    "data": {
@@ -305,6 +305,31 @@
    "ticker": "062040.KS",
    "title": "DART industry classification",
    "url": "https://opendart.fss.or.kr/guide/main.do",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 32284688385.0,
+    "avg_vol20": 274356.8,
+    "bars": 244,
+    "currency": "KRW",
+    "high52": 333500.0,
+    "last_close": 114600.0,
+    "last_date": "2026-11-30",
+    "low52": 94700.0,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.14477611940298507,
+    "ret_1m": -0.21881390593047034,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "market",
+   "published_at": "2026-11-30",
+   "source_id": "src-f3df6527f45bd896",
+   "ticker": "062040.KS",
+   "title": "시세 요약 2026-11-30",
+   "url": null,
    "verified": false
   }
  ],

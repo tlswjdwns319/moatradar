@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-30T01:29:34.516230+00:00",
+ "built_at": "2026-11-30T09:04:07.718762+00:00",
  "items": [
   {
    "data": {
@@ -520,6 +520,270 @@
    "ticker": "005930.KS",
    "title": "DART industry classification",
    "url": "https://opendart.fss.or.kr/guide/main.do",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T08:35:58+00:00",
+   "source_id": "src-664662b5bf7fe0e0",
+   "ticker": "005930.KS",
+   "title": "MU, SNDK, SKHY Jump Overnight: Analyst Says AI Could Gobble Up A Third Of DRAM Wafer Capacity Next Year",
+   "url": "https://stocktwits.com/news-articles/markets/equity/mu-sndk-skhy-analyst-ai-gobble-up-third-dram-wafer-capacity-next-year/cNR4emBR9FJ?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T07:14:51+00:00",
+   "source_id": "src-d9365ca98545f285",
+   "ticker": "005930.KS",
+   "title": "SK Hynix Stock Rises Nearly 9% in Seoul as KOSPI Rallies: Dow Futures Gain 153 Points",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/sk-hynix-stock-rises-nearly-071451004.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T06:01:13+00:00",
+   "source_id": "src-5c49a57d85b2f7e9",
+   "ticker": "005930.KS",
+   "title": "S.Korea increases market stabilization fund amid AI stock rout",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/korea-increases-market-stabilization-fund-060113269.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T03:47:00+00:00",
+   "source_id": "src-8a227d144a346198",
+   "ticker": "005930.KS",
+   "title": "Samsung takes on Tesla over a 2-hour daily household problem",
+   "url": "https://www.thestreet.com/technology/samsung-takes-on-tesla-over-a-2-hour-daily-household-problem?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 3665373747145.0,
+    "avg_vol20": 18942183.4,
+    "bars": 244,
+    "currency": "KRW",
+    "high52": 362500.0,
+    "last_close": 191700.0,
+    "last_date": "2026-11-30",
+    "low52": 100800.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.9017857142857142,
+    "ret_1m": -0.14800000000000002,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "market",
+   "published_at": "2026-11-30",
+   "source_id": "src-fd5ba4b525d3c645",
+   "ticker": "005930.KS",
+   "title": "시세 요약 2026-11-30",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-30",
+   "source_id": "src-6f222dc83b82da5b",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-30",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261130001730",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-30",
+   "source_id": "src-c4353ec231e7c496",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-30",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261130001662",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-30",
+   "source_id": "src-8fb83a2c01466284",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-30",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261130001648",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-30",
+   "source_id": "src-3bd82ad377a6863e",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-30",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261130001644",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-30",
+   "source_id": "src-a1be7dd879ef59b8",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-30",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261130001637",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-30",
+   "source_id": "src-5e6fe6bbf32c9dad",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-30",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261130001554",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-30",
+   "source_id": "src-ed271b2aa8ad2ae5",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-30",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261130001537",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-30",
+   "source_id": "src-2264c81599da61d4",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-30",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261130001458",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-30",
+   "source_id": "src-bca9a9d9021b1217",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-30",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261130001437",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-30",
+   "source_id": "src-665756a0e3a476be",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-30",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261130001419",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-30",
+   "source_id": "src-11ea67c7c93a527e",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-30",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261130001409",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-30",
+   "source_id": "src-4b5a36f1ecd6631b",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-30",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261130001400",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-30",
+   "source_id": "src-a482a51a71aec657",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-30",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261130001390",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-30",
+   "source_id": "src-0ebf76d53686118d",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-30",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261130000988",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-30",
+   "source_id": "src-00a42bd3eec68738",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-30",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261130000893",
    "verified": false
   }
  ],

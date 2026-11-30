@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-30T01:29:34.516230+00:00",
+ "built_at": "2026-11-30T09:04:07.718762+00:00",
  "items": [
   {
    "data": {},
@@ -1500,6 +1500,171 @@
    "ticker": "NVDA",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001045810.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T09:01:52+00:00",
+   "source_id": "src-6ad48caebeb3d377",
+   "ticker": "NVDA",
+   "title": "Markets extend gains as technology firms build on recovery",
+   "url": "https://www.euronews.com/2026/11/30/markets-extend-gains-as-technology-firms-build-on-recovery?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T09:00:00+00:00",
+   "source_id": "src-bc7e42bf91e9b4d3",
+   "ticker": "NVDA",
+   "title": "Nvidia backs British quantum computing start-up as Huang returns",
+   "url": "https://uk.finance.yahoo.com/news/nvidia-backs-british-quantum-computing-090000065.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T09:00:00+00:00",
+   "source_id": "src-1e02eab30891ca16",
+   "ticker": "NVDA",
+   "title": "Riverlane Raises $140 Million Series D Round to Deepen Its Global Lead in Quantum Error Correction (QEC) Technology",
+   "url": "https://finance.yahoo.com/technology/ai/articles/riverlane-raises-140-million-series-090000072.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T08:50:02+00:00",
+   "source_id": "src-555ad9381c4893ac",
+   "ticker": "NVDA",
+   "title": "Broadcom Stock Is Down 30% and Is a Beneficiary of Nvidia's Fall. Here's What I'm Doing With the Stock.",
+   "url": "https://www.fool.com/investing/2026/11/30/broadcom-stock-is-down-30-and-is-a-beneficiary-of-nvidia-s-fall-here-s-what-i-m-doing-with-the-stock/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T08:47:02+00:00",
+   "source_id": "src-2aae742ea81a9231",
+   "ticker": "NVDA",
+   "title": "3 Stocks Up More Than 20% This Year That I Think Are Still Buys",
+   "url": "https://www.fool.com/investing/2026/11/30/3-stocks-up-more-than-20-this-year-that-i-think-are-still-buys/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T08:25:09+00:00",
+   "source_id": "src-5bf31047ab069426",
+   "ticker": "NVDA",
+   "title": "Asian markets extend gains as tech firms build on recovery",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-markets-extend-gains-tech-024123882.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T08:20:02+00:00",
+   "source_id": "src-3fa305f3a82b6e0f",
+   "ticker": "NVDA",
+   "title": "Should You Buy Anthropic Below Its IPO Price? Here’s What History Says.",
+   "url": "https://www.fool.com/investing/2026/11/30/should-you-buy-anthropic-below-its-ipo-price-heres-what-history-says/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T08:07:02+00:00",
+   "source_id": "src-430b6ad567848d27",
+   "ticker": "NVDA",
+   "title": "Anthropic's IPO Was Supposed to Boost the AI Trade. Nvidia's Rebound Did Instead. Here's What I'm Doing With ANT.",
+   "url": "https://www.fool.com/investing/2026/11/30/anthropic-s-ipo-was-supposed-to-boost-the-ai-trade-nvidia-s-rebound-did-instead-here-s-what-i-m-doing-with-ant/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T07:52:02+00:00",
+   "source_id": "src-94c413f4dfcb2ec5",
+   "ticker": "NVDA",
+   "title": "History Shows: The S&P 500 Could Earn 18% Annualized Returns In the Next 5 Years (Even After a Bear Market)",
+   "url": "https://www.fool.com/investing/2026/11/30/history-shows-the-s-and-p-500-could-earn-18-annualized-returns-in-the-next-5-years-even-after-a-bear-market/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T07:28:48+00:00",
+   "source_id": "src-f6e0eed425aedb54",
+   "ticker": "NVDA",
+   "title": "Amazon Wants to Take on Nvidia’s AI Chip Empire with Trainium, But There’s One Big Problem: Developers Are Hooked on CUDA",
+   "url": "https://finance.yahoo.com/technology/ai/articles/amazon-wants-nvidia-ai-chip-072848366.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T07:25:02+00:00",
+   "source_id": "src-34c36803f74157e5",
+   "ticker": "NVDA",
+   "title": "Nvidia's Biggest Stock Holding Isn't a Chipmaker. With Jensen Huang Back, That Bet Looks Even Bigger. (SPCX)",
+   "url": "https://www.fool.com/investing/2026/11/30/nvidias-biggest-stock-holding-isnt-a-chipmaker-with-jensen-huang-back-that-bet-looks-even-bigger-spcx/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T07:07:28+00:00",
+   "source_id": "src-cad6c4732591ce1f",
+   "ticker": "NVDA",
+   "title": "Goldman Sachs’ $101 Target Says CoreWeave’s Selloff Went Too Far",
+   "url": "https://www.tikr.com/blog/goldman-sachs-101-target-says-coreweaves-selloff-went-too-far?ref=yahoofinance&tlnk=yf-261130-vq5vq92q&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T06:50:02+00:00",
+   "source_id": "src-b8f4dfc9708a6b5b",
+   "ticker": "NVDA",
+   "title": "Constellation Is No Longer Just a Nuclear Stock. Here's Where It Gets Its Power From.",
+   "url": "https://www.fool.com/investing/2026/11/30/constellation-is-no-longer-just-a-nuclear-stock-heres-where-it-gets-its-power-from/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T06:35:02+00:00",
+   "source_id": "src-edb67ea28f2ae399",
+   "ticker": "NVDA",
+   "title": "Jensen Huang's Comeback Proves Nvidia's Biggest Strength Is Also Its Biggest Risk",
+   "url": "https://www.fool.com/investing/2026/11/30/jensen-huang-comeback-proves-nvidia-biggest-strength-is-also-its-biggest-risk/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T06:15:00+00:00",
+   "source_id": "src-d7fcdb69309f5daf",
+   "ticker": "NVDA",
+   "title": "Jensen Huang’s Congress Hearings, Reports From Marvell And Salesforce To Keep AI Investors Busy This Week",
+   "url": "https://stocktwits.com/news-articles/markets/equity/jensen-huang-s-congress-hearings-reports-from-marvell-and-salesforce-to-keep-ai-investors-busy-this-week/cNR45u1R9FG?.tsrc=rss",
    "verified": false
   }
  ],

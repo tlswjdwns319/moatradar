@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-30T01:29:34.516230+00:00",
+ "built_at": "2026-11-30T09:04:07.718762+00:00",
  "items": [
   {
    "data": {},
@@ -1465,6 +1465,17 @@
    "ticker": "TXN",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000097476.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T06:10:00+00:00",
+   "source_id": "src-c984784d2cd2a073",
+   "ticker": "TXN",
+   "title": "3 US Chip Stocks Facing Export Controls Investors Should Watch",
+   "url": "https://finance.yahoo.com/technology/articles/3-us-chip-stocks-facing-061000107.html?.tsrc=rss",
    "verified": false
   }
  ],

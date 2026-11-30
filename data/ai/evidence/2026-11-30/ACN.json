@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-30T01:29:34.516230+00:00",
+ "built_at": "2026-11-30T09:04:07.718762+00:00",
  "items": [
   {
    "data": {},
@@ -1363,6 +1363,17 @@
    "ticker": "ACN",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001467373.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T07:30:00+00:00",
+   "source_id": "src-0015af39faa07a1f",
+   "ticker": "ACN",
+   "title": "Auchan Retail, Accenture and Vusion Reinvent Everyday Store Operations with AI",
+   "url": "https://finance.yahoo.com/technology/ai/articles/auchan-retail-accenture-vusion-reinvent-073000070.html?.tsrc=rss",
    "verified": false
   }
  ],

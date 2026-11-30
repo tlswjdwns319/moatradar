@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-30T01:29:34.516230+00:00",
+ "built_at": "2026-11-30T09:04:07.718762+00:00",
  "items": [
   {
    "data": {},
@@ -520,6 +520,75 @@
    "ticker": "000660.KS",
    "title": "DART industry classification",
    "url": "https://opendart.fss.or.kr/guide/main.do",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T08:35:58+00:00",
+   "source_id": "src-94030b7be88c002f",
+   "ticker": "000660.KS",
+   "title": "MU, SNDK, SKHY Jump Overnight: Analyst Says AI Could Gobble Up A Third Of DRAM Wafer Capacity Next Year",
+   "url": "https://stocktwits.com/news-articles/markets/equity/mu-sndk-skhy-analyst-ai-gobble-up-third-dram-wafer-capacity-next-year/cNR4emBR9FJ?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T07:47:04+00:00",
+   "source_id": "src-1042faf7474a13b5",
+   "ticker": "000660.KS",
+   "title": "Why Is SKHY Up 6% Overnight?",
+   "url": "https://stocktwits.com/news-articles/markets/equity/why-is-skhy-up-6-overnight/cNR44B0R9F3?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T07:14:51+00:00",
+   "source_id": "src-69ba8f8874190136",
+   "ticker": "000660.KS",
+   "title": "SK Hynix Stock Rises Nearly 9% in Seoul as KOSPI Rallies: Dow Futures Gain 153 Points",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/sk-hynix-stock-rises-nearly-071451004.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T06:01:13+00:00",
+   "source_id": "src-08bf925973f0d720",
+   "ticker": "000660.KS",
+   "title": "S.Korea increases market stabilization fund amid AI stock rout",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/korea-increases-market-stabilization-fund-060113269.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 4827528118900.0,
+    "avg_vol20": 4089255.55,
+    "bars": 244,
+    "currency": "KRW",
+    "high52": 2919000.0,
+    "last_close": 1237000.0,
+    "last_date": "2026-11-30",
+    "low52": 530000.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 1.2992565055762082,
+    "ret_1m": -0.12764456981664318,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-30T09:04:07.718762+00:00",
+   "kind": "market",
+   "published_at": "2026-11-30",
+   "source_id": "src-69d6b450fb15af9f",
+   "ticker": "000660.KS",
+   "title": "시세 요약 2026-11-30",
+   "url": null,
    "verified": false
   }
  ],
