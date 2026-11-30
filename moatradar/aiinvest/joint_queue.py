@@ -1,6 +1,6 @@
 """공동 심사 통과 종목에서 결정적인 공동 주문 제안 스레드를 만든다(멱등). 주문 권한도 서명도 만들지 않는다.
-조건: 비중 추천이 proposal_ready이고, 양측 점수 기록에 명시적 승인(approval.max_buy_price)과 hard_risk 확인이 있고,
-양측의 잠긴 승인 분석(approved_for_decision)이 있을 것. 주문은 양측 승인의 교집합(작은 비중, 낮은 상한가, 지정가).
+조건: 비중 추천 proposal_ready, 양측 점수 기록과 기준가, hard_risk 확인.
+두 기준가 중 낮은 값을 지정가 상한으로 사용한다.
 같은 입력이면 같은 proposal_id라 다시 돌려도 중복이 안 생긴다. 주문 조건이 바뀌면 해시가 달라져 기존 투표는 무효이고 새 스레드가 필요하다."""
 import hashlib
 import json
@@ -55,8 +55,8 @@ def observed_prices(items, data):
 
 def price_cap(record, evidence_date=None):
     """점수 기록이 허용하는 최대 매수가. 점수는 관측 가격을 보고 준다(2026-11-28 사용자 지시).
-    새 방식: price_basis {reference_close, evidence_date, stance}가 있으면 이것만 쓴다. 상한은 reference_close 그대로(허용 오차 없음)이고
-      stance가 buy일 때만 유효하다. hold이거나 stance가 없으면 매수 승인이 아니다. 증거 날짜가 심사 항목의 증거 날짜와 다르면 재채점 대기다.
+    새 방식: price_basis의 reference_close와 evidence_date로 주문 상한을 계산한다.
+      stance는 과거 기록의 설명이며 가격에 대한 판단은 점수에 반영한다. 날짜가 다르면 재채점 대기다.
     옛 방식: price_basis가 없고 approval.max_buy_price만 있으면 그 값(호환 분기). 두 경로를 섞지 않는다: price_basis가 있으면 approval은 무시한다.
     반환 (상한 또는 None, 출처 또는 None, 사유 또는 None)."""
     rec = record or {}
@@ -64,11 +64,9 @@ def price_cap(record, evidence_date=None):
     if pb is not None:
         if not isinstance(pb, dict):
             return None, None, "price_basis 형식 오류"
-        px = pb.get("reference_close")
-        if not (D.num(px) and 0 < px < float("inf")):
-            return None, None, "price_basis.reference_close 없음"
-        if pb.get("stance") != "buy":
-            return None, None, "price_basis.stance가 buy가 아님(보류 또는 미기재)"
+        px = J.score_reference_price(pb)
+        if px is None:
+            return None, None, "price_basis.reference_close 없음 또는 오류"
         if evidence_date and pb.get("evidence_date") != evidence_date:
             return None, None, f"price_basis 날짜 불일치(점수 {pb.get('evidence_date')}, 심사 {evidence_date}): 재채점 필요"
         return px, "score_basis", None
@@ -111,7 +109,7 @@ def build_threads(items, scores, authored, now, available, existing_ids=(), hori
                 if not D.num(observed) or observed <= 0:
                     why = "관측 가격 없음: 매수 적격 확인 대기"
                 elif observed > min(prices):
-                    why = f"관심종목/가격대기: 관측 종가 {observed:.2f}, 양측 승인 상한 {min(prices):.2f}"
+                    why = f"관심종목/가격대기: 관측 종가 {observed:.2f}, 양측 기준가 상한 {min(prices):.2f}"
             if why is None:
                 aw = (available or {}).get(t)
                 if not D.num(aw) or aw <= 0:

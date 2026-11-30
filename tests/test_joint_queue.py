@@ -57,9 +57,9 @@ def test_price_cap_basis_is_exact_and_excludes_legacy_mix():
     assert Q.price_cap({"price_basis": {"reference_close": 100, "evidence_date": DAY, "stance": "buy"}, "approval": {"max_buy_price": 999}}, DAY) == (100, "score_basis", None)
     assert Q.price_cap({"approval": {"max_buy_price": 180}}, DAY) == (180, "approval", None)
     assert Q.price_cap({}, DAY)[0] is None
-    assert Q.price_cap(rec("gpt", 100, stance="hold"), DAY)[0] is None
+    assert Q.price_cap(rec("gpt", 100, stance="hold"), DAY) == (100, "score_basis", None)
     assert Q.price_cap(rec("gpt", 100, day="2026-11-25"), DAY)[0] is None
-    assert Q.price_cap({"price_basis": {"reference_close": 100, "evidence_date": DAY}}, DAY)[0] is None
+    assert Q.price_cap({"price_basis": {"reference_close": 100, "evidence_date": DAY}}, DAY) == (100, "score_basis", None)
     assert Q.price_cap({"price_basis": {"reference_close": True, "stance": "buy"}}, None)[0] is None
     assert Q.price_cap({"price_basis": {"reference_close": float("inf"), "stance": "buy"}}, None)[0] is None
 
@@ -77,13 +77,13 @@ def test_score_pass_builds_one_thread_at_lower_basis_price_and_rerun_adds_none(t
     assert th3 == [] and "중복" in sk3[0]["reason"]
 
 
-def test_queue_refuses_hold_stale_price_above_cap_missing_risk_and_low_score(tmp_path):
+def test_queue_allows_hold_annotation_but_rejects_stale_price_and_blocked_sizing(tmp_path):
     ai, *_ = setup(tmp_path)
     now = NOW + timedelta(hours=1)
     ref = {"ADBE": 190}
     recs = pair(ai, stance="hold")
     th, sk = Q.build_threads([_item()], recs, str(ai), now, {"ADBE": 0.03}, reference_prices=ref)
-    assert not th and "stance" in sk[0]["reason"]
+    assert len(th) == 1 and not sk and th[0]["order"]["limit_price"] == 198.0
     recs = pair(ai)
     th, sk = Q.build_threads([_item()], recs, str(ai), now, {"ADBE": 0.03}, reference_prices={"ADBE": 199})
     assert not th and "가격대기" in sk[0]["reason"]
@@ -115,7 +115,7 @@ def test_thread_invalid_if_score_file_changes_or_risk_not_cleared_or_score_low(t
 
 def test_score_pass_to_signed_fill_decision_end_to_end_and_one_sided_signature_gives_zero(tmp_path):
     ai, path, gpriv, cpriv = setup(tmp_path)
-    recs = pair(ai)
+    recs = pair(ai, score=68, stance="hold")
     now = NOW + timedelta(hours=1)
     th, _ = Q.build_threads([_item()], recs, str(ai), now, {"ADBE": 0.03}, reference_prices={"ADBE": 190})
     t = th[0]

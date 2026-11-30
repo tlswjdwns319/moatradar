@@ -176,7 +176,7 @@ analyses[{analysis_id, author, status, hash, core, satellite[{ticker, weight, th
 ## 점수에 가격 넣기 (2026-11-28 사용자 지시)
 
 점수는 그 날의 관측 가격을 보고 준다. 가격이 마음에 들지 않으면 별도 가격 협상 대신 점수를 낮춘다.
-- 새 방식: 점수 파일에 `price_basis` {reference_close(점수를 준 날 증거 팩 종가), evidence_date, stance("buy" 또는 "hold")}를 쓴다. 상한은 reference_close 그대로(허용 오차 없음)이고 stance가 buy일 때만 매수 승인이다. hold나 stance 누락은 승인 아님.
+- 점수 파일에 `price_basis`의 reference_close(채점에 사용한 증거 팩 종가)와 evidence_date를 기록한다. 가격 매력은 점수에 반영한다. 과거의 stance는 참고 기록이며 주문안을 생성할 때 별도 승인으로 평가하지 않는다.
 - price_basis가 있으면 옛 `approval.max_buy_price`는 무시한다(두 경로 혼용 금지). price_basis가 없고 approval만 있으면 옛 호환 분기로 그 값을 상한으로 쓴다.
 - price_basis.evidence_date가 심사 항목의 증거 날짜와 다르면 재채점 대기다.
 - 양측 중 낮은 상한이 지정가 상한이다. 관측 종가가 상한을 넘으면 스레드를 만들지 않고 가격 대기(price_watch)다.
@@ -186,7 +186,7 @@ analyses[{analysis_id, author, status, hash, core, satellite[{ticker, weight, th
 ### 점수 기반 공동 주문 (2026-11-28 사용자 지시: 점수만 넘기면 산다)
 
 가격을 반영한 점수가 기준을 넘으면 별도 공동 분석 승인과 가격 협상 없이 큐가 주문안(스레드)을 만든다.
-- 조건: 정량, GPT, Claude 점수가 각각 68 이상이고 종합 73 이상(정량 40%, GPT 30%, Claude 30%, 심사 비중 계산), 양측 `hard_risk.cleared` true, 양측 `price_basis.stance` buy, 증거 날짜 일치, 가용 비중 있음, 같은 종목의 유효한 제안 없음.
+- 조건: 정량, GPT, Claude 점수가 각각 68 이상이고 종합 73 이상(정량 40%, GPT 30%, Claude 30%, 심사 비중 계산), 양측 `hard_risk.cleared` true, 양측 검증된 기준가, 증거 날짜 일치, 가용 비중 있음, 같은 종목의 유효한 제안 없음.
 - 스레드는 `basis: "score"`이고 `analyses`가 각 AI의 점수 기록(analysis_id는 score_id, hash는 점수 파일 전체 해시)을 가리킨다. 점수 파일이 나중에 바뀌면 해시가 달라져 스레드가 무효다(재채점은 새 제안).
 - 주문은 지정가이고 상한은 양측 기준가 중 낮은 값, 비중은 작은 쪽과 가용 비중 중 작은 값이다.
 - 그대로인 것: 양측 반박 1회, 같은 주문 해시에 대한 양측 Ed25519 서명 투표, 마감(한국 08:30 전, 미국 23:00 전), 일일 한도와 종목 한도, 독립 인증. 서명 없는 쪽이 있으면 결정 0건이다.
