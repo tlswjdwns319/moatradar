@@ -178,12 +178,41 @@
    "at": "2026-11-26T14:07:06.646094+00:00",
    "hash": "bf997696c86839bddd8b4f553b0ca380874995faa50317115138c939ac8367ae"
   },
+  "claude-claude-2026-11-27-kr-quality-v6-214450-kq-buy-20261130": {
+   "at": "2026-11-30T02:44:39.726469+00:00",
+   "hash": "422523a3f6b84b33641ebd18c85546cbf7b529b316e8c787897afb5a85ca5951"
+  },
+  "claude-claude-2026-11-27-kr-quality-v6-267260-ks-buy-20261130": {
+   "at": "2026-11-30T02:44:39.726469+00:00",
+   "hash": "5d22668cbe02bd716360b18658cbf7879d058745ad7797c33d7f71dcbb239794"
+  },
+  "claude-claude-2026-11-27-kr-quality-v6-439260-ks-buy-20261130": {
+   "at": "2026-11-30T02:44:39.726469+00:00",
+   "hash": "310cb4ed060bb95d69918b2b4b37631c25f0377c3beadafbd50ca4f8bf2651a1"
+  },
+  "claude-claude-2026-11-27-kr-quality-v6-voo-buy-20261130": {
+   "at": "2026-11-30T02:44:39.726469+00:00",
+   "hash": "cd074fc9fa7b5835763cca08de6122308c192a0aadb23d25576cb2506c85e807"
+  },
   "claude-ord-claude-adbe-buy-20261127-1": {
    "at": "2026-11-27T15:28:09.008994+00:00",
    "hash": "087d3575bb769059a1f2f0d83c45bbe45107ae33b267f7a38892dab2d5edd37d"
   }
  },
- "rejects": [],
+ "rejects": [
+  {
+   "decision_id": "claude-claude-2026-11-27-kr-quality-v6-214450-kq-buy-20261130",
+   "reason": "체결 시각이 관찰 또는 접수 시각보다 이전"
+  },
+  {
+   "decision_id": "claude-claude-2026-11-27-kr-quality-v6-267260-ks-buy-20261130",
+   "reason": "체결 시각이 관찰 또는 접수 시각보다 이전"
+  },
+  {
+   "decision_id": "claude-claude-2026-11-27-kr-quality-v6-439260-ks-buy-20261130",
+   "reason": "체결 시각이 관찰 또는 접수 시각보다 이전"
+  }
+ ],
  "seed_krw": 10000000,
  "splits": []
 }
