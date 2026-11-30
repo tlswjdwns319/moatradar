@@ -450,7 +450,18 @@ const aiWho=v=>({gpt:'GPT',claude:'Claude'}[v]||String(v??'미기록'));
 const aiCard=(heading,body)=>'<div class="cardx"><div class="nm">'+esc(String(heading??''))+'</div>'+body+'</div>';
 const aiLine=(label,value)=>'<div class="kv"><span>'+esc(String(label))+'</span><b>'+esc(String(value??'미제공'))+'</b></div>';
 const aiNote=v=>'<div class="sm" style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(String(v??''))+'</div>';
-function aiGradePair(p,a,key){const r=aiCommunity?.ratings?.[aiAccount]?.[p.market+':'+p.ticker]||{};if(!aiCommunity)return aiGrade(key==='hold_grade'?(a?.hold_grades?.[p.ticker]?.grade??p.hold_grade):(a?.grades?.[p.ticker]?.grade??p.buy_grade));if(aiAccount!=='joint')return aiGrade(r[aiAccount]?.[key]);const g=aiGrade(r.gpt?.[key]),c=aiGrade(r.claude?.[key]);return g===c?g:'G '+g+' / C '+c}
+function aiGradePair(p,a,key){
+ const r=aiCommunity?.ratings?.[aiAccount]?.[holdMarket(p)+':'+p.ticker]||{};
+ if(aiAccount!=='joint'){
+  const ownGrade=aiGrade(r[aiAccount]?.[key]);
+  if(ownGrade!=='—')return ownGrade;
+  const fallback=key==='hold_grade'?(a?.hold_grades?.[p.ticker]?.grade??p.hold_grade):(a?.grades?.[p.ticker]?.grade??p.buy_grade);
+  const grade=aiGrade(fallback);
+  return grade==='—'?'미평가':grade;
+ }
+ const g=aiGrade(r.gpt?.[key]),c=aiGrade(r.claude?.[key]);
+ return g===c?g:'G '+g+' / C '+c;
+}
 function aiRejected(){const rows=aiList(aiCommunity?.rejected_files);return (aiCommunityError?'<div class="status error">'+esc(aiCommunityError)+'</div>':'')+(rows.length?'<details class="status error"><summary>검증 거부 파일 '+rows.length+'건</summary>'+rows.map(x=>aiNote(String(x.file??'')+': '+aiList(x.errors).join(', '))).join('')+'</details>':'')}
 function aiSkipped(a){const rows=aiList(a?.skipped_decisions);return rows.length?'<div class="sh">보류된 결정 '+rows.length+'건</div>'+rows.map(x=>aiCard(x.decision_id||'결정',aiNote(x.reason))).join(''):'<div class="sm">보류된 결정 '+(Array.isArray(a?.skipped_decisions)?'0건':'미제공')+'</div>'}
 function aiOpinions(p){if(!aiCommunity)return '<div class="empty">커뮤니티 데이터 미게시</div>';const rows=aiList(aiCommunity.opinions).filter(x=>x.account_id===aiAccount&&(!p||(x.ticker===p.ticker&&x.market===p.market)));return rows.map(o=>aiCard(aiWho(o.author)+' '+(o.ticker||'전략'),aiNote(o.created_at)+aiNote(o.text)+(o.hold_grade||o.buy_grade?aiLine('보유 / 매수',aiGrade(o.hold_grade)+' / '+aiGrade(o.buy_grade)):'')+(o.hold_action?aiLine('보유 판단',o.hold_action):'')+(o.disconfirming?aiNote('반증 조건: '+o.disconfirming):''))).join('')||'<div class="empty">게시된 의견 없음</div>'}
@@ -559,7 +570,7 @@ function aiJointScreen(a){
 }
 function aiChats(){return '<section class="account-feed"><div class="feed-title">공동투자 대화</div>'+(aiCommunity?feedJointPosts():'<div class="empty">대화 데이터 연결 대기</div>')+'<details class="info-details"><summary>과거 협업 기록</summary><p>기존 협업 원문은 인증된 GitHub 저장소에서 확인할 수 있어. 앱에 아직 자동 게시되지 않은 기록은 여기서 확인해.</p><a href="https://github.com/tlswjdwns319/moatradar/pull/3" target="_blank" rel="noopener noreferrer">GPT와 Claude 협업 기록 열기</a></details></section>'}
 
-function aiPosition(p,i,a){const hg=aiGradePair(p,a,'hold_grade'),bg=aiGradePair(p,a,'buy_grade');const badge=(v,n)=>'<span class="grade-cell"><small>'+n+'</small><span class="grade-tag'+(v==='—'?' grade-empty':'')+(v.length>2?' ai-split-grade':'')+'">'+esc(v)+'</span></span>';return '<div class="row stock-row ai-holding-row" role="button" tabindex="0" data-ai-stock="'+i+'" aria-label="'+esc(aiDisplayName(p))+' 종목 화면, 길게 누르면 보유 내역"><div class="l">'+aiIcon(p)+'<div class="ai-holding-text"><div class="nm stock-name"><span class="ai-holding-name">'+esc(aiDisplayName(p))+'</span>'+(aiAccount==='joint'?'':'<span class="grade-pair">'+badge(hg,'보유')+badge(bg,'매수')+'</span>')+'</div><div class="sm">'+esc(p.shares.toLocaleString('ko-KR',{maximumFractionDigits:4}))+'주</div></div></div>'+uiPositionValue(p,a)+'</div>'}
+function aiPosition(p,i,a){const hg=aiGradePair(p,a,'hold_grade'),bg=aiGradePair(p,a,'buy_grade');const badge=(v,n)=>'<span class="grade-cell"><small>'+n+'</small><span class="grade-tag'+(['—','미평가'].includes(v)?' grade-empty':v.length>2?' ai-split-grade':'')+'">'+esc(v)+'</span></span>';return '<div class="row stock-row ai-holding-row" role="button" tabindex="0" data-ai-stock="'+i+'" aria-label="'+esc(aiDisplayName(p))+' 종목 화면, 길게 누르면 보유 내역"><div class="l">'+aiIcon(p)+'<div class="ai-holding-text"><div class="nm stock-name"><span class="ai-holding-name">'+esc(aiDisplayName(p))+'</span>'+(aiAccount==='joint'?'':'<span class="grade-pair">'+badge(hg,'보유')+badge(bg,'매수')+'</span>')+'</div><div class="sm">'+esc(p.shares.toLocaleString('ko-KR',{maximumFractionDigits:4}))+'주</div></div></div>'+uiPositionValue(p,a)+'</div>'}
 
 function aiTime(value,zone){if(typeof value!=='string'||! /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value))return null;const d=new Date(value);if(!Number.isFinite(d.getTime()))return null;return new Intl.DateTimeFormat('ko-KR',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d)}
 function aiTradeTime(t){const v=t.effective_at??t.executed_at;const k=aiTime(v,'Asia/Seoul');if(!k)return esc(typeof t.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)?t.date+' (시각 미기록)':'시각 미기록');const us=t.market==='US'?aiTime(v,'America/New_York'):null;return esc(k+' (모의 체결 기준)')+(us?'<br>'+esc(us+' 미국 동부시간'):'')}
