@@ -1,0 +1,1513 @@
+{
+ "built_at": "2026-11-30T01:29:34.516230+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-29T23:55:24+00:00",
+   "source_id": "src-da43466a8bc7f755",
+   "ticker": "PYPL",
+   "title": "5 Big-Time Stocks Down About 70% From Their Highs. Here Is the Most Interesting One.",
+   "url": "https://www.fool.com/investing/2026/11/29/5-big-time-stocks-down-about-70-from-their-highs-here-is-the-most-interesting-one/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-28T10:42:31+00:00",
+   "source_id": "src-608d9f5feb6f7de8",
+   "ticker": "PYPL",
+   "title": "Affirm Soars 15% in a Week as Trump Backs a 10% Credit Card Rate Cap: “I’m All Into It”",
+   "url": "https://www.tikr.com/blog/affirm-soars-15-in-a-week-as-trump-backs-a-10-credit-card-rate-cap-im-all-into-it?ref=yahoofinance&tlnk=yf-261128-v57ffq57&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T16:52:00+00:00",
+   "source_id": "src-4efa65c185b7b9f2",
+   "ticker": "PYPL",
+   "title": "PayPal vs. Remitly: Which Digital Payments Stock Has the Edge?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/paypal-vs-remitly-digital-payments-165200907.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T15:30:20+00:00",
+   "source_id": "src-ffae0828f6146ded",
+   "ticker": "PYPL",
+   "title": "Why Is Wex (WEX) Up 0.5% Since Last Earnings Report?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/why-wex-wex-0-5-153020935.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 573384880.6164169,
+    "avg_vol20": 9908215.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 62.900001525878906,
+    "last_close": 59.13999938964844,
+    "last_date": "2026-11-27",
+    "low52": 39.08000183105469,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.056627840402409535,
+    "ret_1m": 0.04580018015085163,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "market",
+   "published_at": "2026-11-27",
+   "source_id": "src-6fd1ed32876cfcd6",
+   "ticker": "PYPL",
+   "title": "시세 요약 2026-11-27",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T15:30:16+00:00",
+   "source_id": "src-8d3c6bd87a7dda9d",
+   "ticker": "PYPL",
+   "title": "Paypal (PYPL) Up 2.2% Since Last Earnings Report: Can It Continue?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/paypal-pypl-2-2-since-153016651.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T14:52:16+00:00",
+   "source_id": "src-ce5db59a5b809c4d",
+   "ticker": "PYPL",
+   "title": "Michael Burry Just Flipped Bullish and Went on a Shopping Spree for Stocks",
+   "url": "https://247wallst.com/investing/2026/11/26/michael-burry-just-flipped-bullish-and-went-on-a-shopping-spree-for-stocks/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T20:55:00+00:00",
+   "source_id": "src-5438dff65df8ca5e",
+   "ticker": "PYPL",
+   "title": "Small Caps and Blue Chips Outpace Broader Market Through Midweek Session",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/small-caps-blue-chips-outpace-205500309.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T17:27:00+00:00",
+   "source_id": "src-7383e43b56f64163",
+   "ticker": "PYPL",
+   "title": "SOFI Expands SMB Lending: Can It Drive Long-Term Growth?",
+   "url": "https://finance.yahoo.com/small-business/articles/sofi-expands-smb-lending-drive-172700498.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T19:10:22+00:00",
+   "source_id": "src-60ddd3ee312c8d80",
+   "ticker": "PYPL",
+   "title": "Should Leadership Reshuffle Require Action From PayPal (PYPL) Investors?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/leadership-reshuffle-require-action-paypal-191022599.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T18:35:34+00:00",
+   "source_id": "src-fde9861ace21e4e9",
+   "ticker": "PYPL",
+   "title": "How Much Could You Lose In PayPal Stock?",
+   "url": "https://www.trefis.com/stock/pypl/articles/627541/how-much-could-you-lose-in-paypal-stock/2026-11-22?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T18:31:01+00:00",
+   "source_id": "src-d8e665b3c6e2f559",
+   "ticker": "PYPL",
+   "title": "3 Absurdly Cheap Stocks You Can Buy for Less Than $100 Right Now",
+   "url": "https://www.fool.com/investing/2026/11/24/3-absurdly-cheap-stocks-you-can-buy-for-less-than-100-right-now/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T13:43:00+00:00",
+   "source_id": "src-fd017ed194312911",
+   "ticker": "PYPL",
+   "title": "Organic Payment Gateways Gives Healthie Practices Another Way to Accept Credit Cards",
+   "url": "https://finance.yahoo.com/healthcare/articles/organic-payment-gateways-gives-healthie-134300505.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T13:00:03+00:00",
+   "source_id": "src-db2c7150caa19254",
+   "ticker": "PYPL",
+   "title": "Is Trending Stock PayPal Holdings, Inc. (PYPL) a Buy Now?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/trending-stock-paypal-holdings-inc-130003680.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T08:00:00+00:00",
+   "source_id": "src-fd3350f294e3d32c",
+   "ticker": "PYPL",
+   "title": "Engineer, saleswoman, Elon Musk whisperer: Meet Gwynne Shotwell, the billionaire who really runs SpaceX",
+   "url": "https://finance.yahoo.com/technology/ai/articles/engineer-saleswoman-elon-musk-whisperer-080000847.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-23T21:09:47+00:00",
+   "source_id": "src-f233edad8cd5b065",
+   "ticker": "PYPL",
+   "title": "PayPal Is Hayes's Largest Holding With a 15% Cash Yield",
+   "url": "https://cdn.jwplayer.com/previews/NnabG0M5?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-20",
+   "source_id": "src-a5e9c97d268a3cc8",
+   "ticker": "PYPL",
+   "title": "8-K 2026-11-20",
+   "url": "https://www.sec.gov/Archives/edgar/data/1633917/000119312526469335/d196713d8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0001633917-26-000088",
+      "end": "2026-09-30",
+      "filed": "2026-10-27",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001633917-26-000088",
+      "end": "2026-09-30",
+      "filed": "2026-10-27",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0001633917-26-000088",
+      "end": "2026-09-30",
+      "filed": "2026-10-27",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001633917-26-000088",
+      "end": "2026-09-30",
+      "filed": "2026-10-27",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001633917-26-000088",
+      "end": "2026-09-30",
+      "filed": "2026-10-27",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "shares_as_of": "2026-10-21",
+    "shares_outstanding": 830658298,
+    "shares_provenance": {
+     "accn": "0001633917-26-000088",
+     "end": "2026-10-21",
+     "filed": "2026-10-27",
+     "form": "10-Q",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "capex": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 600000000
+     },
+     "cfo": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 4709000000
+     },
+     "net_income": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 3290000000
+     },
+     "operating_income": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 4317000000
+     },
+     "revenue": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 25619000000
+     }
+    },
+    "ytd_quarter_end": "2026-09-30"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2026-10-27",
+   "source_id": "src-3d4d7d7fe53eafea",
+   "ticker": "PYPL",
+   "title": "주식수와 최근 10-Q 누계 2026-09-30 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000088/",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-27",
+   "source_id": "src-6632dfda446783f8",
+   "ticker": "PYPL",
+   "title": "10-Q 2026-10-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000088/pypl-20260930.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-27",
+   "source_id": "src-54ac5e2643e29546",
+   "ticker": "PYPL",
+   "title": "8-K 2026-10-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000086/pypl-20261027.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-28",
+   "source_id": "src-2f79aeeae426a370",
+   "ticker": "PYPL",
+   "title": "10-Q 2026-07-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000082/pypl-20260630.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-28",
+   "source_id": "src-a2a1becae1b72cab",
+   "ticker": "PYPL",
+   "title": "8-K 2026-07-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000080/pypl-20260728.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-05-21",
+   "source_id": "src-f450c1b545eeefcd",
+   "ticker": "PYPL",
+   "title": "8-K 2026-05-21",
+   "url": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000076/pypl-20260519.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-05-15",
+   "source_id": "src-e14602dc0681de00",
+   "ticker": "PYPL",
+   "title": "8-K 2026-05-15",
+   "url": "https://www.sec.gov/Archives/edgar/data/1633917/000119312526226653/d930458d8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-05-05",
+   "source_id": "src-a4b5e68a77671aa3",
+   "ticker": "PYPL",
+   "title": "10-Q 2026-05-05",
+   "url": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000067/pypl-20260331.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-05-05",
+   "source_id": "src-c9ce8c645015eba4",
+   "ticker": "PYPL",
+   "title": "8-K 2026-05-05",
+   "url": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000065/pypl-20260505.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-04-30",
+   "source_id": "src-baad1467d9d2caa7",
+   "ticker": "PYPL",
+   "title": "8-K 2026-04-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/1633917/000119312526197533/d128781d8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 80173000000,
+    "capex": 852000000,
+    "cfo": 6416000000,
+    "equity": 20256000000,
+    "liabilities": 59917000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 5233000000,
+    "operating_income": 6065000000,
+    "period_end": "2025-12-31",
+    "period_start": "2025-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001633917-26-000024",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001633917-26-000024",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001633917-26-000024",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001633917-26-000024",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001633917-26-000024",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001633917-26-000024",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001633917-26-000024",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001633917-26-000024",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 33172000000
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-03",
+   "source_id": "src-08dc83baafa3f8e1",
+   "ticker": "PYPL",
+   "title": "연간 재무 2025-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 78725000000,
+    "capex": 683000000,
+    "cfo": 7450000000,
+    "equity": 20417000000,
+    "liabilities": 58308000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 4147000000,
+    "operating_income": 5325000000,
+    "period_end": "2024-12-31",
+    "period_start": "2024-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001633917-26-000024",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001633917-26-000024",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001633917-26-000024",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001633917-26-000024",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001633917-26-000024",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001633917-26-000024",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001633917-26-000024",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001633917-26-000024",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 31797000000
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-03",
+   "source_id": "src-0eef265063fc3b4d",
+   "ticker": "PYPL",
+   "title": "연간 재무 2024-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 82166000000,
+    "capex": 623000000,
+    "cfo": 4843000000,
+    "equity": 21051000000,
+    "liabilities": 61115000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 4246000000,
+    "operating_income": 5028000000,
+    "period_end": "2023-12-31",
+    "period_start": "2023-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001633917-25-000019",
+      "end": "2023-12-31",
+      "filed": "2025-02-04",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001633917-26-000024",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001633917-26-000024",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001633917-26-000024",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001633917-25-000019",
+      "end": "2023-12-31",
+      "filed": "2025-02-04",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001633917-26-000024",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001633917-26-000024",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001633917-26-000024",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 29771000000
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-03",
+   "source_id": "src-4c55c71f7edecdd0",
+   "ticker": "PYPL",
+   "title": "연간 재무 2023-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 78624000000,
+    "capex": 706000000,
+    "cfo": 5813000000,
+    "equity": 20274000000,
+    "liabilities": 58350000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 2419000000,
+    "operating_income": 3837000000,
+    "period_end": "2022-12-31",
+    "period_start": "2022-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001633917-24-000024",
+      "end": "2022-12-31",
+      "filed": "2024-02-08",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001633917-25-000019",
+      "end": "2022-12-31",
+      "filed": "2025-02-04",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001633917-25-000019",
+      "end": "2022-12-31",
+      "filed": "2025-02-04",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001633917-26-000024",
+      "end": "2022-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001633917-24-000024",
+      "end": "2022-12-31",
+      "filed": "2024-02-08",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001633917-25-000019",
+      "end": "2022-12-31",
+      "filed": "2025-02-04",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001633917-25-000019",
+      "end": "2022-12-31",
+      "filed": "2025-02-04",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001633917-25-000019",
+      "end": "2022-12-31",
+      "filed": "2025-02-04",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 27518000000
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-03",
+   "source_id": "src-bde497bf8ea29696",
+   "ticker": "PYPL",
+   "title": "연간 재무 2022-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001633917-26-000024",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 8049000000
+     },
+     "da": {
+      "accn": "0001633917-26-000024",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 963000000
+     },
+     "diluted_eps": {
+      "accn": "0001633917-26-000024",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 5.41
+     },
+     "diluted_shares": {
+      "accn": "0001633917-26-000024",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 968000000
+     },
+     "equity": {
+      "accn": "0001633917-26-000024",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 20256000000
+     },
+     "issuance": {
+      "accn": "0001633917-26-000024",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "ProceedsFromIssuanceOfCommonStock",
+      "val": 117000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001633917-26-000024",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 9987000000
+     },
+     "repurchase": {
+      "accn": "0001633917-26-000024",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 6052000000
+     },
+     "sbc": {
+      "accn": "0001633917-26-000024",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 1002000000
+     }
+    },
+    "v2_period_end": "2025-12-31"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-03",
+   "source_id": "src-9117f1db0f41743e",
+   "ticker": "PYPL",
+   "title": "SEC supplemental annual facts 2025-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001633917.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001633917-26-000024",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 6662000000
+     },
+     "da": {
+      "accn": "0001633917-26-000024",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 1032000000
+     },
+     "diluted_eps": {
+      "accn": "0001633917-26-000024",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 3.99
+     },
+     "diluted_shares": {
+      "accn": "0001633917-26-000024",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1039000000
+     },
+     "equity": {
+      "accn": "0001633917-26-000024",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 20417000000
+     },
+     "issuance": {
+      "accn": "0001633917-26-000024",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "ProceedsFromIssuanceOfCommonStock",
+      "val": 95000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001633917-26-000024",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 9879000000
+     },
+     "repurchase": {
+      "accn": "0001633917-26-000024",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 6047000000
+     },
+     "sbc": {
+      "accn": "0001633917-26-000024",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 1230000000
+     }
+    },
+    "v2_period_end": "2024-12-31"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-03",
+   "source_id": "src-b879bcbc5808a11f",
+   "ticker": "PYPL",
+   "title": "SEC supplemental annual facts 2024-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001633917.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001633917-26-000024",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 9081000000
+     },
+     "da": {
+      "accn": "0001633917-26-000024",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 1072000000
+     },
+     "diluted_eps": {
+      "accn": "0001633917-26-000024",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 3.84
+     },
+     "diluted_shares": {
+      "accn": "0001633917-26-000024",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1107000000
+     },
+     "equity": {
+      "accn": "0001633917-26-000024",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 21051000000
+     },
+     "interest": {
+      "accn": "0001633917-24-000024",
+      "end": "2023-12-31",
+      "filed": "2024-02-08",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2023,
+      "start": "2023-01-01",
+      "tag": "InterestExpense",
+      "val": 347000000
+     },
+     "issuance": {
+      "accn": "0001633917-26-000024",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "ProceedsFromIssuanceOfCommonStock",
+      "val": 127000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001633917-25-000019",
+      "end": "2023-12-31",
+      "filed": "2025-02-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 9676000000
+     },
+     "repurchase": {
+      "accn": "0001633917-26-000024",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 5002000000
+     },
+     "sbc": {
+      "accn": "0001633917-26-000024",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 1475000000
+     }
+    },
+    "v2_period_end": "2023-12-31"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-03",
+   "source_id": "src-18de16512a0ee12a",
+   "ticker": "PYPL",
+   "title": "SEC supplemental annual facts 2023-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001633917.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001633917-25-000019",
+      "end": "2022-12-31",
+      "filed": "2025-02-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2024,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 7776000000
+     },
+     "da": {
+      "accn": "0001633917-25-000019",
+      "end": "2022-12-31",
+      "filed": "2025-02-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 1317000000
+     },
+     "diluted_eps": {
+      "accn": "0001633917-25-000019",
+      "end": "2022-12-31",
+      "filed": "2025-02-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 2.09
+     },
+     "diluted_shares": {
+      "accn": "0001633917-25-000019",
+      "end": "2022-12-31",
+      "filed": "2025-02-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1158000000
+     },
+     "equity": {
+      "accn": "0001633917-26-000024",
+      "end": "2022-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 20274000000
+     },
+     "interest": {
+      "accn": "0001633917-24-000024",
+      "end": "2022-12-31",
+      "filed": "2024-02-08",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2023,
+      "start": "2022-01-01",
+      "tag": "InterestExpense",
+      "val": 304000000
+     },
+     "issuance": {
+      "accn": "0001633917-25-000019",
+      "end": "2022-12-31",
+      "filed": "2025-02-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "ProceedsFromIssuanceOfCommonStock",
+      "val": 143000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001633917-24-000024",
+      "end": "2022-12-31",
+      "filed": "2024-02-08",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 10417000000
+     },
+     "repurchase": {
+      "accn": "0001633917-25-000019",
+      "end": "2022-12-31",
+      "filed": "2025-02-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 4199000000
+     },
+     "sbc": {
+      "accn": "0001633917-25-000019",
+      "end": "2022-12-31",
+      "filed": "2025-02-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 1261000000
+     }
+    },
+    "v2_period_end": "2022-12-31"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-03",
+   "source_id": "src-09bb7c5868a7b9fa",
+   "ticker": "PYPL",
+   "title": "SEC supplemental annual facts 2022-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001633917.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 75803000000,
+    "capex": 908000000,
+    "cfo": 5797000000,
+    "equity": 21727000000,
+    "liabilities": 54076000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 4169000000,
+    "operating_income": 4262000000,
+    "period_end": "2021-12-31",
+    "period_start": "2021-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001633917-23-000033",
+      "end": "2021-12-31",
+      "filed": "2023-02-10",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001633917-24-000024",
+      "end": "2021-12-31",
+      "filed": "2024-02-08",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001633917-24-000024",
+      "end": "2021-12-31",
+      "filed": "2024-02-08",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001633917-25-000019",
+      "end": "2021-12-31",
+      "filed": "2025-02-04",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001633917-23-000033",
+      "end": "2021-12-31",
+      "filed": "2023-02-10",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001633917-24-000024",
+      "end": "2021-12-31",
+      "filed": "2024-02-08",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001633917-24-000024",
+      "end": "2021-12-31",
+      "filed": "2024-02-08",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001633917-24-000024",
+      "end": "2021-12-31",
+      "filed": "2024-02-08",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 25371000000
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2025-02-04",
+   "source_id": "src-cf19ac3fec5a2172",
+   "ticker": "PYPL",
+   "title": "연간 재무 2021-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001633917-24-000024",
+      "end": "2021-12-31",
+      "filed": "2024-02-08",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2023,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 5197000000
+     },
+     "da": {
+      "accn": "0001633917-24-000024",
+      "end": "2021-12-31",
+      "filed": "2024-02-08",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 1265000000
+     },
+     "diluted_eps": {
+      "accn": "0001633917-24-000024",
+      "end": "2021-12-31",
+      "filed": "2024-02-08",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 3.52
+     },
+     "diluted_shares": {
+      "accn": "0001633917-24-000024",
+      "end": "2021-12-31",
+      "filed": "2024-02-08",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1186000000
+     },
+     "equity": {
+      "accn": "0001633917-25-000019",
+      "end": "2021-12-31",
+      "filed": "2025-02-04",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2024,
+      "tag": "StockholdersEquity",
+      "val": 21727000000
+     },
+     "interest": {
+      "accn": "0001633917-24-000024",
+      "end": "2021-12-31",
+      "filed": "2024-02-08",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "InterestExpense",
+      "val": 232000000
+     },
+     "issuance": {
+      "accn": "0001633917-24-000024",
+      "end": "2021-12-31",
+      "filed": "2024-02-08",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "ProceedsFromIssuanceOfCommonStock",
+      "val": 162000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001633917-23-000033",
+      "end": "2021-12-31",
+      "filed": "2023-02-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 8049000000
+     },
+     "repurchase": {
+      "accn": "0001633917-24-000024",
+      "end": "2021-12-31",
+      "filed": "2024-02-08",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 3373000000
+     },
+     "sbc": {
+      "accn": "0001633917-24-000024",
+      "end": "2021-12-31",
+      "filed": "2024-02-08",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 1376000000
+     }
+    },
+    "v2_period_end": "2021-12-31"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2025-02-04",
+   "source_id": "src-30a0cccc800402a7",
+   "ticker": "PYPL",
+   "title": "SEC supplemental annual facts 2021-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001633917.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "sec_sic": 7389
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-b850b5ef89d88d35",
+   "ticker": "PYPL",
+   "title": "SEC industry classification",
+   "url": "https://data.sec.gov/submissions/CIK0001633917.json",
+   "verified": false
+  }
+ ],
+ "ticker": "PYPL"
+}

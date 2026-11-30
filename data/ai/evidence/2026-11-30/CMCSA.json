@@ -1,0 +1,1370 @@
+{
+ "built_at": "2026-11-30T01:29:34.516230+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-29T23:09:00+00:00",
+   "source_id": "src-1bea7776bdcdce6e",
+   "ticker": "CMCSA",
+   "title": "Disney Flops at Holiday Box Office. Movie Studios Are Still Eyeing a Record Year.",
+   "url": "https://finance.yahoo.com/m/3f141ada-e3d3-33ec-9b49-f9354816f2ea/disney-flops-at-holiday-box.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-28T16:07:00+00:00",
+   "source_id": "src-def95dbcaec492bd",
+   "ticker": "CMCSA",
+   "title": "Macy's 100-year tradition gets a $1 million advertising twist",
+   "url": "https://www.thestreet.com/investing/macys-100-year-tradition-gets-a-1-million-advertising-twist?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T18:29:54+00:00",
+   "source_id": "src-a415721fd9748c6c",
+   "ticker": "CMCSA",
+   "title": "David Einhorn Bought These 3 Dividend Stocks Last Quarter",
+   "url": "https://www.tikr.com/blog/david-einhorn-bought-these-3-dividend-stocks-last-quarter?ref=yahoofinancedividend&tlnk=yf-261127-g6gmfpf3&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T18:19:25+00:00",
+   "source_id": "src-b0db3fac5c10c81f",
+   "ticker": "CMCSA",
+   "title": "Is Charter Stock Worth More Than Its Competitors?",
+   "url": "https://www.trefis.com/stock/chtr/articles/629350/is-charter-stock-worth-more-than-its-competitors/2026-11-27?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T16:30:09+00:00",
+   "source_id": "src-5eb2c37f1260b40e",
+   "ticker": "CMCSA",
+   "title": "Liberty Global (LBTYB) Stock Is Up 9.5% Today in Broad Market Rally",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/liberty-global-lbtyb-stock-9-163009971.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 684984198.0252647,
+    "avg_vol20": 27712440.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 32.47999954223633,
+    "last_close": 26.079999923706055,
+    "last_date": "2026-11-27",
+    "low52": 20.65999984741211,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.042613749440507664,
+    "ret_1m": 0.20908670805238927,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "market",
+   "published_at": "2026-11-27",
+   "source_id": "src-be02d2d0e78a0d1e",
+   "ticker": "CMCSA",
+   "title": "시세 요약 2026-11-27",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T19:20:32+00:00",
+   "source_id": "src-c31016d2d5e038d9",
+   "ticker": "CMCSA",
+   "title": "A 72-Year-Old With $1,000,000 in Comcast, Noble and First Interstate BancSystem Collects $4,323 a Month in Dividends. How Safe Is Each Check?",
+   "url": "https://www.tikr.com/blog/a-72-year-old-with-1000000-in-comcast-noble-and-first-interstate-bancsystem-collects-4385-a-month-in-dividends-how-safe-is-each-check?ref=yahoofinancedividend&tlnk=yf-261126-hrr93vmw&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T17:42:28+00:00",
+   "source_id": "src-c2ca1cca6b848663",
+   "ticker": "CMCSA",
+   "title": "NFL's Thanksgiving Boom Raises Stakes for Disney, Netflix",
+   "url": "https://finance.yahoo.com/media-advertising/articles/nfls-thanksgiving-boom-raises-stakes-174228885.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T04:39:02+00:00",
+   "source_id": "src-517e9f5f1db8b7bf",
+   "ticker": "CMCSA",
+   "title": "Comcast (CMCSA) Stock May Be A Bargain After Gaming Network News",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/comcast-cmcsa-stock-may-bargain-043902377.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T01:18:44+00:00",
+   "source_id": "src-3bb3fbe62a5d2925",
+   "ticker": "CMCSA",
+   "title": "Comcast (CMCSA) Expands Xfinity Fiber Network, Is It Still 9% Below Fair Value?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/comcast-cmcsa-expands-xfinity-fiber-011844020.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T20:12:32+00:00",
+   "source_id": "src-19c1606fbd085257",
+   "ticker": "CMCSA",
+   "title": "Xfinity Price Increase Could Be A Game Changer For Comcast (CMCSA)",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/xfinity-price-increase-could-game-201232882.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T18:00:17+00:00",
+   "source_id": "src-6bd278821abe66b3",
+   "ticker": "CMCSA",
+   "title": "Charter Communications (CHTR) Stock Is Up 7.4% Today Without Company News",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/charter-communications-chtr-stock-7-180017476.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T15:58:18+00:00",
+   "source_id": "src-6d8575e18e0fac84",
+   "ticker": "CMCSA",
+   "title": "Do Comcast's Dividends Make Up For A Lagging Stock?",
+   "url": "https://www.trefis.com/stock/cmcsa/articles/628949/do-comcast-s-dividends-make-up-for-a-lagging-stock/2026-11-25?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T17:37:00+00:00",
+   "source_id": "src-b951f565b12d1b68",
+   "ticker": "CMCSA",
+   "title": "Comcast customers face unexpected change to their monthly bills",
+   "url": "https://www.thestreet.com/retail/comcast-xfinity-price-increases-december-2026?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T17:31:02+00:00",
+   "source_id": "src-a51c5bb926bdd7bf",
+   "ticker": "CMCSA",
+   "title": "Liberty Global (LBTYB) Stock Is Down 6.2% Today Without Company News",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/liberty-global-lbtyb-stock-down-173102557.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T16:59:26+00:00",
+   "source_id": "src-25a4538ccdf5d4f3",
+   "ticker": "CMCSA",
+   "title": "The 3 Highest-Yielding Dividend Stocks Among David Einhorn’s Top Holdings",
+   "url": "https://www.tikr.com/blog/the-3-highest-yielding-dividend-stocks-among-david-einhorns-top-holdings?ref=yahoofinancedividend&tlnk=yf-261124-g79vjjw7&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0001628280-26-066863",
+      "end": "2026-09-30",
+      "filed": "2026-10-22",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001628280-26-066863",
+      "end": "2026-09-30",
+      "filed": "2026-10-22",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0001628280-26-066863",
+      "end": "2026-09-30",
+      "filed": "2026-10-22",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001628280-26-066863",
+      "end": "2026-09-30",
+      "filed": "2026-10-22",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001628280-26-066863",
+      "end": "2026-09-30",
+      "filed": "2026-10-22",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "shares_as_of": "2009-12-31",
+    "shares_outstanding": 2063073161,
+    "shares_provenance": {
+     "accn": "0001193125-10-037551",
+     "end": "2009-12-31",
+     "filed": "2010-02-23",
+     "form": "10-K",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "capex": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 8311000000
+     },
+     "cfo": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 22886000000
+     },
+     "net_income": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 9148000000
+     },
+     "operating_income": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 14616000000
+     },
+     "revenue": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 90695000000
+     }
+    },
+    "ytd_quarter_end": "2026-09-30"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2026-10-22",
+   "source_id": "src-383fcce6c4e0fe0f",
+   "ticker": "CMCSA",
+   "title": "주식수와 최근 10-Q 누계 2026-09-30 (SEC)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-22",
+   "source_id": "src-f8c2167a86a438dd",
+   "ticker": "CMCSA",
+   "title": "10-Q 2026-10-22",
+   "url": "https://www.sec.gov/Archives/edgar/data/1166691/000162828026066863/cmcsa-20260930.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-22",
+   "source_id": "src-46091bcd92e9a459",
+   "ticker": "CMCSA",
+   "title": "8-K 2026-10-22",
+   "url": "https://www.sec.gov/Archives/edgar/data/1166691/000162828026066783/cmcsa-20261022.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-23",
+   "source_id": "src-0ce18a39105280f9",
+   "ticker": "CMCSA",
+   "title": "10-Q 2026-07-23",
+   "url": "https://www.sec.gov/Archives/edgar/data/1166691/000162828026049360/cmcsa-20260630.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-23",
+   "source_id": "src-755c6102559e6397",
+   "ticker": "CMCSA",
+   "title": "8-K 2026-07-23",
+   "url": "https://www.sec.gov/Archives/edgar/data/1166691/000162828026049274/cmcsa-20260723.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-29",
+   "source_id": "src-c81f033827bccf44",
+   "ticker": "CMCSA",
+   "title": "8-K 2026-06-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010326009591/dp249094_8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-12",
+   "source_id": "src-b467f20c3e59719f",
+   "ticker": "CMCSA",
+   "title": "8-K 2026-06-12",
+   "url": "https://www.sec.gov/Archives/edgar/data/1166691/000162828026042848/cmcsa-20260610.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-03",
+   "source_id": "src-431a496240b673d9",
+   "ticker": "CMCSA",
+   "title": "8-K 2026-06-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010326008429/dp247907_8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-02",
+   "source_id": "src-4a3cc1d3d513a637",
+   "ticker": "CMCSA",
+   "title": "8-K 2026-06-02",
+   "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010326008329/dp247761_8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-05-27",
+   "source_id": "src-6788ef70c2a310cd",
+   "ticker": "CMCSA",
+   "title": "8-K 2026-05-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/1166691/000095010326007759/dp247217_8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "filing",
+   "published_at": "2026-04-23",
+   "source_id": "src-efa1f32be63e9e17",
+   "ticker": "CMCSA",
+   "title": "10-Q 2026-04-23",
+   "url": "https://www.sec.gov/Archives/edgar/data/1166691/000162828026026805/cmcsa-20260331.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 272631000000,
+    "capex": 11750000000,
+    "cfo": 33643000000,
+    "equity": 96903000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 19998000000,
+    "operating_income": 20672000000,
+    "period_end": "2025-12-31",
+    "period_start": "2025-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001628280-26-004994",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001628280-26-004994",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001628280-26-004994",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001628280-26-004994",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0001628280-26-004994",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001628280-26-004994",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001628280-26-004994",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 123707000000
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-03",
+   "source_id": "src-d142b17ca8fb15ae",
+   "ticker": "CMCSA",
+   "title": "연간 재무 2025-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1166691/000162828026004994/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 266211000000,
+    "capex": 12181000000,
+    "cfo": 27673000000,
+    "equity": 85560000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 16192000000,
+    "operating_income": 23297000000,
+    "period_end": "2024-12-31",
+    "period_start": "2024-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001628280-26-004994",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001628280-26-004994",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001628280-26-004994",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001628280-26-004994",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0001628280-26-004994",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001628280-26-004994",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001628280-26-004994",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 123731000000
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-03",
+   "source_id": "src-6c52f6867e8a3acc",
+   "ticker": "CMCSA",
+   "title": "연간 재무 2024-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1166691/000162828026004994/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 264811000000,
+    "capex": 12242000000,
+    "cfo": 28501000000,
+    "equity": 83226000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 15388000000,
+    "operating_income": 23314000000,
+    "period_end": "2023-12-31",
+    "period_start": "2023-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001166691-25-000011",
+      "end": "2023-12-31",
+      "filed": "2025-01-31",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001628280-26-004994",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001628280-26-004994",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001628280-26-004994",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "net_income": {
+      "accn": "0001628280-26-004994",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001628280-26-004994",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001628280-26-004994",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 121572000000
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-03",
+   "source_id": "src-24982891884c4f99",
+   "ticker": "CMCSA",
+   "title": "연간 재무 2023-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001628280-26-004994",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 9481000000
+     },
+     "da": {
+      "accn": "0001628280-26-004994",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 16210000000
+     },
+     "diluted_eps": {
+      "accn": "0001628280-26-004994",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 5.39
+     },
+     "diluted_shares": {
+      "accn": "0001628280-26-004994",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 3709000000
+     },
+     "equity": {
+      "accn": "0001628280-26-004994",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 96903000000
+     },
+     "repurchase": {
+      "accn": "0001628280-26-004994",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 7155000000
+     },
+     "sbc": {
+      "accn": "0001628280-26-004994",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 1288000000
+     }
+    },
+    "v2_period_end": "2025-12-31"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-03",
+   "source_id": "src-126b72955b5908d0",
+   "ticker": "CMCSA",
+   "title": "SEC supplemental annual facts 2025-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001166691.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001628280-26-004994",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 7322000000
+     },
+     "da": {
+      "accn": "0001628280-26-004994",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 14802000000
+     },
+     "diluted_eps": {
+      "accn": "0001628280-26-004994",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 4.14
+     },
+     "diluted_shares": {
+      "accn": "0001628280-26-004994",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 3908000000
+     },
+     "equity": {
+      "accn": "0001628280-26-004994",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 85560000000
+     },
+     "repurchase": {
+      "accn": "0001628280-26-004994",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 9103000000
+     },
+     "sbc": {
+      "accn": "0001628280-26-004994",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 1288000000
+     }
+    },
+    "v2_period_end": "2024-12-31"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-03",
+   "source_id": "src-9d0a1ad15deb51fc",
+   "ticker": "CMCSA",
+   "title": "SEC supplemental annual facts 2024-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001166691.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001166691-25-000011",
+      "end": "2023-12-31",
+      "filed": "2025-01-31",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 6215000000
+     },
+     "da": {
+      "accn": "0001628280-26-004994",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 14336000000
+     },
+     "diluted_eps": {
+      "accn": "0001628280-26-004994",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 3.71
+     },
+     "diluted_shares": {
+      "accn": "0001628280-26-004994",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 4148000000
+     },
+     "equity": {
+      "accn": "0001166691-25-000011",
+      "end": "2023-12-31",
+      "filed": "2025-01-31",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "StockholdersEquity",
+      "val": 82703000000
+     },
+     "interest": {
+      "accn": "0001166691-24-000011",
+      "end": "2023-12-31",
+      "filed": "2024-01-31",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2023,
+      "start": "2023-01-01",
+      "tag": "InterestExpense",
+      "val": 4087000000
+     },
+     "repurchase": {
+      "accn": "0001628280-26-004994",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 11291000000
+     },
+     "sbc": {
+      "accn": "0001628280-26-004994",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 1241000000
+     }
+    },
+    "v2_period_end": "2023-12-31"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-03",
+   "source_id": "src-2e7e5742c174ad93",
+   "ticker": "CMCSA",
+   "title": "SEC supplemental annual facts 2023-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001166691.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 257275000000,
+    "capex": 10626000000,
+    "cfo": 26413000000,
+    "equity": 81627000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 5370000000,
+    "operating_income": 14041000000,
+    "period_end": "2022-12-31",
+    "period_start": "2022-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001166691-24-000011",
+      "end": "2022-12-31",
+      "filed": "2024-01-31",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001166691-25-000011",
+      "end": "2022-12-31",
+      "filed": "2025-01-31",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001166691-25-000011",
+      "end": "2022-12-31",
+      "filed": "2025-01-31",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001166691-25-000011",
+      "end": "2022-12-31",
+      "filed": "2025-01-31",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "net_income": {
+      "accn": "0001166691-25-000011",
+      "end": "2022-12-31",
+      "filed": "2025-01-31",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001166691-25-000011",
+      "end": "2022-12-31",
+      "filed": "2025-01-31",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001166691-25-000011",
+      "end": "2022-12-31",
+      "filed": "2025-01-31",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 121427000000
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2025-01-31",
+   "source_id": "src-4819a9f684905827",
+   "ticker": "CMCSA",
+   "title": "연간 재무 2022-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001166691-24-000011",
+      "end": "2022-12-31",
+      "filed": "2024-01-31",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 4749000000
+     },
+     "da": {
+      "accn": "0001166691-25-000011",
+      "end": "2022-12-31",
+      "filed": "2025-01-31",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 13821000000
+     },
+     "diluted_eps": {
+      "accn": "0001166691-25-000011",
+      "end": "2022-12-31",
+      "filed": "2025-01-31",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 1.21
+     },
+     "diluted_shares": {
+      "accn": "0001166691-25-000011",
+      "end": "2022-12-31",
+      "filed": "2025-01-31",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 4430000000
+     },
+     "equity": {
+      "accn": "0001166691-24-000011",
+      "end": "2022-12-31",
+      "filed": "2024-01-31",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "StockholdersEquity",
+      "val": 80943000000
+     },
+     "interest": {
+      "accn": "0001166691-24-000011",
+      "end": "2022-12-31",
+      "filed": "2024-01-31",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2023,
+      "start": "2022-01-01",
+      "tag": "InterestExpense",
+      "val": 3896000000
+     },
+     "repurchase": {
+      "accn": "0001166691-25-000011",
+      "end": "2022-12-31",
+      "filed": "2025-01-31",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 13328000000
+     },
+     "sbc": {
+      "accn": "0001166691-25-000011",
+      "end": "2022-12-31",
+      "filed": "2025-01-31",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 1336000000
+     }
+    },
+    "v2_period_end": "2022-12-31"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2025-01-31",
+   "source_id": "src-1a81d624d97f51cd",
+   "ticker": "CMCSA",
+   "title": "SEC supplemental annual facts 2022-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001166691.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 275905000000,
+    "capex": 9174000000,
+    "cfo": 29146000000,
+    "equity": 97490000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 14159000000,
+    "operating_income": 20817000000,
+    "period_end": "2021-12-31",
+    "period_start": "2021-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001166691-23-000010",
+      "end": "2021-12-31",
+      "filed": "2023-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001166691-24-000011",
+      "end": "2021-12-31",
+      "filed": "2024-01-31",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001166691-24-000011",
+      "end": "2021-12-31",
+      "filed": "2024-01-31",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001166691-24-000011",
+      "end": "2021-12-31",
+      "filed": "2024-01-31",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "net_income": {
+      "accn": "0001166691-24-000011",
+      "end": "2021-12-31",
+      "filed": "2024-01-31",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001166691-24-000011",
+      "end": "2021-12-31",
+      "filed": "2024-01-31",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001166691-24-000011",
+      "end": "2021-12-31",
+      "filed": "2024-01-31",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 116385000000
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2024-01-31",
+   "source_id": "src-f10aed498d498f49",
+   "ticker": "CMCSA",
+   "title": "연간 재무 2021-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001166691-23-000010",
+      "end": "2021-12-31",
+      "filed": "2023-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 8711000000
+     },
+     "da": {
+      "accn": "0001166691-24-000011",
+      "end": "2021-12-31",
+      "filed": "2024-01-31",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 13804000000
+     },
+     "diluted_eps": {
+      "accn": "0001166691-24-000011",
+      "end": "2021-12-31",
+      "filed": "2024-01-31",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 3.04
+     },
+     "diluted_shares": {
+      "accn": "0001166691-24-000011",
+      "end": "2021-12-31",
+      "filed": "2024-01-31",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 4654000000
+     },
+     "equity": {
+      "accn": "0001166691-23-000010",
+      "end": "2021-12-31",
+      "filed": "2023-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "StockholdersEquity",
+      "val": 96092000000
+     },
+     "interest": {
+      "accn": "0001166691-24-000011",
+      "end": "2021-12-31",
+      "filed": "2024-01-31",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "InterestExpense",
+      "val": 4281000000
+     },
+     "repurchase": {
+      "accn": "0001166691-24-000011",
+      "end": "2021-12-31",
+      "filed": "2024-01-31",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 4672000000
+     },
+     "sbc": {
+      "accn": "0001166691-24-000011",
+      "end": "2021-12-31",
+      "filed": "2024-01-31",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 1315000000
+     }
+    },
+    "v2_period_end": "2021-12-31"
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": "2024-01-31",
+   "source_id": "src-9624de53952d767e",
+   "ticker": "CMCSA",
+   "title": "SEC supplemental annual facts 2021-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001166691.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "sec_sic": 4841
+   },
+   "fetched_at": "2026-11-30T01:29:34.516230+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-ab40bf101b4a50b6",
+   "ticker": "CMCSA",
+   "title": "SEC industry classification",
+   "url": "https://data.sec.gov/submissions/CIK0001166691.json",
+   "verified": false
+  }
+ ],
+ "ticker": "CMCSA"
+}
