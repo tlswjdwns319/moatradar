@@ -291,7 +291,7 @@ def joint_screen(root, analyses, scores=None, capacity=None):
                                  "score_ids": {au: item.get(au + "_score_id") for au in ("gpt", "claude")},
                                  "requires_ai": any(x.startswith(("gpt_", "claude_")) for x in missing)}
             if pack is not None and q is not None and all(item[au + '_score'] is not None for au in ('gpt', 'claude')):
-                # Price approval belongs to the screening record, not a later valuation round.
+                # The scored evidence sets the executable price ceiling.
                 from .joint_queue import observed_prices
                 px = observed_prices([item], root).get(t)
                 ceilings = {}

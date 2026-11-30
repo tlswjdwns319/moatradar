@@ -9,6 +9,7 @@ from datetime import timedelta
 
 from . import decision as D
 from . import sign as S
+from .screen import JOINT_COMPONENT_MIN, _ok as valid_score_number
 
 AUTHORS = ("gpt", "claude")
 MSG_KINDS = ("rebuttal", "reply", "concession")
@@ -120,12 +121,15 @@ def score_hash(rec):
     return hashlib.sha256(json.dumps(rec, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
-MIN_SCORE_FOR_ORDER = 70
+def score_reference_price(basis):
+    """Positive finite observation from the scored evidence."""
+    price = basis.get("reference_close") if isinstance(basis, dict) else None
+    return price if valid_score_number(price) and price > 0 else None
 
 
 def score_ref_errors(t, authored):
     """basis가 score인 스레드(2026-11-28 사용자 지시: 가격 반영 점수가 기준을 넘으면 별도 분석 승인 없이 주문안): 각 AI의 점수 기록이 실제로 있고,
-    해시와 작성자와 종목이 맞고, 점수 70 이상, hard_risk.cleared true, price_basis.stance buy이며 주문 지정가가 두 기준가 이하인지 확인한다."""
+    해시, 작성자, 종목, 개별 점수 하한, hard_risk.cleared 및 실제 기준가 이하 지정가를 검증한다."""
     err = []
     o = t["order"]
     for who in AUTHORS:
@@ -143,20 +147,20 @@ def score_ref_errors(t, authored):
         if found is None:
             err.append(f"{who} 점수 파일 없음: {ref['analysis_id']}")
             continue
-        pb = found.get("price_basis") or {}
+        reference_price = score_reference_price(found.get("price_basis"))
         hr = found.get("hard_risk") or {}
         sc = found.get("score")
         if found.get("author") != who or found.get("ticker") != o.get("ticker"):
             err.append(f"{who} 점수의 작성자나 종목이 다름")
         elif found.get("score") is None or score_hash(found) != ref["hash"]:
             err.append(f"{who} 점수 해시가 파일과 안 맞음(점수 수정 의심, 재채점은 새 제안)")
-        elif not (isinstance(sc, (int, float)) and not isinstance(sc, bool) and sc >= MIN_SCORE_FOR_ORDER):
-            err.append(f"{who} 점수가 {MIN_SCORE_FOR_ORDER} 미만")
+        elif not (valid_score_number(sc) and JOINT_COMPONENT_MIN <= sc <= 100):
+            err.append(f"{who} 점수가 허용 범위 밖({JOINT_COMPONENT_MIN}~100점)")
         elif hr.get("cleared") is not True:
             err.append(f"{who} hard_risk가 cleared가 아님")
-        elif pb.get("stance") != "buy" or not (isinstance(pb.get("reference_close"), (int, float)) and pb["reference_close"] > 0):
-            err.append(f"{who} price_basis가 buy 기준가가 아님")
-        elif o.get("limit_price") is None or o["limit_price"] > pb["reference_close"]:
+        elif reference_price is None:
+            err.append(f"{who} price_basis 기준가 없음 또는 오류")
+        elif o.get("limit_price") is None or o["limit_price"] > reference_price:
             err.append(f"{who} 기준가보다 높은 지정가")
     return err
 
