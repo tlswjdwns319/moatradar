@@ -570,7 +570,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-30T02:04:27.454035+00:00",
+ "generated_at": "2026-11-30T02:34:01.124321+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -857,7 +857,7 @@
      "authorizes_order": false,
      "band": null,
      "mode": "shadow",
-     "reason": "component_below_70",
+     "reason": "component_below_68",
      "score": 69.26,
      "status": "rejected",
      "target_weight": 0.0,
@@ -1735,12 +1735,15 @@
     },
     "sizing": {
      "authorizes_order": false,
-     "band": null,
+     "band": [
+      0.01,
+      0.03
+     ],
      "mode": "shadow",
-     "reason": "component_below_70",
+     "reason": "price_approval_missing",
      "score": 74.16,
-     "status": "rejected",
-     "target_weight": 0.0,
+     "status": "price_pending",
+     "target_weight": 0.01,
      "version": "sizing-shadow-v1"
     },
     "ticker": "ADBE"
@@ -2812,6 +2815,10 @@
    }
   ],
   "mode": "shadow",
+  "thresholds": {
+   "combined_min": 73,
+   "component_min": 68
+  },
   "version": "screen-shadow-v1.1"
  },
  "journal": {
