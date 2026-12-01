@@ -570,7 +570,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-01T19:31:06.335440+00:00",
+ "generated_at": "2026-12-01T21:40:08.135407+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -4128,6 +4128,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 6310.0,
+     "date": "2026-12-01",
+     "source_id": "src-9fe8fae6a6cfdd15",
+     "ticker": "204620.KQ"
+    },
+    "benchmark": {
+     "close": 83095.0,
+     "date": "2026-12-01",
+     "source_id": "src-356c1b8de2511cd8",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261202-204620",
+    "kind": "passed",
+    "made_at": "2026-12-02",
+    "rationale": null,
+    "reason": "2025 사업보고서 FCF는 영업현금 404.9억에서 설비투자 15.3억원을 뺀 389.5억원이고 시총 약 4434억원(종가 6310 곱하기 7027만주) 대비 FCF 수익률 약 8.8퍼센트다. 매출 1083억에서 1541억으로 42퍼센트 늘고 영업이익률 18.8퍼센트지만 영업현금이 2023년 -81억, 2024년 145억에서 갑자기 커졌고 환급 대행업이라 현금 1059억에 고객 환급 예수금이 섞였는지 팩으로 확인할 수 없다. 흑자 기록도 2023년부터라 짧고 관광 경기 영향이 커서 보유 ADBE 대비 근거가 약해 사지 않고 보류. 3분기 보고서 원문 확인 전에는 재검토 안 함.",
+    "statement": "204620.KQ를 KODEX 200 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "204620.KQ"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 82.55000305175781,
      "date": "2026-11-30",
      "source_id": "src-bc1d0507223d8622",
@@ -4223,6 +4248,31 @@
     "statement": "NKE를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "NKE"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 152.5500030517578,
+     "date": "2026-11-30",
+     "source_id": "src-13e7918b73332c42",
+     "ticker": "NVDA"
+    },
+    "benchmark": {
+     "close": 672.8400268554688,
+     "date": "2026-11-30",
+     "source_id": "src-4396fb45214686f3",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261202-nvda",
+    "kind": "passed",
+    "made_at": "2026-12-02",
+    "rationale": null,
+    "reason": "FY2026(2026-01 결산) FCF는 영업현금 1027.2억에서 설비투자 60.4억달러를 뺀 966.8억달러다. 발행주식수 241억주(2026-08 기준)에 종가 152.55를 곱한 시총 약 3.68조달러 대비 FCF 수익률 약 2.6퍼센트다. 1개월 -28.6퍼센트 하락은 가격은 싸졌어도 하락 원인을 팩으로 설명 못 하고, 보유 ADBE 차감 후 8.7퍼센트와 비교하면 가치 대비 가격이 아직 비싸서 사지 않고 보류.",
+    "statement": "NVDA를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "NVDA"
    },
    {
     "account_id": "claude",
