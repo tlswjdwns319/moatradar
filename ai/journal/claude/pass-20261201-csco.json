@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261201-csco",
+ "kind": "passed",
+ "ticker": "CSCO",
+ "baseline": {
+  "ticker": "CSCO",
+  "date": "2026-11-27",
+  "close": 97.04000091552734,
+  "source_id": "src-3f20e513794ec311"
+ },
+ "reason": "FY2026 FCF는 영업현금 141.8억에서 설비투자 14.1억달러를 뺀 127.7억달러다. 시총 약 3826억달러(종가 97.04 곱하기 39.42억주) 대비 FCF 수익률 약 3.3퍼센트다. 영업이익은 FY2025 117.6억에서 FY2026 153.7억달러로 늘었지만 12개월 +26퍼센트 올라 가격 여유가 크지 않고 최근 1개월 -12퍼센트 하락 원인도 팩으로 확인 못 했다. 보류.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-01",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-11-27",
+  "close": 669.7899780273438,
+  "source_id": "src-13a8b1afe5e9bb53"
+ },
+ "statement": "CSCO를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외)."
+}
