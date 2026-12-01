@@ -1,0 +1,24 @@
+{
+ "entry_id": "hyp-20261201-txn-vs-voo",
+ "kind": "hypothesis",
+ "ticker": "TXN",
+ "baseline": {
+  "ticker": "TXN",
+  "date": "2026-11-30",
+  "close": 284.44000244140625,
+  "source_id": "src-313a79e916698c9f"
+ },
+ "statement": "TXN은 60일 안에 VOO보다 낮은 수익률을 낸다(12개월 +69퍼센트 뒤 FCF 수익률이 시총 대비 1~2퍼센트대라 가격이 회복을 이미 반영했다는 가설).",
+ "expects": "underperform",
+ "horizon_days": 60,
+ "rationale": "2025 FCF 26.0억달러로 시총 대비 약 1.0퍼센트, 2026년 9개월 FCF 59.9억(연환산 안 함)도 2.3퍼센트. 설비투자 부담이 아직 커서 가격이 아날로그 사이클 회복을 앞서 반영했다고 본다. 틀릴 조건: 설비투자 정점 통과와 FCF 급증이 확인되어 재평가되는 경우. 1개월 -9퍼센트라 이미 일부 조정됐을 가능성이 있어 확신은 낮다.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-01",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-11-30",
+  "close": 672.8400268554688,
+  "source_id": "src-4396fb45214686f3"
+ }
+}
