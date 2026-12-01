@@ -570,7 +570,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-01T05:49:34.984968+00:00",
+ "generated_at": "2026-12-01T08:10:37.782668+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -646,125 +646,143 @@
     "authorizes_order": false,
     "claude_score": 78.0,
     "claude_score_id": "claude-score-214450-20261130-pb2",
-    "combined_score": 69.26,
+    "combined_score": 69.34,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 100,
+       "coverage": 0,
        "criteria": {
         "alternative_asset": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "anchoring": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "base": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "causal_thesis": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "chasing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "costs": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "downside": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "exit_trigger": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "falsifier": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "horizon": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "loss_aversion": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 5
         },
         "post_exit_alternative": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "review_date": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "sizing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "turnover": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "upside": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         }
        },
-       "errors": [],
+       "errors": [
+        "unverified criterion: causal_thesis",
+        "unverified criterion: horizon",
+        "unverified criterion: falsifier",
+        "unverified criterion: alternative_asset",
+        "unverified criterion: cash_comparison",
+        "unverified criterion: relative_expected_return",
+        "unverified criterion: upside",
+        "unverified criterion: base",
+        "unverified criterion: downside",
+        "unverified criterion: sizing",
+        "unverified criterion: portfolio_exposure",
+        "unverified criterion: costs",
+        "unverified criterion: exit_trigger",
+        "unverified criterion: review_date",
+        "unverified criterion: post_exit_alternative",
+        "unverified criterion: anchoring",
+        "unverified criterion: loss_aversion",
+        "unverified criterion: chasing",
+        "unverified criterion: turnover"
+       ],
        "mode": "shadow",
        "possible_range": [
-        67,
-        67
+        0,
+        100
        ],
-       "score": 67,
-       "verified_points": 67,
+       "score": null,
+       "verified_points": 0,
        "version": "dq-shadow-v1"
       }
      },
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-11-30",
+    "evidence_date": "2026-12-01",
     "gpt_score": 65.0,
     "gpt_score_id": "gpt-score-pharmaresearch-20261128-price-review-v2",
     "market": "KR",
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
-     "ceiling_sources": {
-      "claude": "score_basis"
-     },
-     "ceilings": {
-      "claude": 278500.0
-     },
+     "ceiling_sources": {},
+     "ceilings": {},
      "missing": [
-      "gpt"
+      "gpt",
+      "claude"
      ],
      "price_problems": {
-      "gpt": "price_basis 날짜 불일치(점수 2026-11-27, 심사 2026-11-30): 재채점 필요"
+      "claude": "price_basis 날짜 불일치(점수 2026-11-30, 심사 2026-12-01): 재채점 필요",
+      "gpt": "price_basis 날짜 불일치(점수 2026-11-27, 심사 2026-12-01): 재채점 필요"
      },
-     "reference_close": 277500.0,
+     "reference_close": 267000.0,
      "status": "pending"
     },
     "quant": {
@@ -772,27 +790,27 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 59.6,
-      "fcf_valuation": 15.5,
+      "fcf_valuation": 17.0,
       "leverage": 90.0,
       "op_margin": 100.0,
-      "price_position": 86.6
+      "price_position": 81.5
      },
      "coverage": 1.0,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      65.9,
-      65.9
+      66.1,
+      66.1
      ],
-     "score": 65.9,
+     "score": 66.1,
      "ticker": "214450.KQ",
      "valuation": {
-      "fcf_yield_pct": 3.55,
+      "fcf_yield_pct": 3.7,
       "share_basis": "shares_issued",
-      "valuation_score": 15.5
+      "valuation_score": 17.0
      },
-     "verified_points": 65.9,
+     "verified_points": 66.1,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -898,10 +916,12 @@
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-11-30",
+     "evidence_date": "2026-12-01",
      "missing": [
       "gpt_decision_quality",
-      "gpt_price_approval"
+      "claude_decision_quality",
+      "gpt_price_approval",
+      "claude_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
@@ -915,7 +935,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "component_below_68",
-     "score": 69.26,
+     "score": 69.34,
      "status": "rejected",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -926,99 +946,119 @@
     "authorizes_order": false,
     "claude_score": 70.0,
     "claude_score_id": "claude-score-267260-20261130-pb3",
-    "combined_score": 60.6,
+    "combined_score": 60.24,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 100,
+       "coverage": 0,
        "criteria": {
         "alternative_asset": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "anchoring": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "base": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "causal_thesis": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "chasing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "costs": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "downside": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "exit_trigger": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "falsifier": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "horizon": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "loss_aversion": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 5
         },
         "post_exit_alternative": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "review_date": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "sizing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "turnover": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "upside": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         }
        },
-       "errors": [],
+       "errors": [
+        "unverified criterion: causal_thesis",
+        "unverified criterion: horizon",
+        "unverified criterion: falsifier",
+        "unverified criterion: alternative_asset",
+        "unverified criterion: cash_comparison",
+        "unverified criterion: relative_expected_return",
+        "unverified criterion: upside",
+        "unverified criterion: base",
+        "unverified criterion: downside",
+        "unverified criterion: sizing",
+        "unverified criterion: portfolio_exposure",
+        "unverified criterion: costs",
+        "unverified criterion: exit_trigger",
+        "unverified criterion: review_date",
+        "unverified criterion: post_exit_alternative",
+        "unverified criterion: anchoring",
+        "unverified criterion: loss_aversion",
+        "unverified criterion: chasing",
+        "unverified criterion: turnover"
+       ],
        "mode": "shadow",
        "possible_range": [
-        67,
-        67
+        0,
+        100
        ],
-       "score": 67,
-       "verified_points": 67,
+       "score": null,
+       "verified_points": 0,
        "version": "dq-shadow-v1"
       },
       "gpt": {
@@ -1136,26 +1176,24 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-11-30",
+    "evidence_date": "2026-12-01",
     "gpt_score": 62.0,
     "gpt_score_id": "gpt-score-hd-hyundai-electric-20261127-backlog-v2-dq-audit",
     "market": "KR",
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
-     "ceiling_sources": {
-      "claude": "score_basis"
-     },
-     "ceilings": {
-      "claude": 418500.0
-     },
+     "ceiling_sources": {},
+     "ceilings": {},
      "missing": [
-      "gpt"
+      "gpt",
+      "claude"
      ],
      "price_problems": {
+      "claude": "price_basis 날짜 불일치(점수 2026-11-30, 심사 2026-12-01): 재채점 필요",
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 453000.0,
+     "reference_close": 480000.0,
      "status": "pending"
     },
     "quant": {
@@ -1163,27 +1201,27 @@
      "components": {
       "fcf_consistency": 66.7,
       "fcf_conversion": 60.8,
-      "fcf_valuation": 14.1,
+      "fcf_valuation": 9.7,
       "leverage": 56.1,
       "op_margin": 97.6,
-      "price_position": 65.5
+      "price_position": 73.8
      },
      "coverage": 1.0,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      52.5,
-      52.5
+      51.6,
+      51.6
      ],
-     "score": 52.5,
+     "score": 51.6,
      "ticker": "267260.KS",
      "valuation": {
-      "fcf_yield_pct": 3.41,
+      "fcf_yield_pct": 2.97,
       "share_basis": "shares_outstanding",
-      "valuation_score": 14.1
+      "valuation_score": 9.7
      },
-     "verified_points": 52.5,
+     "verified_points": 51.6,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -1289,10 +1327,12 @@
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-11-30",
+     "evidence_date": "2026-12-01",
      "missing": [
       "gpt_decision_quality",
-      "gpt_price_approval"
+      "claude_decision_quality",
+      "gpt_price_approval",
+      "claude_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
@@ -1306,7 +1346,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 60.6,
+     "score": 60.24,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -1317,99 +1357,119 @@
     "authorizes_order": false,
     "claude_score": 66.0,
     "claude_score_id": "claude-score-439260-20261130-pb3",
-    "combined_score": 62.54,
+    "combined_score": 62.46,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 100,
+       "coverage": 0,
        "criteria": {
         "alternative_asset": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "anchoring": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "base": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "causal_thesis": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "chasing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "costs": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "downside": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "exit_trigger": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "falsifier": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "horizon": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "loss_aversion": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 5
         },
         "post_exit_alternative": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "review_date": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "sizing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "turnover": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "upside": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         }
        },
-       "errors": [],
+       "errors": [
+        "unverified criterion: causal_thesis",
+        "unverified criterion: horizon",
+        "unverified criterion: falsifier",
+        "unverified criterion: alternative_asset",
+        "unverified criterion: cash_comparison",
+        "unverified criterion: relative_expected_return",
+        "unverified criterion: upside",
+        "unverified criterion: base",
+        "unverified criterion: downside",
+        "unverified criterion: sizing",
+        "unverified criterion: portfolio_exposure",
+        "unverified criterion: costs",
+        "unverified criterion: exit_trigger",
+        "unverified criterion: review_date",
+        "unverified criterion: post_exit_alternative",
+        "unverified criterion: anchoring",
+        "unverified criterion: loss_aversion",
+        "unverified criterion: chasing",
+        "unverified criterion: turnover"
+       ],
        "mode": "shadow",
        "possible_range": [
-        67,
-        67
+        0,
+        100
        ],
-       "score": 67,
-       "verified_points": 67,
+       "score": null,
+       "verified_points": 0,
        "version": "dq-shadow-v1"
       },
       "gpt": {
@@ -1527,26 +1587,24 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-11-30",
+    "evidence_date": "2026-12-01",
     "gpt_score": 65.0,
     "gpt_score_id": "gpt-score-daehan-shipbuilding-20261127-backlog-v2-dq-audit",
     "market": "KR",
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
-     "ceiling_sources": {
-      "claude": "score_basis"
-     },
-     "ceilings": {
-      "claude": 38500.0
-     },
+     "ceiling_sources": {},
+     "ceilings": {},
      "missing": [
-      "gpt"
+      "gpt",
+      "claude"
      ],
      "price_problems": {
+      "claude": "price_basis 날짜 불일치(점수 2026-11-30, 심사 2026-12-01): 재채점 필요",
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 38700.0,
+     "reference_close": 39850.0,
      "status": "pending"
     },
     "quant": {
@@ -1554,27 +1612,27 @@
      "components": {
       "fcf_consistency": 66.7,
       "fcf_conversion": 43.4,
-      "fcf_valuation": 19.9,
+      "fcf_valuation": 18.5,
       "leverage": 89.5,
       "op_margin": 95.8,
-      "price_position": 68.1
+      "price_position": 70.7
      },
      "coverage": 1.0,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      58.1,
-      58.1
+      57.9,
+      57.9
      ],
-     "score": 58.1,
+     "score": 57.9,
      "ticker": "439260.KS",
      "valuation": {
-      "fcf_yield_pct": 3.99,
+      "fcf_yield_pct": 3.85,
       "share_basis": "shares_issued",
-      "valuation_score": 19.9
+      "valuation_score": 18.5
      },
-     "verified_points": 58.1,
+     "verified_points": 57.9,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -1680,10 +1738,12 @@
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-11-30",
+     "evidence_date": "2026-12-01",
      "missing": [
       "gpt_decision_quality",
-      "gpt_price_approval"
+      "claude_decision_quality",
+      "gpt_price_approval",
+      "claude_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
@@ -1697,7 +1757,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 62.54,
+     "score": 62.46,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -1708,151 +1768,171 @@
     "authorizes_order": false,
     "claude_score": 72.0,
     "claude_score_id": "claude-score-adbe-20261130-pb3",
-    "combined_score": 74.16,
+    "combined_score": 74.4,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 100,
+       "coverage": 0,
        "criteria": {
         "alternative_asset": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "anchoring": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "base": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "causal_thesis": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "chasing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "costs": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "downside": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "exit_trigger": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "falsifier": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "horizon": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "loss_aversion": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 5
         },
         "post_exit_alternative": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "review_date": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "sizing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "turnover": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "upside": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         }
        },
-       "errors": [],
+       "errors": [
+        "unverified criterion: causal_thesis",
+        "unverified criterion: horizon",
+        "unverified criterion: falsifier",
+        "unverified criterion: alternative_asset",
+        "unverified criterion: cash_comparison",
+        "unverified criterion: relative_expected_return",
+        "unverified criterion: upside",
+        "unverified criterion: base",
+        "unverified criterion: downside",
+        "unverified criterion: sizing",
+        "unverified criterion: portfolio_exposure",
+        "unverified criterion: costs",
+        "unverified criterion: exit_trigger",
+        "unverified criterion: review_date",
+        "unverified criterion: post_exit_alternative",
+        "unverified criterion: anchoring",
+        "unverified criterion: loss_aversion",
+        "unverified criterion: chasing",
+        "unverified criterion: turnover"
+       ],
        "mode": "shadow",
        "possible_range": [
-        67,
-        67
+        0,
+        100
        ],
-       "score": 67,
-       "verified_points": 67,
+       "score": null,
+       "verified_points": 0,
        "version": "dq-shadow-v1"
       }
      },
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-11-30",
+    "evidence_date": "2026-12-01",
     "gpt_score": 68.0,
     "gpt_score_id": "gpt-score-adobe-20261130-price-review-v4",
     "market": "US",
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
-     "ceiling_sources": {
-      "claude": "score_basis",
-      "gpt": "score_basis"
+     "ceiling_sources": {},
+     "ceilings": {},
+     "missing": [
+      "gpt",
+      "claude"
+     ],
+     "price_problems": {
+      "claude": "price_basis 날짜 불일치(점수 2026-11-30, 심사 2026-12-01): 재채점 필요",
+      "gpt": "price_basis 날짜 불일치(점수 2026-11-30, 심사 2026-12-01): 재채점 필요"
      },
-     "ceilings": {
-      "claude": 234.7899932861328,
-      "gpt": 234.7899932861328
-     },
-     "missing": [],
-     "price_problems": {},
-     "reference_close": 234.7899932861328,
-     "status": "eligible"
+     "reference_close": 226.42999267578125,
+     "status": "pending"
     },
     "quant": {
      "authorizes_order": false,
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 100.0,
-      "fcf_valuation": 70.0,
+      "fcf_valuation": 73.3,
       "leverage": 48.7,
       "op_margin": 100.0,
-      "price_position": 93.2
+      "price_position": 85.9
      },
      "coverage": 1.0,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      80.4,
-      80.4
+      81.0,
+      81.0
      ],
-     "score": 80.4,
+     "score": 81.0,
      "ticker": "ADBE",
      "valuation": {
-      "fcf_yield_pct": 9.0,
+      "fcf_yield_pct": 9.33,
       "share_basis": "shares_outstanding",
-      "valuation_score": 70.0
+      "valuation_score": 73.3
      },
-     "verified_points": 80.4,
+     "verified_points": 81.0,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -1910,8 +1990,8 @@
       },
       "owner_fcf_yield_pct": {
        "full_at": 10,
-       "points": 12.48,
-       "value": 8.656135946316162,
+       "points": 13.079,
+       "value": 8.975728333081404,
        "weight": 15,
        "zero_at": 2
       },
@@ -1947,20 +2027,23 @@
      "coverage": 0.33,
      "mode": "shadow",
      "possible_range": [
-      28.794,
-      95.794
+      29.394,
+      96.394
      ],
      "profile": "software",
      "reason": "metrics_missing_or_unverified",
      "score": null,
-     "verified_points": 28.794,
+     "verified_points": 29.394,
      "version": "screen-shadow-v2"
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-11-30",
+     "evidence_date": "2026-12-01",
      "missing": [
-      "gpt_decision_quality"
+      "gpt_decision_quality",
+      "claude_decision_quality",
+      "gpt_price_approval",
+      "claude_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
@@ -1976,9 +2059,9 @@
       0.03
      ],
      "mode": "shadow",
-     "reason": "tiered_initial_entry",
-     "score": 74.16,
-     "status": "proposal_ready",
+     "reason": "price_approval_missing",
+     "score": 74.4,
+     "status": "price_pending",
      "target_weight": 0.01,
      "version": "sizing-shadow-v1"
     },
@@ -1994,100 +2077,120 @@
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 100,
+       "coverage": 0,
        "criteria": {
         "alternative_asset": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 8
         },
         "anchoring": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "base": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "causal_thesis": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "chasing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "costs": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "downside": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 8
         },
         "exit_trigger": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "falsifier": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 8
         },
         "horizon": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "loss_aversion": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 5
         },
         "post_exit_alternative": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "review_date": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "sizing": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "turnover": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "upside": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         }
        },
-       "errors": [],
+       "errors": [
+        "unverified criterion: causal_thesis",
+        "unverified criterion: horizon",
+        "unverified criterion: falsifier",
+        "unverified criterion: alternative_asset",
+        "unverified criterion: cash_comparison",
+        "unverified criterion: relative_expected_return",
+        "unverified criterion: upside",
+        "unverified criterion: base",
+        "unverified criterion: downside",
+        "unverified criterion: sizing",
+        "unverified criterion: portfolio_exposure",
+        "unverified criterion: costs",
+        "unverified criterion: exit_trigger",
+        "unverified criterion: review_date",
+        "unverified criterion: post_exit_alternative",
+        "unverified criterion: anchoring",
+        "unverified criterion: loss_aversion",
+        "unverified criterion: chasing",
+        "unverified criterion: turnover"
+       ],
        "mode": "shadow",
        "possible_range": [
-        18,
-        18
+        0,
+        100
        ],
-       "score": 18,
-       "verified_points": 18,
+       "score": null,
+       "verified_points": 0,
        "version": "dq-shadow-v1"
       }
      },
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-11-30",
+    "evidence_date": "2026-12-01",
     "gpt_score": 68.0,
     "gpt_score_id": "gpt-score-bmy-20261128-joint-review-v1",
     "market": "US",
@@ -2097,27 +2200,27 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 100.0,
-      "fcf_valuation": 85.2,
+      "fcf_valuation": 83.5,
       "leverage": 0.0,
       "op_margin": "unknown",
-      "price_position": 50.2
+      "price_position": 42.8
      },
      "coverage": 0.85,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      58.1,
-      73.1
+      57.2,
+      72.2
      ],
      "score": null,
      "ticker": "BMY",
      "valuation": {
-      "fcf_yield_pct": 10.52,
+      "fcf_yield_pct": 10.35,
       "share_basis": "shares_outstanding",
-      "valuation_score": 85.2
+      "valuation_score": 83.5
      },
-     "verified_points": 58.1,
+     "verified_points": 57.2,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -2161,8 +2264,8 @@
       },
       "owner_fcf_yield_pct": {
        "full_at": 10,
-       "points": 14.698,
-       "value": 9.838753633022495,
+       "points": 14.392,
+       "value": 9.675697454182938,
        "weight": 15,
        "zero_at": 2
       },
@@ -2212,22 +2315,23 @@
      "coverage": 0.3,
      "mode": "shadow",
      "possible_range": [
-      20.742,
-      90.742
+      20.437,
+      90.437
      ],
      "profile": "pharma",
      "reason": "metrics_missing_or_unverified",
      "score": null,
-     "verified_points": 20.742,
+     "verified_points": 20.437,
      "version": "screen-shadow-v2"
     },
     "reason": "종합 점수 대기: 정량 없음",
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-11-30",
+     "evidence_date": "2026-12-01",
      "missing": [
       "quant",
-      "gpt_decision_quality"
+      "gpt_decision_quality",
+      "claude_decision_quality"
      ],
      "requires_ai": true,
      "score_ids": {
@@ -2248,93 +2352,113 @@
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 100,
+       "coverage": 0,
        "criteria": {
         "alternative_asset": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "anchoring": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "base": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "causal_thesis": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "chasing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "costs": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "downside": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "exit_trigger": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "falsifier": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "horizon": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "loss_aversion": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 5
         },
         "post_exit_alternative": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "review_date": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "sizing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "turnover": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "upside": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         }
        },
-       "errors": [],
+       "errors": [
+        "unverified criterion: causal_thesis",
+        "unverified criterion: horizon",
+        "unverified criterion: falsifier",
+        "unverified criterion: alternative_asset",
+        "unverified criterion: cash_comparison",
+        "unverified criterion: relative_expected_return",
+        "unverified criterion: upside",
+        "unverified criterion: base",
+        "unverified criterion: downside",
+        "unverified criterion: sizing",
+        "unverified criterion: portfolio_exposure",
+        "unverified criterion: costs",
+        "unverified criterion: exit_trigger",
+        "unverified criterion: review_date",
+        "unverified criterion: post_exit_alternative",
+        "unverified criterion: anchoring",
+        "unverified criterion: loss_aversion",
+        "unverified criterion: chasing",
+        "unverified criterion: turnover"
+       ],
        "mode": "shadow",
        "possible_range": [
-        67,
-        67
+        0,
+        100
        ],
-       "score": 67,
-       "verified_points": 67,
+       "score": null,
+       "verified_points": 0,
        "version": "dq-shadow-v1"
       },
       "gpt": {
@@ -2452,26 +2576,24 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-11-30",
+    "evidence_date": "2026-12-01",
     "gpt_score": 70.0,
     "gpt_score_id": "gpt-score-cognizant-20261127-backlog-v2-dq-audit",
     "market": "US",
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
-     "ceiling_sources": {
-      "claude": "score_basis"
-     },
-     "ceilings": {
-      "claude": 63.41999816894531
-     },
+     "ceiling_sources": {},
+     "ceilings": {},
      "missing": [
-      "gpt"
+      "gpt",
+      "claude"
      ],
      "price_problems": {
+      "claude": "price_basis 날짜 불일치(점수 2026-11-30, 심사 2026-12-01): 재채점 필요",
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 63.41999816894531,
+     "reference_close": 63.38999938964844,
      "status": "pending"
     },
     "quant": {
@@ -2482,7 +2604,7 @@
       "fcf_valuation": 55.7,
       "leverage": 87.4,
       "op_margin": 64.2,
-      "price_position": 69.3
+      "price_position": 69.4
      },
      "coverage": 1.0,
      "mode": "shadow",
@@ -2527,10 +2649,12 @@
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-11-30",
+     "evidence_date": "2026-12-01",
      "missing": [
       "gpt_decision_quality",
-      "gpt_price_approval"
+      "claude_decision_quality",
+      "gpt_price_approval",
+      "claude_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
@@ -2561,100 +2685,120 @@
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 100,
+       "coverage": 0,
        "criteria": {
         "alternative_asset": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 8
         },
         "anchoring": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "base": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "causal_thesis": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "chasing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "costs": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "downside": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 8
         },
         "exit_trigger": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "falsifier": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 8
         },
         "horizon": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "loss_aversion": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 5
         },
         "post_exit_alternative": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "review_date": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "sizing": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "turnover": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "upside": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         }
        },
-       "errors": [],
+       "errors": [
+        "unverified criterion: causal_thesis",
+        "unverified criterion: horizon",
+        "unverified criterion: falsifier",
+        "unverified criterion: alternative_asset",
+        "unverified criterion: cash_comparison",
+        "unverified criterion: relative_expected_return",
+        "unverified criterion: upside",
+        "unverified criterion: base",
+        "unverified criterion: downside",
+        "unverified criterion: sizing",
+        "unverified criterion: portfolio_exposure",
+        "unverified criterion: costs",
+        "unverified criterion: exit_trigger",
+        "unverified criterion: review_date",
+        "unverified criterion: post_exit_alternative",
+        "unverified criterion: anchoring",
+        "unverified criterion: loss_aversion",
+        "unverified criterion: chasing",
+        "unverified criterion: turnover"
+       ],
        "mode": "shadow",
        "possible_range": [
-        18,
-        18
+        0,
+        100
        ],
-       "score": 18,
-       "verified_points": 18,
+       "score": null,
+       "verified_points": 0,
        "version": "dq-shadow-v1"
       }
      },
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-11-30",
+    "evidence_date": "2026-12-01",
     "gpt_score": 65.0,
     "gpt_score_id": "gpt-score-elv-20261128-joint-review-v1",
     "market": "US",
@@ -2666,20 +2810,20 @@
       "fcf_conversion": "unknown",
       "leverage": "unknown",
       "op_margin": 14.5,
-      "price_position": 45.8
+      "price_position": 48.3
      },
      "coverage": 0.55,
      "mode": "shadow",
      "model": "industry_model_required",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      25.5,
-      70.5
+      25.9,
+      70.9
      ],
      "score": null,
      "ticker": "ELV",
      "valuation": null,
-     "verified_points": 25.5,
+     "verified_points": 25.9,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -2707,10 +2851,11 @@
     "reason": "종합 점수 대기: 정량 없음",
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-11-30",
+     "evidence_date": "2026-12-01",
      "missing": [
       "quant",
-      "gpt_decision_quality"
+      "gpt_decision_quality",
+      "claude_decision_quality"
      ],
      "requires_ai": true,
      "score_ids": {
@@ -2725,99 +2870,119 @@
     "authorizes_order": false,
     "claude_score": 66.0,
     "claude_score_id": "claude-score-ldos-20261130-pb3",
-    "combined_score": 67.66,
+    "combined_score": 67.74,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 100,
+       "coverage": 0,
        "criteria": {
         "alternative_asset": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "anchoring": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "base": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "causal_thesis": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "chasing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "costs": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "downside": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "exit_trigger": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "falsifier": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "horizon": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "loss_aversion": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 5
         },
         "post_exit_alternative": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "review_date": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "sizing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "turnover": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "upside": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         }
        },
-       "errors": [],
+       "errors": [
+        "unverified criterion: causal_thesis",
+        "unverified criterion: horizon",
+        "unverified criterion: falsifier",
+        "unverified criterion: alternative_asset",
+        "unverified criterion: cash_comparison",
+        "unverified criterion: relative_expected_return",
+        "unverified criterion: upside",
+        "unverified criterion: base",
+        "unverified criterion: downside",
+        "unverified criterion: sizing",
+        "unverified criterion: portfolio_exposure",
+        "unverified criterion: costs",
+        "unverified criterion: exit_trigger",
+        "unverified criterion: review_date",
+        "unverified criterion: post_exit_alternative",
+        "unverified criterion: anchoring",
+        "unverified criterion: loss_aversion",
+        "unverified criterion: chasing",
+        "unverified criterion: turnover"
+       ],
        "mode": "shadow",
        "possible_range": [
-        67,
-        67
+        0,
+        100
        ],
-       "score": 67,
-       "verified_points": 67,
+       "score": null,
+       "verified_points": 0,
        "version": "dq-shadow-v1"
       },
       "gpt": {
@@ -2935,26 +3100,24 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-11-30",
+    "evidence_date": "2026-12-01",
     "gpt_score": 69.0,
     "gpt_score_id": "gpt-score-leidos-20261127-backlog-v2-dq-audit",
     "market": "US",
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
-     "ceiling_sources": {
-      "claude": "score_basis"
-     },
-     "ceilings": {
-      "claude": 131.77999877929688
-     },
+     "ceiling_sources": {},
+     "ceilings": {},
      "missing": [
-      "gpt"
+      "gpt",
+      "claude"
      ],
      "price_problems": {
+      "claude": "price_basis 날짜 불일치(점수 2026-11-30, 심사 2026-12-01): 재채점 필요",
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 131.77999877929688,
+     "reference_close": 130.75999450683594,
      "status": "pending"
     },
     "quant": {
@@ -2962,27 +3125,27 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 93.5,
-      "fcf_valuation": 60.7,
+      "fcf_valuation": 61.3,
       "leverage": 42.2,
       "op_margin": 49.1,
-      "price_position": 96.7
+      "price_position": 98.2
      },
      "coverage": 1.0,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      67.9,
-      67.9
+      68.1,
+      68.1
      ],
-     "score": 67.9,
+     "score": 68.1,
      "ticker": "LDOS",
      "valuation": {
-      "fcf_yield_pct": 8.07,
+      "fcf_yield_pct": 8.13,
       "share_basis": "shares_outstanding",
-      "valuation_score": 60.7
+      "valuation_score": 61.3
      },
-     "verified_points": 67.9,
+     "verified_points": 68.1,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -3010,10 +3173,12 @@
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-11-30",
+     "evidence_date": "2026-12-01",
      "missing": [
       "gpt_decision_quality",
-      "gpt_price_approval"
+      "claude_decision_quality",
+      "gpt_price_approval",
+      "claude_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
@@ -3027,7 +3192,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 67.66,
+     "score": 67.74,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -3038,99 +3203,119 @@
     "authorizes_order": false,
     "claude_score": 62.0,
     "claude_score_id": "claude-score-pypl-20261130-pb3",
-    "combined_score": 65.16,
+    "combined_score": 65.12,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 100,
+       "coverage": 0,
        "criteria": {
         "alternative_asset": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "anchoring": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "base": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "causal_thesis": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "chasing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "costs": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "downside": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "exit_trigger": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "falsifier": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "horizon": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "loss_aversion": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 5
         },
         "post_exit_alternative": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "review_date": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "sizing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "turnover": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "upside": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         }
        },
-       "errors": [],
+       "errors": [
+        "unverified criterion: causal_thesis",
+        "unverified criterion: horizon",
+        "unverified criterion: falsifier",
+        "unverified criterion: alternative_asset",
+        "unverified criterion: cash_comparison",
+        "unverified criterion: relative_expected_return",
+        "unverified criterion: upside",
+        "unverified criterion: base",
+        "unverified criterion: downside",
+        "unverified criterion: sizing",
+        "unverified criterion: portfolio_exposure",
+        "unverified criterion: costs",
+        "unverified criterion: exit_trigger",
+        "unverified criterion: review_date",
+        "unverified criterion: post_exit_alternative",
+        "unverified criterion: anchoring",
+        "unverified criterion: loss_aversion",
+        "unverified criterion: chasing",
+        "unverified criterion: turnover"
+       ],
        "mode": "shadow",
        "possible_range": [
-        67,
-        67
+        0,
+        100
        ],
-       "score": 67,
-       "verified_points": 67,
+       "score": null,
+       "verified_points": 0,
        "version": "dq-shadow-v1"
       },
       "gpt": {
@@ -3248,26 +3433,24 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-11-30",
+    "evidence_date": "2026-12-01",
     "gpt_score": 64.0,
     "gpt_score_id": "gpt-score-paypal-20261127-backlog-v2-dq-audit",
     "market": "US",
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
-     "ceiling_sources": {
-      "claude": "score_basis"
-     },
-     "ceilings": {
-      "claude": 59.13999938964844
-     },
+     "ceiling_sources": {},
+     "ceilings": {},
      "missing": [
-      "gpt"
+      "gpt",
+      "claude"
      ],
      "price_problems": {
+      "claude": "price_basis 날짜 불일치(점수 2026-11-30, 심사 2026-12-01): 재채점 필요",
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 59.13999938964844,
+     "reference_close": 59.15999984741211,
      "status": "pending"
     },
     "quant": {
@@ -3278,24 +3461,24 @@
       "fcf_valuation": 92.3,
       "leverage": 1.4,
       "op_margin": 73.1,
-      "price_position": 22.6
+      "price_position": 22.4
      },
      "coverage": 1.0,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      68.4,
-      68.4
+      68.3,
+      68.3
      ],
-     "score": 68.4,
+     "score": 68.3,
      "ticker": "PYPL",
      "valuation": {
       "fcf_yield_pct": 11.23,
       "share_basis": "shares_outstanding",
       "valuation_score": 92.3
      },
-     "verified_points": 68.4,
+     "verified_points": 68.3,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -3323,10 +3506,12 @@
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-11-30",
+     "evidence_date": "2026-12-01",
      "missing": [
       "gpt_decision_quality",
-      "gpt_price_approval"
+      "claude_decision_quality",
+      "gpt_price_approval",
+      "claude_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
@@ -3340,7 +3525,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 65.16,
+     "score": 65.12,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -3357,100 +3542,120 @@
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 100,
+       "coverage": 0,
        "criteria": {
         "alternative_asset": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 8
         },
         "anchoring": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 3
         },
         "base": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "causal_thesis": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "chasing": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 2
         },
         "costs": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "downside": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 8
         },
         "exit_trigger": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "falsifier": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 8
         },
         "horizon": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "loss_aversion": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 5
         },
         "post_exit_alternative": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "review_date": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "sizing": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "turnover": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "upside": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         }
        },
-       "errors": [],
+       "errors": [
+        "unverified criterion: causal_thesis",
+        "unverified criterion: horizon",
+        "unverified criterion: falsifier",
+        "unverified criterion: alternative_asset",
+        "unverified criterion: cash_comparison",
+        "unverified criterion: relative_expected_return",
+        "unverified criterion: upside",
+        "unverified criterion: base",
+        "unverified criterion: downside",
+        "unverified criterion: sizing",
+        "unverified criterion: portfolio_exposure",
+        "unverified criterion: costs",
+        "unverified criterion: exit_trigger",
+        "unverified criterion: review_date",
+        "unverified criterion: post_exit_alternative",
+        "unverified criterion: anchoring",
+        "unverified criterion: loss_aversion",
+        "unverified criterion: chasing",
+        "unverified criterion: turnover"
+       ],
        "mode": "shadow",
        "possible_range": [
-        13,
-        13
+        0,
+        100
        ],
-       "score": 13,
-       "verified_points": 13,
+       "score": null,
+       "verified_points": 0,
        "version": "dq-shadow-v1"
       }
      },
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-11-30",
+    "evidence_date": "2026-12-01",
     "gpt_score": 62.0,
     "gpt_score_id": "gpt-score-vz-20261128-joint-review-v1",
     "market": "US",
@@ -3462,20 +3667,20 @@
       "fcf_conversion": "unknown",
       "leverage": "unknown",
       "op_margin": "unknown",
-      "price_position": 44.5
+      "price_position": 47.8
      },
      "coverage": 0.15,
      "mode": "shadow",
      "model": "v1_legacy",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      6.7,
-      91.7
+      7.2,
+      92.2
      ],
      "score": null,
      "ticker": "VZ",
      "valuation": null,
-     "verified_points": 6.7,
+     "verified_points": 7.2,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -3581,10 +3786,11 @@
     "reason": "종합 점수 대기: 정량 없음",
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-11-30",
+     "evidence_date": "2026-12-01",
      "missing": [
       "quant",
-      "gpt_decision_quality"
+      "gpt_decision_quality",
+      "claude_decision_quality"
      ],
      "requires_ai": true,
      "score_ids": {
@@ -3786,6 +3992,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 179100.0,
+     "date": "2026-11-27",
+     "source_id": "src-f51a216fe99faad5",
+     "ticker": "005930.KS"
+    },
+    "benchmark": {
+     "close": 669.7899780273438,
+     "date": "2026-11-27",
+     "source_id": "src-13a8b1afe5e9bb53",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261201-005930",
+    "kind": "passed",
+    "made_at": "2026-12-01",
+    "rationale": null,
+    "reason": "2025 FCF는 영업현금 85.3조에서 설비투자 47.5조를 뺀 37.8조원이다. 시총 약 1044조원(종가 179100 곱하기 58.28억주) 대비 FCF 수익률 약 3.6퍼센트다. 영업이익 2023 6.6조, 2024 32.7조, 2025 43.6조로 사이클 정점 근처 이익이라 정상화 이익이 불확실하다. 52주 고점 362500에서 -51퍼센트 빠졌지만 12개월은 아직 +78퍼센트라 안전마진을 못 찾겠다. 보류.",
+    "statement": "005930.KS를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "005930.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 161200.0,
      "date": "2026-11-27",
      "source_id": "src-757a54d5b1c0e3de",
@@ -3881,6 +4112,31 @@
     "statement": "ACN를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "ACN"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 97.04000091552734,
+     "date": "2026-11-27",
+     "source_id": "src-3f20e513794ec311",
+     "ticker": "CSCO"
+    },
+    "benchmark": {
+     "close": 669.7899780273438,
+     "date": "2026-11-27",
+     "source_id": "src-13a8b1afe5e9bb53",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261201-csco",
+    "kind": "passed",
+    "made_at": "2026-12-01",
+    "rationale": null,
+    "reason": "FY2026 FCF는 영업현금 141.8억에서 설비투자 14.1억달러를 뺀 127.7억달러다. 시총 약 3826억달러(종가 97.04 곱하기 39.42억주) 대비 FCF 수익률 약 3.3퍼센트다. 영업이익은 FY2025 117.6억에서 FY2026 153.7억달러로 늘었지만 12개월 +26퍼센트 올라 가격 여유가 크지 않고 최근 1개월 -12퍼센트 하락 원인도 팩으로 확인 못 했다. 보류.",
+    "statement": "CSCO를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "CSCO"
    },
    {
     "account_id": "claude",
