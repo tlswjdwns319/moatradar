@@ -570,7 +570,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-01T10:10:14.326318+00:00",
+ "generated_at": "2026-12-01T11:52:58.169983+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -3839,6 +3839,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 1260000.0,
+     "date": "2026-12-01",
+     "source_id": "src-1433c91dc18203de",
+     "ticker": "000660.KS"
+    },
+    "benchmark": {
+     "close": 672.8400268554688,
+     "date": "2026-11-30",
+     "source_id": "src-4396fb45214686f3",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261201-000660",
+    "kind": "passed",
+    "made_at": "2026-12-01",
+    "rationale": null,
+    "reason": "2025 FCF는 영업현금 53.4조에서 설비투자 27.5조를 뺀 25.9조원이다. 시총 약 884조원(종가 1260000 곱하기 7.017억주) 대비 FCF 수익률 약 2.9퍼센트이고 스크린 점수는 53.4(FCF 가치 항목 0)다. 12개월 +134퍼센트, 52주 고점 2919000에서 -57퍼센트 빠졌지만 메모리 사이클 정점 이익이라 정상화 이익이 불확실하고 안전마진을 못 찾겠다. 보류.",
+    "statement": "000660.KS를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "000660.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 179100.0,
      "date": "2026-11-27",
      "source_id": "src-f51a216fe99faad5",
@@ -3964,6 +3989,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 25.600000381469727,
+     "date": "2026-11-30",
+     "source_id": "src-7aa23f80d7a01169",
+     "ticker": "CMCSA"
+    },
+    "benchmark": {
+     "close": 672.8400268554688,
+     "date": "2026-11-30",
+     "source_id": "src-4396fb45214686f3",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261201-cmcsa",
+    "kind": "passed",
+    "made_at": "2026-12-01",
+    "rationale": null,
+    "reason": "2025 FCF는 영업현금 336.4억에서 설비투자 117.5억달러를 뺀 218.9억달러로 시총 약 950억달러(25.6 곱하기 37.09억주) 대비 23퍼센트로 보이지만 팩에 총부채가 없어(liabilities 결측) 순부채를 넣은 EV 기준 수익률을 못 구한다. 스크린은 레버리지 unknown이라 점수 null이다. 순이익이 EPS 5.39(PER 약 4.7)로 일회성 가능성이 있고 1개월 +15퍼센트 반등도 원인 미확인이다. 부채를 모르는 채로 사지 않는다. 보류.",
+    "statement": "CMCSA를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "CMCSA"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 97.04000091552734,
      "date": "2026-11-27",
      "source_id": "src-3f20e513794ec311",
@@ -3984,6 +4034,31 @@
     "statement": "CSCO를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "CSCO"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 175.05999755859375,
+     "date": "2026-11-30",
+     "source_id": "src-e4527f5ab7fd850a",
+     "ticker": "GILD"
+    },
+    "benchmark": {
+     "close": 672.8400268554688,
+     "date": "2026-11-30",
+     "source_id": "src-4396fb45214686f3",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261201-gild",
+    "kind": "passed",
+    "made_at": "2026-12-01",
+    "rationale": null,
+    "reason": "2025 FCF는 영업현금 100.19억에서 설비투자 5.63억달러를 뺀 94.56억달러, 시총 약 2197억달러(175.06 곱하기 12.55억주) 대비 4.3퍼센트다. 12개월 +40.8퍼센트에 52주 고점 178.29 바로 아래라 가격이 이미 오른 뒤고, 총부채 결측이라 순부채 포함 수익률도 못 구한다. 보유 ADBE의 8.7퍼센트와 비교해 기대수익 우위가 없어 사지 않는다.",
+    "statement": "GILD를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "GILD"
    },
    {
     "account_id": "claude",
