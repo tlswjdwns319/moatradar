@@ -1,0 +1,203 @@
+{
+ "score_id": "claude-score-ldos-20261201-pb",
+ "author": "claude",
+ "ticker": "LDOS",
+ "market": "US",
+ "as_of": "2026-12-01",
+ "score": 66.0,
+ "source_ids": [
+  "src-e3917f1971feff95",
+  "src-783e7ab0d3e889a7"
+ ],
+ "rationale": "12/1 증거 팩 재채점. 종가 131.78에서 130.76로 -0.8퍼센트 움직였다. 펀더멘털 근거는 그대로고 가격 변화가 작거나 유리해 점수 66 유지. 이전 판단 근거: 종가 131.78달러 기준 66점. 영업이익률 점수 49.1, 레버리지 42.2로 이익 질이 약하다. 70 미달. 이 점수는 11/28 증거 팩의 종가를 반영해 준 가격 포함 점수다.",
+ "disconfirming": [
+  "정부 예산 삭감과 계약 취소 위험은 팩에서 정량 확인 불가",
+  "부채/자본 1.74, 이자 부담 미확인",
+  "수주 잔고와 계약 구성 원문 미검증"
+ ],
+ "created_at": "2026-12-01T08:44:52+00:00",
+ "note": "2026-11-30-ldos-pb3.json 를 12/1 팩(시세 src-e3917f1971feff95)으로 갱신한 새 버전. 이전 기록 보존.",
+ "price_basis": {
+  "reference_close": 130.75999450683594,
+  "evidence_date": "2026-12-01",
+  "stance": "hold"
+ },
+ "decision_quality": {
+  "author": "claude",
+  "action": "hold",
+  "observed_at": "2026-12-01T08:44:52+00:00",
+  "checks": {
+   "causal_thesis": {
+    "status": "pass",
+    "rationale": "분석 본문이 FCF 수익률, 영업이익률, 가격 하락을 연결한 가설과 그 한계를 숫자로 적었다.",
+    "source_ids": [
+     "src-e3917f1971feff95",
+     "src-783e7ab0d3e889a7",
+     "src-88baa76b7c6f81c1"
+    ]
+   },
+   "horizon": {
+    "status": "pass",
+    "rationale": "보유 기간 365일을 정하고 horizon_expired 규칙으로 걸어뒀다.",
+    "source_ids": [
+     "src-e3917f1971feff95",
+     "src-783e7ab0d3e889a7",
+     "src-88baa76b7c6f81c1"
+    ]
+   },
+   "falsifier": {
+    "status": "pass",
+    "rationale": "종가 95달러 이탈, 매수가 대비 25퍼센트 손실, 반증 항목 여러 개를 사전에 적었다.",
+    "source_ids": [
+     "src-e3917f1971feff95",
+     "src-783e7ab0d3e889a7",
+     "src-88baa76b7c6f81c1"
+    ]
+   },
+   "alternative_asset": {
+    "status": "pass",
+    "rationale": "VOO 보유와 해당 종목 0퍼센트를 대안으로 적었고 VOO 대비 +10퍼센트포인트를 판정 기준으로 잡았다.",
+    "source_ids": [
+     "src-e3917f1971feff95",
+     "src-783e7ab0d3e889a7",
+     "src-88baa76b7c6f81c1"
+    ]
+   },
+   "cash_comparison": {
+    "status": "fail",
+    "rationale": "현금 보유 수익률과 FCF 수익률을 숫자로 비교한 문장이 분석에 없다. 소급해 채우지 않고 누락으로 둔다.",
+    "source_ids": [
+     "src-e3917f1971feff95",
+     "src-783e7ab0d3e889a7",
+     "src-88baa76b7c6f81c1"
+    ]
+   },
+   "relative_expected_return": {
+    "status": "fail",
+    "rationale": "VOO 대비 기대수익을 숫자로 추정하지 않았다. 판정 기준만 있고 기대치는 없다.",
+    "source_ids": [
+     "src-e3917f1971feff95",
+     "src-783e7ab0d3e889a7",
+     "src-88baa76b7c6f81c1"
+    ]
+   },
+   "upside": {
+    "status": "fail",
+    "rationale": "상승 시나리오의 가격과 근거 숫자를 분석에 적지 않았다.",
+    "source_ids": [
+     "src-e3917f1971feff95",
+     "src-783e7ab0d3e889a7",
+     "src-88baa76b7c6f81c1"
+    ]
+   },
+   "base": {
+    "status": "fail",
+    "rationale": "기준 시나리오의 가격과 확률 추정이 분석에 없다.",
+    "source_ids": [
+     "src-e3917f1971feff95",
+     "src-783e7ab0d3e889a7",
+     "src-88baa76b7c6f81c1"
+    ]
+   },
+   "downside": {
+    "status": "pass",
+    "rationale": "종가 95달러 이탈과 매수가 대비 25퍼센트 손실로 하방 한도를 숫자로 정했다. 확률 추정은 없다.",
+    "source_ids": [
+     "src-e3917f1971feff95",
+     "src-783e7ab0d3e889a7",
+     "src-88baa76b7c6f81c1"
+    ]
+   },
+   "sizing": {
+    "status": "pass",
+    "rationale": "비중 2퍼센트로 정했고 25퍼센트 손실이면 계좌 손실이 약 0.5퍼센트임이 계산된다.",
+    "source_ids": [
+     "src-e3917f1971feff95",
+     "src-783e7ab0d3e889a7",
+     "src-88baa76b7c6f81c1"
+    ]
+   },
+   "portfolio_exposure": {
+    "status": "fail",
+    "rationale": "동시에 올라온 7개 후보 사이의 업종과 통화 중복, VOO 합계 한도를 합쳐서 본 분석이 없다.",
+    "source_ids": [
+     "src-e3917f1971feff95",
+     "src-783e7ab0d3e889a7",
+     "src-88baa76b7c6f81c1"
+    ]
+   },
+   "costs": {
+    "status": "fail",
+    "rationale": "거래 비용, 환전 비용, 세금을 분석에서 다루지 않았다.",
+    "source_ids": [
+     "src-e3917f1971feff95",
+     "src-783e7ab0d3e889a7",
+     "src-88baa76b7c6f81c1"
+    ]
+   },
+   "exit_trigger": {
+    "status": "pass",
+    "rationale": "종가 95달러 이탈과 25퍼센트 손실 규칙을 kill_rules에 넣어 청산 조건을 사전에 정했다.",
+    "source_ids": [
+     "src-e3917f1971feff95",
+     "src-783e7ab0d3e889a7",
+     "src-88baa76b7c6f81c1"
+    ]
+   },
+   "review_date": {
+    "status": "pass",
+    "rationale": "365일 뒤 재검토를 horizon_expired 규칙으로 정했다.",
+    "source_ids": [
+     "src-e3917f1971feff95",
+     "src-783e7ab0d3e889a7",
+     "src-88baa76b7c6f81c1"
+    ]
+   },
+   "post_exit_alternative": {
+    "status": "pass",
+    "rationale": "청산 뒤 자금은 현금 보유로 두고 새 종목은 새 분석과 합의를 거친다고 reinvest에 적었다.",
+    "source_ids": [
+     "src-e3917f1971feff95",
+     "src-783e7ab0d3e889a7",
+     "src-88baa76b7c6f81c1"
+    ]
+   },
+   "anchoring": {
+    "status": "pass",
+    "rationale": "고점 대비 낙폭만이 아니라 FCF 수익률과 재무를 함께 쓰고 저평가 주장이 아니라 검증 실험이라고 한정했다.",
+    "source_ids": [
+     "src-e3917f1971feff95",
+     "src-783e7ab0d3e889a7",
+     "src-88baa76b7c6f81c1"
+    ]
+   },
+   "loss_aversion": {
+    "status": "pass",
+    "rationale": "손실 25퍼센트와 가격 하한을 사전에 정해 손실 후 버티기를 막는 규칙이 있다.",
+    "source_ids": [
+     "src-e3917f1971feff95",
+     "src-783e7ab0d3e889a7",
+     "src-88baa76b7c6f81c1"
+    ]
+   },
+   "chasing": {
+    "status": "pass",
+    "rationale": "1개월 -6.5퍼센트 하락 중이라 추격 매수가 아니고 바닥 미확인을 반증에 적었다.",
+    "source_ids": [
+     "src-e3917f1971feff95",
+     "src-783e7ab0d3e889a7",
+     "src-88baa76b7c6f81c1"
+    ]
+   },
+   "turnover": {
+    "status": "pass",
+    "rationale": "단일 진입에 365일 보유 기준이라 잦은 매매 계획이 없다.",
+    "source_ids": [
+     "src-e3917f1971feff95",
+     "src-783e7ab0d3e889a7",
+     "src-88baa76b7c6f81c1"
+    ]
+   }
+  }
+ }
+}
