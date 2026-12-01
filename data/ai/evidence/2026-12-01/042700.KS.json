@@ -1,0 +1,384 @@
+{
+ "built_at": "2026-12-01T08:08:49.445481+00:00",
+ "items": [
+  {
+   "data": {
+    "avg_dollar_vol20": 116395242310.0,
+    "avg_vol20": 696257.2,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 409500.0,
+    "last_close": 173400.0,
+    "last_date": "2026-12-01",
+    "low52": 116100.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.4248151191454397,
+    "ret_1m": -0.09546165884194058,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-01T08:08:49.445481+00:00",
+   "kind": "market",
+   "published_at": "2026-12-01",
+   "source_id": "src-fee1bb51ddd907ce",
+   "ticker": "042700.KS",
+   "title": "시세 요약 2026-12-01",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "[기재정정]신규시설투자등(자율공시)"
+   },
+   "fetched_at": "2026-12-01T08:08:49.445481+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-30",
+   "source_id": "src-e8ac9bacdfcfe447",
+   "ticker": "042700.KS",
+   "title": "[기재정정]신규시설투자등(자율공시) 2026-11-30",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261130800418",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "기업설명회(IR)개최(안내공시)"
+   },
+   "fetched_at": "2026-12-01T08:08:49.445481+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-18",
+   "source_id": "src-38626f10ec4a954c",
+   "ticker": "042700.KS",
+   "title": "기업설명회(IR)개최(안내공시) 2026-11-18",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261118800273",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "분기보고서 (2026.09)"
+   },
+   "fetched_at": "2026-12-01T08:08:49.445481+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-13",
+   "source_id": "src-f60259778a876406",
+   "ticker": "042700.KS",
+   "title": "분기보고서 (2026.09) 2026-11-13",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261113001455",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "기업설명회(IR)개최(안내공시)"
+   },
+   "fetched_at": "2026-12-01T08:08:49.445481+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-11",
+   "source_id": "src-c028ceda3a750d41",
+   "ticker": "042700.KS",
+   "title": "기업설명회(IR)개최(안내공시) 2026-11-11",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261111800077",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "기업설명회(IR)개최(안내공시)"
+   },
+   "fetched_at": "2026-12-01T08:08:49.445481+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-11",
+   "source_id": "src-a4676a498b986af8",
+   "ticker": "042700.KS",
+   "title": "기업설명회(IR)개최(안내공시) 2026-11-11",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261111800075",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등거래계획보고서"
+   },
+   "fetched_at": "2026-12-01T08:08:49.445481+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-04",
+   "source_id": "src-6399a5c15ae31e72",
+   "ticker": "042700.KS",
+   "title": "임원ㆍ주요주주특정증권등거래계획보고서 2026-11-04",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261104000002",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "기업설명회(IR)개최(안내공시)"
+   },
+   "fetched_at": "2026-12-01T08:08:49.445481+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-03",
+   "source_id": "src-620bec8885f1f06a",
+   "ticker": "042700.KS",
+   "title": "기업설명회(IR)개최(안내공시) 2026-11-03",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261103800382",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "기업설명회(IR)개최(안내공시)"
+   },
+   "fetched_at": "2026-12-01T08:08:49.445481+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-03",
+   "source_id": "src-ba478d588839f63a",
+   "ticker": "042700.KS",
+   "title": "기업설명회(IR)개최(안내공시) 2026-11-03",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261103800375",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "연결재무제표기준영업(잠정)실적(공정공시)"
+   },
+   "fetched_at": "2026-12-01T08:08:49.445481+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-30",
+   "source_id": "src-6e64312d82ec6f4e",
+   "ticker": "042700.KS",
+   "title": "연결재무제표기준영업(잠정)실적(공정공시) 2026-10-30",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261030800184",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-01T08:08:49.445481+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-07",
+   "source_id": "src-e4602bbb5e1fb77e",
+   "ticker": "042700.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-10-07",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261007000050",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-01T08:08:49.445481+00:00",
+   "kind": "news",
+   "published_at": "2026-10-06T11:09:00+00:00",
+   "source_id": "src-56b37a370a6e3ed8",
+   "ticker": "042700.KS",
+   "title": "STARTRADER Adds 20 Stock and ETF CFDs to Its 24/7 Trading Range",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/startrader-adds-20-stock-etf-110900111.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "단일판매ㆍ공급계약체결(자율공시)"
+   },
+   "fetched_at": "2026-12-01T08:08:49.445481+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-06",
+   "source_id": "src-337cf34870a0c12a",
+   "ticker": "042700.KS",
+   "title": "단일판매ㆍ공급계약체결(자율공시) 2026-10-06",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261006800023",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "단일판매ㆍ공급계약체결(자율공시)"
+   },
+   "fetched_at": "2026-12-01T08:08:49.445481+00:00",
+   "kind": "filing",
+   "published_at": "2026-09-29",
+   "source_id": "src-a7d1f65bc6d5e63a",
+   "ticker": "042700.KS",
+   "title": "단일판매ㆍ공급계약체결(자율공시) 2026-09-29",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20260929800083",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "기업설명회(IR)개최(안내공시)"
+   },
+   "fetched_at": "2026-12-01T08:08:49.445481+00:00",
+   "kind": "filing",
+   "published_at": "2026-09-18",
+   "source_id": "src-6a07356228f3155a",
+   "ticker": "042700.KS",
+   "title": "기업설명회(IR)개최(안내공시) 2026-09-18",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20260918800064",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "기업설명회(IR)개최(안내공시)"
+   },
+   "fetched_at": "2026-12-01T08:08:49.445481+00:00",
+   "kind": "filing",
+   "published_at": "2026-09-14",
+   "source_id": "src-8ff8f9f44a45d24d",
+   "ticker": "042700.KS",
+   "title": "기업설명회(IR)개최(안내공시) 2026-09-14",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20260914800059",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등거래계획보고서"
+   },
+   "fetched_at": "2026-12-01T08:08:49.445481+00:00",
+   "kind": "filing",
+   "published_at": "2026-09-09",
+   "source_id": "src-8c570b8dc3254b44",
+   "ticker": "042700.KS",
+   "title": "임원ㆍ주요주주특정증권등거래계획보고서 2026-09-09",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20260909000058",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-01T08:08:49.445481+00:00",
+   "kind": "news",
+   "published_at": "2026-05-21T11:00:00+00:00",
+   "source_id": "src-66da3246f29effd4",
+   "ticker": "042700.KS",
+   "title": "Hanmi Semiconductor to enter US market with California subsidiary",
+   "url": "https://www.manufacturingdive.com/news/hanmi-semiconductor-expand-san-jose-subsidiary-artificial-intelligence/820763/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "fs_div": "CFS",
+    "last_year": 2025,
+    "period_end": "2025-12-31",
+    "rcept_nos": [
+     "20260312001230"
+    ],
+    "reprt_code": "11011",
+    "years": {
+     "2023": {
+      "capex": 27531410354.0,
+      "cash": 179732421459.0,
+      "cfo": 44990807438.0,
+      "debt": 151940478614.0,
+      "equity": 571898625127.0,
+      "op": 34571410992.0,
+      "rev": 159008528366.0
+     },
+     "2024": {
+      "capex": 53537061092.0,
+      "cash": 103966003566.0,
+      "cfo": 141363819580.0,
+      "debt": 169984503289.0,
+      "equity": 540887863389.0,
+      "op": 255391604854.0,
+      "rev": 558917191547.0
+     },
+     "2025": {
+      "capex": 74621166719.0,
+      "cash": 276235377529.0,
+      "cfo": 228626759780.0,
+      "debt": 123004106583.0,
+      "equity": 690327519537.0,
+      "op": 251390142142.0,
+      "rev": 576684619527.0
+     }
+    }
+   },
+   "fetched_at": "2026-12-01T08:08:49.445481+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-12",
+   "source_id": "src-91c46aaddf941a72",
+   "ticker": "042700.KS",
+   "title": "연간 재무 2025 (DART 사업보고서, 원화)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312001230",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "rcept_nos": [
+     "20260312001230"
+    ],
+    "reprt_code": "11011",
+    "shares_as_of": "2025-12-31",
+    "shares_issued": 95312200.0,
+    "shares_outstanding": 94853002.0,
+    "treasury_shares": 459198.0
+   },
+   "fetched_at": "2026-12-01T08:08:49.445481+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-12",
+   "source_id": "src-839dfe36051621e6",
+   "ticker": "042700.KS",
+   "title": "보통주 주식수 2025-12-31 (DART)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312001230",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "fs_div": "CFS",
+    "last_year": 2022,
+    "period_end": "2022-12-31",
+    "rcept_nos": [
+     "20230316001554"
+    ],
+    "reprt_code": "11011",
+    "years": {
+     "2020": {
+      "capex": 7441744690.0,
+      "cash": 81154267884.0,
+      "cfo": 37483996929.0,
+      "debt": 69876325235.0,
+      "equity": 257090542803.0,
+      "op": 66649466315.0,
+      "rev": 257385897660.0
+     },
+     "2021": {
+      "capex": 25283707204.0,
+      "cash": 49608464797.0,
+      "cfo": 52279090690.0,
+      "debt": 82473641150.0,
+      "equity": 346812042277.0,
+      "op": 122419465500.0,
+      "rev": 373169401913.0
+     },
+     "2022": {
+      "capex": 9090926920.0,
+      "cash": 90895691895.0,
+      "cfo": 109501808221.0,
+      "debt": 65336210199.0,
+      "equity": 390096755786.0,
+      "op": 111859422080.0,
+      "rev": 327592058714.0
+     }
+    }
+   },
+   "fetched_at": "2026-12-01T08:08:49.445481+00:00",
+   "kind": "financial",
+   "published_at": "2023-03-16",
+   "source_id": "src-fde36476d1b27aad",
+   "ticker": "042700.KS",
+   "title": "연간 재무 2022 (DART 사업보고서, 원화)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230316001554",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": "00161383",
+    "induty_code": "29271"
+   },
+   "fetched_at": "2026-12-01T08:08:49.445481+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-4816d58dffde886d",
+   "ticker": "042700.KS",
+   "title": "DART industry classification",
+   "url": "https://opendart.fss.or.kr/guide/main.do",
+   "verified": false
+  }
+ ],
+ "ticker": "042700.KS"
+}
