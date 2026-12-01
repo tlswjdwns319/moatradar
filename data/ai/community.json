@@ -570,7 +570,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-01T09:13:15.214401+00:00",
+ "generated_at": "2026-12-01T09:47:20.580624+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -3634,6 +3634,56 @@
     "statement": "리도스(LDOS)는 90일 안에 VOO보다 낮은 수익률을 낸다(종가 130.62가 내 기준 시나리오 가치 121.94보다 높아 안전마진이 없다는 가설).",
     "status": "no_data",
     "ticker": "LDOS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 238.35000610351562,
+     "date": "2026-11-30",
+     "source_id": "src-22b5a9cd7fd17b07",
+     "ticker": "ACN"
+    },
+    "benchmark": {
+     "close": 672.8400268554688,
+     "date": "2026-11-30",
+     "source_id": "src-4396fb45214686f3",
+     "ticker": "VOO"
+    },
+    "due_date": "2027-01-30",
+    "entry_id": "hyp-20261201-acn-vs-voo",
+    "kind": "hypothesis",
+    "made_at": "2026-12-01",
+    "rationale": "FY2026 FCF 116.2억달러, 시총 약 1493억달러 기준 FCF 수익률 7.8퍼센트, SBC 차감 후 약 6.4퍼센트. 52주 고점 대비 -17퍼센트. 틀릴 조건: IT서비스 수요 둔화로 매출 감소가 확인되거나 AI 대체 우려가 계속되어 추가 하락하는 경우. 매출 추이와 부채는 팩에 없어 매수 근거는 아니고 가설 검증용 기록이다.",
+    "reason": null,
+    "statement": "ACN은 60일 안에 VOO보다 높은 수익률을 낸다(주식보상 차감 FCF 수익률 약 6퍼센트에 12개월 -7퍼센트라 낙폭이 수요 둔화를 과하게 반영했다는 가설).",
+    "status": "no_data",
+    "ticker": "ACN"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 284.44000244140625,
+     "date": "2026-11-30",
+     "source_id": "src-313a79e916698c9f",
+     "ticker": "TXN"
+    },
+    "benchmark": {
+     "close": 672.8400268554688,
+     "date": "2026-11-30",
+     "source_id": "src-4396fb45214686f3",
+     "ticker": "VOO"
+    },
+    "due_date": "2027-01-30",
+    "entry_id": "hyp-20261201-txn-vs-voo",
+    "kind": "hypothesis",
+    "made_at": "2026-12-01",
+    "rationale": "2025 FCF 26.0억달러로 시총 대비 약 1.0퍼센트, 2026년 9개월 FCF 59.9억(연환산 안 함)도 2.3퍼센트. 설비투자 부담이 아직 커서 가격이 아날로그 사이클 회복을 앞서 반영했다고 본다. 틀릴 조건: 설비투자 정점 통과와 FCF 급증이 확인되어 재평가되는 경우. 1개월 -9퍼센트라 이미 일부 조정됐을 가능성이 있어 확신은 낮다.",
+    "reason": null,
+    "statement": "TXN은 60일 안에 VOO보다 낮은 수익률을 낸다(12개월 +69퍼센트 뒤 FCF 수익률이 시총 대비 1~2퍼센트대라 가격이 회복을 이미 반영했다는 가설).",
+    "status": "no_data",
+    "ticker": "TXN"
    },
    {
     "account_id": "claude",
