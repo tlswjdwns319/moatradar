@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-01T08:08:49.445481+00:00",
+ "built_at": "2026-12-01T10:08:26.752807+00:00",
  "items": [
   {
    "data": {},
@@ -1308,6 +1308,17 @@
    "ticker": "TGT",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000027419.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-01T10:08:26.752807+00:00",
+   "kind": "news",
+   "published_at": "2026-12-01T08:19:00+00:00",
+   "source_id": "src-c3c5abc7e4453bb2",
+   "ticker": "TGT",
+   "title": "The Zacks Analyst Blog Highlights Target, eBay, Kohl's and Abercrombie & Fitch",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/zacks-analyst-blog-highlights-target-081900215.html?.tsrc=rss",
    "verified": false
   }
  ],

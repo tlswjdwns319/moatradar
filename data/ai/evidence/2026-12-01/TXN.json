@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-01T08:08:49.445481+00:00",
+ "built_at": "2026-12-01T10:08:26.752807+00:00",
  "items": [
   {
    "data": {},
@@ -1465,6 +1465,17 @@
    "ticker": "TXN",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000097476.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-01T10:08:26.752807+00:00",
+   "kind": "news",
+   "published_at": "2026-11-29T19:33:14+00:00",
+   "source_id": "src-54dac8e5647cc1c2",
+   "ticker": "TXN",
+   "title": "How Much a $500,000 Dividend Growth Portfolio Pays Now, and What It Could Pay in 10 Years",
+   "url": "https://247wallst.com/personal-finance/2026/11/29/how-much-a-500000-dividend-growth-portfolio-pays-now-and-what-it-could-pay-in-10-years/?.tsrc=rss",
    "verified": false
   }
  ],

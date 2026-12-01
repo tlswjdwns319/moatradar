@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-01T08:08:49.445481+00:00",
+ "built_at": "2026-12-01T10:08:26.752807+00:00",
  "items": [
   {
    "data": {},
@@ -520,6 +520,53 @@
    "ticker": "005930.KS",
    "title": "DART industry classification",
    "url": "https://opendart.fss.or.kr/guide/main.do",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-01T10:08:26.752807+00:00",
+   "kind": "news",
+   "published_at": "2026-12-01T07:50:00+00:00",
+   "source_id": "src-4da43a219903e15d",
+   "ticker": "005930.KS",
+   "title": "The Zacks Analyst Blog Highlights Themes Humanoid Robotics ETF, Global X Robotics and Artificial Intelligence ETF and NVIDIA",
+   "url": "https://finance.yahoo.com/technology/ai/articles/zacks-analyst-blog-highlights-themes-075000158.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-01T10:08:26.752807+00:00",
+   "kind": "news",
+   "published_at": "2026-12-01T05:00:00+00:00",
+   "source_id": "src-e198cca2d36d236c",
+   "ticker": "005930.KS",
+   "title": "Is the KOSPI Selloff Over? Morgan Stanley Gives a New 2027 Prediction",
+   "url": "https://beincrypto.com/morgan-stanley-kospi-forecast-rebound/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 3641588521525.0,
+    "avg_vol20": 18907780.05,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 362500.0,
+    "last_close": 193200.0,
+    "last_date": "2026-12-01",
+    "low52": 100800.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.9166666666666667,
+    "ret_1m": -0.1563318777292576,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-01T10:08:26.752807+00:00",
+   "kind": "market",
+   "published_at": "2026-12-01",
+   "source_id": "src-d5928531baaba52f",
+   "ticker": "005930.KS",
+   "title": "시세 요약 2026-12-01",
+   "url": null,
    "verified": false
   }
  ],

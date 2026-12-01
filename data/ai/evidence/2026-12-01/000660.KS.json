@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-01T08:08:49.445481+00:00",
+ "built_at": "2026-12-01T10:08:26.752807+00:00",
  "items": [
   {
    "data": {},
@@ -520,6 +520,42 @@
    "ticker": "000660.KS",
    "title": "DART industry classification",
    "url": "https://opendart.fss.or.kr/guide/main.do",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-01T10:08:26.752807+00:00",
+   "kind": "news",
+   "published_at": "2026-12-01T05:00:00+00:00",
+   "source_id": "src-dc41b571dfe4878c",
+   "ticker": "000660.KS",
+   "title": "Is the KOSPI Selloff Over? Morgan Stanley Gives a New 2027 Prediction",
+   "url": "https://beincrypto.com/morgan-stanley-kospi-forecast-rebound/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 4911142651250.0,
+    "avg_vol20": 4167047.3,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 2919000.0,
+    "last_close": 1260000.0,
+    "last_date": "2026-12-01",
+    "low52": 530000.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 1.3420074349442381,
+    "ret_1m": -0.1440217391304348,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-01T10:08:26.752807+00:00",
+   "kind": "market",
+   "published_at": "2026-12-01",
+   "source_id": "src-bf4be59c4985fb3e",
+   "ticker": "000660.KS",
+   "title": "시세 요약 2026-12-01",
+   "url": null,
    "verified": false
   }
  ],
