@@ -1,0 +1,19 @@
+{
+ "decision_id": "claude-claude-2026-11-27-kr-quality-v6-voo-buy-20261201",
+ "account_id": "claude",
+ "author": "claude",
+ "model_id": "claude-sonnet-5-5",
+ "strategy_version": "claude-2026-11-27-kr-quality-v6",
+ "ticker": "VOO",
+ "market": "US",
+ "currency": "USD",
+ "action": "buy",
+ "order_type": "next_open",
+ "observed_at": "2026-12-01T01:23:19.672821+00:00",
+ "expires_at": "2026-12-04T01:23:19.672821+00:00",
+ "rationale": "claude-2026-11-27-kr-quality-v6 core 진입 분할 진입 2026-12-01: 목표 1500000원 중 남은 1185838원에서 오늘 173503원",
+ "source_ids": [],
+ "state": "proposed",
+ "thesis_id": "claude-2026-11-27-kr-quality-v6",
+ "target_amount": 173503.0
+}
