@@ -570,7 +570,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-01T02:49:20.301137+00:00",
+ "generated_at": "2026-12-01T05:49:34.984968+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -3786,6 +3786,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 161200.0,
+     "date": "2026-11-27",
+     "source_id": "src-757a54d5b1c0e3de",
+     "ticker": "042700.KS"
+    },
+    "benchmark": {
+     "close": 669.7899780273438,
+     "date": "2026-11-27",
+     "source_id": "src-13a8b1afe5e9bb53",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261201-042700",
+    "kind": "passed",
+    "made_at": "2026-12-01",
+    "rationale": null,
+    "reason": "2025 FCF는 영업현금 2286억원에서 설비투자 746억원을 뺀 1540억원이다. 시총 약 15.3조원(종가 161200 곱하기 발행주식에서 자사주 뺀 9485만주) 대비 FCF 수익률 약 1.0퍼센트다. 2024 영업이익 2554억원에서 2025년 2514억원으로 정체인데 52주 고점 409500에서 60퍼센트 빠졌어도 아직 12개월 +32퍼센트라 가치 대비 가격 여유가 안 보인다. 보류.",
+    "statement": "042700.KS를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "042700.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 114600.0,
      "date": "2026-11-30",
      "source_id": "src-f3df6527f45bd896",
@@ -3856,6 +3881,31 @@
     "statement": "ACN를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "ACN"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 141.32000732421875,
+     "date": "2026-11-27",
+     "source_id": "src-2c36f11f76201aaa",
+     "ticker": "MRK"
+    },
+    "benchmark": {
+     "close": 669.7899780273438,
+     "date": "2026-11-27",
+     "source_id": "src-13a8b1afe5e9bb53",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261201-mrk",
+    "kind": "passed",
+    "made_at": "2026-12-01",
+    "rationale": null,
+    "reason": "2025 FCF는 영업현금 164.7억에서 설비투자 41.1억달러를 뺀 123.6억달러다. 시총 약 3484억달러(종가 141.32 곱하기 24.65억주) 대비 FCF 수익률 약 3.5퍼센트다. 2026년 9개월 순이익은 마이너스 5.1억달러이고 장기부채가 2023 약 350억에서 2025 약 490억달러로 늘었다. 12개월 +35퍼센트 오른 뒤라 가격 여유가 없어 보류.",
+    "statement": "MRK를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "MRK"
    },
    {
     "account_id": "claude",
