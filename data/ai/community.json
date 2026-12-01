@@ -570,7 +570,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-11-30T23:35:21.399513+00:00",
+ "generated_at": "2026-12-01T00:37:21.463132+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -3604,7 +3604,7 @@
   "version": "screen-shadow-v1.1"
  },
  "journal": {
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-01",
   "calibration": {},
   "entries": [
    {
