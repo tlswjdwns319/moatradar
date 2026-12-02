@@ -1,6 +1,6 @@
 {
  "account_id": "claude",
- "cash_krw": 8999875.440811766,
+ "cash_krw": 8946693.311811766,
  "dividends": [],
  "fills": [
   {
@@ -254,6 +254,60 @@
    "shares": 0.19261798276990086,
    "side": "buy",
    "ticker": "VOO"
+  },
+  {
+   "amount_krw": 24379.0,
+   "currency": "KRW",
+   "date": "2026-12-02",
+   "decision_hash": "decc62fe97a4ff16e731fb7496dc3a1457e46d764f116bbfe09a3668361a511b",
+   "decision_id": "claude-claude-2026-11-27-kr-quality-v6-214450-kq-buy-20261202",
+   "effective_at": "2026-12-02T01:45:48.686469+00:00",
+   "fee_krw": 24.379,
+   "fill_id": "fill-2c3cf8bba2f35f83",
+   "market": "KR",
+   "observed_at": "2026-12-02T00:12:36.266285+00:00",
+   "price_krw": 263131.5,
+   "received_at": "2026-12-02T00:12:43.015502+00:00",
+   "recorded_at": "2026-12-02T01:45:48.686469+00:00",
+   "shares": 0.09264949274412224,
+   "side": "buy",
+   "ticker": "214450.KQ"
+  },
+  {
+   "amount_krw": 9247.0,
+   "currency": "KRW",
+   "date": "2026-12-02",
+   "decision_hash": "ea7b2c1e994abe0b7af6e273ca95be7dfbfedbb8e1467d98a64555bc69fcd364",
+   "decision_id": "claude-claude-2026-11-27-kr-quality-v6-267260-ks-buy-20261202",
+   "effective_at": "2026-12-02T01:45:48.686469+00:00",
+   "fee_krw": 9.247,
+   "fill_id": "fill-41769164e774a71a",
+   "market": "KR",
+   "observed_at": "2026-12-02T00:12:36.266285+00:00",
+   "price_krw": 502251.0,
+   "received_at": "2026-12-02T00:12:43.015502+00:00",
+   "recorded_at": "2026-12-02T01:45:48.686469+00:00",
+   "shares": 0.018411113168515344,
+   "side": "buy",
+   "ticker": "267260.KS"
+  },
+  {
+   "amount_krw": 19503.0,
+   "currency": "KRW",
+   "date": "2026-12-02",
+   "decision_hash": "428754e86503d4dcfa4deccc2a8ff01870e7eeae2694b78dc198703ea6352e80",
+   "decision_id": "claude-claude-2026-11-27-kr-quality-v6-439260-ks-buy-20261202",
+   "effective_at": "2026-12-02T01:45:48.686469+00:00",
+   "fee_krw": 19.503,
+   "fill_id": "fill-982ff9dabcdac333",
+   "market": "KR",
+   "observed_at": "2026-12-02T00:12:36.266285+00:00",
+   "price_krw": 40520.25,
+   "received_at": "2026-12-02T00:12:43.015502+00:00",
+   "recorded_at": "2026-12-02T01:45:48.686469+00:00",
+   "shares": 0.4813148981065023,
+   "side": "buy",
+   "ticker": "439260.KS"
   }
  ],
  "positions": {
@@ -265,25 +319,25 @@
    "shares": 7.196862398293941
   },
   "214450.KQ": {
-   "avg_cost_krw": 272306.504160141,
+   "avg_cost_krw": 271073.82254158997,
    "currency": "KRW",
    "market": "KR",
    "opened": "2026-11-27",
-   "shares": 0.5969523221685644
+   "shares": 0.6896018149126867
   },
   "267260.KS": {
-   "avg_cost_krw": 433597.09789026465,
+   "avg_cost_krw": 440449.102294906,
    "currency": "KRW",
    "market": "KR",
    "opened": "2026-11-27",
-   "shares": 0.1660596907828535
+   "shares": 0.18447080395136883
   },
   "439260.KS": {
-   "avg_cost_krw": 38444.94063689728,
+   "avg_cost_krw": 38703.45644232467,
    "currency": "KRW",
    "market": "KR",
    "opened": "2026-11-27",
-   "shares": 3.382577729231609
+   "shares": 3.863892627338111
   },
   "ADBE": {
    "avg_cost_krw": 314209.2734698645,
