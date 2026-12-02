@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-02T01:49:11.651510+00:00",
+ "built_at": "2026-12-02T10:00:23.609748+00:00",
  "items": [
   {
    "data": {},
@@ -1190,6 +1190,53 @@
    "ticker": "VZ",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000732712.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T06:51:22+00:00",
+   "source_id": "src-45eb95aad6b1e42f",
+   "ticker": "VZ",
+   "title": "LMT Stock In Focus: Lockheed Martin CEO Says US Defense Needs A Tech Makeover, And Nvidia Is Already In The Picture",
+   "url": "https://stocktwits.com/news-articles/markets/equity/lmt-stock-lockheed-martin-ceo-us-defense-tech-makeover-nvidia-microsoft/cN5TJB7R9Yt?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T02:09:44+00:00",
+   "source_id": "src-d5bef1f68a10623c",
+   "ticker": "VZ",
+   "title": "Verizon (VZ) Stock Sees Modest Fair Value Cut As SpaceX Risk Splits Analysts",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/verizon-vz-stock-sees-modest-020944442.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 959440489.9182129,
+    "avg_vol20": 20692805.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 51.45000076293945,
+    "last_close": 46.79999923706055,
+    "last_date": "2026-12-01",
+    "low52": 38.90999984741211,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.15242547485042746,
+    "ret_1m": 0.04627765964695851,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "market",
+   "published_at": "2026-12-01",
+   "source_id": "src-efe3c61d6dc993db",
+   "ticker": "VZ",
+   "title": "시세 요약 2026-12-01",
+   "url": null,
    "verified": false
   }
  ],

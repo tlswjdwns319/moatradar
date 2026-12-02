@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-02T01:49:11.651510+00:00",
+ "built_at": "2026-12-02T10:00:23.609748+00:00",
  "items": [
   {
    "data": {},
@@ -1506,6 +1506,42 @@
    "ticker": "PYPL",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001633917.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T08:05:01+00:00",
+   "source_id": "src-8ac64111b6ab3d81",
+   "ticker": "PYPL",
+   "title": "Billionaire Peter Thiel Recently Dumped Most of His Utility Stocks and Loaded 35% of His Fund Into an Exchange-Traded Fund Betting Big on Artificial Intelligence (AI) Infrastructure",
+   "url": "https://www.fool.com/investing/2026/12/02/billionaire-peter-thiel-recently-dumped-most-of-his-utility-stocks-and-loaded-35-of-his-fund-into-an-exchange-traded-fund-betting-big-on-artificial-intelligence-ai-infrastructure/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 548850602.2167015,
+    "avg_vol20": 9457505.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 62.900001525878906,
+    "last_close": 59.63999938964844,
+    "last_date": "2026-12-01",
+    "low52": 39.08000183105469,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.051828331592157606,
+    "ret_1m": 0.04613227759247018,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "market",
+   "published_at": "2026-12-01",
+   "source_id": "src-fa0b06ddd9b3af2a",
+   "ticker": "PYPL",
+   "title": "시세 요약 2026-12-01",
+   "url": null,
    "verified": false
   }
  ],

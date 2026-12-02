@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-02T01:49:11.651510+00:00",
+ "built_at": "2026-12-02T10:00:23.609748+00:00",
  "items": [
   {
    "data": {
@@ -520,6 +520,70 @@
    "ticker": "005930.KS",
    "title": "DART industry classification",
    "url": "https://opendart.fss.or.kr/guide/main.do",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 3557426283525.0,
+    "avg_vol20": 18604680.75,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 362500.0,
+    "last_close": 195500.0,
+    "last_date": "2026-12-02",
+    "low52": 102800.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.890715667311412,
+    "ret_1m": -0.10933940774487472,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "market",
+   "published_at": "2026-12-02",
+   "source_id": "src-9a19e1744a1f7be1",
+   "ticker": "005930.KS",
+   "title": "시세 요약 2026-12-02",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-02",
+   "source_id": "src-dd0ebc45f90a30a6",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-12-02",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261202000438",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-02",
+   "source_id": "src-64455fbe46d736b3",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-12-02",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261202000255",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-02",
+   "source_id": "src-e4ecca67102fbe61",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-12-02",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261202000059",
    "verified": false
   }
  ],

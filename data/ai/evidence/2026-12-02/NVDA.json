@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-02T01:49:11.651510+00:00",
+ "built_at": "2026-12-02T10:00:23.609748+00:00",
  "items": [
   {
    "data": {},
@@ -1500,6 +1500,185 @@
    "ticker": "NVDA",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001045810.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T10:01:11+00:00",
+   "source_id": "src-23e62a3c23a6cb17",
+   "ticker": "NVDA",
+   "title": "Stock Futures Turn Mixed As AI Stocks Retreat — MU, MRVL, NVDA, AMD In Focus",
+   "url": "https://stocktwits.com/news-articles/markets/equity/stock-futures-turn-mixed-as-ai-stocks-retreat-mu-mrvl-nvda-amd-in-focus/cN5TWXmR9p3?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T09:27:23+00:00",
+   "source_id": "src-6531ddff058c2e56",
+   "ticker": "NVDA",
+   "title": "Trump Says He “Stopped A Market Collapse” By Stepping In For Jensen Huang. Now The White House Is Reportedly Serious About A U.S. Government Stake In Nvidia",
+   "url": "https://247wallst.com/investing/2026/12/02/trump-says-he-stopped-a-market-collapse-by-stepping-in-for-jensen-huang-now-the-white-house-is-reportedly-serious-about-a-u-s-government-stake-in-nvidia/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T09:20:02+00:00",
+   "source_id": "src-7a057e1ece556b67",
+   "ticker": "NVDA",
+   "title": "Gen Z Adults Are More Likely to Hold Crypto Than to Have a 401(k) Retirement Plan. Here's 1 Crypto Young Investors Should Buy Right Now.",
+   "url": "https://www.fool.com/investing/2026/12/02/gen-z-adults-are-more-likely-to-hold-crypto-than-to-have-a-401k-retirement-plan-heres-1-crypto-young-investors-should-buy-right-now/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T09:16:53+00:00",
+   "source_id": "src-c9d55a8365fe669f",
+   "ticker": "NVDA",
+   "title": "Market Chatter: Alibaba, Tencent, ByteDance Plan to Shift 2027 Nvidia Budgets to Domestic Chip Options",
+   "url": "https://finance.yahoo.com/technology/articles/market-chatter-alibaba-tencent-bytedance-091653812.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T09:10:59+00:00",
+   "source_id": "src-8d7e8479f807cf77",
+   "ticker": "NVDA",
+   "title": "Infleqtion (INFQ) Could Be 68% Undervalued On Nvidia Quantum Center News",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/infleqtion-infq-could-68-undervalued-091059693.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T09:07:27+00:00",
+   "source_id": "src-d09ccdf0c9647ee9",
+   "ticker": "NVDA",
+   "title": "European AI stocks: Here are the 10 biggest winners since ChatGPT's launch",
+   "url": "https://www.euronews.com/2026/12/02/european-ai-stocks-here-are-the-10-biggest-winners-since-chatgpts-launch?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T09:05:03+00:00",
+   "source_id": "src-b30d29bd557cc7b1",
+   "ticker": "NVDA",
+   "title": "Stock market today: Dow, S&P 500, Nasdaq futures waver as investors mourn Warren Buffett, AI rally comes under pressure",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-investors-mourn-warren-buffett-090503924.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T08:58:30+00:00",
+   "source_id": "src-61e168c90007fa84",
+   "ticker": "NVDA",
+   "title": "European shares pause near 2-week highs as Nvidia scrutiny, ECB speeches temper",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/european-shares-pause-near-2-085830621.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T08:31:13+00:00",
+   "source_id": "src-83e767441b272ba0",
+   "ticker": "NVDA",
+   "title": "Tech firms extend rally but AI trade jolted by remarks on Huang",
+   "url": "https://finance.yahoo.com/technology/ai/articles/tech-firms-extend-rally-ai-024809317.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T08:25:02+00:00",
+   "source_id": "src-5084047fb79c861c",
+   "ticker": "NVDA",
+   "title": "It's Too Late to Buy Coca-Cola for Its Dec. 15 Dividend Payment, but You Can Still Collect $1,000 in Yearly Dividends. Here's How Many Shares You Would Need.",
+   "url": "https://www.fool.com/investing/2026/12/02/it-s-too-late-to-buy-coca-cola-for-its-dec-15-dividend-but-you-can-still-collect-usd1-000-in-yearly-dividends-here-s-how-many-shares-you-need/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T08:20:01+00:00",
+   "source_id": "src-46ffe28f677fff51",
+   "ticker": "NVDA",
+   "title": "If I Could Tell Every Investor Preparing for Their First Recession 1 Thing, It's This",
+   "url": "https://www.fool.com/investing/2026/12/02/if-i-could-tell-every-investor-preparing-for-their-first-recession-1-thing-it-s-this/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T08:15:00+00:00",
+   "source_id": "src-3e1a5d917eba963f",
+   "ticker": "NVDA",
+   "title": "The Zacks Analyst Blog Highlights NVIDIA, BILL, Unity Software, Alphabet and Ubiquiti",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/zacks-analyst-blog-highlights-nvidia-081500309.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T07:54:11+00:00",
+   "source_id": "src-8e74e97d20b7007b",
+   "ticker": "NVDA",
+   "title": "NVDA, AMD, MU, SMCI Slide Overnight: Retail Weighs DOJ’s Move To Subpoena Nvidia In China Chip-Smuggling Probes",
+   "url": "https://stocktwits.com/news-articles/markets/equity/nvda-amd-mu-smci-retail-doj-subpoena-nvidia-china-chip-smuggling-probes/cN5T9y4R9Y6?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T07:50:02+00:00",
+   "source_id": "src-930ac90723ce677a",
+   "ticker": "NVDA",
+   "title": "Should You Buy Nvidia Stock as CEO Jensen Huang Testifies Before Congress?",
+   "url": "https://www.fool.com/investing/2026/12/02/should-you-buy-nvidia-stock-as-ceo-jensen-huang-testifies-before-congress/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 59107188246.73843,
+    "avg_vol20": 367729095.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 239.24000549316406,
+    "last_close": 156.6699981689453,
+    "last_date": "2026-12-01",
+    "low52": 125.52999877929688,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.13661417187100444,
+    "ret_1m": -0.23441165639062078,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "market",
+   "published_at": "2026-12-01",
+   "source_id": "src-4bcf0f14f59561e8",
+   "ticker": "NVDA",
+   "title": "시세 요약 2026-12-01",
+   "url": null,
    "verified": false
   }
  ],

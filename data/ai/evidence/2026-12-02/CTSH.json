@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-02T01:49:11.651510+00:00",
+ "built_at": "2026-12-02T10:00:23.609748+00:00",
  "items": [
   {
    "data": {},
@@ -1500,6 +1500,31 @@
    "ticker": "CTSH",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001058290.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 341672900.72856903,
+    "avg_vol20": 5481905.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 86.69999694824219,
+    "last_close": 62.70000076293945,
+    "last_date": "2026-12-01",
+    "low52": 38.72999954223633,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.1929463406797065,
+    "ret_1m": -0.037014280829678725,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "market",
+   "published_at": "2026-12-01",
+   "source_id": "src-f6fe32ddc386081d",
+   "ticker": "CTSH",
+   "title": "시세 요약 2026-12-01",
+   "url": null,
    "verified": false
   }
  ],

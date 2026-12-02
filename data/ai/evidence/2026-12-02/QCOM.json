@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-02T01:49:11.651510+00:00",
+ "built_at": "2026-12-02T10:00:23.609748+00:00",
  "items": [
   {
    "data": {},
@@ -1534,6 +1534,42 @@
    "ticker": "QCOM",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000804328.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T02:12:05+00:00",
+   "source_id": "src-efc352a7d4db737d",
+   "ticker": "QCOM",
+   "title": "Qualcomm Holds 2027 Forecast as Data Center Demand Outpaces Supply",
+   "url": "https://www.marketbeat.com/instant-alerts/event-qualcomm-holds-2027-forecast-as-data-center-demand-outpaces-supply-2026-12-01/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 2592747977.551346,
+    "avg_vol20": 15587500.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 251.02000427246094,
+    "last_close": 170.6699981689453,
+    "last_date": "2026-12-01",
+    "low52": 124.06999969482422,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.00017573977641005545,
+    "ret_1m": 0.03568180789110631,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "market",
+   "published_at": "2026-12-01",
+   "source_id": "src-e9d60a9f87e9a7d3",
+   "ticker": "QCOM",
+   "title": "시세 요약 2026-12-01",
+   "url": null,
    "verified": false
   }
  ],

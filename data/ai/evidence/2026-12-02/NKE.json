@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-02T01:49:11.651510+00:00",
+ "built_at": "2026-12-02T10:00:23.609748+00:00",
  "items": [
   {
    "data": {},
@@ -1417,6 +1417,42 @@
    "ticker": "NKE",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000320187.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-01T18:48:23+00:00",
+   "source_id": "src-ad33707b7c8e2253",
+   "ticker": "NKE",
+   "title": "Cyber Monday was the biggest online shopping day of all time. Here's why.",
+   "url": "https://finance.yahoo.com/video/cyber-monday-was-the-biggest-online-shopping-day-of-all-time-heres-why-184823822.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 948890163.005333,
+    "avg_vol20": 25759420.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 67.77999877929688,
+    "last_close": 35.36000061035156,
+    "last_date": "2026-12-01",
+    "low52": 32.91999816894531,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.4554135154141852,
+    "ret_1m": -0.08559601022303398,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "market",
+   "published_at": "2026-12-01",
+   "source_id": "src-26ec1430592ce193",
+   "ticker": "NKE",
+   "title": "시세 요약 2026-12-01",
+   "url": null,
    "verified": false
   }
  ],

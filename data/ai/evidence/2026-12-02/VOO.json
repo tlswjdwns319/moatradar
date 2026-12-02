@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-02T01:49:11.651510+00:00",
+ "built_at": "2026-12-02T10:00:23.609748+00:00",
  "items": [
   {
    "data": {},
@@ -189,6 +189,31 @@
    "ticker": "VOO",
    "title": "SWAN Was Built to Survive a Crash. It Cost Holders $180,330 Against VOO on $300,000 in Five Years",
    "url": "https://247wallst.com/investing/etf/2026/11/27/swan-was-built-to-survive-a-crash-it-cost-holders-180330-against-voo-on-300000-in-five-years/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 7391819446.46698,
+    "avg_vol20": 11042435.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 716.2000122070312,
+    "last_close": 679.3300170898438,
+    "last_date": "2026-12-01",
+    "low52": 580.9299926757812,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.08418717252586161,
+    "ret_1m": -0.022279444053976194,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "market",
+   "published_at": "2026-12-01",
+   "source_id": "src-1be4433daa67f42d",
+   "ticker": "VOO",
+   "title": "시세 요약 2026-12-01",
+   "url": null,
    "verified": false
   }
  ],

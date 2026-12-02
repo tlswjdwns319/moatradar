@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-02T01:49:11.651510+00:00",
+ "built_at": "2026-12-02T10:00:23.609748+00:00",
  "items": [
   {
    "data": {},
@@ -1512,6 +1512,31 @@
    "ticker": "BMY",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000014272.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 670217198.0502892,
+    "avg_vol20": 10876630.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 68.08999633789062,
+    "last_close": 61.66999816894531,
+    "last_date": "2026-12-01",
+    "low52": 48.25,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.2781346770765867,
+    "ret_1m": -0.012964170602201341,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "market",
+   "published_at": "2026-12-01",
+   "source_id": "src-91150502fa26d036",
+   "ticker": "BMY",
+   "title": "시세 요약 2026-12-01",
+   "url": null,
    "verified": false
   }
  ],

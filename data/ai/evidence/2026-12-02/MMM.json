@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-02T01:49:11.651510+00:00",
+ "built_at": "2026-12-02T10:00:23.609748+00:00",
  "items": [
   {
    "data": {},
@@ -1448,6 +1448,42 @@
    "ticker": "MMM",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000066740.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T05:12:09+00:00",
+   "source_id": "src-369094d7471ab0ef",
+   "ticker": "MMM",
+   "title": "3M Sees Faster Growth in 2027 as Industrial Strength and Data Center Push Gain Momentum",
+   "url": "https://www.marketbeat.com/instant-alerts/event-3m-sees-faster-growth-in-2027-as-industrial-strength-and-data-center-push-gain-momentum-2026-12-01/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 717382822.3673248,
+    "avg_vol20": 3851950.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 193.9499969482422,
+    "last_close": 190.80999755859375,
+    "last_date": "2026-12-01",
+    "low52": 141.1999969482422,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.11220564393762866,
+    "ret_1m": 0.09447058372527661,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "market",
+   "published_at": "2026-12-01",
+   "source_id": "src-28908177c53f7959",
+   "ticker": "MMM",
+   "title": "시세 요약 2026-12-01",
+   "url": null,
    "verified": false
   }
  ],

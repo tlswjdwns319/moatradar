@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-02T01:49:11.651510+00:00",
+ "built_at": "2026-12-02T10:00:23.609748+00:00",
  "items": [
   {
    "data": {},
@@ -520,6 +520,75 @@
    "ticker": "000660.KS",
    "title": "DART industry classification",
    "url": "https://opendart.fss.or.kr/guide/main.do",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T06:48:00+00:00",
+   "source_id": "src-d27604b908359afb",
+   "ticker": "000660.KS",
+   "title": "Zacks Investment Ideas feature highlights: Western Digital and Sandisk",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/zacks-investment-ideas-feature-highlights-064800578.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T04:33:17+00:00",
+   "source_id": "src-0078db40e027c1ca",
+   "ticker": "000660.KS",
+   "title": "World stocks are mixed after a tech-led rebound on Wall Street",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-mostly-rise-tech-043317176.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T03:10:37+00:00",
+   "source_id": "src-7fdc84b9825fd60d",
+   "ticker": "000660.KS",
+   "title": "MU, SNDK, SKHY Start December Hot — Micron Inks Deals Past 2031, Says Even Minimum Prices Can Beat Past Margin Highs",
+   "url": "https://stocktwits.com/news-articles/markets/equity/mu-sndk-skhy-micron-deals-2031-minimum-prices-beat-margin-highs/cN5TPWKR9Yh?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T00:07:12+00:00",
+   "source_id": "src-a19714dabeb40d37",
+   "ticker": "000660.KS",
+   "title": "SK hynix Soars 20% in a Week as Memory Stocks Rebound and It Doubles Its Buyback",
+   "url": "https://www.tikr.com/blog/sk-hynix-soars-20-in-a-week-as-memory-stocks-rebound-and-it-doubles-its-buyback?ref=yahoofinance&tlnk=yf-261202-hp29hh2c&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 4835838045150.0,
+    "avg_vol20": 4127314.85,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 2919000.0,
+    "last_close": 1291000.0,
+    "last_date": "2026-12-02",
+    "low52": 530000.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 1.3136200716845878,
+    "ret_1m": -0.07653791130185983,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "market",
+   "published_at": "2026-12-02",
+   "source_id": "src-87493259e2114e3e",
+   "ticker": "000660.KS",
+   "title": "시세 요약 2026-12-02",
+   "url": null,
    "verified": false
   }
  ],

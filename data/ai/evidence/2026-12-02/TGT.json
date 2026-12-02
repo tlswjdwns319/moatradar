@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-02T01:49:11.651510+00:00",
+ "built_at": "2026-12-02T10:00:23.609748+00:00",
  "items": [
   {
    "data": {},
@@ -1308,6 +1308,31 @@
    "ticker": "TGT",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000027419.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 781816999.885788,
+    "avg_vol20": 4734925.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 176.05999755859375,
+    "last_close": 171.27999877929688,
+    "last_date": "2026-12-01",
+    "low52": 90.47000122070312,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.893224234201748,
+    "ret_1m": 0.10947009562095111,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "market",
+   "published_at": "2026-12-01",
+   "source_id": "src-5cd019a7b580ea6f",
+   "ticker": "TGT",
+   "title": "시세 요약 2026-12-01",
+   "url": null,
    "verified": false
   }
  ],

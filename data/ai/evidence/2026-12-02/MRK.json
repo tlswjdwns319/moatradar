@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-02T01:49:11.651510+00:00",
+ "built_at": "2026-12-02T10:00:23.609748+00:00",
  "items": [
   {
    "data": {},
@@ -1357,6 +1357,75 @@
    "ticker": "MRK",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000310158.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T06:30:00+00:00",
+   "source_id": "src-1fbf06e015bd6a18",
+   "ticker": "MRK",
+   "title": "Press Release: Sanofi appoints Khadija Ben Hammada as Chief People Officer",
+   "url": "https://finance.yahoo.com/healthcare/articles/press-release-sanofi-appoints-khadija-063000107.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T06:12:12+00:00",
+   "source_id": "src-f40ef80ac54fd121",
+   "ticker": "MRK",
+   "title": "Merck Maps Post-Keytruda Growth as Key Immunology Data Nears",
+   "url": "https://www.marketbeat.com/instant-alerts/event-merck-maps-post-keytruda-growth-as-key-immunology-data-nears-2026-12-02/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T04:01:58+00:00",
+   "source_id": "src-f60c28b189edbaf6",
+   "ticker": "MRK",
+   "title": "Merck (MRK) Builds New Drug Revenue Ahead of Keytruda’s Patent Cliff",
+   "url": "https://finance.yahoo.com/healthcare/articles/merck-mrk-builds-drug-revenue-040158979.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T02:06:33+00:00",
+   "source_id": "src-a50a22a5ce34d197",
+   "ticker": "MRK",
+   "title": "Summit Therapeutics (SMMT) Just Soared 15%. Is it Setting Up for a Pivotal Moment?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/summit-therapeutics-smmt-just-soared-020633559.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1498304769.3319702,
+    "avg_vol20": 10542110.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 156.4499969482422,
+    "last_close": 141.10000610351562,
+    "last_date": "2026-12-01",
+    "low52": 96.88999938964844,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.39661494415884246,
+    "ret_1m": -0.0563135227952648,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "market",
+   "published_at": "2026-12-01",
+   "source_id": "src-eaf9c050be1b1cb4",
+   "ticker": "MRK",
+   "title": "시세 요약 2026-12-01",
+   "url": null,
    "verified": false
   }
  ],

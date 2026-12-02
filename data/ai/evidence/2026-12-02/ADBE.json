@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-02T01:49:11.651510+00:00",
+ "built_at": "2026-12-02T10:00:23.609748+00:00",
  "items": [
   {
    "data": {},
@@ -1413,6 +1413,42 @@
    "ticker": "ADBE",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000796343.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T00:30:02+00:00",
+   "source_id": "src-fd261fdecf122466",
+   "ticker": "ADBE",
+   "title": "Buy This Dividend Stock as the AI Trade Shows Signs of Life",
+   "url": "https://www.barchart.com/story/news/9090271/buy-this-dividend-stock-as-the-ai-trade-shows-signs-of-life?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 911682144.2957306,
+    "avg_vol20": 3891765.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 357.5299987792969,
+    "last_close": 223.13999938964844,
+    "last_date": "2026-12-01",
+    "low52": 193.41000366210938,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.30875747009927734,
+    "ret_1m": -0.10826038764508217,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "market",
+   "published_at": "2026-12-01",
+   "source_id": "src-b7fb36efe764ecd6",
+   "ticker": "ADBE",
+   "title": "시세 요약 2026-12-01",
+   "url": null,
    "verified": false
   }
  ],

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-02T01:49:11.651510+00:00",
+ "built_at": "2026-12-02T10:00:23.609748+00:00",
  "items": [
   {
    "data": {},
@@ -1465,6 +1465,31 @@
    "ticker": "TXN",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000097476.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 2681036159.1952515,
+    "avg_vol20": 9333595.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 332.2799987792969,
+    "last_close": 295.0,
+    "last_date": "2026-12-01",
+    "low52": 173.49000549316406,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.6832135641114245,
+    "ret_1m": -0.019412300255885473,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "market",
+   "published_at": "2026-12-01",
+   "source_id": "src-c0556ccf9272f57d",
+   "ticker": "TXN",
+   "title": "시세 요약 2026-12-01",
+   "url": null,
    "verified": false
   }
  ],

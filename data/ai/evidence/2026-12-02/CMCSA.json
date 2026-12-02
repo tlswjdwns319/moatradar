@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-02T01:49:11.651510+00:00",
+ "built_at": "2026-12-02T10:00:23.609748+00:00",
  "items": [
   {
    "data": {},
@@ -1363,6 +1363,31 @@
    "ticker": "CMCSA",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001166691.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 684686378.2334232,
+    "avg_vol20": 27366215.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 32.47999954223633,
+    "last_close": 25.350000381469727,
+    "last_date": "2026-12-01",
+    "low52": 20.65999984741211,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.0010529708351934008,
+    "ret_1m": 0.09173131486227959,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-02T10:00:23.609748+00:00",
+   "kind": "market",
+   "published_at": "2026-12-01",
+   "source_id": "src-641aebd4f82c4fd2",
+   "ticker": "CMCSA",
+   "title": "시세 요약 2026-12-01",
+   "url": null,
    "verified": false
   }
  ],
