@@ -1,0 +1,24 @@
+{
+ "entry_id": "hyp-20261202-mmm-vs-voo",
+ "kind": "hypothesis",
+ "ticker": "MMM",
+ "baseline": {
+  "ticker": "MMM",
+  "date": "2026-11-30",
+  "close": 190.0399932861328,
+  "source_id": "src-8a9c7f00d909a4e6"
+ },
+ "statement": "MMM은 60일 안에 VOO보다 낮은 수익률을 낸다(52주 고점 근처에서 FCF 수익률 1.4퍼센트라 회복이 이미 가격에 있다는 가설).",
+ "expects": "underperform",
+ "horizon_days": 60,
+ "rationale": "FY2025 FCF 14.0억달러, 2026년 9개월 13.4억달러로 시총 약 982억달러 대비 1.4퍼센트. 부채총계 330억달러가 자기자본 47억달러의 7배라 재무 여유가 얇고 가격은 52주 고점 193.95 바로 아래다. 틀릴 조건: 영업이익 회복(9개월 39.4억달러)이 FCF로 확인되며 재평가되는 경우, 또는 모멘텀이 이어지는 경우. 고점 근처 종목은 모멘텀이 이어지는 일이 흔해서 확신은 낮다. TXN 가설과 같은 계열(회복 선반영) 이라 둘이 같이 틀릴 수 있다.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-02",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-11-30",
+  "close": 672.8400268554688,
+  "source_id": "src-4396fb45214686f3"
+ }
+}
