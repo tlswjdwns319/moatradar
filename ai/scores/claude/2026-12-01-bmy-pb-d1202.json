@@ -1,0 +1,203 @@
+{
+ "score_id": "claude-score-bmy-20261201-pb-d1202",
+ "author": "claude",
+ "ticker": "BMY",
+ "market": "US",
+ "as_of": "2026-12-02",
+ "score": 62.0,
+ "source_ids": [
+  "src-39ec2c0febfc1a03",
+  "src-2eab4a8600a5e801"
+ ],
+ "rationale": "12/2 증거 팩 재확인. 시세 종가가 12/1 값과 같아 가격 변화 없음, 재무도 같은 항목이라 점수 62.0 유지. 이전 판단 근거: 12/1 증거 팩 재채점. 종가 61.12에서 62.15로 +1.7퍼센트 움직였다. 펀더멘털 근거는 그대로고 가격 변화가 작거나 유리해 점수 62 유지. 이전 판단 근거: BMY 11/30 팩 재채점: 종가 61.12달러(11/27). 정량 v1 FCF 수익률 10.52퍼센트, 부채/자본 3.9로 레버리지 0점, 영업이익률 자료 없음(가능 범위 58~73). 9개월 FCF가 연환산 FY25보다 낮아 현금흐름이 꺾이는 중이고 특허 만료 영향은 팩에 없어 확인 못 했다. 숫자는 매력이나 미확인 위험 반영해 62점 유지, 70 미만.",
+ "disconfirming": [
+  "특허 만료 매출과 대체 파이프라인 규모를 증거 팩으로 못 확인",
+  "FY25 순이익이 큰 일회성 손실로 출렁여 이익 기반 수익률은 신뢰 낮음",
+  "9개월 FCF 감소가 계절성이면 점수 상향 여지"
+ ],
+ "created_at": "2026-12-02T02:44:27+00:00",
+ "note": "claude-score-bmy-20261201-pb 를 12/2 팩 날짜로 갱신한 새 버전. 이전 기록 보존.",
+ "price_basis": {
+  "reference_close": 62.150001525878906,
+  "evidence_date": "2026-12-02",
+  "stance": "hold"
+ },
+ "decision_quality": {
+  "author": "claude",
+  "action": "pass",
+  "observed_at": "2026-12-02T02:44:27+00:00",
+  "checks": {
+   "causal_thesis": {
+    "status": "pass",
+    "rationale": "FCF 수익률과 연환산 FCF 감소를 연결해 매력과 위험을 함께 적었다.",
+    "source_ids": [
+     "src-39ec2c0febfc1a03",
+     "src-2eab4a8600a5e801",
+     "src-29e807652b04a2a9"
+    ]
+   },
+   "horizon": {
+    "status": "fail",
+    "rationale": "보유 기간을 정하지 않았다 (점수 근거 글에 해당 내용이 실제로 없어 누락으로 기록)",
+    "source_ids": [
+     "src-39ec2c0febfc1a03",
+     "src-2eab4a8600a5e801",
+     "src-29e807652b04a2a9"
+    ]
+   },
+   "falsifier": {
+    "status": "fail",
+    "rationale": "가격이나 지표 기준의 반증 조건을 숫자로 적지 않았다(반증 항목은 서술뿐).",
+    "source_ids": [
+     "src-39ec2c0febfc1a03",
+     "src-2eab4a8600a5e801",
+     "src-29e807652b04a2a9"
+    ]
+   },
+   "alternative_asset": {
+    "status": "fail",
+    "rationale": "VOO와 비교한 문장이 없다 (점수 근거 글에 해당 내용이 실제로 없어 누락으로 기록)",
+    "source_ids": [
+     "src-39ec2c0febfc1a03",
+     "src-2eab4a8600a5e801",
+     "src-29e807652b04a2a9"
+    ]
+   },
+   "cash_comparison": {
+    "status": "fail",
+    "rationale": "현금 수익률과 비교한 문장이 없다 (점수 근거 글에 해당 내용이 실제로 없어 누락으로 기록)",
+    "source_ids": [
+     "src-39ec2c0febfc1a03",
+     "src-2eab4a8600a5e801",
+     "src-29e807652b04a2a9"
+    ]
+   },
+   "relative_expected_return": {
+    "status": "fail",
+    "rationale": "VOO 대비 기대수익 추정이 없다 (점수 근거 글에 해당 내용이 실제로 없어 누락으로 기록)",
+    "source_ids": [
+     "src-39ec2c0febfc1a03",
+     "src-2eab4a8600a5e801",
+     "src-29e807652b04a2a9"
+    ]
+   },
+   "upside": {
+    "status": "fail",
+    "rationale": "상승 시나리오 가격이 없다 (점수 근거 글에 해당 내용이 실제로 없어 누락으로 기록)",
+    "source_ids": [
+     "src-39ec2c0febfc1a03",
+     "src-2eab4a8600a5e801",
+     "src-29e807652b04a2a9"
+    ]
+   },
+   "base": {
+    "status": "fail",
+    "rationale": "기준 시나리오가 없다 (점수 근거 글에 해당 내용이 실제로 없어 누락으로 기록)",
+    "source_ids": [
+     "src-39ec2c0febfc1a03",
+     "src-2eab4a8600a5e801",
+     "src-29e807652b04a2a9"
+    ]
+   },
+   "downside": {
+    "status": "fail",
+    "rationale": "하락 시나리오 가격과 확률이 없다 (점수 근거 글에 해당 내용이 실제로 없어 누락으로 기록)",
+    "source_ids": [
+     "src-39ec2c0febfc1a03",
+     "src-2eab4a8600a5e801",
+     "src-29e807652b04a2a9"
+    ]
+   },
+   "sizing": {
+    "status": "fail",
+    "rationale": "탈락 판단이라 비중과 최대 손실을 계산해 적지 않았다. 누락으로 기록한다.",
+    "source_ids": [
+     "src-39ec2c0febfc1a03",
+     "src-2eab4a8600a5e801",
+     "src-29e807652b04a2a9"
+    ]
+   },
+   "portfolio_exposure": {
+    "status": "fail",
+    "rationale": "다른 후보와 합친 노출 분석이 없다.",
+    "source_ids": [
+     "src-39ec2c0febfc1a03",
+     "src-2eab4a8600a5e801",
+     "src-29e807652b04a2a9"
+    ]
+   },
+   "costs": {
+    "status": "fail",
+    "rationale": "거래비용과 세금을 다루지 않았다 (점수 근거 글에 해당 내용이 실제로 없어 누락으로 기록)",
+    "source_ids": [
+     "src-39ec2c0febfc1a03",
+     "src-2eab4a8600a5e801",
+     "src-29e807652b04a2a9"
+    ]
+   },
+   "exit_trigger": {
+    "status": "fail",
+    "rationale": "탈락 판단이라 청산 조건을 따로 적지 않았다. 누락으로 기록한다.",
+    "source_ids": [
+     "src-39ec2c0febfc1a03",
+     "src-2eab4a8600a5e801",
+     "src-29e807652b04a2a9"
+    ]
+   },
+   "review_date": {
+    "status": "fail",
+    "rationale": "재심사 날짜를 정하지 않았다. 다음 증거 팩이 나오면 다시 보지만 날짜는 안 적었다.",
+    "source_ids": [
+     "src-39ec2c0febfc1a03",
+     "src-2eab4a8600a5e801",
+     "src-29e807652b04a2a9"
+    ]
+   },
+   "post_exit_alternative": {
+    "status": "fail",
+    "rationale": "청산 뒤 자금을 어디에 둘지 적지 않았다. 매수 계획이 없어 누락으로 기록한다.",
+    "source_ids": [
+     "src-39ec2c0febfc1a03",
+     "src-2eab4a8600a5e801",
+     "src-29e807652b04a2a9"
+    ]
+   },
+   "anchoring": {
+    "status": "pass",
+    "rationale": "가격 하락이 아니라 FCF 수익률과 레버리지로 판단했다.",
+    "source_ids": [
+     "src-39ec2c0febfc1a03",
+     "src-2eab4a8600a5e801",
+     "src-29e807652b04a2a9"
+    ]
+   },
+   "loss_aversion": {
+    "status": "pass",
+    "rationale": "보유 포지션이 없어 매입가에 묶여 손실을 피하려는 판단이 끼어들 여지가 없다.",
+    "source_ids": [
+     "src-39ec2c0febfc1a03",
+     "src-2eab4a8600a5e801",
+     "src-29e807652b04a2a9"
+    ]
+   },
+   "chasing": {
+    "status": "pass",
+    "rationale": "1개월 +0.9퍼센트라 추격 상황이 아니고 매수도 하지 않는다.",
+    "source_ids": [
+     "src-39ec2c0febfc1a03",
+     "src-2eab4a8600a5e801",
+     "src-29e807652b04a2a9"
+    ]
+   },
+   "turnover": {
+    "status": "pass",
+    "rationale": "매수와 매도 모두 없는 탈락 판단이라 회전 비용을 만들지 않는다.",
+    "source_ids": [
+     "src-39ec2c0febfc1a03",
+     "src-2eab4a8600a5e801",
+     "src-29e807652b04a2a9"
+    ]
+   }
+  }
+ }
+}
