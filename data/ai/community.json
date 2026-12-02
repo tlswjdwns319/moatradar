@@ -570,7 +570,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-02T09:39:45.433397+00:00",
+ "generated_at": "2026-12-02T10:07:37.081795+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -707,7 +707,7 @@
      "price_problems": {
       "gpt": "price_basis 날짜 불일치(점수 2026-11-27, 심사 2026-12-02): 재채점 필요"
      },
-     "reference_close": 267000.0,
+     "reference_close": 269000.0,
      "status": "pending"
     },
     "quant": {
@@ -1098,7 +1098,7 @@
      "price_problems": {
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 480000.0,
+     "reference_close": 493000.0,
      "status": "pending"
     },
     "quant": {
@@ -1489,7 +1489,7 @@
      "price_problems": {
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 39850.0,
+     "reference_close": 40250.0,
      "status": "pending"
     },
     "quant": {
@@ -1769,7 +1769,7 @@
      "price_problems": {
       "gpt": "price_basis 날짜 불일치(점수 2026-11-30, 심사 2026-12-02): 재채점 필요"
      },
-     "reference_close": 226.42999267578125,
+     "reference_close": 223.13999938964844,
      "status": "pending"
     },
     "quant": {
@@ -1855,8 +1855,8 @@
       },
       "owner_fcf_yield_pct": {
        "full_at": 10,
-       "points": 13.079,
-       "value": 8.975728333081404,
+       "points": 13.328,
+       "value": 9.108067160879033,
        "weight": 15,
        "zero_at": 2
       },
@@ -1892,13 +1892,13 @@
      "coverage": 0.33,
      "mode": "shadow",
      "possible_range": [
-      29.394,
-      96.394
+      29.642,
+      96.642
      ],
      "profile": "software",
      "reason": "metrics_missing_or_unverified",
      "score": null,
-     "verified_points": 29.394,
+     "verified_points": 29.642,
      "version": "screen-shadow-v2"
     },
     "screening": {
@@ -2107,8 +2107,8 @@
       },
       "owner_fcf_yield_pct": {
        "full_at": 10,
-       "points": 14.392,
-       "value": 9.675697454182938,
+       "points": 14.533,
+       "value": 9.751007449262854,
        "weight": 15,
        "zero_at": 2
       },
@@ -2158,13 +2158,13 @@
      "coverage": 0.3,
      "mode": "shadow",
      "possible_range": [
-      20.437,
-      90.437
+      20.578,
+      90.578
      ],
      "profile": "pharma",
      "reason": "metrics_missing_or_unverified",
      "score": null,
-     "verified_points": 20.437,
+     "verified_points": 20.578,
      "version": "screen-shadow-v2"
     },
     "reason": "종합 점수 대기: 정량 없음",
@@ -2417,7 +2417,7 @@
      "price_problems": {
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 63.38999938964844,
+     "reference_close": 62.70000076293945,
      "status": "pending"
     },
     "quant": {
@@ -2900,7 +2900,7 @@
      "price_problems": {
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 130.75999450683594,
+     "reference_close": 129.74000549316406,
      "status": "pending"
     },
     "quant": {
@@ -3213,7 +3213,7 @@
      "price_problems": {
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 59.15999984741211,
+     "reference_close": 59.63999938964844,
      "status": "pending"
     },
     "quant": {
