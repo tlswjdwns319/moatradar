@@ -1,0 +1,1455 @@
+{
+ "built_at": "2026-12-02T01:49:11.651510+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-12-01T16:04:50+00:00",
+   "source_id": "src-6164395e8ef6c348",
+   "ticker": "MMM",
+   "title": "Is MMM Stock's Strong Quarter Hiding A Soft Spot?",
+   "url": "https://www.trefis.com/stock/mmm/articles/629729/is-mmm-stock-s-strong-quarter-hiding-a-soft-spot/2026-12-01?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T17:47:04+00:00",
+   "source_id": "src-32a4ebc63d4bdb72",
+   "ticker": "MMM",
+   "title": "Honeywell and 3M Both Raised Their 2026 Outlooks, but Their Dividends Are Heading in Opposite Directions",
+   "url": "https://247wallst.com/investing/2026/11/30/honeywell-and-3m-both-raised-their-2026-outlooks-but-their-dividends-are-heading-in-opposite-directions/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 716644815.401001,
+    "avg_vol20": 3858780.0,
+    "bars": 250,
+    "currency": "USD",
+    "high52": 193.9499969482422,
+    "last_close": 190.0399932861328,
+    "last_date": "2026-11-30",
+    "low52": 141.1999969482422,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.10771739327652696,
+    "ret_1m": 0.07149296702833441,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "market",
+   "published_at": "2026-11-30",
+   "source_id": "src-506fcfaad0e722df",
+   "ticker": "MMM",
+   "title": "시세 요약 2026-11-30",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T17:48:39+00:00",
+   "source_id": "src-f7e5876b56205629",
+   "ticker": "MMM",
+   "title": "Best Dividend Stocks to Buy for Dependable Dividend Growth",
+   "url": "https://www.kiplinger.com/investing/stocks/dividend-stocks/best-dividend-stocks-you-can-count-on?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T14:42:00+00:00",
+   "source_id": "src-36fc65d8760ce883",
+   "ticker": "MMM",
+   "title": "3M's Transportation and Electronics Unit Gains Momentum: What Lies Ahead?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/3ms-transportation-electronics-unit-gains-144200781.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-21T19:07:21+00:00",
+   "source_id": "src-fc81a9f768883e50",
+   "ticker": "MMM",
+   "title": "RTX, 3M and Illinois Tool Works Just Fell. Their Dividend Stories Are Still Growing",
+   "url": "https://247wallst.com/investing/2026/11/21/rtx-3m-and-illinois-tool-works-just-fell-their-dividend-stories-are-still-growing/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-19T15:09:00+00:00",
+   "source_id": "src-8a54310c1eb482b8",
+   "ticker": "MMM",
+   "title": "3M vs. Carlisle: Which Industrial Stock Offers Better Prospects?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/3m-vs-carlisle-industrial-stock-150900460.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-19T12:17:16+00:00",
+   "source_id": "src-cd4bea4efc5881b8",
+   "ticker": "MMM",
+   "title": "4 S&P 500 Dividend Stocks Paying Shareholders More Than Their Free Cash Flow",
+   "url": "https://247wallst.com/investing/2026/11/19/4-sp-500-dividend-stocks-paying-shareholders-more-than-their-free-cash-flow/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-18T17:09:57+00:00",
+   "source_id": "src-f1346a24edf5102f",
+   "ticker": "MMM",
+   "title": "What Are 3M Investors Betting On?",
+   "url": "https://www.trefis.com/stock/mmm/articles/626234/what-are-3m-investors-betting-on/2026-11-18?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-17T13:58:00+00:00",
+   "source_id": "src-387430ec778ca80d",
+   "ticker": "MMM",
+   "title": "3M's Capital Distribution Strategy: Can It Sustain Higher Payouts?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/3ms-capital-distribution-strategy-sustain-135800793.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-16T18:24:00+00:00",
+   "source_id": "src-2d328c156e36d0a2",
+   "ticker": "MMM",
+   "title": "3M sees scope for earnings growth as productivity gains and innovation gather pace, says UBS",
+   "url": "https://www.proactiveinvestors.com/companies/news/1101866/3m-sees-scope-for-earnings-growth-as-productivity-gains-and-innovation-gather-pace-says-ubs-1101866.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-13T07:11:46+00:00",
+   "source_id": "src-a32ecae4765e0afe",
+   "ticker": "MMM",
+   "title": "3M (MMM) Looks Fairly Valued After Its PFAS Settlement Put A Key Risk In View",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/3m-mmm-looks-fairly-valued-071146333.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-11T17:00:00+00:00",
+   "source_id": "src-b87ad04b3db27e96",
+   "ticker": "MMM",
+   "title": "Can 3M Sustain Operating Margin Momentum Amid Sales Growth?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/3m-sustain-operating-margin-momentum-170000002.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-11T13:37:20+00:00",
+   "source_id": "src-c342ce348f7ba83a",
+   "ticker": "MMM",
+   "title": "MMM Stock Climbed to an 8.5-Year High on a $7.35 Billion Forever Chemicals Settlement. The Overhang Could Finally Be Lifting.",
+   "url": "https://www.barchart.com/story/news/8776353/mmm-stock-climbed-to-an-8-5-year-high-on-a-7-35-billion-forever-chemicals-settlement-the-overhang-could-finally-be-lifting?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-10T00:10:06+00:00",
+   "source_id": "src-7ae91f1055716d12",
+   "ticker": "MMM",
+   "title": "As Organic Sales Growth Accelerates, 3M Seems Attractive",
+   "url": "https://www.barchart.com/story/news/8745912/as-organic-sales-growth-accelerates-3m-seems-attractive?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-09T15:28:00+00:00",
+   "source_id": "src-f601be8298733076",
+   "ticker": "MMM",
+   "title": "Global Nuclear, Biological & Chemical Decontamination Equipment Market Forecast (2026-2032) Featuring Profiles of 3M Company, Chemring Group, Dragerwerk, DuPont de Nemours, Ecolab and Other Key Players",
+   "url": "https://finance.yahoo.com/healthcare/articles/global-nuclear-biological-chemical-decontamination-152800716.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-04",
+   "source_id": "src-b743c495afa89afb",
+   "ticker": "MMM",
+   "title": "8-K 2026-11-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/66740/000006674026000318/mmm-20261103.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0000066740-26-000311",
+      "end": "2026-09-30",
+      "filed": "2026-10-20",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000066740-26-000311",
+      "end": "2026-09-30",
+      "filed": "2026-10-20",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0000066740-26-000311",
+      "end": "2026-09-30",
+      "filed": "2026-10-20",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000066740-26-000311",
+      "end": "2026-09-30",
+      "filed": "2026-10-20",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000066740-26-000311",
+      "end": "2026-09-30",
+      "filed": "2026-10-20",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "shares_as_of": "2026-09-30",
+    "shares_outstanding": 516729574,
+    "shares_provenance": {
+     "accn": "0000066740-26-000311",
+     "end": "2026-09-30",
+     "filed": "2026-10-20",
+     "form": "10-Q",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "capex": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 704000000
+     },
+     "cfo": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 2046000000
+     },
+     "net_income": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 2959000000
+     },
+     "operating_income": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 3939000000
+     },
+     "revenue": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 19114000000
+     }
+    },
+    "ytd_quarter_end": "2026-09-30"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "financial",
+   "published_at": "2026-10-20",
+   "source_id": "src-3e7300f1a1ce3895",
+   "ticker": "MMM",
+   "title": "주식수와 최근 10-Q 누계 2026-09-30 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/66740/000006674026000311/",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-20",
+   "source_id": "src-2f56734e5216d969",
+   "ticker": "MMM",
+   "title": "10-Q 2026-10-20",
+   "url": "https://www.sec.gov/Archives/edgar/data/66740/000006674026000311/mmm-20260930.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-20",
+   "source_id": "src-419f38ce965b3518",
+   "ticker": "MMM",
+   "title": "8-K 2026-10-20",
+   "url": "https://www.sec.gov/Archives/edgar/data/66740/000006674026000308/mmm-20261020.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-19",
+   "source_id": "src-d0a2f713d4fbc06c",
+   "ticker": "MMM",
+   "title": "8-K 2026-10-19",
+   "url": "https://www.sec.gov/Archives/edgar/data/66740/000006674026000303/mmm-20261019.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "filing",
+   "published_at": "2026-09-10",
+   "source_id": "src-55f9724caaee0da7",
+   "ticker": "MMM",
+   "title": "8-K 2026-09-10",
+   "url": "https://www.sec.gov/Archives/edgar/data/66740/000110465926106710/tm2624999d1_8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-19",
+   "source_id": "src-1ad5a2f6aa52716c",
+   "ticker": "MMM",
+   "title": "8-K 2026-08-19",
+   "url": "https://www.sec.gov/Archives/edgar/data/66740/000006674026000268/mmm-20260817.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-21",
+   "source_id": "src-823bd4c728eacf83",
+   "ticker": "MMM",
+   "title": "10-Q 2026-07-21",
+   "url": "https://www.sec.gov/Archives/edgar/data/66740/000006674026000246/mmm-20260630.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-21",
+   "source_id": "src-ddeebf0a9818ea9a",
+   "ticker": "MMM",
+   "title": "8-K 2026-07-21",
+   "url": "https://www.sec.gov/Archives/edgar/data/66740/000006674026000242/mmm-20260721.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-08",
+   "source_id": "src-649c3f41d3b1326d",
+   "ticker": "MMM",
+   "title": "8-K 2026-06-08",
+   "url": "https://www.sec.gov/Archives/edgar/data/66740/000006674026000229/mmm-20260605.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "filing",
+   "published_at": "2026-05-13",
+   "source_id": "src-88ea476d5b9abb89",
+   "ticker": "MMM",
+   "title": "8-K 2026-05-13",
+   "url": "https://www.sec.gov/Archives/edgar/data/66740/000006674026000221/mmm-20260512.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 37733000000,
+    "capex": 910000000,
+    "cfo": 2306000000,
+    "equity": 4702000000,
+    "liabilities": 32986000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 3250000000,
+    "operating_income": 4629000000,
+    "period_end": "2025-12-31",
+    "period_start": "2025-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000066740-26-000014",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000066740-26-000014",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000066740-26-000014",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000066740-26-000014",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000066740-26-000014",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000066740-26-000014",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000066740-26-000014",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000066740-26-000014",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 24948000000
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-03",
+   "source_id": "src-a80820e86d3adc6b",
+   "ticker": "MMM",
+   "title": "연간 재무 2025-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/66740/000006674026000014/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 39868000000,
+    "capex": 1181000000,
+    "cfo": 1819000000,
+    "equity": 3842000000,
+    "liabilities": 35974000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 4173000000,
+    "operating_income": 4822000000,
+    "period_end": "2024-12-31",
+    "period_start": "2024-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000066740-26-000014",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000066740-26-000014",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000066740-26-000014",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000066740-26-000014",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000066740-26-000014",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000066740-26-000014",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000066740-26-000014",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000066740-26-000014",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 24575000000
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-03",
+   "source_id": "src-c7aafee9cec5f293",
+   "ticker": "MMM",
+   "title": "연간 재무 2024-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/66740/000006674026000014/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 50580000000,
+    "capex": 1615000000,
+    "cfo": 6680000000,
+    "equity": 4868000000,
+    "liabilities": 45712000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": -6995000000,
+    "operating_income": -10689000000,
+    "period_end": "2023-12-31",
+    "period_start": "2023-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000066740-25-000006",
+      "end": "2023-12-31",
+      "filed": "2025-02-05",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000066740-26-000014",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000066740-26-000014",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000066740-26-000014",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "liabilities": {
+      "accn": "0000066740-25-000006",
+      "end": "2023-12-31",
+      "filed": "2025-02-05",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000066740-26-000014",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000066740-26-000014",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000066740-26-000014",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 24610000000
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-03",
+   "source_id": "src-83a7d28537df1c09",
+   "ticker": "MMM",
+   "title": "연간 재무 2023-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 46455000000,
+    "capex": 1749000000,
+    "cfo": 5591000000,
+    "equity": 14770000000,
+    "liabilities": 31685000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 5777000000,
+    "operating_income": 4369000000,
+    "period_end": "2022-12-31",
+    "period_start": "2022-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000066740-24-000016",
+      "end": "2022-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000066740-25-000006",
+      "end": "2022-12-31",
+      "filed": "2025-02-05",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000066740-25-000006",
+      "end": "2022-12-31",
+      "filed": "2025-02-05",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000066740-26-000014",
+      "end": "2022-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "liabilities": {
+      "accn": "0000066740-24-000016",
+      "end": "2022-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000066740-25-000006",
+      "end": "2022-12-31",
+      "filed": "2025-02-05",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000066740-25-000006",
+      "end": "2022-12-31",
+      "filed": "2025-02-05",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000066740-25-000006",
+      "end": "2022-12-31",
+      "filed": "2025-02-05",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 26161000000
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-03",
+   "source_id": "src-2a040a80e584daca",
+   "ticker": "MMM",
+   "title": "연간 재무 2022-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "current_debt": {
+      "accn": "0000066740-26-000014",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025Q4I",
+      "fy": 2025,
+      "tag": "LongTermDebtCurrent",
+      "val": 1670000000
+     },
+     "da": {
+      "accn": "0000066740-26-000014",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 1308000000
+     },
+     "diluted_eps": {
+      "accn": "0000066740-26-000014",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 6
+     },
+     "diluted_shares": {
+      "accn": "0000066740-26-000014",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 541300000
+     },
+     "equity": {
+      "accn": "0000066740-26-000014",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 4702000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000066740-26-000014",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 10932000000
+     },
+     "repurchase": {
+      "accn": "0000066740-26-000014",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 3251000000
+     },
+     "sbc": {
+      "accn": "0000066740-26-000014",
+      "end": "2025-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 225000000
+     }
+    },
+    "v2_period_end": "2025-12-31"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-03",
+   "source_id": "src-9350258572cd83a9",
+   "ticker": "MMM",
+   "title": "SEC supplemental annual facts 2025-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000066740.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "current_debt": {
+      "accn": "0000066740-26-000014",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "LongTermDebtCurrent",
+      "val": 1919000000
+     },
+     "da": {
+      "accn": "0000066740-26-000014",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 1363000000
+     },
+     "diluted_eps": {
+      "accn": "0000066740-26-000014",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 7.55
+     },
+     "diluted_shares": {
+      "accn": "0000066740-26-000014",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 552400000
+     },
+     "equity": {
+      "accn": "0000066740-26-000014",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 3842000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000066740-26-000014",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 11125000000
+     },
+     "repurchase": {
+      "accn": "0000066740-26-000014",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 1801000000
+     },
+     "sbc": {
+      "accn": "0000066740-26-000014",
+      "end": "2024-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 289000000
+     }
+    },
+    "v2_period_end": "2024-12-31"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-03",
+   "source_id": "src-4363dc9a1b42efdf",
+   "ticker": "MMM",
+   "title": "SEC supplemental annual facts 2024-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000066740.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "current_debt": {
+      "accn": "0000066740-25-000006",
+      "end": "2023-12-31",
+      "filed": "2025-02-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "LongTermDebtCurrent",
+      "val": 1152000000
+     },
+     "da": {
+      "accn": "0000066740-26-000014",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 1987000000
+     },
+     "diluted_eps": {
+      "accn": "0000066740-26-000014",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": -12.63
+     },
+     "diluted_shares": {
+      "accn": "0000066740-26-000014",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 553900000
+     },
+     "equity": {
+      "accn": "0000066740-25-000006",
+      "end": "2023-12-31",
+      "filed": "2025-02-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "StockholdersEquity",
+      "val": 4807000000
+     },
+     "interest": {
+      "accn": "0000066740-24-000016",
+      "end": "2023-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2023,
+      "start": "2023-01-01",
+      "tag": "InterestExpense",
+      "val": 942000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000066740-25-000006",
+      "end": "2023-12-31",
+      "filed": "2025-02-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 13088000000
+     },
+     "repurchase": {
+      "accn": "0000066740-26-000014",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 33000000
+     },
+     "sbc": {
+      "accn": "0000066740-26-000014",
+      "end": "2023-12-31",
+      "filed": "2026-02-03",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 274000000
+     }
+    },
+    "v2_period_end": "2023-12-31"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-03",
+   "source_id": "src-d0ba74509206ccbc",
+   "ticker": "MMM",
+   "title": "SEC supplemental annual facts 2023-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000066740.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 47072000000,
+    "capex": 1603000000,
+    "cfo": 7454000000,
+    "equity": 15117000000,
+    "liabilities": 31955000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 5921000000,
+    "operating_income": 7369000000,
+    "period_end": "2021-12-31",
+    "period_start": "2021-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000066740-23-000014",
+      "end": "2021-12-31",
+      "filed": "2023-02-08",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000066740-24-000016",
+      "end": "2021-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000066740-24-000016",
+      "end": "2021-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000066740-25-000006",
+      "end": "2021-12-31",
+      "filed": "2025-02-05",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "liabilities": {
+      "accn": "0000066740-23-000014",
+      "end": "2021-12-31",
+      "filed": "2023-02-08",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000066740-24-000016",
+      "end": "2021-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000066740-24-000016",
+      "end": "2021-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000066740-24-000016",
+      "end": "2021-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 35355000000
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "financial",
+   "published_at": "2025-02-05",
+   "source_id": "src-d813023dfb9ff95b",
+   "ticker": "MMM",
+   "title": "연간 재무 2021-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "current_debt": {
+      "accn": "0000066740-24-000016",
+      "end": "2022-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "LongTermDebtCurrent",
+      "val": 1938000000
+     },
+     "da": {
+      "accn": "0000066740-25-000006",
+      "end": "2022-12-31",
+      "filed": "2025-02-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 1831000000
+     },
+     "diluted_eps": {
+      "accn": "0000066740-25-000006",
+      "end": "2022-12-31",
+      "filed": "2025-02-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 10.18
+     },
+     "diluted_shares": {
+      "accn": "0000066740-25-000006",
+      "end": "2022-12-31",
+      "filed": "2025-02-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 567600000
+     },
+     "equity": {
+      "accn": "0000066740-24-000016",
+      "end": "2022-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "StockholdersEquity",
+      "val": 14722000000
+     },
+     "interest": {
+      "accn": "0000066740-24-000016",
+      "end": "2022-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2023,
+      "start": "2022-01-01",
+      "tag": "InterestExpense",
+      "val": 462000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000066740-24-000016",
+      "end": "2022-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 14001000000
+     },
+     "repurchase": {
+      "accn": "0000066740-25-000006",
+      "end": "2022-12-31",
+      "filed": "2025-02-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 1464000000
+     },
+     "sbc": {
+      "accn": "0000066740-25-000006",
+      "end": "2022-12-31",
+      "filed": "2025-02-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 263000000
+     }
+    },
+    "v2_period_end": "2022-12-31"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "financial",
+   "published_at": "2025-02-05",
+   "source_id": "src-79890a053beeb1d7",
+   "ticker": "MMM",
+   "title": "SEC supplemental annual facts 2022-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000066740.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "current_debt": {
+      "accn": "0000066740-23-000014",
+      "end": "2021-12-31",
+      "filed": "2023-02-08",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "LongTermDebtCurrent",
+      "val": 1291000000
+     },
+     "da": {
+      "accn": "0000066740-24-000016",
+      "end": "2021-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 1915000000
+     },
+     "diluted_eps": {
+      "accn": "0000066740-24-000016",
+      "end": "2021-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 10.12
+     },
+     "diluted_shares": {
+      "accn": "0000066740-24-000016",
+      "end": "2021-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 585300000
+     },
+     "equity": {
+      "accn": "0000066740-23-000014",
+      "end": "2021-12-31",
+      "filed": "2023-02-08",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "StockholdersEquity",
+      "val": 15046000000
+     },
+     "interest": {
+      "accn": "0000066740-24-000016",
+      "end": "2021-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "InterestExpense",
+      "val": 488000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000066740-23-000014",
+      "end": "2021-12-31",
+      "filed": "2023-02-08",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 16056000000
+     },
+     "repurchase": {
+      "accn": "0000066740-24-000016",
+      "end": "2021-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 2199000000
+     },
+     "sbc": {
+      "accn": "0000066740-24-000016",
+      "end": "2021-12-31",
+      "filed": "2024-02-07",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 274000000
+     }
+    },
+    "v2_period_end": "2021-12-31"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "financial",
+   "published_at": "2024-02-07",
+   "source_id": "src-8ecaadf6bc7a7c83",
+   "ticker": "MMM",
+   "title": "SEC supplemental annual facts 2021-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000066740.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "sec_sic": 3841
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-4fbe50b5948e5c03",
+   "ticker": "MMM",
+   "title": "SEC industry classification",
+   "url": "https://data.sec.gov/submissions/CIK0000066740.json",
+   "verified": false
+  }
+ ],
+ "ticker": "MMM"
+}

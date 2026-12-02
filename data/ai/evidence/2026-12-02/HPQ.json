@@ -1,0 +1,1438 @@
+{
+ "built_at": "2026-12-02T01:49:11.651510+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T22:11:03+00:00",
+   "source_id": "src-3a222092e3b24a84",
+   "ticker": "HPQ",
+   "title": "A Judge Let a DRAM Price-Fixing Suit Against Micron Go Ahead. Micron Got Immunity in the Last Cartel Case",
+   "url": "https://www.tikr.com/blog/a-judge-let-a-dram-price-fixing-suit-against-micron-go-ahead-micron-got-immunity-in-the-last-cartel-case?ref=yahoofinance&tlnk=yf-261201-3rq975qg&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T12:30:07+00:00",
+   "source_id": "src-9ecd599b4d9aee60",
+   "ticker": "HPQ",
+   "title": "How to Earn $500 a Month From HP Stock Ahead of Q4 Earnings",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/earn-500-month-hp-stock-123007656.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T11:31:37+00:00",
+   "source_id": "src-7b53fbb6bf83361a",
+   "ticker": "HPQ",
+   "title": "Amazon stock climbs as AWS takes on Microsoft and Google at work",
+   "url": "https://finance.yahoo.com/technology/ai/articles/amazon-stock-climbs-aws-takes-113137082.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 443800602.49040604,
+    "avg_vol20": 15191225.0,
+    "bars": 250,
+    "currency": "USD",
+    "high52": 35.47999954223633,
+    "last_close": 30.65999984741211,
+    "last_date": "2026-11-30",
+    "low52": 18.200000762939453,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.21908549950124545,
+    "ret_1m": -0.03675777816834247,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "market",
+   "published_at": "2026-11-30",
+   "source_id": "src-c36eb15d33abfba4",
+   "ticker": "HPQ",
+   "title": "시세 요약 2026-11-30",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-28T19:08:13+00:00",
+   "source_id": "src-a66892d0fefad085",
+   "ticker": "HPQ",
+   "title": "Our Pick Of The Best Dividend Stocks In November 2026",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/pick-best-dividend-stocks-november-190813282.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-28T19:03:00+00:00",
+   "source_id": "src-4fe19027c4be84fa",
+   "ticker": "HPQ",
+   "title": "HP stock surge masks an emerging 40% problem",
+   "url": "https://www.thestreet.com/investing/stocks/hp-stock-surge-masks-an-emerging-40-problem?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T20:38:50+00:00",
+   "source_id": "src-cce65681fc10059f",
+   "ticker": "HPQ",
+   "title": "Quantum Stocks Swung Wildly—While Boring Old HP Climbed 15%",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/quantum-stocks-swung-wildly-while-203850476.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-27T15:00:29+00:00",
+   "source_id": "src-67a13b81f49825d2",
+   "ticker": "HPQ",
+   "title": "HP's Personal Systems Business to Benefit From AI PC Adoption Despite Margin Pressures, RBC Says",
+   "url": "https://finance.yahoo.com/technology/ai/articles/hp-apos-personal-systems-business-150029542.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T20:02:17+00:00",
+   "source_id": "src-5a8651f28aac1ae7",
+   "ticker": "HPQ",
+   "title": "HP Stock Just Had Its Best Day Since May and Blew Past Wall Street’s Price Target",
+   "url": "https://247wallst.com/investing/2026/11/26/hp-stock-just-had-its-best-day-since-may-and-blew-past-wall-streets-price-target/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T12:10:49+00:00",
+   "source_id": "src-5f2cfbe9bc3b59b0",
+   "ticker": "HPQ",
+   "title": "HP Stock Earnings Beat Has The Bull Case Changed?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/hp-stock-earnings-beat-bull-121049751.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T07:16:08+00:00",
+   "source_id": "src-98af36dd8fc47f02",
+   "ticker": "HPQ",
+   "title": "HP (HPQ) Brings Marketplace Intelligence Into Multi Jet Fusion Software",
+   "url": "https://finance.yahoo.com/technology/articles/hp-hpq-brings-marketplace-intelligence-071608618.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T06:18:05+00:00",
+   "source_id": "src-f9ee35524ce1904b",
+   "ticker": "HPQ",
+   "title": "HP Inc. (HPQ) Explodes After Delivering This Double Dose of Good News",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/hp-inc-hpq-explodes-delivering-061805487.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T04:30:06+00:00",
+   "source_id": "src-c3df372a8bc149a6",
+   "ticker": "HPQ",
+   "title": "HP: 3 Key Takeaways for Long-Term Investors",
+   "url": "https://www.fool.com/earnings/takeaways/2026/11/25/hp-3-key-takeaways-for-long-term-investors/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T22:17:45+00:00",
+   "source_id": "src-3740dc4be4cb337d",
+   "ticker": "HPQ",
+   "title": "Stock Market Today, Nov. 25: Dow Erases 1,100-Point Loss as Wall Street Stages Dramatic Late-Day Comeback",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/11/25/stock-market-today-nov-25-dow-erases-1-100-point-loss-as-wall-street-stages-dramatic-late-day-comeback/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T21:41:00+00:00",
+   "source_id": "src-43fde689ff86dba4",
+   "ticker": "HPQ",
+   "title": "Anthropic, Nvidia, Micron, HP Inc., Dell, Deere, and More Stocks That Explain Today’s Market",
+   "url": "https://finance.yahoo.com/m/18e72c51-c6d7-33b1-aa90-ccce17a9b32f/anthropic%2C-nvidia%2C-micron%2C-hp.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T20:50:27+00:00",
+   "source_id": "src-f2831728c481cd1f",
+   "ticker": "HPQ",
+   "title": "HPQ earnings analysis: questions answered and next catalysts",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/hpq-earnings-analysis-questions-answered-205027854.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-24",
+   "source_id": "src-e8887e19ea50c0bb",
+   "ticker": "HPQ",
+   "title": "8-K 2026-11-24",
+   "url": "https://www.sec.gov/Archives/edgar/data/47217/000004721726000054/hpq-20261124.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-04",
+   "source_id": "src-f70d4a2e06fb22b3",
+   "ticker": "HPQ",
+   "title": "8-K 2026-11-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/47217/000114036126041969/ef20084915_8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "filing",
+   "published_at": "2026-09-21",
+   "source_id": "src-132c4168df43310f",
+   "ticker": "HPQ",
+   "title": "8-K 2026-09-21",
+   "url": "https://www.sec.gov/Archives/edgar/data/47217/000114036126037170/ef20082499_form8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0000047217-26-000051",
+      "end": "2026-07-31",
+      "filed": "2026-08-27",
+      "form": "10-Q",
+      "start": "2025-11-01",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0000047217-26-000051",
+      "end": "2026-07-31",
+      "filed": "2026-08-27",
+      "form": "10-Q",
+      "start": "2025-11-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0000047217-26-000051",
+      "end": "2026-07-31",
+      "filed": "2026-08-27",
+      "form": "10-Q",
+      "start": "2025-11-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000047217-26-000051",
+      "end": "2026-07-31",
+      "filed": "2026-08-27",
+      "form": "10-Q",
+      "start": "2025-11-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000047217-26-000051",
+      "end": "2026-07-31",
+      "filed": "2026-08-27",
+      "form": "10-Q",
+      "start": "2025-11-01",
+      "tag": "Revenues"
+     }
+    },
+    "shares_as_of": "2026-08-19",
+    "shares_outstanding": 901790969,
+    "shares_provenance": {
+     "accn": "0000047217-26-000051",
+     "end": "2026-08-19",
+     "filed": "2026-08-27",
+     "form": "10-Q",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "capex": {
+      "end": "2026-07-31",
+      "start": "2025-11-01",
+      "val": 590000000
+     },
+     "cfo": {
+      "end": "2026-07-31",
+      "start": "2025-11-01",
+      "val": 3044000000
+     },
+     "net_income": {
+      "end": "2026-07-31",
+      "start": "2025-11-01",
+      "val": 1656000000
+     },
+     "operating_income": {
+      "end": "2026-07-31",
+      "start": "2025-11-01",
+      "val": 2263000000
+     },
+     "revenue": {
+      "end": "2026-07-31",
+      "start": "2025-11-01",
+      "val": 44523000000
+     }
+    },
+    "ytd_quarter_end": "2026-07-31"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "financial",
+   "published_at": "2026-08-27",
+   "source_id": "src-d9562038130a4533",
+   "ticker": "HPQ",
+   "title": "주식수와 최근 10-Q 누계 2026-07-31 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/47217/000004721726000051/",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-27",
+   "source_id": "src-128822bcde780fd9",
+   "ticker": "HPQ",
+   "title": "10-Q 2026-08-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/47217/000004721726000051/hpq-20260731.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-26",
+   "source_id": "src-0b78f6499017b216",
+   "ticker": "HPQ",
+   "title": "8-K 2026-08-26",
+   "url": "https://www.sec.gov/Archives/edgar/data/47217/000004721726000048/hpq-20260826.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-26",
+   "source_id": "src-a53d015703840c38",
+   "ticker": "HPQ",
+   "title": "8-K 2026-06-26",
+   "url": "https://www.sec.gov/Archives/edgar/data/47217/000004721726000041/hpq-20260624.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "filing",
+   "published_at": "2026-05-28",
+   "source_id": "src-ad49ea477ffd2d13",
+   "ticker": "HPQ",
+   "title": "10-Q 2026-05-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/47217/000004721726000029/hpq-20260430.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "filing",
+   "published_at": "2026-05-27",
+   "source_id": "src-78e7b7915a26b888",
+   "ticker": "HPQ",
+   "title": "8-K 2026-05-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/47217/000004721726000027/hpq-20260527.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "filing",
+   "published_at": "2026-04-21",
+   "source_id": "src-fbc6d865797a3cf3",
+   "ticker": "HPQ",
+   "title": "8-K 2026-04-21",
+   "url": "https://www.sec.gov/Archives/edgar/data/47217/000004721726000019/hpq-20260416.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "filing",
+   "published_at": "2026-02-25",
+   "source_id": "src-1e620645f70f0a34",
+   "ticker": "HPQ",
+   "title": "10-Q 2026-02-25",
+   "url": "https://www.sec.gov/Archives/edgar/data/47217/000004721726000011/hpq-20260131.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 41769000000,
+    "capex": 897000000,
+    "cfo": 3697000000,
+    "equity": -346000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 2529000000,
+    "operating_income": 3174000000,
+    "period_end": "2025-10-31",
+    "period_start": "2024-11-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000047217-25-000071",
+      "end": "2025-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000047217-25-000071",
+      "end": "2025-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": "2024-11-01",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0000047217-25-000071",
+      "end": "2025-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": "2024-11-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000047217-25-000071",
+      "end": "2025-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0000047217-25-000071",
+      "end": "2025-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": "2024-11-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000047217-25-000071",
+      "end": "2025-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": "2024-11-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000047217-25-000071",
+      "end": "2025-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": "2024-11-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 55295000000
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "financial",
+   "published_at": "2025-12-10",
+   "source_id": "src-cbad15e44bea0973",
+   "ticker": "HPQ",
+   "title": "연간 재무 2025-10-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/47217/000004721725000071/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 39909000000,
+    "capex": 592000000,
+    "cfo": 3749000000,
+    "equity": -1323000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 2775000000,
+    "operating_income": 3818000000,
+    "period_end": "2024-10-31",
+    "period_start": "2023-11-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000047217-25-000071",
+      "end": "2024-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000047217-25-000071",
+      "end": "2024-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": "2023-11-01",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0000047217-25-000071",
+      "end": "2024-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": "2023-11-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000047217-25-000071",
+      "end": "2024-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0000047217-25-000071",
+      "end": "2024-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": "2023-11-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000047217-25-000071",
+      "end": "2024-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": "2023-11-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000047217-25-000071",
+      "end": "2024-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": "2023-11-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 53559000000
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "financial",
+   "published_at": "2025-12-10",
+   "source_id": "src-9dbba437c49c2c96",
+   "ticker": "HPQ",
+   "title": "연간 재무 2024-10-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/47217/000004721725000071/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 37004000000,
+    "capex": 593000000,
+    "cfo": 3571000000,
+    "equity": -1069000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 3263000000,
+    "operating_income": 3456000000,
+    "period_end": "2023-10-31",
+    "period_start": "2022-11-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000047217-24-000080",
+      "end": "2023-10-31",
+      "filed": "2024-12-13",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000047217-25-000071",
+      "end": "2023-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": "2022-11-01",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0000047217-25-000071",
+      "end": "2023-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": "2022-11-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000047217-25-000071",
+      "end": "2023-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0000047217-25-000071",
+      "end": "2023-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": "2022-11-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000047217-25-000071",
+      "end": "2023-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": "2022-11-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000047217-25-000071",
+      "end": "2023-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": "2022-11-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 53718000000
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "financial",
+   "published_at": "2025-12-10",
+   "source_id": "src-a6bfa4c493f932d9",
+   "ticker": "HPQ",
+   "title": "연간 재무 2023-10-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 38494000000,
+    "capex": 765000000,
+    "cfo": 4463000000,
+    "equity": -3025000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 3132000000,
+    "operating_income": 4559000000,
+    "period_end": "2022-10-31",
+    "period_start": "2021-11-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000047217-23-000100",
+      "end": "2022-10-31",
+      "filed": "2023-12-18",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000047217-24-000080",
+      "end": "2022-10-31",
+      "filed": "2024-12-13",
+      "form": "10-K",
+      "start": "2021-11-01",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0000047217-24-000080",
+      "end": "2022-10-31",
+      "filed": "2024-12-13",
+      "form": "10-K",
+      "start": "2021-11-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000047217-25-000071",
+      "end": "2022-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0000047217-24-000080",
+      "end": "2022-10-31",
+      "filed": "2024-12-13",
+      "form": "10-K",
+      "start": "2021-11-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000047217-24-000080",
+      "end": "2022-10-31",
+      "filed": "2024-12-13",
+      "form": "10-K",
+      "start": "2021-11-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000047217-24-000080",
+      "end": "2022-10-31",
+      "filed": "2024-12-13",
+      "form": "10-K",
+      "start": "2021-11-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 62910000000
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "financial",
+   "published_at": "2025-12-10",
+   "source_id": "src-9635db37890c7473",
+   "ticker": "HPQ",
+   "title": "연간 재무 2022-10-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000047217-25-000071",
+      "end": "2025-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 3690000000
+     },
+     "current_debt": {
+      "accn": "0000047217-25-000071",
+      "end": "2025-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "LongTermDebtCurrent",
+      "val": 788000000
+     },
+     "da": {
+      "accn": "0000047217-25-000071",
+      "end": "2025-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2024-11-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 916000000
+     },
+     "diluted_eps": {
+      "accn": "0000047217-25-000071",
+      "end": "2025-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2024-11-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 2.65
+     },
+     "diluted_shares": {
+      "accn": "0000047217-25-000071",
+      "end": "2025-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2024-11-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 953000000
+     },
+     "equity": {
+      "accn": "0000047217-25-000071",
+      "end": "2025-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": -346000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000047217-25-000071",
+      "end": "2025-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 8821000000
+     },
+     "repurchase": {
+      "accn": "0000047217-25-000071",
+      "end": "2025-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2024-11-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 850000000
+     },
+     "sbc": {
+      "accn": "0000047217-25-000071",
+      "end": "2025-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2024-11-01",
+      "tag": "ShareBasedCompensation",
+      "val": 522000000
+     }
+    },
+    "v2_period_end": "2025-10-31"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "financial",
+   "published_at": "2025-12-10",
+   "source_id": "src-2443f6282c1d0b3a",
+   "ticker": "HPQ",
+   "title": "SEC supplemental annual facts 2025-10-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000047217.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000047217-25-000071",
+      "end": "2024-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q3I",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 3238000000
+     },
+     "current_debt": {
+      "accn": "0000047217-25-000071",
+      "end": "2024-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q3I",
+      "fy": 2025,
+      "tag": "LongTermDebtCurrent",
+      "val": 1358000000
+     },
+     "da": {
+      "accn": "0000047217-25-000071",
+      "end": "2024-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2023-11-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 830000000
+     },
+     "diluted_eps": {
+      "accn": "0000047217-25-000071",
+      "end": "2024-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2023-11-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 2.81
+     },
+     "diluted_shares": {
+      "accn": "0000047217-25-000071",
+      "end": "2024-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2023-11-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 989000000
+     },
+     "equity": {
+      "accn": "0000047217-25-000071",
+      "end": "2024-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": -1323000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000047217-25-000071",
+      "end": "2024-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q3I",
+      "fy": 2025,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 8263000000
+     },
+     "repurchase": {
+      "accn": "0000047217-25-000071",
+      "end": "2024-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2023-11-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 2100000000
+     },
+     "sbc": {
+      "accn": "0000047217-25-000071",
+      "end": "2024-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2023-11-01",
+      "tag": "ShareBasedCompensation",
+      "val": 452000000
+     }
+    },
+    "v2_period_end": "2024-10-31"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "financial",
+   "published_at": "2025-12-10",
+   "source_id": "src-459a9f8f18da68f6",
+   "ticker": "HPQ",
+   "title": "SEC supplemental annual facts 2024-10-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000047217.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000047217-24-000080",
+      "end": "2023-10-31",
+      "filed": "2024-12-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q3I",
+      "fy": 2024,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 3107000000
+     },
+     "current_debt": {
+      "accn": "0000047217-24-000080",
+      "end": "2023-10-31",
+      "filed": "2024-12-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q3I",
+      "fy": 2024,
+      "tag": "LongTermDebtCurrent",
+      "val": 179000000
+     },
+     "da": {
+      "accn": "0000047217-25-000071",
+      "end": "2023-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-11-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 850000000
+     },
+     "diluted_eps": {
+      "accn": "0000047217-25-000071",
+      "end": "2023-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-11-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 3.26
+     },
+     "diluted_shares": {
+      "accn": "0000047217-25-000071",
+      "end": "2023-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-11-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1000000000
+     },
+     "equity": {
+      "accn": "0000047217-25-000071",
+      "end": "2023-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q3I",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": -1069000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000047217-24-000080",
+      "end": "2023-10-31",
+      "filed": "2024-12-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q3I",
+      "fy": 2024,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 9254000000
+     },
+     "repurchase": {
+      "accn": "0000047217-25-000071",
+      "end": "2023-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-11-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 100000000
+     },
+     "sbc": {
+      "accn": "0000047217-25-000071",
+      "end": "2023-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-11-01",
+      "tag": "ShareBasedCompensation",
+      "val": 438000000
+     }
+    },
+    "v2_period_end": "2023-10-31"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "financial",
+   "published_at": "2025-12-10",
+   "source_id": "src-0faf63127e367a0f",
+   "ticker": "HPQ",
+   "title": "SEC supplemental annual facts 2023-10-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000047217.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000047217-23-000100",
+      "end": "2022-10-31",
+      "filed": "2023-12-18",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q3I",
+      "fy": 2023,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 3145000000
+     },
+     "current_debt": {
+      "accn": "0000047217-23-000100",
+      "end": "2022-10-31",
+      "filed": "2023-12-18",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q3I",
+      "fy": 2023,
+      "tag": "LongTermDebtCurrent",
+      "val": 165000000
+     },
+     "da": {
+      "accn": "0000047217-24-000080",
+      "end": "2022-10-31",
+      "filed": "2024-12-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-11-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 780000000
+     },
+     "diluted_eps": {
+      "accn": "0000047217-24-000080",
+      "end": "2022-10-31",
+      "filed": "2024-12-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-11-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 2.98
+     },
+     "diluted_shares": {
+      "accn": "0000047217-24-000080",
+      "end": "2022-10-31",
+      "filed": "2024-12-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-11-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1050000000
+     },
+     "equity": {
+      "accn": "0000047217-25-000071",
+      "end": "2022-10-31",
+      "filed": "2025-12-10",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q3I",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": -3025000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000047217-23-000100",
+      "end": "2022-10-31",
+      "filed": "2023-12-18",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q3I",
+      "fy": 2023,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 10796000000
+     },
+     "repurchase": {
+      "accn": "0000047217-24-000080",
+      "end": "2022-10-31",
+      "filed": "2024-12-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-11-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 4297000000
+     },
+     "sbc": {
+      "accn": "0000047217-24-000080",
+      "end": "2022-10-31",
+      "filed": "2024-12-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-11-01",
+      "tag": "ShareBasedCompensation",
+      "val": 343000000
+     }
+    },
+    "v2_period_end": "2022-10-31"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "financial",
+   "published_at": "2025-12-10",
+   "source_id": "src-75f273dd49ff3faf",
+   "ticker": "HPQ",
+   "title": "SEC supplemental annual facts 2022-10-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000047217.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 38610000000,
+    "capex": 582000000,
+    "cfo": 6409000000,
+    "equity": -1644000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 6541000000,
+    "operating_income": 5359000000,
+    "period_end": "2021-10-31",
+    "period_start": "2020-11-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000047217-22-000068",
+      "end": "2021-10-31",
+      "filed": "2022-12-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000047217-23-000100",
+      "end": "2021-10-31",
+      "filed": "2023-12-18",
+      "form": "10-K",
+      "start": "2020-11-01",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0000047217-23-000100",
+      "end": "2021-10-31",
+      "filed": "2023-12-18",
+      "form": "10-K",
+      "start": "2020-11-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000047217-24-000080",
+      "end": "2021-10-31",
+      "filed": "2024-12-13",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0000047217-23-000100",
+      "end": "2021-10-31",
+      "filed": "2023-12-18",
+      "form": "10-K",
+      "start": "2020-11-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000047217-23-000100",
+      "end": "2021-10-31",
+      "filed": "2023-12-18",
+      "form": "10-K",
+      "start": "2020-11-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000047217-23-000100",
+      "end": "2021-10-31",
+      "filed": "2023-12-18",
+      "form": "10-K",
+      "start": "2020-11-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 63460000000
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "financial",
+   "published_at": "2024-12-13",
+   "source_id": "src-cacd3eb13ff266c1",
+   "ticker": "HPQ",
+   "title": "연간 재무 2021-10-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000047217-22-000068",
+      "end": "2021-10-31",
+      "filed": "2022-12-06",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2022,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 4299000000
+     },
+     "current_debt": {
+      "accn": "0000047217-22-000068",
+      "end": "2021-10-31",
+      "filed": "2022-12-06",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2022,
+      "tag": "LongTermDebtCurrent",
+      "val": 672000000
+     },
+     "da": {
+      "accn": "0000047217-23-000100",
+      "end": "2021-10-31",
+      "filed": "2023-12-18",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2020-11-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 785000000
+     },
+     "diluted_eps": {
+      "accn": "0000047217-23-000100",
+      "end": "2021-10-31",
+      "filed": "2023-12-18",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2020-11-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 5.36
+     },
+     "diluted_shares": {
+      "accn": "0000047217-23-000100",
+      "end": "2021-10-31",
+      "filed": "2023-12-18",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2020-11-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1220000000
+     },
+     "equity": {
+      "accn": "0000047217-24-000080",
+      "end": "2021-10-31",
+      "filed": "2024-12-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q3I",
+      "fy": 2024,
+      "tag": "StockholdersEquity",
+      "val": -1644000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000047217-22-000068",
+      "end": "2021-10-31",
+      "filed": "2022-12-06",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2022,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 6386000000
+     },
+     "repurchase": {
+      "accn": "0000047217-23-000100",
+      "end": "2021-10-31",
+      "filed": "2023-12-18",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2020-11-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 6249000000
+     },
+     "sbc": {
+      "accn": "0000047217-23-000100",
+      "end": "2021-10-31",
+      "filed": "2023-12-18",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2020-11-01",
+      "tag": "ShareBasedCompensation",
+      "val": 330000000
+     }
+    },
+    "v2_period_end": "2021-10-31"
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "financial",
+   "published_at": "2024-12-13",
+   "source_id": "src-2592dacf50a3fc0e",
+   "ticker": "HPQ",
+   "title": "SEC supplemental annual facts 2021-10-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000047217.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "sec_sic": 3570
+   },
+   "fetched_at": "2026-12-02T01:49:11.651510+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-45704cd0c83746ce",
+   "ticker": "HPQ",
+   "title": "SEC industry classification",
+   "url": "https://data.sec.gov/submissions/CIK0000047217.json",
+   "verified": false
+  }
+ ],
+ "ticker": "HPQ"
+}
