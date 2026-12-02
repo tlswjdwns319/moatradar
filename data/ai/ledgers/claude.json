@@ -1,6 +1,6 @@
 {
  "account_id": "claude",
- "cash_krw": 9173551.943811767,
+ "cash_krw": 8999875.440811766,
  "dividends": [],
  "fills": [
   {
@@ -236,6 +236,24 @@
    "shares": 1.1474907707436606,
    "side": "buy",
    "ticker": "439260.KS"
+  },
+  {
+   "amount_krw": 173503.0,
+   "currency": "USD",
+   "date": "2026-12-01",
+   "decision_hash": "c94a529f0faa68508b5ddff5eb83f8e7728feb072e2b2db5a047f20fba4768b2",
+   "decision_id": "claude-claude-2026-11-27-kr-quality-v6-voo-buy-20261201",
+   "effective_at": "2026-12-01T14:30:00+00:00",
+   "fee_krw": 173.50300000000001,
+   "fill_id": "fill-0c3785bfb415828d",
+   "market": "US",
+   "observed_at": "2026-12-01T01:23:19.672821+00:00",
+   "price_krw": 900762.2108018056,
+   "received_at": "2026-12-01T01:23:19.649067+00:00",
+   "recorded_at": "2026-12-02T00:12:43.015502+00:00",
+   "shares": 0.19261798276990086,
+   "side": "buy",
+   "ticker": "VOO"
   }
  ],
  "positions": {
@@ -275,11 +293,11 @@
    "shares": 0.3182128670179557
   },
   "VOO": {
-   "avg_cost_krw": 896893.6221752147,
+   "avg_cost_krw": 898266.1869399486,
    "currency": "USD",
    "market": "US",
    "opened": "2026-11-27",
-   "shares": 0.35027788383428393
+   "shares": 0.5428958666041848
   }
  },
  "receivables": [],
@@ -312,6 +330,10 @@
    "at": "2026-12-01T01:23:19.649067+00:00",
    "hash": "a80e165caf81ec051e31a142abf00e77258c9b45da7c03dd1ae749481769e04d"
   },
+  "claude-claude-2026-11-27-kr-quality-v6-214450-kq-buy-20261202": {
+   "at": "2026-12-02T00:12:43.015502+00:00",
+   "hash": "decc62fe97a4ff16e731fb7496dc3a1457e46d764f116bbfe09a3668361a511b"
+  },
   "claude-claude-2026-11-27-kr-quality-v6-267260-ks-buy-20261130": {
    "at": "2026-11-30T02:44:39.726469+00:00",
    "hash": "5d22668cbe02bd716360b18658cbf7879d058745ad7797c33d7f71dcbb239794"
@@ -319,6 +341,10 @@
   "claude-claude-2026-11-27-kr-quality-v6-267260-ks-buy-20261201": {
    "at": "2026-12-01T01:23:19.649067+00:00",
    "hash": "f7e6485a9c2fe0971bd003dc34ad79d96707ebb8de16a27b597604a9db9836ae"
+  },
+  "claude-claude-2026-11-27-kr-quality-v6-267260-ks-buy-20261202": {
+   "at": "2026-12-02T00:12:43.015502+00:00",
+   "hash": "ea7b2c1e994abe0b7af6e273ca95be7dfbfedbb8e1467d98a64555bc69fcd364"
   },
   "claude-claude-2026-11-27-kr-quality-v6-439260-ks-buy-20261130": {
    "at": "2026-11-30T02:44:39.726469+00:00",
@@ -328,6 +354,10 @@
    "at": "2026-12-01T01:23:19.649067+00:00",
    "hash": "6a94799bc946cc0bda4359b1c5707452cbe3ec6787262851d64199823589aad4"
   },
+  "claude-claude-2026-11-27-kr-quality-v6-439260-ks-buy-20261202": {
+   "at": "2026-12-02T00:12:43.015502+00:00",
+   "hash": "428754e86503d4dcfa4deccc2a8ff01870e7eeae2694b78dc198703ea6352e80"
+  },
   "claude-claude-2026-11-27-kr-quality-v6-voo-buy-20261130": {
    "at": "2026-11-30T02:44:39.726469+00:00",
    "hash": "cd074fc9fa7b5835763cca08de6122308c192a0aadb23d25576cb2506c85e807"
@@ -335,6 +365,10 @@
   "claude-claude-2026-11-27-kr-quality-v6-voo-buy-20261201": {
    "at": "2026-12-01T01:23:19.649067+00:00",
    "hash": "c94a529f0faa68508b5ddff5eb83f8e7728feb072e2b2db5a047f20fba4768b2"
+  },
+  "claude-claude-2026-11-27-kr-quality-v6-voo-buy-20261202": {
+   "at": "2026-12-02T00:12:43.015502+00:00",
+   "hash": "199e1bfb308be51f961a30086bfb67603c3d5b735255fca49e83183a4b2d18ab"
   },
   "claude-ord-claude-adbe-buy-20261127-1": {
    "at": "2026-11-27T15:28:09.008994+00:00",
