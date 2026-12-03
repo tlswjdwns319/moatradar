@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-03T08:09:47.853210+00:00",
+ "built_at": "2026-12-03T10:11:18.504585+00:00",
  "items": [
   {
    "data": {},
@@ -1363,6 +1363,17 @@
    "ticker": "CMCSA",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001166691.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-03T10:11:18.504585+00:00",
+   "kind": "news",
+   "published_at": "2026-12-03T01:13:13+00:00",
+   "source_id": "src-bddab21d2fe736bf",
+   "ticker": "CMCSA",
+   "title": "Disney Is Now “Just 10% Away” From Netflix’s Market Cap as Streaming Profit Nearly Doubles",
+   "url": "https://www.tikr.com/blog/disney-is-now-just-10-away-from-netflixs-market-cap-as-streaming-profit-nearly-doubles?ref=yahoofinance&tlnk=yf-261203-r4m45mrx&.tsrc=rss",
    "verified": false
   }
  ],

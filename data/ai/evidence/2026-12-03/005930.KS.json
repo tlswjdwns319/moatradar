@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-03T08:09:47.853210+00:00",
+ "built_at": "2026-12-03T10:11:18.504585+00:00",
  "items": [
   {
    "data": {},
@@ -520,6 +520,42 @@
    "ticker": "005930.KS",
    "title": "DART industry classification",
    "url": "https://opendart.fss.or.kr/guide/main.do",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-03T10:11:18.504585+00:00",
+   "kind": "news",
+   "published_at": "2026-12-03T04:31:00+00:00",
+   "source_id": "src-8a36874eaed4a9b9",
+   "ticker": "005930.KS",
+   "title": "South Korea’s Chip Exports Jumped 265% in November. That’s Bad News for Memory Bears on SK Hynix and Micron",
+   "url": "https://www.tikr.com/blog/south-koreas-chip-exports-jumped-265-in-november-thats-bad-news-for-memory-bears-on-sk-hynix-and-micron?ref=yahoofinance&tlnk=yf-261203-vc6rm8c9&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 3457343857200.0,
+    "avg_vol20": 18109247.1,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 362500.0,
+    "last_close": 201000.0,
+    "last_date": "2026-12-03",
+    "low52": 102800.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.9234449760765551,
+    "ret_1m": -0.07798165137614677,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-03T10:11:18.504585+00:00",
+   "kind": "market",
+   "published_at": "2026-12-03",
+   "source_id": "src-df9dd92081058340",
+   "ticker": "005930.KS",
+   "title": "시세 요약 2026-12-03",
+   "url": null,
    "verified": false
   }
  ],

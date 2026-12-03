@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-03T08:09:47.853210+00:00",
+ "built_at": "2026-12-03T10:11:18.504585+00:00",
  "items": [
   {
    "data": {},
@@ -1506,6 +1506,17 @@
    "ticker": "PYPL",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001633917.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-03T10:11:18.504585+00:00",
+   "kind": "news",
+   "published_at": "2026-12-03T09:42:31+00:00",
+   "source_id": "src-22c5dc43e4385652",
+   "ticker": "PYPL",
+   "title": "Peter Thiel’s $5 Billion Roth IRA Started With $1,700 of Stock. Here’s the Rule That Keeps It Tax Free for Life",
+   "url": "https://247wallst.com/personal-finance/2026/12/03/peter-thiels-5-billion-roth-ira-started-with-1700-of-stock-heres-the-rule-that-keeps-it-tax-free-for-life/?.tsrc=rss",
    "verified": false
   }
  ],

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-03T08:09:47.853210+00:00",
+ "built_at": "2026-12-03T10:11:18.504585+00:00",
  "items": [
   {
    "data": {},
@@ -1357,6 +1357,17 @@
    "ticker": "MRK",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000310158.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-03T10:11:18.504585+00:00",
+   "kind": "news",
+   "published_at": "2026-12-03T08:56:08+00:00",
+   "source_id": "src-dd0ce79d4eeea71d",
+   "ticker": "MRK",
+   "title": "Summit Therapeutics (SMMT) Is on a Winning Streak. Is There More Room to Run?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/summit-therapeutics-smmt-winning-streak-085608107.html?.tsrc=rss",
    "verified": false
   }
  ],
