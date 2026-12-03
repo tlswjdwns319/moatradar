@@ -1,0 +1,475 @@
+{
+ "built_at": "2026-12-03T08:09:47.853210+00:00",
+ "items": [
+  {
+   "data": {
+    "avg_dollar_vol20": 25244000500.0,
+    "avg_vol20": 96463.7,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 534000.0,
+    "last_close": 273000.0,
+    "last_date": "2026-12-03",
+    "low52": 212000.0,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.33818181818181814,
+    "ret_1m": 0.2214765100671141,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "market",
+   "published_at": "2026-12-03",
+   "source_id": "src-2141b053c9489e3a",
+   "ticker": "214450.KQ",
+   "title": "시세 요약 2026-12-03",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T13:32:00+00:00",
+   "source_id": "src-c747220ff84d6d75",
+   "ticker": "214450.KQ",
+   "title": "LivingPHOENIX Wins Cross-Border Patent Battle as Triple-Helix Collagen Core Technology Officially Upheld",
+   "url": "https://finance.yahoo.com/healthcare/articles/livingphoenix-wins-cross-border-patent-133200179.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "news",
+   "published_at": "2026-11-18T13:30:00+00:00",
+   "source_id": "src-8e080001b9961d8b",
+   "ticker": "214450.KQ",
+   "title": "PharmaResearch Global Symposium Draws More Than 750 Clinicians From 64 Countries",
+   "url": "https://finance.yahoo.com/healthcare/articles/pharmaresearch-global-symposium-draws-more-133000671.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "news",
+   "published_at": "2026-11-13T16:55:53+00:00",
+   "source_id": "src-89e83016d82d8f75",
+   "ticker": "214450.KQ",
+   "title": "K-Beauty Boom Becomes Wall Street’s Latest Investment Play",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/k-beauty-boom-becomes-wall-165553416.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "분기보고서 (2026.09)"
+   },
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-13",
+   "source_id": "src-a1f9ebe65d200063",
+   "ticker": "214450.KQ",
+   "title": "분기보고서 (2026.09) 2026-11-13",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261113001686",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "주식등의대량보유상황보고서(일반)"
+   },
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-12",
+   "source_id": "src-c4561fb8f0be5798",
+   "ticker": "214450.KQ",
+   "title": "주식등의대량보유상황보고서(일반) 2026-11-12",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261112000367",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-12",
+   "source_id": "src-591293edd01346e7",
+   "ticker": "214450.KQ",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-12",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261112000201",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "연결재무제표기준영업(잠정)실적(공정공시)"
+   },
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-06",
+   "source_id": "src-2eba9e9e3304bc34",
+   "ticker": "214450.KQ",
+   "title": "연결재무제표기준영업(잠정)실적(공정공시) 2026-11-06",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261106900196",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "기업설명회(IR)개최"
+   },
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-05",
+   "source_id": "src-06b08afec6953472",
+   "ticker": "214450.KQ",
+   "title": "기업설명회(IR)개최 2026-11-05",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261105900791",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "결산실적공시예고"
+   },
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-28",
+   "source_id": "src-ce46d078c91a54b4",
+   "ticker": "214450.KQ",
+   "title": "결산실적공시예고 2026-10-28",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261028900421",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "news",
+   "published_at": "2026-10-23T16:07:00+00:00",
+   "source_id": "src-8ad31ddbc3c318e3",
+   "ticker": "214450.KQ",
+   "title": "REJURAN® COSMETICS Expands U.S. Retail Presence Through Costco's First-Ever Beauty Table Program",
+   "url": "https://finance.yahoo.com/healthcare/articles/rejuran-cosmetics-expands-u-retail-160700059.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "news",
+   "published_at": "2026-10-08T15:30:00+00:00",
+   "source_id": "src-40db7ed14702d761",
+   "ticker": "214450.KQ",
+   "title": "REJURAN COSMETICS Partners With EJAE to Share Her Pre-Wedding Skincare Routine",
+   "url": "https://finance.yahoo.com/healthcare/articles/rejuran-cosmetics-partners-ejae-share-153000327.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "주식등의대량보유상황보고서(약식)"
+   },
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-02",
+   "source_id": "src-d538669b84a4a50b",
+   "ticker": "214450.KQ",
+   "title": "주식등의대량보유상황보고서(약식) 2026-10-02",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261002000153",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "news",
+   "published_at": "2026-09-14T15:07:00+00:00",
+   "source_id": "src-2f5c440aff525379",
+   "ticker": "214450.KQ",
+   "title": "REJURAN® COSMETICS Brings K-Beauty to LAFC Korean Heritage Night as Proud Skincare Partner",
+   "url": "https://finance.yahoo.com/media-advertising/articles/rejuran-cosmetics-brings-k-beauty-150700173.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "news",
+   "published_at": "2026-09-01T12:47:00+00:00",
+   "source_id": "src-e39712723ec06329",
+   "ticker": "214450.KQ",
+   "title": "REJURAN COSMETICS Expands Across Canada with Nationwide Sephora Launch",
+   "url": "https://finance.yahoo.com/healthcare/articles/rejuran-cosmetics-expands-across-canada-124700141.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "기업설명회(IR)개최"
+   },
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "filing",
+   "published_at": "2026-09-01",
+   "source_id": "src-e0c099418aa62d3e",
+   "ticker": "214450.KQ",
+   "title": "기업설명회(IR)개최 2026-09-01",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20260901900732",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "반기보고서 (2026.06)"
+   },
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-14",
+   "source_id": "src-e483232b19d5cbaf",
+   "ticker": "214450.KQ",
+   "title": "반기보고서 (2026.06) 2026-08-14",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20260814002997",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "news",
+   "published_at": "2026-08-13T00:00:00+00:00",
+   "source_id": "src-93fc2e059f07cdad",
+   "ticker": "214450.KQ",
+   "title": "Bringing K-Aesthetics to Australia: PharmaResearch Showcases REJURAN® at Aesthetics 2026",
+   "url": "https://finance.yahoo.com/healthcare/articles/bringing-k-aesthetics-australia-pharmaresearch-000000068.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "연결재무제표기준영업(잠정)실적(공정공시)"
+   },
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-07",
+   "source_id": "src-1d40732e0dc523bb",
+   "ticker": "214450.KQ",
+   "title": "연결재무제표기준영업(잠정)실적(공정공시) 2026-08-07",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20260807900190",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "기업설명회(IR)개최"
+   },
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-06",
+   "source_id": "src-8c00d13e4e6a9459",
+   "ticker": "214450.KQ",
+   "title": "기업설명회(IR)개최 2026-08-06",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20260806900128",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "news",
+   "published_at": "2026-07-01T05:38:00+00:00",
+   "source_id": "src-e2657ebbe80f7f0c",
+   "ticker": "214450.KQ",
+   "title": "PharmaResearch Accelerates REJURAN Cosmetics Expansion Across North and South America with Planned Acquisition of CG USA",
+   "url": "https://finance.yahoo.com/healthcare/articles/pharmaresearch-accelerates-rejuran-cosmetics-expansion-053800628.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "fs_div": "CFS",
+    "last_year": 2025,
+    "period_end": "2025-12-31",
+    "rcept_nos": [
+     "20260319001417"
+    ],
+    "reprt_code": "11011",
+    "years": {
+     "2023": {
+      "capex": 12062682282.0,
+      "cash": 67244840599.0,
+      "cfo": 64945249419.0,
+      "debt": 73086592473.0,
+      "equity": 462194597084.0,
+      "op": 92257786628.0,
+      "rev": 261010910564.0
+     },
+     "2024": {
+      "capex": 36414698107.0,
+      "cash": 165348015702.0,
+      "cfo": 138121879153.0,
+      "debt": 286260118189.0,
+      "equity": 569440798163.0,
+      "op": 126050757121.0,
+      "rev": 350115068641.0
+     },
+     "2025": {
+      "capex": 29727158506.0,
+      "cash": 175663243434.0,
+      "cfo": 183162279104.0,
+      "debt": 320010430799.0,
+      "equity": 723877585619.0,
+      "op": 214395758571.0,
+      "rev": 536289118812.0
+     }
+    }
+   },
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-19",
+   "source_id": "src-8d20741c4175a601",
+   "ticker": "214450.KQ",
+   "title": "연간 재무 2025 (DART 사업보고서, 원화)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319001417",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "rcept_nos": [
+     "20260319001417"
+    ],
+    "reprt_code": "11011",
+    "shares_as_of": "2025-12-31",
+    "shares_issued": 10389648.0,
+    "shares_outstanding": null,
+    "treasury_shares": null
+   },
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-19",
+   "source_id": "src-4d48b942e891ac3b",
+   "ticker": "214450.KQ",
+   "title": "보통주 주식수 2025-12-31 (DART)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319001417",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "news",
+   "published_at": "2026-03-12T23:45:00+00:00",
+   "source_id": "src-5f94b54555a46157",
+   "ticker": "214450.KQ",
+   "title": "REJURAN COSMETICS Debuts at Sephora, Expanding Its Footprint Across the U.S. Market",
+   "url": "https://finance.yahoo.com/news/rejuran-cosmetics-debuts-sephora-expanding-234500348.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "news",
+   "published_at": "2026-03-10T08:03:00+00:00",
+   "source_id": "src-65d7c893b1c123fc",
+   "ticker": "214450.KQ",
+   "title": "K-pop Singer and Actress Kim Sejeong Named Global Brand Ambassador for 'REJURAN' and 'REJURAN COSMETICS'",
+   "url": "https://finance.yahoo.com/news/k-pop-singer-actress-kim-080300721.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "news",
+   "published_at": "2026-02-11T06:54:00+00:00",
+   "source_id": "src-224f635aa6226b6e",
+   "ticker": "214450.KQ",
+   "title": "PharmaResearch Announces Supply Agreement for Rejuran in Brazil",
+   "url": "https://finance.yahoo.com/news/pharmaresearch-announces-supply-agreement-rejuran-065400226.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "news",
+   "published_at": "2026-02-06T07:20:00+00:00",
+   "source_id": "src-76f501d204b5364d",
+   "ticker": "214450.KQ",
+   "title": "PharmaResearch Receives U.S. FDA Clearance to Initiate Phase 1 Clinical Trial of Nano Anticancer Drug, PRD-101",
+   "url": "https://finance.yahoo.com/news/pharmaresearch-receives-u-fda-clearance-072000643.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "news",
+   "published_at": "2026-01-21T22:34:36+00:00",
+   "source_id": "src-872d955aee3bd620",
+   "ticker": "214450.KQ",
+   "title": "Asian Market Stocks That May Be Priced Below Intrinsic Value Estimates",
+   "url": "https://finance.yahoo.com/news/asian-market-stocks-may-priced-223436699.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "news",
+   "published_at": "2026-01-20T09:38:16+00:00",
+   "source_id": "src-06cef16477b18a71",
+   "ticker": "214450.KQ",
+   "title": "Global Value Stocks Trading At Estimated Discounts Up To 49.3%",
+   "url": "https://finance.yahoo.com/news/global-value-stocks-trading-estimated-093816174.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "fs_div": "CFS",
+    "last_year": 2022,
+    "period_end": "2022-12-31",
+    "rcept_nos": [
+     "20230322001252"
+    ],
+    "reprt_code": "11011",
+    "years": {
+     "2020": {
+      "capex": 34784983269.0,
+      "cash": 26715006349.0,
+      "cfo": 32391668890.0,
+      "debt": 55420018593.0,
+      "equity": 264411450697.0,
+      "op": 33425871945.0,
+      "rev": 108745921878.0
+     },
+     "2021": {
+      "capex": 20644934216.0,
+      "cash": 41674472731.0,
+      "cfo": 65297140554.0,
+      "debt": 99288024088.0,
+      "equity": 328358725431.0,
+      "op": 52488896037.0,
+      "rev": 154082897894.0
+     },
+     "2022": {
+      "capex": 17213456322.0,
+      "cash": 72931463620.0,
+      "cfo": 59403807966.0,
+      "debt": 106399144494.0,
+      "equity": 371656045678.0,
+      "op": 65916151831.0,
+      "rev": 194758643934.0
+     }
+    }
+   },
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "financial",
+   "published_at": "2023-03-22",
+   "source_id": "src-fdad734ae46e42a6",
+   "ticker": "214450.KQ",
+   "title": "연간 재무 2022 (DART 사업보고서, 원화)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230322001252",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": "00970453",
+    "induty_code": "213"
+   },
+   "fetched_at": "2026-12-03T08:09:47.853210+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-3ff7bf2ec6af1332",
+   "ticker": "214450.KQ",
+   "title": "DART industry classification",
+   "url": "https://opendart.fss.or.kr/guide/main.do",
+   "verified": false
+  }
+ ],
+ "ticker": "214450.KQ"
+}
