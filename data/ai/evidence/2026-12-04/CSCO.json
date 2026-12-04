@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-04T08:10:52.284061+00:00",
+ "built_at": "2026-12-04T08:48:12.935154+00:00",
  "items": [
   {
    "data": {},
@@ -1548,6 +1548,17 @@
    "ticker": "CSCO",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000858877.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:48:12.935154+00:00",
+   "kind": "news",
+   "published_at": "2026-12-04T08:17:47+00:00",
+   "source_id": "src-c6d880195cc5fae0",
+   "ticker": "CSCO",
+   "title": "Is Space Data Centres Altering The Investment Case For Thales Stock (ENXTPA:HO)?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/space-data-centres-altering-investment-081747527.html?.tsrc=rss",
    "verified": false
   }
  ],

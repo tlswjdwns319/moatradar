@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-04T08:10:52.284061+00:00",
+ "built_at": "2026-12-04T08:48:12.935154+00:00",
  "items": [
   {
    "data": {},
@@ -1500,6 +1500,61 @@
    "ticker": "NVDA",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001045810.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:48:12.935154+00:00",
+   "kind": "news",
+   "published_at": "2026-12-04T08:48:59+00:00",
+   "source_id": "src-8b9fd094cd467b75",
+   "ticker": "NVDA",
+   "title": "Neocloud Stocks Emerge From Bloodbath In December — Have AI Cloud Fears Eased?",
+   "url": "https://stocktwits.com/news-articles/markets/equity/neocloud-stocks-emerge-from-bloodbath-in-december-have-ai-cloud-fears-eased/cN54ponR9rl?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:48:12.935154+00:00",
+   "kind": "news",
+   "published_at": "2026-12-04T08:15:35+00:00",
+   "source_id": "src-bf9e36b3ab5a0eba",
+   "ticker": "NVDA",
+   "title": "Rockwell Automation (ROK) Unveils Fully Offline AI For Factories With A New Partnership",
+   "url": "https://finance.yahoo.com/technology/ai/articles/rockwell-automation-rok-unveils-fully-081535112.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:48:12.935154+00:00",
+   "kind": "news",
+   "published_at": "2026-12-04T08:10:02+00:00",
+   "source_id": "src-ad9d6054bbb05f8f",
+   "ticker": "NVDA",
+   "title": "XRP Lending Was Days From Launch. What Happens to the Token Now?",
+   "url": "https://www.fool.com/investing/2026/12/04/xrp-lending-was-days-from-launch-what-happens-to-the-token-now/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:48:12.935154+00:00",
+   "kind": "news",
+   "published_at": "2026-12-04T07:41:24+00:00",
+   "source_id": "src-30820dd66d9d8f8e",
+   "ticker": "NVDA",
+   "title": "‘At Least 50% Below Where It Should Be’: Futurum CEO Sees Nvidia Stock Soaring Past $300 if It Can Leave China Chaos Behind",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/least-50-below-where-futurum-074124716.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:48:12.935154+00:00",
+   "kind": "news",
+   "published_at": "2026-12-04T07:13:00+00:00",
+   "source_id": "src-be6ad3373a6f2a85",
+   "ticker": "NVDA",
+   "title": "Jensen Huang Faces Bipartisan Grilling During Hearing on Capitol Hill",
+   "url": "https://finance.yahoo.com/video/jensen-huang-faces-bipartisan-grilling-071300636.html?.tsrc=rss",
    "verified": false
   }
  ],
