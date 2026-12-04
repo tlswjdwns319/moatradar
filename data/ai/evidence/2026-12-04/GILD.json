@@ -1,0 +1,1446 @@
+{
+ "built_at": "2026-12-04T08:10:52.284061+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-03T21:20:51+00:00",
+   "source_id": "src-3870519a065dc011",
+   "ticker": "GILD",
+   "title": "How Many Shares of Johnson & Johnson, Gilead Sciences or Merck Pay $1,000 a Month in Dividends?",
+   "url": "https://www.tikr.com/blog/how-many-shares-of-johnson-johnson-gilead-sciences-or-merck-pay-1000-a-month-in-dividends?ref=yahoofinancedividend&tlnk=yf-261203-8ccg74gg&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-03T18:35:33+00:00",
+   "source_id": "src-1cd1a7d8b00f3a2c",
+   "ticker": "GILD",
+   "title": "Gilead's Cancer-Treatment Data Unlikely to Outshine Rival Carvykti, RBC Says",
+   "url": "https://finance.yahoo.com/healthcare/articles/gilead-apos-cancer-treatment-data-183533136.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-03T13:02:06+00:00",
+   "source_id": "src-841e22f83bcd3d6b",
+   "ticker": "GILD",
+   "title": "Is Gilead Sciences Stock Outperforming the Nasdaq?",
+   "url": "https://www.barchart.com/story/news/9118225/is-gilead-sciences-stock-outperforming-the-nasdaq?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1074436787.3609161,
+    "avg_vol20": 6273385.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 178.2899932861328,
+    "last_close": 171.8000030517578,
+    "last_date": "2026-12-03",
+    "low52": 118.30000305175781,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.4010764899982573,
+    "ret_1m": 0.025855387827628418,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "market",
+   "published_at": "2026-12-03",
+   "source_id": "src-05db9d9393be2303",
+   "ticker": "GILD",
+   "title": "시세 요약 2026-12-03",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T23:12:52+00:00",
+   "source_id": "src-09b362cfc9af86a9",
+   "ticker": "GILD",
+   "title": "Gilead Sciences Sees Growth Despite $1.5 Billion Medicare Pricing Hit",
+   "url": "https://www.marketbeat.com/instant-alerts/event-gilead-sciences-sees-growth-despite-15-billion-medicare-pricing-hit-2026-12-02/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T17:48:58+00:00",
+   "source_id": "src-bc8c058607cdf322",
+   "ticker": "GILD",
+   "title": "Amgen Stocks Rise 3.64% After Wells Fargo Upgrade and $550 Target",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/amgen-stocks-rise-3-64-174858554.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T17:36:00+00:00",
+   "source_id": "src-232a6fb713116f6e",
+   "ticker": "GILD",
+   "title": "GILD Gets FDA Priority Review for Biktarvy's Pediatric Expansion",
+   "url": "https://finance.yahoo.com/healthcare/articles/gild-gets-fda-priority-review-173600565.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T17:24:00+00:00",
+   "source_id": "src-05bc4da8c89412bf",
+   "ticker": "GILD",
+   "title": "Amgen’s Stock Rally Doesn’t Hinge on a Weight-Loss Drug",
+   "url": "https://finance.yahoo.com/m/d60d1365-6942-3885-8472-0cfbc0e7ae13/amgen%E2%80%99s-stock-rally-doesn%E2%80%99t.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T16:22:05+00:00",
+   "source_id": "src-9af5b3484cdc290b",
+   "ticker": "GILD",
+   "title": "Gilead Sciences (GILD) Wins Priority Review For HIV Treatment In Infants And Children",
+   "url": "https://finance.yahoo.com/healthcare/articles/gilead-sciences-gild-wins-priority-162205203.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T15:52:49+00:00",
+   "source_id": "src-9120937343235460",
+   "ticker": "GILD",
+   "title": "Wells Fargo lifts Amgen, cuts Gilead: Here’s why",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/wells-fargo-lifts-amgen-cuts-155249143.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T14:45:00+00:00",
+   "source_id": "src-072819443b64acf9",
+   "ticker": "GILD",
+   "title": "The Global Market for Cancer Gene Therapy 2026-2032: Capitalize on 20.8% CAGR with Gilead Sciences, Novartis, Merck, Adaptimmune and GlaxoSmithKline",
+   "url": "https://finance.yahoo.com/healthcare/articles/global-market-cancer-gene-therapy-144500262.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T13:00:03+00:00",
+   "source_id": "src-4e8a975e91072a25",
+   "ticker": "GILD",
+   "title": "Here is What to Know Beyond Why Gilead Sciences, Inc. (GILD) is a Trending Stock",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/know-beyond-why-gilead-sciences-130003098.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T13:00:00+00:00",
+   "source_id": "src-8dde3ada7a571592",
+   "ticker": "GILD",
+   "title": "Genesis Molecular AI Expands Strategic Collaboration with Gilead Sciences to Advance AI-Driven Drug Discovery",
+   "url": "https://finance.yahoo.com/healthcare/articles/genesis-molecular-ai-expands-strategic-130000290.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-01T23:12:09+00:00",
+   "source_id": "src-d93a7653ddcbfd40",
+   "ticker": "GILD",
+   "title": "Gilead Sciences Maps Out 2027 Pipeline Milestones Across HIV, Cancer and Inflammation",
+   "url": "https://www.marketbeat.com/instant-alerts/event-gilead-sciences-maps-out-2027-pipeline-milestones-across-hiv-cancer-and-inflammation-2026-12-01/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-01T15:55:00+00:00",
+   "source_id": "src-6eca6476885d104c",
+   "ticker": "GILD",
+   "title": "Biotech Is Hitting New Highs While Tech Struggles—2 Stocks Leading the Charge",
+   "url": "https://www.marketbeat.com/articles/biotech-is-hitting-new-highs-while-tech-struggles2-stocks-leading-the-charge/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-01T13:30:00+00:00",
+   "source_id": "src-911e42c902f85848",
+   "ticker": "GILD",
+   "title": "U.S. FDA Grants Priority Review to Gilead’s Biktarvy® Applications for Infants and Children Living With HIV, Including a New Tablet-for-Oral-Suspension Formulation",
+   "url": "https://finance.yahoo.com/healthcare/articles/u-fda-grants-priority-review-133000534.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0000882095-26-000039",
+      "end": "2026-09-30",
+      "filed": "2026-10-30",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000882095-26-000039",
+      "end": "2026-09-30",
+      "filed": "2026-10-30",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0000882095-26-000039",
+      "end": "2026-09-30",
+      "filed": "2026-10-30",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000882095-26-000039",
+      "end": "2026-09-30",
+      "filed": "2026-10-30",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000882095-26-000039",
+      "end": "2026-09-30",
+      "filed": "2026-10-30",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "shares_as_of": "2026-10-23",
+    "shares_outstanding": 1240338614,
+    "shares_provenance": {
+     "accn": "0000882095-26-000039",
+     "end": "2026-10-23",
+     "filed": "2026-10-30",
+     "form": "10-Q",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "capex": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 494000000
+     },
+     "cfo": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 11152000000
+     },
+     "net_income": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": -6045000000
+     },
+     "operating_income": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": -4346000000
+     },
+     "revenue": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 23063000000
+     }
+    },
+    "ytd_quarter_end": "2026-09-30"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "financial",
+   "published_at": "2026-10-30",
+   "source_id": "src-ea91e76dd81e7caa",
+   "ticker": "GILD",
+   "title": "주식수와 최근 10-Q 누계 2026-09-30 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000039/",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-30",
+   "source_id": "src-cda1ffab85c90628",
+   "ticker": "GILD",
+   "title": "10-Q 2026-10-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000039/gild-20260930.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-29",
+   "source_id": "src-18def8fb17323616",
+   "ticker": "GILD",
+   "title": "8-K 2026-10-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000037/gild-20261029.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-06",
+   "source_id": "src-8e52b499c04b11b5",
+   "ticker": "GILD",
+   "title": "10-Q 2026-08-06",
+   "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000031/gild-20260630.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-04",
+   "source_id": "src-a61f3305d5ea0092",
+   "ticker": "GILD",
+   "title": "8-K 2026-08-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000028/gild-20260804.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "filing",
+   "published_at": "2026-05-20",
+   "source_id": "src-cc5cd4a1508810b8",
+   "ticker": "GILD",
+   "title": "8-K 2026-05-20",
+   "url": "https://www.sec.gov/Archives/edgar/data/882095/000110465926064518/tm2615045d1_8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "filing",
+   "published_at": "2026-05-07",
+   "source_id": "src-08ef76434345e9cc",
+   "ticker": "GILD",
+   "title": "10-Q 2026-05-07",
+   "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000024/gild-20260331.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "filing",
+   "published_at": "2026-05-07",
+   "source_id": "src-1027864062743136",
+   "ticker": "GILD",
+   "title": "8-K 2026-05-07",
+   "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000022/gild-20260507.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "filing",
+   "published_at": "2026-05-04",
+   "source_id": "src-4e7889492f7a1d8a",
+   "ticker": "GILD",
+   "title": "8-K 2026-05-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000008/gild-20260430.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "filing",
+   "published_at": "2026-04-28",
+   "source_id": "src-dbbf456d944a43ce",
+   "ticker": "GILD",
+   "title": "8-K 2026-04-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/882095/000110465926049874/tm2612748d1_8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 59023000000,
+    "capex": 563000000,
+    "cfo": 10019000000,
+    "equity": 22703000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 8510000000,
+    "operating_income": 10022000000,
+    "period_end": "2025-12-31",
+    "period_start": "2025-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000882095-26-000006",
+      "end": "2025-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000882095-26-000006",
+      "end": "2025-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000882095-26-000006",
+      "end": "2025-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000882095-26-000006",
+      "end": "2025-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0000882095-26-000006",
+      "end": "2025-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000882095-26-000006",
+      "end": "2025-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000882095-26-000006",
+      "end": "2025-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 29443000000
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-24",
+   "source_id": "src-f1e218dd744ee67e",
+   "ticker": "GILD",
+   "title": "연간 재무 2025-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000006/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 58995000000,
+    "capex": 523000000,
+    "cfo": 10828000000,
+    "equity": 19330000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 480000000,
+    "operating_income": 1662000000,
+    "period_end": "2024-12-31",
+    "period_start": "2024-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000882095-26-000006",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000882095-26-000006",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000882095-26-000006",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000882095-26-000006",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0000882095-26-000006",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000882095-26-000006",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000882095-26-000006",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 28754000000
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-24",
+   "source_id": "src-eef4702daec07746",
+   "ticker": "GILD",
+   "title": "연간 재무 2024-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000006/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 62125000000,
+    "capex": 585000000,
+    "cfo": 8006000000,
+    "equity": 22749000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 5665000000,
+    "operating_income": 7605000000,
+    "period_end": "2023-12-31",
+    "period_start": "2023-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000882095-25-000006",
+      "end": "2023-12-31",
+      "filed": "2025-02-28",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000882095-26-000006",
+      "end": "2023-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000882095-26-000006",
+      "end": "2023-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000882095-26-000006",
+      "end": "2023-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "net_income": {
+      "accn": "0000882095-26-000006",
+      "end": "2023-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000882095-26-000006",
+      "end": "2023-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000882095-26-000006",
+      "end": "2023-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 27116000000
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-24",
+   "source_id": "src-18812bd9bcab738e",
+   "ticker": "GILD",
+   "title": "연간 재무 2023-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 63171000000,
+    "capex": 728000000,
+    "cfo": 9072000000,
+    "equity": 21209000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 4592000000,
+    "operating_income": 7330000000,
+    "period_end": "2022-12-31",
+    "period_start": "2022-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000882095-24-000007",
+      "end": "2022-12-31",
+      "filed": "2024-02-23",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000882095-25-000006",
+      "end": "2022-12-31",
+      "filed": "2025-02-28",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000882095-25-000006",
+      "end": "2022-12-31",
+      "filed": "2025-02-28",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000882095-26-000006",
+      "end": "2022-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "net_income": {
+      "accn": "0000882095-25-000006",
+      "end": "2022-12-31",
+      "filed": "2025-02-28",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000882095-25-000006",
+      "end": "2022-12-31",
+      "filed": "2025-02-28",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000882095-25-000006",
+      "end": "2022-12-31",
+      "filed": "2025-02-28",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 27281000000
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-24",
+   "source_id": "src-13b301ec611f5340",
+   "ticker": "GILD",
+   "title": "연간 재무 2022-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "current_debt": {
+      "accn": "0000882095-26-000006",
+      "end": "2025-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "LongTermDebtCurrent",
+      "val": 2807000000
+     },
+     "diluted_eps": {
+      "accn": "0000882095-26-000006",
+      "end": "2025-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 6.78
+     },
+     "diluted_shares": {
+      "accn": "0000882095-26-000006",
+      "end": "2025-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1255000000
+     },
+     "equity": {
+      "accn": "0000882095-26-000006",
+      "end": "2025-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 22703000000
+     },
+     "issuance": {
+      "accn": "0000882095-26-000006",
+      "end": "2025-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "ProceedsFromIssuanceOfCommonStock",
+      "val": 408000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000882095-26-000006",
+      "end": "2025-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 22129000000
+     },
+     "repurchase": {
+      "accn": "0000882095-26-000006",
+      "end": "2025-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 1922000000
+     },
+     "sbc": {
+      "accn": "0000882095-26-000006",
+      "end": "2025-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 894000000
+     }
+    },
+    "v2_period_end": "2025-12-31"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-24",
+   "source_id": "src-eaaa319980ffc354",
+   "ticker": "GILD",
+   "title": "SEC supplemental annual facts 2025-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000882095.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "current_debt": {
+      "accn": "0000882095-26-000006",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "LongTermDebtCurrent",
+      "val": 1815000000
+     },
+     "diluted_eps": {
+      "accn": "0000882095-26-000006",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 0.38
+     },
+     "diluted_shares": {
+      "accn": "0000882095-26-000006",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1255000000
+     },
+     "equity": {
+      "accn": "0000882095-26-000006",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 19330000000
+     },
+     "issuance": {
+      "accn": "0000882095-26-000006",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "ProceedsFromIssuanceOfCommonStock",
+      "val": 422000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000882095-26-000006",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 24896000000
+     },
+     "repurchase": {
+      "accn": "0000882095-26-000006",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 1150000000
+     },
+     "sbc": {
+      "accn": "0000882095-26-000006",
+      "end": "2024-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 835000000
+     }
+    },
+    "v2_period_end": "2024-12-31"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-24",
+   "source_id": "src-b49584f3121f9f94",
+   "ticker": "GILD",
+   "title": "SEC supplemental annual facts 2024-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000882095.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "current_debt": {
+      "accn": "0000882095-25-000006",
+      "end": "2023-12-31",
+      "filed": "2025-02-28",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "LongTermDebtCurrent",
+      "val": 1798000000
+     },
+     "diluted_eps": {
+      "accn": "0000882095-26-000006",
+      "end": "2023-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 4.5
+     },
+     "diluted_shares": {
+      "accn": "0000882095-26-000006",
+      "end": "2023-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1258000000
+     },
+     "equity": {
+      "accn": "0000882095-25-000006",
+      "end": "2023-12-31",
+      "filed": "2025-02-28",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "StockholdersEquity",
+      "val": 22833000000
+     },
+     "interest": {
+      "accn": "0000882095-24-000007",
+      "end": "2023-12-31",
+      "filed": "2024-02-23",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2023,
+      "start": "2023-01-01",
+      "tag": "InterestExpense",
+      "val": 944000000
+     },
+     "issuance": {
+      "accn": "0000882095-26-000006",
+      "end": "2023-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "ProceedsFromIssuanceOfCommonStock",
+      "val": 232000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000882095-25-000006",
+      "end": "2023-12-31",
+      "filed": "2025-02-28",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 23189000000
+     },
+     "repurchase": {
+      "accn": "0000882095-26-000006",
+      "end": "2023-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 1000000000
+     },
+     "sbc": {
+      "accn": "0000882095-26-000006",
+      "end": "2023-12-31",
+      "filed": "2026-02-24",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 766000000
+     }
+    },
+    "v2_period_end": "2023-12-31"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-24",
+   "source_id": "src-c89dc012200a88cb",
+   "ticker": "GILD",
+   "title": "SEC supplemental annual facts 2023-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000882095.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-K"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "filing",
+   "published_at": "2026-02-24",
+   "source_id": "src-935d77dcc3ade00f",
+   "ticker": "GILD",
+   "title": "10-K 2026-02-24",
+   "url": "https://www.sec.gov/Archives/edgar/data/882095/000088209526000006/gild-20251231.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 67952000000,
+    "capex": 579000000,
+    "cfo": 11384000000,
+    "equity": 21064000000,
+    "liabilities": null,
+    "missing_fields": [
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 6225000000,
+    "operating_income": 9918000000,
+    "period_end": "2021-12-31",
+    "period_start": "2021-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000882095-23-000007",
+      "end": "2021-12-31",
+      "filed": "2023-02-22",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000882095-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-23",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000882095-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-23",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000882095-25-000006",
+      "end": "2021-12-31",
+      "filed": "2025-02-28",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "net_income": {
+      "accn": "0000882095-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-23",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000882095-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-23",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000882095-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-23",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 27305000000
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "financial",
+   "published_at": "2025-02-28",
+   "source_id": "src-8aeff13fe29a389f",
+   "ticker": "GILD",
+   "title": "연간 재무 2021-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000882095-23-000007",
+      "end": "2022-12-31",
+      "filed": "2023-02-22",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2022,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 5412000000
+     },
+     "current_debt": {
+      "accn": "0000882095-24-000007",
+      "end": "2022-12-31",
+      "filed": "2024-02-23",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "LongTermDebtCurrent",
+      "val": 2273000000
+     },
+     "diluted_eps": {
+      "accn": "0000882095-25-000006",
+      "end": "2022-12-31",
+      "filed": "2025-02-28",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 3.64
+     },
+     "diluted_shares": {
+      "accn": "0000882095-25-000006",
+      "end": "2022-12-31",
+      "filed": "2025-02-28",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1262000000
+     },
+     "equity": {
+      "accn": "0000882095-24-000007",
+      "end": "2022-12-31",
+      "filed": "2024-02-23",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "StockholdersEquity",
+      "val": 21240000000
+     },
+     "interest": {
+      "accn": "0000882095-24-000007",
+      "end": "2022-12-31",
+      "filed": "2024-02-23",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2023,
+      "start": "2022-01-01",
+      "tag": "InterestExpense",
+      "val": 935000000
+     },
+     "issuance": {
+      "accn": "0000882095-25-000006",
+      "end": "2022-12-31",
+      "filed": "2025-02-28",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "ProceedsFromIssuanceOfCommonStock",
+      "val": 309000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000882095-24-000007",
+      "end": "2022-12-31",
+      "filed": "2024-02-23",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 22957000000
+     },
+     "repurchase": {
+      "accn": "0000882095-25-000006",
+      "end": "2022-12-31",
+      "filed": "2025-02-28",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 1396000000
+     },
+     "sbc": {
+      "accn": "0000882095-25-000006",
+      "end": "2022-12-31",
+      "filed": "2025-02-28",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 637000000
+     }
+    },
+    "v2_period_end": "2022-12-31"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "financial",
+   "published_at": "2025-02-28",
+   "source_id": "src-e741b7701cc8c990",
+   "ticker": "GILD",
+   "title": "SEC supplemental annual facts 2022-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000882095.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000882095-23-000007",
+      "end": "2021-12-31",
+      "filed": "2023-02-22",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 5338000000
+     },
+     "current_debt": {
+      "accn": "0000882095-23-000007",
+      "end": "2021-12-31",
+      "filed": "2023-02-22",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "LongTermDebtCurrent",
+      "val": 1516000000
+     },
+     "diluted_eps": {
+      "accn": "0000882095-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-23",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 4.93
+     },
+     "diluted_shares": {
+      "accn": "0000882095-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-23",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1262000000
+     },
+     "equity": {
+      "accn": "0000882095-23-000007",
+      "end": "2021-12-31",
+      "filed": "2023-02-22",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "StockholdersEquity",
+      "val": 21069000000
+     },
+     "interest": {
+      "accn": "0000882095-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-23",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "InterestExpense",
+      "val": 1001000000
+     },
+     "issuance": {
+      "accn": "0000882095-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-23",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "ProceedsFromIssuanceOfCommonStock",
+      "val": 169000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000882095-23-000007",
+      "end": "2021-12-31",
+      "filed": "2023-02-22",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 25179000000
+     },
+     "repurchase": {
+      "accn": "0000882095-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-23",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 546000000
+     },
+     "sbc": {
+      "accn": "0000882095-24-000007",
+      "end": "2021-12-31",
+      "filed": "2024-02-23",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 635000000
+     }
+    },
+    "v2_period_end": "2021-12-31"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "financial",
+   "published_at": "2024-02-23",
+   "source_id": "src-5c0ab4f05359aadc",
+   "ticker": "GILD",
+   "title": "SEC supplemental annual facts 2021-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000882095.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "sec_sic": 2836
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-613c59482e8abe07",
+   "ticker": "GILD",
+   "title": "SEC industry classification",
+   "url": "https://data.sec.gov/submissions/CIK0000882095.json",
+   "verified": false
+  }
+ ],
+ "ticker": "GILD"
+}

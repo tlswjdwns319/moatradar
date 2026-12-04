@@ -1,0 +1,334 @@
+{
+ "built_at": "2026-12-04T08:10:52.284061+00:00",
+ "items": [
+  {
+   "data": {
+    "avg_dollar_vol20": 1664676877.5,
+    "avg_vol20": 45487.0,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 106700.0,
+    "last_close": 37550.0,
+    "last_date": "2026-12-04",
+    "low52": 32850.0,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.47991689750692523,
+    "ret_1m": 0.0488826815642458,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "market",
+   "published_at": "2026-12-04",
+   "source_id": "src-d5a8459bd115215e",
+   "ticker": "439260.KS",
+   "title": "시세 요약 2026-12-04",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "단일판매ㆍ공급계약체결"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-01",
+   "source_id": "src-292e365bc01affbc",
+   "ticker": "439260.KS",
+   "title": "단일판매ㆍ공급계약체결 2026-12-01",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261201800134",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "의결권대리행사권유참고서류"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-19",
+   "source_id": "src-430e088626c2da51",
+   "ticker": "439260.KS",
+   "title": "의결권대리행사권유참고서류 2026-11-19",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261119000306",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "주주총회소집공고"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-19",
+   "source_id": "src-0d8ac00d2cced6cd",
+   "ticker": "439260.KS",
+   "title": "주주총회소집공고 2026-11-19",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261119000303",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "분기보고서 (2026.09)"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-16",
+   "source_id": "src-02d4f1240f1a689b",
+   "ticker": "439260.KS",
+   "title": "분기보고서 (2026.09) 2026-11-16",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261116000490",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "단일판매ㆍ공급계약체결"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-12",
+   "source_id": "src-aef6b76cd9a27288",
+   "ticker": "439260.KS",
+   "title": "단일판매ㆍ공급계약체결 2026-11-12",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261112800130",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "연결재무제표기준영업(잠정)실적(공정공시)"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-11",
+   "source_id": "src-e86a99b8dc7a0e45",
+   "ticker": "439260.KS",
+   "title": "연결재무제표기준영업(잠정)실적(공정공시) 2026-11-11",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261111800253",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "주주총회소집결의"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-10",
+   "source_id": "src-cfb6ef372e00bbfd",
+   "ticker": "439260.KS",
+   "title": "주주총회소집결의 2026-11-10",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261110800433",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "주요사항보고서(자기주식취득신탁계약체결결정)"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-10",
+   "source_id": "src-c68b539f9f8430ad",
+   "ticker": "439260.KS",
+   "title": "주요사항보고서(자기주식취득신탁계약체결결정) 2026-11-10",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261110000213",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "수시공시의무관련사항(공정공시)"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-10",
+   "source_id": "src-15e38dcd098997bb",
+   "ticker": "439260.KS",
+   "title": "수시공시의무관련사항(공정공시) 2026-11-10",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261110800355",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "기업설명회(IR)개최(안내공시)"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-29",
+   "source_id": "src-8813cd0a8be6f1b9",
+   "ticker": "439260.KS",
+   "title": "기업설명회(IR)개최(안내공시) 2026-10-29",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261029800329",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "기업설명회(IR)개최(안내공시)"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-29",
+   "source_id": "src-fa1e8055ce4b7a93",
+   "ticker": "439260.KS",
+   "title": "기업설명회(IR)개최(안내공시) 2026-10-29",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261029800326",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "주주명부폐쇄기간또는기준일설정"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "filing",
+   "published_at": "2026-09-29",
+   "source_id": "src-fa1f28eb534ae229",
+   "ticker": "439260.KS",
+   "title": "주주명부폐쇄기간또는기준일설정 2026-09-29",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20260929800590",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "반기보고서 (2026.06)"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-14",
+   "source_id": "src-cdf092f8624fe682",
+   "ticker": "439260.KS",
+   "title": "반기보고서 (2026.06) 2026-08-14",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20260814001422",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-11",
+   "source_id": "src-69247f3e8350c521",
+   "ticker": "439260.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-08-11",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20260810000746",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-11",
+   "source_id": "src-ecde1af8d7243464",
+   "ticker": "439260.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-08-11",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20260810000745",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-06-17T12:18:00+00:00",
+   "source_id": "src-8ecfaebbbb1c3f48",
+   "ticker": "439260.KS",
+   "title": "Okeanis Eco Tankers Aims at Fleet Growth: More Upside Ahead?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/okeanis-eco-tankers-aims-fleet-121800808.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-05-04T04:00:00+00:00",
+   "source_id": "src-d909b010e62426dd",
+   "ticker": "439260.KS",
+   "title": "Okeanis Eco Tankers Corp. – New Financings Update",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/okeanis-eco-tankers-corp-financings-040000781.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "fs_div": "CFS",
+    "last_year": 2025,
+    "period_end": "2025-12-31",
+    "rcept_nos": [
+     "20260323000620"
+    ],
+    "reprt_code": "11011",
+    "years": {
+     "2023": {
+      "capex": 18132727982.0,
+      "cash": 68432707627.0,
+      "cfo": -110323769439.0,
+      "debt": 641382760697.0,
+      "equity": 171475941706.0,
+      "op": 35899715045.0,
+      "rev": 816373041481.0
+     },
+     "2024": {
+      "capex": 5614533320.0,
+      "cash": 314302067627.0,
+      "cfo": 158295472048.0,
+      "debt": 895997087255.0,
+      "equity": 453443097219.0,
+      "op": 158060123106.0,
+      "rev": 1075312196238.0
+     },
+     "2025": {
+      "capex": 8792776564.0,
+      "cash": 215303777515.0,
+      "cfo": 161974080833.0,
+      "debt": 445669305109.0,
+      "equity": 1092384070191.0,
+      "op": 294102888541.0,
+      "rev": 1228128117609.0
+     }
+    }
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-23",
+   "source_id": "src-bcdfec8e26d1e9e3",
+   "ticker": "439260.KS",
+   "title": "연간 재무 2025 (DART 사업보고서, 원화)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323000620",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "rcept_nos": [
+     "20260323000620"
+    ],
+    "reprt_code": "11011",
+    "shares_as_of": "2025-12-31",
+    "shares_issued": 38526312.0,
+    "shares_outstanding": null,
+    "treasury_shares": null
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-23",
+   "source_id": "src-7b5a97849f67db50",
+   "ticker": "439260.KS",
+   "title": "보통주 주식수 2025-12-31 (DART)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323000620",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": "00182696",
+    "induty_code": "3111"
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-da883b2f00190703",
+   "ticker": "439260.KS",
+   "title": "DART industry classification",
+   "url": "https://opendart.fss.or.kr/guide/main.do",
+   "verified": false
+  }
+ ],
+ "ticker": "439260.KS"
+}

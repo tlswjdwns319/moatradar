@@ -1,0 +1,196 @@
+{
+ "built_at": "2026-12-04T08:10:52.284061+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-03T23:55:24+00:00",
+   "source_id": "src-a5250ebe6acde359",
+   "ticker": "VOO",
+   "title": "Can Vanguard's Value ETF Crush VOO and VUG Again in 2027?",
+   "url": "https://www.fool.com/investing/2026/12/03/can-vanguard-s-value-etf-crush-voo-and-vug-again-in-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-03T16:17:35+00:00",
+   "source_id": "src-a1ab68f1b6ac8f43",
+   "ticker": "VOO",
+   "title": "Want $500 a Month From VOO? Here's the Math",
+   "url": "https://www.fool.com/investing/2026/12/03/want-usd500-a-month-from-voo-here-s-the-math/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-03T14:30:07+00:00",
+   "source_id": "src-742b82b2fcd03ac5",
+   "ticker": "VOO",
+   "title": "Warren Buffett Favored Vanguard’s S&P 500 Strategy: How Investors Can Replicate It With VOO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/warren-buffett-favored-vanguard-p-143007728.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 7749475303.568115,
+    "avg_vol20": 11588635.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 716.2000122070312,
+    "last_close": 679.47998046875,
+    "last_date": "2026-12-03",
+    "low52": 580.9299926757812,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.07973938288441507,
+    "ret_1m": -0.020272800421087478,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "market",
+   "published_at": "2026-12-03",
+   "source_id": "src-83fdec5b7ea456e6",
+   "ticker": "VOO",
+   "title": "시세 요약 2026-12-03",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T23:43:02+00:00",
+   "source_id": "src-70851d5104227c91",
+   "ticker": "VOO",
+   "title": "RSP Has Nearly Doubled VOO's 2026 Gain. Should You Switch?",
+   "url": "https://www.fool.com/investing/2026/12/02/rsp-has-nearly-doubled-voo-s-2026-gain-should-you-switch/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T21:30:06+00:00",
+   "source_id": "src-e8423695a9c966e6",
+   "ticker": "VOO",
+   "title": "‘Big Short’ Investor Steve Eisman’s Housing Advice Could Change How Gen Z Builds Wealth With S&P 500, Nasdaq ETFs",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/big-short-investor-steve-eisman-213006841.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T17:22:11+00:00",
+   "source_id": "src-8f7aa1de1cc6bfea",
+   "ticker": "VOO",
+   "title": "Why Selling SPY For VOO Rarely Pays Off",
+   "url": "https://www.trefis.com/stock/spy/articles/630623/own-spy-with-a-big-gain-don-t-switch-to-voo/2026-12-02?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T12:50:02+00:00",
+   "source_id": "src-cbacb15c51af8a2b",
+   "ticker": "VOO",
+   "title": "Recession Concerns Are Growing. Here's Why I'm Not Changing My Investing Strategy.",
+   "url": "https://www.fool.com/investing/2026/12/02/recession-concerns-are-growing-heres-why-im-not-changing-my-investing-strategy/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T11:23:02+00:00",
+   "source_id": "src-185a27f867fcffec",
+   "ticker": "VOO",
+   "title": "Here's How Many Shares of VOO You'd Need to Match the Average Social Security Check",
+   "url": "https://www.fool.com/investing/2026/12/02/here-s-how-many-shares-of-voo-you-d-need-to-match-the-average-social-security-check/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T10:35:02+00:00",
+   "source_id": "src-a779877956f57f44",
+   "ticker": "VOO",
+   "title": "Should You Invest $10,000 in the Vanguard S&P 500 ETF (VOO) in December?",
+   "url": "https://www.fool.com/investing/2026/12/02/should-you-invest-10000-in-the-vanguard-sp-500-etf-voo-in-december/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-01T18:02:14+00:00",
+   "source_id": "src-c2ea0b5adda4cbb6",
+   "ticker": "VOO",
+   "title": "VOO Is Cheap. This BNY Mellon Large-Cap ETF Charges Exactly 0.00% and Has Since 2020",
+   "url": "https://247wallst.com/investing/etf/2026/12/01/voo-is-cheap-this-bny-mellon-large-cap-etf-charges-exactly-0-00-and-has-since-2020/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-01T15:49:41+00:00",
+   "source_id": "src-08102796493372ae",
+   "ticker": "VOO",
+   "title": "This Vanguard ETF Might Be Even Better For Investors Using Warren Buffett’s 90/10 Portfolio Than An S&P 500 Index Fund",
+   "url": "https://247wallst.com/investing/etf/2026/12/01/this-vanguard-etf-might-be-even-better-for-investors-using-warren-buffetts-90-10-portfolio-than-an-sp-500-index-fund/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-01T12:35:02+00:00",
+   "source_id": "src-eb2b615c18733adc",
+   "ticker": "VOO",
+   "title": "Where Will VOO Be in 5 Years? Here’s What History Says Past Corrections Suggest.",
+   "url": "https://www.fool.com/investing/2026/12/01/where-will-voo-be-in-5-years-here-s-what-history-says-past-corrections-suggest/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-12-01T11:15:28+00:00",
+   "source_id": "src-82186e3d7a71589c",
+   "ticker": "VOO",
+   "title": "Take Your IRA Withdrawal Without Selling VOO",
+   "url": "https://www.trefis.com/stock/voo/articles/629981/take-your-ira-withdrawal-without-selling-voo/2026-12-01?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T20:04:04+00:00",
+   "source_id": "src-fd2e8d738f6f6425",
+   "ticker": "VOO",
+   "title": "AI In Healthcare Good For Portfolio, Society: Nardini",
+   "url": "https://finance.yahoo.com/video/ai-healthcare-good-portfolio-society-200404491.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-04T08:10:52.284061+00:00",
+   "kind": "news",
+   "published_at": "2026-11-30T19:58:03+00:00",
+   "source_id": "src-389b4dd81412ecd9",
+   "ticker": "VOO",
+   "title": "Here's What History Says December Will Bring for the Vanguard S&P 500 ETF",
+   "url": "https://www.fool.com/investing/2026/11/30/here-s-what-history-says-december-will-bring-for-the-vanguard-s-and-p-500-etf/?.tsrc=rss",
+   "verified": false
+  }
+ ],
+ "ticker": "VOO"
+}
