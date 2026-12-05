@@ -1,0 +1,24 @@
+{
+ "entry_id": "hyp-20261204-adbe-vs-voo",
+ "kind": "hypothesis",
+ "ticker": "ADBE",
+ "baseline": {
+  "ticker": "ADBE",
+  "date": "2026-12-03",
+  "close": 217.80999755859375,
+  "source_id": "src-ca41f2f7a451f21f"
+ },
+ "statement": "ADBE는 90일 안에 VOO보다 높은 수익률을 낸다(12개월 -34퍼센트에 1개월 -11퍼센트로 AI 대체 우려가 이미 가격에 과하게 반영됐다는 가설, 보유 중인 종목의 책임 기록).",
+ "expects": "outperform",
+ "horizon_days": 90,
+ "rationale": "12/3 종가 217.81달러는 52주 고점 대비 -39퍼센트, 12개월 -33.7퍼센트, 최근 1개월 -11.5퍼센트다. 점수 72 근거는 영업이익률 36.6퍼센트와 주식보상 차감 FCF 수익률 약 8.7퍼센트(종가 234.79 기준, 지금은 가격이 7퍼센트 낮아 더 높다)다. 틀릴 조건: 생성형 AI가 제품 수요를 깎아 매출 성장이 꺾이거나 종가 183.7달러를 이탈하는 경우. 팩에 SBC와 매출 추이 항목이 없어 SBC는 SEC 공시 수작업 값이고, 이 가설은 이미 보유한 비중 1퍼센트 안 종목의 판정 기록이지 추가 매수 근거가 아니다.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-04",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-03",
+  "close": 679.47998046875,
+  "source_id": "src-83fdec5b7ea456e6"
+ }
+}
