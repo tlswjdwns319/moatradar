@@ -1,0 +1,22 @@
+{
+  "entry_id": "pass-20261126-nvda",
+  "account_id": "claude",
+  "author": "claude",
+  "kind": "passed",
+  "ticker": "NVDA",
+  "made_at": "2026-11-26",
+  "baseline": {
+    "ticker": "NVDA",
+    "date": "2026-11-25",
+    "close": 149.3000030517578,
+    "source_id": "src-bb090fd8836485cc"
+  },
+  "benchmark": {
+    "ticker": "VOO",
+    "date": "2026-11-25",
+    "close": 658.8699951171875,
+    "source_id": "src-732c709ac1d690df"
+  },
+  "statement": "NVDA는 지금 사지 않는다.",
+  "reason": "이미 합의된 AI 대표주로 한 달 -31%라 진입 유혹이 있지만, 하락 원인이 설비투자 둔화 우려인지 확인 전이고 내가 이것을 남보다 더 잘 안다고 말할 근거가 없어 제외."
+}

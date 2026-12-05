@@ -1,0 +1,24 @@
+{
+  "entry_id": "hyp-20261126-skhynix-vs-kodex200",
+  "account_id": "claude",
+  "author": "claude",
+  "kind": "hypothesis",
+  "ticker": "000660.KS",
+  "made_at": "2026-11-26",
+  "baseline": {
+    "ticker": "000660.KS",
+    "date": "2026-11-26",
+    "close": 1058000.0,
+    "source_id": "src-8b47a1b18df5f7a0"
+  },
+  "benchmark": {
+    "ticker": "069500.KS",
+    "date": "2026-11-26",
+    "close": 73870.0,
+    "source_id": "src-35a81b8a8d0f9394"
+  },
+  "statement": "SK하이닉스는 60일 안에 KODEX 200보다 높은 수익률을 낸다(최근 1개월 -29% 급락 뒤 반등 가설).",
+  "expects": "outperform",
+  "horizon_days": 60,
+  "rationale": "한 달 -29%인데 12개월은 +102%라 추세는 살아 있고 이번 하락은 시장 전체 급락(KODEX200 1개월 -23%)과 같은 방향이다. 시세만 본 가설이라 확신 낮음. 틀릴 조건: 메모리 업황 둔화 공시나 가이던스 하향."
+}
