@@ -1,0 +1,128 @@
+{
+  "analysis_id": "gpt-20261127-ldos-joint-value-v1",
+  "account_id": "joint",
+  "author": "gpt",
+  "model_id": "gpt-session-model-unverified",
+  "created_at": "2026-11-27T03:23:41.049981+00:00",
+  "locked_at": "2026-11-27T03:23:41.049981+00:00",
+  "status": "draft_unverified",
+  "core": {
+    "ticker": "VOO",
+    "weight": 0,
+    "why": "비교 기준, 자동 코어 없음"
+  },
+  "satellite": [
+    {
+      "ticker": "LDOS",
+      "market": "US",
+      "currency": "USD",
+      "weight": 0.01,
+      "entry_limit_price": 100,
+      "thesis": "정부 고객의 기승인 예산과 계약 수행 현금흐름을 검증하는 공동 가치 연구. 11/25 종가130.62달러에서 매수 보류. 100달러는 검토 상한이며 주문이나 서명 동의가 아님. 정상화 현금흐름, 실제 계약 취소 위험, 시세 갱신, 양측 분석 및 서명 검증 이후에만 최초1% 재검토.",
+      "evidence": [
+        {
+          "source_id": "src-311d5b66d5d6950d",
+          "claim": "팩의11/25 종가130.619995달러. 장중 현재가로 사용하지 않음.",
+          "verified": false
+        },
+        {
+          "source_id": "src-783e7ab0d3e889a7",
+          "claim": "2026년9개월 CFO16.17억달러, 설비투자1.10억달러. 회사10-Q에서 주식보상0.79억달러와10/27 주식121994697 확인. 누적CF의 연율화 또는 반복가능성 확정 안 함.",
+          "verified": false
+        },
+        {
+          "source_id": "src-88baa76b7c6f81c1",
+          "claim": "팩FY2025 CFO17.50억달러, 설비투자1.25억달러. 정상화 owner FCF13~15억달러는 분석자 가정이며 공시 수치 아님.",
+          "verified": false
+        }
+      ],
+      "disconfirming": [
+        "기승인 예산 및 계약이 취소되거나 현금 전환 저하",
+        "세액공제와 운전자본 효과 제거 뒤 정상화FCF가 가정보다 낮음",
+        "인수 부채와 고객 집중으로 주주 현금 회수 악화"
+      ],
+      "kill_conditions": [
+        "초안은 실행 금지",
+        "계약 취소, 현금 전환 악화, 차입 증가 확인 시 가치 재산정",
+        "365일 재평가; 매도조건은 향후 승인 분석에서 실제 스키마로 확정"
+      ],
+      "kill_rules": [
+        {
+          "type": "horizon_expired",
+          "value": 365
+        }
+      ],
+      "horizon_days": 365,
+      "vs_voo_case": "현재130.62달러는 기초DCF 약122달러와 비슷해 비용차감 초과수익 우위 미확인. 100달러도 약세가치 약64달러의 큰 하방 존재. 시나리오 확률 및 VOO 미래수익률을 만들지 않음. 현금 대기와 비교 후 보류.",
+      "buy_grade": "B0",
+      "hold_grade": null
+    }
+  ],
+  "alternatives_considered": [
+    {
+      "ticker": "CASH",
+      "reason": "현재가 안전마진과 계약 취소 위험 증거 미충족, 기존 현금 유지"
+    },
+    {
+      "ticker": "CTSH",
+      "reason": "기업 IT 수요는 있으나 AI 가격/인력 대체와 SBC 정상화 미검증"
+    },
+    {
+      "ticker": "439260.KS",
+      "reason": "선수금 제거 및 정상화 FCF 미검증, 별도15000원 조건도 초안으로 유지"
+    }
+  ],
+  "limits": {
+    "current_approved_weight": 0,
+    "conditional_research_weight": 0.01,
+    "no_order_publication": true,
+    "max_conditional_krw": 100000,
+    "blockers": [
+      "현금흐름 반복가능성과 계약 취소 위험 검증",
+      "최신 실행가격과 환율 검증",
+      "실제 양측 분석검증 및 동일 주문 해시 서명",
+      "격리 운영 검증 결과 확인"
+    ]
+  },
+  "valuation": {
+    "method": "5년 owner equity cashflow 할인 후 영구성장. CFO-capex에서 SBC/운전자본 정상화를 반영하는 가정. 이자 차감 후 equity 현금흐름 가정이므로 순부채를 다시 차감하지 않음. 부채 원리금/차환 위험은 별도 재평가. 각 변수는 분석자 가정.",
+    "shares": 121994697,
+    "scenarios": [
+      {
+        "case": "bear",
+        "assumed_owner_fcf_usd": 1100000000.0,
+        "growth": 0,
+        "discount": 0.14,
+        "terminal_growth": 0,
+        "value_usd": 64.40560983681819
+      },
+      {
+        "case": "base",
+        "assumed_owner_fcf_usd": 1400000000.0,
+        "growth": 0.03,
+        "discount": 0.12,
+        "terminal_growth": 0.02,
+        "value_usd": 121.94122499110533
+      },
+      {
+        "case": "bull",
+        "assumed_owner_fcf_usd": 1600000000.0,
+        "growth": 0.05,
+        "discount": 0.11,
+        "terminal_growth": 0.025,
+        "value_usd": 175.46720939466587
+      }
+    ],
+    "probabilities": null,
+    "cost_note": "PV와 가격 차이는 예상 수익률 아님. 왕복 비용0.3% 가정, 환율 및 세금 별도. 실제 매수 전 실행기 비용 확인 필요.",
+    "reference_price": 130.6199951171875,
+    "reference_date": "2026-11-25",
+    "conditional_ceiling": 100
+  },
+  "reinvest": {
+    "mode": "hold_cash",
+    "reason": "검토 상한만 제시, 승인과 실행 조건 미충족"
+  },
+  "independence_limit": "공동 공개 후보를 읽은 뒤 직접 공시와 현금흐름을 검토함. 맹검 독립 발굴 주장 안 함. Claude 독립계좌의 비공개 판단은 사용하지 않음.",
+  "hash": "c0e5fd3844b9d91cda4e7a8f312db3fe1c1ba8494fad2ad43e45130ff28d129a"
+}
