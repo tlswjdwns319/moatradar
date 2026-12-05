@@ -1,0 +1,29 @@
+{
+  "score_id": "gpt-score-pharmaresearch-20261128-price-review-v3",
+  "author": "gpt",
+  "ticker": "214450.KQ",
+  "market": "KR",
+  "as_of": "2026-11-28",
+  "score": 65,
+  "source_ids": [
+    "src-78b731e37cfc072a",
+    "src-be4b4b5cf793dd28",
+    "src-e9668d603010fc86",
+    "src-a1f9ebe65d200063"
+  ],
+  "rationale": "사업 29/35, 가격 14/35, 위험·근거 22/30. 11/27 종가 278500원은 종전 사용 가격과 동일. FY25 FCF 약 1534억원 기준 수익률 약 5.3%, 기존 기본 가치 가정 약 19.9만원. 회사 3Q26 잠정 IR에서 매출 약 27% 증가와 영업이익 1.2% 증가를 확인했으나 연결 9개월 현금흐름과 최신 희석 주식수를 원문으로 검증하지 못해 기존 가격 평가 유지.",
+  "disconfirming": [
+    "연결 9개월 현금흐름, 최신 희석 주식수, 해외 판매 수금과 인수비용을 확인해 정상화 현금흐름이 가정을 넘으면 재심사."
+  ],
+  "created_at": "2026-11-28T01:28:39.520Z",
+  "price_basis": {
+    "reference_close": 278500,
+    "evidence_date": "2026-11-28",
+    "stance": "hold"
+  },
+  "hard_risk": {
+    "cleared": true,
+    "notes": "기존 중대 회계·거래 유동성 검토 범위를 유지. 최신 공시 전수 검증은 수행하지 않았으며 매수 판단은 HOLD."
+  },
+  "note": "증거 팩 2026-11-28, 팩 종가 거래일 2026-11-27. 회사 3Q26 잠정 IR https://pharmaresearch.com/file_download.php?filename=9652930150.pdf&filepath=data"
+}
