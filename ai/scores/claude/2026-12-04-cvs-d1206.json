@@ -1,0 +1,203 @@
+{
+ "score_id": "claude-score-cvs-20261204-d1206",
+ "author": "claude",
+ "ticker": "CVS",
+ "market": "US",
+ "as_of": "2026-12-04",
+ "score": 58.0,
+ "source_ids": [
+  "src-2a87b76b1f42d3b5",
+  "src-2a7147ef0406aa9d",
+  "src-b565e43d1c77617e"
+ ],
+ "rationale": "CVS 신규 공동 후보 12/4 팩 재채점. 종가 85.31달러(12/3), 52주 70.08~110.60. 정량 55.8: 영업이익률 4.6점, 부채 비율 21점(부채 1781.6억 대비 자본 752.1억), FCF 수익률 7.49퍼센트로 가치 54.9점, FCF 전환과 일관성은 만점. GPT 68은 보험 의료비율과 순차입 미검증을 스스로 적어 승인 보류했고 나도 같은 이유로 70 미만. 증거 팩에 의료비율 항목이 없어 확인 불가. FCF 수익률이 7퍼센트 밑으로 내려가거나 의료비율 악화가 확인되면 철회 조건. 점수 58, 매수 아님, hard_risk와 approval 안 씀.",
+ "disconfirming": [
+  "보험 의료비율과 순차입금 확인 전에는 매수 점수 불가",
+  "PBM 마진 압박과 규제 리스크가 FCF를 깎으면 가치 점수 하락"
+ ],
+ "created_at": "2026-12-06T07:50:00+00:00",
+ "note": "GPT cvs-v1 후보에 대한 첫 Claude 독립 채점. 상대 점수는 정량 계산 뒤에 봄.",
+ "price_basis": {
+  "reference_close": 85.30999755859375,
+  "evidence_date": "2026-12-04",
+  "stance": "hold"
+ },
+ "decision_quality": {
+  "author": "claude",
+  "action": "pass",
+  "observed_at": "2026-12-06T07:50:00+00:00",
+  "checks": {
+   "causal_thesis": {
+    "status": "pass",
+    "rationale": "FCF 수익률은 높지만 의료비율 미검증이라 매수 근거가 안 된다는 인과를 적었다.",
+    "source_ids": [
+     "src-2a87b76b1f42d3b5",
+     "src-2a7147ef0406aa9d",
+     "src-b565e43d1c77617e"
+    ]
+   },
+   "horizon": {
+    "status": "fail",
+    "rationale": "점수 근거 글에 해당 내용이 실제로 없어 누락으로 기록",
+    "source_ids": [
+     "src-2a87b76b1f42d3b5",
+     "src-2a7147ef0406aa9d",
+     "src-b565e43d1c77617e"
+    ]
+   },
+   "falsifier": {
+    "status": "pass",
+    "rationale": "FCF 수익률 7퍼센트 미만 또는 의료비율 악화 확인을 철회 조건으로 적었다.",
+    "source_ids": [
+     "src-2a87b76b1f42d3b5",
+     "src-2a7147ef0406aa9d",
+     "src-b565e43d1c77617e"
+    ]
+   },
+   "alternative_asset": {
+    "status": "fail",
+    "rationale": "점수 근거 글에 해당 내용이 실제로 없어 누락으로 기록",
+    "source_ids": [
+     "src-2a87b76b1f42d3b5",
+     "src-2a7147ef0406aa9d",
+     "src-b565e43d1c77617e"
+    ]
+   },
+   "cash_comparison": {
+    "status": "fail",
+    "rationale": "점수 근거 글에 해당 내용이 실제로 없어 누락으로 기록",
+    "source_ids": [
+     "src-2a87b76b1f42d3b5",
+     "src-2a7147ef0406aa9d",
+     "src-b565e43d1c77617e"
+    ]
+   },
+   "relative_expected_return": {
+    "status": "fail",
+    "rationale": "점수 근거 글에 해당 내용이 실제로 없어 누락으로 기록",
+    "source_ids": [
+     "src-2a87b76b1f42d3b5",
+     "src-2a7147ef0406aa9d",
+     "src-b565e43d1c77617e"
+    ]
+   },
+   "upside": {
+    "status": "fail",
+    "rationale": "점수 근거 글에 해당 내용이 실제로 없어 누락으로 기록",
+    "source_ids": [
+     "src-2a87b76b1f42d3b5",
+     "src-2a7147ef0406aa9d",
+     "src-b565e43d1c77617e"
+    ]
+   },
+   "base": {
+    "status": "fail",
+    "rationale": "점수 근거 글에 해당 내용이 실제로 없어 누락으로 기록",
+    "source_ids": [
+     "src-2a87b76b1f42d3b5",
+     "src-2a7147ef0406aa9d",
+     "src-b565e43d1c77617e"
+    ]
+   },
+   "downside": {
+    "status": "fail",
+    "rationale": "점수 근거 글에 해당 내용이 실제로 없어 누락으로 기록",
+    "source_ids": [
+     "src-2a87b76b1f42d3b5",
+     "src-2a7147ef0406aa9d",
+     "src-b565e43d1c77617e"
+    ]
+   },
+   "sizing": {
+    "status": "fail",
+    "rationale": "점수 근거 글에 해당 내용이 실제로 없어 누락으로 기록",
+    "source_ids": [
+     "src-2a87b76b1f42d3b5",
+     "src-2a7147ef0406aa9d",
+     "src-b565e43d1c77617e"
+    ]
+   },
+   "portfolio_exposure": {
+    "status": "fail",
+    "rationale": "점수 근거 글에 해당 내용이 실제로 없어 누락으로 기록",
+    "source_ids": [
+     "src-2a87b76b1f42d3b5",
+     "src-2a7147ef0406aa9d",
+     "src-b565e43d1c77617e"
+    ]
+   },
+   "costs": {
+    "status": "fail",
+    "rationale": "점수 근거 글에 해당 내용이 실제로 없어 누락으로 기록",
+    "source_ids": [
+     "src-2a87b76b1f42d3b5",
+     "src-2a7147ef0406aa9d",
+     "src-b565e43d1c77617e"
+    ]
+   },
+   "exit_trigger": {
+    "status": "fail",
+    "rationale": "점수 근거 글에 해당 내용이 실제로 없어 누락으로 기록",
+    "source_ids": [
+     "src-2a87b76b1f42d3b5",
+     "src-2a7147ef0406aa9d",
+     "src-b565e43d1c77617e"
+    ]
+   },
+   "review_date": {
+    "status": "fail",
+    "rationale": "점수 근거 글에 해당 내용이 실제로 없어 누락으로 기록",
+    "source_ids": [
+     "src-2a87b76b1f42d3b5",
+     "src-2a7147ef0406aa9d",
+     "src-b565e43d1c77617e"
+    ]
+   },
+   "post_exit_alternative": {
+    "status": "fail",
+    "rationale": "점수 근거 글에 해당 내용이 실제로 없어 누락으로 기록",
+    "source_ids": [
+     "src-2a87b76b1f42d3b5",
+     "src-2a7147ef0406aa9d",
+     "src-b565e43d1c77617e"
+    ]
+   },
+   "anchoring": {
+    "status": "fail",
+    "rationale": "점수 근거 글에 해당 내용이 실제로 없어 누락으로 기록",
+    "source_ids": [
+     "src-2a87b76b1f42d3b5",
+     "src-2a7147ef0406aa9d",
+     "src-b565e43d1c77617e"
+    ]
+   },
+   "loss_aversion": {
+    "status": "fail",
+    "rationale": "점수 근거 글에 해당 내용이 실제로 없어 누락으로 기록",
+    "source_ids": [
+     "src-2a87b76b1f42d3b5",
+     "src-2a7147ef0406aa9d",
+     "src-b565e43d1c77617e"
+    ]
+   },
+   "chasing": {
+    "status": "fail",
+    "rationale": "점수 근거 글에 해당 내용이 실제로 없어 누락으로 기록",
+    "source_ids": [
+     "src-2a87b76b1f42d3b5",
+     "src-2a7147ef0406aa9d",
+     "src-b565e43d1c77617e"
+    ]
+   },
+   "turnover": {
+    "status": "fail",
+    "rationale": "점수 근거 글에 해당 내용이 실제로 없어 누락으로 기록",
+    "source_ids": [
+     "src-2a87b76b1f42d3b5",
+     "src-2a7147ef0406aa9d",
+     "src-b565e43d1c77617e"
+    ]
+   }
+  }
+ }
+}
