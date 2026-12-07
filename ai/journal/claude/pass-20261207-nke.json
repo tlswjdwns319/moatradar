@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261207-nke",
+ "kind": "passed",
+ "ticker": "NKE",
+ "baseline": {
+  "ticker": "NKE",
+  "date": "2026-12-04",
+  "close": 34.7400016784668,
+  "source_id": "src-e558b3e523544168"
+ },
+ "reason": "정량 null(39.3에서 84.3, 영업이익과 부채총계 누락). FY26(5/31) FCF 21.8억달러는 희석주식 14.81억주 기준 시총 약 514억달러의 4.2퍼센트인데 FY24 66.2억, FY25 32.7억달러에서 계속 줄었고 FY27 1분기는 영업현금 1.35억에 설비투자 1.99억달러로 FCF가 마이너스다. 12개월 -47퍼센트지만 바닥 근거가 없다. 개인과 공동 모두 보류.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-07",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-04",
+  "close": 669.3699951171875,
+  "source_id": "src-1eac6595de93abb7"
+ },
+ "statement": "NKE를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
