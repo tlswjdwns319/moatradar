@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-07T22:47:56.102401+00:00",
+ "generated_at": "2026-12-07T22:50:40.173957+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -5234,6 +5234,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 8700.0,
+     "date": "2026-12-07",
+     "source_id": "src-15e6263589fd7b41",
+     "ticker": "206650.KQ"
+    },
+    "benchmark": {
+     "close": 11430.0,
+     "date": "2026-12-07",
+     "source_id": "src-638dee2a874539b1",
+     "ticker": "229200.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261208-206650",
+    "kind": "passed",
+    "made_at": "2026-12-08",
+    "rationale": null,
+    "reason": "유바이오로직스. 정량 84.5(가치 항목 없는 구형 모델). 별도 재무 2025 FCF 436억원은 시총 약 3190억원(발행주식 3667만주 x 8700원, 자기주식 미확인)의 13.7퍼센트, 3년 평균 335억원도 10.5퍼센트라 싸 보인다. 그러나 콜레라 백신 비중이 올해 3분기 누적 97.7퍼센트(뉴스웨이 12/2), 유니세프 평균 단가는 2024년 1.74달러에서 올해 1.51달러 예상, 제3공장 약 1115억원(3년 평균 FCF의 3년치 넘음)의 조달 방식과 2026년 현금흐름은 팩으로 확인 못 했다. 3분기 영업이익 219억원 최대치(뉴스1 11/13)는 반대 근거다. 내 점수 66, 개인과 공동 한국 모두 보류. 올해 영업현금과 공장 자금조달이 확인되면 다시 본다.",
+    "statement": "206650.KQ를 안 산 판단이 이후 229200.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "206650.KQ"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 64.87999725341797,
      "date": "2026-12-04",
      "source_id": "src-8b97c24903b32332",
@@ -5304,6 +5329,31 @@
     "statement": "LDOS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "LDOS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 130.8699951171875,
+     "date": "2026-12-07",
+     "source_id": "src-cc5ea5df96f0b8cf",
+     "ticker": "NVDA"
+    },
+    "benchmark": {
+     "close": 662.8900146484375,
+     "date": "2026-12-07",
+     "source_id": "src-341060ce4cb08161",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261208-nvda",
+    "kind": "passed",
+    "made_at": "2026-12-08",
+    "rationale": null,
+    "reason": "12/7 종가 130.87달러(직전 138.81, -5.7퍼센트) 재확인. 정량 61.2. 시총 약 3.15조달러(241억주) 대비 3년 평균 FCF 수익률 1.95퍼센트, FY26 FCF 967억달러로 3.1퍼센트, FY27 상반기 700억달러를 단순 2배 해도 4.4퍼센트다. 보유 ADBE보다 낮아 교체 근거가 없다. 반대 근거는 성장이 이어지면 과거 평균이 가치를 낮게 잡는다는 점. 개인과 공동 미국 모두 제외.",
+    "statement": "NVDA를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "NVDA"
    },
    {
     "account_id": "gpt",
