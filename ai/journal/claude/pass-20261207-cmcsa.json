@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261207-cmcsa",
+ "kind": "passed",
+ "ticker": "CMCSA",
+ "baseline": {
+  "ticker": "CMCSA",
+  "date": "2026-12-04",
+  "close": 24.450000762939453,
+  "source_id": "src-9f2f351ef5878fe7"
+ },
+ "reason": "2025년 FCF 218.9억달러(영업현금 336.4억 빼기 설비투자 117.5억), 2026년 9개월 145.8억달러로 현금흐름은 크다. 그러나 옛 주식수를 뺀 뒤 팩에 현재 주식수가 없어 시총과 FCF 수익률을 확정 못 하고, 총부채도 결측이라 스크린 점수가 null(가능 범위 69.1에서 89.1)이다. 가격과 빚을 못 재는 상태라 개인과 공동 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-07",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-04",
+  "close": 669.3699951171875,
+  "source_id": "src-1eac6595de93abb7"
+ },
+ "statement": "CMCSA를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외)."
+}
