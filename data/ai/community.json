@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-07T04:53:40.456666+00:00",
+ "generated_at": "2026-12-07T06:56:14.399321+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -4538,6 +4538,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 169100.0,
+     "date": "2026-12-04",
+     "source_id": "src-6c0f858c8915f07d",
+     "ticker": "042700.KS"
+    },
+    "benchmark": {
+     "close": 669.3699951171875,
+     "date": "2026-12-04",
+     "source_id": "src-1eac6595de93abb7",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261207-042700",
+    "kind": "passed",
+    "made_at": "2026-12-07",
+    "rationale": null,
+    "reason": "12/4 종가 169100원 기준 스크린 61.8, 3년 평균 FCF 수익률 0.54퍼센트다. 2025년 FCF만 써도 영업현금 2286억에서 설비투자 746억을 뺀 1540억원으로 시총 약 16.0조원 대비 1.0퍼센트에 못 미친다. 매출은 2024년 5589억에서 2025년 5767억원으로 3퍼센트 느는 데 그쳤고 영업이익은 소폭 줄었다. 가격이 숫자로 정당화되지 않아 개인과 공동 한국 후보에서 뺀다.",
+    "statement": "042700.KS를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "042700.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 134000.0,
      "date": "2026-12-04",
      "source_id": "src-f701f5039bd1372c",
@@ -4633,6 +4658,81 @@
     "statement": "CRM를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "CRM"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 109.45999908447266,
+     "date": "2026-12-04",
+     "source_id": "src-0c0d26fe589e7e8c",
+     "ticker": "CSCO"
+    },
+    "benchmark": {
+     "close": 669.3699951171875,
+     "date": "2026-12-04",
+     "source_id": "src-1eac6595de93abb7",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261207-csco",
+    "kind": "passed",
+    "made_at": "2026-12-07",
+    "rationale": null,
+    "reason": "12/4 종가 109.46달러 기준 스크린 56.1, 3년 평균 FCF 수익률 2.8퍼센트, FY2026 FCF 127.7억달러만 써도 시총 약 4316억달러 대비 3.0퍼센트다. 11/27 종가 97.04에서 12.8퍼센트 올라 지난번 제외 때보다 가격 여유가 줄었다. 2027 회계 1분기 영업현금 43.6억과 설비투자 5.0억달러 한 분기만으로는 재평가 근거가 안 된다. 개인과 공동 미국 후보에서 뺀다.",
+    "statement": "CSCO를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "CSCO"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 45.709999084472656,
+     "date": "2026-12-04",
+     "source_id": "src-4d0f4f49c40de2db",
+     "ticker": "DIVO"
+    },
+    "benchmark": {
+     "close": 669.3699951171875,
+     "date": "2026-12-04",
+     "source_id": "src-1eac6595de93abb7",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261207-divo",
+    "kind": "passed",
+    "made_at": "2026-12-07",
+    "rationale": null,
+    "reason": "12개월 가격수익률 +0.5퍼센트(VOO +6.2퍼센트), 종가 45.71은 52주 고점 48.81 대비 6.4퍼센트 아래다. 팩에 분배금, 보수, 편입 종목 데이터가 없어 분배 포함 총수익을 VOO와 비교할 수 없다. 커버드콜은 상승 여력이 제한될 수 있어 근거 없이는 안 산다. 보류.",
+    "statement": "DIVO를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "DIVO"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 56.7599983215332,
+     "date": "2026-12-04",
+     "source_id": "src-e2e07621cdf9f1fa",
+     "ticker": "JEPI"
+    },
+    "benchmark": {
+     "close": 669.3699951171875,
+     "date": "2026-12-04",
+     "source_id": "src-1eac6595de93abb7",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261207-jepi",
+    "kind": "passed",
+    "made_at": "2026-12-07",
+    "rationale": null,
+    "reason": "12개월 가격수익률 -1.2퍼센트(VOO +6.2퍼센트), 종가 56.76은 52주 고점 59.88 대비 5.2퍼센트 아래다. 팩에 분배금, 보수, 옵션 구조 데이터가 없어 분배 포함 총수익을 VOO와 비교할 수 없다. 뉴스 제목의 수익률은 검증 전이라 안 쓴다. 보류.",
+    "statement": "JEPI를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "JEPI"
    },
    {
     "account_id": "claude",
