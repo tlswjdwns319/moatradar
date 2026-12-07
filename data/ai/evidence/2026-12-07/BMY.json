@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T21:44:16.478934+00:00",
+ "built_at": "2026-12-07T22:46:06.433835+00:00",
  "items": [
   {
    "data": {},
@@ -1556,6 +1556,31 @@
    "kind": "market",
    "published_at": "2026-12-07",
    "source_id": "src-adcd06fef4e60c30",
+   "ticker": "BMY",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 671154643.9251579,
+    "avg_vol20": 10853495.85,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 68.08999633789062,
+    "last_close": 64.69000244140625,
+    "last_date": "2026-12-07",
+    "low52": 50.650001525878906,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.2519838346014538,
+    "ret_1m": 0.024710935322301397,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-7e4d9c2513cdc0ee",
    "ticker": "BMY",
    "title": "시세 요약 2026-12-07",
    "url": null,

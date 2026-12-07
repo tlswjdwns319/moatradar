@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T21:44:16.478934+00:00",
+ "built_at": "2026-12-07T22:46:06.433835+00:00",
  "items": [
   {
    "data": {},
@@ -211,6 +211,31 @@
    "kind": "market",
    "published_at": "2026-12-07",
    "source_id": "src-6e26a3d09a3d7b9c",
+   "ticker": "DIVO",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 50305414.26558075,
+    "avg_vol20": 1100641.65,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 48.810001373291016,
+    "last_close": 45.38999938964844,
+    "last_date": "2026-12-07",
+    "low52": 43.97999954223633,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.0024293421668963866,
+    "ret_1m": -0.028883231500616446,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-99961e98af8633ff",
    "ticker": "DIVO",
    "title": "시세 요약 2026-12-07",
    "url": null,

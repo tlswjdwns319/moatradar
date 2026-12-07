@@ -1,0 +1,347 @@
+{
+ "built_at": "2026-12-07T22:46:06.433835+00:00",
+ "items": [
+  {
+   "data": {
+    "avg_dollar_vol20": 1295511464.5,
+    "avg_vol20": 149948.2,
+    "bars": 244,
+    "currency": "KRW",
+    "high52": 16200.0,
+    "last_close": 8700.0,
+    "last_date": "2026-12-07",
+    "low52": 7330.0,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.29037520391517124,
+    "ret_1m": 0.0970996216897857,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-15e6263589fd7b41",
+   "ticker": "206650.KQ",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "[기재정정]단일판매ㆍ공급계약체결(자율공시)"
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-26",
+   "source_id": "src-79a4ea2249525956",
+   "ticker": "206650.KQ",
+   "title": "[기재정정]단일판매ㆍ공급계약체결(자율공시) 2026-11-26",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261126900194",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "기업설명회(IR)개최"
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-24",
+   "source_id": "src-85e1a9ac8bf20892",
+   "ticker": "206650.KQ",
+   "title": "기업설명회(IR)개최 2026-11-24",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261124900340",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "분기보고서 (2026.09)"
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-13",
+   "source_id": "src-5f67d9eaec52eadf",
+   "ticker": "206650.KQ",
+   "title": "분기보고서 (2026.09) 2026-11-13",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261113000054",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "단일판매ㆍ공급계약체결(자율공시)"
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-26",
+   "source_id": "src-799a8c60dab0c7a9",
+   "ticker": "206650.KQ",
+   "title": "단일판매ㆍ공급계약체결(자율공시) 2026-10-26",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261026900136",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "투자판단관련주요경영사항(임상시험계획승인신청)              (대상포진 예방 백신 EuHZV(유에이치지브이)주의 제2상 임상시험계획승인 신청(IND))"
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-21",
+   "source_id": "src-dec7cca059b0226d",
+   "ticker": "206650.KQ",
+   "title": "투자판단관련주요경영사항(임상시험계획승인신청)              (대상포진 예방 백신 EuHZV(유에이치지브이)주의 제2상 임상시험계획승인 신청(IND)) 2026-10-21",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261021900649",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "투자판단관련주요경영사항(임상시험결과)              (대상포진 예방 백신 EuHZV(유에이치지브이)주의 제1상 국내 임상시험 결과)"
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-21",
+   "source_id": "src-0d253531392dafd7",
+   "ticker": "206650.KQ",
+   "title": "투자판단관련주요경영사항(임상시험결과)              (대상포진 예방 백신 EuHZV(유에이치지브이)주의 제1상 국내 임상시험 결과) 2026-10-21",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261021900651",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "본점소재지변경"
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-06",
+   "source_id": "src-48531e82c6cc15cc",
+   "ticker": "206650.KQ",
+   "title": "본점소재지변경 2026-10-06",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261006900515",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "[기재정정]타법인주식및출자증권취득결정"
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-26",
+   "source_id": "src-ce108e1af72841ec",
+   "ticker": "206650.KQ",
+   "title": "[기재정정]타법인주식및출자증권취득결정 2026-08-26",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20260826900419",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "신탁계약해지결과보고서"
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-24",
+   "source_id": "src-01c85e41e676915f",
+   "ticker": "206650.KQ",
+   "title": "신탁계약해지결과보고서 2026-08-24",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20260824000258",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "주식소각결정"
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-21",
+   "source_id": "src-574d0d98dc7aabab",
+   "ticker": "206650.KQ",
+   "title": "주식소각결정 2026-08-21",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20260821900305",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "주요사항보고서(자기주식취득신탁계약해지결정)"
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-21",
+   "source_id": "src-07f2399eb34b9ffb",
+   "ticker": "206650.KQ",
+   "title": "주요사항보고서(자기주식취득신탁계약해지결정) 2026-08-21",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20260821000304",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "투자판단관련주요경영사항(임상시험계획승인신청)              (알츠하이머병 대응 백신 PADIVAX의 제1상 임상시험계획승인 신청(IND))"
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-18",
+   "source_id": "src-6cd809da3cf455b2",
+   "ticker": "206650.KQ",
+   "title": "투자판단관련주요경영사항(임상시험계획승인신청)              (알츠하이머병 대응 백신 PADIVAX의 제1상 임상시험계획승인 신청(IND)) 2026-08-18",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20260818900247",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "반기보고서 (2026.06)"
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-13",
+   "source_id": "src-df66a58b7cc8324b",
+   "ticker": "206650.KQ",
+   "title": "반기보고서 (2026.06) 2026-08-13",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20260813001113",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "news",
+   "published_at": "2026-05-19T04:30:00+00:00",
+   "source_id": "src-894be6fd04cf6642",
+   "ticker": "206650.KQ",
+   "title": "[Latest] Global Cholera Vaccine Market Size/Share Worth USD 649 Million by 2035 at a 7.6 CAGR: Healthcare Foresights (Analysis, Outlook, Leaders, Report, Trends, Forecast, Segmentation, Growth Rate, Value, SWOT Analysis)",
+   "url": "https://finance.yahoo.com/sectors/healthcare/articles/latest-global-cholera-vaccine-market-043000720.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "fs_div": "OFS",
+    "last_year": 2025,
+    "period_end": "2025-12-31",
+    "rcept_nos": [
+     "20260317000832"
+    ],
+    "reprt_code": "11011",
+    "years": {
+     "2023": {
+      "capex": 6936416963.0,
+      "cash": 9897177668.0,
+      "cfo": 26451775865.0,
+      "debt": 46988061439.0,
+      "equity": 104817641521.0,
+      "op": 7699109509.0,
+      "rev": 69365660612.0
+     },
+     "2024": {
+      "capex": 5838897924.0,
+      "cash": 22854164508.0,
+      "cfo": 43211897739.0,
+      "debt": 70052296606.0,
+      "equity": 132032511461.0,
+      "op": 34321335803.0,
+      "rev": 96035297831.0
+     },
+     "2025": {
+      "capex": 5527833784.0,
+      "cash": 23672917216.0,
+      "cfo": 49100608879.0,
+      "debt": 64868557569.0,
+      "equity": 175356724098.0,
+      "op": 60663218448.0,
+      "rev": 149195024704.0
+     }
+    }
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-17",
+   "source_id": "src-ca02fe997b0190d6",
+   "ticker": "206650.KQ",
+   "title": "연간 재무 2025 (DART 사업보고서, 원화)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000832",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "rcept_nos": [
+     "20260317000832"
+    ],
+    "reprt_code": "11011",
+    "shares_as_of": "2025-12-31",
+    "shares_issued": 36672307.0,
+    "shares_outstanding": null,
+    "treasury_shares": null
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-17",
+   "source_id": "src-0fc0d25b88e7c837",
+   "ticker": "206650.KQ",
+   "title": "보통주 주식수 2025-12-31 (DART)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000832",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "fs_div": "OFS",
+    "last_year": 2022,
+    "period_end": "2022-12-31",
+    "rcept_nos": [
+     "20230321001064"
+    ],
+    "reprt_code": "11011",
+    "years": {
+     "2020": {
+      "capex": -8029793357.0,
+      "cash": 53088170903.0,
+      "cfo": 1659138136.0,
+      "debt": 59078735732.0,
+      "equity": 96876534830.0,
+      "op": -5962319183.0,
+      "rev": 28489676012.0
+     },
+     "2021": {
+      "capex": -6594525901.0,
+      "cash": 3996154921.0,
+      "cfo": -6582384988.0,
+      "debt": 33284325722.0,
+      "equity": 115486110920.0,
+      "op": -7356962599.0,
+      "rev": 39392222193.0
+     },
+     "2022": {
+      "capex": -9018045330.0,
+      "cash": 10787175154.0,
+      "cfo": 7982518704.0,
+      "debt": 41945270342.0,
+      "equity": 118555537603.0,
+      "op": -1688961004.0,
+      "rev": 55110211463.0
+     }
+    }
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "financial",
+   "published_at": "2023-03-21",
+   "source_id": "src-9124972516a1326e",
+   "ticker": "206650.KQ",
+   "title": "연간 재무 2022 (DART 사업보고서, 원화)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230321001064",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": "00927558",
+    "induty_code": "212"
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-08d0aebb9a15cc49",
+   "ticker": "206650.KQ",
+   "title": "DART industry classification",
+   "url": "https://opendart.fss.or.kr/guide/main.do",
+   "verified": false
+  }
+ ],
+ "ticker": "206650.KQ"
+}

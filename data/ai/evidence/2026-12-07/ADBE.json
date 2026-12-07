@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T21:44:16.478934+00:00",
+ "built_at": "2026-12-07T22:46:06.433835+00:00",
  "items": [
   {
    "data": {},
@@ -1545,6 +1545,31 @@
    "kind": "market",
    "published_at": "2026-12-07",
    "source_id": "src-37d3dc696b8b8f10",
+   "ticker": "ADBE",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 879150473.137294,
+    "avg_vol20": 3847818.35,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 357.5299987792969,
+    "last_close": 214.91000366210938,
+    "last_date": "2026-12-07",
+    "low52": 193.41000366210938,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.36627150637978656,
+    "ret_1m": -0.1279418863290811,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-32b46b004b37e1f8",
    "ticker": "ADBE",
    "title": "시세 요약 2026-12-07",
    "url": null,

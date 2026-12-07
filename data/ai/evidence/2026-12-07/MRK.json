@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T21:44:16.478934+00:00",
+ "built_at": "2026-12-07T22:46:06.433835+00:00",
  "items": [
   {
    "data": {},
@@ -1390,6 +1390,31 @@
    "kind": "market",
    "published_at": "2026-12-07",
    "source_id": "src-7f6695135cb14c39",
+   "ticker": "MRK",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1509364917.8075218,
+    "avg_vol20": 10673292.95,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 156.4499969482422,
+    "last_close": 143.0500030517578,
+    "last_date": "2026-12-07",
+    "low52": 96.88999938964844,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.44597192570991817,
+    "ret_1m": -0.026473385905921742,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-7d1a844fcebba72b",
    "ticker": "MRK",
    "title": "시세 요약 2026-12-07",
    "url": null,

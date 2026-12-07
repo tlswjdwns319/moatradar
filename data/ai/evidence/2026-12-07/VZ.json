@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T21:44:16.478934+00:00",
+ "built_at": "2026-12-07T22:46:06.433835+00:00",
  "items": [
   {
    "data": {},
@@ -1366,6 +1366,31 @@
    "kind": "market",
    "published_at": "2026-12-07",
    "source_id": "src-69c2dbace0dbb794",
+   "ticker": "VZ",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 911502919.6365906,
+    "avg_vol20": 19442361.15,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 51.45000076293945,
+    "last_close": 48.720001220703125,
+    "last_date": "2026-12-07",
+    "low52": 38.90999984741211,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.17966106829813788,
+    "ret_1m": 0.056374725694559036,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-07565897d57f8f2a",
    "ticker": "VZ",
    "title": "시세 요약 2026-12-07",
    "url": null,

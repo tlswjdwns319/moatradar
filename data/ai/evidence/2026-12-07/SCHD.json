@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T21:44:16.478934+00:00",
+ "built_at": "2026-12-07T22:46:06.433835+00:00",
  "items": [
   {
    "data": {},
@@ -244,6 +244,31 @@
    "kind": "market",
    "published_at": "2026-12-07",
    "source_id": "src-60ad3838ef753d1b",
+   "ticker": "SCHD",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 926545166.342556,
+    "avg_vol20": 26261702.25,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 36.209999084472656,
+    "last_close": 35.470001220703125,
+    "last_date": "2026-12-07",
+    "low52": 27.43000030517578,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.2860769151132345,
+    "ret_1m": 0.001411718078564217,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-30457e0cdcb628b3",
    "ticker": "SCHD",
    "title": "시세 요약 2026-12-07",
    "url": null,

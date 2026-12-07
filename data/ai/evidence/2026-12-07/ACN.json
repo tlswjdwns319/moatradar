@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T21:44:16.478934+00:00",
+ "built_at": "2026-12-07T22:46:06.433835+00:00",
  "items": [
   {
    "data": {},
@@ -1504,6 +1504,42 @@
    "ticker": "ACN",
    "title": "The “Dogs” Dividend ETF That Pays More Than SCHD",
    "url": "https://247wallst.com/investing/etf/2026/12/04/the-dogs-dividend-etf-that-pays-more-than-schd/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T14:02:00+00:00",
+   "source_id": "src-20e62c81c7619baa",
+   "ticker": "ACN",
+   "title": "Docusign Q3 Earnings & Revenues Beat Estimates, Stock Gains 15%",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/docusign-q3-earnings-revenues-beat-140200307.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1074573240.747708,
+    "avg_vol20": 4481361.8,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 288.5400085449219,
+    "last_close": 247.9499969482422,
+    "last_date": "2026-12-07",
+    "low52": 124.44000244140625,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.069606015203594,
+    "ret_1m": -0.06490423320327643,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-1bea3c9cc67acb3f",
+   "ticker": "ACN",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

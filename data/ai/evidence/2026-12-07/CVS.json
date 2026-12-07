@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T21:44:16.478934+00:00",
+ "built_at": "2026-12-07T22:46:06.433835+00:00",
  "items": [
   {
    "data": {},
@@ -1480,6 +1480,31 @@
    "kind": "market",
    "published_at": "2026-12-07",
    "source_id": "src-750aa6d67abf40c9",
+   "ticker": "CVS",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 974381838.037801,
+    "avg_vol20": 11565450.65,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 110.5999984741211,
+    "last_close": 83.7699966430664,
+    "last_date": "2026-12-07",
+    "low52": 70.08000183105469,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.09460339708940535,
+    "ret_1m": 0.03000116509379014,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-489cd27bcb361956",
    "ticker": "CVS",
    "title": "시세 요약 2026-12-07",
    "url": null,

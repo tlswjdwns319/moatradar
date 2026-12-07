@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T21:44:16.478934+00:00",
+ "built_at": "2026-12-07T22:46:06.433835+00:00",
  "items": [
   {
    "data": {},
@@ -1691,6 +1691,42 @@
    "kind": "market",
    "published_at": "2026-12-07",
    "source_id": "src-108a67f14a494d36",
+   "ticker": "CSCO",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T22:18:42+00:00",
+   "source_id": "src-52b876ef469bc628",
+   "ticker": "CSCO",
+   "title": "Why Cisco isn't worried about AI infrastructure spending: CEO explains",
+   "url": "https://finance.yahoo.com/video/why-cisco-isnt-worried-about-ai-infrastructure-spending-ceo-explains-221842336.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 2308574274.944972,
+    "avg_vol20": 23263970.4,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 130.0,
+    "last_close": 110.63999938964844,
+    "last_date": "2026-12-07",
+    "low52": 73.3499984741211,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.4029926265956085,
+    "ret_1m": 0.15587127014910962,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-7bfc597c08534a71",
    "ticker": "CSCO",
    "title": "시세 요약 2026-12-07",
    "url": null,

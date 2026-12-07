@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T21:44:16.478934+00:00",
+ "built_at": "2026-12-07T22:46:06.433835+00:00",
  "items": [
   {
    "data": {},
@@ -1501,6 +1501,31 @@
    "ticker": "NKE",
    "title": "DoorDash Hit by AI-Enabled Cyberattack as Hackers Access Customer Data; Company Says It 'Shut Down' Unauthorized Access",
    "url": "https://finance.yahoo.com/technology/ai/articles/doordash-hit-ai-enabled-cyberattack-044255662.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 883439758.6169064,
+    "avg_vol20": 24524735.1,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 67.77999877929688,
+    "last_close": 34.189998626708984,
+    "last_date": "2026-12-07",
+    "low52": 32.91999816894531,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.4619137844810145,
+    "ret_1m": -0.13574323964021895,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-f4ea0be4cb86c78d",
+   "ticker": "NKE",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T21:44:16.478934+00:00",
+ "built_at": "2026-12-07T22:46:06.433835+00:00",
  "items": [
   {
    "data": {},
@@ -1572,6 +1572,42 @@
    "ticker": "JNJ",
    "title": "5 Big Funds Bought Novo Nordisk Last Quarter, While 9 Sold. Who’s Right?",
    "url": "https://www.tikr.com/blog/5-big-funds-bought-novo-nordisk-last-quarter-while-9-sold-whos-right?ref=yahoofinance&tlnk=yf-261207-mph7hmhh&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T22:00:00+00:00",
+   "source_id": "src-58abdff246bf8c2a",
+   "ticker": "JNJ",
+   "title": "Georgiamune Announces $95 Million Series B Financing to Advance First-in-Class Immunotherapies",
+   "url": "https://finance.yahoo.com/healthcare/articles/georgiamune-announces-95-million-series-220000979.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 2218493878.4392166,
+    "avg_vol20": 8103392.15,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 285.75,
+    "last_close": 267.9100036621094,
+    "last_date": "2026-12-07",
+    "low52": 199.9600067138672,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.3287868770475475,
+    "ret_1m": -0.016194196326011823,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-68f0e75687c797cc",
+   "ticker": "JNJ",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

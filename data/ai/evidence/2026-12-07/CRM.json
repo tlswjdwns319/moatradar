@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T21:44:16.478934+00:00",
+ "built_at": "2026-12-07T22:46:06.433835+00:00",
  "items": [
   {
    "data": {},
@@ -1640,6 +1640,31 @@
    "kind": "market",
    "published_at": "2026-12-07",
    "source_id": "src-2a0ea46101c23143",
+   "ticker": "CRM",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1704198073.5084846,
+    "avg_vol20": 8794414.35,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 266.2300109863281,
+    "last_close": 180.2100067138672,
+    "last_date": "2026-12-07",
+    "low52": 150.1199951171875,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.30562937786965827,
+    "ret_1m": -0.18973965313337904,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-f0e454faaefa0740",
    "ticker": "CRM",
    "title": "시세 요약 2026-12-07",
    "url": null,

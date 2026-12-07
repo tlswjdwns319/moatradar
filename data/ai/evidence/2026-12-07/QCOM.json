@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T21:44:16.478934+00:00",
+ "built_at": "2026-12-07T22:46:06.433835+00:00",
  "items": [
   {
    "data": {},
@@ -1589,6 +1589,42 @@
    "kind": "market",
    "published_at": "2026-12-07",
    "source_id": "src-ba24a878840937ed",
+   "ticker": "QCOM",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T22:06:40+00:00",
+   "source_id": "src-57e5f263754e9537",
+   "ticker": "QCOM",
+   "title": "Qualcomm (QCOM) Faces Rising Pressure In Automotive Chips",
+   "url": "https://finance.yahoo.com/technology/articles/qualcomm-qcom-faces-rising-pressure-220640205.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 2152054931.9832735,
+    "avg_vol20": 12896596.1,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 251.02000427246094,
+    "last_close": 155.92999267578125,
+    "last_date": "2026-12-07",
+    "low52": 124.06999969482422,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.11054706036565387,
+    "ret_1m": -0.0052313066935805175,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T22:46:06.433835+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-563e1c71f8e50e82",
    "ticker": "QCOM",
    "title": "시세 요약 2026-12-07",
    "url": null,
