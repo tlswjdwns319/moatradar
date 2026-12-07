@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T11:48:25.603634+00:00",
+ "built_at": "2026-12-07T21:44:16.478934+00:00",
  "items": [
   {
    "data": {},
@@ -1356,6 +1356,42 @@
    "ticker": "CMCSA",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001166691.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T17:12:31+00:00",
+   "source_id": "src-919f2e850a37becd",
+   "ticker": "CMCSA",
+   "title": "Comcast Eyes Mid-2027 Split as Wireless Growth Offsets Broadband Pressure",
+   "url": "https://www.marketbeat.com/instant-alerts/event-comcast-eyes-mid-2027-split-as-wireless-growth-offsets-broadband-pressure-2026-12-07/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 678144303.6659482,
+    "avg_vol20": 26979261.6,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 32.47999954223633,
+    "last_close": 25.15999984741211,
+    "last_date": "2026-12-07",
+    "low52": 20.65999984741211,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.00734407154654515,
+    "ret_1m": 0.008416796715476904,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-7ed272cf735c858b",
+   "ticker": "CMCSA",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

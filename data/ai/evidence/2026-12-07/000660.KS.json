@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T11:48:25.603634+00:00",
+ "built_at": "2026-12-07T21:44:16.478934+00:00",
  "items": [
   {
    "data": {},
@@ -650,6 +650,149 @@
    "ticker": "000660.KS",
    "title": "시세 요약 2026-12-07",
    "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T19:15:37+00:00",
+   "source_id": "src-5a98d83398ab05c5",
+   "ticker": "000660.KS",
+   "title": "SK hynix Stocks Fall 1.52% After Scrapping $45 Billion New York Plant",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/sk-hynix-stocks-fall-1-191537632.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T19:10:00+00:00",
+   "source_id": "src-678edd9a323d5753",
+   "ticker": "000660.KS",
+   "title": "Micron Stock Is Waiting on Buybacks. What Happens When They Come.",
+   "url": "https://finance.yahoo.com/m/d844f565-cf59-3013-b5e7-eb1a5e4ce84d/micron-stock-is-waiting-on.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T19:01:47+00:00",
+   "source_id": "src-a52dd67b5df7b03a",
+   "ticker": "000660.KS",
+   "title": "Sandisk Stocks Fall 11.87% as Goldman Cuts Target on NAND Pricing Worries",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/sandisk-stocks-fall-11-87-190147463.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T19:00:09+00:00",
+   "source_id": "src-4621fa0fafb3c7c2",
+   "ticker": "000660.KS",
+   "title": "Kioxia Stocks Rise 4.07% on 2.2 Trillion Yen Buyback and U.S. Listing Plan",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/kioxia-stocks-rise-4-07-190009271.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T17:58:49+00:00",
+   "source_id": "src-5399e3d4935b7913",
+   "ticker": "000660.KS",
+   "title": "SK Hynix Is Ending 24GB Phone Memory Chips in 2027 to Make More for AI",
+   "url": "https://247wallst.com/investing/2026/12/07/sk-hynix-is-ending-24gb-phone-memory-chips-in-2027-to-make-more-for-ai/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T17:45:53+00:00",
+   "source_id": "src-da26d1a3382de7de",
+   "ticker": "000660.KS",
+   "title": "Why Micron Stock Is Falling in Pre-Market After Bernstein Downgrade, December 7",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/why-micron-stock-falling-pre-174553811.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T17:44:21+00:00",
+   "source_id": "src-726f222fa341b317",
+   "ticker": "000660.KS",
+   "title": "Micron Stocks Fall 9.11% as Bernstein Downgrade Calls a DRAM Price Peak",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/micron-stocks-fall-9-11-174421568.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T15:40:00+00:00",
+   "source_id": "src-a2733a2e5694ffe3",
+   "ticker": "000660.KS",
+   "title": "Through-Silicon Via (TSV) for GPU and AI Accelerators Market Forecast to Grow from USD 14.21 Billion (2026) to USD 32.69 Billion by 2031, Profiling TSMC, Samsung, SK hynix, Micron & 16 Other Key Players",
+   "url": "https://finance.yahoo.com/technology/ai/articles/silicon-via-tsv-gpu-ai-154000567.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T14:39:40+00:00",
+   "source_id": "src-3667fd8e4e66c29d",
+   "ticker": "000660.KS",
+   "title": "Micron Sinks 10% as Bernstein Downgrades It, Saying Its Edge Has “Been Priced In”",
+   "url": "https://www.tikr.com/blog/micron-sinks-10-as-bernstein-downgrades-it-saying-its-edge-has-been-priced-in?ref=yahoofinance&tlnk=yf-261207-7fpr7mfr&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T14:13:00+00:00",
+   "source_id": "src-a3a502bb95dc9119",
+   "ticker": "000660.KS",
+   "title": "Global Semiconductor Memory Market Strategic Research Report 2026-2031 - AI/HBM Demand Fuels a Memory Supercycle as a 5-Company Oligopoly Expands Capacity, Led by SK Hynix's Plan to Triple Production by 2034",
+   "url": "https://finance.yahoo.com/technology/articles/global-semiconductor-memory-market-strategic-141300291.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T13:28:23+00:00",
+   "source_id": "src-38524a15d9a800a1",
+   "ticker": "000660.KS",
+   "title": "Nvidia stock leads chip sector lower as Micron gets a downgrade",
+   "url": "https://finance.yahoo.com/markets/article/nvidia-leads-chip-stocks-lower-micron-gets-a-downgrade-132823818.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T13:11:56+00:00",
+   "source_id": "src-9e7c2af948f0da74",
+   "ticker": "000660.KS",
+   "title": "Why Bernstein is downgrading only Micron among memory stocks",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/why-bernstein-downgrading-only-micron-131156876.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T09:39:29+00:00",
+   "source_id": "src-154744bba82bc149",
+   "ticker": "000660.KS",
+   "title": "Micron Slid 4.5% on OpenAI Jitters. Goldman Sees 51% Upside Before December 17",
+   "url": "https://www.tikr.com/blog/micron-slid-4-5-on-openai-jitters-goldman-sees-51-upside-before-december-17?ref=yahoofinance&tlnk=yf-261207-8mgfr362&.tsrc=rss",
    "verified": false
   }
  ],

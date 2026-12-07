@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T11:48:25.603634+00:00",
+ "built_at": "2026-12-07T21:44:16.478934+00:00",
  "items": [
   {
    "data": {},
@@ -1436,6 +1436,53 @@
    "ticker": "CVS",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000064803.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T19:47:03+00:00",
+   "source_id": "src-9825529ed818d08e",
+   "ticker": "CVS",
+   "title": "Forget Big Pharma. These 3 Health Care Dividend Growers Stand Out for 2027",
+   "url": "https://247wallst.com/investing/2026/12/07/forget-big-pharma-these-3-health-care-dividend-growers-stand-out-for-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T14:00:00+00:00",
+   "source_id": "src-4b64667dfebf5400",
+   "ticker": "CVS",
+   "title": "CVS Pharmacy® and MinuteClinic® remind consumers it's not too late to get a flu shot this season",
+   "url": "https://finance.yahoo.com/healthcare/articles/cvs-pharmacy-minuteclinic-remind-consumers-140000388.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 974287542.3410797,
+    "avg_vol20": 11564325.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 110.5999984741211,
+    "last_close": 83.7699966430664,
+    "last_date": "2026-12-07",
+    "low52": 70.08000183105469,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.09460339708940535,
+    "ret_1m": 0.03000116509379014,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-750aa6d67abf40c9",
+   "ticker": "CVS",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T11:48:25.603634+00:00",
+ "built_at": "2026-12-07T21:44:16.478934+00:00",
  "items": [
   {
    "data": {},
@@ -1402,6 +1402,31 @@
    "ticker": "LDOS",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001336920.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 129911514.30745697,
+    "avg_vol20": 989078.25,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 198.33999633789062,
+    "last_close": 137.85000610351562,
+    "last_date": "2026-12-07",
+    "low52": 100.0,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.25735368101649414,
+    "ret_1m": 0.015021048388147884,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-aad811f2e5b73bb7",
+   "ticker": "LDOS",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T11:48:25.603634+00:00",
+ "built_at": "2026-12-07T21:44:16.478934+00:00",
  "items": [
   {
    "data": {},
@@ -1380,6 +1380,130 @@
    "ticker": "ACN",
    "title": "8-K 2026-12-07",
    "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000051/acn-20261206.htm",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T18:10:15+00:00",
+   "source_id": "src-235a70001b71ca48",
+   "ticker": "ACN",
+   "title": "Will CEO Firing Change Accenture Stock Narrative",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/ceo-firing-change-accenture-stock-181015767.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T16:52:29+00:00",
+   "source_id": "src-861c9a4b31d5d1e0",
+   "ticker": "ACN",
+   "title": "How Much Upside Is Left In Accenture Stock?",
+   "url": "https://www.trefis.com/stock/acn/articles/631775/how-much-upside-is-left-in-accenture-stock/2026-12-07?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T16:05:53+00:00",
+   "source_id": "src-36cb4140b1035a45",
+   "ticker": "ACN",
+   "title": "Accenture fires top exec over undisclosed relationship with employee",
+   "url": "https://www.foxbusiness.com/markets/accenture-fires-top-exec-over-undisclosed-relationship-employee?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T15:06:03+00:00",
+   "source_id": "src-86abea9560bafe25",
+   "ticker": "ACN",
+   "title": "Accenture terminates Americas CEO over employee relationship",
+   "url": "https://finance.yahoo.com/markets/stocks/article/accenture-terminates-americas-ceo-over-employee-relationship-150603688.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T14:43:00+00:00",
+   "source_id": "src-a821a75f6a3e075d",
+   "ticker": "ACN",
+   "title": "UiPath Q3 Earnings & Revenues Beat Estimates, Stock Declines 8.5%",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/uipath-q3-earnings-revenues-beat-144300117.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T14:32:32+00:00",
+   "source_id": "src-442cb4f1943de83e",
+   "ticker": "ACN",
+   "title": "Accenture fires top executive John Walsh over secret fling with employee",
+   "url": "https://nypost.com/2026/12/07/business/accenture-fires-top-us-executive-over-secret-employee-fling/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T13:40:30+00:00",
+   "source_id": "src-e167d21b8150929b",
+   "ticker": "ACN",
+   "title": "Accenture US boss sacked over relationship with employee",
+   "url": "https://uk.finance.yahoo.com/news/accenture-us-boss-sacked-over-134030664.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T11:58:21+00:00",
+   "source_id": "src-f70a3971c69fa180",
+   "ticker": "ACN",
+   "title": "Accenture Terminates Americas CEO John Walsh Following Policy Violation and Appoints Manish Sharma as Successor",
+   "url": "https://investorshub.advfn.com/market-news/article/41335/accenture-terminates-americas-ceo-john-walsh-following-policy-violation-and-appoints-manish-sharma-as-successor?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1074436112.001896,
+    "avg_vol20": 4480808.75,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 288.5400085449219,
+    "last_close": 247.9499969482422,
+    "last_date": "2026-12-07",
+    "low52": 124.44000244140625,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.069606015203594,
+    "ret_1m": -0.06490423320327643,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-ef69f0f1d4afd6d6",
+   "ticker": "ACN",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-04T09:29:15+00:00",
+   "source_id": "src-4bf4ece7e3fda626",
+   "ticker": "ACN",
+   "title": "The “Dogs” Dividend ETF That Pays More Than SCHD",
+   "url": "https://247wallst.com/investing/etf/2026/12/04/the-dogs-dividend-etf-that-pays-more-than-schd/?.tsrc=rss",
    "verified": false
   }
  ],

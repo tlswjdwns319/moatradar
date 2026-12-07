@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T11:48:25.603634+00:00",
+ "built_at": "2026-12-07T21:44:16.478934+00:00",
  "items": [
   {
    "data": {},
@@ -1410,6 +1410,97 @@
    "ticker": "NKE",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000320187.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T18:46:00+00:00",
+   "source_id": "src-d76a3a65ff92f9fa",
+   "ticker": "NKE",
+   "title": "Can Lululemon (LULU) Stock Rebound as Q3 Earnings Approach?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/lululemon-lulu-stock-rebound-q3-184600442.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T18:24:48+00:00",
+   "source_id": "src-9448ee644dc0340f",
+   "ticker": "NKE",
+   "title": "Analysts on Academy’s Q3 Earnings: Gun Sales Poised to Overshadow Footwear and Apparel",
+   "url": "https://wwd.com/footwear-news/shoe-industry-news/assortment-mix-academy-sports-outdoors-growth-2027-q3-1239483336/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T17:07:27+00:00",
+   "source_id": "src-5c7ccd37dc0b48c6",
+   "ticker": "NKE",
+   "title": "Nike Stock Is Down 80% From Its Record. Is It Time to Buy the Dip?",
+   "url": "https://247wallst.com/investing/2026/12/07/nike-stock-is-down-80-from-its-record-is-it-time-to-buy-the-dip/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T02:23:37+00:00",
+   "source_id": "src-7eab133914960fff",
+   "ticker": "NKE",
+   "title": "Dick's Sporting Goods vs. Target: Here Is the Retail Stock I Prefer for 2027",
+   "url": "https://www.fool.com/coverage/better-buy/2026/12/06/dick-s-sporting-goods-vs-target-here-is-the-retail-stock-i-prefer-for-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 883388786.4574537,
+    "avg_vol20": 24523244.25,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 67.77999877929688,
+    "last_close": 34.189998626708984,
+    "last_date": "2026-12-07",
+    "low52": 32.91999816894531,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.4619137844810145,
+    "ret_1m": -0.13574323964021895,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-cb7c2c6735ab5f1f",
+   "ticker": "NKE",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-05T01:44:47+00:00",
+   "source_id": "src-98a99a8118d93100",
+   "ticker": "NKE",
+   "title": "5 Worst Dow Jones Stocks to Buy Right Now",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/5-worst-dow-jones-stocks-014447727.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-04T04:42:55+00:00",
+   "source_id": "src-a153a181f5ccea8b",
+   "ticker": "NKE",
+   "title": "DoorDash Hit by AI-Enabled Cyberattack as Hackers Access Customer Data; Company Says It 'Shut Down' Unauthorized Access",
+   "url": "https://finance.yahoo.com/technology/ai/articles/doordash-hit-ai-enabled-cyberattack-044255662.html?.tsrc=rss",
    "verified": false
   }
  ],

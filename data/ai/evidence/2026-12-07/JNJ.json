@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T11:48:25.603634+00:00",
+ "built_at": "2026-12-07T21:44:16.478934+00:00",
  "items": [
   {
    "data": {},
@@ -1459,6 +1459,119 @@
    "ticker": "JNJ",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000200406.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T20:01:23+00:00",
+   "source_id": "src-dfc5af285908342e",
+   "ticker": "JNJ",
+   "title": "Billionaire Prem Watsa’s Fairfax Made Equinox Gold Its Largest Holding at 24.5%, While Orla Mining and Johnson & Johnson Dropped Out",
+   "url": "https://247wallst.com/investing/2026/12/07/billionaire-prem-watsas-fairfax-made-equinox-gold-its-largest-holding-at-24-5-while-orla-mining-and-johnson-johnson-dropped-out/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T17:10:52+00:00",
+   "source_id": "src-856b1b4e4fcef013",
+   "ticker": "JNJ",
+   "title": "Why Is Johnson & Johnson (JNJ) Putting OTTAVA Into Its First U.S. Hospital?",
+   "url": "https://finance.yahoo.com/healthcare/articles/why-johnson-johnson-jnj-putting-171052277.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T15:47:07+00:00",
+   "source_id": "src-655f01eb8fbcb225",
+   "ticker": "JNJ",
+   "title": "I Bonds Now Pay 5.51%, Raising the Bar for 6 Popular Dividend Stocks",
+   "url": "https://247wallst.com/investing/2026/12/07/i-bonds-now-pay-5-51-raising-the-bar-for-6-popular-dividend-stocks/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T14:52:00+00:00",
+   "source_id": "src-7530323b6653e15f",
+   "ticker": "JNJ",
+   "title": "Phase 3 Blood Cancer Data Take Center Stage as ASH 2026 Opens Saturday in New Orleans",
+   "url": "https://finance.yahoo.com/healthcare/articles/phase-3-blood-cancer-data-145200037.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T13:37:00+00:00",
+   "source_id": "src-62fb3c068d1f50df",
+   "ticker": "JNJ",
+   "title": "Stocks That You Can Keep on Your Radar as Cancer Care Evolves",
+   "url": "https://finance.yahoo.com/healthcare/articles/stocks-keep-radar-cancer-care-133700166.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T13:18:00+00:00",
+   "source_id": "src-899f5321de8afe4c",
+   "ticker": "JNJ",
+   "title": "Can J&J's Neuroscience Unit Become a Key Long-Term Growth Driver?",
+   "url": "https://finance.yahoo.com/healthcare/articles/j-js-neuroscience-unit-become-131800456.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T10:19:34+00:00",
+   "source_id": "src-6294e9578db5baaf",
+   "ticker": "JNJ",
+   "title": "J&J launches Monarch robotic surgery platform for urology in US",
+   "url": "https://www.medtechdive.com/news/jj-launches-monarch-robotic-surgery-platform-for-urology-in-us/876523/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 2217938367.046623,
+    "avg_vol20": 8101318.65,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 285.75,
+    "last_close": 267.9100036621094,
+    "last_date": "2026-12-07",
+    "low52": 199.9600067138672,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.3287868770475475,
+    "ret_1m": -0.016194196326011823,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-774b59b5dbf8ed73",
+   "ticker": "JNJ",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-06T13:35:34+00:00",
+   "source_id": "src-0a9b879f03fd1a6c",
+   "ticker": "JNJ",
+   "title": "5 Big Funds Bought Novo Nordisk Last Quarter, While 9 Sold. Who’s Right?",
+   "url": "https://www.tikr.com/blog/5-big-funds-bought-novo-nordisk-last-quarter-while-9-sold-whos-right?ref=yahoofinance&tlnk=yf-261207-mph7hmhh&.tsrc=rss",
    "verified": false
   }
  ],

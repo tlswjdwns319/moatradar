@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T11:48:25.603634+00:00",
+ "built_at": "2026-12-07T21:44:16.478934+00:00",
  "items": [
   {
    "data": {},
@@ -1357,6 +1357,42 @@
    "ticker": "MRK",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000310158.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T15:45:00+00:00",
+   "source_id": "src-c9717346d64f8616",
+   "ticker": "MRK",
+   "title": "Veterinary Implant Devices Market Forecast to Grow from $0.74 Billion (2026) to $0.98 Billion by 2031, Profiling Merck, Elanco, Zoetis, DePuy Synthes & Other Key Players",
+   "url": "https://finance.yahoo.com/healthcare/articles/veterinary-implant-devices-market-forecast-154500225.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1508307384.897461,
+    "avg_vol20": 10665900.2,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 156.4499969482422,
+    "last_close": 143.0500030517578,
+    "last_date": "2026-12-07",
+    "low52": 96.88999938964844,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.44597192570991817,
+    "ret_1m": -0.026473385905921742,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-7f6695135cb14c39",
+   "ticker": "MRK",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

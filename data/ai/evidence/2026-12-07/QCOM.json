@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T11:48:25.603634+00:00",
+ "built_at": "2026-12-07T21:44:16.478934+00:00",
  "items": [
   {
    "data": {},
@@ -1534,6 +1534,64 @@
    "ticker": "QCOM",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000804328.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T17:58:49+00:00",
+   "source_id": "src-5c41dd34d6a5d475",
+   "ticker": "QCOM",
+   "title": "SK Hynix Is Ending 24GB Phone Memory Chips in 2027 to Make More for AI",
+   "url": "https://247wallst.com/investing/2026/12/07/sk-hynix-is-ending-24gb-phone-memory-chips-in-2027-to-make-more-for-ai/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T15:58:00+00:00",
+   "source_id": "src-15b452b969273c2f",
+   "ticker": "QCOM",
+   "title": "Custom AI Accelerator Market Forecast to Grow from $15.7 Billion (2025) to $233 Billion by 2030 as Marvell and Qualcomm Grant Hyperscalers Stock Warrants for Second-Source Seats",
+   "url": "https://finance.yahoo.com/technology/ai/articles/custom-ai-accelerator-market-forecast-155800782.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T15:04:12+00:00",
+   "source_id": "src-0fc2e4921bcdcfb1",
+   "ticker": "QCOM",
+   "title": "Arm Stock Could Have Another Big Year After 5 Straight Quarters of 20%+ Growth",
+   "url": "https://247wallst.com/investing/2026/12/07/arm-stock-could-have-another-big-year-after-5-straight-quarters-of-20-growth/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 2151876197.229169,
+    "avg_vol20": 12895449.85,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 251.02000427246094,
+    "last_close": 155.92999267578125,
+    "last_date": "2026-12-07",
+    "low52": 124.06999969482422,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.11054706036565387,
+    "ret_1m": -0.0052313066935805175,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-ba24a878840937ed",
+   "ticker": "QCOM",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

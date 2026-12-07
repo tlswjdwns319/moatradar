@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T11:48:25.603634+00:00",
+ "built_at": "2026-12-07T21:44:16.478934+00:00",
  "items": [
   {
    "data": {},
@@ -1449,6 +1449,31 @@
    "ticker": "KHC",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001637459.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 408260399.7139484,
+    "avg_vol20": 16174081.35,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 27.6200008392334,
+    "last_close": 25.68000030517578,
+    "last_date": "2026-12-07",
+    "low52": 21.209999084472656,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.0477356207820534,
+    "ret_1m": 0.014218033755551529,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-796853af894064ee",
+   "ticker": "KHC",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

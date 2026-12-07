@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T11:48:25.603634+00:00",
+ "built_at": "2026-12-07T21:44:16.478934+00:00",
  "items": [
   {
    "data": {},
@@ -1446,6 +1446,108 @@
    "ticker": "ADBE",
    "title": "Stock Futures Mixed As Investors Brace For Fed Decision — MSFT, NVDA, ORCL, SOFI In Focus",
    "url": "https://stocktwits.com/news-articles/markets/equity/stock-futures-mixed-as-investors-brace-for-fed-decision-msft-nvda-orcl-sofi-in-focus/cN5WWWKR9MP?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T21:22:38+00:00",
+   "source_id": "src-72bca278d62387be",
+   "ticker": "ADBE",
+   "title": "Key earnings reports to watch this week: Broadcom, Adobe and more",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/key-earnings-reports-watch-week-212238792.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T18:15:00+00:00",
+   "source_id": "src-73747f4fe73cd539",
+   "ticker": "ADBE",
+   "title": "Adobe faces cautious 2027 outlook as discounting deepens, Jefferies says",
+   "url": "https://www.proactiveinvestors.com/companies/news/1103087/adobe-faces-cautious-2027-outlook-as-discounting-deepens-jefferies-says-1103087.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T15:16:00+00:00",
+   "source_id": "src-453589b939fefed9",
+   "ticker": "ADBE",
+   "title": "Optical Character Recognition (OCR) Market Forecast to Grow from $17.58 Billion (2025) to $70.7 Billion by 2035, Profiling Microsoft, Google, Adobe, AWS, ABBYY & Other Key Players",
+   "url": "https://finance.yahoo.com/technology/articles/optical-character-recognition-ocr-market-151600678.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T14:05:00+00:00",
+   "source_id": "src-7b1ab0bfbf338357",
+   "ticker": "ADBE",
+   "title": "U.S. Shoppers Spent a Record $15.6 Billion Online on Cyber Monday",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/u-shoppers-spent-record-15-140500845.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T13:45:00+00:00",
+   "source_id": "src-ac96fa280d15f79c",
+   "ticker": "ADBE",
+   "title": "Action-Packed Week Brings Inflation Data, Fed Hike: Stocks to Watch",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/action-packed-week-brings-inflation-134500808.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T13:03:47+00:00",
+   "source_id": "src-92c5910ea2397108",
+   "ticker": "ADBE",
+   "title": "Investors May Be Overlooking This Stock’s Biggest Growth Opportunity",
+   "url": "https://247wallst.com/investing/2026/12/07/investors-may-be-overlooking-this-stocks-biggest-growth-opportunity/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T12:22:01+00:00",
+   "source_id": "src-85d5818417470f9e",
+   "ticker": "ADBE",
+   "title": "Adobe Is Priced To Shrink. Buy Before Earnings?",
+   "url": "https://www.trefis.com/stock/adbe/articles/631980/adobe-is-priced-to-shrink-buy-before-earnings/2026-12-07?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 877254709.0129898,
+    "avg_vol20": 3838997.15,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 357.5299987792969,
+    "last_close": 214.91000366210938,
+    "last_date": "2026-12-07",
+    "low52": 193.41000366210938,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.36627150637978656,
+    "ret_1m": -0.1279418863290811,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-37d3dc696b8b8f10",
+   "ticker": "ADBE",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

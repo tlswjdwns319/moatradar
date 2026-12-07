@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T11:48:25.603634+00:00",
+ "built_at": "2026-12-07T21:44:16.478934+00:00",
  "items": [
   {
    "data": {},
@@ -1465,6 +1465,53 @@
    "ticker": "TXN",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000097476.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T15:07:00+00:00",
+   "source_id": "src-e74e9f27c708dd6b",
+   "ticker": "TXN",
+   "title": "Infrared Communications Market Forecast to Grow from $1.92 Billion (2025) to $3.73 Billion by 2030, Profiling Broadcom, Texas Instruments, STMicroelectronics, NXP & 16 Other Key Players",
+   "url": "https://finance.yahoo.com/technology/articles/infrared-communications-market-forecast-grow-150700826.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T13:12:00+00:00",
+   "source_id": "src-8e23e197d50c7035",
+   "ticker": "TXN",
+   "title": "5 Stocks to Boost Your Portfolio on Robust Jump in Semiconductor Sales",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/5-stocks-boost-portfolio-robust-131200862.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 2317410753.014099,
+    "avg_vol20": 8122074.4,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 332.2799987792969,
+    "last_close": 274.30999755859375,
+    "last_date": "2026-12-07",
+    "low52": 173.49000549316406,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.5160273784533824,
+    "ret_1m": -0.013805487766142877,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-de7b3288c4ab302e",
+   "ticker": "TXN",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

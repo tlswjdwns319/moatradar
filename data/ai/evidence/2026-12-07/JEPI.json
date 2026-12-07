@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T11:48:25.603634+00:00",
+ "built_at": "2026-12-07T21:44:16.478934+00:00",
  "items": [
   {
    "data": {},
@@ -189,6 +189,42 @@
    "ticker": "JEPI",
    "title": "What a $1 Million Portfolio Pays Each Month at Three Different Levels of Risk",
    "url": "https://247wallst.com/personal-finance/2026/11/29/what-a-1-million-portfolio-pays-each-month-at-three-different-levels-of-risk/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T18:06:27+00:00",
+   "source_id": "src-0351f27609e7820d",
+   "ticker": "JEPI",
+   "title": "What $100,000 Pays Every Month in SCHD, JEPI, JEPQ, and O, Ranked",
+   "url": "https://247wallst.com/personal-finance/2026/12/07/what-100000-pays-every-month-in-schd-jepi-jepq-and-o-ranked/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 283652045.7612499,
+    "avg_vol20": 5012764.9,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 59.880001068115234,
+    "last_close": 56.310001373291016,
+    "last_date": "2026-12-07",
+    "low52": 54.25,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.01504279907641215,
+    "ret_1m": -0.0014186560954655425,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-64e05cad98383d41",
+   "ticker": "JEPI",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

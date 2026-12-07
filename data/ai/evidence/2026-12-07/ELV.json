@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T11:48:25.603634+00:00",
+ "built_at": "2026-12-07T21:44:16.478934+00:00",
  "items": [
   {
    "data": {
@@ -1490,6 +1490,42 @@
    "ticker": "ELV",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001156039.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T19:47:03+00:00",
+   "source_id": "src-d02f356210d23768",
+   "ticker": "ELV",
+   "title": "Forget Big Pharma. These 3 Health Care Dividend Growers Stand Out for 2027",
+   "url": "https://247wallst.com/investing/2026/12/07/forget-big-pharma-these-3-health-care-dividend-growers-stand-out-for-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 593872710.7938766,
+    "avg_vol20": 1482592.95,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 446.2799987792969,
+    "last_close": 384.3299865722656,
+    "last_date": "2026-12-07",
+    "low52": 280.739990234375,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.16248753395508797,
+    "ret_1m": -0.11034725330494066,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-e4e7bb001e475ef0",
+   "ticker": "ELV",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

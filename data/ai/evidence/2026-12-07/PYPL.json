@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T11:48:25.603634+00:00",
+ "built_at": "2026-12-07T21:44:16.478934+00:00",
  "items": [
   {
    "data": {},
@@ -1517,6 +1517,64 @@
    "ticker": "PYPL",
    "title": "VTI Owns About 3,500 Stocks. This S&P Fund Owns About 1,500 for the Same 0.03% Fee",
    "url": "https://247wallst.com/investing/etf/2026/12/05/vti-owns-about-3500-stocks-this-sp-fund-owns-about-1500-for-the-same-0-03-fee/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T14:33:54+00:00",
+   "source_id": "src-fc8710f733ca3329",
+   "ticker": "PYPL",
+   "title": "Own Nvidia Stock? History Is On Your Side",
+   "url": "https://www.trefis.com/stock/nvda/articles/631926/own-nvidia-stock-history-is-on-your-side/2026-12-07?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T13:00:02+00:00",
+   "source_id": "src-8b8a15a100958866",
+   "ticker": "PYPL",
+   "title": "Here is What to Know Beyond Why PayPal Holdings, Inc. (PYPL) is a Trending Stock",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/know-beyond-why-paypal-holdings-130002199.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T11:31:16+00:00",
+   "source_id": "src-7a3773e92d1a288b",
+   "ticker": "PYPL",
+   "title": "What Could Stop PayPal Stock Over The Next Six Months?",
+   "url": "https://www.trefis.com/stock/pypl/articles/631766/what-could-stop-paypal-stock-over-the-next-six-months/2026-12-07?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 541376241.9342365,
+    "avg_vol20": 9366106.5,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 62.29999923706055,
+    "last_close": 57.84000015258789,
+    "last_date": "2026-12-07",
+    "low52": 39.08000183105469,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.053664902431563744,
+    "ret_1m": -0.018995911622727957,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-634bc388ce6390c3",
+   "ticker": "PYPL",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

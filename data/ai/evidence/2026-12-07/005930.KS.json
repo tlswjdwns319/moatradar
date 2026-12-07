@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T11:48:25.603634+00:00",
+ "built_at": "2026-12-07T21:44:16.478934+00:00",
  "items": [
   {
    "data": {
@@ -698,6 +698,171 @@
    "ticker": "005930.KS",
    "title": "시세 요약 2026-12-07",
    "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T21:04:55+00:00",
+   "source_id": "src-8f029c4475c8fc3e",
+   "ticker": "005930.KS",
+   "title": "Samsung Nears $15 Billion Acquisition Of Modexus; Stock Soars",
+   "url": "https://finance.yahoo.com/m/7395f2ac-5353-30b6-9bbb-4fbad3bdd48a/samsung-nears-%2415-billion.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T19:10:00+00:00",
+   "source_id": "src-8334d80effcbd6b9",
+   "ticker": "005930.KS",
+   "title": "Micron Stock Is Waiting on Buybacks. What Happens When They Come.",
+   "url": "https://finance.yahoo.com/m/d844f565-cf59-3013-b5e7-eb1a5e4ce84d/micron-stock-is-waiting-on.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T19:08:37+00:00",
+   "source_id": "src-9ecc74da48861ba3",
+   "ticker": "005930.KS",
+   "title": "Samsung Stocks Fall 1.75% as Nvidia Filing Jitters Drag Seoul Chipmakers",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/samsung-stocks-fall-1-75-190837826.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T19:08:34+00:00",
+   "source_id": "src-0e0f745ece2b1296",
+   "ticker": "005930.KS",
+   "title": "AI Infrastructure Stock Modexus Exploded 45.6% Today. Should You Buy?",
+   "url": "https://www.fool.com/investing/2026/12/07/ai-infrastructure-stock-modexus-exploded-45-6-today-should-you-buy/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T17:44:19+00:00",
+   "source_id": "src-e75e06dce9ece95f",
+   "ticker": "005930.KS",
+   "title": "Stock Market Today, Dec. 7: Nasdaq Slides as Nvidia's Troubles Deepen and Tesla Plunges 10% on SpaceX Merger Fallout",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/07/stock-market-today-dec-7-nasdaq-slides-as-nvidia-s-troubles-deepen-and-tesla-plunges-10-on-spacex-merger-fallout/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T16:33:35+00:00",
+   "source_id": "src-1c5f5f86b500507b",
+   "ticker": "005930.KS",
+   "title": "Why Modexus Solutions Stock Is Soaring Today",
+   "url": "https://www.fool.com/investing/2026/12/07/why-modexus-solutions-stock-is-soaring-today/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T15:58:32+00:00",
+   "source_id": "src-f6a0d24c04422b65",
+   "ticker": "005930.KS",
+   "title": "Eli Lilly Rises on Drug Trial; Modexus Solutions, Samsung Deal News | Stock Movers",
+   "url": "https://finance.yahoo.com/video/eli-lilly-rises-drug-trial-155832498.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T15:44:00+00:00",
+   "source_id": "src-7c78052872dc6966",
+   "ticker": "005930.KS",
+   "title": "The Hottest AI Stock Right Now Is Exactly the Problem With the Trade",
+   "url": "https://finance.yahoo.com/m/21348e82-d2b5-3ed8-8fba-66fae9f7e762/the-hottest-ai-stock-right.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T15:40:00+00:00",
+   "source_id": "src-acbbbc636290d77b",
+   "ticker": "005930.KS",
+   "title": "Through-Silicon Via (TSV) for GPU and AI Accelerators Market Forecast to Grow from USD 14.21 Billion (2026) to USD 32.69 Billion by 2031, Profiling TSMC, Samsung, SK hynix, Micron & 16 Other Key Players",
+   "url": "https://finance.yahoo.com/technology/ai/articles/silicon-via-tsv-gpu-ai-154000567.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T15:29:16+00:00",
+   "source_id": "src-98e835cd7bc33b09",
+   "ticker": "005930.KS",
+   "title": "Modexus stock soars on report that Samsung is nearing a $15B purchase of the HVAC company",
+   "url": "https://finance.yahoo.com/markets/stocks/article/modexus-stock-soars-on-report-that-samsung-is-nearing-a-15b-purchase-of-the-hvac-company-164418279.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T15:22:00+00:00",
+   "source_id": "src-b4b98ef48bae458f",
+   "ticker": "005930.KS",
+   "title": "Modexus shares surge 37% on report of $15 billion Samsung takeover talks",
+   "url": "https://www.proactiveinvestors.com/companies/news/1103076/modexus-shares-surge-37-on-report-of-15-billion-samsung-takeover-talks-1103076.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T15:03:28+00:00",
+   "source_id": "src-9e0de3d25c703ece",
+   "ticker": "005930.KS",
+   "title": "Modexus Soars 40% on Reported $15 Billion Samsung Takeover Talks",
+   "url": "https://www.tikr.com/blog/modexus-soars-40-on-reported-15-billion-samsung-takeover-talks?ref=yahoofinance&tlnk=yf-261207-fr777rx6&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T14:13:00+00:00",
+   "source_id": "src-0d2464b3b74f6b78",
+   "ticker": "005930.KS",
+   "title": "Global Semiconductor Memory Market Strategic Research Report 2026-2031 - AI/HBM Demand Fuels a Memory Supercycle as a 5-Company Oligopoly Expands Capacity, Led by SK Hynix's Plan to Triple Production by 2034",
+   "url": "https://finance.yahoo.com/technology/articles/global-semiconductor-memory-market-strategic-141300291.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T13:11:56+00:00",
+   "source_id": "src-88a985c85e6c247b",
+   "ticker": "005930.KS",
+   "title": "Why Bernstein is downgrading only Micron among memory stocks",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/why-bernstein-downgrading-only-micron-131156876.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T12:00:00+00:00",
+   "source_id": "src-a04d1a4d302ee129",
+   "ticker": "005930.KS",
+   "title": "MARKETS LIVE: Cisco leads Dow gainers after US push for stronger encryption, FTSE flat",
+   "url": "https://www.proactiveinvestors.com/companies/news/1103035/markets-live-nasdaq-100-futures-lead-declines-as-nvidia-and-tesla-fall-1103035.html?.tsrc=rss",
    "verified": false
   }
  ],

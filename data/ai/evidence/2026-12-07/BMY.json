@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T11:48:25.603634+00:00",
+ "built_at": "2026-12-07T21:44:16.478934+00:00",
  "items": [
   {
    "data": {},
@@ -1512,6 +1512,53 @@
    "ticker": "BMY",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000014272.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T17:21:00+00:00",
+   "source_id": "src-7d014b5a3f9cbdfc",
+   "ticker": "BMY",
+   "title": "EXEL Stock Soars 35.9% in Six Months: Buy, Sell or Hold The Stock?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/exel-stock-soars-35-9-172100840.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T14:52:00+00:00",
+   "source_id": "src-c1a19497bafb1147",
+   "ticker": "BMY",
+   "title": "Phase 3 Blood Cancer Data Take Center Stage as ASH 2026 Opens Saturday in New Orleans",
+   "url": "https://finance.yahoo.com/healthcare/articles/phase-3-blood-cancer-data-145200037.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 670483006.4438102,
+    "avg_vol20": 10843113.45,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 68.08999633789062,
+    "last_close": 64.69000244140625,
+    "last_date": "2026-12-07",
+    "low52": 50.650001525878906,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.2519838346014538,
+    "ret_1m": 0.024710935322301397,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-adcd06fef4e60c30",
+   "ticker": "BMY",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

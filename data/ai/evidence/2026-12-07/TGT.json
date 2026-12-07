@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T11:48:25.603634+00:00",
+ "built_at": "2026-12-07T21:44:16.478934+00:00",
  "items": [
   {
    "data": {},
@@ -1319,6 +1319,97 @@
    "ticker": "TGT",
    "title": "Costco stock faces a major Wall Street test ahead of earnings",
    "url": "https://finance.yahoo.com/markets/stocks/articles/costco-stock-faces-major-wall-112504791.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T18:17:44+00:00",
+   "source_id": "src-172d9ccd67638b99",
+   "ticker": "TGT",
+   "title": "Ulta Beauty strikes major partnership after Target breakup",
+   "url": "https://www.thestreet.com/retail/ulta-beauty-nfl-partnership-target-split?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T15:16:00+00:00",
+   "source_id": "src-b5878be5eba4bf97",
+   "ticker": "TGT",
+   "title": "Best Buy Online Sales Gain Momentum as Marketplace Reach Expands",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/best-buy-online-sales-gain-151600235.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T14:00:00+00:00",
+   "source_id": "src-2dabb6b65a663e2f",
+   "ticker": "TGT",
+   "title": "RYZE Expands Beyond the Morning Cup With Launch of Its First-Ever Ready-to-Drink Mushroom Coffee Lattes",
+   "url": "https://finance.yahoo.com/healthcare/articles/ryze-expands-beyond-morning-cup-140000618.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T13:46:00+00:00",
+   "source_id": "src-de452ddebe067024",
+   "ticker": "TGT",
+   "title": "Can Walmart Sustain Its Strong E-commerce Growth in Fiscal 2028?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/walmart-sustain-strong-e-commerce-134600205.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T05:01:00+00:00",
+   "source_id": "src-ebff4bb164aae8f6",
+   "ticker": "TGT",
+   "title": "Jane Iredale to Launch at Target Beauty Studio",
+   "url": "https://wwd.com/beauty-industry-news/color-cosmetics/jane-iredale-launch-target-beauty-studio-1239481438/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T02:23:37+00:00",
+   "source_id": "src-f7deb1ebdbe793c5",
+   "ticker": "TGT",
+   "title": "Dick's Sporting Goods vs. Target: Here Is the Retail Stock I Prefer for 2027",
+   "url": "https://www.fool.com/coverage/better-buy/2026/12/06/dick-s-sporting-goods-vs-target-here-is-the-retail-stock-i-prefer-for-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 791347933.2168564,
+    "avg_vol20": 4705770.3,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 178.6999969482422,
+    "last_close": 178.6999969482422,
+    "last_date": "2026-12-07",
+    "low52": 93.05999755859375,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.9202665123188571,
+    "ret_1m": 0.1313706894644604,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-1a5cf0228ca9c887",
+   "ticker": "TGT",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

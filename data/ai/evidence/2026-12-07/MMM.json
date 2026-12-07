@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T11:48:25.603634+00:00",
+ "built_at": "2026-12-07T21:44:16.478934+00:00",
  "items": [
   {
    "data": {
@@ -1448,6 +1448,42 @@
    "ticker": "MMM",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000066740.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T12:57:33+00:00",
+   "source_id": "src-9201f38cddb607d4",
+   "ticker": "MMM",
+   "title": "3M Company Stock: Is MMM Outperforming the Industrial Sector?",
+   "url": "https://www.barchart.com/story/news/9167584/3m-company-stock-is-mmm-outperforming-the-industrial-sector?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 634730397.2756882,
+    "avg_vol20": 3404550.5,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 193.9499969482422,
+    "last_close": 191.0800018310547,
+    "last_date": "2026-12-07",
+    "low52": 141.1999969482422,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.16540616007972986,
+    "ret_1m": 0.01762793568343768,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T21:44:16.478934+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-593489715bd33bbd",
+   "ticker": "MMM",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],
