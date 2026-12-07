@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-07T07:54:57.963510+00:00",
+ "generated_at": "2026-12-07T08:47:38.632759+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -774,10 +774,10 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 59.6,
-      "fcf_valuation": 18.8,
+      "fcf_valuation": 18.7,
       "leverage": 90.0,
       "op_margin": 100.0,
-      "price_position": 76.0
+      "price_position": 76.4
      },
      "coverage": 1.0,
      "mode": "shadow",
@@ -790,9 +790,9 @@
      "score": 66.4,
      "ticker": "214450.KQ",
      "valuation": {
-      "fcf_yield_pct": 3.88,
+      "fcf_yield_pct": 3.87,
       "share_basis": "shares_issued",
-      "valuation_score": 18.8
+      "valuation_score": 18.7
      },
      "verified_points": 66.4,
      "version": "screen-shadow-v1.1",
@@ -928,7 +928,7 @@
     "authorizes_order": false,
     "claude_score": 58.0,
     "claude_score_id": "claude-score-267260-20261201-h1207",
-    "combined_score": 56.44,
+    "combined_score": 56.36,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -1165,27 +1165,27 @@
      "components": {
       "fcf_consistency": 66.7,
       "fcf_conversion": 60.8,
-      "fcf_valuation": 7.0,
+      "fcf_valuation": 5.7,
       "leverage": 56.1,
       "op_margin": 97.6,
-      "price_position": 80.2
+      "price_position": 84.0
      },
      "coverage": 1.0,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      51.1,
-      51.1
+      50.9,
+      50.9
      ],
-     "score": 51.1,
+     "score": 50.9,
      "ticker": "267260.KS",
      "valuation": {
-      "fcf_yield_pct": 2.7,
+      "fcf_yield_pct": 2.57,
       "share_basis": "shares_outstanding",
-      "valuation_score": 7.0
+      "valuation_score": 5.7
      },
-     "verified_points": 51.1,
+     "verified_points": 50.9,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -1308,7 +1308,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 56.44,
+     "score": 56.36,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -1556,10 +1556,10 @@
      "components": {
       "fcf_consistency": 66.7,
       "fcf_conversion": 43.4,
-      "fcf_valuation": 20.9,
+      "fcf_valuation": 20.6,
       "leverage": 89.5,
       "op_margin": 95.8,
-      "price_position": 66.2
+      "price_position": 66.8
      },
      "coverage": 1.0,
      "mode": "shadow",
@@ -1572,9 +1572,9 @@
      "score": 58.3,
      "ticker": "439260.KS",
      "valuation": {
-      "fcf_yield_pct": 4.09,
+      "fcf_yield_pct": 4.06,
       "share_basis": "shares_issued",
-      "valuation_score": 20.9
+      "valuation_score": 20.6
      },
      "verified_points": 58.3,
      "version": "screen-shadow-v1.1",
@@ -1709,7 +1709,7 @@
    {
     "authorizes_order": false,
     "claude_score": 72.0,
-    "claude_score_id": "claude-score-adbe-20261201-g1207",
+    "claude_score_id": "claude-score-adbe-20261201-i1207",
     "combined_score": 74.68,
     "decision_quality": {
      "authorizes_order": false,
@@ -1969,7 +1969,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-adbe-20261201-g1207",
+      "claude": "claude-score-adbe-20261201-i1207",
       "gpt": "gpt-score-adobe-20261130-price-review-v4"
      },
      "status": "pending"
@@ -4616,6 +4616,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 81760.0,
+     "date": "2026-12-07",
+     "source_id": "src-ac62d3864524239e",
+     "ticker": "069500.KS"
+    },
+    "benchmark": {
+     "close": 669.3699951171875,
+     "date": "2026-12-04",
+     "source_id": "src-1eac6595de93abb7",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261207-069500",
+    "kind": "passed",
+    "made_at": "2026-12-07",
+    "rationale": null,
+    "reason": "KODEX 200은 내 한국 종목의 비교 기준이다. 12/7 종가 81760원, 52주 고점 148355원보다 45퍼센트 아래지만 ETF라 팩에 구성 종목 이익과 현금흐름이 없어 싼지 판단할 숫자가 없다. 공동 정량도 미산출. 가격 하락만으로는 안 산다. 개인과 공동 모두 제외.",
+    "statement": "069500.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "069500.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 93100.0,
      "date": "2026-12-04",
      "source_id": "src-872628102897dd67",
@@ -4661,6 +4686,31 @@
     "statement": "229200.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "229200.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 256.6300048828125,
+     "date": "2026-12-04",
+     "source_id": "src-8f382ec11ef6a1f6",
+     "ticker": "ACN"
+    },
+    "benchmark": {
+     "close": 669.3699951171875,
+     "date": "2026-12-04",
+     "source_id": "src-1eac6595de93abb7",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261207-acn",
+    "kind": "passed",
+    "made_at": "2026-12-07",
+    "rationale": null,
+    "reason": "FY26(2026-08 결산) FCF 116.2억달러(영업현금 123.6억 - 설비투자 7.4억), 영업이익률 15.4퍼센트로 사업은 양호하다. 하지만 팩에 발행주식수와 부채총계가 없어 FCF 수익률과 레버리지를 확인 못 하고 공동 정량도 미산출(범위 59.5에서 79.5). 가격 검증이 안 돼 개인과 공동 모두 제외.",
+    "statement": "ACN를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "ACN"
    },
    {
     "account_id": "claude",
@@ -4836,6 +4886,31 @@
     "statement": "JNJ를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "JNJ"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 144.55999755859375,
+     "date": "2026-12-04",
+     "source_id": "src-2009a13835f9b37c",
+     "ticker": "MRK"
+    },
+    "benchmark": {
+     "close": 669.3699951171875,
+     "date": "2026-12-04",
+     "source_id": "src-1eac6595de93abb7",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261207-mrk",
+    "kind": "passed",
+    "made_at": "2026-12-07",
+    "rationale": null,
+    "reason": "2025 FCF 123.6억달러는 시총 약 3564억달러(24.65억주 x 144.56)의 3.5퍼센트고 12개월 45퍼센트 올랐다. 보유 ADBE의 FCF 수익률 9.7퍼센트(정량 계산)보다 낮아 교체 근거가 없다. 영업이익과 부채총계 결측으로 공동 정량 미산출(범위 30에서 65). 개인과 공동 모두 제외.",
+    "statement": "MRK를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "MRK"
    },
    {
     "account_id": "claude",
