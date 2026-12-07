@@ -1,0 +1,38 @@
+name: etf3-collect
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "47 0 * * 2-6"   # 한국시간 화-토 09:47, 구성 비중
+    - cron: "41 7 * * 1-5"   # 한국시간 월-금 16:41, 당일 종가
+  push:
+    paths: ['scripts/etf3_collect.py', '.github/workflows/etf3-collect.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: etf3-collect-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/etf3_collect.py
+      - name: 결과 커밋
+        if: success() || failure()
+        run: |
+          git config user.name "moatradar-bot"
+          git config user.email "moatradar-bot@users.noreply.github.com"
+          [ -f data/etf3/etf3.json ] || exit 0
+          git add data/etf3/etf3.json
+          git diff --cached --quiet && exit 0
+          git commit -m "data: etf3 daily"
+          git pull --rebase
+          git push
