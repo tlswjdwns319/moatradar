@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261207-schd",
+ "kind": "passed",
+ "ticker": "SCHD",
+ "baseline": {
+  "ticker": "SCHD",
+  "date": "2026-12-04",
+  "close": 35.709999084472656,
+  "source_id": "src-2783e8d8fe7a5d54"
+ },
+ "reason": "12개월 +28.9퍼센트(VOO +6.2퍼센트)로 52주 고점 36.21 대비 1.4퍼센트 아래다. 팩에는 시세와 뉴스 제목만 있고 분배율, 보수, 편입 종목 데이터가 없어 VOO 대비 기대수익을 계산할 수 없다. 지난 상대 강세만으로는 사지 않는다. 보류.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-07",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-04",
+  "close": 669.3699951171875,
+  "source_id": "src-1eac6595de93abb7"
+ },
+ "statement": "SCHD를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
