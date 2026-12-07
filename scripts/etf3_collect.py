@@ -16,7 +16,9 @@ OUT = Path(__file__).resolve().parent.parent / "data" / "etf3" / "etf3.json"
 SYMBOL = "0273T0.KS"
 LISTED = "2026-12-01"
 # Yahoo에 상장일 값이 없어 고정. 출처: view.asiae.co.kr/article/2026120209443621452 시세창의 전일가(2026-12-02 09:26)
-SEED = {"2026-12-01": 10025}
+# 12월 2일 누락 종가 교차 확인: https://markets.hankyung.com/stock/0273T0/chart
+# https://alphasquare.co.kr/home/stock-summary?code=0273T0
+SEED = {"2026-12-01": 10025, "2026-12-02": 10090}
 KST = timezone(timedelta(hours=9))
 RAW = "https://raw.githubusercontent.com/daggerok/{repo}/HEAD/api/{slug}/funds/{ticker}/"
 SOURCES = {"SPY": ("SPDR", "spdr", 490, 515), "QQQM": ("Invesco", "invesco", 95, 112),

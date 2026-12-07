@@ -24,7 +24,7 @@ def test_log_added_only_when_as_of_changes_and_prices_are_kept():
     first = E.build({}, funds, [["2026-12-01", 10000]], now)
     assert first["log"] == [] and first["holdings"][0][2] == 100
     again = E.build(first, funds, [], now)
-    assert again["log"] == [] and again["prices"] == [["2026-12-01", 10000]]
+    assert again["log"] == [] and again["prices"] == [["2026-12-01", 10000], ["2026-12-02", 10090]]
     newer = {t: ({"MSFT": 100.0}, {"MSFT": "Microsoft"}, 0.0, "2026-12-07") for t in E.MIX}
     third = E.build(again, newer, [], now)
     assert third["log"][0]["added"] == ["MSFT"] and third["log"][0]["removed"] == ["AAPL"]
@@ -33,4 +33,4 @@ def test_log_added_only_when_as_of_changes_and_prices_are_kept():
 def test_listing_day_close_is_seeded():
     funds = {t: ({"AAPL": 100.0}, {}, 0.0, "2026-12-04") for t in E.MIX}
     funds["SPY"] = ({"AAPL": 100.0}, {"AAPL": "Apple"}, 0.0, "2026-12-04")
-    assert E.build({}, funds, [], datetime(2026, 12, 8, tzinfo=E.KST))["prices"] == [["2026-12-01", 10025]]
+    assert E.build({}, funds, [], datetime(2026, 12, 8, tzinfo=E.KST))["prices"] == [["2026-12-01", 10025], ["2026-12-02", 10090]]
