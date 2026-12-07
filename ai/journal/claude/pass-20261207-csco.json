@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261207-csco",
+ "kind": "passed",
+ "ticker": "CSCO",
+ "baseline": {
+  "ticker": "CSCO",
+  "date": "2026-12-04",
+  "close": 109.45999908447266,
+  "source_id": "src-0c0d26fe589e7e8c"
+ },
+ "reason": "12/4 종가 109.46달러 기준 스크린 56.1, 3년 평균 FCF 수익률 2.8퍼센트, FY2026 FCF 127.7억달러만 써도 시총 약 4316억달러 대비 3.0퍼센트다. 11/27 종가 97.04에서 12.8퍼센트 올라 지난번 제외 때보다 가격 여유가 줄었다. 2027 회계 1분기 영업현금 43.6억과 설비투자 5.0억달러 한 분기만으로는 재평가 근거가 안 된다. 개인과 공동 미국 후보에서 뺀다.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-07",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-04",
+  "close": 669.3699951171875,
+  "source_id": "src-1eac6595de93abb7"
+ },
+ "statement": "CSCO를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외)."
+}
