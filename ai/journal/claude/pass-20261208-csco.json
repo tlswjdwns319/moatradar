@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261208-csco",
+ "kind": "passed",
+ "ticker": "CSCO",
+ "baseline": {
+  "ticker": "CSCO",
+  "date": "2026-12-07",
+  "close": 110.63999938964844,
+  "source_id": "src-108a67f14a494d36"
+ },
+ "reason": "12/7 종가 110.64달러, 12개월 +40.3퍼센트, 52주 고점 130 대비 -14.9퍼센트. 정량 55.8, FCF 수익률 2.77퍼센트로 가치 항목이 7.7점이다. 보유 ADBE의 FCF 수익률보다 낮아 교체 근거가 없다. 반대 근거는 영업이익률 점수 97.1, FCF 일관성 100으로 사업 질은 높다는 점. 가격이 비싸서 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-08",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-07",
+  "close": 662.8900146484375,
+  "source_id": "src-a995dd9265a28445"
+ },
+ "statement": "CSCO를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
