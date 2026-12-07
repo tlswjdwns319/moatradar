@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-07T21:46:46.174943+00:00",
+ "generated_at": "2026-12-07T21:54:35.461431+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -1709,7 +1709,7 @@
    {
     "authorizes_order": false,
     "claude_score": 72.0,
-    "claude_score_id": "claude-score-adbe-20261201-i1207",
+    "claude_score_id": "claude-score-adbe-20261201-j1208",
     "combined_score": 74.8,
     "decision_quality": {
      "authorizes_order": false,
@@ -1820,7 +1820,7 @@
       "claude": "score_basis"
      },
      "ceilings": {
-      "claude": 218.60000610351562
+      "claude": 214.91000366210938
      },
      "missing": [
       "gpt"
@@ -1969,7 +1969,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-adbe-20261201-i1207",
+      "claude": "claude-score-adbe-20261201-j1208",
       "gpt": "gpt-score-adobe-20261130-price-review-v4"
      },
      "status": "pending"
@@ -1992,7 +1992,7 @@
    {
     "authorizes_order": false,
     "claude_score": 62.0,
-    "claude_score_id": "claude-score-bmy-20261201-g1207",
+    "claude_score_id": "claude-score-bmy-20261201-j1208",
     "combined_score": null,
     "decision_quality": {
      "authorizes_order": false,
@@ -2236,7 +2236,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-bmy-20261201-g1207",
+      "claude": "claude-score-bmy-20261201-j1208",
       "gpt": "gpt-score-bmy-20261128-joint-review-v1"
      },
      "status": "pending"
@@ -2245,9 +2245,9 @@
    },
    {
     "authorizes_order": false,
-    "claude_score": 68.0,
-    "claude_score_id": "claude-score-ctsh-20261201-g1207",
-    "combined_score": 72.04,
+    "claude_score": 69.0,
+    "claude_score_id": "claude-score-ctsh-20261201-j1208",
+    "combined_score": 72.34,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -2468,7 +2468,7 @@
       "claude": "score_basis"
      },
      "ceilings": {
-      "claude": 66.0199966430664
+      "claude": 63.880001068115234
      },
      "missing": [
       "gpt"
@@ -2539,7 +2539,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-ctsh-20261201-g1207",
+      "claude": "claude-score-ctsh-20261201-j1208",
       "gpt": "gpt-score-cognizant-20261127-backlog-v2-dq-audit"
      },
      "status": "pending"
@@ -2549,7 +2549,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 72.04,
+     "score": 72.34,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -2559,7 +2559,7 @@
    {
     "authorizes_order": false,
     "claude_score": 52.0,
-    "claude_score_id": "claude-score-elv-20261201-g1207",
+    "claude_score_id": "claude-score-elv-20261201-j1208",
     "combined_score": null,
     "decision_quality": {
      "authorizes_order": false,
@@ -2719,7 +2719,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-elv-20261201-g1207",
+      "claude": "claude-score-elv-20261201-j1208",
       "gpt": "gpt-score-elv-20261128-joint-review-v1"
      },
      "status": "pending"
@@ -2729,7 +2729,7 @@
    {
     "authorizes_order": false,
     "claude_score": 66.0,
-    "claude_score_id": "claude-score-ldos-20261201-g1207",
+    "claude_score_id": "claude-score-ldos-20261201-j1208",
     "combined_score": 67.06,
     "decision_quality": {
      "authorizes_order": false,
@@ -2951,7 +2951,7 @@
       "claude": "score_basis"
      },
      "ceilings": {
-      "claude": 140.6699981689453
+      "claude": 137.85000610351562
      },
      "missing": [
       "gpt"
@@ -3022,7 +3022,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-ldos-20261201-g1207",
+      "claude": "claude-score-ldos-20261201-j1208",
       "gpt": "gpt-score-leidos-20261127-backlog-v2-dq-audit"
      },
      "status": "pending"
@@ -3042,7 +3042,7 @@
    {
     "authorizes_order": false,
     "claude_score": 62.0,
-    "claude_score_id": "claude-score-pypl-20261201-g1207",
+    "claude_score_id": "claude-score-pypl-20261201-j1208",
     "combined_score": 65.56,
     "decision_quality": {
      "authorizes_order": false,
@@ -3264,7 +3264,7 @@
       "claude": "score_basis"
      },
      "ceilings": {
-      "claude": 57.5099983215332
+      "claude": 57.84000015258789
      },
      "missing": [
       "gpt"
@@ -3335,7 +3335,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-pypl-20261201-g1207",
+      "claude": "claude-score-pypl-20261201-j1208",
       "gpt": "gpt-score-paypal-20261127-backlog-v2-dq-audit"
      },
      "status": "pending"
@@ -3355,7 +3355,7 @@
    {
     "authorizes_order": false,
     "claude_score": 58.0,
-    "claude_score_id": "claude-score-vz-20261201-g1207",
+    "claude_score_id": "claude-score-vz-20261201-j1208",
     "combined_score": null,
     "decision_quality": {
      "authorizes_order": false,
@@ -3593,7 +3593,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-vz-20261201-g1207",
+      "claude": "claude-score-vz-20261201-j1208",
       "gpt": "gpt-score-vz-20261128-joint-review-v1"
      },
      "status": "pending"
