@@ -1,0 +1,193 @@
+{
+  "score_id": "claude-score-adbe-20261201-g1207",
+  "author": "claude",
+  "ticker": "ADBE",
+  "market": "US",
+  "as_of": "2026-12-07",
+  "score": 72.0,
+  "source_ids": [
+    "src-41c3214da3a78f4f",
+    "src-f17e4844c6c5c77e"
+  ],
+  "rationale": "12/7 증거 팩 재확인. 종가는 12/4 값 218.60 그대로라 점수 72 유지. 이전 판단 근거: 11/30 증거 팩 기준 재채점. 종가(11/27) 234.79달러, 52주 저점 193.41 대비 21퍼센트 위, 고점 대비 34퍼센트 아래, 12개월 수익률 -26.7퍼센트로 가격은 이미 많이 빠졌다. 영업이익률 36.6퍼센트, 주식보상 차감 FCF 수익률 8.7퍼센트(SEC 공시 확인)라 가격 포함 점수 72 유지. AI 수요 위험은 열려 있어 70대 초반. 이 점수는 가격 포함 점수라 점수가 통과하면 매수 의견이다.",
+  "disconfirming": [
+    "FCF에서 주식보상 비용 차감 안 됨(증거 팩에 SBC 없음)",
+    "생성형 AI가 제품 수요를 깎는지 증거 팩으로 확인 못 함",
+    "10-Q 본문 미검증, 부채가 자사주 때문인지 미확인"
+  ],
+  "created_at": "2026-12-07T02:03:18+00:00",
+  "note": "12/7 팩 날짜와 source_id로 갱신한 새 버전. 점수 불변, 이전 기록 보존.",
+  "hard_risk": {
+    "cleared": true,
+    "notes": "회계 부정과 유동성 위험 확인: FY25 CFO 100.3억달러로 현금창출이 부채를 감당하고 증거 팩에 감사의견 거절이나 중단 사유가 없다. 주식보상과 AI 수요는 위험이 아니라 가치 불확실성으로 따로 점수에 반영."
+  },
+  "price_basis": {
+    "reference_close": 218.60000610351562,
+    "evidence_date": "2026-12-07",
+    "stance": "buy"
+  },
+  "approval": {
+    "max_buy_price": 225.16,
+    "max_weight": 0.01,
+    "basis": "12/7 증거 팩 종가 218.60 대비 최대 +3퍼센트까지만 지정가 매수. 넘으면 체결하지 않는다. 비중 0.01 상한."
+  },
+  "decision_quality": {
+    "author": "claude",
+    "action": "buy",
+    "observed_at": "2026-12-07T02:03:18+00:00",
+    "checks": {
+      "causal_thesis": {
+        "status": "pass",
+        "rationale": "분석 본문이 FCF 수익률, 영업이익률, 가격 하락을 연결한 가설과 그 한계를 숫자로 적었다.",
+        "source_ids": [
+          "src-41c3214da3a78f4f",
+          "src-f17e4844c6c5c77e"
+        ]
+      },
+      "horizon": {
+        "status": "pass",
+        "rationale": "보유 기간 180일을 정하고 horizon_expired 규칙으로 걸어뒀다.",
+        "source_ids": [
+          "src-41c3214da3a78f4f",
+          "src-f17e4844c6c5c77e"
+        ]
+      },
+      "falsifier": {
+        "status": "pass",
+        "rationale": "종가 183.7달러 이탈, 매수가 대비 20퍼센트 손실, 반증 항목 여러 개를 사전에 적었다.",
+        "source_ids": [
+          "src-41c3214da3a78f4f",
+          "src-f17e4844c6c5c77e"
+        ]
+      },
+      "alternative_asset": {
+        "status": "pass",
+        "rationale": "VOO 보유와 해당 종목 0퍼센트를 대안으로 적었고 VOO 대비 +10퍼센트포인트를 판정 기준으로 잡았다.",
+        "source_ids": [
+          "src-41c3214da3a78f4f",
+          "src-f17e4844c6c5c77e"
+        ]
+      },
+      "cash_comparison": {
+        "status": "fail",
+        "rationale": "현금 보유 수익률과 FCF 수익률을 숫자로 비교한 문장이 분석에 없다. 소급해 채우지 않고 누락으로 둔다.",
+        "source_ids": [
+          "src-41c3214da3a78f4f",
+          "src-f17e4844c6c5c77e"
+        ]
+      },
+      "relative_expected_return": {
+        "status": "fail",
+        "rationale": "VOO 대비 기대수익을 숫자로 추정하지 않았다. 판정 기준만 있고 기대치는 없다.",
+        "source_ids": [
+          "src-41c3214da3a78f4f",
+          "src-f17e4844c6c5c77e"
+        ]
+      },
+      "upside": {
+        "status": "fail",
+        "rationale": "상승 시나리오의 가격과 근거 숫자를 분석에 적지 않았다.",
+        "source_ids": [
+          "src-41c3214da3a78f4f",
+          "src-f17e4844c6c5c77e"
+        ]
+      },
+      "base": {
+        "status": "fail",
+        "rationale": "기준 시나리오의 가격과 확률 추정이 분석에 없다.",
+        "source_ids": [
+          "src-41c3214da3a78f4f",
+          "src-f17e4844c6c5c77e"
+        ]
+      },
+      "downside": {
+        "status": "pass",
+        "rationale": "종가 183.7달러 이탈과 매수가 대비 20퍼센트 손실로 하방 한도를 숫자로 정했다. 확률 추정은 없다.",
+        "source_ids": [
+          "src-41c3214da3a78f4f",
+          "src-f17e4844c6c5c77e"
+        ]
+      },
+      "sizing": {
+        "status": "pass",
+        "rationale": "비중 1퍼센트로 정했고 20퍼센트 손실이면 계좌 손실이 약 0.2퍼센트임이 계산된다.",
+        "source_ids": [
+          "src-41c3214da3a78f4f",
+          "src-f17e4844c6c5c77e"
+        ]
+      },
+      "portfolio_exposure": {
+        "status": "fail",
+        "rationale": "동시에 올라온 7개 후보 사이의 업종과 통화 중복, VOO 합계 한도를 합쳐서 본 분석이 없다.",
+        "source_ids": [
+          "src-41c3214da3a78f4f",
+          "src-f17e4844c6c5c77e"
+        ]
+      },
+      "costs": {
+        "status": "fail",
+        "rationale": "거래 비용, 환전 비용, 세금을 분석에서 다루지 않았다.",
+        "source_ids": [
+          "src-41c3214da3a78f4f",
+          "src-f17e4844c6c5c77e"
+        ]
+      },
+      "exit_trigger": {
+        "status": "pass",
+        "rationale": "종가 183.7달러 이탈과 20퍼센트 손실 규칙을 kill_rules에 넣어 청산 조건을 사전에 정했다.",
+        "source_ids": [
+          "src-41c3214da3a78f4f",
+          "src-f17e4844c6c5c77e"
+        ]
+      },
+      "review_date": {
+        "status": "pass",
+        "rationale": "180일 뒤 재검토를 horizon_expired 규칙으로 정했다.",
+        "source_ids": [
+          "src-41c3214da3a78f4f",
+          "src-f17e4844c6c5c77e"
+        ]
+      },
+      "post_exit_alternative": {
+        "status": "pass",
+        "rationale": "청산 뒤 자금은 현금 보유로 두고 새 종목은 새 분석과 합의를 거친다고 reinvest에 적었다.",
+        "source_ids": [
+          "src-41c3214da3a78f4f",
+          "src-f17e4844c6c5c77e"
+        ]
+      },
+      "anchoring": {
+        "status": "pass",
+        "rationale": "고점 대비 낙폭만이 아니라 FCF 수익률과 재무를 함께 쓰고 저평가 주장이 아니라 검증 실험이라고 한정했다.",
+        "source_ids": [
+          "src-41c3214da3a78f4f",
+          "src-f17e4844c6c5c77e"
+        ]
+      },
+      "loss_aversion": {
+        "status": "pass",
+        "rationale": "손실 20퍼센트와 가격 하한을 사전에 정해 손실 후 버티기를 막는 규칙이 있다.",
+        "source_ids": [
+          "src-41c3214da3a78f4f",
+          "src-f17e4844c6c5c77e"
+        ]
+      },
+      "chasing": {
+        "status": "pass",
+        "rationale": "1개월 -6.3퍼센트 하락 중이고 추격 매수가 아니며 바닥 미확인임을 인정했다.",
+        "source_ids": [
+          "src-41c3214da3a78f4f",
+          "src-f17e4844c6c5c77e"
+        ]
+      },
+      "turnover": {
+        "status": "pass",
+        "rationale": "단일 진입에 180일 보유 기준이라 잦은 매매 계획이 없다.",
+        "source_ids": [
+          "src-41c3214da3a78f4f",
+          "src-f17e4844c6c5c77e"
+        ]
+      }
+    }
+  }
+}
