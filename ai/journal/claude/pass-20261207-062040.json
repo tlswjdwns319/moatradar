@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261207-062040",
+ "kind": "passed",
+ "ticker": "062040.KS",
+ "baseline": {
+  "ticker": "062040.KS",
+  "date": "2026-12-04",
+  "close": 134000.0,
+  "source_id": "src-f701f5039bd1372c"
+ },
+ "reason": "정량 56.0이다. 12/3 단일판매 공급계약 공시가 새로 있지만 본문과 금액은 팩에 없다. 3개년 평균 FCF 약 128억원은 시총 약 4.07조원 대비 0.31퍼센트(2025 단년 약 2.5퍼센트)라 가격이 정당화되지 않는다. 개인과 공동 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-07",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-04",
+  "close": 669.3699951171875,
+  "source_id": "src-1eac6595de93abb7"
+ },
+ "statement": "062040.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
