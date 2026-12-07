@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-07T12:38:02.879829+00:00",
+ "generated_at": "2026-12-07T14:01:34.957788+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -4991,6 +4991,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 34.7400016784668,
+     "date": "2026-12-04",
+     "source_id": "src-e558b3e523544168",
+     "ticker": "NKE"
+    },
+    "benchmark": {
+     "close": 669.3699951171875,
+     "date": "2026-12-04",
+     "source_id": "src-1eac6595de93abb7",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261207-nke",
+    "kind": "passed",
+    "made_at": "2026-12-07",
+    "rationale": null,
+    "reason": "정량 null(39.3에서 84.3, 영업이익과 부채총계 누락). FY26(5/31) FCF 21.8억달러는 희석주식 14.81억주 기준 시총 약 514억달러의 4.2퍼센트인데 FY24 66.2억, FY25 32.7억달러에서 계속 줄었고 FY27 1분기는 영업현금 1.35억에 설비투자 1.99억달러로 FCF가 마이너스다. 12개월 -47퍼센트지만 바닥 근거가 없다. 개인과 공동 모두 보류.",
+    "statement": "NKE를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "NKE"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 138.80999755859375,
      "date": "2026-12-04",
      "source_id": "src-55282ad6977674b1",
@@ -5086,6 +5111,31 @@
     "statement": "TGT를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "TGT"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 282.19000244140625,
+     "date": "2026-12-04",
+     "source_id": "src-2a3c78c605551186",
+     "ticker": "TXN"
+    },
+    "benchmark": {
+     "close": 669.3699951171875,
+     "date": "2026-12-04",
+     "source_id": "src-1eac6595de93abb7",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261207-txn",
+    "kind": "passed",
+    "made_at": "2026-12-07",
+    "rationale": null,
+    "reason": "정량 51.3(가치 항목 0점)이라 68 미달. 시총 약 2579억달러(913770316주, 282.19달러) 대비 2023에서 2025 평균 FCF 18.2억달러로 0.7퍼센트, 2025 단년 26.0억달러도 1.0퍼센트다. 2026년 9개월 FCF 59.9억달러와 영업이익률 42.8퍼센트로 회복은 뚜렷하지만 9개월치 수익률이 2.3퍼센트라 12개월 +55퍼센트 오른 가격을 정당화 못 한다. 개인과 공동 모두 보류.",
+    "statement": "TXN를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "TXN"
    },
    {
     "account_id": "gpt",
