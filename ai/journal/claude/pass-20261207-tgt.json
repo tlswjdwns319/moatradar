@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261207-tgt",
+ "kind": "passed",
+ "ticker": "TGT",
+ "baseline": {
+  "ticker": "TGT",
+  "date": "2026-12-04",
+  "close": 176.83999633789062,
+  "source_id": "src-eaf9e53408c082c8"
+ },
+ "reason": "FY25(1/31 결산) FCF 28.4억달러, FCF 수익률 4.63퍼센트인데 12개월 +92퍼센트로 52주 최고가에서 마감했다. 정량 null(35.4에서 55.4)이라 상단도 68에 못 미친다. 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-07",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-04",
+  "close": 669.3699951171875,
+  "source_id": "src-1eac6595de93abb7"
+ },
+ "statement": "TGT를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}

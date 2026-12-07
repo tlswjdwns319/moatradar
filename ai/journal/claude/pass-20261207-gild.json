@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261207-gild",
+ "kind": "passed",
+ "ticker": "GILD",
+ "baseline": {
+  "ticker": "GILD",
+  "date": "2026-12-04",
+  "close": 174.9199981689453,
+  "source_id": "src-ba22bc9387a37de0"
+ },
+ "reason": "FY25 FCF 94.6억달러, FCF 수익률 4.18퍼센트다. 12개월 +44퍼센트로 52주 고점 178.29 바로 아래라 가격 점수가 낮고 부채총계가 팩에 없어 정량 null(50.8에서 70.8)이다. 현 가격에서 70에 못 미친다고 본다. 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-07",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-04",
+  "close": 669.3699951171875,
+  "source_id": "src-1eac6595de93abb7"
+ },
+ "statement": "GILD를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
