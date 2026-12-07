@@ -180,11 +180,12 @@ def trigger_main(quote=None, daily=None):
     root = os.environ.get("AIROOT", "data/ai")
     gate = autonomy.make_gate(autonomy.load(os.environ.get("AI_AUTONOMY", "ai/AUTONOMY.json")))
     accounts = ["gpt", "claude"] + (["joint"] if joint.auth_status("ai")["verified"] else [])
-    decide_main(fetch=execute.live_fetch(daily, quote, now))
-    _, fills = execute.run(root, accounts, now, fetch=daily, gate=gate, quote=quote)
+    clock = lambda: datetime.now(timezone.utc)          # 시세 시각이 실행 시작 시각보다 뒤인 것은 정상이라 받은 뒤의 시각으로 검사한다
+    decide_main(fetch=execute.live_fetch(daily, quote, now, clock=clock))
+    _, fills = execute.run(root, accounts, now, fetch=daily, gate=gate, quote=quote, clock=clock)
     print(f"장중 체결 {len(fills)}건")
     if fills:
-        execute.run(root, accounts, now, fetch=daily, gate=gate, mark_fetch=execute.live_fetch(daily, quote, now))   # 요약과 평가 갱신: 평가가도 체결에 쓴 실시간 시세로 맞춘다
+        execute.run(root, accounts, now, fetch=daily, gate=gate, mark_fetch=execute.live_fetch(daily, quote, now, clock=clock))   # 요약과 평가 갱신: 평가가도 체결에 쓴 실시간 시세로 맞춘다
     return 0
 
 
