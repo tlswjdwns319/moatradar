@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261207-vz",
+ "account_id": "claude",
+ "author": "claude",
+ "kind": "passed",
+ "ticker": "VZ",
+ "made_at": "2026-12-07",
+ "baseline": {
+  "ticker": "VZ",
+  "date": "2026-12-04",
+  "close": 48.45000076293945,
+  "source_id": "src-54c28c2b03794207"
+ },
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-04",
+  "close": 669.3699951171875,
+  "source_id": "src-1eac6595de93abb7"
+ },
+ "statement": "VZ를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+ "reason": "개인 계좌 제외. 내 점수 58. 팩의 설비투자와 총부채가 null이라 FCF와 레버리지를 계산할 수 없다. 영업현금 수익률만으로는 사지 않는다."
+}

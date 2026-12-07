@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261207-elv",
+ "account_id": "claude",
+ "author": "claude",
+ "kind": "passed",
+ "ticker": "ELV",
+ "made_at": "2026-12-07",
+ "baseline": {
+  "ticker": "ELV",
+  "date": "2026-12-04",
+  "close": 388.9599914550781,
+  "source_id": "src-c31503669b3b944f"
+ },
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-04",
+  "close": 669.3699951171875,
+  "source_id": "src-1eac6595de93abb7"
+ },
+ "statement": "ELV를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+ "reason": "개인 계좌 제외. 내 점수 52. FCF가 FY23 이후 계속 줄었고 의료비율과 가입자 추세가 팩에 없다. 보험업 현금흐름을 설명할 수 없어 사지 않는다."
+}
