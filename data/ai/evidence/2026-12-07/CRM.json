@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T09:04:46.019810+00:00",
+ "built_at": "2026-12-07T11:48:25.603634+00:00",
  "items": [
   {
    "data": {},
@@ -1464,6 +1464,39 @@
    "ticker": "CRM",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001108524.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T11:30:00+00:00",
+   "source_id": "src-62aaf6acda9547c4",
+   "ticker": "CRM",
+   "title": "Damos acquires TrueHorizon AI to drive the future of AI-powered commerce",
+   "url": "https://finance.yahoo.com/technology/ai/articles/damos-acquires-truehorizon-ai-drive-113000386.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T11:20:39+00:00",
+   "source_id": "src-6d044453efa88959",
+   "ticker": "CRM",
+   "title": "Your Salesforce Stock Thesis Has One Loose End",
+   "url": "https://www.trefis.com/stock/crm/articles/631799/your-salesforce-stock-thesis-has-one-loose-end/2026-12-07?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T09:50:22+00:00",
+   "source_id": "src-f117eb61a47d8898",
+   "ticker": "CRM",
+   "title": "Satya Nadella Says the Question Is Now “How Much Intelligence the Task Is Worth.” That’s Microsoft’s Hedge on OpenAI",
+   "url": "https://www.tikr.com/blog/satya-nadella-says-the-question-is-now-how-much-intelligence-the-task-is-worth-thats-microsofts-hedge-on-openai?ref=yahoofinance&tlnk=yf-261207-95jxx8qh&.tsrc=rss",
    "verified": false
   }
  ],

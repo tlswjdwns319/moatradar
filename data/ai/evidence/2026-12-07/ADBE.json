@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T09:04:46.019810+00:00",
+ "built_at": "2026-12-07T11:48:25.603634+00:00",
  "items": [
   {
    "data": {},
@@ -1424,6 +1424,28 @@
    "ticker": "ADBE",
    "title": "Jensen Huang Returns To Washington As Nvidia Risks Loom; Adobe And Broadcom Earnings To Keep Investors Clued In",
    "url": "https://stocktwits.com/news-articles/markets/equity/jensen-huang-returns-to-washington-as-nvidia-risks-loom-adobe-and-broadcom-earnings-to-keep-investors-clued-in/cN5WaRUR9tu?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T11:06:46+00:00",
+   "source_id": "src-9ec89c81c8623718",
+   "ticker": "ADBE",
+   "title": "US consumers spent $15.6bn on Cyber Monday in ‘biggest online shopping day of all time’",
+   "url": "https://www.just-style.com/news/us-consumers-spent-15-6bn-on-cyber-monday-in-biggest-online-shopping-day-of-all-time/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T10:51:17+00:00",
+   "source_id": "src-90cdb899950b6523",
+   "ticker": "ADBE",
+   "title": "Stock Futures Mixed As Investors Brace For Fed Decision — MSFT, NVDA, ORCL, SOFI In Focus",
+   "url": "https://stocktwits.com/news-articles/markets/equity/stock-futures-mixed-as-investors-brace-for-fed-decision-msft-nvda-orcl-sofi-in-focus/cN5WWWKR9MP?.tsrc=rss",
    "verified": false
   }
  ],

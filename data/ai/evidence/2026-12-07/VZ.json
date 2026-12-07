@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T09:04:46.019810+00:00",
+ "built_at": "2026-12-07T11:48:25.603634+00:00",
  "items": [
   {
    "data": {},
@@ -1190,6 +1190,17 @@
    "ticker": "VZ",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000732712.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T11:24:52+00:00",
+   "source_id": "src-bb61df4610cfff22",
+   "ticker": "VZ",
+   "title": "Should You Pick Verizon Stock Over Its Rivals?",
+   "url": "https://www.trefis.com/stock/vz/articles/631752/should-you-pick-verizon-stock-over-its-rivals/2026-12-07?.tsrc=rss",
    "verified": false
   }
  ],

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T09:04:46.019810+00:00",
+ "built_at": "2026-12-07T11:48:25.603634+00:00",
  "items": [
   {
    "data": {},
@@ -189,6 +189,28 @@
    "ticker": "VOO",
    "title": "RSP Has Nearly Doubled VOO's 2026 Gain. Should You Switch?",
    "url": "https://www.fool.com/investing/2026/12/02/rsp-has-nearly-doubled-voo-s-2026-gain-should-you-switch/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T11:02:01+00:00",
+   "source_id": "src-eb09d5a3ef90614b",
+   "ticker": "VOO",
+   "title": "If You'd Invested $5,000 in the Vanguard S&P 500 ETF (VOO) in 2016, Here's What You'd Have Today",
+   "url": "https://www.fool.com/investing/2026/12/07/if-invest-usd5000-vanguard-sp-500-etf-voo-2016-what-you-have-today/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T10:04:02+00:00",
+   "source_id": "src-0749b4f43b235973",
+   "ticker": "VOO",
+   "title": "Could Investing $200 per Month in VOO Actually Make You a Millionaire? Here's the Honest Answer.",
+   "url": "https://www.fool.com/investing/2026/12/07/could-investing-200-per-month-in-voo-actually-make-you-a-millionaire-heres-the-honest-answer/?.tsrc=rss",
    "verified": false
   }
  ],

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T09:04:46.019810+00:00",
+ "built_at": "2026-12-07T11:48:25.603634+00:00",
  "items": [
   {
    "data": {},
@@ -1720,6 +1720,171 @@
    "ticker": "NVDA",
    "title": "Investors hope Broadcom earnings can right markets",
    "url": "https://www.thestreet.com/investing/broadcom-faces-a-big-ask-from-investors?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T11:33:02+00:00",
+   "source_id": "src-ecd166a5b7d19737",
+   "ticker": "NVDA",
+   "title": "1 Stock-Split Candidate to Buy Before 2027",
+   "url": "https://www.fool.com/investing/2026/12/07/1-stock-split-candidate-to-buy-before-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T11:30:02+00:00",
+   "source_id": "src-1627e1589c0cf60c",
+   "ticker": "NVDA",
+   "title": "US Equity Investors to Focus on Nvidia as Huang to Testify Before Intelligence Committee, Warsh's Views on Policy Path This Week",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/us-equity-investors-focus-nvidia-113002911.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T11:30:00+00:00",
+   "source_id": "src-914120bd09aa175c",
+   "ticker": "NVDA",
+   "title": "Production AI Scaling, Real-Time Edge Analytics, and Cloud Migrations Drive Global Adoption of Akamai Cloud",
+   "url": "https://finance.yahoo.com/technology/ai/articles/production-ai-scaling-real-time-113000667.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T11:29:08+00:00",
+   "source_id": "src-7eeb8540d92f2122",
+   "ticker": "NVDA",
+   "title": "Is Nvidia A Buy At $139 Before Its Report?",
+   "url": "https://www.trefis.com/stock/nvda/articles/631760/is-nvidia-a-buy-at-139-before-its-report/2026-12-07?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T11:23:49+00:00",
+   "source_id": "src-beeb5e14da59919c",
+   "ticker": "NVDA",
+   "title": "Nvidia Shares Fall 1.3% Following Report of US Investigation Into Former Megaspeed Executive Alice Huang",
+   "url": "https://investorshub.advfn.com/market-news/article/41305/nvidia-shares-fall-1-3-following-report-of-us-investigation-into-former-megaspeed-executive-alice-huang?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T11:23:02+00:00",
+   "source_id": "src-56d308297c744411",
+   "ticker": "NVDA",
+   "title": "Prediction: This Is What $15,000 Split Between Nvidia, SpaceX, and Anthropic Will Be Worth in 2028",
+   "url": "https://www.fool.com/investing/2026/12/07/prediction-this-is-what-usd15-000-split-between-nvidia-spacex-and-anthropic-will-be-worth-in-2028/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T11:20:03+00:00",
+   "source_id": "src-d728693c63225238",
+   "ticker": "NVDA",
+   "title": "Nvidia stock target cut at Citi on stricter U.S. export control",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-target-cut-citi-112003267.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T11:19:02+00:00",
+   "source_id": "src-2f6e975fc91b1ae6",
+   "ticker": "NVDA",
+   "title": "Main Street Capital Has Declared 21 Straight Supplemental Dividends on Top of Its Monthly Check. Here's What $10,000 Earns.",
+   "url": "https://www.fool.com/investing/2026/12/07/main-street-capital-has-declared-21-straight-supplemental-dividends-on-top-of-its-monthly-check-heres-what-10000-earns/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T11:15:02+00:00",
+   "source_id": "src-bde8d5ece667b3cf",
+   "ticker": "NVDA",
+   "title": "1 Reliable Growth ETF I'd Own Even if the Market Crashed Tomorrow",
+   "url": "https://www.fool.com/investing/2026/12/07/1-reliable-growth-etf-i-d-own-even-if-the-market-crashed-tomorrow/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T11:12:16+00:00",
+   "source_id": "src-52ffb1432d988973",
+   "ticker": "NVDA",
+   "title": "Why Did Robinhood Stock Fall?",
+   "url": "https://www.trefis.com/stock/hood/articles/631864/why-did-robinhood-stock-fall-2/2026-12-07?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T11:07:56+00:00",
+   "source_id": "src-bdd3df39536d504d",
+   "ticker": "NVDA",
+   "title": "Federal Reserve, Nvidia Pressure Wall Street Pre-Bell; Asia Off, Europe Flat",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/federal-nvidia-pressure-wall-street-110756298.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T11:07:02+00:00",
+   "source_id": "src-40ca595ccfe024cc",
+   "ticker": "NVDA",
+   "title": "Wall Street’s 2027 Stock Market Forecasts Are In. Here’s Why I’m Ignoring Them.",
+   "url": "https://www.fool.com/investing/2026/12/07/wall-street-s-2027-stock-market-forecasts-are-in-here-s-why-i-m-ignoring-them/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T11:00:00+00:00",
+   "source_id": "src-99e662a5117412a7",
+   "ticker": "NVDA",
+   "title": "Tensor Robocar Reaches Start of Production (SOP) at VinFast Factory",
+   "url": "https://finance.yahoo.com/technology/ai/articles/tensor-robocar-reaches-start-production-110000053.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T10:55:02+00:00",
+   "source_id": "src-a11f4815789e3be4",
+   "ticker": "NVDA",
+   "title": "Nvidia Has Until Dec. 9 to Show Its Reporting Can Be Trusted.",
+   "url": "https://www.fool.com/investing/2026/12/07/nvidia-has-until-dec-9-to-show-its-reporting-can-be-trusted/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T10:52:02+00:00",
+   "source_id": "src-09525a1294f27a72",
+   "ticker": "NVDA",
+   "title": "Amazon vs. Meta: Who Wins the Fight Over AI Shopping Agents?",
+   "url": "https://www.fool.com/investing/2026/12/07/amazon-vs-meta-who-wins-the-fight-over-ai-shopping-agents/?.tsrc=rss",
    "verified": false
   }
  ],

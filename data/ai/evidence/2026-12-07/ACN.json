@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T09:04:46.019810+00:00",
+ "built_at": "2026-12-07T11:48:25.603634+00:00",
  "items": [
   {
    "data": {},
@@ -1356,6 +1356,30 @@
    "ticker": "ACN",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001467373.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T11:30:00+00:00",
+   "source_id": "src-c29cea03e0e14fcf",
+   "ticker": "ACN",
+   "title": "Accenture Appoints Manish Sharma CEO—Americas",
+   "url": "https://finance.yahoo.com/technology/articles/accenture-appoints-manish-sharma-ceo-113000531.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-07",
+   "source_id": "src-22f59d42f44695a3",
+   "ticker": "ACN",
+   "title": "8-K 2026-12-07",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000051/acn-20261206.htm",
    "verified": false
   }
  ],

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T09:04:46.019810+00:00",
+ "built_at": "2026-12-07T11:48:25.603634+00:00",
  "items": [
   {
    "data": {},
@@ -1308,6 +1308,17 @@
    "ticker": "TGT",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000027419.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T11:25:04+00:00",
+   "source_id": "src-8efd637c3c9497cd",
+   "ticker": "TGT",
+   "title": "Costco stock faces a major Wall Street test ahead of earnings",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/costco-stock-faces-major-wall-112504791.html?.tsrc=rss",
    "verified": false
   }
  ],

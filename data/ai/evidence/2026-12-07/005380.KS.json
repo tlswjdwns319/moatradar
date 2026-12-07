@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T09:04:46.019810+00:00",
+ "built_at": "2026-12-07T11:48:25.603634+00:00",
  "items": [
   {
    "data": {},
@@ -567,6 +567,42 @@
    "kind": "market",
    "published_at": "2026-12-07",
    "source_id": "src-0f0595fda49f9a1b",
+   "ticker": "005380.KS",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T11:04:23+00:00",
+   "source_id": "src-91d0626ca81f7503",
+   "ticker": "005380.KS",
+   "title": "LGES battery production hit by cyberattack",
+   "url": "https://www.just-auto.com/news/lges-battery-production-hit-by-cyberattack/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 125876678325.0,
+    "avg_vol20": 466454.15,
+    "bars": 244,
+    "currency": "KRW",
+    "high52": 750000.0,
+    "last_close": 268000.0,
+    "last_date": "2026-12-07",
+    "low52": 247500.0,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.150554675118859,
+    "ret_1m": -0.04114490161001794,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-aa8ce00ddb3daed1",
    "ticker": "005380.KS",
    "title": "시세 요약 2026-12-07",
    "url": null,

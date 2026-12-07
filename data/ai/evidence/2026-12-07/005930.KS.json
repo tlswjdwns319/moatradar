@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T09:04:46.019810+00:00",
+ "built_at": "2026-12-07T11:48:25.603634+00:00",
  "items": [
   {
    "data": {
@@ -651,6 +651,53 @@
    "ticker": "005930.KS",
    "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-12-07",
    "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261207000446",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T11:28:02+00:00",
+   "source_id": "src-c3e9d26f91ef7ccd",
+   "ticker": "005930.KS",
+   "title": "Tech Stocks Just Had Their Steepest Slide in Nearly Two Decades -- UBS Sees Buying Opportunity",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/tech-stocks-just-had-steepest-112802827.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T09:07:54+00:00",
+   "source_id": "src-e7f05e5075e7a103",
+   "ticker": "005930.KS",
+   "title": "Bernstein Slashes Micron Rating, Sees Limited Upside From New Buybacks, Pricing",
+   "url": "https://stocktwits.com/news-articles/markets/equity/bernstein-slashes-micron-rating-sees-limited-upside-from-new-buybacks-price-increases/cN5WfFMR9tU?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 3317533990530.0,
+    "avg_vol20": 17391045.6,
+    "bars": 244,
+    "currency": "KRW",
+    "high52": 362500.0,
+    "last_close": 185500.0,
+    "last_date": "2026-12-07",
+    "low52": 102800.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.6940639269406392,
+    "ret_1m": -0.016958134605193464,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-221ac0888e65b560",
+   "ticker": "005930.KS",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

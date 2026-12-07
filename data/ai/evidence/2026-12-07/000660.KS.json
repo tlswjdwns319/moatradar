@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T09:04:46.019810+00:00",
+ "built_at": "2026-12-07T11:48:25.603634+00:00",
  "items": [
   {
    "data": {},
@@ -611,6 +611,42 @@
    "kind": "market",
    "published_at": "2026-12-07",
    "source_id": "src-b510a2a09078476d",
+   "ticker": "000660.KS",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T09:07:54+00:00",
+   "source_id": "src-3d2b06731725ab1b",
+   "ticker": "000660.KS",
+   "title": "Bernstein Slashes Micron Rating, Sees Limited Upside From New Buybacks, Pricing",
+   "url": "https://stocktwits.com/news-articles/markets/equity/bernstein-slashes-micron-rating-sees-limited-upside-from-new-buybacks-price-increases/cN5WfFMR9tU?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 4647664213350.0,
+    "avg_vol20": 3910970.05,
+    "bars": 244,
+    "currency": "KRW",
+    "high52": 2919000.0,
+    "last_close": 1234000.0,
+    "last_date": "2026-12-07",
+    "low52": 530000.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 1.1386481802426345,
+    "ret_1m": 0.09010600706713778,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T11:48:25.603634+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-b1bd8ee8acc5ea18",
    "ticker": "000660.KS",
    "title": "시세 요약 2026-12-07",
    "url": null,
