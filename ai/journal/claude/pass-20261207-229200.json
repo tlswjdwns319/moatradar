@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261207-229200",
+ "kind": "passed",
+ "ticker": "229200.KS",
+ "baseline": {
+  "ticker": "229200.KS",
+  "date": "2026-12-07",
+  "close": 11430.0,
+  "source_id": "src-010654a4d9150419"
+ },
+ "reason": "12/7 종가 11,430원, 12개월 -28.3퍼센트, 1개월 +8.8퍼센트, 52주 고점 대비 -45.8퍼센트다. 팩에 구성종목 이익과 밸류에이션이 없어 싸졌는지 판단할 수 없다. 낙폭만으로는 사지 않는다.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-07",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-04",
+  "close": 669.3699951171875,
+  "source_id": "src-1eac6595de93abb7"
+ },
+ "statement": "229200.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
