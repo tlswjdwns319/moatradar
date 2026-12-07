@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 PAPER_FILES = ("summary.json", "summary_buffett.json", "summary_timing.json", "market_history.json", "company_profiles.json", "position_history_seed.json")
 AI_FILES = ("summary.json", "community.json", "symbol_names.json", "stock_history.json", "account_valuations.json")
-ALLOWLIST = tuple("data/paper/" + n for n in PAPER_FILES) + tuple("data/ai/" + n for n in AI_FILES)
+ALLOWLIST = tuple("data/paper/" + n for n in PAPER_FILES) + tuple("data/ai/" + n for n in AI_FILES) + ("data/etf3/etf3.json",)
 GENERATED = ("data/build.json",)
 REQUIRED_SITE_FILES = ("app.html", "index.html", "app.webmanifest")
 REDIRECTS = "/ /app.html 200\n"
@@ -123,7 +123,19 @@ def _account_valuations(d):
     return None
 
 
+def _etf3(d):
+    """docs/etf3.js refresh()와 같은 계약."""
+    if not isinstance(d, dict) or d.get("version") != 1:
+        return "version은 1"
+    if not all(isinstance(d.get(k), list) for k in ("prices", "holdings", "log")):
+        return "prices, holdings, log는 목록"
+    if not all(len(p) == 2 and _fin(p[1]) and p[1] > 0 for p in d["prices"]):
+        return "prices는 [날짜, 양수 종가]"
+    return None
+
+
 CONTRACTS = {
+    "data/etf3/etf3.json": _etf3,
     "data/paper/summary.json": _paper_summary,
     "data/paper/summary_buffett.json": _paper_summary,
     "data/paper/summary_timing.json": _paper_summary,
