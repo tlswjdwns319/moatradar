@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T07:45:51.266610+00:00",
+ "built_at": "2026-12-07T09:04:46.019810+00:00",
  "items": [
   {
    "data": {
@@ -580,6 +580,77 @@
    "ticker": "005930.KS",
    "title": "Micron Stocks Drop 5.61% as AI Chip Rout Erases Thursday's Rally",
    "url": "https://finance.yahoo.com/technology/ai/articles/micron-stocks-drop-5-61-190431476.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T09:04:46.019810+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T08:06:05+00:00",
+   "source_id": "src-865abb5dedeeacda",
+   "ticker": "005930.KS",
+   "title": "Samsung And SK Hynix Reportedly Face Pricier Parts — China’s Micron Rival Tops AI Memory Yield Estimates",
+   "url": "https://stocktwits.com/news-articles/markets/equity/samsung-skhynix-pricier-parts-china-micron-rival-tops-ai-memory-yield-estimates/cN5Wab5R9tM?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T09:04:46.019810+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T08:03:02+00:00",
+   "source_id": "src-774369b79745c049",
+   "ticker": "005930.KS",
+   "title": "Modexus shares jump 53% in overnight trading on reported $15 billion Samsung deal",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/modexus-shares-jump-53-overnight-080302351.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T09:04:46.019810+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T07:51:59+00:00",
+   "source_id": "src-2a4a8f4cc482897d",
+   "ticker": "005930.KS",
+   "title": "Modexus shares surge on report of Samsung in talks to buy it",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/modexus-shares-surge-report-samsung-075159330.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 3325653390455.0,
+    "avg_vol20": 17434815.95,
+    "bars": 244,
+    "currency": "KRW",
+    "high52": 362500.0,
+    "last_close": 185500.0,
+    "last_date": "2026-12-07",
+    "low52": 102800.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.6940639269406392,
+    "ret_1m": -0.016958134605193464,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T09:04:46.019810+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-0d6d0cabc597adab",
+   "ticker": "005930.KS",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-07T09:04:46.019810+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-07",
+   "source_id": "src-503dbc0cb9aa8064",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-12-07",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261207000446",
    "verified": false
   }
  ],

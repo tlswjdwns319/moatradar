@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T07:45:51.266610+00:00",
+ "built_at": "2026-12-07T09:04:46.019810+00:00",
  "items": [
   {
    "data": {
@@ -339,6 +339,31 @@
    "ticker": "095610.KQ",
    "title": "단일판매ㆍ공급계약체결(자율공시) 2026-12-07",
    "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261207900631",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 26746476955.0,
+    "avg_vol20": 310258.15,
+    "bars": 244,
+    "currency": "KRW",
+    "high52": 217500.0,
+    "last_close": 88200.0,
+    "last_date": "2026-12-07",
+    "low52": 36500.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 1.2586427656850194,
+    "ret_1m": 0.13367609254498714,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T09:04:46.019810+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-e09048bea1a0548c",
+   "ticker": "095610.KQ",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

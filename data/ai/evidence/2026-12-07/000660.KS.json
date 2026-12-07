@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T07:45:51.266610+00:00",
+ "built_at": "2026-12-07T09:04:46.019810+00:00",
  "items": [
   {
    "data": {},
@@ -553,6 +553,64 @@
    "kind": "market",
    "published_at": "2026-12-07",
    "source_id": "src-517e1ae7287421e7",
+   "ticker": "000660.KS",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T09:04:46.019810+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T08:09:58+00:00",
+   "source_id": "src-67f9660df6606ba4",
+   "ticker": "000660.KS",
+   "title": "SK hynix (KOSE:A000660) Shares Slide As AI Demand Doubts Clash With 2027 Output Cover",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/sk-hynix-kose-a000660-shares-080958175.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T09:04:46.019810+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T08:06:05+00:00",
+   "source_id": "src-aabeea80ca75e88a",
+   "ticker": "000660.KS",
+   "title": "Samsung And SK Hynix Reportedly Face Pricier Parts — China’s Micron Rival Tops AI Memory Yield Estimates",
+   "url": "https://stocktwits.com/news-articles/markets/equity/samsung-skhynix-pricier-parts-china-micron-rival-tops-ai-memory-yield-estimates/cN5Wab5R9tM?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T09:04:46.019810+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T07:54:31+00:00",
+   "source_id": "src-437612439379090d",
+   "ticker": "000660.KS",
+   "title": "BofA sees global memory demand running strong till 2030",
+   "url": "https://finance.yahoo.com/technology/articles/bofa-sees-global-memory-demand-075431056.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 4653571926650.0,
+    "avg_vol20": 3915757.5,
+    "bars": 244,
+    "currency": "KRW",
+    "high52": 2919000.0,
+    "last_close": 1234000.0,
+    "last_date": "2026-12-07",
+    "low52": 530000.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 1.1386481802426345,
+    "ret_1m": 0.09010600706713778,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T09:04:46.019810+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-b510a2a09078476d",
    "ticker": "000660.KS",
    "title": "시세 요약 2026-12-07",
    "url": null,

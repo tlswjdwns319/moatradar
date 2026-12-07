@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T07:45:51.266610+00:00",
+ "built_at": "2026-12-07T09:04:46.019810+00:00",
  "items": [
   {
    "data": {},
@@ -1548,6 +1548,17 @@
    "ticker": "CSCO",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000858877.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T09:04:46.019810+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T07:09:00+00:00",
+   "source_id": "src-55448673291f72b7",
+   "ticker": "CSCO",
+   "title": "Zacks.com featured highlights include Cisco, Millicom and Woodward",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/zacks-com-featured-highlights-cisco-070900758.html?.tsrc=rss",
    "verified": false
   }
  ],

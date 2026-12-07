@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T07:45:51.266610+00:00",
+ "built_at": "2026-12-07T09:04:46.019810+00:00",
  "items": [
   {
    "data": {},
@@ -1665,6 +1665,61 @@
    "ticker": "NVDA",
    "title": "Nvidia stock falls as 23-hour U.S. trading kicks off ahead of a classified Jensen Huang hearing and the Fed’s last meeting of the year",
    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-falls-23-hour-025341642.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T09:04:46.019810+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T08:35:00+00:00",
+   "source_id": "src-bb334fe52c9a0f02",
+   "ticker": "NVDA",
+   "title": "European shares slip as Nvidia jitters, central bank rate-hike week weigh",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/european-shares-slip-nvidia-jitters-083500716.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T09:04:46.019810+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T08:19:26+00:00",
+   "source_id": "src-fd4c86941bc72174",
+   "ticker": "NVDA",
+   "title": "Tech Turmoil to Roll Into This Week: Market Analysis",
+   "url": "https://finance.yahoo.com/video/tech-turmoil-roll-week-market-081926906.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T09:04:46.019810+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T08:10:00+00:00",
+   "source_id": "src-f67a7dec1575f0b4",
+   "ticker": "NVDA",
+   "title": "Advantest Introduces ACS Edge 4.0 to Power the AI-Driven Test Cell Built on NVIDIA Grace Blackwell",
+   "url": "https://finance.yahoo.com/technology/ai/articles/advantest-introduces-acs-edge-4-081000704.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T09:04:46.019810+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T08:07:17+00:00",
+   "source_id": "src-0f9fb32aabfe2c2c",
+   "ticker": "NVDA",
+   "title": "Jensen Huang Returns To Washington As Nvidia Risks Loom; Adobe And Broadcom Earnings To Keep Investors Clued In",
+   "url": "https://stocktwits.com/news-articles/markets/equity/jensen-huang-returns-to-washington-as-nvidia-risks-loom-adobe-and-broadcom-earnings-to-keep-investors-clued-in/cN5WaRUR9tu?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T09:04:46.019810+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T04:07:00+00:00",
+   "source_id": "src-32a8ed9836252b8c",
+   "ticker": "NVDA",
+   "title": "Investors hope Broadcom earnings can right markets",
+   "url": "https://www.thestreet.com/investing/broadcom-faces-a-big-ask-from-investors?.tsrc=rss",
    "verified": false
   }
  ],
