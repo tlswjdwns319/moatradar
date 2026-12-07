@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-07T18:39:19.726287+00:00",
+ "generated_at": "2026-12-07T20:09:36.495472+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -5161,6 +5161,31 @@
     "statement": "TXN를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "TXN"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 64.87999725341797,
+     "date": "2026-12-04",
+     "source_id": "src-8b97c24903b32332",
+     "ticker": "BMY"
+    },
+    "benchmark": {
+     "close": 669.3699951171875,
+     "date": "2026-12-04",
+     "source_id": "src-1eac6595de93abb7",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261208-bmy",
+    "kind": "passed",
+    "made_at": "2026-12-08",
+    "rationale": null,
+    "reason": "3년 평균 FCF 수익률 9.9퍼센트와 12개월 +24.4퍼센트(VOO +6.2퍼센트)는 매력이다. 그런데 2026년 9개월 FCF 76.8억달러를 단순 연환산하면 102억달러로 2025년 128억달러보다 20퍼센트 낮고(계절성 미보정), 부채가 자본 대비 커 레버리지 점수 0이다. 특허 만료 영향이 팩에 없어 내 점수 62 유지. 보류.",
+    "statement": "BMY를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "BMY"
    },
    {
     "account_id": "claude",
