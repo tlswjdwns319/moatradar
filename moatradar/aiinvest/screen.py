@@ -231,7 +231,9 @@ def evaluate(pack):
     if industry == "financial_or_real_estate":
         comp.update(fcf_conversion=None, leverage=None)
         model = "industry_model_required"
-    for i in _items(pack, "market"):
+    # 같은 팩에 시세가 여러 개면 joint_queue.observed_prices와 같은 최신 수집분 하나만 본다(옛 종가로 대신하지 않는다).
+    quotes = _items(pack, "market")
+    for i in ([max(quotes, key=lambda x: x.get("fetched_at") or "")] if quotes else []):
         d = i.get("data") or {}
         if _all_ok(d.get("last_close"), d.get("high52"), d.get("low52")) and d["high52"] > d["low52"]:
             pos = (d["last_close"] - d["low52"]) / (d["high52"] - d["low52"])
@@ -243,7 +245,6 @@ def evaluate(pack):
                 comp["fcf_valuation"] = _scale(yield_pct, *VALUE_YIELD_BAND)
                 valuation = {"fcf_yield_pct": round(yield_pct, 2), "share_basis": basis,
                              "valuation_score": round(comp["fcf_valuation"], 1)}
-            break
     known = {k: v for k, v in comp.items() if v is not None}
     verified = sum(weights[k] for k in known)
     cov = verified / sum(weights.values())
