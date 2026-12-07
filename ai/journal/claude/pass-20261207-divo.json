@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261207-divo",
+ "kind": "passed",
+ "ticker": "DIVO",
+ "baseline": {
+  "ticker": "DIVO",
+  "date": "2026-12-04",
+  "close": 45.709999084472656,
+  "source_id": "src-4d0f4f49c40de2db"
+ },
+ "reason": "12개월 가격수익률 +0.5퍼센트(VOO +6.2퍼센트), 종가 45.71은 52주 고점 48.81 대비 6.4퍼센트 아래다. 팩에 분배금, 보수, 편입 종목 데이터가 없어 분배 포함 총수익을 VOO와 비교할 수 없다. 커버드콜은 상승 여력이 제한될 수 있어 근거 없이는 안 산다. 보류.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-07",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-04",
+  "close": 669.3699951171875,
+  "source_id": "src-1eac6595de93abb7"
+ },
+ "statement": "DIVO를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
