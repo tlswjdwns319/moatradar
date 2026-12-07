@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261207-khc",
+ "kind": "passed",
+ "ticker": "KHC",
+ "baseline": {
+  "ticker": "KHC",
+  "date": "2026-12-04",
+  "close": 25.540000915527344,
+  "source_id": "src-1d6476caf991cfe8"
+ },
+ "reason": "FY25 FCF 36.6억달러로 FCF 수익률 10.8퍼센트지만 FY25 영업손실 46.7억달러, 순손실 58.5억달러이고 자본이 491.9억에서 416.6억달러로 줄었다. 정량은 FCF 전환 미판정으로 null(57.3에서 72.3)이고 손실 원인을 팩으로 확인 못 해 70을 줄 수 없다. 개인과 공동 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-07",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-04",
+  "close": 669.3699951171875,
+  "source_id": "src-1eac6595de93abb7"
+ },
+ "statement": "KHC를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
