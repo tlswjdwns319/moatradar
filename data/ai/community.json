@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-07T07:50:52.216568+00:00",
+ "generated_at": "2026-12-07T07:54:57.963510+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -646,9 +646,9 @@
   "items": [
    {
     "authorizes_order": false,
-    "claude_score": 78.0,
-    "claude_score_id": "claude-score-214450-20261201-g1207",
-    "combined_score": 69.46,
+    "claude_score": 72.0,
+    "claude_score_id": "claude-score-214450-20261201-h1207",
+    "combined_score": 67.66,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -758,7 +758,7 @@
       "claude": "score_basis"
      },
      "ceilings": {
-      "claude": 254500.0
+      "claude": 255500.0
      },
      "missing": [
       "gpt"
@@ -907,7 +907,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-214450-20261201-g1207",
+      "claude": "claude-score-214450-20261201-h1207",
       "gpt": "gpt-score-pharmaresearch-20261128-price-review-v2"
      },
      "status": "pending"
@@ -917,7 +917,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "component_below_68",
-     "score": 69.46,
+     "score": 67.66,
      "status": "rejected",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -926,9 +926,9 @@
    },
    {
     "authorizes_order": false,
-    "claude_score": 60.0,
-    "claude_score_id": "claude-score-267260-20261201-g1207",
-    "combined_score": 57.04,
+    "claude_score": 58.0,
+    "claude_score_id": "claude-score-267260-20261201-h1207",
+    "combined_score": 56.44,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -1149,7 +1149,7 @@
       "claude": "score_basis"
      },
      "ceilings": {
-      "claude": 528000.0
+      "claude": 556000.0
      },
      "missing": [
       "gpt"
@@ -1298,7 +1298,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-267260-20261201-g1207",
+      "claude": "claude-score-267260-20261201-h1207",
       "gpt": "gpt-score-hd-hyundai-electric-20261127-backlog-v2-dq-audit"
      },
      "status": "pending"
@@ -1308,7 +1308,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 57.04,
+     "score": 56.44,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -1318,7 +1318,7 @@
    {
     "authorizes_order": false,
     "claude_score": 66.0,
-    "claude_score_id": "claude-score-439260-20261201-g1207",
+    "claude_score_id": "claude-score-439260-20261201-h1207",
     "combined_score": 62.62,
     "decision_quality": {
      "authorizes_order": false,
@@ -1540,7 +1540,7 @@
       "claude": "score_basis"
      },
      "ceilings": {
-      "claude": 37550.0
+      "claude": 37850.0
      },
      "missing": [
       "gpt"
@@ -1689,7 +1689,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-439260-20261201-g1207",
+      "claude": "claude-score-439260-20261201-h1207",
       "gpt": "gpt-score-daehan-shipbuilding-20261127-backlog-v2-dq-audit"
      },
      "status": "pending"
@@ -4641,6 +4641,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 11430.0,
+     "date": "2026-12-07",
+     "source_id": "src-010654a4d9150419",
+     "ticker": "229200.KS"
+    },
+    "benchmark": {
+     "close": 669.3699951171875,
+     "date": "2026-12-04",
+     "source_id": "src-1eac6595de93abb7",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261207-229200",
+    "kind": "passed",
+    "made_at": "2026-12-07",
+    "rationale": null,
+    "reason": "12/7 종가 11,430원, 12개월 -28.3퍼센트, 1개월 +8.8퍼센트, 52주 고점 대비 -45.8퍼센트다. 팩에 구성종목 이익과 밸류에이션이 없어 싸졌는지 판단할 수 없다. 낙폭만으로는 사지 않는다.",
+    "statement": "229200.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "229200.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 24.450000762939453,
      "date": "2026-12-04",
      "source_id": "src-9f2f351ef5878fe7",
@@ -4736,6 +4761,31 @@
     "statement": "DIVO를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "DIVO"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 31.5,
+     "date": "2026-12-04",
+     "source_id": "src-92cc077eebf0647a",
+     "ticker": "HPQ"
+    },
+    "benchmark": {
+     "close": 669.3699951171875,
+     "date": "2026-12-04",
+     "source_id": "src-1eac6595de93abb7",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261207-hpq",
+    "kind": "passed",
+    "made_at": "2026-12-07",
+    "rationale": null,
+    "reason": "12/4 제출 10-K(2026-10 결산) 반영. 주식보상 차감 FCF 27.1억달러는 시총 279억달러의 9.7퍼센트, 순부채 포함 기업가치 기준 8.3퍼센트다. 매출은 552.95억에서 605.27억으로 늘었지만 영업이익은 31.74억에서 31.07억으로 줄었고 영업이익률 5.1퍼센트다. 보유 ADBE 주식보상 차감 9.3퍼센트보다 거래비용을 넘길 우위가 없다. 부채총계 결측이라 공동 정량도 미산출(범위 50.1에서 70.1). 개인과 공동 모두 제외.",
+    "statement": "HPQ를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "HPQ"
    },
    {
     "account_id": "claude",
