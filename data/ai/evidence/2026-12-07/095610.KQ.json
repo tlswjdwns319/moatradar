@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T01:46:22.845542+00:00",
+ "built_at": "2026-12-07T07:45:51.266610+00:00",
  "items": [
   {
    "data": {
@@ -301,6 +301,44 @@
    "ticker": "095610.KQ",
    "title": "DART industry classification",
    "url": "https://opendart.fss.or.kr/guide/main.do",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 26711946655.0,
+    "avg_vol20": 309866.65,
+    "bars": 244,
+    "currency": "KRW",
+    "high52": 217500.0,
+    "last_close": 88200.0,
+    "last_date": "2026-12-07",
+    "low52": 36500.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 1.2586427656850194,
+    "ret_1m": 0.13367609254498714,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T07:45:51.266610+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-c4db973a89fcc567",
+   "ticker": "095610.KQ",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "단일판매ㆍ공급계약체결(자율공시)"
+   },
+   "fetched_at": "2026-12-07T07:45:51.266610+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-07",
+   "source_id": "src-adbe22f4b991196b",
+   "ticker": "095610.KQ",
+   "title": "단일판매ㆍ공급계약체결(자율공시) 2026-12-07",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261207900631",
    "verified": false
   }
  ],

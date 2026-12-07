@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T01:46:22.845542+00:00",
+ "built_at": "2026-12-07T07:45:51.266610+00:00",
  "items": [
   {
    "data": {
@@ -520,6 +520,66 @@
    "ticker": "005930.KS",
    "title": "DART industry classification",
    "url": "https://opendart.fss.or.kr/guide/main.do",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T07:45:51.266610+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T02:58:00+00:00",
+   "source_id": "src-2ea054d6e36ee921",
+   "ticker": "005930.KS",
+   "title": "Brandstars \"2026 Korean wave luxury brands\" was announced",
+   "url": "https://finance.yahoo.com/media-advertising/articles/brandstars-2026-korean-wave-luxury-025800030.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 3324749606630.0,
+    "avg_vol20": 17429943.8,
+    "bars": 244,
+    "currency": "KRW",
+    "high52": 362500.0,
+    "last_close": 185500.0,
+    "last_date": "2026-12-07",
+    "low52": 102800.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.6940639269406392,
+    "ret_1m": -0.016958134605193464,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T07:45:51.266610+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-077e0e26a0129a3b",
+   "ticker": "005930.KS",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "조회공시요구(풍문또는보도)에대한답변(미확정)"
+   },
+   "fetched_at": "2026-12-07T07:45:51.266610+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-07",
+   "source_id": "src-cc0f8a4624147d0c",
+   "ticker": "005930.KS",
+   "title": "조회공시요구(풍문또는보도)에대한답변(미확정) 2026-12-07",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261207800533",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T07:45:51.266610+00:00",
+   "kind": "news",
+   "published_at": "2026-12-04T19:04:31+00:00",
+   "source_id": "src-32559dc55b00b7da",
+   "ticker": "005930.KS",
+   "title": "Micron Stocks Drop 5.61% as AI Chip Rout Erases Thursday's Rally",
+   "url": "https://finance.yahoo.com/technology/ai/articles/micron-stocks-drop-5-61-190431476.html?.tsrc=rss",
    "verified": false
   }
  ],

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T01:46:22.845542+00:00",
+ "built_at": "2026-12-07T07:45:51.266610+00:00",
  "items": [
   {
    "data": {},
@@ -509,6 +509,42 @@
    "ticker": "005380.KS",
    "title": "DART industry classification",
    "url": "https://opendart.fss.or.kr/guide/main.do",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T07:45:51.266610+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T02:58:00+00:00",
+   "source_id": "src-8646c72506d622ef",
+   "ticker": "005380.KS",
+   "title": "Brandstars \"2026 Korean wave luxury brands\" was announced",
+   "url": "https://finance.yahoo.com/media-advertising/articles/brandstars-2026-korean-wave-luxury-025800030.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 126234994325.0,
+    "avg_vol20": 467791.15,
+    "bars": 244,
+    "currency": "KRW",
+    "high52": 750000.0,
+    "last_close": 268000.0,
+    "last_date": "2026-12-07",
+    "low52": 247500.0,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.150554675118859,
+    "ret_1m": -0.04114490161001794,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T07:45:51.266610+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-643ea4201a819746",
+   "ticker": "005380.KS",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

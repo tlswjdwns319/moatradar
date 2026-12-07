@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T01:46:22.845542+00:00",
+ "built_at": "2026-12-07T07:45:51.266610+00:00",
  "items": [
   {
    "data": {},
@@ -1506,6 +1506,17 @@
    "ticker": "PYPL",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001633917.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T07:45:51.266610+00:00",
+   "kind": "news",
+   "published_at": "2026-12-05T23:33:04+00:00",
+   "source_id": "src-f516a3dec17a99bf",
+   "ticker": "PYPL",
+   "title": "VTI Owns About 3,500 Stocks. This S&P Fund Owns About 1,500 for the Same 0.03% Fee",
+   "url": "https://247wallst.com/investing/etf/2026/12/05/vti-owns-about-3500-stocks-this-sp-fund-owns-about-1500-for-the-same-0-03-fee/?.tsrc=rss",
    "verified": false
   }
  ],

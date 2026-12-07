@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T01:46:22.845542+00:00",
+ "built_at": "2026-12-07T07:45:51.266610+00:00",
  "items": [
   {
    "data": {},
@@ -520,6 +520,42 @@
    "ticker": "000660.KS",
    "title": "DART industry classification",
    "url": "https://opendart.fss.or.kr/guide/main.do",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T07:45:51.266610+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T05:34:46+00:00",
+   "source_id": "src-a8b1c6a790375e7e",
+   "ticker": "000660.KS",
+   "title": "AI chip pullback risks: the stocks most exposed to further downside",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/ai-chip-pullback-risks-stocks-053446954.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 4653005150450.0,
+    "avg_vol20": 3915298.2,
+    "bars": 244,
+    "currency": "KRW",
+    "high52": 2919000.0,
+    "last_close": 1234000.0,
+    "last_date": "2026-12-07",
+    "low52": 530000.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 1.1386481802426345,
+    "ret_1m": 0.09010600706713778,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-07T07:45:51.266610+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-517e1ae7287421e7",
+   "ticker": "000660.KS",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

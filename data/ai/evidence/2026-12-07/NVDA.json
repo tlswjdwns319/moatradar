@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T01:46:22.845542+00:00",
+ "built_at": "2026-12-07T07:45:51.266610+00:00",
  "items": [
   {
    "data": {},
@@ -1500,6 +1500,171 @@
    "ticker": "NVDA",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001045810.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T07:45:51.266610+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T07:05:15+00:00",
+   "source_id": "src-019de93f510f9366",
+   "ticker": "NVDA",
+   "title": "NVDA Slips After South Korean Cloud Hack Linked To GPU Flaw — CEO Jensen Huang Faces Another Congressional Hearing",
+   "url": "https://stocktwits.com/news-articles/markets/equity/nvda-slips-after-south-korean-cloud-hack-linked-to-gpu-flaw-ceo-jensen-huang-faces-another-congressional-hearing/cN5WJWgR9to?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T07:45:51.266610+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T06:23:38+00:00",
+   "source_id": "src-8d4b179b70c3d0fb",
+   "ticker": "NVDA",
+   "title": "Taiwan stocks slide as Nvidia reviews shipments, AI outlook weakens",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/taiwan-stocks-slide-nvidia-reviews-062338674.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T07:45:51.266610+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T05:55:05+00:00",
+   "source_id": "src-674f618fc67445ea",
+   "ticker": "NVDA",
+   "title": "Nvidia’s China Chip Troubles Deepen as Taiwan Teams Up With US to Probe Suspected Illegal AI Server Shipments: ‘Highly Concerned’",
+   "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-china-chip-troubles-deepen-055505851.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T07:45:51.266610+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T05:34:46+00:00",
+   "source_id": "src-23904fdbf2cece83",
+   "ticker": "NVDA",
+   "title": "AI chip pullback risks: the stocks most exposed to further downside",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/ai-chip-pullback-risks-stocks-053446954.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T07:45:51.266610+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T05:17:50+00:00",
+   "source_id": "src-db08a3dd535c65f9",
+   "ticker": "NVDA",
+   "title": "3 AI Infrastructure Stocks Retail Investors May Watch as Nvidia China Pressure Grows",
+   "url": "https://finance.yahoo.com/technology/ai/articles/3-ai-infrastructure-stocks-retail-051750684.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T07:45:51.266610+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T05:15:49+00:00",
+   "source_id": "src-6f7185cf3dec82a6",
+   "ticker": "NVDA",
+   "title": "NVDA Vs. AMD: Why This Analyst Sees Nvidia Maintaining Its AI Chip Dominance Over AMD",
+   "url": "https://stocktwits.com/news-articles/markets/equity/nvda-vs-amd-nvidia-its-ai-chip-dominance-jensen-huang-demand/cN5WE0KR9t1?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T07:45:51.266610+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T05:02:17+00:00",
+   "source_id": "src-3044d234b52c8b41",
+   "ticker": "NVDA",
+   "title": "Asian shares mostly decline as caution sets in over AI-related shares",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-shares-trade-mixed-caution-050217810.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T07:45:51.266610+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T04:56:02+00:00",
+   "source_id": "src-0c4c254a43bdcac3",
+   "ticker": "NVDA",
+   "title": "Broadcom Reports Dec. 9. History Says What the Stock Usually Does the Month After Its December Report.",
+   "url": "https://www.fool.com/investing/2026/12/06/broadcom-reports-dec-9-history-says-what-the-stock-usually-does-the-month-after-its-december-report/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T07:45:51.266610+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T04:50:45+00:00",
+   "source_id": "src-200a33f26c99862c",
+   "ticker": "NVDA",
+   "title": "Trump demands giant Fed rate cuts as Warsh faces another hike",
+   "url": "https://www.thestreet.com/fed/trump-fed-rate-cuts-kevin-warsh-interest-rate-hike?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T07:45:51.266610+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T04:09:17+00:00",
+   "source_id": "src-3feae5f26d61aafe",
+   "ticker": "NVDA",
+   "title": "Dow Jones Futures Fall As 23-Hour Stock Trading Begins; Nvidia In Focus",
+   "url": "https://finance.yahoo.com/m/2a4af5f2-5e3e-3b8f-a403-909c0670157a/dow-jones-futures-fall-as.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T07:45:51.266610+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T03:52:27+00:00",
+   "source_id": "src-79a2877ffca047e7",
+   "ticker": "NVDA",
+   "title": "Dow, S&P 500 Futures, Nasdaq Futures Slip As Fed Rate Decision, 23-Hour Trading Launch, Nvidia Fallout Set Week’s Agenda: MSTR, GLXY, IONQ, USO In Focus",
+   "url": "https://stocktwits.com/news-articles/markets/equity/dow-nasdaq-sp500-futures-slip-fed-nvidia-23-hour-trading/cN5WPeeR9tL?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T07:45:51.266610+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T03:19:24+00:00",
+   "source_id": "src-2cdf203f51fedf64",
+   "ticker": "NVDA",
+   "title": "INFQ, IONQ Stocks Rise Overnight: Two Quantum Computing Companies Won $34M In UK Government Contracts",
+   "url": "https://stocktwits.com/news-articles/markets/equity/infq-ionq-stocks-quantum-computing-infleqtion-ionq-uk-government-contracts/cN5W2QyR9tW?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T07:45:51.266610+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T03:10:32+00:00",
+   "source_id": "src-dbd32366a953fbda",
+   "ticker": "NVDA",
+   "title": "Chamath Palihapitiya Bets Against Crypto As AI Advances — Burry Points To NVDA Jitters And Says Bitcoin Isn’t Worth $1K",
+   "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/chamath-palihapitiya-bets-against-crypto-burry-nvda-jitters-bitcoin-worth/cN5W25lR9tg?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T07:45:51.266610+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T02:53:52+00:00",
+   "source_id": "src-08ff73c7a2ac9e52",
+   "ticker": "NVDA",
+   "title": "Nasdaq, NYSE Shift To 23-Hour Trading In Wall Street’s Biggest Overhaul Since 1985: SpaceX, Tesla Shares Rise, Nvidia Stock Slips",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-nyse-shift-23-hour-025352212.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-07T07:45:51.266610+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T02:53:41+00:00",
+   "source_id": "src-30e0ebd2ed575f7e",
+   "ticker": "NVDA",
+   "title": "Nvidia stock falls as 23-hour U.S. trading kicks off ahead of a classified Jensen Huang hearing and the Fed’s last meeting of the year",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-falls-23-hour-025341642.html?.tsrc=rss",
    "verified": false
   }
  ],
