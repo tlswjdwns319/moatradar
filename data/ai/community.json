@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-07T03:43:46.753411+00:00",
+ "generated_at": "2026-12-07T04:53:40.456666+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -4463,6 +4463,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 1253000.0,
+     "date": "2026-12-04",
+     "source_id": "src-27226742cdb091f2",
+     "ticker": "000660.KS"
+    },
+    "benchmark": {
+     "close": 669.3699951171875,
+     "date": "2026-12-04",
+     "source_id": "src-1eac6595de93abb7",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261207-000660",
+    "kind": "passed",
+    "made_at": "2026-12-07",
+    "rationale": null,
+    "reason": "2025 FCF는 영업현금 53.4조에서 설비투자 27.5조를 뺀 25.9조원이지만 2023년 -4.0조를 포함한 3년 평균은 약 11.9조원이라 시총 약 879조원(1253000 곱하기 유통 7.02억주) 대비 1.35퍼센트다. 정량 53.5로 하한 68 미달이고 12개월 +117퍼센트 뒤라 가격 매력도 약하다. 개인과 공동 모두 제외.",
+    "statement": "000660.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "000660.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 269500.0,
      "date": "2026-12-04",
      "source_id": "src-ec8cf5083528e487",
@@ -4533,6 +4558,56 @@
     "statement": "062040.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "062040.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 93100.0,
+     "date": "2026-12-04",
+     "source_id": "src-872628102897dd67",
+     "ticker": "095610.KQ"
+    },
+    "benchmark": {
+     "close": 82330.0,
+     "date": "2026-12-04",
+     "source_id": "src-2aff03b62e5037f2",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261207-095610",
+    "kind": "passed",
+    "made_at": "2026-12-07",
+    "rationale": null,
+    "reason": "스크린 53.4로 70 미만이다. FCF는 2023년 112억, 2024년 -243억, 2025년 495억원이라 3년 평균 수익률 0.74퍼센트(종가 93100 곱하기 1773만주)이고 2025년만 봐도 약 3.0퍼센트다. 순차입금 약 836억원이며 12개월 +138퍼센트 올랐다. 11/26 자사주 신탁과 소각 공시는 제목만 확인했다. 개인과 공동 모두 제외.",
+    "statement": "095610.KQ를 KODEX 200 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "095610.KQ"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 24.450000762939453,
+     "date": "2026-12-04",
+     "source_id": "src-9f2f351ef5878fe7",
+     "ticker": "CMCSA"
+    },
+    "benchmark": {
+     "close": 669.3699951171875,
+     "date": "2026-12-04",
+     "source_id": "src-1eac6595de93abb7",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261207-cmcsa",
+    "kind": "passed",
+    "made_at": "2026-12-07",
+    "rationale": null,
+    "reason": "2025년 FCF 218.9억달러(영업현금 336.4억 빼기 설비투자 117.5억), 2026년 9개월 145.8억달러로 현금흐름은 크다. 그러나 옛 주식수를 뺀 뒤 팩에 현재 주식수가 없어 시총과 FCF 수익률을 확정 못 하고, 총부채도 결측이라 스크린 점수가 null(가능 범위 69.1에서 89.1)이다. 가격과 빚을 못 재는 상태라 개인과 공동 모두 제외.",
+    "statement": "CMCSA를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "CMCSA"
    },
    {
     "account_id": "claude",
@@ -4633,6 +4708,31 @@
     "statement": "QCOM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "QCOM"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 35.709999084472656,
+     "date": "2026-12-04",
+     "source_id": "src-2783e8d8fe7a5d54",
+     "ticker": "SCHD"
+    },
+    "benchmark": {
+     "close": 669.3699951171875,
+     "date": "2026-12-04",
+     "source_id": "src-1eac6595de93abb7",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261207-schd",
+    "kind": "passed",
+    "made_at": "2026-12-07",
+    "rationale": null,
+    "reason": "12개월 +28.9퍼센트(VOO +6.2퍼센트)로 52주 고점 36.21 대비 1.4퍼센트 아래다. 팩에는 시세와 뉴스 제목만 있고 분배율, 보수, 편입 종목 데이터가 없어 VOO 대비 기대수익을 계산할 수 없다. 지난 상대 강세만으로는 사지 않는다. 보류.",
+    "statement": "SCHD를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "SCHD"
    },
    {
     "account_id": "gpt",
