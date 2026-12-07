@@ -240,6 +240,9 @@ def parse_sec_extra(j, ticker, fetched_at):
     shares = (((facts.get("dei") or {}).get("EntityCommonStockSharesOutstanding") or {}).get("units") or {}).get("shares", [])
     sh = max((u for u in shares if u.get("end") and u.get("val") is not None),
              key=lambda u: (u["end"], u.get("filed", "")), default=None)
+    # 주식 종류가 여럿인 회사는 dei 합계가 옛날에서 멈춘다. 연간 보고 주기를 넘긴 값은 싣지 않는다.
+    if sh and (date.fromisoformat(fetched_at[:10]) - date.fromisoformat(sh["end"])).days > 400:
+        sh = None
     gaap = facts.get("us-gaap") or {}
     candidates = {name: [u for u in _sec_rows(gaap, name, "10-Q")
                           if _duration(u) is not None and 0 < _duration(u) <= 380]
