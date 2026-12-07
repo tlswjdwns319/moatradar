@@ -77,7 +77,7 @@ function buys(s){
 
 function render(){
   if(!root)return;
-  const head='<div class="hd"><b>TIGER 미국3개지수액티브</b><button class="chip" data-act="close">닫기</button></div>';
+  const head='<div class="hd"><b>TIGER 미국3개지수액티브</b><a class="chip" href="./etf3">전체 계산기</a><button class="chip" data-act="close">닫기</button></div>';
   if(!data){root.firstChild.innerHTML=head+`<div class="empty">${esc(error||'불러오는 중')}</div>`;return}
   const s=simulate(data.prices,pref.amount,pref.start);
   const tabs=[['hold','구성'],['change','비중 변화'],['buy','매수 기록']].map(([k,n])=>`<button class="${view===k?'on':''}" aria-pressed="${view===k}" data-view="${k}">${n}</button>`).join('');
