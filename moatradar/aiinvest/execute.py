@@ -77,7 +77,7 @@ def quote_usable(market, now, q):
         and q["time"].date() == now.date() and timedelta(0) <= now - q["time"] <= QUOTE_MAX_AGE and q["price"] > 0
 
 
-def live_fetch(fetch, quote, now):
+def live_fetch(fetch, quote, now, clock=None):
     """일봉 조회 함수를 감싸서, 정규장 중 신선한 시세가 있으면 최신 일봉 종가를 현재가로 바꾼다. 청산과 익절 규칙이 장중 가격으로 판단하게 한다."""
     from zoneinfo import ZoneInfo
 
@@ -90,7 +90,7 @@ def live_fetch(fetch, quote, now):
             q = quote(symbol)
         except Exception:
             return bars
-        if not quote_usable(market, now, q):
+        if not quote_usable(market, clock() if clock else now, q):     # 신선도는 시세를 받은 뒤의 시각으로 본다
             return bars
         out = dict(bars)
         day = q["time"].astimezone(ZoneInfo(SESSION[market][0])).strftime("%Y-%m-%d")
@@ -159,13 +159,14 @@ def benchmarks(since, fetch):
     return out
 
 
-def run(root, accounts, now, fetch=yahoo_daily, fetch_events=yahoo_events, received_at=None, gate=None, quote=None, mark_fetch=None):
+def run(root, accounts, now, fetch=yahoo_daily, fetch_events=yahoo_events, received_at=None, gate=None, quote=None, mark_fetch=None, clock=None):
     """root 아래 decisions를 읽어 체결하고 ledgers와 summary.json을 쓴다. 반환: (summary, 체결 목록).
     received_at(d): 엔진이 결정을 처음 접수한 시각. 기본은 지금이다. 시험과 재현에서만 바꾼다.
     quote(symbol) -> {price, time}: 장중 실행 모드(aitrigger). 이 모드는 order_type이 now 또는 limit인 살아 있는 결정만 보고, 정규장 중 신선한 시세가 있을 때 그 가격으로 체결한다(지정가는 조건이 맞을 때만).
     체결이 없으면 장부 접수 기록 말고는 아무것도 쓰지 않는다(요약 갱신과 불필요한 커밋 방지).
     gate(account, decisions, ledger, now) -> (실행 가능, 보류 목록): 정식 운영 승인 게이트. 운영(exec_main)은 항상 넘긴다. 보류된 결정은 접수 기록도 남기지 않으므로 승인 뒤에야 접수된다."""
     received_at = received_at or (lambda d: now.isoformat())
+    clock = clock or (lambda: now)                          # 시세를 받은 뒤의 시각. 운영(aitrigger)은 실제 시계를 넣는다
     mf = mark_fetch or fetch                                # 평가용 시세. 기본은 체결 계산과 같은 시세, 장중 체결 뒤 갱신에서는 실시간 시세를 넣는다
     mseries = {}
     series, fx_days = {}, None
@@ -204,13 +205,14 @@ def run(root, accounts, now, fetch=yahoo_daily, fetch_events=yahoo_events, recei
                     q = quote(t)
                 except Exception:
                     q = None
-                if quote_usable(d["market"], now, q):
+                at = clock()
+                if quote_usable(d["market"], at, q):
                     fx = None
                     if d["currency"] == "USD":
                         if fx_days is None:
                             fx_days = fetch("KRW=X")
                         fx = fx_days[sorted(fx_days)[-1]][1]
-                    plan[did] = ({"date": now.strftime("%Y-%m-%d"), "open": q["price"], "volume": None, "effective_at": now.isoformat(), "received_at": rec["at"], "quote_time": q["time"].isoformat()}, fx)
+                    plan[did] = ({"date": at.strftime("%Y-%m-%d"), "open": q["price"], "volume": None, "effective_at": at.isoformat(), "received_at": rec["at"], "quote_time": q["time"].isoformat()}, fx)
                 continue
             if t not in series:
                 try:

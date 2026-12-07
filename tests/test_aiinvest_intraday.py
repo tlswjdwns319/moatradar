@@ -109,3 +109,19 @@ def test_us_early_close_and_quote_time_in_session():
     assert not E.quote_usable("US", day(15, 0), {"price": 100.0, "time": day(14, 20)})                 # 시세 시각이 개장 전(전일 값 따위)
     assert E.quote_usable("US", day(15, 0), {"price": 100.0, "time": day(14, 40)})
     assert not E.quote_usable("US", datetime(2026, 11, 30, 15, 0, tzinfo=UTC), {"price": 100.0, "time": datetime(2026, 11, 27, 17, 50, tzinfo=UTC)})  # 전 거래일 장중 값
+
+
+def test_quote_stamped_after_run_start_fills_when_checked_against_fetch_time_clock(tmp_path):
+    """2026-12-08: 실행 시작 시각을 먼저 찍고 10초쯤 뒤에 시세를 받으면, VOO처럼 초 단위로 갱신되는 시세는 시작 시각보다 뒤라서 전부 버려졌다.
+    신선도는 시세를 받은 뒤의 시계로 본다. 그 시계보다도 미래인 시세는 계속 거부한다."""
+    root = str(tmp_path)
+    put(root, dec(observed_at="2026-11-30T15:00:00+00:00", expires_at="2026-12-02T15:00:00+00:00"))
+    stamped = quote_at(500.0, age_min=0, now=LIVE + timedelta(seconds=10))
+    clock = lambda: LIVE + timedelta(seconds=11)
+    ahead = quote_at(500.0, age_min=0, now=LIVE + timedelta(minutes=5))
+    _, fills = E.run(root, ["claude"], LIVE, fetch=fake, fetch_events=noev, quote=ahead, clock=clock)
+    assert fills == []
+    _, fills = E.run(root, ["claude"], LIVE, fetch=fake, fetch_events=noev, quote=stamped, clock=clock)
+    assert len(fills) == 1 and fills[0]["effective_at"] == clock().isoformat()
+    day = lambda s: {"2026-11-30": (510.0, 515.0, 10, 515.0)}
+    assert E.live_fetch(day, stamped, LIVE, clock=clock)("VOO")["2026-11-30"][1] == 500.0
