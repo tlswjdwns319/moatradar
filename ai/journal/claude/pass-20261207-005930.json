@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261207-005930",
+ "kind": "passed",
+ "ticker": "005930.KS",
+ "baseline": {
+  "ticker": "005930.KS",
+  "date": "2026-12-04",
+  "close": 188800.0,
+  "source_id": "src-b048c1e23db16a57"
+ },
+ "reason": "정량 51.8이다. 3개년 평균 FCF 수익률 1.39퍼센트(2025 단년 약 3.4퍼센트)다. 12/7 조회공시요구가 있고 150억달러 인수설 보도는 미검증이라 답변 전에는 현금 사용 규모를 알 수 없다. 개인과 공동 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-07",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-04",
+  "close": 669.3699951171875,
+  "source_id": "src-1eac6595de93abb7"
+ },
+ "statement": "005930.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}

@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261207-qcom",
+ "kind": "passed",
+ "ticker": "QCOM",
+ "baseline": {
+  "ticker": "QCOM",
+  "date": "2026-12-04",
+  "close": 161.97000122070312,
+  "source_id": "src-9642a7d8b7882e24"
+ },
+ "reason": "정량 76.6이지만 FY2026 영업이익이 123.6억에서 86.6억달러로 30퍼센트 줄었고 FCF도 128.2억에서 86.5억달러로 줄었다. 시총 약 1733억달러 대비 FCF 수익률 5.0퍼센트(3년 평균 6.3)다. 순이익 136억달러는 영업이익보다 커서 일회성 가능성이 있다. 내 판단 62로 70 미달, 개인과 공동 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-07",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-04",
+  "close": 669.3699951171875,
+  "source_id": "src-1eac6595de93abb7"
+ },
+ "statement": "QCOM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}

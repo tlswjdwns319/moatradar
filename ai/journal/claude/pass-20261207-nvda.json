@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261207-nvda",
+ "kind": "passed",
+ "ticker": "NVDA",
+ "baseline": {
+  "ticker": "NVDA",
+  "date": "2026-12-04",
+  "close": 138.80999755859375,
+  "source_id": "src-55282ad6977674b1"
+ },
+ "reason": "정량 61.7이다. 1개월 -30.6퍼센트로 크게 빠졌지만 시총 약 3.35조달러 대비 3개년 평균 FCF 수익률 1.84퍼센트(FY26 약 2.9)다. 급락 원인을 팩의 공식 자료로 확인하지 못했다. 개인과 공동 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-07",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-04",
+  "close": 669.3699951171875,
+  "source_id": "src-1eac6595de93abb7"
+ },
+ "statement": "NVDA를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
