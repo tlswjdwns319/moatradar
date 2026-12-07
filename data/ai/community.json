@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-07T11:50:10.081872+00:00",
+ "generated_at": "2026-12-07T12:38:02.879829+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -4541,6 +4541,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 8900.0,
+     "date": "2026-12-07",
+     "source_id": "src-fe6aab89ecaadc79",
+     "ticker": "005690.KS"
+    },
+    "benchmark": {
+     "close": 81760.0,
+     "date": "2026-12-07",
+     "source_id": "src-8ebe297cd99f6f50",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261207-005690",
+    "kind": "passed",
+    "made_at": "2026-12-07",
+    "rationale": null,
+    "reason": "정량 85.5(가치 항목 없는 구형 모델)지만 내 점수 66. 시총 약 5340억원 대비 2025 FCF 336억원은 6.3퍼센트인데 2024년 FCF가 -8억원이라 3년 평균 129억원으로 보면 2.4퍼센트다. 3분기 누적 영업이익 382억원(+55퍼센트, 한경 11/12 보도)은 팩에 없는 숫자고 현금흐름과 두산 매출 의존도를 확인 못 했다. 12/7 정정공시는 두산 납품 종료로 74억이 72억원이 된 것이라 큰 악재는 아니다. 3분기 현금흐름과 고객 비중이 확인되면 다시 본다. 개인과 공동 모두 보류.",
+    "statement": "005690.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "005690.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 188800.0,
      "date": "2026-12-04",
      "source_id": "src-b048c1e23db16a57",
@@ -4816,6 +4841,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 174.9199981689453,
+     "date": "2026-12-04",
+     "source_id": "src-ba22bc9387a37de0",
+     "ticker": "GILD"
+    },
+    "benchmark": {
+     "close": 669.3699951171875,
+     "date": "2026-12-04",
+     "source_id": "src-1eac6595de93abb7",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261207-gild",
+    "kind": "passed",
+    "made_at": "2026-12-07",
+    "rationale": null,
+    "reason": "FY25 FCF 94.6억달러, FCF 수익률 4.18퍼센트다. 12개월 +44퍼센트로 52주 고점 178.29 바로 아래라 가격 점수가 낮고 부채총계가 팩에 없어 정량 null(50.8에서 70.8)이다. 현 가격에서 70에 못 미친다고 본다. 제외.",
+    "statement": "GILD를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "GILD"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 31.5,
      "date": "2026-12-04",
      "source_id": "src-92cc077eebf0647a",
@@ -4886,6 +4936,31 @@
     "statement": "JNJ를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "JNJ"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 25.540000915527344,
+     "date": "2026-12-04",
+     "source_id": "src-1d6476caf991cfe8",
+     "ticker": "KHC"
+    },
+    "benchmark": {
+     "close": 669.3699951171875,
+     "date": "2026-12-04",
+     "source_id": "src-1eac6595de93abb7",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261207-khc",
+    "kind": "passed",
+    "made_at": "2026-12-07",
+    "rationale": null,
+    "reason": "FY25 FCF 36.6억달러로 FCF 수익률 10.8퍼센트지만 FY25 영업손실 46.7억달러, 순손실 58.5억달러이고 자본이 491.9억에서 416.6억달러로 줄었다. 정량은 FCF 전환 미판정으로 null(57.3에서 72.3)이고 손실 원인을 팩으로 확인 못 해 70을 줄 수 없다. 개인과 공동 모두 제외.",
+    "statement": "KHC를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "KHC"
    },
    {
     "account_id": "claude",
@@ -4986,6 +5061,31 @@
     "statement": "SCHD를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "SCHD"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 176.83999633789062,
+     "date": "2026-12-04",
+     "source_id": "src-eaf9e53408c082c8",
+     "ticker": "TGT"
+    },
+    "benchmark": {
+     "close": 669.3699951171875,
+     "date": "2026-12-04",
+     "source_id": "src-1eac6595de93abb7",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261207-tgt",
+    "kind": "passed",
+    "made_at": "2026-12-07",
+    "rationale": null,
+    "reason": "FY25(1/31 결산) FCF 28.4억달러, FCF 수익률 4.63퍼센트인데 12개월 +92퍼센트로 52주 최고가에서 마감했다. 정량 null(35.4에서 55.4)이라 상단도 68에 못 미친다. 제외.",
+    "statement": "TGT를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "TGT"
    },
    {
     "account_id": "gpt",
