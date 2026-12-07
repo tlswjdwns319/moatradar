@@ -15,6 +15,8 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "data" / "etf3" / "etf3.json"
 SYMBOL = "0273T0.KS"
 LISTED = "2026-12-01"
+# Yahoo에 상장일 값이 없어 고정. 출처: view.asiae.co.kr/article/2026120209443621452 시세창의 전일가(2026-12-02 09:26)
+SEED = {"2026-12-01": 10025}
 KST = timezone(timedelta(hours=9))
 RAW = "https://raw.githubusercontent.com/daggerok/{repo}/HEAD/api/{slug}/funds/{ticker}/"
 SOURCES = {"SPY": ("SPDR", "spdr", 490, 515), "QQQM": ("Invesco", "invesco", 95, 112),
@@ -116,7 +118,7 @@ def build(old, funds, prices, now):
     log = list(old.get("log", []))
     if old.get("holdings") and old.get("as_of") != as_of:
         log = ([change_entry(old["holdings"], holdings, as_of)] + log)[:60]
-    merged = dict(old.get("prices", []))
+    merged = {**SEED, **dict(old.get("prices", []))}
     merged.update(dict(prices))
     return {"version": 1, "updated": now.isoformat(timespec="minutes"), "as_of": as_of,
             "other_pct": round(sum(funds[t][2] * w for t, w in MIX.items()), 5),
