@@ -40,7 +40,7 @@ async function refresh(){
       if(!r.ok)throw Error('HTTP '+r.status);
       const d=await r.json();
       if(d.version!==1||!Array.isArray(d.prices)||!Array.isArray(d.holdings))throw Error('형식 오류');
-      data=d;render();return;
+      data=d;error='';render();return;
     }catch(e){error='데이터를 못 불러옴'}
   }
   render();
@@ -66,7 +66,7 @@ function holdings(s){
 }
 
 function changes(){
-  if(!data.log.length)return '<div class="empty">아직 비교할 이전 기록이 없음. 구성 기준일이 바뀌면 여기에 쌓임.</div>';
+  if(!data.log?.length)return '<div class="empty">아직 비교할 이전 기록이 없음. 구성 기준일이 바뀌면 여기에 쌓임.</div>';
   return data.log.map(c=>`<div class="cardx"><div class="nm">${esc(c.as_of)}</div>
   <div class="kv"><span>편입</span><span>${esc(c.added.join(', ')||'없음')}</span></div>
   <div class="kv"><span>제외</span><span>${esc(c.removed.join(', ')||'없음')}</span></div>
@@ -80,12 +80,12 @@ function buys(s){
 
 function render(){
   if(!root)return;
-  const head='<div class="hd"><b>TIGER 미국3개지수액티브</b><a class="chip" href="./etf3">전체 계산기</a><button class="chip" data-act="close">닫기</button></div>';
+  const head='<div class="hd" style="gap:8px;flex-wrap:wrap"><b style="font-size:17px">미국3개지수액티브</b><a class="chip" href="./etf3">전체 계산기</a><button class="chip" data-act="close">닫기</button></div>';
   if(!data){root.firstChild.innerHTML=head+`<div class="empty">${esc(error||'불러오는 중')}</div>`;return}
   const s=simulate(data.prices,pref.amount,pref.start);
   const tabs=[['hold','구성'],['change','비중 변화'],['buy','매수 기록']].map(([k,n])=>`<button class="${view===k?'on':''}" aria-pressed="${view===k}" data-view="${k}">${n}</button>`).join('');
   root.firstChild.innerHTML=head+
-  `<div class="cardx" style="margin:16px 0"><div class="sm">가상 적립 설정</div><form data-form style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px"><div style="min-width:0"><label class="sm" for="etf3-amount">월 적립</label><input id="etf3-amount" inputmode="numeric" placeholder="금액(원)" value="${pref.amount?pref.amount.toLocaleString('ko-KR'):''}" style="width:100%;box-sizing:border-box;padding:12px"></div><div style="min-width:0"><label class="sm" for="etf3-start">투자 시작일</label><input id="etf3-start" type="date" min="2026-12-01" value="${esc(pref.start)}" style="width:100%;min-width:0;box-sizing:border-box;padding:12px"></div><button class="pill" type="submit" style="grid-column:1/-1;width:100%">적용</button></form><div class="sm" style="margin-top:10px">첫 매수는 시작일 이후 첫 확인 거래일, 이후 매월 첫 확인 거래일 종가</div></div><div class="sm">현재 평가금</div>`+
+  `<div class="cardx" style="margin:16px 0"><div class="sm">가상 적립 설정</div><form data-form style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px"><div style="min-width:0"><label class="sm" for="etf3-amount">월 적립</label><input id="etf3-amount" inputmode="numeric" placeholder="금액(원)" value="${pref.amount?pref.amount.toLocaleString('ko-KR'):''}" style="width:100%;box-sizing:border-box;padding:12px"></div><div style="min-width:0"><label class="sm" for="etf3-start">투자 시작일</label><input id="etf3-start" type="date" min="2026-12-01" value="${esc(pref.start)}" style="width:100%;min-width:0;box-sizing:border-box;padding:12px"></div><div style="grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="chip" data-amt="1000000">100만원</button><button type="button" class="chip" data-amt="1502000">150.2만원</button><button type="button" class="chip" data-amt="2000000">200만원</button></div><button class="pill" type="submit" style="grid-column:1/-1;width:100%">적용</button></form><div class="sm" style="margin-top:10px">첫 매수는 시작일 이후 첫 확인 거래일, 이후 매월 첫 확인 거래일 종가</div></div><div class="sm">현재 평가금 / 시세 ${esc(data.prices.at(-1)?.[0]||"없음")} ${error?" / 갱신 실패":""}</div>`+
   summary(s)+`<div class="bar2"><div class="tg">${tabs}</div></div>`+
   (view==='hold'?holdings(s):view==='change'?changes():buys(s))+
   '<div class="note">실제 주문이 아닌 가상 장부. 시작일 이후 첫 확인 거래일 및 이후 매월 첫 확인 거래일 종가, 1주 단위, 수수료와 분배금 제외. 종목 비중은 목표 40/40/20 기준 추정이며 펀드의 당일 실제 편입비중이 아님.</div>';
@@ -98,7 +98,8 @@ window.etf3Open=function(){
   root.style.cssText='position:fixed;inset:0;z-index:15;background:var(--bg);overflow-y:auto';
   root.innerHTML='<div class="app"></div>';
   root.addEventListener('click',e=>{
-    const t=e.target.closest('[data-act],[data-view]');if(!t)return;
+    const t=e.target.closest('[data-act],[data-view],[data-amt]');if(!t)return;
+    if(t.dataset.amt){root.querySelector('#etf3-amount').value=Number(t.dataset.amt).toLocaleString('ko-KR');return;}
     if(t.dataset.act==='close')close();
     else if(t.dataset.act==='more'){limit+=100;render()}
     else if(t.dataset.act==='all'){limit=Infinity;render()}
