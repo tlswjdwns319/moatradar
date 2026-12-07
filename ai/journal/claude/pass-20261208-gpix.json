@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261208-gpix",
+ "kind": "passed",
+ "ticker": "GPIX",
+ "baseline": {
+  "ticker": "GPIX",
+  "date": "2026-12-04",
+  "close": 52.61000061035156,
+  "source_id": "src-be8d78443e40a648"
+ },
+ "reason": "12개월 가격수익률 -0.2퍼센트(VOO +6.2퍼센트), 1개월 -5.2퍼센트(VOO -5.0퍼센트)라 이번 하락에서 방어 효과가 가격으로는 안 보인다. 종가 52.61은 52주 고점 56.67 대비 7.2퍼센트 아래다. 팩에 분배금, 보수, 옵션 구조 데이터가 없어 분배 포함 총수익 비교 불가. 뉴스 제목 수익률은 안 쓴다. 보류.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-08",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-04",
+  "close": 669.3699951171875,
+  "source_id": "src-1eac6595de93abb7"
+ },
+ "statement": "GPIX를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
