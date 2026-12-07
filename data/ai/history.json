@@ -161,5 +161,26 @@
   },
   "date": "2026-12-04",
   "voo_return_pct": -1.55
+ },
+ {
+  "accounts": {
+   "claude": {
+    "equity_krw": 9966974,
+    "return_pct": -0.33,
+    "valuation_complete": true
+   },
+   "gpt": {
+    "equity_krw": 10000000,
+    "return_pct": 0.0,
+    "valuation_complete": true
+   },
+   "joint": {
+    "equity_krw": 10000000,
+    "return_pct": 0.0,
+    "valuation_complete": true
+   }
+  },
+  "date": "2026-12-07",
+  "voo_return_pct": -1.76
  }
 ]
