@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261208-nvda",
+ "kind": "passed",
+ "ticker": "NVDA",
+ "baseline": {
+  "ticker": "NVDA",
+  "date": "2026-12-07",
+  "close": 130.8699951171875,
+  "source_id": "src-cc5ea5df96f0b8cf"
+ },
+ "reason": "12/7 종가 130.87달러(직전 138.81, -5.7퍼센트) 재확인. 정량 61.2. 시총 약 3.15조달러(241억주) 대비 3년 평균 FCF 수익률 1.95퍼센트, FY26 FCF 967억달러로 3.1퍼센트, FY27 상반기 700억달러를 단순 2배 해도 4.4퍼센트다. 보유 ADBE보다 낮아 교체 근거가 없다. 반대 근거는 성장이 이어지면 과거 평균이 가치를 낮게 잡는다는 점. 개인과 공동 미국 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-08",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-07",
+  "close": 662.8900146484375,
+  "source_id": "src-341060ce4cb08161"
+ },
+ "statement": "NVDA를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
