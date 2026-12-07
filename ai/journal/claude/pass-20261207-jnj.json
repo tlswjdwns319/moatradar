@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261207-jnj",
+ "kind": "passed",
+ "ticker": "JNJ",
+ "baseline": {
+  "ticker": "JNJ",
+  "date": "2026-12-04",
+  "close": 268.2900085449219,
+  "source_id": "src-c1c87564039eea5a"
+ },
+ "reason": "FY25 FCF 197억달러로 시총 약 6458억달러 대비 약 3.0퍼센트(3년 평균 수익률 2.98)다. 12개월 +32.9퍼센트 올랐고 영업이익이 팩에 없어 정량 점수 null(가능 범위 39에서 54)이라 70에 못 미친다. 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-07",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-04",
+  "close": 669.3699951171875,
+  "source_id": "src-1eac6595de93abb7"
+ },
+ "statement": "JNJ를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외)."
+}

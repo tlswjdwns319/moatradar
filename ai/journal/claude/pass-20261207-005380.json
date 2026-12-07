@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261207-005380",
+ "kind": "passed",
+ "ticker": "005380.KS",
+ "baseline": {
+  "ticker": "005380.KS",
+  "date": "2026-12-04",
+  "close": 269500.0,
+  "source_id": "src-ec8cf5083528e487"
+ },
+ "reason": "DART 연결 재무 기준 정량 스크린 9.4, FCF 수익률 마이너스 22.9퍼센트, FCF 일관성 0이다. 금융 자회사가 섞여 제조업 현금흐름을 따로 볼 자료가 팩에 없다. 12개월 -14.6퍼센트 하락만으로는 살 근거가 안 된다. 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-07",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-04",
+  "close": 669.3699951171875,
+  "source_id": "src-1eac6595de93abb7"
+ },
+ "statement": "005380.KS를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외)."
+}
