@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261207-069500",
+ "kind": "passed",
+ "ticker": "069500.KS",
+ "baseline": {
+  "ticker": "069500.KS",
+  "date": "2026-12-07",
+  "close": 81760.0,
+  "source_id": "src-ac62d3864524239e"
+ },
+ "reason": "KODEX 200은 내 한국 종목의 비교 기준이다. 12/7 종가 81760원, 52주 고점 148355원보다 45퍼센트 아래지만 ETF라 팩에 구성 종목 이익과 현금흐름이 없어 싼지 판단할 숫자가 없다. 공동 정량도 미산출. 가격 하락만으로는 안 산다. 개인과 공동 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-07",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-04",
+  "close": 669.3699951171875,
+  "source_id": "src-1eac6595de93abb7"
+ },
+ "statement": "069500.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}

@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261207-acn",
+ "kind": "passed",
+ "ticker": "ACN",
+ "baseline": {
+  "ticker": "ACN",
+  "date": "2026-12-04",
+  "close": 256.6300048828125,
+  "source_id": "src-8f382ec11ef6a1f6"
+ },
+ "reason": "FY26(2026-08 결산) FCF 116.2억달러(영업현금 123.6억 - 설비투자 7.4억), 영업이익률 15.4퍼센트로 사업은 양호하다. 하지만 팩에 발행주식수와 부채총계가 없어 FCF 수익률과 레버리지를 확인 못 하고 공동 정량도 미산출(범위 59.5에서 79.5). 가격 검증이 안 돼 개인과 공동 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-07",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-04",
+  "close": 669.3699951171875,
+  "source_id": "src-1eac6595de93abb7"
+ },
+ "statement": "ACN를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
