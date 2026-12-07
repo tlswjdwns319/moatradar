@@ -154,3 +154,14 @@ def test_sec_tag_aliases_cover_known_gaps_and_prefer_primary_tag():
     assert d["provenance"]["capex"]["tag"] == "PaymentsToAcquireProductiveAssets" and d["provenance"]["net_income"]["tag"] == "NetIncomeLoss"
     only = {"cik": 1, "facts": {"us-gaap": {"Revenues": {"units": {"USD": [row(100)]}}, "ProfitLoss": {"units": {"USD": [row(23)]}}}}}
     assert E.parse_sec_facts(only, "X", "2026-11-26T00:00:00+00:00")[0]["data"]["net_income"] == 23       # AVGO형: NetIncomeLoss가 오래됐거나 없을 때 대체
+
+
+def test_stale_cover_share_count_is_not_published():
+    """CMCSA처럼 dei 주식수가 2009년에서 멈춘 경우, 옛 값을 현재 주식수로 싣지 않는다."""
+    def facts(end):
+        return {"facts": {"dei": {"EntityCommonStockSharesOutstanding": {"units": {"shares": [
+            {"val": 2063073161, "end": end, "filed": end, "form": "10-K", "accn": "0-0-0"}]}}}}}
+
+    assert E.parse_sec_extra(facts("2009-12-31"), "X", AT) == []
+    fresh = E.parse_sec_extra(facts(AT[:10]), "X", AT)[0]["data"]
+    assert fresh["shares_outstanding"] == 2063073161
