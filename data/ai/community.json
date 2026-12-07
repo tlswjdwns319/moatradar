@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-07T21:38:24.069284+00:00",
+ "generated_at": "2026-12-07T21:46:21.509320+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -1710,7 +1710,7 @@
     "authorizes_order": false,
     "claude_score": 72.0,
     "claude_score_id": "claude-score-adbe-20261201-i1207",
-    "combined_score": 74.68,
+    "combined_score": 74.8,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -1828,7 +1828,7 @@
      "price_problems": {
       "gpt": "price_basis 날짜 불일치(점수 2026-11-30, 심사 2026-12-07): 재채점 필요"
      },
-     "reference_close": 218.60000610351562,
+     "reference_close": 214.91000366210938,
      "status": "pending"
     },
     "quant": {
@@ -1836,27 +1836,27 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 100.0,
-      "fcf_valuation": 76.6,
+      "fcf_valuation": 78.3,
       "leverage": 48.7,
       "op_margin": 100.0,
-      "price_position": 79.1
+      "price_position": 75.9
      },
      "coverage": 1.0,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      81.7,
-      81.7
+      82.0,
+      82.0
      ],
-     "score": 81.7,
+     "score": 82.0,
      "ticker": "ADBE",
      "valuation": {
-      "fcf_yield_pct": 9.66,
+      "fcf_yield_pct": 9.83,
       "share_basis": "shares_outstanding",
-      "valuation_score": 76.6
+      "valuation_score": 78.3
      },
-     "verified_points": 81.7,
+     "verified_points": 82.0,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -1914,8 +1914,8 @@
       },
       "owner_fcf_yield_pct": {
        "full_at": 10,
-       "points": 13.682,
-       "value": 9.29722801451806,
+       "points": 13.982,
+       "value": 9.45686131909806,
        "weight": 15,
        "zero_at": 2
       },
@@ -1951,13 +1951,13 @@
      "coverage": 0.33,
      "mode": "shadow",
      "possible_range": [
-      29.996,
-      96.996
+      30.296,
+      97.296
      ],
      "profile": "software",
      "reason": "metrics_missing_or_unverified",
      "score": null,
-     "verified_points": 29.996,
+     "verified_points": 30.296,
      "version": "screen-shadow-v2"
     },
     "screening": {
@@ -1982,7 +1982,7 @@
      ],
      "mode": "shadow",
      "reason": "price_approval_missing",
-     "score": 74.68,
+     "score": 74.8,
      "status": "price_pending",
      "target_weight": 0.01,
      "version": "sizing-shadow-v1"
@@ -2102,27 +2102,27 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 100.0,
-      "fcf_valuation": 79.1,
+      "fcf_valuation": 79.4,
       "leverage": 0.0,
       "op_margin": "unknown",
-      "price_position": 26.3
+      "price_position": 27.9
      },
      "coverage": 0.85,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      55.1,
-      70.1
+      55.2,
+      70.2
      ],
      "score": null,
      "ticker": "BMY",
      "valuation": {
-      "fcf_yield_pct": 9.91,
+      "fcf_yield_pct": 9.94,
       "share_basis": "shares_outstanding",
-      "valuation_score": 79.1
+      "valuation_score": 79.4
      },
-     "verified_points": 55.1,
+     "verified_points": 55.2,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -2166,8 +2166,8 @@
       },
       "owner_fcf_yield_pct": {
        "full_at": 10,
-       "points": 13.629,
-       "value": 9.268567154720905,
+       "points": 13.68,
+       "value": 9.295788975832664,
        "weight": 15,
        "zero_at": 2
       },
@@ -2217,13 +2217,13 @@
      "coverage": 0.3,
      "mode": "shadow",
      "possible_range": [
-      19.673,
-      89.673
+      19.724,
+      89.724
      ],
      "profile": "pharma",
      "reason": "metrics_missing_or_unverified",
      "score": null,
-     "verified_points": 19.673,
+     "verified_points": 19.724,
      "version": "screen-shadow-v2"
     },
     "reason": "종합 점수 대기: 정량 없음",
@@ -2247,7 +2247,7 @@
     "authorizes_order": false,
     "claude_score": 68.0,
     "claude_score_id": "claude-score-ctsh-20261201-g1207",
-    "combined_score": 71.6,
+    "combined_score": 72.04,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -2476,7 +2476,7 @@
      "price_problems": {
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 66.0199966430664,
+     "reference_close": 63.880001068115234,
      "status": "pending"
     },
     "quant": {
@@ -2484,27 +2484,27 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 97.0,
-      "fcf_valuation": 52.7,
+      "fcf_valuation": 55.1,
       "leverage": 87.4,
       "op_margin": 64.2,
-      "price_position": 61.6
+      "price_position": 68.0
      },
      "coverage": 1.0,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      75.5,
-      75.5
+      76.6,
+      76.6
      ],
-     "score": 75.5,
+     "score": 76.6,
      "ticker": "CTSH",
      "valuation": {
-      "fcf_yield_pct": 7.27,
+      "fcf_yield_pct": 7.51,
       "share_basis": "shares_outstanding",
-      "valuation_score": 52.7
+      "valuation_score": 55.1
      },
-     "verified_points": 75.5,
+     "verified_points": 76.6,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -2549,7 +2549,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 71.6,
+     "score": 72.04,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -2671,20 +2671,20 @@
       "fcf_conversion": "unknown",
       "leverage": "unknown",
       "op_margin": 14.5,
-      "price_position": 49.5
+      "price_position": 53.5
      },
      "coverage": 0.55,
      "mode": "shadow",
      "model": "industry_model_required",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      26.0,
-      71.0
+      26.6,
+      71.6
      ],
      "score": null,
      "ticker": "ELV",
      "valuation": null,
-     "verified_points": 26.0,
+     "verified_points": 26.6,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -2730,7 +2730,7 @@
     "authorizes_order": false,
     "claude_score": 66.0,
     "claude_score_id": "claude-score-ldos-20261201-g1207",
-    "combined_score": 66.78,
+    "combined_score": 67.06,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -2959,7 +2959,7 @@
      "price_problems": {
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 140.6699981689453,
+     "reference_close": 137.85000610351562,
      "status": "pending"
     },
     "quant": {
@@ -2967,27 +2967,27 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 93.5,
-      "fcf_valuation": 55.6,
+      "fcf_valuation": 57.1,
       "leverage": 42.2,
       "op_margin": 49.1,
-      "price_position": 83.8
+      "price_position": 87.9
      },
      "coverage": 1.0,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      65.7,
-      65.7
+      66.4,
+      66.4
      ],
-     "score": 65.7,
+     "score": 66.4,
      "ticker": "LDOS",
      "valuation": {
-      "fcf_yield_pct": 7.56,
+      "fcf_yield_pct": 7.71,
       "share_basis": "shares_outstanding",
-      "valuation_score": 55.6
+      "valuation_score": 57.1
      },
-     "verified_points": 65.7,
+     "verified_points": 66.4,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -3032,7 +3032,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 66.78,
+     "score": 67.06,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -3043,7 +3043,7 @@
     "authorizes_order": false,
     "claude_score": 62.0,
     "claude_score_id": "claude-score-pypl-20261201-g1207",
-    "combined_score": 65.68,
+    "combined_score": 65.56,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -3272,7 +3272,7 @@
      "price_problems": {
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 57.5099983215332,
+     "reference_close": 57.84000015258789,
      "status": "pending"
     },
     "quant": {
@@ -3280,27 +3280,27 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 88.6,
-      "fcf_valuation": 95.5,
+      "fcf_valuation": 94.8,
       "leverage": 1.4,
       "op_margin": 73.1,
-      "price_position": 29.5
+      "price_position": 27.4
      },
      "coverage": 1.0,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      69.7,
-      69.7
+      69.4,
+      69.4
      ],
-     "score": 69.7,
+     "score": 69.4,
      "ticker": "PYPL",
      "valuation": {
-      "fcf_yield_pct": 11.55,
+      "fcf_yield_pct": 11.48,
       "share_basis": "shares_outstanding",
-      "valuation_score": 95.5
+      "valuation_score": 94.8
      },
-     "verified_points": 69.7,
+     "verified_points": 69.4,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -3345,7 +3345,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 65.68,
+     "score": 65.56,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -3467,20 +3467,20 @@
       "fcf_conversion": "unknown",
       "leverage": "unknown",
       "op_margin": "unknown",
-      "price_position": 34.2
+      "price_position": 31.1
      },
      "coverage": 0.15,
      "mode": "shadow",
      "model": "v1_legacy",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      5.1,
-      90.1
+      4.7,
+      89.7
      ],
      "score": null,
      "ticker": "VZ",
      "valuation": null,
-     "verified_points": 5.1,
+     "verified_points": 4.7,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -3619,9 +3619,9 @@
      "wrong": 0
     },
     "passed": {
-     "avoided": 0,
-     "missed": 2,
-     "neutral": 9
+     "avoided": 2,
+     "missed": 5,
+     "neutral": 18
     }
    },
    "gpt": {
@@ -3633,22 +3633,22 @@
     },
     "passed": {
      "avoided": 1,
-     "missed": 1,
-     "neutral": 1
+     "missed": 0,
+     "neutral": 2
     }
    }
   },
   "entries": [
    {
     "account_id": "claude",
-    "as_of": "2026-12-04",
+    "as_of": "2026-12-07",
     "baseline": {
      "close": 130.6199951171875,
      "date": "2026-11-25",
      "source_id": "src-311d5b66d5d6950d",
      "ticker": "LDOS"
     },
-    "bench_pct": 1.59,
+    "bench_pct": 0.61,
     "benchmark": {
      "close": 658.8699951171875,
      "date": "2026-11-25",
@@ -3657,7 +3657,7 @@
     },
     "due_date": "2027-02-25",
     "entry_id": "hyp-20261127-ldos-vs-voo",
-    "excess_pp": 6.1,
+    "excess_pp": 4.93,
     "kind": "hypothesis",
     "made_at": "2026-11-27",
     "rationale": "내 공동 분석 v1의 DCF 기준 시나리오 121.94, 보수 64.41, 낙관 175.47. 현재가는 기준 가치 위, 12개월 -31%, 1개월 -6.5%로 하락 추세가 안 멈췄다. 틀릴 조건: 정부 IT 계약 낙관이나 바닥 반등으로 VOO를 앞서는 경우. 52주 저점이 정확히 100.00이라 데이터 이상 가능성은 미확인.",
@@ -3665,18 +3665,19 @@
     "statement": "리도스(LDOS)는 90일 안에 VOO보다 낮은 수익률을 낸다(종가 130.62가 내 기준 시나리오 가치 121.94보다 높아 안전마진이 없다는 가설).",
     "status": "open",
     "ticker": "LDOS",
-    "ticker_pct": 7.69,
+    "ticker_pct": 5.54,
     "verdict": "pending"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-07",
     "baseline": {
      "close": 238.35000610351562,
      "date": "2026-11-30",
      "source_id": "src-22b5a9cd7fd17b07",
      "ticker": "ACN"
     },
+    "bench_pct": -1.48,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -3685,23 +3686,27 @@
     },
     "due_date": "2027-01-30",
     "entry_id": "hyp-20261201-acn-vs-voo",
+    "excess_pp": 5.51,
     "kind": "hypothesis",
     "made_at": "2026-12-01",
     "rationale": "FY2026 FCF 116.2억달러, 시총 약 1493억달러 기준 FCF 수익률 7.8퍼센트, SBC 차감 후 약 6.4퍼센트. 52주 고점 대비 -17퍼센트. 틀릴 조건: IT서비스 수요 둔화로 매출 감소가 확인되거나 AI 대체 우려가 계속되어 추가 하락하는 경우. 매출 추이와 부채는 팩에 없어 매수 근거는 아니고 가설 검증용 기록이다.",
     "reason": null,
     "statement": "ACN은 60일 안에 VOO보다 높은 수익률을 낸다(주식보상 차감 FCF 수익률 약 6퍼센트에 12개월 -7퍼센트라 낙폭이 수요 둔화를 과하게 반영했다는 가설).",
-    "status": "no_data",
-    "ticker": "ACN"
+    "status": "open",
+    "ticker": "ACN",
+    "ticker_pct": 4.03,
+    "verdict": "pending"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-07",
     "baseline": {
      "close": 284.44000244140625,
      "date": "2026-11-30",
      "source_id": "src-313a79e916698c9f",
      "ticker": "TXN"
     },
+    "bench_pct": -1.48,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -3710,23 +3715,27 @@
     },
     "due_date": "2027-01-30",
     "entry_id": "hyp-20261201-txn-vs-voo",
+    "excess_pp": -2.08,
     "kind": "hypothesis",
     "made_at": "2026-12-01",
     "rationale": "2025 FCF 26.0억달러로 시총 대비 약 1.0퍼센트, 2026년 9개월 FCF 59.9억(연환산 안 함)도 2.3퍼센트. 설비투자 부담이 아직 커서 가격이 아날로그 사이클 회복을 앞서 반영했다고 본다. 틀릴 조건: 설비투자 정점 통과와 FCF 급증이 확인되어 재평가되는 경우. 1개월 -9퍼센트라 이미 일부 조정됐을 가능성이 있어 확신은 낮다.",
     "reason": null,
     "statement": "TXN은 60일 안에 VOO보다 낮은 수익률을 낸다(12개월 +69퍼센트 뒤 FCF 수익률이 시총 대비 1~2퍼센트대라 가격이 회복을 이미 반영했다는 가설).",
-    "status": "no_data",
-    "ticker": "TXN"
+    "status": "open",
+    "ticker": "TXN",
+    "ticker_pct": -3.56,
+    "verdict": "pending"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-07",
     "baseline": {
      "close": 190.0399932861328,
      "date": "2026-11-30",
      "source_id": "src-8a9c7f00d909a4e6",
      "ticker": "MMM"
     },
+    "bench_pct": -1.48,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -3735,13 +3744,16 @@
     },
     "due_date": "2027-01-31",
     "entry_id": "hyp-20261202-mmm-vs-voo",
+    "excess_pp": 2.03,
     "kind": "hypothesis",
     "made_at": "2026-12-02",
     "rationale": "FY2025 FCF 14.0억달러, 2026년 9개월 13.4억달러로 시총 약 982억달러 대비 1.4퍼센트. 부채총계 330억달러가 자기자본 47억달러의 7배라 재무 여유가 얇고 가격은 52주 고점 193.95 바로 아래다. 틀릴 조건: 영업이익 회복(9개월 39.4억달러)이 FCF로 확인되며 재평가되는 경우, 또는 모멘텀이 이어지는 경우. 고점 근처 종목은 모멘텀이 이어지는 일이 흔해서 확신은 낮다. TXN 가설과 같은 계열(회복 선반영) 이라 둘이 같이 틀릴 수 있다.",
     "reason": null,
     "statement": "MMM은 60일 안에 VOO보다 낮은 수익률을 낸다(52주 고점 근처에서 FCF 수익률 1.4퍼센트라 회복이 이미 가격에 있다는 가설).",
-    "status": "no_data",
-    "ticker": "MMM"
+    "status": "open",
+    "ticker": "MMM",
+    "ticker_pct": 0.55,
+    "verdict": "pending"
    },
    {
     "account_id": "claude",
@@ -3770,14 +3782,14 @@
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-04",
+    "as_of": "2026-12-07",
     "baseline": {
      "close": 63.31999969482422,
      "date": "2026-11-25",
      "source_id": "src-ca837d4499e68d56",
      "ticker": "CTSH"
     },
-    "bench_pct": 1.59,
+    "bench_pct": 0.61,
     "benchmark": {
      "close": 658.8699951171875,
      "date": "2026-11-25",
@@ -3786,7 +3798,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261127-ctsh",
-    "excess_pp": 2.67,
+    "excess_pp": 0.27,
     "kind": "passed",
     "made_at": "2026-11-27",
     "rationale": null,
@@ -3794,19 +3806,19 @@
     "statement": "CTSH를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CTSH",
-    "ticker_pct": 4.26,
+    "ticker_pct": 0.88,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-04",
+    "as_of": "2026-12-07",
     "baseline": {
      "close": 57.810001373291016,
      "date": "2026-11-25",
      "source_id": "src-c3b07f61d8f49097",
      "ticker": "PYPL"
     },
-    "bench_pct": 1.59,
+    "bench_pct": 0.61,
     "benchmark": {
      "close": 658.8699951171875,
      "date": "2026-11-25",
@@ -3815,7 +3827,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261127-pypl",
-    "excess_pp": -2.11,
+    "excess_pp": -0.56,
     "kind": "passed",
     "made_at": "2026-11-27",
     "rationale": null,
@@ -3823,19 +3835,19 @@
     "statement": "PYPL을 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "PYPL",
-    "ticker_pct": -0.52,
+    "ticker_pct": 0.05,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-04",
+    "as_of": "2026-12-07",
     "baseline": {
      "close": 176.74000549316406,
      "date": "2026-11-25",
      "source_id": "src-32bf1f17f88f0d74",
      "ticker": "GILD"
     },
-    "bench_pct": 1.59,
+    "bench_pct": 0.61,
     "benchmark": {
      "close": 658.8699951171875,
      "date": "2026-11-25",
@@ -3844,7 +3856,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261128-gild",
-    "excess_pp": -2.62,
+    "excess_pp": -2.53,
     "kind": "passed",
     "made_at": "2026-11-28",
     "rationale": null,
@@ -3852,19 +3864,19 @@
     "statement": "GILD를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "GILD",
-    "ticker_pct": -1.03,
+    "ticker_pct": -1.92,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-04",
+    "as_of": "2026-12-07",
     "baseline": {
      "close": 141.32000732421875,
      "date": "2026-11-27",
      "source_id": "src-a1547954c334c7f4",
      "ticker": "MRK"
     },
-    "bench_pct": -0.06,
+    "bench_pct": -1.03,
     "benchmark": {
      "close": 669.7899780273438,
      "date": "2026-11-27",
@@ -3873,7 +3885,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261128-mrk",
-    "excess_pp": 2.36,
+    "excess_pp": 2.25,
     "kind": "passed",
     "made_at": "2026-11-28",
     "rationale": null,
@@ -3881,7 +3893,7 @@
     "statement": "MRK를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "MRK",
-    "ticker_pct": 2.29,
+    "ticker_pct": 1.22,
     "verdict": "neutral"
    },
    {
@@ -3893,7 +3905,7 @@
      "source_id": "src-757a54d5b1c0e3de",
      "ticker": "042700.KS"
     },
-    "bench_pct": -0.06,
+    "bench_pct": -1.03,
     "benchmark": {
      "close": 669.7899780273438,
      "date": "2026-11-27",
@@ -3902,7 +3914,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261130-042700",
-    "excess_pp": 3.97,
+    "excess_pp": 4.94,
     "kind": "passed",
     "made_at": "2026-11-30",
     "rationale": null,
@@ -3915,13 +3927,14 @@
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-07",
     "baseline": {
      "close": 179.27000427246094,
      "date": "2026-11-27",
      "source_id": "src-9094586a0dcc5850",
      "ticker": "QCOM"
     },
+    "bench_pct": -1.03,
     "benchmark": {
      "close": 669.7899780273438,
      "date": "2026-11-27",
@@ -3930,13 +3943,16 @@
     },
     "due_date": null,
     "entry_id": "pass-20261130-qcom",
+    "excess_pp": -11.99,
     "kind": "passed",
     "made_at": "2026-11-30",
     "rationale": null,
     "reason": "FY2026 FCF 86.5억달러(영업현금 111.5억에서 설비투자 24.9억 차감)를 시총 약 1918억달러(종가 179.27 곱하기 10.7억주)로 나누면 4.5퍼센트다. 영업이익은 123.6억에서 86.6억달러로 줄었고 순이익 136억은 영업이익보다 커서 일회성이 낀 것으로 보인다(원인 미확인). 이익이 줄어드는 중에 FCF 수익률 4.5퍼센트라 VOO와 현금 대비 우위가 안 보인다. 보류.",
     "statement": "QCOM를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "QCOM"
+    "status": "open",
+    "ticker": "QCOM",
+    "ticker_pct": -13.02,
+    "verdict": "avoided"
    },
    {
     "account_id": "claude",
@@ -3947,7 +3963,7 @@
      "source_id": "src-1433c91dc18203de",
      "ticker": "000660.KS"
     },
-    "bench_pct": -0.52,
+    "bench_pct": -1.48,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -3956,7 +3972,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-000660",
-    "excess_pp": -1.55,
+    "excess_pp": -0.58,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -3976,7 +3992,7 @@
      "source_id": "src-f51a216fe99faad5",
      "ticker": "005930.KS"
     },
-    "bench_pct": -0.06,
+    "bench_pct": -1.03,
     "benchmark": {
      "close": 669.7899780273438,
      "date": "2026-11-27",
@@ -3985,7 +4001,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-005930",
-    "excess_pp": 3.64,
+    "excess_pp": 4.6,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -4005,7 +4021,7 @@
      "source_id": "src-fee1bb51ddd907ce",
      "ticker": "042700.KS"
     },
-    "bench_pct": -0.52,
+    "bench_pct": -1.48,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4014,7 +4030,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-042700",
-    "excess_pp": -2.89,
+    "excess_pp": -1.92,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -4034,7 +4050,7 @@
      "source_id": "src-f3df6527f45bd896",
      "ticker": "062040.KS"
     },
-    "bench_pct": -0.06,
+    "bench_pct": -1.03,
     "benchmark": {
      "close": 669.7899780273438,
      "date": "2026-11-27",
@@ -4043,7 +4059,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-062040",
-    "excess_pp": 16.47,
+    "excess_pp": 17.44,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -4063,7 +4079,7 @@
      "source_id": "src-40ef895dc6bc935d",
      "ticker": "095610.KQ"
     },
-    "bench_pct": -0.52,
+    "bench_pct": -1.48,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4072,7 +4088,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-095610",
-    "excess_pp": -2.56,
+    "excess_pp": -1.6,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -4085,13 +4101,14 @@
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-07",
     "baseline": {
      "close": 238.35000610351562,
      "date": "2026-11-30",
      "source_id": "src-22b5a9cd7fd17b07",
      "ticker": "ACN"
     },
+    "bench_pct": -1.48,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4100,23 +4117,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-acn",
+    "excess_pp": 5.51,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
     "reason": "FY2026(8월 결산) FCF는 영업현금 123.6억에서 설비투자 7.4억달러를 뺀 116.2억달러다. 시총 약 1472억달러(종가 238.35 곱하기 희석주식 6.17억) 대비 FCF 수익률 약 7.9퍼센트, EPS 13.56이라 PER 17.6배다. 숫자는 싸 보이지만 주식보상이 증거 팩에 없어 차감 기준 수익률을 못 구하고, 인력 기반 IT서비스라 AI 대체 위험이 가설을 흔든다. 보유 ADBE의 차감 후 8.7퍼센트와 같은 기준으로 비교가 안 되니 기대수익 우위를 입증 못 한다. 사지 않고 SBC 확인 전까지 보류.",
     "statement": "ACN를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "ACN"
+    "status": "open",
+    "ticker": "ACN",
+    "ticker_pct": 4.03,
+    "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-07",
     "baseline": {
      "close": 25.600000381469727,
      "date": "2026-11-30",
      "source_id": "src-7aa23f80d7a01169",
      "ticker": "CMCSA"
     },
+    "bench_pct": -1.48,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4125,23 +4146,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-cmcsa",
+    "excess_pp": -0.24,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
     "reason": "2025 FCF는 영업현금 336.4억에서 설비투자 117.5억달러를 뺀 218.9억달러로 시총 약 950억달러(25.6 곱하기 37.09억주) 대비 23퍼센트로 보이지만 팩에 총부채가 없어(liabilities 결측) 순부채를 넣은 EV 기준 수익률을 못 구한다. 스크린은 레버리지 unknown이라 점수 null이다. 순이익이 EPS 5.39(PER 약 4.7)로 일회성 가능성이 있고 1개월 +15퍼센트 반등도 원인 미확인이다. 부채를 모르는 채로 사지 않는다. 보류.",
     "statement": "CMCSA를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "CMCSA"
+    "status": "open",
+    "ticker": "CMCSA",
+    "ticker_pct": -1.72,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-07",
     "baseline": {
      "close": 97.04000091552734,
      "date": "2026-11-27",
      "source_id": "src-3f20e513794ec311",
      "ticker": "CSCO"
     },
+    "bench_pct": -1.03,
     "benchmark": {
      "close": 669.7899780273438,
      "date": "2026-11-27",
@@ -4150,23 +4175,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-csco",
+    "excess_pp": 15.05,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
     "reason": "FY2026 FCF는 영업현금 141.8억에서 설비투자 14.1억달러를 뺀 127.7억달러다. 시총 약 3826억달러(종가 97.04 곱하기 39.42억주) 대비 FCF 수익률 약 3.3퍼센트다. 영업이익은 FY2025 117.6억에서 FY2026 153.7억달러로 늘었지만 12개월 +26퍼센트 올라 가격 여유가 크지 않고 최근 1개월 -12퍼센트 하락 원인도 팩으로 확인 못 했다. 보류.",
     "statement": "CSCO를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "CSCO"
+    "status": "open",
+    "ticker": "CSCO",
+    "ticker_pct": 14.01,
+    "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-07",
     "baseline": {
      "close": 175.05999755859375,
      "date": "2026-11-30",
      "source_id": "src-e4527f5ab7fd850a",
      "ticker": "GILD"
     },
+    "bench_pct": -1.48,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4175,23 +4204,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-gild",
+    "excess_pp": 0.5,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
     "reason": "2025 FCF는 영업현금 100.19억에서 설비투자 5.63억달러를 뺀 94.56억달러, 시총 약 2197억달러(175.06 곱하기 12.55억주) 대비 4.3퍼센트다. 12개월 +40.8퍼센트에 52주 고점 178.29 바로 아래라 가격이 이미 오른 뒤고, 총부채 결측이라 순부채 포함 수익률도 못 구한다. 보유 ADBE의 8.7퍼센트와 비교해 기대수익 우위가 없어 사지 않는다.",
     "statement": "GILD를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "GILD"
+    "status": "open",
+    "ticker": "GILD",
+    "ticker_pct": -0.98,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-07",
     "baseline": {
      "close": 30.65999984741211,
      "date": "2026-11-30",
      "source_id": "src-f18dee0ff3d45d11",
      "ticker": "HPQ"
     },
+    "bench_pct": -1.48,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4200,23 +4233,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-hpq",
+    "excess_pp": 3.34,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
     "reason": "FY2025 FCF는 영업현금 36.97억에서 설비투자 8.97억달러를 뺀 28.0억달러, 시총 약 292억달러(30.66 곱하기 9.53억주) 대비 9.6퍼센트다. 그런데 주식보상 5.22억을 빼면 7.8퍼센트, 순부채 59억(부채 96.1억 빼기 현금 36.9억)을 더한 EV 기준 6.5퍼센트고 자본은 마이너스다. 영업이익은 38.2억에서 31.7억으로 줄어드는 중이다. 보유 ADBE의 주식보상 차감 8.7퍼센트보다 낮고 이익이 줄고 있어 기대수익 우위가 없다. 사지 않는다.",
     "statement": "HPQ를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "HPQ"
+    "status": "open",
+    "ticker": "HPQ",
+    "ticker_pct": 1.86,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-07",
     "baseline": {
      "close": 141.32000732421875,
      "date": "2026-11-27",
      "source_id": "src-2c36f11f76201aaa",
      "ticker": "MRK"
     },
+    "bench_pct": -1.03,
     "benchmark": {
      "close": 669.7899780273438,
      "date": "2026-11-27",
@@ -4225,23 +4262,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-mrk",
+    "excess_pp": 2.25,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
     "reason": "2025 FCF는 영업현금 164.7억에서 설비투자 41.1억달러를 뺀 123.6억달러다. 시총 약 3484억달러(종가 141.32 곱하기 24.65억주) 대비 FCF 수익률 약 3.5퍼센트다. 2026년 9개월 순이익은 마이너스 5.1억달러이고 장기부채가 2023 약 350억에서 2025 약 490억달러로 늘었다. 12개월 +35퍼센트 오른 뒤라 가격 여유가 없어 보류.",
     "statement": "MRK를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "MRK"
+    "status": "open",
+    "ticker": "MRK",
+    "ticker_pct": 1.22,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-07",
     "baseline": {
      "close": 281.8500061035156,
      "date": "2026-11-27",
      "source_id": "src-efd5a7e027dcdd4e",
      "ticker": "TXN"
     },
+    "bench_pct": -1.03,
     "benchmark": {
      "close": 669.7899780273438,
      "date": "2026-11-27",
@@ -4250,13 +4291,16 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-txn",
+    "excess_pp": -1.65,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
     "reason": "2025 FCF는 영업현금 71.5억에서 설비투자 45.5억달러를 뺀 26.0억달러다. 시총 약 2576억달러(종가 281.85 곱하기 9.14억주) 대비 FCF 수익률 약 1.0퍼센트다. 2026년 9개월 FCF는 59.9억달러로 개선 중이지만 그래도 시총의 2.3퍼센트(연환산 안 함)이고 12개월 +67퍼센트 오른 뒤라 VOO와 현금 대비 우위가 안 보인다. 보류.",
     "statement": "TXN를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "TXN"
+    "status": "open",
+    "ticker": "TXN",
+    "ticker_pct": -2.68,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
@@ -4289,13 +4333,14 @@
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-07",
     "baseline": {
      "close": 82.55000305175781,
      "date": "2026-11-30",
      "source_id": "src-bc1d0507223d8622",
      "ticker": "CVS"
     },
+    "bench_pct": -1.48,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4304,23 +4349,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261202-cvs",
+    "excess_pp": 2.96,
     "kind": "passed",
     "made_at": "2026-12-02",
     "rationale": null,
     "reason": "FY2025 FCF는 영업현금 106.4억에서 설비투자 28.3억달러를 뺀 78.1억달러, 시총 약 1056억달러(종가 82.55 곱하기 12.79억주) 대비 FCF 수익률 약 7.4퍼센트다. 영업이익이 2023년 137억에서 2025년 46.6억달러로 줄었고 부채총계 1782억 대비 자본 752억이라 레버리지가 크다. 보유 ADBE의 8.7퍼센트보다 낮은데 이익 추세와 보험 원가 위험이 더 커서 기대수익이 못 미친다. 사지 않고 보류.",
     "statement": "CVS를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "CVS"
+    "status": "open",
+    "ticker": "CVS",
+    "ticker_pct": 1.48,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-07",
     "baseline": {
      "close": 25.350000381469727,
      "date": "2026-11-30",
      "source_id": "src-b74c18485e726fbb",
      "ticker": "KHC"
     },
+    "bench_pct": -1.48,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4329,23 +4378,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261202-khc",
+    "excess_pp": 2.78,
     "kind": "passed",
     "made_at": "2026-12-02",
     "rationale": null,
     "reason": "FY2025 FCF는 영업현금 44.6억에서 설비투자 8.0억달러를 뺀 36.6억달러, 시총 약 300억달러(종가 25.35 곱하기 11.84억주) 대비 FCF 수익률 약 12.2퍼센트로 숫자는 싸다. 그러나 FY2025 영업손익이 마이너스 46.7억달러, 2026년 9개월 영업손익도 마이너스 44.1억달러로 손상차손이 두 해째 이어지고 9개월 매출 184억달러는 연 매출이 줄고 있음을 가리킨다. 부채 총계 400억달러가 시총보다 크고 12개월 수익률은 거의 0이다. 보유 ADBE의 차감 후 8.7퍼센트는 영업이익률 36.6퍼센트에서 나오는데 KHC는 현금흐름이 줄어드는 사업의 수익률이라 같은 기준 기대수익으로 보기 어렵다. 가설이 안 서므로 사지 않고 보류.",
     "statement": "KHC를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "KHC"
+    "status": "open",
+    "ticker": "KHC",
+    "ticker_pct": 1.3,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-07",
     "baseline": {
      "close": 190.0399932861328,
      "date": "2026-11-30",
      "source_id": "src-8a9c7f00d909a4e6",
      "ticker": "MMM"
     },
+    "bench_pct": -1.48,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4354,23 +4407,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261202-mmm",
+    "excess_pp": 2.03,
     "kind": "passed",
     "made_at": "2026-12-02",
     "rationale": null,
     "reason": "FY2025 FCF는 영업현금 23.1억에서 설비투자 9.1억달러를 뺀 14.0억달러, 2026년 9개월 FCF도 13.4억달러다. 시총은 종가 190.04 곱하기 5.17억주로 약 982억달러라 FCF 수익률이 약 1.4퍼센트에 그친다. 부채총계 330억달러가 자기자본 47억달러의 7배고 52주 고점 193.95 근처에 있어 가격 여유가 없다. 영업이익은 9개월 39.4억달러로 회복했지만 수익률 1.4퍼센트로는 보유 ADBE의 차감 후 기대수익을 못 넘는다. 사지 않고 보류.",
     "statement": "MMM을 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "MMM"
+    "status": "open",
+    "ticker": "MMM",
+    "ticker_pct": 0.55,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-07",
     "baseline": {
      "close": 36.27000045776367,
      "date": "2026-11-30",
      "source_id": "src-4663fb897690ee50",
      "ticker": "NKE"
     },
+    "bench_pct": -1.48,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4379,23 +4436,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261202-nke",
+    "excess_pp": -4.26,
     "kind": "passed",
     "made_at": "2026-12-02",
     "rationale": null,
     "reason": "FY2026(2026-05 결산) FCF는 영업현금 28.7억에서 설비투자 6.8억달러를 뺀 21.8억달러다. 순이익 EPS 2.10로 역산한 주식수 약 14.8억주에 종가 36.27을 곱한 시총 약 537억달러 대비 FCF 수익률 약 4.1퍼센트다(증거 팩의 발행주식수는 2015년 값이라 쓰지 않음). FCF는 FY2024 66억에서 FY2025 33억, FY2026 22억으로 계속 줄었고 12개월 -44.5퍼센트로 가격은 싸졌지만 이익 회복 근거가 팩에 없다. 보유 ADBE 차감 후 8.7퍼센트보다 낮고 추세가 꺾이는 중이라 사지 않고 보류.",
     "statement": "NKE를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "NKE"
+    "status": "open",
+    "ticker": "NKE",
+    "ticker_pct": -5.73,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-07",
     "baseline": {
      "close": 152.5500030517578,
      "date": "2026-11-30",
      "source_id": "src-13e7918b73332c42",
      "ticker": "NVDA"
     },
+    "bench_pct": -1.48,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4404,23 +4465,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261202-nvda",
+    "excess_pp": -12.73,
     "kind": "passed",
     "made_at": "2026-12-02",
     "rationale": null,
     "reason": "FY2026(2026-01 결산) FCF는 영업현금 1027.2억에서 설비투자 60.4억달러를 뺀 966.8억달러다. 발행주식수 241억주(2026-08 기준)에 종가 152.55를 곱한 시총 약 3.68조달러 대비 FCF 수익률 약 2.6퍼센트다. 1개월 -28.6퍼센트 하락은 가격은 싸졌어도 하락 원인을 팩으로 설명 못 하고, 보유 ADBE 차감 후 8.7퍼센트와 비교하면 가치 대비 가격이 아직 비싸서 사지 않고 보류.",
     "statement": "NVDA를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "NVDA"
+    "status": "open",
+    "ticker": "NVDA",
+    "ticker_pct": -14.21,
+    "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-07",
     "baseline": {
      "close": 170.99000549316406,
      "date": "2026-11-30",
      "source_id": "src-d2a2fe1cacb469a8",
      "ticker": "TGT"
     },
+    "bench_pct": -1.48,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4429,13 +4494,16 @@
     },
     "due_date": null,
     "entry_id": "pass-20261202-tgt",
+    "excess_pp": 5.99,
     "kind": "passed",
     "made_at": "2026-12-02",
     "rationale": null,
     "reason": "FY2025(2026-01 결산) FCF는 영업현금 65.6억에서 설비투자 37.3억달러를 뺀 28.4억달러, 시총 약 774억달러(종가 170.99 곱하기 4.527억주) 대비 FCF 수익률 약 3.7퍼센트다. 매출은 FY2023 1074억에서 FY2025 1048억달러로 줄었고 영업이익 51.2억도 2022년 89.5억에서 크게 내려왔는데 주가는 12개월 87퍼센트, 1개월 12.6퍼센트 올라 52주 고점 근처다. 보유 ADBE의 차감 후 8.7퍼센트와 비교하면 기대수익이 절반도 안 되고 매출 감소 사업이라 가설이 안 선다. 사지 않고 보류.",
     "statement": "TGT를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "TGT"
+    "status": "open",
+    "ticker": "TGT",
+    "ticker_pct": 4.51,
+    "verdict": "missed"
    },
    {
     "account_id": "claude",
@@ -5239,14 +5307,14 @@
    },
    {
     "account_id": "gpt",
-    "as_of": "2026-12-04",
+    "as_of": "2026-12-07",
     "baseline": {
      "close": 240.49000549316406,
      "date": "2026-11-25",
      "source_id": "src-31aabdbce9d3af33",
      "ticker": "ACN"
     },
-    "bench_pct": 1.59,
+    "bench_pct": 0.61,
     "benchmark": {
      "close": 658.8699951171875,
      "date": "2026-11-25",
@@ -5255,7 +5323,7 @@
     },
     "due_date": null,
     "entry_id": "gpt-20261127-pass-acn",
-    "excess_pp": 5.12,
+    "excess_pp": 2.49,
     "kind": "passed",
     "made_at": "2026-11-27T02:37:38.912289+00:00",
     "rationale": null,
@@ -5263,19 +5331,19 @@
     "statement": "고객 수주 증가에도 현재 가치 안전마진 미확인으로 매수 보류. 이후 VOO 대비 흐름으로 놓친 기회인지 평가함.",
     "status": "open",
     "ticker": "ACN",
-    "ticker_pct": 6.71,
-    "verdict": "missed"
+    "ticker_pct": 3.1,
+    "verdict": "neutral"
    },
    {
     "account_id": "gpt",
-    "as_of": "2026-12-04",
+    "as_of": "2026-12-07",
     "baseline": {
      "close": 176.74000549316406,
      "date": "2026-11-25",
      "source_id": "src-32bf1f17f88f0d74",
      "ticker": "GILD"
     },
-    "bench_pct": 1.59,
+    "bench_pct": 0.61,
     "benchmark": {
      "close": 658.8699951171875,
      "date": "2026-11-25",
@@ -5284,7 +5352,7 @@
     },
     "due_date": null,
     "entry_id": "gpt-20261127-pass-gild",
-    "excess_pp": -2.62,
+    "excess_pp": -2.53,
     "kind": "passed",
     "made_at": "2026-11-27T01:54:07.976923+00:00",
     "rationale": null,
@@ -5292,19 +5360,19 @@
     "statement": "현재 정상화 현금흐름 가정의 안전마진 미확인으로 매수 보류. 향후 VOO 대비 비용차감 기회비용으로 놓친 기회인지 판정함.",
     "status": "open",
     "ticker": "GILD",
-    "ticker_pct": -1.03,
+    "ticker_pct": -1.92,
     "verdict": "neutral"
    },
    {
     "account_id": "gpt",
-    "as_of": "2026-12-04",
+    "as_of": "2026-12-07",
     "baseline": {
      "close": 168.66000366210938,
      "date": "2026-11-25",
      "source_id": "src-99af1aec9e1300c8",
      "ticker": "QCOM"
     },
-    "bench_pct": 1.59,
+    "bench_pct": 0.61,
     "benchmark": {
      "close": 658.8699951171875,
      "date": "2026-11-25",
@@ -5313,7 +5381,7 @@
     },
     "due_date": null,
     "entry_id": "gpt-20261127-pass-qcom",
-    "excess_pp": -5.56,
+    "excess_pp": -8.16,
     "kind": "passed",
     "made_at": "2026-11-27T01:54:07.976923+00:00",
     "rationale": null,
@@ -5321,7 +5389,7 @@
     "statement": "현재 정상화 현금흐름 가정의 안전마진 미확인으로 매수 보류. 향후 VOO 대비 비용차감 기회비용으로 놓친 기회인지 판정함.",
     "status": "open",
     "ticker": "QCOM",
-    "ticker_pct": -3.97,
+    "ticker_pct": -7.55,
     "verdict": "avoided"
    }
   ],
