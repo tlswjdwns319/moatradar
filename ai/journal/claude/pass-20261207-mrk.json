@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261207-mrk",
+ "kind": "passed",
+ "ticker": "MRK",
+ "baseline": {
+  "ticker": "MRK",
+  "date": "2026-12-04",
+  "close": 144.55999755859375,
+  "source_id": "src-2009a13835f9b37c"
+ },
+ "reason": "2025 FCF 123.6억달러는 시총 약 3564억달러(24.65억주 x 144.56)의 3.5퍼센트고 12개월 45퍼센트 올랐다. 보유 ADBE의 FCF 수익률 9.7퍼센트(정량 계산)보다 낮아 교체 근거가 없다. 영업이익과 부채총계 결측으로 공동 정량 미산출(범위 30에서 65). 개인과 공동 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-07",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-04",
+  "close": 669.3699951171875,
+  "source_id": "src-1eac6595de93abb7"
+ },
+ "statement": "MRK를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
