@@ -3,6 +3,7 @@ import io
 import json
 import os
 import re
+import time
 import urllib.parse
 import urllib.request
 import zipfile
@@ -17,9 +18,17 @@ def _get(path, params, timeout=40):
         return r.read()
 
 
-def corp_codes():
-    """corpCode.xml(zip) -> {종목코드: corp_code} 상장사만."""
-    raw = _get("corpCode.xml", {})
+def corp_codes(sleep=time.sleep):
+    """corpCode.xml(zip) -> {종목코드: corp_code} 상장사만.
+    이 호출 하나가 실패하면 증거 수집 전체가 중단되므로 접속 오류는 3번까지 다시 시도한다. 그래도 안 되면 그대로 실패한다."""
+    for attempt in range(3):
+        try:
+            raw = _get("corpCode.xml", {})
+            break
+        except OSError:                                    # URLError와 TimeoutError 포함
+            if attempt == 2:
+                raise
+            sleep(20 * (attempt + 1))
     if raw[:2] != b"PK":
         raise RuntimeError("corpCode 응답이 zip이 아님: " + raw[:120].decode("utf-8", "replace"))
     xml = zipfile.ZipFile(io.BytesIO(raw)).read("CORPCODE.xml").decode("utf-8")
