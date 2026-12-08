@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261208-ctsh",
+ "kind": "passed",
+ "ticker": "CTSH",
+ "baseline": {
+  "ticker": "CTSH",
+  "date": "2026-12-07",
+  "close": 63.880001068115234,
+  "source_id": "src-103543fd20fd6432"
+ },
+ "reason": "12/7 종가 63.88달러, 시총 약 286억달러. 3년 평균 FCF 21.5억달러는 7.5퍼센트, FY25 FCF 26.0억달러에서 주식보상 1.8억달러를 빼면 8.5퍼센트다. 부채총계/자본 0.38배로 건전하고 정량 76.6이지만 내 점수 69는 새 재무가 없어 올릴 근거가 없다. 공동 종합 72.34로 73 미달. 개인은 3년 평균 수익률이 보유 ADBE 9.8퍼센트보다 낮아 안 산다.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-08",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-07",
+  "close": 662.8900146484375,
+  "source_id": "src-b5bf2a82a3267051"
+ },
+ "statement": "CTSH를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
