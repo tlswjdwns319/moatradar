@@ -262,7 +262,7 @@ def parse_sec_extra(j, ticker, fetched_at):
     end = anchor["end"] if anchor else sh["end"]
     rows = list(selected.values()) + ([sh] if sh else [])
     return [make_item("financial", ticker, f"sec-extra-{end}", f"주식수와 최근 10-Q 누계 {end} (SEC)",
-                      _sec_url(j, rows), _published(rows), fetched_at,
+                      _sec_url(j, rows) or (_sec_url(j, [sh]) if sh else None), _published(rows), fetched_at,
                       {"shares_outstanding": sh["val"] if sh else None,
                        "shares_as_of": sh["end"] if sh else None,
                        "shares_provenance": _provenance(sh) if sh else None,
