@@ -1,0 +1,196 @@
+{
+ "built_at": "2026-12-08T07:44:12.530151+00:00",
+ "items": [
+  {
+   "data": {
+    "avg_dollar_vol20": 78621133.28941345,
+    "avg_vol20": 1485510.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 56.66999816894531,
+    "last_close": 52.150001525878906,
+    "last_date": "2026-12-07",
+    "low52": 48.68000030517578,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.008743567366204297,
+    "ret_1m": -0.01973682748125083,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-48deafe78a792749",
+   "ticker": "GPIX",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-11-26T16:01:50+00:00",
+   "source_id": "src-f92010f1db44a34c",
+   "ticker": "GPIX",
+   "title": "The Portfolio Blueprint for $11,100 a Month in Dividend Income Without Selling a Single Share",
+   "url": "https://247wallst.com/personal-finance/2026/11/26/the-portfolio-blueprint-for-11100-a-month-in-dividend-income-without-selling-a-single-share/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-11-25T18:56:09+00:00",
+   "source_id": "src-b7cbee6ff57f4b17",
+   "ticker": "GPIX",
+   "title": "A 70-Year-Old Moved $815,000 Out of Treasury Bills and Into Dividend ETFs. Here’s What Happened to Her $4,418 Monthly Paycheck",
+   "url": "https://247wallst.com/personal-finance/2026/11/25/a-70-year-old-moved-815000-out-of-treasury-bills-and-into-dividend-etfs-heres-what-happened-to-her-4418-monthly-paycheck/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-11-20T19:33:40+00:00",
+   "source_id": "src-a50cea4ea2aefc40",
+   "ticker": "GPIX",
+   "title": "The Roth IRA Mistake That Turns $4,775 a Month in Tax-Free Dividends Into a Tax Bill",
+   "url": "https://247wallst.com/personal-finance/2026/11/20/the-roth-ira-mistake-that-turns-4775-a-month-in-tax-free-dividends-into-a-tax-bill/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-11-20T01:03:54+00:00",
+   "source_id": "src-befd137117faf3dd",
+   "ticker": "GPIX",
+   "title": "2 Newer Monthly Paycheck ETFs vs. a Veteran: Does a Short Track Record Matter?",
+   "url": "https://247wallst.com/investing/etf/2026/11/19/2-newer-monthly-paycheck-etfs-vs-a-veteran-does-a-short-track-record-matter/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-11-17T15:51:18+00:00",
+   "source_id": "src-ea62ec6befabfbc4",
+   "ticker": "GPIX",
+   "title": "A 63-Year-Old Swapped JEPI for GPIX in a $995,000 Portfolio. Here’s What Happened to Her $5,348 Monthly Paycheck",
+   "url": "https://247wallst.com/personal-finance/2026/11/17/a-63-year-old-swapped-jepi-for-gpix-in-a-995000-portfolio-heres-what-happened-to-her-5348-monthly-paycheck/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-11-15T15:35:43+00:00",
+   "source_id": "src-72584d8c51e6c8e9",
+   "ticker": "GPIX",
+   "title": "$12,300 a Month in Dividends and Not One Bond: Is This Portfolio Too Good to Be True?",
+   "url": "https://247wallst.com/personal-finance/2026/11/15/12300-a-month-in-dividends-and-not-one-bond-is-this-portfolio-too-good-to-be-true-2/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-11-13T11:04:58+00:00",
+   "source_id": "src-46fc7a374defd011",
+   "ticker": "GPIX",
+   "title": "Goldman Sachs S&P 500 Premium Income (GPIX) Adds Alphabet and Apple on Nov. 11",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/goldman-sachs-p-500-premium-110458942.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-11-08T18:37:43+00:00",
+   "source_id": "src-024893c5471a68d4",
+   "ticker": "GPIX",
+   "title": "A 68-Year-Old Swapped His Bond Funds for DIVO and GPIX in a $1.1 Million Portfolio. Here’s What Happened to His $6,700 Monthly Paycheck",
+   "url": "https://247wallst.com/personal-finance/2026/11/08/a-68-year-old-swapped-his-bond-funds-for-divo-and-gpix-in-a-1-1-million-portfolio-heres-what-happened-to-his-6700-monthly-paycheck/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-11-07T20:05:38+00:00",
+   "source_id": "src-251e44f3cace885d",
+   "ticker": "GPIX",
+   "title": "The Roth IRA Mistake That Turns $6,150 a Month in Tax-Free Dividends Into a Tax Bill",
+   "url": "https://247wallst.com/personal-finance/2026/11/07/the-roth-ira-mistake-that-turns-6150-a-month-in-tax-free-dividends-into-a-tax-bill/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-11-05T13:11:36+00:00",
+   "source_id": "src-be363bba7eea05b9",
+   "ticker": "GPIX",
+   "title": "Sitting on a $960,000 IRA at 63? The Roth Conversion Math That Turns Future RMDs Into $4,700 a Month Tax-Free",
+   "url": "https://247wallst.com/personal-finance/2026/11/05/sitting-on-a-960000-ira-at-63-the-roth-conversion-math-that-turns-future-rmds-into-4700-a-month-tax-free/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-11-05T11:03:56+00:00",
+   "source_id": "src-fab160a3f0ad984b",
+   "ticker": "GPIX",
+   "title": "Goldman Sachs S&P 500 Premium Income (GPIX) Adds Meta and Alphabet on Nov. 3",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/goldman-sachs-p-500-premium-110356307.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-11-04T19:18:51+00:00",
+   "source_id": "src-ff59c5b13dcac36c",
+   "ticker": "GPIX",
+   "title": "How Much It Takes to Collect $3,000 a Month From Covered Call Funds GPIX, RYLD, and BST",
+   "url": "https://247wallst.com/personal-finance/2026/11/04/how-much-it-takes-to-collect-3000-a-month-from-covered-call-funds-gpix-ryld-and-bst/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-10-26T16:15:05+00:00",
+   "source_id": "src-c46fc2e6c8a5e5a3",
+   "ticker": "GPIX",
+   "title": "How to Build $10,900 a Month in Dividend Income From Three Income Buckets",
+   "url": "https://247wallst.com/personal-finance/2026/10/26/how-to-build-10900-a-month-in-dividend-income-from-three-income-buckets/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-10-26T14:49:58+00:00",
+   "source_id": "src-fa8dceb9ec9928bc",
+   "ticker": "GPIX",
+   "title": "How Do You Tell a Yield Trap From a Real $6,400-a-Month Dividend Portfolio?",
+   "url": "https://247wallst.com/personal-finance/2026/10/26/how-do-you-tell-a-yield-trap-from-a-real-6400-a-month-dividend-portfolio/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-10-24T20:02:03+00:00",
+   "source_id": "src-8849c82a7e1b6806",
+   "ticker": "GPIX",
+   "title": "How Much Do You Need at 61 to Replace a $150,000 Salary With Dividends?",
+   "url": "https://247wallst.com/personal-finance/2026/10/24/how-much-do-you-need-at-61-to-replace-a-150000-salary-with-dividends/?.tsrc=rss",
+   "verified": false
+  }
+ ],
+ "ticker": "GPIX"
+}

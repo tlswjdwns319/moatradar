@@ -1,0 +1,1456 @@
+{
+ "built_at": "2026-12-08T07:44:12.530151+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T18:28:24+00:00",
+   "source_id": "src-6ad0e67d17c76390",
+   "ticker": "KHC",
+   "title": "As CEO Steve Cahillane Warns on Ultra-Processed Food Definition, Here’s How You Should Play Kraft Heinz Stock Now",
+   "url": "https://www.barchart.com/story/news/9173552/as-ceo-steve-cahillane-warns-on-ultra-processed-food-definition-heres-how-you-should-play-kraft-heinz-stock-now?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 408378383.14783096,
+    "avg_vol20": 16178680.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 27.6200008392334,
+    "last_close": 25.68000030517578,
+    "last_date": "2026-12-07",
+    "low52": 21.209999084472656,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.0477356207820534,
+    "ret_1m": 0.014218033755551529,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-29a92de18352be92",
+   "ticker": "KHC",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-06T10:50:21+00:00",
+   "source_id": "src-e266a67bc23ca2fd",
+   "ticker": "KHC",
+   "title": "A 70-Year-Old With $1,000,000 in Vail Resorts, Fidelity National Information Services and Kraft Heinz Collects $5,429 a Month in Dividends. How Safe Is Each Check?",
+   "url": "https://www.tikr.com/blog/a-70-year-old-with-1000000-in-vail-resorts-fidelity-national-information-services-and-kraft-heinz-collects-5318-a-month-in-dividends-how-safe-is-each-check?ref=yahoofinancedividend&tlnk=yf-261206-m77hpg4v&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-05T18:35:02+00:00",
+   "source_id": "src-de5b586b7f8446f7",
+   "ticker": "KHC",
+   "title": "Kraft Heinz Is Down Almost 75% From Its Peak. Here's How Much $10,000 Pays in Dividends Now.",
+   "url": "https://www.fool.com/investing/2026/12/05/kraft-heinz-is-down-almost-75-from-its-peak-here-s-how-much-usd10-000-pays-in-dividends-now/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-05T18:17:07+00:00",
+   "source_id": "src-4e2301984290bd4f",
+   "ticker": "KHC",
+   "title": "David Sacks on Warren Buffett: He Wanted Businesses Simple Enough to Be “Run by Monkeys”",
+   "url": "https://247wallst.com/investing/2026/12/05/david-sacks-on-warren-buffett-he-wanted-businesses-simple-enough-to-be-run-by-monkeys/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-05T16:01:02+00:00",
+   "source_id": "src-a83145ad73e2aeef",
+   "ticker": "KHC",
+   "title": "If an AI Helps Hack Your Company, Who Pays? Big Companies Don’t Really Know",
+   "url": "https://decrypt.co/384639/if-ai-helps-hack-your-company-who-pays-big-companies?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-05T08:13:56+00:00",
+   "source_id": "src-981bae72f8d81033",
+   "ticker": "KHC",
+   "title": "Kraft Heinz (KHC) Warns US Ultra Processed Food Rules Could Hit 70% Of Groceries",
+   "url": "https://finance.yahoo.com/economy/policy/articles/kraft-heinz-khc-warns-us-081356422.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-04T15:30:22+00:00",
+   "source_id": "src-19822cd559a0b127",
+   "ticker": "KHC",
+   "title": "Kraft Heinz (KHC) Up 0.5% Since Last Earnings Report: Can It Continue?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/kraft-heinz-khc-0-5-153022773.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-04T13:46:21+00:00",
+   "source_id": "src-8a5893b1c629399f",
+   "ticker": "KHC",
+   "title": "Kraft Heinz vs. Starbucks: Which Stock Is a Better Buy for 2027?",
+   "url": "https://www.fool.com/coverage/better-buy/2026/12/04/kraft-heinz-vs-starbucks-which-stock-is-a-better-buy-for-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-04T12:09:02+00:00",
+   "source_id": "src-246156e24186b0a0",
+   "ticker": "KHC",
+   "title": "Forget Kraft Heinz: DaVita Has More to Lose If Greg Abel Unwinds Buffett’s Stakes",
+   "url": "https://www.tikr.com/blog/forget-kraft-heinz-davita-has-more-to-lose-if-greg-abel-unwinds-buffetts-stakes?ref=yahoofinance&tlnk=yf-261204-fj72wwxj&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-04T11:47:42+00:00",
+   "source_id": "src-abfa4d1388552554",
+   "ticker": "KHC",
+   "title": "Warren Buffett Backed Kraft Heinz and Kroger. Here’s How Much You’d Need to Earn $20,000 a Year",
+   "url": "https://247wallst.com/investing/2026/12/04/warren-buffett-backed-kraft-heinz-and-kroger-heres-how-much-youd-need-to-earn-20000-a-year/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-04T05:33:28+00:00",
+   "source_id": "src-ac7be0536a2844c2",
+   "ticker": "KHC",
+   "title": "Forget Kraft Heinz: Chevron Has More to Lose as Abel Unwinds Buffett’s Stakes",
+   "url": "https://www.tikr.com/blog/forget-kraft-heinz-chevron-has-more-to-lose-as-abel-unwinds-buffetts-stakes?ref=yahoofinance&tlnk=yf-261204-3725hm74&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-03T22:05:55+00:00",
+   "source_id": "src-0d786896dff478bb",
+   "ticker": "KHC",
+   "title": "The CEO of the company that invented American cheese warns RFK Jr.’s ultra-processed food crackdown could sweep up ‘70% or so of the grocery store’",
+   "url": "https://finance.yahoo.com/healthcare/articles/ceo-company-invented-american-cheese-220555506.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-03T21:32:56+00:00",
+   "source_id": "src-82b9659db9c8c6fb",
+   "ticker": "KHC",
+   "title": "Was this Warren Buffet’s worst mistake?",
+   "url": "https://thehustle.videonest.co/videos/2538131/was-this-warren-buffets-worst-mistake-u3N3nXGoJ0?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-03T17:26:54+00:00",
+   "source_id": "src-9c4940c6ba1c035b",
+   "ticker": "KHC",
+   "title": "Kimberly-Clark or Kraft Heinz: Only One Gets My Dividend Dollars for the Next 20 Years",
+   "url": "https://www.tikr.com/blog/kimberly-clark-or-kraft-heinz-only-one-gets-my-dividend-dollars-for-the-next-20-years?ref=yahoofinancedividend&tlnk=yf-261205-6h4hhcrg&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-03T17:26:17+00:00",
+   "source_id": "src-66b7b8942caf6a9b",
+   "ticker": "KHC",
+   "title": "Kinder Morgan or Kraft Heinz: I Can Only Pick One Dividend Stock for the Next 10 Years. Here’s Mine",
+   "url": "https://www.tikr.com/blog/kinder-morgan-or-kraft-heinz-i-can-only-pick-one-dividend-stock-for-the-next-10-years-heres-mine?ref=yahoofinancedividend&tlnk=yf-261205-g63f5hg6&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-12",
+   "source_id": "src-b432b1f74c281336",
+   "ticker": "KHC",
+   "title": "8-K 2026-11-12",
+   "url": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000084/khc-20261112.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0001637459-26-000081",
+      "end": "2026-09-26",
+      "filed": "2026-11-04",
+      "form": "10-Q",
+      "start": "2025-12-28",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001637459-26-000081",
+      "end": "2026-09-26",
+      "filed": "2026-11-04",
+      "form": "10-Q",
+      "start": "2025-12-28",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0001637459-26-000081",
+      "end": "2026-09-26",
+      "filed": "2026-11-04",
+      "form": "10-Q",
+      "start": "2025-12-28",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001637459-26-000081",
+      "end": "2026-09-26",
+      "filed": "2026-11-04",
+      "form": "10-Q",
+      "start": "2025-12-28",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001637459-26-000081",
+      "end": "2026-09-26",
+      "filed": "2026-11-04",
+      "form": "10-Q",
+      "start": "2025-12-28",
+      "tag": "RevenueFromContractWithCustomerIncludingAssessedTax"
+     }
+    },
+    "shares_as_of": "2026-10-31",
+    "shares_outstanding": 1183828946,
+    "shares_provenance": {
+     "accn": "0001637459-26-000081",
+     "end": "2026-10-31",
+     "filed": "2026-11-04",
+     "form": "10-Q",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "capex": {
+      "end": "2026-09-26",
+      "start": "2025-12-28",
+      "val": 599000000
+     },
+     "cfo": {
+      "end": "2026-09-26",
+      "start": "2025-12-28",
+      "val": 2960000000
+     },
+     "net_income": {
+      "end": "2026-09-26",
+      "start": "2025-12-28",
+      "val": -4118000000
+     },
+     "operating_income": {
+      "end": "2026-09-26",
+      "start": "2025-12-28",
+      "val": -4411000000
+     },
+     "revenue": {
+      "end": "2026-09-26",
+      "start": "2025-12-28",
+      "val": 18424000000
+     }
+    },
+    "ytd_quarter_end": "2026-09-26"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": "2026-11-04",
+   "source_id": "src-4d2bd3050d3f36af",
+   "ticker": "KHC",
+   "title": "주식수와 최근 10-Q 누계 2026-09-26 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000081/",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-04",
+   "source_id": "src-c900a0d45d847c2a",
+   "ticker": "KHC",
+   "title": "10-Q 2026-11-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000081/khc-20260926.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-04",
+   "source_id": "src-e3de8367a76e39db",
+   "ticker": "KHC",
+   "title": "8-K 2026-11-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000079/khc-20261031.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-04",
+   "source_id": "src-7cb2b41e82765179",
+   "ticker": "KHC",
+   "title": "8-K 2026-11-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000078/khc-20261104.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-07",
+   "source_id": "src-441cdb113c97d46f",
+   "ticker": "KHC",
+   "title": "8-K 2026-10-07",
+   "url": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000069/khc-20261007.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-06",
+   "source_id": "src-93481add0d62872a",
+   "ticker": "KHC",
+   "title": "8-K 2026-10-06",
+   "url": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000067/khc-20261002.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-26",
+   "source_id": "src-22a7a6b1c0e4c6f9",
+   "ticker": "KHC",
+   "title": "8-K 2026-08-26",
+   "url": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000057/khc-20260824.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-05",
+   "source_id": "src-9593e1530c75a623",
+   "ticker": "KHC",
+   "title": "10-Q 2026-08-05",
+   "url": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000054/khc-20260627.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-05",
+   "source_id": "src-9bca32568c2f0fcd",
+   "ticker": "KHC",
+   "title": "8-K 2026-08-05",
+   "url": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000052/khc-20260805.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-27",
+   "source_id": "src-72a7b0bb0c244fe6",
+   "ticker": "KHC",
+   "title": "8-K 2026-07-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000047/khc-20260722.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 81786000000,
+    "capex": 801000000,
+    "cfo": 4462000000,
+    "equity": 41664000000,
+    "liabilities": 39997000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": -5846000000,
+    "operating_income": -4669000000,
+    "period_end": "2025-12-27",
+    "period_start": "2024-12-29",
+    "provenance": {
+     "assets": {
+      "accn": "0001637459-26-000009",
+      "end": "2025-12-27",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001637459-26-000009",
+      "end": "2025-12-27",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2024-12-29",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001637459-26-000009",
+      "end": "2025-12-27",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2024-12-29",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001637459-26-000009",
+      "end": "2025-12-27",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001637459-26-000009",
+      "end": "2025-12-27",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001637459-26-000009",
+      "end": "2025-12-27",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2024-12-29",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001637459-26-000009",
+      "end": "2025-12-27",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2024-12-29",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001637459-26-000009",
+      "end": "2025-12-27",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2024-12-29",
+      "tag": "RevenueFromContractWithCustomerIncludingAssessedTax"
+     }
+    },
+    "revenue": 24942000000
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-12",
+   "source_id": "src-2152ff6b78ec25ef",
+   "ticker": "KHC",
+   "title": "연간 재무 2025-12-27 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000009/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 88287000000,
+    "capex": 1024000000,
+    "cfo": 4184000000,
+    "equity": 49185000000,
+    "liabilities": 38962000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 2744000000,
+    "operating_income": 1683000000,
+    "period_end": "2024-12-28",
+    "period_start": "2023-12-31",
+    "provenance": {
+     "assets": {
+      "accn": "0001637459-26-000009",
+      "end": "2024-12-28",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001637459-26-000009",
+      "end": "2024-12-28",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-12-31",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001637459-26-000009",
+      "end": "2024-12-28",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-12-31",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001637459-26-000009",
+      "end": "2024-12-28",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001637459-26-000009",
+      "end": "2024-12-28",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001637459-26-000009",
+      "end": "2024-12-28",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-12-31",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001637459-26-000009",
+      "end": "2024-12-28",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-12-31",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001637459-26-000009",
+      "end": "2024-12-28",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-12-31",
+      "tag": "RevenueFromContractWithCustomerIncludingAssessedTax"
+     }
+    },
+    "revenue": 25846000000
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-12",
+   "source_id": "src-aa4a9e1e30c8f414",
+   "ticker": "KHC",
+   "title": "연간 재무 2024-12-28 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000009/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 90339000000,
+    "capex": 1013000000,
+    "cfo": 3976000000,
+    "equity": 49688000000,
+    "liabilities": 40617000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 2855000000,
+    "operating_income": 4572000000,
+    "period_end": "2023-12-30",
+    "period_start": "2023-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001637459-25-000011",
+      "end": "2023-12-30",
+      "filed": "2025-02-13",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001637459-26-000009",
+      "end": "2023-12-30",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001637459-26-000009",
+      "end": "2023-12-30",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001637459-26-000009",
+      "end": "2023-12-30",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "liabilities": {
+      "accn": "0001637459-25-000011",
+      "end": "2023-12-30",
+      "filed": "2025-02-13",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001637459-26-000009",
+      "end": "2023-12-30",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001637459-26-000009",
+      "end": "2023-12-30",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001637459-26-000009",
+      "end": "2023-12-30",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "RevenueFromContractWithCustomerIncludingAssessedTax"
+     }
+    },
+    "revenue": 26640000000
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-12",
+   "source_id": "src-5617d3a51e3fb3d1",
+   "ticker": "KHC",
+   "title": "연간 재무 2023-12-30 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 90513000000,
+    "capex": 916000000,
+    "cfo": 2469000000,
+    "equity": 48830000000,
+    "liabilities": 41643000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 2363000000,
+    "operating_income": 3634000000,
+    "period_end": "2022-12-31",
+    "period_start": "2021-12-26",
+    "provenance": {
+     "assets": {
+      "accn": "0001637459-24-000018",
+      "end": "2022-12-31",
+      "filed": "2024-02-15",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001637459-25-000011",
+      "end": "2022-12-31",
+      "filed": "2025-02-13",
+      "form": "10-K",
+      "start": "2021-12-26",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001637459-25-000011",
+      "end": "2022-12-31",
+      "filed": "2025-02-13",
+      "form": "10-K",
+      "start": "2021-12-26",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001637459-26-000009",
+      "end": "2022-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "liabilities": {
+      "accn": "0001637459-24-000018",
+      "end": "2022-12-31",
+      "filed": "2024-02-15",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001637459-25-000011",
+      "end": "2022-12-31",
+      "filed": "2025-02-13",
+      "form": "10-K",
+      "start": "2021-12-26",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001637459-25-000011",
+      "end": "2022-12-31",
+      "filed": "2025-02-13",
+      "form": "10-K",
+      "start": "2021-12-26",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001637459-25-000011",
+      "end": "2022-12-31",
+      "filed": "2025-02-13",
+      "form": "10-K",
+      "start": "2021-12-26",
+      "tag": "RevenueFromContractWithCustomerIncludingAssessedTax"
+     }
+    },
+    "revenue": 26485000000
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-12",
+   "source_id": "src-e87af80e5a9e50e5",
+   "ticker": "KHC",
+   "title": "연간 재무 2022-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001637459-26-000009",
+      "end": "2025-12-27",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 2615000000
+     },
+     "da": {
+      "accn": "0001637459-26-000009",
+      "end": "2025-12-27",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2024-12-29",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 968000000
+     },
+     "diluted_eps": {
+      "accn": "0001637459-26-000009",
+      "end": "2025-12-27",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2024-12-29",
+      "tag": "EarningsPerShareDiluted",
+      "val": -4.93
+     },
+     "diluted_shares": {
+      "accn": "0001637459-26-000009",
+      "end": "2025-12-27",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2024-12-29",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1187000000
+     },
+     "equity": {
+      "accn": "0001637459-26-000009",
+      "end": "2025-12-27",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 41664000000
+     },
+     "interest": {
+      "accn": "0001637459-26-000009",
+      "end": "2025-12-27",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2024-12-29",
+      "tag": "InterestExpense",
+      "val": 947000000
+     },
+     "repurchase": {
+      "accn": "0001637459-26-000009",
+      "end": "2025-12-27",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2024-12-29",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 436000000
+     },
+     "sbc": {
+      "accn": "0001637459-26-000009",
+      "end": "2025-12-27",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2024-12-29",
+      "tag": "ShareBasedCompensation",
+      "val": 95000000
+     }
+    },
+    "v2_period_end": "2025-12-27"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-12",
+   "source_id": "src-66be005a28180de9",
+   "ticker": "KHC",
+   "title": "SEC supplemental annual facts 2025-12-27",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001637459.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001637459-26-000009",
+      "end": "2024-12-28",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 1334000000
+     },
+     "da": {
+      "accn": "0001637459-26-000009",
+      "end": "2024-12-28",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2023-12-31",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 948000000
+     },
+     "diluted_eps": {
+      "accn": "0001637459-26-000009",
+      "end": "2024-12-28",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2023-12-31",
+      "tag": "EarningsPerShareDiluted",
+      "val": 2.26
+     },
+     "diluted_shares": {
+      "accn": "0001637459-26-000009",
+      "end": "2024-12-28",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2023-12-31",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1215000000
+     },
+     "equity": {
+      "accn": "0001637459-26-000009",
+      "end": "2024-12-28",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 49185000000
+     },
+     "interest": {
+      "accn": "0001637459-26-000009",
+      "end": "2024-12-28",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2023-12-31",
+      "tag": "InterestExpense",
+      "val": 912000000
+     },
+     "repurchase": {
+      "accn": "0001637459-26-000009",
+      "end": "2024-12-28",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2023-12-31",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 988000000
+     },
+     "sbc": {
+      "accn": "0001637459-26-000009",
+      "end": "2024-12-28",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2023-12-31",
+      "tag": "ShareBasedCompensation",
+      "val": 109000000
+     }
+    },
+    "v2_period_end": "2024-12-28"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-12",
+   "source_id": "src-bdaf10ba35fcbe83",
+   "ticker": "KHC",
+   "title": "SEC supplemental annual facts 2024-12-28",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001637459.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001637459-25-000011",
+      "end": "2023-12-30",
+      "filed": "2025-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 1400000000
+     },
+     "da": {
+      "accn": "0001637459-26-000009",
+      "end": "2023-12-30",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 961000000
+     },
+     "diluted_eps": {
+      "accn": "0001637459-26-000009",
+      "end": "2023-12-30",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 2.31
+     },
+     "diluted_shares": {
+      "accn": "0001637459-26-000009",
+      "end": "2023-12-30",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1235000000
+     },
+     "equity": {
+      "accn": "0001637459-25-000011",
+      "end": "2023-12-30",
+      "filed": "2025-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "StockholdersEquity",
+      "val": 49526000000
+     },
+     "interest": {
+      "accn": "0001637459-26-000009",
+      "end": "2023-12-30",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "InterestExpense",
+      "val": 912000000
+     },
+     "repurchase": {
+      "accn": "0001637459-26-000009",
+      "end": "2023-12-30",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 455000000
+     },
+     "sbc": {
+      "accn": "0001637459-26-000009",
+      "end": "2023-12-30",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 141000000
+     },
+     "short_borrowings": {
+      "accn": "0001637459-24-000018",
+      "end": "2023-12-30",
+      "filed": "2024-02-15",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2023,
+      "tag": "ShortTermBorrowings",
+      "val": 0
+     }
+    },
+    "v2_period_end": "2023-12-30"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-12",
+   "source_id": "src-b794ea4feafe212a",
+   "ticker": "KHC",
+   "title": "SEC supplemental annual facts 2023-12-30",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001637459.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 93394000000,
+    "capex": 905000000,
+    "cfo": 5364000000,
+    "equity": 49448000000,
+    "liabilities": 43942000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 1012000000,
+    "operating_income": 3460000000,
+    "period_end": "2021-12-25",
+    "period_start": "2020-12-27",
+    "provenance": {
+     "assets": {
+      "accn": "0001637459-23-000009",
+      "end": "2021-12-25",
+      "filed": "2023-02-16",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001637459-24-000018",
+      "end": "2021-12-25",
+      "filed": "2024-02-15",
+      "form": "10-K",
+      "start": "2020-12-27",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001637459-24-000018",
+      "end": "2021-12-25",
+      "filed": "2024-02-15",
+      "form": "10-K",
+      "start": "2020-12-27",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001637459-25-000011",
+      "end": "2021-12-25",
+      "filed": "2025-02-13",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "liabilities": {
+      "accn": "0001637459-23-000009",
+      "end": "2021-12-25",
+      "filed": "2023-02-16",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001637459-24-000018",
+      "end": "2021-12-25",
+      "filed": "2024-02-15",
+      "form": "10-K",
+      "start": "2020-12-27",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001637459-24-000018",
+      "end": "2021-12-25",
+      "filed": "2024-02-15",
+      "form": "10-K",
+      "start": "2020-12-27",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001637459-24-000018",
+      "end": "2021-12-25",
+      "filed": "2024-02-15",
+      "form": "10-K",
+      "start": "2020-12-27",
+      "tag": "RevenueFromContractWithCustomerIncludingAssessedTax"
+     }
+    },
+    "revenue": 26042000000
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": "2025-02-13",
+   "source_id": "src-cdba12a56ed142a6",
+   "ticker": "KHC",
+   "title": "연간 재무 2021-12-25 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001637459-24-000018",
+      "end": "2022-12-31",
+      "filed": "2024-02-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 1040000000
+     },
+     "da": {
+      "accn": "0001637459-25-000011",
+      "end": "2022-12-31",
+      "filed": "2025-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-12-26",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 933000000
+     },
+     "diluted_eps": {
+      "accn": "0001637459-25-000011",
+      "end": "2022-12-31",
+      "filed": "2025-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-12-26",
+      "tag": "EarningsPerShareDiluted",
+      "val": 1.91
+     },
+     "diluted_shares": {
+      "accn": "0001637459-25-000011",
+      "end": "2022-12-31",
+      "filed": "2025-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-12-26",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1235000000
+     },
+     "equity": {
+      "accn": "0001637459-24-000018",
+      "end": "2022-12-31",
+      "filed": "2024-02-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "StockholdersEquity",
+      "val": 48678000000
+     },
+     "interest": {
+      "accn": "0001637459-25-000011",
+      "end": "2022-12-31",
+      "filed": "2025-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-12-26",
+      "tag": "InterestExpense",
+      "val": 921000000
+     },
+     "repurchase": {
+      "accn": "0001637459-25-000011",
+      "end": "2022-12-31",
+      "filed": "2025-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-12-26",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 280000000
+     },
+     "sbc": {
+      "accn": "0001637459-25-000011",
+      "end": "2022-12-31",
+      "filed": "2025-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-12-26",
+      "tag": "ShareBasedCompensation",
+      "val": 148000000
+     },
+     "short_borrowings": {
+      "accn": "0001637459-24-000018",
+      "end": "2022-12-31",
+      "filed": "2024-02-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "ShortTermBorrowings",
+      "val": 6000000
+     }
+    },
+    "v2_period_end": "2022-12-31"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": "2025-02-13",
+   "source_id": "src-34f3dd60196560ce",
+   "ticker": "KHC",
+   "title": "SEC supplemental annual facts 2022-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001637459.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001637459-23-000009",
+      "end": "2021-12-25",
+      "filed": "2023-02-16",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 3445000000
+     },
+     "da": {
+      "accn": "0001637459-24-000018",
+      "end": "2021-12-25",
+      "filed": "2024-02-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2020-12-27",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 910000000
+     },
+     "diluted_eps": {
+      "accn": "0001637459-24-000018",
+      "end": "2021-12-25",
+      "filed": "2024-02-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2020-12-27",
+      "tag": "EarningsPerShareDiluted",
+      "val": 0.82
+     },
+     "diluted_shares": {
+      "accn": "0001637459-24-000018",
+      "end": "2021-12-25",
+      "filed": "2024-02-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2020-12-27",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1236000000
+     },
+     "equity": {
+      "accn": "0001637459-23-000009",
+      "end": "2021-12-25",
+      "filed": "2023-02-16",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "StockholdersEquity",
+      "val": 49298000000
+     },
+     "interest": {
+      "accn": "0001637459-24-000018",
+      "end": "2021-12-25",
+      "filed": "2024-02-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2020-12-27",
+      "tag": "InterestExpense",
+      "val": 2047000000
+     },
+     "repurchase": {
+      "accn": "0001637459-24-000018",
+      "end": "2021-12-25",
+      "filed": "2024-02-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2020-12-27",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 271000000
+     },
+     "sbc": {
+      "accn": "0001637459-24-000018",
+      "end": "2021-12-25",
+      "filed": "2024-02-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2020-12-27",
+      "tag": "ShareBasedCompensation",
+      "val": 197000000
+     },
+     "short_borrowings": {
+      "accn": "0001637459-23-000009",
+      "end": "2021-12-25",
+      "filed": "2023-02-16",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "ShortTermBorrowings",
+      "val": 14000000
+     }
+    },
+    "v2_period_end": "2021-12-25"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": "2024-02-15",
+   "source_id": "src-72d5413e0c4cbd73",
+   "ticker": "KHC",
+   "title": "SEC supplemental annual facts 2021-12-25",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001637459.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "sec_sic": 2030
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-f199293c56170bd2",
+   "ticker": "KHC",
+   "title": "SEC industry classification",
+   "url": "https://data.sec.gov/submissions/CIK0001637459.json",
+   "verified": false
+  }
+ ],
+ "ticker": "KHC"
+}

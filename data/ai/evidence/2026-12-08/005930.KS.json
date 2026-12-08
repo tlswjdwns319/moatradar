@@ -1,0 +1,527 @@
+{
+ "built_at": "2026-12-08T07:44:12.530151+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T04:51:28+00:00",
+   "source_id": "src-9367a177feeb81c8",
+   "ticker": "005930.KS",
+   "title": "Shenzhen Camsense shares surge on securing sensor orders from Samsung",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/shenzhen-camsense-shares-surge-securing-045128816.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T03:53:36+00:00",
+   "source_id": "src-c1762532ecd0810b",
+   "ticker": "005930.KS",
+   "title": "Ross Gerber Says Micron Should ‘Buy Back the Whole Company’ as Repurchase Window Opens Wednesday: ‘Let the Profits Do the Talking’",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/ross-gerber-says-micron-buy-035336197.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 3280714344350.0,
+    "avg_vol20": 17242796.5,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 362500.0,
+    "last_close": 187000.0,
+    "last_date": "2026-12-08",
+    "low52": 102800.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.7077625570776256,
+    "ret_1m": -0.015271195365982093,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-1174f3b688c4ddd9",
+   "ticker": "005930.KS",
+   "title": "시세 요약 2026-12-08",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T21:04:55+00:00",
+   "source_id": "src-8f029c4475c8fc3e",
+   "ticker": "005930.KS",
+   "title": "Samsung Nears $15 Billion Acquisition Of Modexus; Stock Soars",
+   "url": "https://finance.yahoo.com/m/7395f2ac-5353-30b6-9bbb-4fbad3bdd48a/samsung-nears-%2415-billion.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T19:10:00+00:00",
+   "source_id": "src-8334d80effcbd6b9",
+   "ticker": "005930.KS",
+   "title": "Micron Stock Is Waiting on Buybacks. What Happens When They Come.",
+   "url": "https://finance.yahoo.com/m/d844f565-cf59-3013-b5e7-eb1a5e4ce84d/micron-stock-is-waiting-on.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T19:08:37+00:00",
+   "source_id": "src-9ecc74da48861ba3",
+   "ticker": "005930.KS",
+   "title": "Samsung Stocks Fall 1.75% as Nvidia Filing Jitters Drag Seoul Chipmakers",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/samsung-stocks-fall-1-75-190837826.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T19:08:34+00:00",
+   "source_id": "src-0e0f745ece2b1296",
+   "ticker": "005930.KS",
+   "title": "AI Infrastructure Stock Modexus Exploded 45.6% Today. Should You Buy?",
+   "url": "https://www.fool.com/investing/2026/12/07/ai-infrastructure-stock-modexus-exploded-45-6-today-should-you-buy/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T18:22:30+00:00",
+   "source_id": "src-3840ff0624485719",
+   "ticker": "005930.KS",
+   "title": "Sector Update: Tech Stocks Fall Monday Afternoon",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-fall-monday-182230563.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T17:44:19+00:00",
+   "source_id": "src-e75e06dce9ece95f",
+   "ticker": "005930.KS",
+   "title": "Stock Market Today, Dec. 7: Nasdaq Slides as Nvidia's Troubles Deepen and Tesla Plunges 10% on SpaceX Merger Fallout",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/07/stock-market-today-dec-7-nasdaq-slides-as-nvidia-s-troubles-deepen-and-tesla-plunges-10-on-spacex-merger-fallout/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T16:33:35+00:00",
+   "source_id": "src-1c5f5f86b500507b",
+   "ticker": "005930.KS",
+   "title": "Why Modexus Solutions Stock Is Soaring Today",
+   "url": "https://www.fool.com/investing/2026/12/07/why-modexus-solutions-stock-is-soaring-today/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T15:58:32+00:00",
+   "source_id": "src-f6a0d24c04422b65",
+   "ticker": "005930.KS",
+   "title": "Eli Lilly Rises on Drug Trial; Modexus Solutions, Samsung Deal News | Stock Movers",
+   "url": "https://finance.yahoo.com/video/eli-lilly-rises-drug-trial-155832498.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T15:44:00+00:00",
+   "source_id": "src-7c78052872dc6966",
+   "ticker": "005930.KS",
+   "title": "The Hottest AI Stock Right Now Is Exactly the Problem With the Trade",
+   "url": "https://finance.yahoo.com/m/21348e82-d2b5-3ed8-8fba-66fae9f7e762/the-hottest-ai-stock-right.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T15:40:00+00:00",
+   "source_id": "src-acbbbc636290d77b",
+   "ticker": "005930.KS",
+   "title": "Through-Silicon Via (TSV) for GPU and AI Accelerators Market Forecast to Grow from USD 14.21 Billion (2026) to USD 32.69 Billion by 2031, Profiling TSMC, Samsung, SK hynix, Micron & 16 Other Key Players",
+   "url": "https://finance.yahoo.com/technology/ai/articles/silicon-via-tsv-gpu-ai-154000567.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T15:29:16+00:00",
+   "source_id": "src-98e835cd7bc33b09",
+   "ticker": "005930.KS",
+   "title": "Modexus stock soars on report that Samsung is nearing a $15B purchase of the HVAC company",
+   "url": "https://finance.yahoo.com/markets/stocks/article/modexus-stock-soars-on-report-that-samsung-is-nearing-a-15b-purchase-of-the-hvac-company-164418279.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T15:22:00+00:00",
+   "source_id": "src-b4b98ef48bae458f",
+   "ticker": "005930.KS",
+   "title": "Modexus shares surge 37% on report of $15 billion Samsung takeover talks",
+   "url": "https://www.proactiveinvestors.com/companies/news/1103076/modexus-shares-surge-37-on-report-of-15-billion-samsung-takeover-talks-1103076.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T15:03:28+00:00",
+   "source_id": "src-9e0de3d25c703ece",
+   "ticker": "005930.KS",
+   "title": "Modexus Soars 40% on Reported $15 Billion Samsung Takeover Talks",
+   "url": "https://www.tikr.com/blog/modexus-soars-40-on-reported-15-billion-samsung-takeover-talks?ref=yahoofinance&tlnk=yf-261207-fr777rx6&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-07",
+   "source_id": "src-503dbc0cb9aa8064",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-12-07",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261207000446",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "조회공시요구(풍문또는보도)에대한답변(미확정)"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-07",
+   "source_id": "src-cc0f8a4624147d0c",
+   "ticker": "005930.KS",
+   "title": "조회공시요구(풍문또는보도)에대한답변(미확정) 2026-12-07",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261207800533",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "조회공시요구(풍문또는보도)"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-07",
+   "source_id": "src-601e321f594b8556",
+   "ticker": "005930.KS",
+   "title": "조회공시요구(풍문또는보도) 2026-12-07",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261207800248",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "주식등의대량보유상황보고서(일반)"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-04",
+   "source_id": "src-f25eeded9d768e28",
+   "ticker": "005930.KS",
+   "title": "주식등의대량보유상황보고서(일반) 2026-12-04",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261204000637",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-04",
+   "source_id": "src-1ba255d05ddc90aa",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-12-04",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261204000176",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-03",
+   "source_id": "src-a4f34e43ed757077",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-12-03",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261203000318",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-03",
+   "source_id": "src-ca3880d718a57400",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-12-03",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261203000080",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-03",
+   "source_id": "src-9684e8536a5c7b40",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-12-03",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261202000449",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-02",
+   "source_id": "src-dd0ebc45f90a30a6",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-12-02",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261202000438",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-02",
+   "source_id": "src-64455fbe46d736b3",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-12-02",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261202000255",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-02",
+   "source_id": "src-e4ecca67102fbe61",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-12-02",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261202000059",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-02",
+   "source_id": "src-c26487b21b803399",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-12-02",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261202000050",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-02",
+   "source_id": "src-6889c1f99c22efcb",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-12-02",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261202000003",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-02",
+   "source_id": "src-5a7107f714dfe616",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-12-02",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261201000441",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-01",
+   "source_id": "src-085f9a70e22ed761",
+   "ticker": "005930.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-12-01",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261201000371",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "fs_div": "CFS",
+    "last_year": 2025,
+    "period_end": "2025-12-31",
+    "rcept_nos": [
+     "20260310002820"
+    ],
+    "reprt_code": "11011",
+    "years": {
+     "2023": {
+      "capex": 57611292000000.0,
+      "cash": 69080893000000.0,
+      "cfo": 44137427000000.0,
+      "debt": 92228115000000.0,
+      "equity": 363677865000000.0,
+      "op": 6566976000000.0,
+      "rev": 258935494000000.0
+     },
+     "2024": {
+      "capex": 51406355000000.0,
+      "cash": 53705579000000.0,
+      "cfo": 72982621000000.0,
+      "debt": 112339878000000.0,
+      "equity": 402192070000000.0,
+      "op": 32725961000000.0,
+      "rev": 300870903000000.0
+     },
+     "2025": {
+      "capex": 47522179000000.0,
+      "cash": 57856378000000.0,
+      "cfo": 85315148000000.0,
+      "debt": 130621773000000.0,
+      "equity": 436320337000000.0,
+      "op": 43601051000000.0,
+      "rev": 333605938000000.0
+     }
+    }
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-10",
+   "source_id": "src-f8f4984cb3a16375",
+   "ticker": "005930.KS",
+   "title": "연간 재무 2025 (DART 사업보고서, 원화)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002820",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "rcept_nos": [
+     "20260310002820"
+    ],
+    "reprt_code": "11011",
+    "shares_as_of": "2025-12-31",
+    "shares_issued": 5919637922.0,
+    "shares_outstanding": 5827808935.0,
+    "treasury_shares": 91828987.0
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-10",
+   "source_id": "src-f47caa4b4fc8e470",
+   "ticker": "005930.KS",
+   "title": "보통주 주식수 2025-12-31 (DART)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002820",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "fs_div": "CFS",
+    "last_year": 2022,
+    "period_end": "2022-12-31",
+    "rcept_nos": [
+     "20230307000542"
+    ],
+    "reprt_code": "11011",
+    "years": {
+     "2020": {
+      "capex": 37592034000000.0,
+      "cash": 29382578000000.0,
+      "cfo": 65287009000000.0,
+      "debt": 102287702000000.0,
+      "equity": 275948016000000.0,
+      "op": 35993876000000.0,
+      "rev": 236806988000000.0
+     },
+     "2021": {
+      "capex": 47122106000000.0,
+      "cash": 39031415000000.0,
+      "cfo": 65105448000000.0,
+      "debt": 121721227000000.0,
+      "equity": 304899931000000.0,
+      "op": 51633856000000.0,
+      "rev": 279604799000000.0
+     },
+     "2022": {
+      "capex": 49430428000000.0,
+      "cash": 49680710000000.0,
+      "cfo": 62181346000000.0,
+      "debt": 93674903000000.0,
+      "equity": 354749604000000.0,
+      "op": 43376630000000.0,
+      "rev": 302231360000000.0
+     }
+    }
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": "2023-03-07",
+   "source_id": "src-0298e230bc46a064",
+   "ticker": "005930.KS",
+   "title": "연간 재무 2022 (DART 사업보고서, 원화)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230307000542",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": "00126380",
+    "induty_code": "264"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-c1fbbea067ca4ea5",
+   "ticker": "005930.KS",
+   "title": "DART industry classification",
+   "url": "https://opendart.fss.or.kr/guide/main.do",
+   "verified": false
+  }
+ ],
+ "ticker": "005930.KS"
+}

@@ -1,0 +1,1417 @@
+{
+ "built_at": "2026-12-08T07:44:12.530151+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T18:46:00+00:00",
+   "source_id": "src-d76a3a65ff92f9fa",
+   "ticker": "NKE",
+   "title": "Can Lululemon (LULU) Stock Rebound as Q3 Earnings Approach?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/lululemon-lulu-stock-rebound-q3-184600442.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T18:24:48+00:00",
+   "source_id": "src-9448ee644dc0340f",
+   "ticker": "NKE",
+   "title": "Analysts on Academy’s Q3 Earnings: Gun Sales Poised to Overshadow Footwear and Apparel",
+   "url": "https://wwd.com/footwear-news/shoe-industry-news/assortment-mix-academy-sports-outdoors-growth-2027-q3-1239483336/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T17:07:27+00:00",
+   "source_id": "src-5c7ccd37dc0b48c6",
+   "ticker": "NKE",
+   "title": "Nike Stock Is Down 80% From Its Record. Is It Time to Buy the Dip?",
+   "url": "https://247wallst.com/investing/2026/12/07/nike-stock-is-down-80-from-its-record-is-it-time-to-buy-the-dip/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T02:23:37+00:00",
+   "source_id": "src-7eab133914960fff",
+   "ticker": "NKE",
+   "title": "Dick's Sporting Goods vs. Target: Here Is the Retail Stock I Prefer for 2027",
+   "url": "https://www.fool.com/coverage/better-buy/2026/12/06/dick-s-sporting-goods-vs-target-here-is-the-retail-stock-i-prefer-for-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 883525031.3510132,
+    "avg_vol20": 24527195.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 67.77999877929688,
+    "last_close": 34.189998626708984,
+    "last_date": "2026-12-07",
+    "low52": 32.91999816894531,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.4619137844810145,
+    "ret_1m": -0.13574323964021895,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-142933945225bda7",
+   "ticker": "NKE",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-06T19:00:07+00:00",
+   "source_id": "src-73e32d4fd52ce4ce",
+   "ticker": "NKE",
+   "title": "Will Your Holiday Sneakers Cost More? JD Sports CEO Says Brands Are Eating Tariffs for Now",
+   "url": "https://finance.yahoo.com/economy/policy/articles/holiday-sneakers-cost-more-jd-190007437.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-06T12:05:02+00:00",
+   "source_id": "src-65a30816ff550abf",
+   "ticker": "NKE",
+   "title": "Should You Avoid Nike's Stock, Even Down 80% From Its Peak?",
+   "url": "https://www.fool.com/investing/2026/12/06/should-you-avoid-nike-stock-even-down-80-from-its-peak/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-06T03:13:03+00:00",
+   "source_id": "src-cac10d35c9ee98bb",
+   "ticker": "NKE",
+   "title": "Does Flat Dividend Change The Bull Case For Nike (NKE)?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/does-flat-dividend-change-bull-031303686.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-05T19:30:02+00:00",
+   "source_id": "src-a25698de7550383e",
+   "ticker": "NKE",
+   "title": "Dear Nike Stock Fans, Mark Your Calendars for December 17",
+   "url": "https://www.barchart.com/story/news/9157761/dear-nike-stock-fans-mark-your-calendars-for-december-17?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-05T08:24:05+00:00",
+   "source_id": "src-b20ee8339abd9b1d",
+   "ticker": "NKE",
+   "title": "Nike Is Down 14% in a Month After Warning of a “Challenging Year Financially.” Time to Sell, or Load Up?",
+   "url": "https://www.tikr.com/blog/nike-is-down-14-in-a-month-after-warning-of-a-challenging-year-financially-time-to-sell-or-load-up?ref=yahoofinance&tlnk=yf-261205-w9pwxwrr&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-05T01:44:47+00:00",
+   "source_id": "src-98a99a8118d93100",
+   "ticker": "NKE",
+   "title": "5 Worst Dow Jones Stocks to Buy Right Now",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/5-worst-dow-jones-stocks-014447727.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-04T15:01:36+00:00",
+   "source_id": "src-6a331135354ce273",
+   "ticker": "NKE",
+   "title": "Nike Extends Shanghai Marathon Partnership to 2031",
+   "url": "https://wwd.com/footwear-news/shoe-industry-news/nike-extends-shanghai-marathon-partnership-1239480351/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-04T14:35:02+00:00",
+   "source_id": "src-be961b3b9389fbd9",
+   "ticker": "NKE",
+   "title": "Is Nike Stock a Bargain or a Trap Heading Into 2027?",
+   "url": "https://www.fool.com/investing/2026/12/04/is-nike-stock-a-bargain-or-a-trap-heading-into-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-04T04:42:55+00:00",
+   "source_id": "src-a153a181f5ccea8b",
+   "ticker": "NKE",
+   "title": "DoorDash Hit by AI-Enabled Cyberattack as Hackers Access Customer Data; Company Says It 'Shut Down' Unauthorized Access",
+   "url": "https://finance.yahoo.com/technology/ai/articles/doordash-hit-ai-enabled-cyberattack-044255662.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-03T21:35:02+00:00",
+   "source_id": "src-642256725d9cd724",
+   "ticker": "NKE",
+   "title": "The 2 Consumer Stocks I'd Sell Before 2027, and the 1 I'd Buy With the Proceeds",
+   "url": "https://www.fool.com/investing/2026/12/03/the-2-consumer-stocks-id-sell-before-2027-and-the-1-id-buy-with-the-proceeds/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "news",
+   "published_at": "2026-12-03T19:20:31+00:00",
+   "source_id": "src-843bb94e4f0c779f",
+   "ticker": "NKE",
+   "title": "A $1,500,000 Portfolio in Agree Realty, Nike and Clorox Pays $67,974 a Year in Dividends. Here’s What Happens if One Cuts",
+   "url": "https://www.tikr.com/blog/a-1500000-portfolio-in-agree-realty-nike-and-clorox-pays-67686-a-year-in-dividends-heres-what-happens-if-one-cuts?ref=yahoofinancedividend&tlnk=yf-261203-48f5f465&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-19",
+   "source_id": "src-7fa2ed438d77942d",
+   "ticker": "NKE",
+   "title": "8-K 2026-11-19",
+   "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000211/nke-20261113.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-17",
+   "source_id": "src-2c61e3fd0865d41b",
+   "ticker": "NKE",
+   "title": "8-K 2026-11-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000207/nke-20261117.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-09",
+   "source_id": "src-8b7fd8b936e6c4ba",
+   "ticker": "NKE",
+   "title": "8-K 2026-11-09",
+   "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000197/nke-20261104.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0000320187-26-000193",
+      "end": "2026-08-31",
+      "filed": "2026-10-02",
+      "form": "10-Q",
+      "start": "2026-06-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000320187-26-000193",
+      "end": "2026-08-31",
+      "filed": "2026-10-02",
+      "form": "10-Q",
+      "start": "2026-06-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0000320187-26-000193",
+      "end": "2026-08-31",
+      "filed": "2026-10-02",
+      "form": "10-Q",
+      "start": "2026-06-01",
+      "tag": "NetIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000320187-26-000193",
+      "end": "2026-08-31",
+      "filed": "2026-10-02",
+      "form": "10-Q",
+      "start": "2026-06-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "shares_as_of": null,
+    "shares_outstanding": null,
+    "shares_provenance": null,
+    "ytd": {
+     "capex": {
+      "end": "2026-08-31",
+      "start": "2026-06-01",
+      "val": 199000000
+     },
+     "cfo": {
+      "end": "2026-08-31",
+      "start": "2026-06-01",
+      "val": 135000000
+     },
+     "net_income": {
+      "end": "2026-08-31",
+      "start": "2026-06-01",
+      "val": 712000000
+     },
+     "revenue": {
+      "end": "2026-08-31",
+      "start": "2026-06-01",
+      "val": 11213000000
+     }
+    },
+    "ytd_quarter_end": "2026-08-31"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": "2026-10-02",
+   "source_id": "src-30dd625042e78af5",
+   "ticker": "NKE",
+   "title": "주식수와 최근 10-Q 누계 2026-08-31 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000193/",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-02",
+   "source_id": "src-dced1ccdf40b4929",
+   "ticker": "NKE",
+   "title": "10-Q 2026-10-02",
+   "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000193/nke-20260831.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-01",
+   "source_id": "src-d743f6f36197404c",
+   "ticker": "NKE",
+   "title": "8-K 2026-10-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000184/nke-20261001.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-09-16",
+   "source_id": "src-e06afc9a3f056083",
+   "ticker": "NKE",
+   "title": "8-K 2026-09-16",
+   "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000170/nke-20260915.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-09-10",
+   "source_id": "src-852776858eee983c",
+   "ticker": "NKE",
+   "title": "8-K 2026-09-10",
+   "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000143/nke-20260908.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-10",
+   "source_id": "src-08af25857c4a7088",
+   "ticker": "NKE",
+   "title": "8-K 2026-08-10",
+   "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000112/nke-20260804.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 38410000000,
+    "capex": 684000000,
+    "cfo": 2868000000,
+    "equity": 14865000000,
+    "liabilities": null,
+    "missing_fields": [
+     "operating_income",
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 3108000000,
+    "operating_income": null,
+    "period_end": "2026-05-31",
+    "period_start": "2025-06-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000320187-26-000088",
+      "end": "2026-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000320187-26-000088",
+      "end": "2026-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": "2025-06-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000320187-26-000088",
+      "end": "2026-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": "2025-06-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000320187-26-000088",
+      "end": "2026-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0000320187-26-000088",
+      "end": "2026-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": "2025-06-01",
+      "tag": "NetIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000320187-26-000088",
+      "end": "2026-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": "2025-06-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 46398000000
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": "2026-07-15",
+   "source_id": "src-cb203675f5ab8b81",
+   "ticker": "NKE",
+   "title": "연간 재무 2026-05-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 36579000000,
+    "capex": 430000000,
+    "cfo": 3698000000,
+    "equity": 13213000000,
+    "liabilities": null,
+    "missing_fields": [
+     "operating_income",
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 3219000000,
+    "operating_income": null,
+    "period_end": "2025-05-31",
+    "period_start": "2024-06-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000320187-26-000088",
+      "end": "2025-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000320187-26-000088",
+      "end": "2025-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": "2024-06-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000320187-26-000088",
+      "end": "2025-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": "2024-06-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000320187-26-000088",
+      "end": "2025-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0000320187-26-000088",
+      "end": "2025-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": "2024-06-01",
+      "tag": "NetIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000320187-26-000088",
+      "end": "2025-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": "2024-06-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 46309000000
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": "2026-07-15",
+   "source_id": "src-703648245ee46164",
+   "ticker": "NKE",
+   "title": "연간 재무 2025-05-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 38110000000,
+    "capex": 812000000,
+    "cfo": 7429000000,
+    "equity": 14430000000,
+    "liabilities": null,
+    "missing_fields": [
+     "operating_income",
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 5700000000,
+    "operating_income": null,
+    "period_end": "2024-05-31",
+    "period_start": "2023-06-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000320187-25-000047",
+      "end": "2024-05-31",
+      "filed": "2025-07-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000320187-26-000088",
+      "end": "2024-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": "2023-06-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000320187-26-000088",
+      "end": "2024-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": "2023-06-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000320187-26-000088",
+      "end": "2024-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0000320187-26-000088",
+      "end": "2024-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": "2023-06-01",
+      "tag": "NetIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000320187-26-000088",
+      "end": "2024-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": "2023-06-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 51362000000
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": "2026-07-15",
+   "source_id": "src-34aff3774a9fe3e9",
+   "ticker": "NKE",
+   "title": "연간 재무 2024-05-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 37531000000,
+    "capex": 969000000,
+    "cfo": 5841000000,
+    "equity": 14004000000,
+    "liabilities": null,
+    "missing_fields": [
+     "operating_income",
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 5070000000,
+    "operating_income": null,
+    "period_end": "2023-05-31",
+    "period_start": "2022-06-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000320187-24-000044",
+      "end": "2023-05-31",
+      "filed": "2024-07-25",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000320187-25-000047",
+      "end": "2023-05-31",
+      "filed": "2025-07-17",
+      "form": "10-K",
+      "start": "2022-06-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000320187-25-000047",
+      "end": "2023-05-31",
+      "filed": "2025-07-17",
+      "form": "10-K",
+      "start": "2022-06-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000320187-26-000088",
+      "end": "2023-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0000320187-25-000047",
+      "end": "2023-05-31",
+      "filed": "2025-07-17",
+      "form": "10-K",
+      "start": "2022-06-01",
+      "tag": "NetIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000320187-25-000047",
+      "end": "2023-05-31",
+      "filed": "2025-07-17",
+      "form": "10-K",
+      "start": "2022-06-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 51217000000
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": "2026-07-15",
+   "source_id": "src-fcf04fe03704f1a0",
+   "ticker": "NKE",
+   "title": "연간 재무 2023-05-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000320187-26-000088",
+      "end": "2026-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2026,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 7563000000
+     },
+     "current_debt": {
+      "accn": "0000320187-26-000088",
+      "end": "2026-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2026,
+      "tag": "LongTermDebtCurrent",
+      "val": 2000000000
+     },
+     "da": {
+      "accn": "0000320187-26-000088",
+      "end": "2026-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2026,
+      "start": "2025-06-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 747000000
+     },
+     "diluted_eps": {
+      "accn": "0000320187-26-000088",
+      "end": "2026-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2026,
+      "start": "2025-06-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 2.1
+     },
+     "diluted_shares": {
+      "accn": "0000320187-26-000088",
+      "end": "2026-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2026,
+      "start": "2025-06-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1481000000
+     },
+     "equity": {
+      "accn": "0000320187-26-000088",
+      "end": "2026-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2026,
+      "tag": "StockholdersEquity",
+      "val": 14865000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000320187-26-000088",
+      "end": "2026-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2026,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 5942000000
+     },
+     "repurchase": {
+      "accn": "0000320187-26-000088",
+      "end": "2026-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2026,
+      "start": "2025-06-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 146000000
+     },
+     "sbc": {
+      "accn": "0000320187-26-000088",
+      "end": "2026-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2026,
+      "start": "2025-06-01",
+      "tag": "ShareBasedCompensation",
+      "val": 715000000
+     }
+    },
+    "v2_period_end": "2026-05-31"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": "2026-07-15",
+   "source_id": "src-a2b6763fbf088a0a",
+   "ticker": "NKE",
+   "title": "SEC supplemental annual facts 2026-05-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320187.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000320187-26-000088",
+      "end": "2025-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025Q2I",
+      "fy": 2026,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 7464000000
+     },
+     "current_debt": {
+      "accn": "0000320187-26-000088",
+      "end": "2025-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025Q2I",
+      "fy": 2026,
+      "tag": "LongTermDebtCurrent",
+      "val": 0
+     },
+     "da": {
+      "accn": "0000320187-26-000088",
+      "end": "2025-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2026,
+      "start": "2024-06-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 775000000
+     },
+     "diluted_eps": {
+      "accn": "0000320187-26-000088",
+      "end": "2025-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2026,
+      "start": "2024-06-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 2.16
+     },
+     "diluted_shares": {
+      "accn": "0000320187-26-000088",
+      "end": "2025-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2026,
+      "start": "2024-06-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1487600000
+     },
+     "equity": {
+      "accn": "0000320187-26-000088",
+      "end": "2025-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2026,
+      "tag": "StockholdersEquity",
+      "val": 13213000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000320187-26-000088",
+      "end": "2025-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025Q2I",
+      "fy": 2026,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 7961000000
+     },
+     "repurchase": {
+      "accn": "0000320187-26-000088",
+      "end": "2025-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2026,
+      "start": "2024-06-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 2985000000
+     },
+     "sbc": {
+      "accn": "0000320187-26-000088",
+      "end": "2025-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2026,
+      "start": "2024-06-01",
+      "tag": "ShareBasedCompensation",
+      "val": 709000000
+     },
+     "short_borrowings": {
+      "accn": "0000320187-25-000047",
+      "end": "2025-05-31",
+      "filed": "2025-07-17",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "ShortTermBorrowings",
+      "val": 5000000
+     }
+    },
+    "v2_period_end": "2025-05-31"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": "2026-07-15",
+   "source_id": "src-5404cbcbd57e4bbe",
+   "ticker": "NKE",
+   "title": "SEC supplemental annual facts 2025-05-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320187.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000320187-25-000047",
+      "end": "2024-05-31",
+      "filed": "2025-07-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q2I",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 9860000000
+     },
+     "current_debt": {
+      "accn": "0000320187-25-000047",
+      "end": "2024-05-31",
+      "filed": "2025-07-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q2I",
+      "fy": 2025,
+      "tag": "LongTermDebtCurrent",
+      "val": 1000000000
+     },
+     "da": {
+      "accn": "0000320187-26-000088",
+      "end": "2024-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2026,
+      "start": "2023-06-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 796000000
+     },
+     "diluted_eps": {
+      "accn": "0000320187-26-000088",
+      "end": "2024-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2026,
+      "start": "2023-06-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 3.73
+     },
+     "diluted_shares": {
+      "accn": "0000320187-26-000088",
+      "end": "2024-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2026,
+      "start": "2023-06-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1529700000
+     },
+     "equity": {
+      "accn": "0000320187-26-000088",
+      "end": "2024-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q2I",
+      "fy": 2026,
+      "tag": "StockholdersEquity",
+      "val": 14430000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000320187-25-000047",
+      "end": "2024-05-31",
+      "filed": "2025-07-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q2I",
+      "fy": 2025,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 7903000000
+     },
+     "repurchase": {
+      "accn": "0000320187-26-000088",
+      "end": "2024-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2026,
+      "start": "2023-06-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 4250000000
+     },
+     "sbc": {
+      "accn": "0000320187-26-000088",
+      "end": "2024-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2026,
+      "start": "2023-06-01",
+      "tag": "ShareBasedCompensation",
+      "val": 804000000
+     },
+     "short_borrowings": {
+      "accn": "0000320187-25-000047",
+      "end": "2024-05-31",
+      "filed": "2025-07-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q2I",
+      "fy": 2025,
+      "tag": "ShortTermBorrowings",
+      "val": 6000000
+     }
+    },
+    "v2_period_end": "2024-05-31"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": "2026-07-15",
+   "source_id": "src-cfbfe82b56c6abc5",
+   "ticker": "NKE",
+   "title": "SEC supplemental annual facts 2024-05-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320187.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000320187-24-000044",
+      "end": "2023-05-31",
+      "filed": "2024-07-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q2I",
+      "fy": 2024,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 7441000000
+     },
+     "current_debt": {
+      "accn": "0000320187-24-000044",
+      "end": "2023-05-31",
+      "filed": "2024-07-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q2I",
+      "fy": 2024,
+      "tag": "LongTermDebtCurrent",
+      "val": 0
+     },
+     "da": {
+      "accn": "0000320187-25-000047",
+      "end": "2023-05-31",
+      "filed": "2025-07-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2025,
+      "start": "2022-06-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 703000000
+     },
+     "diluted_eps": {
+      "accn": "0000320187-25-000047",
+      "end": "2023-05-31",
+      "filed": "2025-07-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2025,
+      "start": "2022-06-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 3.23
+     },
+     "diluted_shares": {
+      "accn": "0000320187-25-000047",
+      "end": "2023-05-31",
+      "filed": "2025-07-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2025,
+      "start": "2022-06-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1569800000
+     },
+     "equity": {
+      "accn": "0000320187-26-000088",
+      "end": "2023-05-31",
+      "filed": "2026-07-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q2I",
+      "fy": 2026,
+      "tag": "StockholdersEquity",
+      "val": 14004000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000320187-24-000044",
+      "end": "2023-05-31",
+      "filed": "2024-07-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q2I",
+      "fy": 2024,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 8927000000
+     },
+     "repurchase": {
+      "accn": "0000320187-25-000047",
+      "end": "2023-05-31",
+      "filed": "2025-07-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2025,
+      "start": "2022-06-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 5480000000
+     },
+     "sbc": {
+      "accn": "0000320187-25-000047",
+      "end": "2023-05-31",
+      "filed": "2025-07-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2025,
+      "start": "2022-06-01",
+      "tag": "ShareBasedCompensation",
+      "val": 755000000
+     },
+     "short_borrowings": {
+      "accn": "0000320187-24-000044",
+      "end": "2023-05-31",
+      "filed": "2024-07-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q2I",
+      "fy": 2024,
+      "tag": "ShortTermBorrowings",
+      "val": 6000000
+     }
+    },
+    "v2_period_end": "2023-05-31"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": "2026-07-15",
+   "source_id": "src-b670004468561fb4",
+   "ticker": "NKE",
+   "title": "SEC supplemental annual facts 2023-05-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320187.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-K"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-15",
+   "source_id": "src-caceaaf67c90428b",
+   "ticker": "NKE",
+   "title": "10-K 2026-07-15",
+   "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/nke-20260531.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-30",
+   "source_id": "src-424427a1182857c6",
+   "ticker": "NKE",
+   "title": "8-K 2026-06-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000076/nke-20260630.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 40321000000,
+    "capex": 758000000,
+    "cfo": 5188000000,
+    "equity": 15281000000,
+    "liabilities": null,
+    "missing_fields": [
+     "operating_income",
+     "liabilities"
+    ],
+    "mixed_periods": false,
+    "net_income": 6046000000,
+    "operating_income": null,
+    "period_end": "2022-05-31",
+    "period_start": "2021-06-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000320187-23-000039",
+      "end": "2022-05-31",
+      "filed": "2023-07-20",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000320187-24-000044",
+      "end": "2022-05-31",
+      "filed": "2024-07-25",
+      "form": "10-K",
+      "start": "2021-06-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000320187-24-000044",
+      "end": "2022-05-31",
+      "filed": "2024-07-25",
+      "form": "10-K",
+      "start": "2021-06-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000320187-25-000047",
+      "end": "2022-05-31",
+      "filed": "2025-07-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "net_income": {
+      "accn": "0000320187-24-000044",
+      "end": "2022-05-31",
+      "filed": "2024-07-25",
+      "form": "10-K",
+      "start": "2021-06-01",
+      "tag": "NetIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000320187-24-000044",
+      "end": "2022-05-31",
+      "filed": "2024-07-25",
+      "form": "10-K",
+      "start": "2021-06-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 46710000000
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": "2025-07-17",
+   "source_id": "src-78872b18dc8db620",
+   "ticker": "NKE",
+   "title": "연간 재무 2022-05-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000320187-23-000039",
+      "end": "2022-05-31",
+      "filed": "2023-07-20",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q2I",
+      "fy": 2023,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 8574000000
+     },
+     "current_debt": {
+      "accn": "0000320187-23-000039",
+      "end": "2022-05-31",
+      "filed": "2023-07-20",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q2I",
+      "fy": 2023,
+      "tag": "LongTermDebtCurrent",
+      "val": 500000000
+     },
+     "diluted_eps": {
+      "accn": "0000320187-24-000044",
+      "end": "2022-05-31",
+      "filed": "2024-07-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2024,
+      "start": "2021-06-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 3.75
+     },
+     "diluted_shares": {
+      "accn": "0000320187-24-000044",
+      "end": "2022-05-31",
+      "filed": "2024-07-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2024,
+      "start": "2021-06-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 1610800000
+     },
+     "equity": {
+      "accn": "0000320187-25-000047",
+      "end": "2022-05-31",
+      "filed": "2025-07-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q2I",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 15281000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000320187-23-000039",
+      "end": "2022-05-31",
+      "filed": "2023-07-20",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q2I",
+      "fy": 2023,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 8920000000
+     },
+     "repurchase": {
+      "accn": "0000320187-24-000044",
+      "end": "2022-05-31",
+      "filed": "2024-07-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2024,
+      "start": "2021-06-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 4014000000
+     },
+     "sbc": {
+      "accn": "0000320187-24-000044",
+      "end": "2022-05-31",
+      "filed": "2024-07-25",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2024,
+      "start": "2021-06-01",
+      "tag": "ShareBasedCompensation",
+      "val": 638000000
+     },
+     "short_borrowings": {
+      "accn": "0000320187-23-000039",
+      "end": "2022-05-31",
+      "filed": "2023-07-20",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q2I",
+      "fy": 2023,
+      "tag": "ShortTermBorrowings",
+      "val": 10000000
+     }
+    },
+    "v2_period_end": "2022-05-31"
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": "2025-07-17",
+   "source_id": "src-8ff2a0d10314958a",
+   "ticker": "NKE",
+   "title": "SEC supplemental annual facts 2022-05-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320187.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "sec_sic": 3021
+   },
+   "fetched_at": "2026-12-08T07:44:12.530151+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-968692bcdb63ae98",
+   "ticker": "NKE",
+   "title": "SEC industry classification",
+   "url": "https://data.sec.gov/submissions/CIK0000320187.json",
+   "verified": false
+  }
+ ],
+ "ticker": "NKE"
+}
