@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T08:45:15.943086+00:00",
+ "built_at": "2026-12-08T20:47:28.500622+00:00",
  "items": [
   {
    "data": {
@@ -1402,6 +1402,53 @@
    "ticker": "LDOS",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001336920.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:42:29+00:00",
+   "source_id": "src-1d499225c645cb87",
+   "ticker": "LDOS",
+   "title": "Ulta Beauty upgraded, Tesla downgraded: Wall Street's top analyst calls",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/qorvo-downgraded-ulta-beauty-upgraded-133354484.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:00:00+00:00",
+   "source_id": "src-ef7e8964b94521e2",
+   "ticker": "LDOS",
+   "title": "Applied Aerospace & Defense Expands Leadership Team with the Appointment of Larry Barisciano",
+   "url": "https://finance.yahoo.com/technology/articles/applied-aerospace-defense-expands-leadership-140000862.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 129925540.545578,
+    "avg_vol20": 989180.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 198.33999633789062,
+    "last_close": 137.85000610351562,
+    "last_date": "2026-12-07",
+    "low52": 100.0,
+    "partial_bar_dropped": true,
+    "ret_12m": -0.25735368101649414,
+    "ret_1m": 0.015021048388147884,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-2d704a5c00f9cfe3",
+   "ticker": "LDOS",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

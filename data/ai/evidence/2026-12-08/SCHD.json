@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T08:45:15.943086+00:00",
+ "built_at": "2026-12-08T20:47:28.500622+00:00",
  "items": [
   {
    "data": {},
@@ -189,6 +189,42 @@
    "ticker": "SCHD",
    "title": "Meet SCHD’s Evil Twin: 2x Leverage, an 11% Yield and a 1.65% Fee",
    "url": "https://247wallst.com/investing/etf/2026/12/02/meet-schds-evil-twin-2x-leverage-an-11-yield-and-a-1-65-fee/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T16:07:39+00:00",
+   "source_id": "src-7e9ed0c2d7a1b54f",
+   "ticker": "SCHD",
+   "title": "Has SCHD Run Too Far After Its Big Year?",
+   "url": "https://www.trefis.com/stock/schd/articles/632212/has-schd-run-too-far-after-its-big-year/2026-12-08?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 926822590.1371193,
+    "avg_vol20": 26269500.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 36.209999084472656,
+    "last_close": 35.470001220703125,
+    "last_date": "2026-12-07",
+    "low52": 27.43000030517578,
+    "partial_bar_dropped": true,
+    "ret_12m": 0.2860769151132345,
+    "ret_1m": 0.001411718078564217,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-cd8a022bb956c7e0",
+   "ticker": "SCHD",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

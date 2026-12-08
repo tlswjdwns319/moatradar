@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T08:45:15.943086+00:00",
+ "built_at": "2026-12-08T20:47:28.500622+00:00",
  "items": [
   {
    "data": {},
@@ -189,6 +189,42 @@
    "ticker": "VOO",
    "title": "Fund manager reveals surprising investments to pair with AI stocks",
    "url": "https://www.thestreet.com/investing/fund-manager-reveals-surprising-investment-to-pair-with-ai-stocks?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T20:05:01+00:00",
+   "source_id": "src-84a76b8316f1d227",
+   "ticker": "VOO",
+   "title": "The Stock Market Now Trades Almost Around the Clock. 3 Ways to Prepare Your Portfolio.",
+   "url": "https://www.fool.com/investing/2026/12/08/the-stock-market-now-trades-almost-around-the-clock-3-ways-to-prepare-your-portfolio/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 7319947061.212769,
+    "avg_vol20": 10964775.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 716.2000122070312,
+    "last_close": 662.8900146484375,
+    "last_date": "2026-12-07",
+    "low52": 580.9299926757812,
+    "partial_bar_dropped": true,
+    "ret_12m": 0.054533065168704375,
+    "ret_1m": -0.0164398363967585,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-c56af92b56ae15b5",
+   "ticker": "VOO",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

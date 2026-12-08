@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T08:45:15.943086+00:00",
+ "built_at": "2026-12-08T20:47:28.500622+00:00",
  "items": [
   {
    "data": {},
@@ -1506,6 +1506,97 @@
    "ticker": "PYPL",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001633917.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T20:12:30+00:00",
+   "source_id": "src-1cae882c8cba528c",
+   "ticker": "PYPL",
+   "title": "PayPal Sees Q4 Growth Near Low End as CEO Outlines Multiyear Turnaround",
+   "url": "https://www.marketbeat.com/instant-alerts/event-paypal-sees-q4-growth-near-low-end-as-ceo-outlines-multiyear-turnaround-2026-12-08/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T17:45:53+00:00",
+   "source_id": "src-7f969032a5c66065",
+   "ticker": "PYPL",
+   "title": "SoFi Added 1.2M Members in One Quarter While PayPal Stagnates—Growth Crushes Value Traps",
+   "url": "https://247wallst.com/investing/2026/12/08/sofi-added-1-2m-members-in-one-quarter-while-paypal-stagnates-growth-crushes-value-traps/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T15:35:02+00:00",
+   "source_id": "src-1777ca5edb6305b9",
+   "ticker": "PYPL",
+   "title": "MercadoLibre (MELI) Stock Has Made Investors Rich Before. Could It Do It Again?",
+   "url": "https://www.fool.com/investing/2026/12/08/mercadolibre-meli-stock-has-made-investors-rich-before-could-it-do-it-again/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T13:37:00+00:00",
+   "source_id": "src-0057dad1cb6126f7",
+   "ticker": "PYPL",
+   "title": "Blue Payment Agency's Tactical-Friendly BigCommerce Payment Gateway Launches",
+   "url": "https://finance.yahoo.com/small-business/articles/blue-payment-agencys-tactical-friendly-133700843.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T11:55:42+00:00",
+   "source_id": "src-a546e4d310a70cf7",
+   "ticker": "PYPL",
+   "title": "Cathie Wood Just Sold $14 Million of Shopify",
+   "url": "https://www.tikr.com/blog/cathie-wood-sells-shopify-stock-ark-invest?ref=yahoofinance&tlnk=yf-261208-gprmj632&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T09:08:02+00:00",
+   "source_id": "src-8015210f46a98747",
+   "ticker": "PYPL",
+   "title": "PayPal Holdings (PYPL) Reaffirms 2027 EPS Growth Path, Is The Stock 15% Undervalued?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/paypal-holdings-pypl-reaffirms-2027-090802889.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 541467542.3744774,
+    "avg_vol20": 9367685.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 62.29999923706055,
+    "last_close": 57.84000015258789,
+    "last_date": "2026-12-07",
+    "low52": 39.08000183105469,
+    "partial_bar_dropped": true,
+    "ret_12m": -0.053664902431563744,
+    "ret_1m": -0.018995911622727957,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-94cfe39a980bffa2",
+   "ticker": "PYPL",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

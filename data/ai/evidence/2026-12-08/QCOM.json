@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T08:45:15.943086+00:00",
+ "built_at": "2026-12-08T20:47:28.500622+00:00",
  "items": [
   {
    "data": {},
@@ -1534,6 +1534,233 @@
    "ticker": "QCOM",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000804328.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T20:09:13+00:00",
+   "source_id": "src-4fabf1f6515a010b",
+   "ticker": "QCOM",
+   "title": "QUALCOMM (QCOM) Could Be 16% Undervalued As AI Data Center Hopes Build",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/qualcomm-qcom-could-16-undervalued-200913359.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T19:11:03+00:00",
+   "source_id": "src-59df7189855e200e",
+   "ticker": "QCOM",
+   "title": "5 Stocks Billionaires Are Dumping",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/5-stocks-billionaires-dumping-191103047.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T18:13:46+00:00",
+   "source_id": "src-6b2ea053015129cd",
+   "ticker": "QCOM",
+   "title": "The smartphone and PC market will continue to collapse in 2027",
+   "url": "https://finance.yahoo.com/technology/article/the-smartphone-and-pc-market-will-continue-to-collapse-in-2027-181346779.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:45:00+00:00",
+   "source_id": "src-c0516d840de733e5",
+   "ticker": "QCOM",
+   "title": "Terminal AI Chip Market Forecast to Grow from $2.5 Billion (2027) to $13.9 Billion by 2035, Profiling Intel, Qualcomm, Advanced Micro Devices, Huawei & 3 Other Key Players",
+   "url": "https://finance.yahoo.com/technology/ai/articles/terminal-ai-chip-market-forecast-144500626.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:22:00+00:00",
+   "source_id": "src-3dc4e5e4b856d571",
+   "ticker": "QCOM",
+   "title": "Visual-Inertial Odometry AI Market Forecast to Grow from $1.93 Billion (2026) to $4.12 Billion by 2030, Profiling Apple, Google, Microsoft, NVIDIA, Qualcomm & 19 Other Key Players",
+   "url": "https://finance.yahoo.com/technology/ai/articles/visual-inertial-odometry-ai-market-142200925.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:10:22+00:00",
+   "source_id": "src-aaf54a9f6b9eb28e",
+   "ticker": "QCOM",
+   "title": "What Will Decide Qualcomm Stock Over The Next Six Months?",
+   "url": "https://www.trefis.com/stock/qcom/articles/632112/what-will-decide-qualcomm-stock-over-the-next-six-months/2026-12-08?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T13:03:42+00:00",
+   "source_id": "src-b1a6fbd1e39aca87",
+   "ticker": "QCOM",
+   "title": "Qualcomm Stock Could Gain 25% as AI Demand Expands",
+   "url": "https://247wallst.com/investing/2026/12/08/qualcomm-stock-could-gain-25-as-ai-demand-expands/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T13:00:00+00:00",
+   "source_id": "src-2e070d00af519e07",
+   "ticker": "QCOM",
+   "title": "Cerence AI Advances Production-Grade Generative AI at the Edge with Qualcomm",
+   "url": "https://finance.yahoo.com/technology/ai/articles/cerence-ai-advances-production-grade-130000763.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T11:50:51+00:00",
+   "source_id": "src-305881d2f45da53a",
+   "ticker": "QCOM",
+   "title": "Who Gets Paid When You Buy An iPhone?",
+   "url": "https://www.trefis.com/stock/aapl/articles/631691/who-gets-paid-when-you-buy-an-iphone/2026-12-08?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T10:57:16+00:00",
+   "source_id": "src-1b6f0abec18782d2",
+   "ticker": "QCOM",
+   "title": "Arm Dropped 10% in a Week as Hunterbrook Claims SoftBank Is “Propping Up” Arm. Time to Sell, or Load Up?",
+   "url": "https://www.tikr.com/blog/arm-dropped-10-in-a-week-as-hunterbrook-claims-softbank-is-propping-up-arm-time-to-sell-or-load-up?ref=yahoofinance&tlnk=yf-261208-8wvv82ph&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 2152184415.959091,
+    "avg_vol20": 12897405.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 251.02000427246094,
+    "last_close": 155.92999267578125,
+    "last_date": "2026-12-07",
+    "low52": 124.06999969482422,
+    "partial_bar_dropped": true,
+    "ret_12m": -0.11054706036565387,
+    "ret_1m": -0.0052313066935805175,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-24341e7d3b4364cf",
+   "ticker": "QCOM",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0000804328-26-000086",
+      "end": "2026-06-28",
+      "filed": "2026-07-29",
+      "form": "10-Q",
+      "start": "2025-09-29",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0000804328-26-000086",
+      "end": "2026-06-28",
+      "filed": "2026-07-29",
+      "form": "10-Q",
+      "start": "2025-09-29",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0000804328-26-000086",
+      "end": "2026-06-28",
+      "filed": "2026-07-29",
+      "form": "10-Q",
+      "start": "2025-09-29",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000804328-26-000086",
+      "end": "2026-06-28",
+      "filed": "2026-07-29",
+      "form": "10-Q",
+      "start": "2025-09-29",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000804328-26-000086",
+      "end": "2026-06-28",
+      "filed": "2026-07-29",
+      "form": "10-Q",
+      "start": "2025-09-29",
+      "tag": "Revenues"
+     }
+    },
+    "shares_as_of": "2026-11-02",
+    "shares_outstanding": 1070000000,
+    "shares_provenance": {
+     "accn": "0000804328-26-000128",
+     "end": "2026-11-02",
+     "filed": "2026-11-04",
+     "form": "10-K",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "capex": {
+      "end": "2026-06-28",
+      "start": "2025-09-29",
+      "val": 1578000000
+     },
+     "cfo": {
+      "end": "2026-06-28",
+      "start": "2025-09-29",
+      "val": 8405000000
+     },
+     "net_income": {
+      "end": "2026-06-28",
+      "start": "2025-09-29",
+      "val": 12377000000
+     },
+     "operating_income": {
+      "end": "2026-06-28",
+      "start": "2025-09-29",
+      "val": 7302000000
+     },
+     "revenue": {
+      "end": "2026-06-28",
+      "start": "2025-09-29",
+      "val": 32798000000
+     }
+    },
+    "ytd_quarter_end": "2026-06-28"
+   },
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "financial",
+   "published_at": "2026-11-04",
+   "source_id": "src-9c7775aec17b2d3b",
+   "ticker": "QCOM",
+   "title": "주식수와 최근 10-Q 누계 2026-06-28 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/",
    "verified": false
   }
  ],

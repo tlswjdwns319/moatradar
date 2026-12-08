@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T08:45:15.943086+00:00",
+ "built_at": "2026-12-08T20:47:28.500622+00:00",
  "items": [
   {
    "data": {},
@@ -1490,6 +1490,53 @@
    "ticker": "ELV",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001156039.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T15:48:00+00:00",
+   "source_id": "src-fb6de3b26fbd885a",
+   "ticker": "ELV",
+   "title": "UNH's Valuation Shrinks as Earnings Estimates Rise: Right Time to Buy?",
+   "url": "https://finance.yahoo.com/healthcare/articles/unhs-valuation-shrinks-earnings-estimates-154800554.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T13:45:00+00:00",
+   "source_id": "src-9d8aa02380fae8f3",
+   "ticker": "ELV",
+   "title": "The Market's Hidden Weakness Isn't Fixed Yet: 3 Value Stocks With a Higher Floor",
+   "url": "https://www.marketbeat.com/articles/the-markets-hidden-weakness-isnt-fixed-yet-3-value-stocks-with-a-higher-floor/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 593948443.0177307,
+    "avg_vol20": 1482790.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 446.2799987792969,
+    "last_close": 384.3299865722656,
+    "last_date": "2026-12-07",
+    "low52": 280.739990234375,
+    "partial_bar_dropped": true,
+    "ret_12m": 0.16248753395508797,
+    "ret_1m": -0.11034725330494066,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-8873c7da7bc6cc88",
+   "ticker": "ELV",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

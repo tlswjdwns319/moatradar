@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T08:45:15.943086+00:00",
+ "built_at": "2026-12-08T20:47:28.500622+00:00",
  "items": [
   {
    "data": {},
@@ -1356,6 +1356,97 @@
    "ticker": "CMCSA",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001166691.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T18:17:32+00:00",
+   "source_id": "src-c75310dd7b1ffa40",
+   "ticker": "CMCSA",
+   "title": "Comcast Pays a Higher Dividend Yield, but T-Mobile Just Raised Its Payout 15%",
+   "url": "https://247wallst.com/investing/2026/12/08/comcast-pays-a-higher-dividend-yield-but-t-mobile-just-raised-its-payout-15/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T17:30:12+00:00",
+   "source_id": "src-9e59ab0e401ed7ff",
+   "ticker": "CMCSA",
+   "title": "Stock Market Midday, Dec. 8: Tesla Extends 10% Rout as Nasdaq Struggles Ahead of Fed Decision",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/08/stock-market-midday-dec-8-tesla-extends-10-rout-as-nasdaq-struggles-ahead-of-fed-decision/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T17:05:11+00:00",
+   "source_id": "src-72ca353242a0190f",
+   "ticker": "CMCSA",
+   "title": "Charter Soars 13%, Comcast Up 7% as AT&T CEO Calls Q4 “Typically Just Not a Great Broadband Quarter”",
+   "url": "https://www.tikr.com/blog/charter-soars-13-comcast-up-7-as-att-ceo-calls-q4-typically-just-not-a-great-broadband-quarter?ref=yahoofinance&tlnk=yf-261208-42xwph35&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T16:22:17+00:00",
+   "source_id": "src-fb4d020ff0b87434",
+   "ticker": "CMCSA",
+   "title": "AT&T Chief Executive Stankey Predicts Industry M&A. Could Comcast Be In Play?",
+   "url": "https://finance.yahoo.com/m/32dfdab2-3433-3de8-afba-c3008856367a/at%26t-chief-executive-stankey.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:29:00+00:00",
+   "source_id": "src-dfb53d47abf39183",
+   "ticker": "CMCSA",
+   "title": "Comcast Connects More Than 5,000 Previously Unserved Homes and Businesses Across West Virginia to Reliable, High-Speed Internet",
+   "url": "https://finance.yahoo.com/technology/articles/comcast-connects-more-5-000-142900504.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T13:20:16+00:00",
+   "source_id": "src-e98ca80ab6a1d750",
+   "ticker": "CMCSA",
+   "title": "Why Is Comcast Stock So Cheap For Its Cash?",
+   "url": "https://www.trefis.com/stock/cmcsa/articles/632101/why-is-comcast-stock-so-cheap-for-its-cash/2026-12-08?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 678500780.6077862,
+    "avg_vol20": 26993430.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 32.47999954223633,
+    "last_close": 25.15999984741211,
+    "last_date": "2026-12-07",
+    "low52": 20.65999984741211,
+    "partial_bar_dropped": true,
+    "ret_12m": 0.00734407154654515,
+    "ret_1m": 0.008416796715476904,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-039a7e68cfadebf7",
+   "ticker": "CMCSA",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

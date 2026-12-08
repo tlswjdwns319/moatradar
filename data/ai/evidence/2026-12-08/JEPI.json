@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T08:45:15.943086+00:00",
+ "built_at": "2026-12-08T20:47:28.500622+00:00",
  "items": [
   {
    "data": {},
@@ -189,6 +189,31 @@
    "ticker": "JEPI",
    "title": "This Covered Call ETF Has Been Paying Income Since 2014, Six Years Before JEPI Existed",
    "url": "https://247wallst.com/investing/etf/2026/11/30/this-covered-call-etf-has-been-paying-income-since-2014-six-years-before-jepi-existed/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 283724384.6922684,
+    "avg_vol20": 5014045.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 59.880001068115234,
+    "last_close": 56.310001373291016,
+    "last_date": "2026-12-07",
+    "low52": 54.25,
+    "partial_bar_dropped": true,
+    "ret_12m": -0.01504279907641215,
+    "ret_1m": -0.0014186560954655425,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-1356926c94122d9f",
+   "ticker": "JEPI",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

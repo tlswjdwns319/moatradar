@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T08:45:15.943086+00:00",
+ "built_at": "2026-12-08T20:47:28.500622+00:00",
  "items": [
   {
    "data": {},
@@ -1548,6 +1548,185 @@
    "ticker": "CSCO",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000858877.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T18:26:23+00:00",
+   "source_id": "src-fa28d2c9fa80dd1d",
+   "ticker": "CSCO",
+   "title": "Dow Jones Networking Giant Cisco Systems, CrowdStrike Near Buy Points",
+   "url": "https://finance.yahoo.com/m/491cf18b-ffd7-34b1-b93e-234819b35bf8/dow-jones-networking-giant.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T17:39:38+00:00",
+   "source_id": "src-0f44eaf52f2c8f0e",
+   "ticker": "CSCO",
+   "title": "Okta Soars 11% as SailPoint Results Show Identity Security Is “A Key Pillar of AI Security”",
+   "url": "https://www.tikr.com/blog/okta-soars-11-as-sailpoint-results-show-identity-security-is-a-key-pillar-of-ai-security?ref=yahoofinance&tlnk=yf-261208-6q3rc74p&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T15:00:00+00:00",
+   "source_id": "src-d1e3263043d45bfd",
+   "ticker": "CSCO",
+   "title": "Comcast Business Named Cisco’s Global Service Provider Partner of the Year as Analysts Recognize Its Leadership in Managed Services and Secure Networking",
+   "url": "https://finance.yahoo.com/technology/articles/comcast-business-named-cisco-global-150000398.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:37:00+00:00",
+   "source_id": "src-d7c8cf7452e7ce7d",
+   "ticker": "CSCO",
+   "title": "O-RAN Near-Real-Time RAN Intelligent Controllers Market Forecast to Grow from $6.7 Billion (2025) to $128.8 Billion by 2032, Profiling Cisco, Ericsson, Mavenir, Nokia & 17 Other Key Players",
+   "url": "https://finance.yahoo.com/technology/ai/articles/o-ran-near-real-time-143700939.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:27:52+00:00",
+   "source_id": "src-c26be1dcb3b401fd",
+   "ticker": "CSCO",
+   "title": "What Could Still Lift Cisco Stock?",
+   "url": "https://www.trefis.com/stock/csco/articles/632126/what-could-still-lift-cisco-stock/2026-12-08?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:26:00+00:00",
+   "source_id": "src-c604bf6755e7f537",
+   "ticker": "CSCO",
+   "title": "AI-Driven Network Operations Market Forecast to Grow from $19.37 Billion (2026) to $42.08 Billion by 2030, Profiling Cisco, Broadcom, IBM, Huawei & 16 Other Key Players",
+   "url": "https://finance.yahoo.com/technology/ai/articles/ai-driven-network-operations-market-142600985.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:19:00+00:00",
+   "source_id": "src-0d215a9c00c9e75c",
+   "ticker": "CSCO",
+   "title": "Flex Stock Dips 11% in a Month: Should You Buy, Hold or Offload?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/flex-stock-dips-11-month-141900788.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:15:00+00:00",
+   "source_id": "src-e9b991ca55585acb",
+   "ticker": "CSCO",
+   "title": "Singulr Commits to 100% Partner-led Model, Appoints Dave Yow as Head of Channels and Alliances",
+   "url": "https://finance.yahoo.com/technology/ai/articles/singulr-commits-100-partner-led-141500400.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:08:00+00:00",
+   "source_id": "src-f3f9cb566f9576db",
+   "ticker": "CSCO",
+   "title": "Data Center Interconnect Platform Market Forecast to Grow from $12.99 Billion (2026) to $24.76 Billion by 2032, Profiling Arista Networks, Ciena, Cisco Systems, Nokia & 27 Other Key Players",
+   "url": "https://finance.yahoo.com/technology/articles/data-center-interconnect-platform-market-140800514.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:07:00+00:00",
+   "source_id": "src-4ef4c8ccd948062c",
+   "ticker": "CSCO",
+   "title": "Composable Infrastructure Market Forecast to Grow from $18.57 Billion (2026) to $104.01 Billion by 2032, Profiling Cisco Systems, Dell Technologies, Hewlett Packard Enterprise & 28 Other Key Players",
+   "url": "https://finance.yahoo.com/technology/articles/composable-infrastructure-market-forecast-grow-140700740.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:03:00+00:00",
+   "source_id": "src-a8f7dd5f60870b6f",
+   "ticker": "CSCO",
+   "title": "Data Center Networking Market Forecast to Grow from $55.64 Billion (2026) to $136.50 Billion by 2032, Profiling Arista Networks, Cisco Systems, NVIDIA & 21 Other Key Players",
+   "url": "https://finance.yahoo.com/technology/articles/data-center-networking-market-forecast-140300722.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:00:00+00:00",
+   "source_id": "src-36f32722b9b64d98",
+   "ticker": "CSCO",
+   "title": "Presidio Earns Cisco Secure AI Infrastructure Specialization, Validated by Independent Audit",
+   "url": "https://finance.yahoo.com/technology/ai/articles/presidio-earns-cisco-secure-ai-140000038.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T13:00:03+00:00",
+   "source_id": "src-50151d3015a7a02f",
+   "ticker": "CSCO",
+   "title": "Cisco Systems, Inc. (CSCO) Is a Trending Stock: Facts to Know Before Betting on It",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/cisco-systems-inc-csco-trending-130003558.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T08:56:04+00:00",
+   "source_id": "src-e520c717be981e9a",
+   "ticker": "CSCO",
+   "title": "Every Office Wi-Fi Runs on Cisco—Now Shares Are Surging",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/every-office-wi-fi-runs-085604096.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 2310511279.17778,
+    "avg_vol20": 23281495.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 130.0,
+    "last_close": 110.63999938964844,
+    "last_date": "2026-12-07",
+    "low52": 73.3499984741211,
+    "partial_bar_dropped": true,
+    "ret_12m": 0.4029926265956085,
+    "ret_1m": 0.15587127014910962,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-119308c538e7765c",
+   "ticker": "CSCO",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

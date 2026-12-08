@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T08:45:15.943086+00:00",
+ "built_at": "2026-12-08T20:47:28.500622+00:00",
  "items": [
   {
    "data": {},
@@ -1436,6 +1436,75 @@
    "ticker": "CVS",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000064803.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:34:16+00:00",
+   "source_id": "src-f7f1e31482256500",
+   "ticker": "CVS",
+   "title": "Is Cheap CVS Health Stock Right For Your Portfolio?",
+   "url": "https://www.trefis.com/stock/cvs/articles/632121/is-cheap-cvs-health-stock-right-for-your-portfolio/2026-12-08?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:30:00+00:00",
+   "source_id": "src-e5363da1487fe2ab",
+   "ticker": "CVS",
+   "title": "Is CVS Stock a Hold on Its Higher EPS and Operating Cash Flow Targets?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/cvs-stock-hold-higher-eps-143000661.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:00:00+00:00",
+   "source_id": "src-b0996e7d37b4926f",
+   "ticker": "CVS",
+   "title": "CVS Pharmacy® ExtraCare® members can now earn rewards on Uber Eats orders",
+   "url": "https://finance.yahoo.com/healthcare/articles/cvs-pharmacy-extracare-members-now-140000342.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T12:55:00+00:00",
+   "source_id": "src-5c61bd70970f51af",
+   "ticker": "CVS",
+   "title": "How Humana's Increased Reinsurance Use Is Improving Capital Efficiency",
+   "url": "https://finance.yahoo.com/healthcare/articles/humanas-increased-reinsurance-improving-capital-125500876.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 974518747.5318146,
+    "avg_vol20": 11567085.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 110.5999984741211,
+    "last_close": 83.7699966430664,
+    "last_date": "2026-12-07",
+    "low52": 70.08000183105469,
+    "partial_bar_dropped": true,
+    "ret_12m": 0.09460339708940535,
+    "ret_1m": 0.03000116509379014,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-82d1a9b5a9752073",
+   "ticker": "CVS",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

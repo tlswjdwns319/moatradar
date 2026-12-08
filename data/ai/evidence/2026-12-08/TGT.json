@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T08:45:15.943086+00:00",
+ "built_at": "2026-12-08T20:47:28.500622+00:00",
  "items": [
   {
    "data": {},
@@ -1308,6 +1308,108 @@
    "ticker": "TGT",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000027419.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T20:42:24+00:00",
+   "source_id": "src-63bf3f697226cc39",
+   "ticker": "TGT",
+   "title": "Retail Stock Rally Could End as Shoppers Pull Back on Credit Cards Heading Into the Holidays",
+   "url": "https://247wallst.com/investing/2026/12/08/retail-stock-rally-could-end-as-shoppers-pull-back-on-credit-cards-heading-into-the-holidays/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T20:01:16+00:00",
+   "source_id": "src-fdf35e8306070b8f",
+   "ticker": "TGT",
+   "title": "Private markets are open to 401(k)s: What it means for your retirement savings",
+   "url": "https://finance.yahoo.com/economy/article/private-markets-are-open-to-401ks-what-it-means-for-your-retirement-savings-200116449.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T19:33:00+00:00",
+   "source_id": "src-0fec27e445495924",
+   "ticker": "TGT",
+   "title": "Justin Bieber’s $25 SKYLRK earbuds fuel chaos at Target",
+   "url": "https://www.thestreet.com/retail/justin-bieber-skylrk-earbuds-target-launch?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T15:12:00+00:00",
+   "source_id": "src-b89de7d0e137218c",
+   "ticker": "TGT",
+   "title": "Target (TGT) Could Be 14% Overvalued On Its Apparel Reset Narrative",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/target-tgt-could-14-overvalued-151200786.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T15:11:00+00:00",
+   "source_id": "src-7ac70188be5e3fca",
+   "ticker": "TGT",
+   "title": "Can Target Gain Early Ground in the Rise of Agentic Commerce?",
+   "url": "https://finance.yahoo.com/technology/ai/articles/target-gain-early-ground-rise-151100216.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:00:00+00:00",
+   "source_id": "src-bf18b169110b1c3c",
+   "ticker": "TGT",
+   "title": "Beach House Group Acquires Majority Stake in Australian Sunscreen Brand Standard Procedure",
+   "url": "https://finance.yahoo.com/small-business/articles/beach-house-group-acquires-majority-140000427.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T13:47:27+00:00",
+   "source_id": "src-599643163545f0b7",
+   "ticker": "TGT",
+   "title": "Target, Best Buy and Genuine Parts Have Spent Decades Rewarding Dividend Investors",
+   "url": "https://247wallst.com/investing/2026/12/08/target-best-buy-and-genuine-parts-have-spent-decades-rewarding-dividend-investors/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 791430975.1054382,
+    "avg_vol20": 4706235.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 178.6999969482422,
+    "last_close": 178.6999969482422,
+    "last_date": "2026-12-07",
+    "low52": 93.05999755859375,
+    "partial_bar_dropped": true,
+    "ret_12m": 0.9202665123188571,
+    "ret_1m": 0.1313706894644604,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-6b6f46e8ea15614a",
+   "ticker": "TGT",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

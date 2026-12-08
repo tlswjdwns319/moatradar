@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T08:45:15.943086+00:00",
+ "built_at": "2026-12-08T20:47:28.500622+00:00",
  "items": [
   {
    "data": {
@@ -404,6 +404,31 @@
    "ticker": "439260.KS",
    "title": "독립이사의선임ㆍ해임또는중도퇴임에관한신고 2026-12-08",
    "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261208000346",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1650360052.5,
+    "avg_vol20": 44852.1,
+    "bars": 244,
+    "currency": "KRW",
+    "high52": 106700.0,
+    "last_close": 37850.0,
+    "last_date": "2026-12-07",
+    "low52": 32850.0,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.47648686030428766,
+    "ret_1m": 0.11160058737151246,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-f5c0d74e161a655e",
+   "ticker": "439260.KS",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

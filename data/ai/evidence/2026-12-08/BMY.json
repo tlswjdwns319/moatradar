@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T08:45:15.943086+00:00",
+ "built_at": "2026-12-08T20:47:28.500622+00:00",
  "items": [
   {
    "data": {},
@@ -1512,6 +1512,97 @@
    "ticker": "BMY",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000014272.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T18:21:20+00:00",
+   "source_id": "src-0e43302c9cbae602",
+   "ticker": "BMY",
+   "title": "Bristol Myers Squibb vs. Pfizer: Which Pharmaceutical Stock Is a Better Buy for 2027?",
+   "url": "https://www.fool.com/coverage/better-buy/2026/12/08/bristol-myers-squibb-vs-pfizer-which-pharmaceutical-stock-is-a-better-buy-for-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T15:30:00+00:00",
+   "source_id": "src-378ad3f8acf29619",
+   "ticker": "BMY",
+   "title": "Medra Announces Collaboration with Bristol Myers Squibb to Advance Closed-Loop Therapeutic Discovery",
+   "url": "https://finance.yahoo.com/healthcare/articles/medra-announces-collaboration-bristol-myers-153000404.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T15:18:43+00:00",
+   "source_id": "src-57c002f134a1ac40",
+   "ticker": "BMY",
+   "title": "Should You Buy BMY Stock For Its Cash?",
+   "url": "https://www.trefis.com/stock/bmy/articles/632167/should-you-buy-bmy-stock-for-its-cash/2026-12-08?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:29:00+00:00",
+   "source_id": "src-feff0b452a1c6b4e",
+   "ticker": "BMY",
+   "title": "ImmunoGenesis Announces Appointment of Jill DeSimone to its Board of Directors",
+   "url": "https://finance.yahoo.com/news/immunogenesis-announces-appointment-jill-desimone-142900156.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T12:17:20+00:00",
+   "source_id": "src-79472428bcf5310c",
+   "ticker": "BMY",
+   "title": "Pfizer Now Yields Nearly 6%. These 3 Pharma Dividend Stocks Face a Big Test in 2027",
+   "url": "https://247wallst.com/investing/2026/12/08/pfizer-now-yields-nearly-6-these-3-pharma-dividend-stocks-face-a-big-test-in-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 671647203.3072472,
+    "avg_vol20": 10861110.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 68.08999633789062,
+    "last_close": 64.69000244140625,
+    "last_date": "2026-12-07",
+    "low52": 50.650001525878906,
+    "partial_bar_dropped": true,
+    "ret_12m": 0.2519838346014538,
+    "ret_1m": 0.024710935322301397,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-6b177fd957b0a6d1",
+   "ticker": "BMY",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-05T02:12:15+00:00",
+   "source_id": "src-0c846183839e342b",
+   "ticker": "BMY",
+   "title": "Exelixis Eyes Growth Beyond CABOMETYX With Potential Zanzalintinib Launch",
+   "url": "https://www.marketbeat.com/instant-alerts/event-exelixis-eyes-growth-beyond-cabometyx-with-potential-zanzalintinib-launch-2026-12-04/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
    "verified": false
   }
  ],

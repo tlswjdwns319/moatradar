@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T08:45:15.943086+00:00",
+ "built_at": "2026-12-08T20:47:28.500622+00:00",
  "items": [
   {
    "data": {
@@ -189,6 +189,31 @@
    "ticker": "GPIX",
    "title": "How Much Do You Need at 61 to Replace a $150,000 Salary With Dividends?",
    "url": "https://247wallst.com/personal-finance/2026/10/24/how-much-do-you-need-at-61-to-replace-a-150000-salary-with-dividends/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 78670415.04085541,
+    "avg_vol20": 1486455.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 56.66999816894531,
+    "last_close": 52.150001525878906,
+    "last_date": "2026-12-07",
+    "low52": 48.68000030517578,
+    "partial_bar_dropped": true,
+    "ret_12m": -0.008743567366204297,
+    "ret_1m": -0.01973682748125083,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-7a2bed77816dd414",
+   "ticker": "GPIX",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T08:45:15.943086+00:00",
+ "built_at": "2026-12-08T20:47:28.500622+00:00",
  "items": [
   {
    "data": {},
@@ -1410,6 +1410,119 @@
    "ticker": "NKE",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000320187.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T20:06:07+00:00",
+   "source_id": "src-e2242a366fb149ed",
+   "ticker": "NKE",
+   "title": "LULU Stock Slips As CEO Reportedly Boots Out Footwear Division In Strategic Shift",
+   "url": "https://stocktwits.com/news-articles/markets/equity/lulu-stock-slips-as-ceo-reportedly-boots-out-footwear-division-in-strategic-shift/cN506g8R9HD?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T18:58:57+00:00",
+   "source_id": "src-c0bc15b990790652",
+   "ticker": "NKE",
+   "title": "Lululemon exits footwear business after nearly 5 years as new CEO makes her mark: Report",
+   "url": "https://finance.yahoo.com/markets/article/lululemon-exits-footwear-business-after-nearly-5-years-as-new-ceo-makes-her-mark-report-190524367.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T18:14:43+00:00",
+   "source_id": "src-dc27897375a0c7c8",
+   "ticker": "NKE",
+   "title": "NIKE (NKE) Faces A Turnaround Test But Is The Reset Already Priced In",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nike-nke-faces-turnaround-test-181443323.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T17:30:00+00:00",
+   "source_id": "src-ace2f5d95af7778b",
+   "ticker": "NKE",
+   "title": "Nike faces China weakness and slowing sales momentum ahead of results",
+   "url": "https://www.proactiveinvestors.com/companies/news/1103172/nike-faces-china-weakness-and-slowing-sales-momentum-ahead-of-results-1103172.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:31:00+00:00",
+   "source_id": "src-c783e6e51b57bc6d",
+   "ticker": "NKE",
+   "title": "Can NIKE's Wholesale Revival Counter Weakness in Digital Sales?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nikes-wholesale-revival-counter-weakness-143100499.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:00:00+00:00",
+   "source_id": "src-f8c2424d0a45c07d",
+   "ticker": "NKE",
+   "title": "Zacks Investment Ideas feature highlights: Lululemon and Nike",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/zacks-investment-ideas-feature-highlights-140000828.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T10:53:02+00:00",
+   "source_id": "src-f9f481f172a4a2b0",
+   "ticker": "NKE",
+   "title": "Nike at $35 or UPS at $119: Which Beaten-Down Dividend Stock Could Make You Richer by 2031?",
+   "url": "https://www.fool.com/investing/2026/12/08/nike-at-usd35-or-ups-at-usd119-which-beaten-down-dividend-stock-could-make-you-richer-by-2031/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T10:00:00+00:00",
+   "source_id": "src-7f4171961c3c7cba",
+   "ticker": "NKE",
+   "title": "Lululemon Earnings Will Cap a Difficult Year",
+   "url": "https://finance.yahoo.com/m/a7c34d28-52fc-3aee-a130-3dd6100abb36/lululemon-earnings-will-cap-a.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 883525031.3510132,
+    "avg_vol20": 24527195.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 67.77999877929688,
+    "last_close": 34.189998626708984,
+    "last_date": "2026-12-07",
+    "low52": 32.91999816894531,
+    "partial_bar_dropped": true,
+    "ret_12m": -0.4619137844810145,
+    "ret_1m": -0.13574323964021895,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-be100018c36e9e5a",
+   "ticker": "NKE",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

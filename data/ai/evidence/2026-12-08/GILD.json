@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T08:45:15.943086+00:00",
+ "built_at": "2026-12-08T20:47:28.500622+00:00",
  "items": [
   {
    "data": {},
@@ -1439,6 +1439,53 @@
    "ticker": "GILD",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000882095.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T13:00:00+00:00",
+   "source_id": "src-ba7a105f6d9cdfce",
+   "ticker": "GILD",
+   "title": "Chai Discovery Announces Partnership with Gilead to Bring AI-Enabled Drug Design Across its Research Portfolio",
+   "url": "https://finance.yahoo.com/healthcare/articles/chai-discovery-announces-partnership-gilead-130000579.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T12:17:20+00:00",
+   "source_id": "src-1255448bc51f27e2",
+   "ticker": "GILD",
+   "title": "Pfizer Now Yields Nearly 6%. These 3 Pharma Dividend Stocks Face a Big Test in 2027",
+   "url": "https://247wallst.com/investing/2026/12/08/pfizer-now-yields-nearly-6-these-3-pharma-dividend-stocks-face-a-big-test-in-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1062092063.3805084,
+    "avg_vol20": 6168865.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 178.2899932861328,
+    "last_close": 173.35000610351562,
+    "last_date": "2026-12-07",
+    "low52": 118.30000305175781,
+    "partial_bar_dropped": true,
+    "ret_12m": 0.43039856928237996,
+    "ret_1m": 0.034493038889194416,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-510dd647bc3838af",
+   "ticker": "GILD",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

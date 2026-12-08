@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T08:45:15.943086+00:00",
+ "built_at": "2026-12-08T20:47:28.500622+00:00",
  "items": [
   {
    "data": {
@@ -544,6 +544,53 @@
    "source_id": "src-c495dd2e231b26b5",
    "ticker": "005380.KS",
    "title": "시세 요약 2026-12-08",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:20:16+00:00",
+   "source_id": "src-abb6443e15916b19",
+   "ticker": "005380.KS",
+   "title": "GB Corp (CAI:GBCO) (Q3 2026) Earnings Call Highlights: Revenue Jumps 24% as Localization and ...",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/gb-corp-cai-gbco-q3-142016800.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T09:36:42+00:00",
+   "source_id": "src-a6e07a8b5e28f545",
+   "ticker": "005380.KS",
+   "title": "Anma, EWP and Hyundai sign MoU for 532MW offshore wind project",
+   "url": "https://www.power-technology.com/news/anma-ewp-and-hyundai-mou-532mw-offshore-wind/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 125876678325.0,
+    "avg_vol20": 466454.15,
+    "bars": 244,
+    "currency": "KRW",
+    "high52": 750000.0,
+    "last_close": 268000.0,
+    "last_date": "2026-12-07",
+    "low52": 247500.0,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.150554675118859,
+    "ret_1m": -0.04114490161001794,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-aa8ce00ddb3daed1",
+   "ticker": "005380.KS",
+   "title": "시세 요약 2026-12-07",
    "url": null,
    "verified": false
   }

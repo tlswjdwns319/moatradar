@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T08:45:15.943086+00:00",
+ "built_at": "2026-12-08T20:47:28.500622+00:00",
  "items": [
   {
    "data": {},
@@ -1356,6 +1356,97 @@
    "ticker": "ACN",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001467373.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T19:21:24+00:00",
+   "source_id": "src-07ac1533b9f808bc",
+   "ticker": "ACN",
+   "title": "NYC AI startup Zo raises $20M, credits city for fostering tech innovation over San Francisco",
+   "url": "https://nypost.com/2026/12/08/business/nyc-ai-startup-zo-raises-20m/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T15:59:17+00:00",
+   "source_id": "src-c1021614495eef7b",
+   "ticker": "ACN",
+   "title": "What Just Happened To Accenture Stock At $248?",
+   "url": "https://www.trefis.com/stock/acn/articles/632206/what-just-happened-to-accenture-stock-at-248/2026-12-08?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T15:42:54+00:00",
+   "source_id": "src-ac53217c0df7489e",
+   "ticker": "ACN",
+   "title": "Accenture vs. Oracle: Which Stock Is a Better Buy for 2027?",
+   "url": "https://www.fool.com/coverage/better-buy/2026/12/08/accenture-vs-oracle-which-stock-is-a-better-buy-for-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:58:00+00:00",
+   "source_id": "src-bd2cd79d63c6e521",
+   "ticker": "ACN",
+   "title": "ReSource Pro Appoints James Francis as Enterprise Sales Leader to Expand Enterprise Client Partnerships",
+   "url": "https://finance.yahoo.com/technology/ai/articles/pro-appoints-james-francis-enterprise-145800711.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:40:00+00:00",
+   "source_id": "src-edf4daf14ac42af1",
+   "ticker": "ACN",
+   "title": "Citizen Services AI Market Forecast to Grow from $13.3 Billion (2024) to $102.3 Billion by 2030, Profiling Accenture, IBM, Microsoft, Nvidia, ServiceNow & 70 Other Key Players",
+   "url": "https://finance.yahoo.com/technology/ai/articles/citizen-services-ai-market-forecast-144000500.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:34:00+00:00",
+   "source_id": "src-249be4de36ce6cfd",
+   "ticker": "ACN",
+   "title": "AI in Healthcare Market Forecast to Grow from $66.6 Billion (2025) to $534.5 Billion by 2032, Profiling Accenture, Advantech, aetherAI, Aignostics & Other Key Players",
+   "url": "https://finance.yahoo.com/healthcare/articles/ai-healthcare-market-forecast-grow-143400814.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1074578993.1876373,
+    "avg_vol20": 4481385.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 288.5400085449219,
+    "last_close": 247.9499969482422,
+    "last_date": "2026-12-07",
+    "low52": 124.44000244140625,
+    "partial_bar_dropped": true,
+    "ret_12m": -0.069606015203594,
+    "ret_1m": -0.06490423320327643,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-b5ee924d5a67e7a8",
+   "ticker": "ACN",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

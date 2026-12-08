@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T08:45:15.943086+00:00",
+ "built_at": "2026-12-08T20:47:28.500622+00:00",
  "items": [
   {
    "data": {},
@@ -1449,6 +1449,53 @@
    "ticker": "KHC",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001637459.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T11:20:02+00:00",
+   "source_id": "src-aff769c4abe8cfa3",
+   "ticker": "KHC",
+   "title": "Will Kraft Heinz Cut Its Dividend in 2027?",
+   "url": "https://www.fool.com/investing/2026/12/08/will-kraft-heinz-cut-its-dividend-in-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 408378383.14783096,
+    "avg_vol20": 16178680.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 27.6200008392334,
+    "last_close": 25.68000030517578,
+    "last_date": "2026-12-07",
+    "low52": 21.209999084472656,
+    "partial_bar_dropped": true,
+    "ret_12m": 0.0477356207820534,
+    "ret_1m": 0.014218033755551529,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-a1764dcab64719a1",
+   "ticker": "KHC",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-06T15:17:25+00:00",
+   "source_id": "src-98991e7ce210509e",
+   "ticker": "KHC",
+   "title": "General Mills Has Paid Dividends for 128 Years, but Its Cash Flow Is Shrinking",
+   "url": "https://247wallst.com/investing/2026/12/06/general-mills-has-paid-dividends-for-128-years-but-its-cash-flow-is-shrinking/?.tsrc=rss",
    "verified": false
   }
  ],

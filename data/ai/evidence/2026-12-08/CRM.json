@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T08:45:15.943086+00:00",
+ "built_at": "2026-12-08T20:47:28.500622+00:00",
  "items": [
   {
    "data": {},
@@ -1475,6 +1475,185 @@
    "ticker": "CRM",
    "title": "The Zacks Analyst Blog Highlights SpaceX, Salesforce, Eaton and Koil Energy",
    "url": "https://finance.yahoo.com/markets/stocks/articles/zacks-analyst-blog-highlights-spacex-070700359.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T18:41:30+00:00",
+   "source_id": "src-5ffeeddb95f9848d",
+   "ticker": "CRM",
+   "title": "What Salesforce’s $50 Billion Buyback Told Jim Cramer About the Sell-Off",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/salesforce-50-billion-buyback-told-184130290.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T18:05:02+00:00",
+   "source_id": "src-1897add1cdd7b88a",
+   "ticker": "CRM",
+   "title": "The Simple Strategy Behind Warren Buffett's Fortune Is a Timeless Lesson in Long-Term Investing",
+   "url": "https://www.fool.com/investing/2026/12/08/the-simple-strategy-behind-warren-buffett-s-fortune-is-a-timeless-lesson-in-long-term-investing/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T16:39:47+00:00",
+   "source_id": "src-38eaa6863f3567ff",
+   "ticker": "CRM",
+   "title": "DocuSign vs. Palantir Technologies: If I Could Only Buy One Stock, It Would Be This.",
+   "url": "https://www.fool.com/coverage/better-buy/2026/12/08/docusign-vs-palantir-technologies-if-i-could-only-buy-one-stock-it-would-be-this/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T16:06:23+00:00",
+   "source_id": "src-b82a0373220defe0",
+   "ticker": "CRM",
+   "title": "Can Salesforce Stock Hit $250?",
+   "url": "https://www.trefis.com/stock/crm/articles/632051/can-salesforce-stock-hit-250/2026-12-08?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:48:00+00:00",
+   "source_id": "src-07daea7cb3f029be",
+   "ticker": "CRM",
+   "title": "Adobe Stock Ahead of Q4 Earnings: To Buy or Not to Buy?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/adobe-stock-ahead-q4-earnings-144800447.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:44:00+00:00",
+   "source_id": "src-6040f8d578c5a9a8",
+   "ticker": "CRM",
+   "title": "AI in Customer Service Market Forecast to Grow from $14.20 Billion (2026) to $79.52 Billion by 2036, Profiling Salesforce, NICE, Genesys, Zendesk & 12 Other Key Players",
+   "url": "https://finance.yahoo.com/technology/ai/articles/ai-customer-market-forecast-grow-144400580.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:17:00+00:00",
+   "source_id": "src-0d2b85f443059f23",
+   "ticker": "CRM",
+   "title": "Agentic AI Tools Market Forecast to Grow from $15.27 Billion (2026) to $65.92 Billion by 2030, Profiling Amazon Web Services, Microsoft, Salesforce, NVIDIA & 22 Other Key Players",
+   "url": "https://finance.yahoo.com/technology/ai/articles/agentic-ai-tools-market-forecast-141700987.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:00:00+00:00",
+   "source_id": "src-7b65c0c6f1439ef0",
+   "ticker": "CRM",
+   "title": "SmallBusinessLoans Launches Alto, an AI Agent Powered by Salesforce, to Modernize Small Business Marketplace Experiences",
+   "url": "https://finance.yahoo.com/small-business/articles/smallbusinessloans-launches-alto-ai-agent-140000278.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T13:57:00+00:00",
+   "source_id": "src-ae911ded17b5a183",
+   "ticker": "CRM",
+   "title": "Salesforce's Margins Expand in Q3: Can AI Lift Profitability Further?",
+   "url": "https://finance.yahoo.com/technology/ai/articles/salesforces-margins-expand-q3-ai-135700204.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T13:45:32+00:00",
+   "source_id": "src-a1b27d413e7d0598",
+   "ticker": "CRM",
+   "title": "Adobe’s 38% Year-to-Date Disaster: An Opportunity for 160% Returns Says This Wall Street Analyst",
+   "url": "https://247wallst.com/investing/2026/12/08/adobes-38-year-to-date-disaster-an-opportunity-for-160-returns-says-this-wall-street-analyst/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T13:20:02+00:00",
+   "source_id": "src-63cc2a99cc00add2",
+   "ticker": "CRM",
+   "title": "Why 1 Billionaire Investor Has Nearly 50% of His Portfolio in These 4 Stocks",
+   "url": "https://www.fool.com/investing/2026/12/08/why-1-billionaire-investor-has-nearly-50-of-his-portfolio-in-these-4-stocks/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T12:05:02+00:00",
+   "source_id": "src-f247e968eec33ac7",
+   "ticker": "CRM",
+   "title": "Salesforce Just Unveiled Its Financial Strategy to Beat the \"SaaSpocalypse\" in the Age of AI Agents. Will It Work?",
+   "url": "https://www.fool.com/investing/2026/12/08/how-salesforce-just-unveiled-its-financial-strategy-to-beat-the-saaspocalypse-in-the-age-of-ai-agents/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T11:17:43+00:00",
+   "source_id": "src-a1b0863bc0fbcbba",
+   "ticker": "CRM",
+   "title": "Microsoft Has Fallen 18% in a Month, but One Analyst Says Its Customers Aren’t Going Anywhere",
+   "url": "https://247wallst.com/investing/2026/12/08/microsoft-has-fallen-18-in-a-month-but-one-analyst-says-its-customers-arent-going-anywhere/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T08:55:38+00:00",
+   "source_id": "src-2223270d6ac906cc",
+   "ticker": "CRM",
+   "title": "Your Local Property Taxes Run on Tyler Software—Now at 51x Earnings",
+   "url": "https://finance.yahoo.com/real-estate/articles/local-property-taxes-run-tyler-085538193.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1704937968.8137054,
+    "avg_vol20": 8798520.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 266.2300109863281,
+    "last_close": 180.2100067138672,
+    "last_date": "2026-12-07",
+    "low52": 150.1199951171875,
+    "partial_bar_dropped": true,
+    "ret_12m": -0.30562937786965827,
+    "ret_1m": -0.18973965313337904,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-00bccf1f06b051a8",
+   "ticker": "CRM",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

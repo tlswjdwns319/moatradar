@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T08:45:15.943086+00:00",
+ "built_at": "2026-12-08T20:47:28.500622+00:00",
  "items": [
   {
    "data": {
@@ -1500,6 +1500,64 @@
    "ticker": "CTSH",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001058290.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T15:59:17+00:00",
+   "source_id": "src-96b9161248957c7f",
+   "ticker": "CTSH",
+   "title": "What Just Happened To Accenture Stock At $248?",
+   "url": "https://www.trefis.com/stock/acn/articles/632206/what-just-happened-to-accenture-stock-at-248/2026-12-08?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T11:00:00+00:00",
+   "source_id": "src-9f648a9c219f08bb",
+   "ticker": "CTSH",
+   "title": "AI for Physical Environments Puts an Additional $1 Trillion of U.S. Work Within Reach of AI, New Cognizant Research Finds",
+   "url": "https://finance.yahoo.com/technology/ai/articles/ai-physical-environments-puts-additional-110000937.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 304143049.2168236,
+    "avg_vol20": 4917950.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 86.69999694824219,
+    "last_close": 63.880001068115234,
+    "last_date": "2026-12-07",
+    "low52": 38.72999954223633,
+    "partial_bar_dropped": true,
+    "ret_12m": -0.2085243242134449,
+    "ret_1m": -0.03997595146998845,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-f8932aefcc2d2186",
+   "ticker": "CTSH",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-04T22:41:31+00:00",
+   "source_id": "src-6376530951ce50c1",
+   "ticker": "CTSH",
+   "title": "Musk Says AI “Probably Doubles the Productivity of White Collar Work.” That’s a Warning for Accenture",
+   "url": "https://www.tikr.com/blog/musk-says-ai-probably-doubles-the-productivity-of-white-collar-work-thats-a-warning-for-accenture?ref=yahoofinance&tlnk=yf-261208-pgghw3g2&.tsrc=rss",
    "verified": false
   }
  ],

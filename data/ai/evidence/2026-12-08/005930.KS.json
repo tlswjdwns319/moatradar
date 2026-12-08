@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T08:45:15.943086+00:00",
+ "built_at": "2026-12-08T20:47:28.500622+00:00",
  "items": [
   {
    "data": {},
@@ -555,6 +555,108 @@
    "source_id": "src-5eaf8c7e9645584f",
    "ticker": "005930.KS",
    "title": "시세 요약 2026-12-08",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T17:07:19+00:00",
+   "source_id": "src-3273a4c801ac66ce",
+   "ticker": "005930.KS",
+   "title": "Modexus Stock Jumps 33% as Samsung Nears a $15 Billion Deal",
+   "url": "https://247wallst.com/investing/2026/12/08/modexus-stock-jumps-33-as-samsung-nears-a-15-billion-deal/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:04:00+00:00",
+   "source_id": "src-06e2d177e844a504",
+   "ticker": "005930.KS",
+   "title": "Electronics and Photonics Market Forecast to Grow from $839.38 Billion (2026) to $1.18 Trillion by 2030, Profiling Samsung Electronics, Sony, Panasonic, Intel & 25 Other Key Players",
+   "url": "https://finance.yahoo.com/technology/articles/electronics-photonics-market-forecast-grow-140400419.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T13:27:00+00:00",
+   "source_id": "src-18f67fa12067eb51",
+   "ticker": "005930.KS",
+   "title": "Company News for Dec 8, 2026",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/company-news-dec-8-2026-132700695.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T11:24:03+00:00",
+   "source_id": "src-68ab8c43b947e9c3",
+   "ticker": "005930.KS",
+   "title": "Micron Stock Plunged After Bernstein Downgrade. But AI Memory Demand Could Change the Outlook, AI Expert Says.",
+   "url": "https://www.ibtimes.com/micron-shares-fall-bernstein-ai-memory-boom-3810612?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T07:19:38+00:00",
+   "source_id": "src-558fe37aad559a23",
+   "ticker": "005930.KS",
+   "title": "Tesla’s Terafab Targets 71% of the Output of “Every Factory” TSMC Has Built. Here’s the Catch",
+   "url": "https://www.tikr.com/blog/teslas-terafab-targets-71-of-the-output-of-every-factory-tsmc-has-built-heres-the-catch?ref=yahoofinance&tlnk=yf-261208-mq63m3pj&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T05:38:34+00:00",
+   "source_id": "src-b1e6010d548be6ce",
+   "ticker": "005930.KS",
+   "title": "Samsung Is Reportedly Paying Nearly Double for a Data Center Cooling Maker. Here’s What That Says About Vertiv",
+   "url": "https://www.tikr.com/blog/samsung-is-reportedly-paying-nearly-double-for-a-data-center-cooling-maker-heres-what-that-says-about-vertiv?ref=yahoofinance&tlnk=yf-261208-jw4h2h44&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T17:44:21+00:00",
+   "source_id": "src-5306cfd79d872eb0",
+   "ticker": "005930.KS",
+   "title": "Micron Stocks Fall 9.11% as Bernstein Downgrade Calls a DRAM Price Peak",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/micron-stocks-fall-9-11-174421568.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 3317533990530.0,
+    "avg_vol20": 17391045.6,
+    "bars": 244,
+    "currency": "KRW",
+    "high52": 362500.0,
+    "last_close": 185500.0,
+    "last_date": "2026-12-07",
+    "low52": 102800.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.6940639269406392,
+    "ret_1m": -0.016958134605193464,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-221ac0888e65b560",
+   "ticker": "005930.KS",
+   "title": "시세 요약 2026-12-07",
    "url": null,
    "verified": false
   }

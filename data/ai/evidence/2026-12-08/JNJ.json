@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T08:45:15.943086+00:00",
+ "built_at": "2026-12-08T20:47:28.500622+00:00",
  "items": [
   {
    "data": {},
@@ -1459,6 +1459,209 @@
    "ticker": "JNJ",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000200406.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T20:37:59+00:00",
+   "source_id": "src-345677a24b60fa6b",
+   "ticker": "JNJ",
+   "title": "3 Elite Dividend Stocks That Kept Paying You Through the Worst Market Crash in Decades",
+   "url": "https://247wallst.com/investing/2026/12/08/3-elite-dividend-stocks-that-kept-paying-you-through-the-worst-market-crash-in-decades/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T20:11:36+00:00",
+   "source_id": "src-b00b37d258b50a14",
+   "ticker": "JNJ",
+   "title": "Monthly, Quarterly or Twice a Year: How to Line Up Dividend Payers So a $600,000 Portfolio Pays Something Every Month",
+   "url": "https://247wallst.com/personal-finance/2026/12/08/monthly-quarterly-or-twice-a-year-how-to-line-up-dividend-payers-so-a-600000-portfolio-pays-something-every-month/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T19:06:45+00:00",
+   "source_id": "src-06016df7660b3bf8",
+   "ticker": "JNJ",
+   "title": "Johnson & Johnson Eyes Double-Digit Operational Sales Growth in 2029",
+   "url": "https://finance.yahoo.com/healthcare/articles/johnson-johnson-eyes-double-digit-190645698.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T18:39:51+00:00",
+   "source_id": "src-39644f2d4fa01d44",
+   "ticker": "JNJ",
+   "title": "5 Stocks Jim Cramer Couldn’t Stop Talking About This Year",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/5-stocks-jim-cramer-couldn-183951768.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T17:32:52+00:00",
+   "source_id": "src-64f1789be95b83af",
+   "ticker": "JNJ",
+   "title": "J&J Issues Mixed Profit Outlook, But Eyes Four $15-Billion Drugs",
+   "url": "https://finance.yahoo.com/m/de331989-b43c-3eb1-9f62-a9a420f8af7c/j%26j-issues-mixed-profit.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T17:23:00+00:00",
+   "source_id": "src-c646ad5b048b8376",
+   "ticker": "JNJ",
+   "title": "Transformed J&J Outlines an Ambitious Next Chapter. It Now Needs a Skeptical Wall Street on Board.",
+   "url": "https://finance.yahoo.com/m/92a61498-fbd3-3d7e-81d6-bb031c78786f/transformed-j%26j-outlines-an.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T17:10:54+00:00",
+   "source_id": "src-85e501e4b778ebdf",
+   "ticker": "JNJ",
+   "title": "J&J, with latest sales forecast, asks investors to think long-term",
+   "url": "https://www.biopharmadive.com/news/johnson-johnson-2027-pharmaceutical-sales-revenue-outlook/876666/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T16:28:02+00:00",
+   "source_id": "src-9f8aa413c4fdd1b0",
+   "ticker": "JNJ",
+   "title": "Pfizer at $29 or Johnson & Johnson at $268: Which Healthcare Stock Could Turn $1,000 Into More Money in 10 Years?",
+   "url": "https://www.fool.com/investing/2026/12/08/pfizer-at-usd29-or-johnson-and-johnson-at-usd268-which-healthcare-stock-could-turn-usd1-000-into-more-money-in-10-years/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T16:16:11+00:00",
+   "source_id": "src-93c45d6def21bd1f",
+   "ticker": "JNJ",
+   "title": "J&J seeks mega-blockbuster-heavy future for pharma business’s north star",
+   "url": "https://www.pharmaceutical-technology.com/news/jj-seeks-mega-blockbuster-heavy-future-for-pharma-businesss-north-star/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T15:47:57+00:00",
+   "source_id": "src-9f1e6728c0b31914",
+   "ticker": "JNJ",
+   "title": "Why an 8.40% Junk Bond Yield Doesn’t Automatically Beat a 2% Dividend Yield",
+   "url": "https://247wallst.com/investing/2026/12/08/why-an-8-40-junk-bond-yield-doesnt-automatically-beat-a-2-dividend-yield/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T15:34:00+00:00",
+   "source_id": "src-9a0a7a860e531662",
+   "ticker": "JNJ",
+   "title": "Laparoscopic Instruments Market Forecast to Grow from $10.74 Billion (2026) to $15.86 Billion by 2031, Profiling Olympus, Karl Storz, Johnson & Johnson, Medtronic & Other Key Players",
+   "url": "https://finance.yahoo.com/healthcare/articles/laparoscopic-instruments-market-forecast-grow-153400659.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T15:33:00+00:00",
+   "source_id": "src-9b35f12dce4e5ade",
+   "ticker": "JNJ",
+   "title": "Ablation Technology Market Forecast to Grow from $16.18 Billion (2026) to $27.56 Billion by 2031, Profiling Johnson & Johnson, Medtronic, Boston Scientific, Abbott & Other Key Players",
+   "url": "https://finance.yahoo.com/healthcare/articles/ablation-technology-market-forecast-grow-153300017.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:55:00+00:00",
+   "source_id": "src-4407499bae52812c",
+   "ticker": "JNJ",
+   "title": "Johnson & Johnson lifts long-term sales growth target but profit guidance falls short of expectations",
+   "url": "https://www.proactiveinvestors.com/companies/news/1103160/johnson-johnson-lifts-long-term-sales-growth-target-to-7-to-9-a-year-but-2027-profit-guidance-falls-short-of-expectations-1103160.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:21:13+00:00",
+   "source_id": "src-f9e61148d3dcd40d",
+   "ticker": "JNJ",
+   "title": "Which Dates Could Move Johnson & Johnson Stock Most?",
+   "url": "https://www.trefis.com/stock/jnj/articles/632117/which-dates-could-move-johnson-johnson-stock-most/2026-12-08?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T13:55:02+00:00",
+   "source_id": "src-5c70a761114d5f51",
+   "ticker": "JNJ",
+   "title": "Want Income for Life? These 3 Healthcare Stocks Have Raised Their Payouts Through Every Kind of Market",
+   "url": "https://www.fool.com/investing/2026/12/08/want-income-for-life-these-3-healthcare-stocks-have-raised-their-payouts-through-every-kind-of-market/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-08",
+   "source_id": "src-fed8f90ba9f08d90",
+   "ticker": "JNJ",
+   "title": "8-K 2026-12-08",
+   "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000207/jnj-20261208.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 2219430987.445526,
+    "avg_vol20": 8106890.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 285.75,
+    "last_close": 267.9100036621094,
+    "last_date": "2026-12-07",
+    "low52": 199.9600067138672,
+    "partial_bar_dropped": true,
+    "ret_12m": 0.3287868770475475,
+    "ret_1m": -0.016194196326011823,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-ceeeb3d7396c9856",
+   "ticker": "JNJ",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],

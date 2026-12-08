@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T08:45:15.943086+00:00",
+ "built_at": "2026-12-08T20:47:28.500622+00:00",
  "items": [
   {
    "data": {},
@@ -1448,6 +1448,31 @@
    "ticker": "MMM",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000066740.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 636548427.9531097,
+    "avg_vol20": 3414065.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 193.9499969482422,
+    "last_close": 191.0800018310547,
+    "last_date": "2026-12-07",
+    "low52": 141.1999969482422,
+    "partial_bar_dropped": true,
+    "ret_12m": 0.16540616007972986,
+    "ret_1m": 0.01762793568343768,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T20:47:28.500622+00:00",
+   "kind": "market",
+   "published_at": "2026-12-07",
+   "source_id": "src-cb18d453a1cde20f",
+   "ticker": "MMM",
+   "title": "시세 요약 2026-12-07",
+   "url": null,
    "verified": false
   }
  ],
