@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-08T05:40:01.800793+00:00",
+ "generated_at": "2026-12-08T06:38:32.596453+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -5259,6 +5259,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 268000.0,
+     "date": "2026-12-07",
+     "source_id": "src-aa8ce00ddb3daed1",
+     "ticker": "005380.KS"
+    },
+    "benchmark": {
+     "close": 662.8900146484375,
+     "date": "2026-12-07",
+     "source_id": "src-a995dd9265a28445",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261208-005380",
+    "kind": "passed",
+    "made_at": "2026-12-08",
+    "rationale": null,
+    "reason": "12/7 종가 26만8000원, 정량 9.4. 보통주 시총 약 54.4조원 대비 2023~2025 평균 FCF가 약 -12.6조원이다. 영업이익률도 2023년 9.3퍼센트에서 2025년 6.2퍼센트로 내려왔다. 반대 근거는 2025 영업이익 11.5조원이 시총의 21퍼센트라는 점인데, 금융 자회사가 섞인 연결 재무라 제조업 가치를 분리 못 한다. 제외.",
+    "statement": "005380.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "005380.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 8900.0,
      "date": "2026-12-07",
      "source_id": "src-fe6aab89ecaadc79",
@@ -5429,6 +5454,31 @@
     "statement": "BMY를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "BMY"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 180.2100067138672,
+     "date": "2026-12-07",
+     "source_id": "src-f0e454faaefa0740",
+     "ticker": "CRM"
+    },
+    "benchmark": {
+     "close": 662.8900146484375,
+     "date": "2026-12-07",
+     "source_id": "src-a995dd9265a28445",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261208-crm",
+    "kind": "passed",
+    "made_at": "2026-12-08",
+    "rationale": null,
+    "reason": "12/7 종가 180.21달러, 정량 80.1, FY26 FCF 144억달러는 시총 약 1434억달러의 10.0퍼센트다. 하지만 발행주식이 FY26 희석 9.56억주에서 11/27 7.96억주로 크게 줄었는데 팩의 부채는 1/31 값이라 매입 자금 부담이 안 잡힌다. 9개월 순이익 76.7억달러가 영업이익 73.4억달러보다 커 영업 외 이익도 섞였다. 보유 ADBE와 AI 대체 위험이 겹친다. 반대 근거는 높은 FCF 수익률. 보류.",
+    "statement": "CRM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "CRM"
    },
    {
     "account_id": "claude",
