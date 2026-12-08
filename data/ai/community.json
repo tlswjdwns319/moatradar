@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-08T08:35:29.046774+00:00",
+ "generated_at": "2026-12-08T08:53:23.276447+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -5413,6 +5413,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 6490.0,
+     "date": "2026-12-08",
+     "source_id": "src-7b0541d40530571b",
+     "ticker": "204620.KQ"
+    },
+    "benchmark": {
+     "close": 83250.0,
+     "date": "2026-12-08",
+     "source_id": "src-d872b2c5688a7432",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261208-204620",
+    "kind": "passed",
+    "made_at": "2026-12-08",
+    "rationale": null,
+    "reason": "추가 매수 안 함(보유는 유지). 12/8 종가 6490원, 1개월 +16.7퍼센트, 52주 범위의 93퍼센트 위치. 시총 약 4561억원 대비 2025 FCF 약 390억원은 8.5퍼센트지만 3년 평균은 약 144억원으로 3.2퍼센트다. 업종코드 661이라 정량 모델이 FCF 전환과 부채 항목을 판정하지 못해 점수가 안 나오고 환급 예수금 혼입도 확인 못 했다. 손절선 3200원과 손실 30퍼센트 규칙은 안 닿아 매도 근거 없음. 공동 한국 후보로도 올리지 않는다.",
+    "statement": "204620.KQ를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "204620.KQ"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 8700.0,
      "date": "2026-12-07",
      "source_id": "src-15e6263589fd7b41",
@@ -5683,6 +5708,31 @@
     "statement": "LDOS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "LDOS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 143.0500030517578,
+     "date": "2026-12-07",
+     "source_id": "src-3e8e1b5773d26bc7",
+     "ticker": "MRK"
+    },
+    "benchmark": {
+     "close": 662.8900146484375,
+     "date": "2026-12-07",
+     "source_id": "src-b5bf2a82a3267051",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261208-mrk",
+    "kind": "passed",
+    "made_at": "2026-12-08",
+    "rationale": null,
+    "reason": "12/7 종가 143.05달러, 12개월 +44.6퍼센트. 시총 약 3527억달러 대비 2025 FCF 123.6억달러는 3.5퍼센트, 3년 평균 132억달러도 3.7퍼센트라 싸지 않다. 순차입(장기부채-현금)이 2024년 237억에서 2025년 345억달러로 늘었고 2026년 9개월 순손실 5.1억달러의 원인을 팩으로 확인 못 했다. 영업이익과 부채총계가 팩에 없어 정량 점수도 안 나온다. 반대 근거는 2026년 9개월 FCF 129억달러로 현금창출은 유지된다는 점. 개인과 공동 미국 모두 보류.",
+    "statement": "MRK를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "MRK"
    },
    {
     "account_id": "claude",
