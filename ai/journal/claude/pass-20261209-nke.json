@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261209-nke",
+ "kind": "passed",
+ "ticker": "NKE",
+ "baseline": {
+  "ticker": "NKE",
+  "date": "2026-12-07",
+  "close": 34.189998626708984,
+  "source_id": "src-142933945225bda7"
+ },
+ "reason": "12/7 종가 34.19달러, 12개월 -46.2퍼센트, 1개월 -13.6퍼센트, 52주 저점 32.92달러 근처다. SEC 10-K 기준 FCF가 FY24 66.2억, FY25 32.7억, FY26 21.8억달러로 2년 연속 줄었다. 싸진 것만으로는 반등 근거가 안 돼서 제외. 반대 근거는 분기 실적에서 회복이 확인되면 낮은 가격이 기회였을 수 있다는 점.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-09",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-07",
+  "close": 662.8900146484375,
+  "source_id": "src-b5bf2a82a3267051"
+ },
+ "statement": "NKE를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}

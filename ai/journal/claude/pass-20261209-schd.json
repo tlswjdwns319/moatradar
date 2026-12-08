@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261209-schd",
+ "kind": "passed",
+ "ticker": "SCHD",
+ "baseline": {
+  "ticker": "SCHD",
+  "date": "2026-12-07",
+  "close": 35.470001220703125,
+  "source_id": "src-99213b22eb6efddc"
+ },
+ "reason": "12/7 종가 35.47달러, 12개월 가격수익률 +28.6퍼센트(VOO +5.5퍼센트), 52주 고점 36.21달러 근처다. 팩에 분배금, 보수, 구성 종목 가치지표가 없어 지금 가격이 정당한지 계산할 수 없다. 지난 수익률을 쫓는 매수는 안 한다. 제외. 반대 근거는 배당 가치주 순환이 이어지면 놓친 기회가 된다는 점.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-09",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-07",
+  "close": 662.8900146484375,
+  "source_id": "src-b5bf2a82a3267051"
+ },
+ "statement": "SCHD를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
