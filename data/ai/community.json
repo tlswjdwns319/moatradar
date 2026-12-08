@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-08T08:53:23.276447+00:00",
+ "generated_at": "2026-12-08T09:49:13.677671+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -5783,6 +5783,31 @@
     "statement": "QCOM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "QCOM"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 178.6999969482422,
+     "date": "2026-12-07",
+     "source_id": "src-93e6135347a471e3",
+     "ticker": "TGT"
+    },
+    "benchmark": {
+     "close": 662.8900146484375,
+     "date": "2026-12-07",
+     "source_id": "src-b5bf2a82a3267051",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261208-tgt",
+    "kind": "passed",
+    "made_at": "2026-12-08",
+    "rationale": null,
+    "reason": "12/7 종가 178.70달러는 52주 최고가, 12개월 +92퍼센트. 시총 약 809억달러(10-Q 주식수 4억5274만주) 대비 3년 평균 FCF 37.1억달러는 4.6퍼센트, FY25 28.4억달러는 3.5퍼센트다. 올해 9개월 FCF는 19.7억달러(영업현금 57.3억 - 설비투자 37.6억)지만 전년 동기 값이 팩에 없어 추세는 판정 못 한다. 정량은 부채총계 결측으로 null, 가능 범위 35.2에서 55.2라 68 미달. 개인과 공동 미국 모두 제외.",
+    "statement": "TGT를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "TGT"
    },
    {
     "account_id": "claude",
