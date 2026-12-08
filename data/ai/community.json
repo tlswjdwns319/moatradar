@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-07T23:37:24.293033+00:00",
+ "generated_at": "2026-12-08T00:33:00.431736+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -3609,7 +3609,7 @@
   "version": "screen-shadow-v1.1"
  },
  "journal": {
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-08",
   "calibration": {
    "claude": {
     "hypotheses": {
@@ -5234,6 +5234,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 8900.0,
+     "date": "2026-12-07",
+     "source_id": "src-fe6aab89ecaadc79",
+     "ticker": "005690.KS"
+    },
+    "benchmark": {
+     "close": 662.8900146484375,
+     "date": "2026-12-07",
+     "source_id": "src-a995dd9265a28445",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261208-005690",
+    "kind": "passed",
+    "made_at": "2026-12-08",
+    "rationale": null,
+    "reason": "12/7 종가 8900원(12개월 -46.2퍼센트, 52주 고점 20250원). 정량은 구 모델 85.5인데 시가총액과 FCF 수익률 같은 가치 항목이 팩에 없어 가격이 싼지 판정 불가다. 검증 안 된 점수로 사지 않는다. 반대 근거는 1개월 +11.8퍼센트로 이미 바닥 반등 중일 수 있다는 점. 가치 대비 가격을 못 정해 제외.",
+    "statement": "005690.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "005690.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 8700.0,
      "date": "2026-12-07",
      "source_id": "src-15e6263589fd7b41",
@@ -5279,6 +5304,31 @@
     "statement": "BMY를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "BMY"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 110.63999938964844,
+     "date": "2026-12-07",
+     "source_id": "src-108a67f14a494d36",
+     "ticker": "CSCO"
+    },
+    "benchmark": {
+     "close": 662.8900146484375,
+     "date": "2026-12-07",
+     "source_id": "src-a995dd9265a28445",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261208-csco",
+    "kind": "passed",
+    "made_at": "2026-12-08",
+    "rationale": null,
+    "reason": "12/7 종가 110.64달러, 12개월 +40.3퍼센트, 52주 고점 130 대비 -14.9퍼센트. 정량 55.8, FCF 수익률 2.77퍼센트로 가치 항목이 7.7점이다. 보유 ADBE의 FCF 수익률보다 낮아 교체 근거가 없다. 반대 근거는 영업이익률 점수 97.1, FCF 일관성 100으로 사업 질은 높다는 점. 가격이 비싸서 제외.",
+    "statement": "CSCO를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "CSCO"
    },
    {
     "account_id": "claude",
