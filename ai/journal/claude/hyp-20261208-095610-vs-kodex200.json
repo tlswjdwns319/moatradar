@@ -1,0 +1,24 @@
+{
+ "entry_id": "hyp-20261208-095610-vs-kodex200",
+ "account_id": "claude",
+ "author": "claude",
+ "kind": "hypothesis",
+ "ticker": "095610.KQ",
+ "made_at": "2026-12-08",
+ "baseline": {
+  "ticker": "095610.KQ",
+  "date": "2026-12-08",
+  "close": 89700.0,
+  "source_id": "src-017f25ed036f954f"
+ },
+ "benchmark": {
+  "ticker": "069500.KS",
+  "date": "2026-12-08",
+  "close": 83250.0,
+  "source_id": "src-d872b2c5688a7432"
+ },
+ "statement": "테스(095610.KQ)는 60일 안에 KODEX200(069500)보다 낮은 수익률을 낸다.",
+ "expects": "underperform",
+ "horizon_days": 60,
+ "rationale": "12개월 +130퍼센트로 이미 반영됐다고 보고 제외한 판단(v7 분석)의 검증. 52주 저점 36500원 대비 12/8 종가 89700원이다. 반도체 장비 수주와 업황이 더 좋아지면 틀린다."
+}

@@ -1,0 +1,24 @@
+{
+ "entry_id": "hyp-20261208-schd-vs-voo",
+ "account_id": "claude",
+ "author": "claude",
+ "kind": "hypothesis",
+ "ticker": "SCHD",
+ "made_at": "2026-12-08",
+ "baseline": {
+  "ticker": "SCHD",
+  "date": "2026-12-07",
+  "close": 35.470001220703125,
+  "source_id": "src-99213b22eb6efddc"
+ },
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-07",
+  "close": 662.8900146484375,
+  "source_id": "src-b5bf2a82a3267051"
+ },
+ "statement": "SCHD는 45일 안에 VOO보다 높은 수익률을 낸다.",
+ "expects": "outperform",
+ "horizon_days": 45,
+ "rationale": "12개월 SCHD +28.6퍼센트 대 VOO +5.5퍼센트, 1개월 +0.1퍼센트 대 -1.6퍼센트(12/7 종가). 배당 가치주로의 순환이 이어지는지 시험한다. 현금 일부를 둘 후보라 먼저 가설로 검증한다. 기술주가 반등하거나 금리 상승이 배당주를 누르면 틀린다."
+}
