@@ -142,7 +142,10 @@ def _price_fcf_yield(pack, quote, us, kr):
         report_end = _day(annual.get("period_end"))
         observed = _day(str(kr.get("fetched_at", ""))[:10])
         if (not (filed and report_end and observed and report_end < filed <= min(market_day, observed) and observed <= built)
-                or annual.get("fs_div") != "CFS" or annual.get("reprt_code") != "11011"):
+                or not (annual.get("fs_div") == "CFS"
+                        # 별도재무는 연결재무가 없다고 DART가 답한 경우(013)에만 쓴다. 조회 실패로 내려온 별도는 쓰지 않는다.
+                        or annual.get("fs_div") == "OFS" and annual.get("cfs_status") == "013")
+                or annual.get("reprt_code") != "11011"):
             return None
         rows = [annual["years"].get(str(report_end.year - n), {}) for n in range(3)]
         if any(not _all_ok(x.get("cfo"), x.get("capex")) or x["capex"] < 0 for x in rows):
