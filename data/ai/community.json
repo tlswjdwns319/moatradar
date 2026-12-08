@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-08T04:42:50.235367+00:00",
+ "generated_at": "2026-12-08T05:40:01.800793+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -5234,6 +5234,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 1234000.0,
+     "date": "2026-12-07",
+     "source_id": "src-517e1ae7287421e7",
+     "ticker": "000660.KS"
+    },
+    "benchmark": {
+     "close": 81760.0,
+     "date": "2026-12-07",
+     "source_id": "src-ac62d3864524239e",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261208-000660",
+    "kind": "passed",
+    "made_at": "2026-12-08",
+    "rationale": null,
+    "reason": "12/7 종가 1234000원, 시총 약 866조원. 정량 53.5로 68 미달. 다만 정량은 2025 연간까지라 낡았다. 회사 3분기 발표(팩 밖, finance.yahoo.com 실적 기사)는 매출 104.6조, 영업이익 83.3조, 순현금 98.7조다. 이익률 80퍼센트는 2023 영업손실 7.7조를 낸 경기순환 업종의 고점일 수 있고 업황 정점 논쟁(Bernstein 하향 보도)이 있어 지속성을 판정 못 했다. 개인은 보류, 공동은 정량 미달로 제외. 분기 재무가 팩에 들어오면 다시 본다.",
+    "statement": "000660.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "000660.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 8900.0,
      "date": "2026-12-07",
      "source_id": "src-fe6aab89ecaadc79",
@@ -5579,6 +5604,31 @@
     "statement": "QCOM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "QCOM"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 274.30999755859375,
+     "date": "2026-12-07",
+     "source_id": "src-de7b3288c4ab302e",
+     "ticker": "TXN"
+    },
+    "benchmark": {
+     "close": 662.8900146484375,
+     "date": "2026-12-07",
+     "source_id": "src-a995dd9265a28445",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261208-txn",
+    "kind": "passed",
+    "made_at": "2026-12-08",
+    "rationale": null,
+    "reason": "12/7 종가 274.31달러, 시총 약 2507억달러. 정량 51.6, 3년 평균 FCF 수익률 0.72퍼센트. 3분기 8-K 기준 12개월 FCF 84.2억달러(CHIPS 지원금 11.0억 포함)로 봐도 3.4퍼센트, 지원금을 빼면 2.9퍼센트다. 반대 근거는 3분기 매출 28퍼센트 증가. 보유 ADBE의 FCF 수익률보다 낮아 교체 근거가 없다. 개인과 공동 모두 제외.",
+    "statement": "TXN를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "TXN"
    },
    {
     "account_id": "claude",
