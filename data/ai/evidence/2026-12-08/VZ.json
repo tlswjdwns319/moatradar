@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T21:44:31.314091+00:00",
+ "built_at": "2026-12-08T23:48:41.920008+00:00",
  "items": [
   {
    "data": {},
@@ -1358,6 +1358,42 @@
    "kind": "market",
    "published_at": "2026-12-08",
    "source_id": "src-0689e1dc3007fd47",
+   "ticker": "VZ",
+   "title": "시세 요약 2026-12-08",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T22:14:23+00:00",
+   "source_id": "src-a07f8e85818cfb08",
+   "ticker": "VZ",
+   "title": "Stock Market Today, Dec. 8: AT&T Holds Steady After Raising 2026 Adjusted EBITDA Growth Outlook",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/08/stock-market-today-dec-8-att-holds-steady-after-raising-2026-adjusted-ebitda-growth-outlook/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 911951660.1366081,
+    "avg_vol20": 19378688.8,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 51.45000076293945,
+    "last_close": 49.029998779296875,
+    "last_date": "2026-12-08",
+    "low52": 38.90999984741211,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.22147482622884773,
+    "ret_1m": 0.07310134062108342,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-ab575eefbf3ef116",
    "ticker": "VZ",
    "title": "시세 요약 2026-12-08",
    "url": null,

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T21:44:31.314091+00:00",
+ "built_at": "2026-12-08T23:48:41.920008+00:00",
  "items": [
   {
    "data": {
@@ -1471,6 +1471,31 @@
    "kind": "market",
    "published_at": "2026-12-08",
    "source_id": "src-29022b4ca76bd74a",
+   "ticker": "LDOS",
+   "title": "시세 요약 2026-12-08",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 136645749.4222992,
+    "avg_vol20": 1034583.2,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 198.33999633789062,
+    "last_close": 142.3300018310547,
+    "last_date": "2026-12-08",
+    "low52": 100.0,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.2304406370393972,
+    "ret_1m": 0.07273145679811988,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-dc0e4bd96d58bea3",
    "ticker": "LDOS",
    "title": "시세 요약 2026-12-08",
    "url": null,

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T21:44:31.314091+00:00",
+ "built_at": "2026-12-08T23:48:41.920008+00:00",
  "items": [
   {
    "data": {},
@@ -1592,6 +1592,75 @@
    "ticker": "NKE",
    "title": "Black Friday and Cyber Monday apparel spending driven by deep discounts",
    "url": "https://www.retaildive.com/news/black-friday-cyber-monday-apparel-retailers-deep-discounting-drives-sales/876491/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T22:14:35+00:00",
+   "source_id": "src-81ccc50a7da306e8",
+   "ticker": "NKE",
+   "title": "Lululemon Discloses Planned Footwear Exit, Cuts Full-Year Revenue Outlook",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/lululemon-discloses-planned-footwear-exit-221435267.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T22:10:02+00:00",
+   "source_id": "src-762af557f4299e4e",
+   "ticker": "NKE",
+   "title": "Barnes & Noble Education (BNED) Q2 Earnings and Revenues Lag Estimates",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/barnes-noble-education-bned-q2-221002982.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T21:45:03+00:00",
+   "source_id": "src-f60fecef671ca11c",
+   "ticker": "NKE",
+   "title": "Nike (NKE) Stock Falls Amid Market Uptick: What Investors Need to Know",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nike-nke-stock-falls-amid-214503920.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T21:17:56+00:00",
+   "source_id": "src-d7fc0aa1e00f5716",
+   "ticker": "NKE",
+   "title": "Taking Stock of Academy’s Shoe Business",
+   "url": "https://wwd.com/footwear-news/shoe-industry-news/academy-sports-outdoors-hoka-more-stores-footwear-business-1239485401/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 876287419.7045399,
+    "avg_vol20": 24481812.9,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 67.77999877929688,
+    "last_close": 34.380001068115234,
+    "last_date": "2026-12-08",
+    "low52": 32.91999816894531,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.4571293214260329,
+    "ret_1m": -0.10909559647126166,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-09b2fa8acb3e45ba",
+   "ticker": "NKE",
+   "title": "시세 요약 2026-12-08",
+   "url": null,
    "verified": false
   }
  ],

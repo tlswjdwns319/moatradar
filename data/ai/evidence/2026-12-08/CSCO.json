@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T21:44:31.314091+00:00",
+ "built_at": "2026-12-08T23:48:41.920008+00:00",
  "items": [
   {
    "data": {},
@@ -1782,6 +1782,53 @@
    "kind": "market",
    "published_at": "2026-12-08",
    "source_id": "src-e0778e42a3bf95f2",
+   "ticker": "CSCO",
+   "title": "시세 요약 2026-12-08",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T22:00:00+00:00",
+   "source_id": "src-78600483fadee81e",
+   "ticker": "CSCO",
+   "title": "Q2 Metals Files Preliminary Economic Assessment Technical Report",
+   "url": "https://finance.yahoo.com/markets/commodities/articles/q2-metals-files-preliminary-economic-220000366.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T20:34:40+00:00",
+   "source_id": "src-1a7a34d3a6b2ef7d",
+   "ticker": "CSCO",
+   "title": "TD Cowen Raises Its Arista Networks Target to $225. Is It Still Too Low?",
+   "url": "https://www.tikr.com/blog/td-cowen-raises-its-arista-networks-target-to-225-is-it-still-too-low?ref=yahoofinance&tlnk=yf-261208-678525w7&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 2403811982.3377056,
+    "avg_vol20": 23919167.65,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 130.0,
+    "last_close": 117.01000213623047,
+    "last_date": "2026-12-08",
+    "low52": 73.3499984741211,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.4716387749021618,
+    "ret_1m": 0.2467768144769409,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-5e336c23bf78d795",
    "ticker": "CSCO",
    "title": "시세 요약 2026-12-08",
    "url": null,

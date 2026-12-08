@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T21:44:31.314091+00:00",
+ "built_at": "2026-12-08T23:48:41.920008+00:00",
  "items": [
   {
    "data": {},
@@ -1548,6 +1548,53 @@
    "kind": "market",
    "published_at": "2026-12-08",
    "source_id": "src-83f3e724505c6c2d",
+   "ticker": "ADBE",
+   "title": "시세 요약 2026-12-08",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T21:30:00+00:00",
+   "source_id": "src-cabc54c621bdd0b3",
+   "ticker": "ADBE",
+   "title": "Can Adobe or Broadcom Stock Rebound as Q4 Earnings Approach?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/adobe-broadcom-stock-rebound-q4-213000861.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T21:20:02+00:00",
+   "source_id": "src-59fe207d3a2d5d32",
+   "ticker": "ADBE",
+   "title": "Synopsys (SNPS) Q4 Earnings and Revenues Beat Estimates",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/synopsys-snps-q4-earnings-revenues-212002595.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 879750111.0236542,
+    "avg_vol20": 3863810.2,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 357.5299987792969,
+    "last_close": 220.5800018310547,
+    "last_date": "2026-12-08",
+    "low52": 193.41000366210938,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.35937500830919755,
+    "ret_1m": -0.07822816958616674,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-dc18abdd2521064a",
    "ticker": "ADBE",
    "title": "시세 요약 2026-12-08",
    "url": null,

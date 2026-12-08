@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T21:44:31.314091+00:00",
+ "built_at": "2026-12-08T23:48:41.920008+00:00",
  "items": [
   {
    "data": {},
@@ -1432,6 +1432,42 @@
    "kind": "market",
    "published_at": "2026-12-08",
    "source_id": "src-6975670ff6766c64",
+   "ticker": "TGT",
+   "title": "시세 요약 2026-12-08",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T22:08:58+00:00",
+   "source_id": "src-7ae1796b41589095",
+   "ticker": "TGT",
+   "title": "Is Target (TGT) Reasonable After Its 99% Run And $13M Settlement?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/target-tgt-reasonable-99-run-220858667.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 786256914.1461334,
+    "avg_vol20": 4665529.25,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 178.6999969482422,
+    "last_close": 173.67999267578125,
+    "last_date": "2026-12-08",
+    "low52": 93.62000274658203,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.855159021367601,
+    "ret_1m": 0.09639535799925203,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-433eafd98c525344",
    "ticker": "TGT",
    "title": "시세 요약 2026-12-08",
    "url": null,

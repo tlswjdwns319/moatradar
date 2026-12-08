@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T21:44:31.314091+00:00",
+ "built_at": "2026-12-08T23:48:41.920008+00:00",
  "items": [
   {
    "data": {},
@@ -1728,6 +1728,53 @@
    "kind": "market",
    "published_at": "2026-12-08",
    "source_id": "src-fc3094cb22838cad",
+   "ticker": "JNJ",
+   "title": "시세 요약 2026-12-08",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T22:37:20+00:00",
+   "source_id": "src-3e9ffef3b3b0d2a9",
+   "ticker": "JNJ",
+   "title": "Johnson & Johnson Just Promised Double-Digit Growth. Is the Dividend King a Buy?",
+   "url": "https://www.fool.com/investing/2026/12/08/johnson-and-johnson-just-promised-double-digit-growth-is-the-dividend-king-a-buy/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T22:12:13+00:00",
+   "source_id": "src-884f704508800e32",
+   "ticker": "JNJ",
+   "title": "Johnson & Johnson Targets $100 Billion in Drug Sales by 2032, Double-Digit Growth in 2029",
+   "url": "https://www.marketbeat.com/instant-alerts/event-johnson-johnson-targets-100-billion-in-drug-sales-by-2032-double-digit-growth-in-2029-2026-12-08/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 2200333034.019348,
+    "avg_vol20": 8053966.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 285.75,
+    "last_close": 267.8399963378906,
+    "last_date": "2026-12-08",
+    "low52": 199.9600067138672,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.3394678302904657,
+    "ret_1m": -0.030338153811377278,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-9a91a8383c66cd56",
    "ticker": "JNJ",
    "title": "시세 요약 2026-12-08",
    "url": null,

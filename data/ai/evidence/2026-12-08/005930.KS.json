@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T21:44:31.314091+00:00",
+ "built_at": "2026-12-08T23:48:41.920008+00:00",
  "items": [
   {
    "data": {},
@@ -683,6 +683,17 @@
    "ticker": "005930.KS",
    "title": "시세 요약 2026-12-08",
    "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T22:56:00+00:00",
+   "source_id": "src-f478e92c19892325",
+   "ticker": "005930.KS",
+   "title": "Modexus Solutions and Samsung Announce Definitive Agreement for Samsung to Acquire Modexus for $267.35 Per Share in Cash",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/modexus-solutions-samsung-announce-definitive-225600771.html?.tsrc=rss",
    "verified": false
   }
  ],

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T21:44:31.314091+00:00",
+ "built_at": "2026-12-08T23:48:41.920008+00:00",
  "items": [
   {
    "data": {},
@@ -1518,6 +1518,42 @@
    "kind": "market",
    "published_at": "2026-12-08",
    "source_id": "src-1a6252b3512063eb",
+   "ticker": "KHC",
+   "title": "시세 요약 2026-12-08",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T22:50:01+00:00",
+   "source_id": "src-52294c9c3fe9361d",
+   "ticker": "KHC",
+   "title": "Meet the Dividend Stock I'm Putting My Last $1,000 of 2026 Into",
+   "url": "https://www.fool.com/investing/2026/12/08/meet-the-dividend-stock-im-putting-my-last-1000-of-2026-into/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 412378848.40166456,
+    "avg_vol20": 16314618.05,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 27.6200008392334,
+    "last_close": 25.34000015258789,
+    "last_date": "2026-12-08",
+    "low52": 21.209999084472656,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.045811004181682824,
+    "ret_1m": 0.02966271938771392,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-b4299c1cbe493cee",
    "ticker": "KHC",
    "title": "시세 요약 2026-12-08",
    "url": null,

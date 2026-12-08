@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T21:44:31.314091+00:00",
+ "built_at": "2026-12-08T23:48:41.920008+00:00",
  "items": [
   {
    "data": {},
@@ -1469,6 +1469,64 @@
    "kind": "market",
    "published_at": "2026-12-08",
    "source_id": "src-d87fe17dc044fec2",
+   "ticker": "CMCSA",
+   "title": "시세 요약 2026-12-08",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T22:58:29+00:00",
+   "source_id": "src-874927bb478cb629",
+   "ticker": "CMCSA",
+   "title": "Stock Market Today, Dec. 8: Comcast Jumps on Wolfe Research Upgrade to Outperform",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/08/stock-market-today-dec-8-comcast-jumps-on-wolfe-research-upgrade-to-outperform/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T22:11:03+00:00",
+   "source_id": "src-e4e342eb049442aa",
+   "ticker": "CMCSA",
+   "title": "Stock Market Today, Dec. 8: Nasdaq Rebounds as Microsoft Surges 4% and AI Stocks Find Their Footing",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/08/stock-market-today-dec-8-nasdaq-rebounds-as-microsoft-surges-4-and-ai-stocks-find-their-footing/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T21:11:16+00:00",
+   "source_id": "src-4149e1ffe6454bd2",
+   "ticker": "CMCSA",
+   "title": "Stocks Rise as Fed Prepares for Rate Hike: Stock Market Today",
+   "url": "https://www.kiplinger.com/investing/stocks/stocks-rise-as-fed-prepares-for-rate-hike-stock-market-today?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 722540781.9254713,
+    "avg_vol20": 28483823.3,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 32.47999954223633,
+    "last_close": 27.309999465942383,
+    "last_date": "2026-12-08",
+    "low52": 20.65999984741211,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.0877107033755764,
+    "ret_1m": 0.11972120333603797,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-fe603f2620c18b68",
    "ticker": "CMCSA",
    "title": "시세 요약 2026-12-08",
    "url": null,

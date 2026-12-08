@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T21:44:31.314091+00:00",
+ "built_at": "2026-12-08T23:48:41.920008+00:00",
  "items": [
   {
    "data": {
@@ -1578,6 +1578,31 @@
    "kind": "market",
    "published_at": "2026-12-08",
    "source_id": "src-d1ce394cc2d75e90",
+   "ticker": "HPQ",
+   "title": "시세 요약 2026-12-08",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 434057619.894406,
+    "avg_vol20": 14527048.45,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 35.47999954223633,
+    "last_close": 31.190000534057617,
+    "last_date": "2026-12-08",
+    "low52": 18.200000762939453,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.22892047145030414,
+    "ret_1m": 0.0959241580255148,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-e53a4adc524825bd",
    "ticker": "HPQ",
    "title": "시세 요약 2026-12-08",
    "url": null,

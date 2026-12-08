@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T21:44:31.314091+00:00",
+ "built_at": "2026-12-08T23:48:41.920008+00:00",
  "items": [
   {
    "data": {},
@@ -1783,6 +1783,42 @@
    "kind": "market",
    "published_at": "2026-12-08",
    "source_id": "src-fe724767352df1ee",
+   "ticker": "QCOM",
+   "title": "시세 요약 2026-12-08",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T22:50:35+00:00",
+   "source_id": "src-4d850265b7bc5478",
+   "ticker": "QCOM",
+   "title": "Qualcomm’s Handset Revenue Fell 26%. Now Phones Will “Continue to Collapse in 2027”",
+   "url": "https://www.tikr.com/blog/qualcomms-handset-revenue-fell-26-now-phones-will-continue-to-collapse-in-2027?ref=yahoofinance&tlnk=yf-261208-4pf25xq8&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 2060978950.877604,
+    "avg_vol20": 12393141.15,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 251.02000427246094,
+    "last_close": 156.6999969482422,
+    "last_date": "2026-12-08",
+    "low52": 124.06999969482422,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.1096591082486239,
+    "ret_1m": -0.05265707346007631,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T23:48:41.920008+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-4c14f4883d013eea",
    "ticker": "QCOM",
    "title": "시세 요약 2026-12-08",
    "url": null,
