@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-08T03:40:44.821564+00:00",
+ "generated_at": "2026-12-08T04:42:50.235367+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -5284,6 +5284,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 167500.0,
+     "date": "2026-12-07",
+     "source_id": "src-fddc2b686918c339",
+     "ticker": "042700.KS"
+    },
+    "benchmark": {
+     "close": 81760.0,
+     "date": "2026-12-07",
+     "source_id": "src-ac62d3864524239e",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261208-042700",
+    "kind": "passed",
+    "made_at": "2026-12-08",
+    "rationale": null,
+    "reason": "12/7 종가 167500원, 시총 약 15.9조원. 정량 61.8, 3년 평균 FCF 수익률 0.54퍼센트, 2025 단년 FCF 1540억원도 1퍼센트가 안 된다. 3분기 잠정 영업이익 908억원은 전년보다 33.9퍼센트 늘었지만 2분기보다 30.3퍼센트 줄었고 1에서 3분기 누적 매출 4831억원은 2.1퍼센트 감소다(vlsi.kr, 10/30 공시 인용). 반대 근거는 영업이익률 50.2퍼센트. 가격이 숫자로 정당화되지 않아 개인과 공동 한국 모두 제외.",
+    "statement": "042700.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "042700.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 133400.0,
      "date": "2026-12-07",
      "source_id": "src-e36145eec8f51575",
@@ -5529,6 +5554,31 @@
     "statement": "NVDA를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "NVDA"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 155.92999267578125,
+     "date": "2026-12-07",
+     "source_id": "src-ba24a878840937ed",
+     "ticker": "QCOM"
+    },
+    "benchmark": {
+     "close": 662.8900146484375,
+     "date": "2026-12-07",
+     "source_id": "src-a995dd9265a28445",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261208-qcom",
+    "kind": "passed",
+    "made_at": "2026-12-08",
+    "rationale": null,
+    "reason": "12/7 종가 155.93달러, 시총 약 1668억달러(10.7억주). FY26 FCF 86.5억달러는 5.2퍼센트, 3년 평균 108.8억달러는 6.5퍼센트다. 휴대폰 칩 매출이 최근 분기 26퍼센트 줄었고 애플이 자체 모뎀으로 옮기는 중이다. 12월 분기 매출 안내는 104억에서 112억달러(야후파이낸스 11/5). 반대 근거는 12/4보다 3.7퍼센트 싸졌고 정량 75.6이라는 점. 이익 감소 바닥을 확인 못 해 내 점수 62, 개인과 공동 미국 모두 제외.",
+    "statement": "QCOM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "QCOM"
    },
    {
     "account_id": "claude",
