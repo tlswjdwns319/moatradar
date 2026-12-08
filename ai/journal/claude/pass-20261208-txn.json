@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261208-txn",
+ "kind": "passed",
+ "ticker": "TXN",
+ "baseline": {
+  "ticker": "TXN",
+  "date": "2026-12-07",
+  "close": 274.30999755859375,
+  "source_id": "src-de7b3288c4ab302e"
+ },
+ "reason": "12/7 종가 274.31달러, 시총 약 2507억달러. 정량 51.6, 3년 평균 FCF 수익률 0.72퍼센트. 3분기 8-K 기준 12개월 FCF 84.2억달러(CHIPS 지원금 11.0억 포함)로 봐도 3.4퍼센트, 지원금을 빼면 2.9퍼센트다. 반대 근거는 3분기 매출 28퍼센트 증가. 보유 ADBE의 FCF 수익률보다 낮아 교체 근거가 없다. 개인과 공동 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-08",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-07",
+  "close": 662.8900146484375,
+  "source_id": "src-a995dd9265a28445"
+ },
+ "statement": "TXN를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
