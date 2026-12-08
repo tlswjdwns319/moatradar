@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T20:47:28.500622+00:00",
+ "built_at": "2026-12-08T21:44:31.314091+00:00",
  "items": [
   {
    "data": {},
@@ -1596,6 +1596,31 @@
    "source_id": "src-94cfe39a980bffa2",
    "ticker": "PYPL",
    "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 537634181.6035973,
+    "avg_vol20": 9330763.6,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 62.29999923706055,
+    "last_close": 57.11000061035156,
+    "last_date": "2026-12-08",
+    "low52": 39.08000183105469,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.06038167559482421,
+    "ret_1m": -0.03595545252810939,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-d77a7fabf681c270",
+   "ticker": "PYPL",
+   "title": "시세 요약 2026-12-08",
    "url": null,
    "verified": false
   }

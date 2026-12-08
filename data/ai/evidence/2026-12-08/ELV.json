@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T20:47:28.500622+00:00",
+ "built_at": "2026-12-08T21:44:31.314091+00:00",
  "items": [
   {
    "data": {},
@@ -1536,6 +1536,31 @@
    "source_id": "src-8873c7da7bc6cc88",
    "ticker": "ELV",
    "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 587411230.9546814,
+    "avg_vol20": 1472167.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 446.2799987792969,
+    "last_close": 383.0199890136719,
+    "last_date": "2026-12-08",
+    "low52": 280.739990234375,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.1613352895575122,
+    "ret_1m": -0.10008929700726676,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-e11a08987665f02c",
+   "ticker": "ELV",
+   "title": "시세 요약 2026-12-08",
    "url": null,
    "verified": false
   }

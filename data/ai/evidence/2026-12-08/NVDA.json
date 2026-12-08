@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T20:47:28.500622+00:00",
+ "built_at": "2026-12-08T21:44:31.314091+00:00",
  "items": [
   {
    "data": {},
@@ -1700,6 +1700,141 @@
    "source_id": "src-b2a46c4d0430fbdd",
    "ticker": "NVDA",
    "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T21:36:28+00:00",
+   "source_id": "src-ec07fad741128e24",
+   "ticker": "NVDA",
+   "title": "Dow Jones Futures: Stocks Bounce But Watch These Levels With Fed Rate Hike, Nvidia 10-Q Ahead",
+   "url": "https://finance.yahoo.com/m/07fba4a0-6912-3eae-ac22-c1448333b503/dow-jones-futures%3A-stocks.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T21:33:00+00:00",
+   "source_id": "src-e37748dcc469e2df",
+   "ticker": "NVDA",
+   "title": "US Equity Markets End Higher Amid Gains in Technology Stocks Ahead of Nvidia's Quarterly Result Deadline",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/us-equity-markets-end-higher-213300100.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T21:02:34+00:00",
+   "source_id": "src-9c4fcb25d0269319",
+   "ticker": "NVDA",
+   "title": "Stocks Break Three-Day Losing Streak as Traders Shift Focus to Fed Rate Decision",
+   "url": "https://www.ibtimes.com/stocks-rebound-fed-rate-hike-nvidia-chip-probe-3810662?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T20:57:27+00:00",
+   "source_id": "src-bec1dde31bd2e526",
+   "ticker": "NVDA",
+   "title": "Sector Update: Tech Stocks Mixed Late Afternoon",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-mixed-afternoon-205727045.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T20:55:51+00:00",
+   "source_id": "src-c2552d3df00dd29d",
+   "ticker": "NVDA",
+   "title": "‘It’s like Tom Brady calling Raiders games’: The conflict in government stock ownership",
+   "url": "https://www.cnn.com/2026/12/08/business/video/tom-brady-raiders-bid-vod-hrzn?cid=external-feeds_iluminar_yahoo&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T20:53:32+00:00",
+   "source_id": "src-2a1b73620828affc",
+   "ticker": "NVDA",
+   "title": "Update: US Equity Indexes Rise as Technology Gains Ahead of Nvidia's Quarterly Filing Deadline",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-rise-technology-205332548.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T20:46:01+00:00",
+   "source_id": "src-582185ed6d726b90",
+   "ticker": "NVDA",
+   "title": "3 Non-AI Stocks That Look Like Good Buys Heading Into 2027",
+   "url": "https://www.fool.com/investing/2026/12/08/3-non-ai-stocks-that-look-like-good-buys-heading-into-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T20:35:35+00:00",
+   "source_id": "src-dc82512b94d8cd46",
+   "ticker": "NVDA",
+   "title": "Warning for Nvidia: “Most People Missed” the New Chip Rule. Chinese Firms Use an Estimated 60% of Southeast Asia’s Compute",
+   "url": "https://www.tikr.com/blog/warning-for-nvidia-most-people-missed-the-new-chip-rule-chinese-firms-use-an-estimated-60-of-southeast-asias-compute?ref=yahoofinance&tlnk=yf-261208-32mc45mx&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T20:35:00+00:00",
+   "source_id": "src-e54233e20300d21a",
+   "ticker": "NVDA",
+   "title": "Nvidia’s Delayed 10-Q Threatens Its $200 Billion Buyback Plan and Raises Legal Risks",
+   "url": "https://finance.yahoo.com/m/9eb07a93-99db-3eda-9a67-dc47cb0d94b4/nvidia%E2%80%99s-delayed-10-q.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T20:17:40+00:00",
+   "source_id": "src-e4c4a03ce0770314",
+   "ticker": "NVDA",
+   "title": "“The Number One Headwind for Anthropic and OpenAI Is Open Source,” Says Jason Calacanis. Its Champion Runs Nvidia",
+   "url": "https://www.tikr.com/blog/the-number-one-headwind-for-anthropic-and-openai-is-open-source-says-jason-calacanis-its-champion-runs-nvidia?ref=yahoofinance&tlnk=yf-261208-9v7fx2rw&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 57695611619.31444,
+    "avg_vol20": 377155927.2,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 239.24000549316406,
+    "last_close": 129.86000061035156,
+    "last_date": "2026-12-08",
+    "low52": 125.52999877929688,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.29794020785346287,
+    "ret_1m": -0.30422202617327077,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-06bced4f0f84004e",
+   "ticker": "NVDA",
+   "title": "시세 요약 2026-12-08",
    "url": null,
    "verified": false
   }

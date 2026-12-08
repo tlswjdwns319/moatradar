@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T20:47:28.500622+00:00",
+ "built_at": "2026-12-08T21:44:31.314091+00:00",
  "items": [
   {
    "data": {},
@@ -1324,6 +1324,42 @@
    "source_id": "src-be9a2b50b2a45fe1",
    "ticker": "VZ",
    "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T20:46:01+00:00",
+   "source_id": "src-5db84417e3022a5a",
+   "ticker": "VZ",
+   "title": "AST SpaceMobile vs. Firefly Aerospace: Which Space Infrastructure Stock Is a Better Buy for 2027?",
+   "url": "https://www.fool.com/coverage/better-buy/2026/12/08/ast-spacemobile-vs-firefly-aerospace-which-space-infrastructure-stock-is-a-better-buy-for-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 911696831.6209526,
+    "avg_vol20": 19373491.4,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 51.45000076293945,
+    "last_close": 49.029998779296875,
+    "last_date": "2026-12-08",
+    "low52": 38.90999984741211,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.22147482622884773,
+    "ret_1m": 0.07310134062108342,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-0689e1dc3007fd47",
+   "ticker": "VZ",
+   "title": "시세 요약 2026-12-08",
    "url": null,
    "verified": false
   }

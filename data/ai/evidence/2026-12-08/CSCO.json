@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T20:47:28.500622+00:00",
+ "built_at": "2026-12-08T21:44:31.314091+00:00",
  "items": [
   {
    "data": {},
@@ -1726,6 +1726,64 @@
    "source_id": "src-119308c538e7765c",
    "ticker": "CSCO",
    "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T21:33:53+00:00",
+   "source_id": "src-adba0668cafa191a",
+   "ticker": "CSCO",
+   "title": "US stocks advance ahead of Fed decision",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-mostly-rise-two-025642471.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T21:02:00+00:00",
+   "source_id": "src-c1ae94175c0e55bd",
+   "ticker": "CSCO",
+   "title": "Industrial Power over Ethernet Market Forecast to Grow from $4.1 Billion (2025) to $8.2 Billion by 2032, Profiling Cisco, Broadcom, Microchip, Texas Instruments & Other Key Players",
+   "url": "https://finance.yahoo.com/technology/articles/industrial-power-over-ethernet-market-210200478.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T16:22:28+00:00",
+   "source_id": "src-7b17da427764fe7e",
+   "ticker": "CSCO",
+   "title": "SailPoint Soars 12% as AI-Driven ARR Tops $120 Million: CEO Calls Non-Human Identity Security “Non-Negotiable”",
+   "url": "https://www.tikr.com/blog/sailpoint-soars-12-as-ai-driven-arr-tops-120-million-ceo-calls-non-human-identity-security-non-negotiable?ref=yahoofinance&tlnk=yf-261208-fjv8wpj9&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 2403225247.3829937,
+    "avg_vol20": 23914153.25,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 130.0,
+    "last_close": 117.01000213623047,
+    "last_date": "2026-12-08",
+    "low52": 73.3499984741211,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.4716387749021618,
+    "ret_1m": 0.2467768144769409,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-e0778e42a3bf95f2",
+   "ticker": "CSCO",
+   "title": "시세 요약 2026-12-08",
    "url": null,
    "verified": false
   }

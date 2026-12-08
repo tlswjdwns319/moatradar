@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T20:47:28.500622+00:00",
+ "built_at": "2026-12-08T21:44:31.314091+00:00",
  "items": [
   {
    "data": {},
@@ -1446,6 +1446,31 @@
    "source_id": "src-039a7e68cfadebf7",
    "ticker": "CMCSA",
    "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 722442302.0673971,
+    "avg_vol20": 28480217.3,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 32.47999954223633,
+    "last_close": 27.309999465942383,
+    "last_date": "2026-12-08",
+    "low52": 20.65999984741211,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.0877107033755764,
+    "ret_1m": 0.11972120333603797,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-d87fe17dc044fec2",
+   "ticker": "CMCSA",
+   "title": "시세 요약 2026-12-08",
    "url": null,
    "verified": false
   }

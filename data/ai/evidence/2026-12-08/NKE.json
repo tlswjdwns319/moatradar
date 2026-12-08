@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T20:47:28.500622+00:00",
+ "built_at": "2026-12-08T21:44:31.314091+00:00",
  "items": [
   {
    "data": {},
@@ -1523,6 +1523,75 @@
    "ticker": "NKE",
    "title": "시세 요약 2026-12-07",
    "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T21:24:03+00:00",
+   "source_id": "src-cfa7e760afc929f6",
+   "ticker": "NKE",
+   "title": "Lululemon stock falls on sales decline, downbeat guidance",
+   "url": "https://finance.yahoo.com/markets/article/lululemon-stock-falls-on-sales-decline-downbeat-guidance-212631870.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T20:24:08+00:00",
+   "source_id": "src-7aa6cf7cf41ecde6",
+   "ticker": "NKE",
+   "title": "Lululemon’s New CEO, A Nike Veteran, Is Scrapping Footwear",
+   "url": "https://wwd.com/footwear-news/shoe-industry-news/lululemon-shoes-exit-details-ceo-heidi-oneill-1239486022/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T18:58:57+00:00",
+   "source_id": "src-081e19a3fb3c47b6",
+   "ticker": "NKE",
+   "title": "Lululemon exits footwear business after nearly 5 years as new CEO makes her mark",
+   "url": "https://finance.yahoo.com/markets/article/lululemon-exits-footwear-business-after-nearly-5-years-as-new-ceo-makes-her-mark-185857977.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 875198553.5007111,
+    "avg_vol20": 24450141.4,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 67.77999877929688,
+    "last_close": 34.380001068115234,
+    "last_date": "2026-12-08",
+    "low52": 32.91999816894531,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.4571293214260329,
+    "ret_1m": -0.10909559647126166,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-26602e2f6508c518",
+   "ticker": "NKE",
+   "title": "시세 요약 2026-12-08",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T18:40:00+00:00",
+   "source_id": "src-724c4e3fe7172162",
+   "ticker": "NKE",
+   "title": "Black Friday and Cyber Monday apparel spending driven by deep discounts",
+   "url": "https://www.retaildive.com/news/black-friday-cyber-monday-apparel-retailers-deep-discounting-drives-sales/876491/?.tsrc=rss",
    "verified": false
   }
  ],

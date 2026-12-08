@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T20:47:28.500622+00:00",
+ "built_at": "2026-12-08T21:44:31.314091+00:00",
  "items": [
   {
    "data": {},
@@ -1514,6 +1514,42 @@
    "source_id": "src-d70d013403277fb6",
    "ticker": "ADBE",
    "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T21:01:00+00:00",
+   "source_id": "src-598fa035cb30eea9",
+   "ticker": "ADBE",
+   "title": "Optical Character Recognition (OCR) Market Forecast to Grow from $16.8 Billion (2025) to $56.8 Billion by 2032, Profiling ABBYY, Adobe, Google, IBM, Microsoft & Other Key Players",
+   "url": "https://finance.yahoo.com/technology/ai/articles/optical-character-recognition-ocr-market-210100468.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 879610704.462497,
+    "avg_vol20": 3863178.2,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 357.5299987792969,
+    "last_close": 220.5800018310547,
+    "last_date": "2026-12-08",
+    "low52": 193.41000366210938,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.35937500830919755,
+    "ret_1m": -0.07822816958616674,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-83f3e724505c6c2d",
+   "ticker": "ADBE",
+   "title": "시세 요약 2026-12-08",
    "url": null,
    "verified": false
   }

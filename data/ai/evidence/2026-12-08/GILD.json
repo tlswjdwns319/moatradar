@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T20:47:28.500622+00:00",
+ "built_at": "2026-12-08T21:44:31.314091+00:00",
  "items": [
   {
    "data": {},
@@ -1485,6 +1485,31 @@
    "source_id": "src-510dd647bc3838af",
    "ticker": "GILD",
    "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1100726311.245137,
+    "avg_vol20": 6390725.15,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 178.2899932861328,
+    "last_close": 171.72000122070312,
+    "last_date": "2026-12-08",
+    "low52": 118.30000305175781,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.43867292512237643,
+    "ret_1m": 0.02894122984432279,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-0bb7fb7d6d61c176",
+   "ticker": "GILD",
+   "title": "시세 요약 2026-12-08",
    "url": null,
    "verified": false
   }

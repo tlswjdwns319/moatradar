@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T20:47:28.500622+00:00",
+ "built_at": "2026-12-08T21:44:31.314091+00:00",
  "items": [
   {
    "data": {},
@@ -1489,6 +1489,42 @@
    "source_id": "src-4e5baece9f7b8024",
    "ticker": "TXN",
    "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T21:02:00+00:00",
+   "source_id": "src-709d0f02371b7939",
+   "ticker": "TXN",
+   "title": "Industrial Power over Ethernet Market Forecast to Grow from $4.1 Billion (2025) to $8.2 Billion by 2032, Profiling Cisco, Broadcom, Microchip, Texas Instruments & Other Key Players",
+   "url": "https://finance.yahoo.com/technology/articles/industrial-power-over-ethernet-market-210200478.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 2243072059.32812,
+    "avg_vol20": 7889432.15,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 332.2799987792969,
+    "last_close": 276.1700134277344,
+    "last_date": "2026-12-08",
+    "low52": 173.49000549316406,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.5383801629627074,
+    "ret_1m": -0.0042903518411994135,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-813648e4f7d7dc2a",
+   "ticker": "TXN",
+   "title": "시세 요약 2026-12-08",
    "url": null,
    "verified": false
   }

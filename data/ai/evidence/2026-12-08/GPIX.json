@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T20:47:28.500622+00:00",
+ "built_at": "2026-12-08T21:44:31.314091+00:00",
  "items": [
   {
    "data": {
@@ -213,6 +213,31 @@
    "source_id": "src-7a2bed77816dd414",
    "ticker": "GPIX",
    "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 78839333.32762146,
+    "avg_vol20": 1492226.5,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 56.66999816894531,
+    "last_close": 52.38999938964844,
+    "last_date": "2026-12-08",
+    "low52": 48.68000030517578,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.003424011912130598,
+    "ret_1m": -0.018178433463416188,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-83f1ebfdfce8aae6",
+   "ticker": "GPIX",
+   "title": "시세 요약 2026-12-08",
    "url": null,
    "verified": false
   }

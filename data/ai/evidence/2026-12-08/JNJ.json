@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T20:47:28.500622+00:00",
+ "built_at": "2026-12-08T21:44:31.314091+00:00",
  "items": [
   {
    "data": {},
@@ -1661,6 +1661,75 @@
    "source_id": "src-ceeeb3d7396c9856",
    "ticker": "JNJ",
    "title": "시세 요약 2026-12-07",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T21:27:13+00:00",
+   "source_id": "src-f4c6d432d5ddccd4",
+   "ticker": "JNJ",
+   "title": "He’ll Downsize at 67 and Walk Away With $350,000 From the House Sale. Here’s the Monthly Dividend Paycheck That Money Can Add",
+   "url": "https://247wallst.com/personal-finance/2026/12/08/hell-downsize-at-67-and-walk-away-with-350000-from-the-house-sale-heres-the-monthly-dividend-paycheck-that-money-can-add/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T21:09:52+00:00",
+   "source_id": "src-0f76aedf46d9d34c",
+   "ticker": "JNJ",
+   "title": "Can Johnson & Johnson (JNJ) Keep Up With Its Cash Flow Story?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/johnson-johnson-jnj-keep-cash-210952672.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T20:58:39+00:00",
+   "source_id": "src-0207479179a34c3a",
+   "ticker": "JNJ",
+   "title": "Sector Update: Healthcare Stocks Lower Late Afternoon",
+   "url": "https://finance.yahoo.com/healthcare/articles/sector-healthcare-stocks-lower-afternoon-205839081.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T20:21:00+00:00",
+   "source_id": "src-4c44f7f6939c5ba7",
+   "ticker": "JNJ",
+   "title": "Inside J&J’s Investor Day: Growing Pains, Robots, and a $100 Billion Pharma Business",
+   "url": "https://finance.yahoo.com/m/92a61498-fbd3-3d7e-81d6-bb031c78786f/inside-j%26j%E2%80%99s-investor-day%3A.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 2200061671.927058,
+    "avg_vol20": 8052952.85,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 285.75,
+    "last_close": 267.8399963378906,
+    "last_date": "2026-12-08",
+    "low52": 199.9600067138672,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.3394678302904657,
+    "ret_1m": -0.030338153811377278,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T21:44:31.314091+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-fc3094cb22838cad",
+   "ticker": "JNJ",
+   "title": "시세 요약 2026-12-08",
    "url": null,
    "verified": false
   }
