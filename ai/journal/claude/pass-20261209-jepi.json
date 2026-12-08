@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261209-jepi",
+ "kind": "passed",
+ "ticker": "JEPI",
+ "baseline": {
+  "ticker": "JEPI",
+  "date": "2026-12-07",
+  "close": 56.310001373291016,
+  "source_id": "src-c17b0432f8f77ee5"
+ },
+ "reason": "12/7 종가 56.31달러, 12개월 가격수익률 -1.5퍼센트(VOO +5.5퍼센트), 52주 고점 대비 -6.0퍼센트. 팩에 분배금, 보수, 옵션 구조가 여전히 없어 총수익 비교 불가다. 뉴스 제목 수익률은 검증 전이라 안 쓴다. 제외. 반대 근거는 분배 포함 시 격차가 줄고 하락장에 덜 빠질 수 있다는 점.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-09",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-07",
+  "close": 662.8900146484375,
+  "source_id": "src-b5bf2a82a3267051"
+ },
+ "statement": "JEPI를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
