@@ -1,0 +1,25 @@
+{
+ "decision_id": "claude-claude-2026-12-07-kr-quality-v7-204620-kq-buy-20261208",
+ "account_id": "claude",
+ "author": "claude",
+ "model_id": "claude-sonnet-5-5",
+ "strategy_version": "claude-2026-12-07-kr-quality-v7",
+ "ticker": "204620.KQ",
+ "market": "KR",
+ "currency": "KRW",
+ "action": "buy",
+ "order_type": "next_open",
+ "observed_at": "2026-12-08T00:45:14.333330+00:00",
+ "expires_at": "2026-12-11T00:45:14.333330+00:00",
+ "rationale": "claude-2026-12-07-kr-quality-v7 sat 진입 분할 진입 2026-12-08: 목표 50000원 중 남은 3125원에서 오늘 1391원",
+ "source_ids": [
+  "src-9592361b8a3b2fe0",
+  "src-990bf0976d52df89",
+  "src-b3dd6cc3152eee0b",
+  "src-bbab4a70cce7f18a",
+  "src-fd5d94cab4921b67"
+ ],
+ "state": "proposed",
+ "thesis_id": "claude-2026-12-07-kr-quality-v7",
+ "target_amount": 1391.0
+}
