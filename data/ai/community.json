@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-08T20:47:15.689244+00:00",
+ "generated_at": "2026-12-08T20:55:38.237886+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -766,7 +766,7 @@
      "price_problems": {
       "gpt": "price_basis 날짜 불일치(점수 2026-11-27, 심사 2026-12-08): 재채점 필요"
      },
-     "reference_close": 253500.0,
+     "reference_close": 255500.0,
      "status": "pending"
     },
     "quant": {
@@ -774,10 +774,10 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 59.6,
-      "fcf_valuation": 19.0,
+      "fcf_valuation": 18.7,
       "leverage": 90.0,
       "op_margin": 100.0,
-      "price_position": 75.6
+      "price_position": 76.4
      },
      "coverage": 1.0,
      "mode": "shadow",
@@ -790,9 +790,9 @@
      "score": 66.4,
      "ticker": "214450.KQ",
      "valuation": {
-      "fcf_yield_pct": 3.9,
+      "fcf_yield_pct": 3.87,
       "share_basis": "shares_issued",
-      "valuation_score": 19.0
+      "valuation_score": 18.7
      },
      "verified_points": 66.4,
      "version": "screen-shadow-v1.1",
@@ -928,7 +928,7 @@
     "authorizes_order": false,
     "claude_score": 58.0,
     "claude_score_id": "claude-score-267260-20261201-k1208",
-    "combined_score": 56.4,
+    "combined_score": 56.36,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -1157,7 +1157,7 @@
      "price_problems": {
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 544000.0,
+     "reference_close": 556000.0,
      "status": "pending"
     },
     "quant": {
@@ -1165,27 +1165,27 @@
      "components": {
       "fcf_consistency": 66.7,
       "fcf_conversion": 60.8,
-      "fcf_valuation": 6.2,
+      "fcf_valuation": 5.7,
       "leverage": 56.1,
       "op_margin": 97.6,
-      "price_position": 82.4
+      "price_position": 84.0
      },
      "coverage": 1.0,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      51.0,
-      51.0
+      50.9,
+      50.9
      ],
-     "score": 51.0,
+     "score": 50.9,
      "ticker": "267260.KS",
      "valuation": {
-      "fcf_yield_pct": 2.62,
+      "fcf_yield_pct": 2.57,
       "share_basis": "shares_outstanding",
-      "valuation_score": 6.2
+      "valuation_score": 5.7
      },
-     "verified_points": 51.0,
+     "verified_points": 50.9,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -1308,7 +1308,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 56.4,
+     "score": 56.36,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -1319,7 +1319,7 @@
     "authorizes_order": false,
     "claude_score": 65.0,
     "claude_score_id": "claude-score-439260-20261201-k1208",
-    "combined_score": 62.2,
+    "combined_score": 62.32,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -1548,7 +1548,7 @@
      "price_problems": {
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 39300.0,
+     "reference_close": 37850.0,
      "status": "pending"
     },
     "quant": {
@@ -1556,27 +1556,27 @@
      "components": {
       "fcf_consistency": 66.7,
       "fcf_conversion": 43.4,
-      "fcf_valuation": 19.1,
+      "fcf_valuation": 20.6,
       "leverage": 89.5,
       "op_margin": 95.8,
-      "price_position": 69.6
+      "price_position": 66.8
      },
      "coverage": 1.0,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      58.0,
-      58.0
+      58.3,
+      58.3
      ],
-     "score": 58.0,
+     "score": 58.3,
      "ticker": "439260.KS",
      "valuation": {
-      "fcf_yield_pct": 3.91,
+      "fcf_yield_pct": 4.06,
       "share_basis": "shares_issued",
-      "valuation_score": 19.1
+      "valuation_score": 20.6
      },
-     "verified_points": 58.0,
+     "verified_points": 58.3,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -1699,7 +1699,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 62.2,
+     "score": 62.32,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -6088,6 +6088,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 187000.0,
+     "date": "2026-12-08",
+     "source_id": "src-1174f3b688c4ddd9",
+     "ticker": "005930.KS"
+    },
+    "benchmark": {
+     "close": 83250.0,
+     "date": "2026-12-08",
+     "source_id": "src-d872b2c5688a7432",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261209-005930",
+    "kind": "passed",
+    "made_at": "2026-12-09",
+    "rationale": null,
+    "reason": "12/8 종가 187,000원, 12개월 +70.8퍼센트. 정량 51.8로 68 미달. 2025 FCF 37.8조원이지만 2023년 -13.5조, 2024년 21.6조라 3년 평균 수익률은 1.4퍼센트(보통주 58.3억주 기준)로 가치 항목 0점이다. 반대 근거는 순차입 부담이 작고 팩의 재무가 2025 연간까지라 올해 업황 개선이 빠져 있다는 점. 개인과 공동 한국 모두 제외.",
+    "statement": "005930.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "005930.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 83250.0,
      "date": "2026-12-08",
      "source_id": "src-d872b2c5688a7432",
@@ -6208,6 +6233,31 @@
     "statement": "NKE를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "NKE"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 155.92999267578125,
+     "date": "2026-12-07",
+     "source_id": "src-e1a1c0f64e696087",
+     "ticker": "QCOM"
+    },
+    "benchmark": {
+     "close": 662.8900146484375,
+     "date": "2026-12-07",
+     "source_id": "src-b5bf2a82a3267051",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261209-qcom",
+    "kind": "passed",
+    "made_at": "2026-12-09",
+    "rationale": null,
+    "reason": "12/7 종가 155.93달러. 정량 75.6은 주식수 링크 누락으로 가격 평가가 빠진 값이고 넣으면 66.5로 68 미달(#432 수정). FY26 FCF 86.5억달러에서 주식보상 34.5억을 빼면 52.0억달러로 시총 약 1668억의 3.1퍼센트다. 영업이익은 123.6억에서 86.6억달러로 30퍼센트 줄었다. 반대 근거는 3년 평균 FCF 수익률 6.5퍼센트. 개인과 공동 미국 모두 제외.",
+    "statement": "QCOM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "QCOM"
    },
    {
     "account_id": "claude",
