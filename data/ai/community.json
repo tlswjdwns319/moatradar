@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-08T22:37:16.827950+00:00",
+ "generated_at": "2026-12-08T23:34:33.042685+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -6067,6 +6067,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 270500.0,
+     "date": "2026-12-08",
+     "source_id": "src-0c9057cd0e73aa9c",
+     "ticker": "005380.KS"
+    },
+    "benchmark": {
+     "close": 83250.0,
+     "date": "2026-12-08",
+     "source_id": "src-d872b2c5688a7432",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261209-005380",
+    "kind": "passed",
+    "made_at": "2026-12-09",
+    "rationale": null,
+    "reason": "12/8 종가 270,500원, 정량 9.4. 보통주 시총 약 54.9조원에 2023~2025 평균 FCF는 약 -12.6조원이다. 영업이익률은 2023년 9.3퍼센트에서 2025년 6.2퍼센트로 내려왔다. 반대 근거는 2025 영업이익 11.5조원이 시총의 21퍼센트라는 점인데 금융 자회사가 섞인 연결 재무라 제조업 가치를 못 떼어낸다. 개인과 공동 한국 모두 제외.",
+    "statement": "005380.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "005380.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 9170.0,
      "date": "2026-12-08",
      "source_id": "src-2edebc1f4c21d147",
@@ -6187,6 +6212,31 @@
     "statement": "206650.KQ를 안 산 판단이 이후 229200.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "206650.KQ"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 183.3800048828125,
+     "date": "2026-12-08",
+     "source_id": "src-68aede32d6245be5",
+     "ticker": "CRM"
+    },
+    "benchmark": {
+     "close": 665.8800048828125,
+     "date": "2026-12-08",
+     "source_id": "src-04b95256cd3d51ef",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261209-crm",
+    "kind": "passed",
+    "made_at": "2026-12-09",
+    "rationale": null,
+    "reason": "12/8 종가 183.38달러, 시총 약 1460억달러. 팩 정량 79.8은 1/31 재무상태표를 써서 부풀려졌다. 10/31 장기부채 392.95억, 현금과 유가증권 73.26억(팩 밖, SEC 8-K https://www.sec.gov/Archives/edgar/data/0001108524/000110852426000258/crm-q3fy27xexhibit991.htm )이라 순부채 약 320억달러, 자본 409.63억이다. FY26 FCF에서 주식보상을 뺀 109억달러는 시총의 7.5퍼센트지만 순부채를 더하면 6.1퍼센트다. 9개월 전략투자 이익 36.5억달러가 순이익 76.7억에 섞였고 보유 ADBE와 AI 대체 위험이 겹친다. 반대 근거는 회사의 FY27 FCF 4에서 5퍼센트 성장 안내와 낮아진 가격. 개인과 공동 미국 모두 제외.",
+    "statement": "CRM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "CRM"
    },
    {
     "account_id": "claude",
