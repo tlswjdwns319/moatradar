@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261208-pypl",
+ "kind": "passed",
+ "ticker": "PYPL",
+ "baseline": {
+  "ticker": "PYPL",
+  "date": "2026-12-07",
+  "close": 57.84000015258789,
+  "source_id": "src-4c68af649f913ec9"
+ },
+ "reason": "12/7 종가 57.84달러, 시총 약 480억달러. 3년 평균 FCF 55.2억달러는 11.5퍼센트, FY25 FCF에서 주식보상 10.0억달러를 빼면 45.6억달러로 9.5퍼센트라 가격은 싸다. 하지만 부채총계/자본 2.96배에 고객자금 영향을 가를 값이 팩에 없어 보유 ADBE와 같은 잣대의 비교가 안 되고, 2027년 정체 전망과 CFO 교체는 뉴스 제목만 있다. 정량 69.4, 내 점수 62 유지. 개인과 공동 미국 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-08",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-07",
+  "close": 662.8900146484375,
+  "source_id": "src-b5bf2a82a3267051"
+ },
+ "statement": "PYPL를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
