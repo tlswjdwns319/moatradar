@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T07:44:12.530151+00:00",
+ "built_at": "2026-12-08T08:45:15.943086+00:00",
  "items": [
   {
    "data": {},
@@ -1190,6 +1190,17 @@
    "ticker": "VZ",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000732712.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T08:45:15.943086+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T15:47:07+00:00",
+   "source_id": "src-1ba6282ffef3d663",
+   "ticker": "VZ",
+   "title": "I Bonds Now Pay 5.51%, Raising the Bar for 6 Popular Dividend Stocks",
+   "url": "https://247wallst.com/investing/2026/12/07/i-bonds-now-pay-5-51-raising-the-bar-for-6-popular-dividend-stocks/?.tsrc=rss",
    "verified": false
   }
  ],

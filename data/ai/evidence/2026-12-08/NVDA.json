@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T07:44:12.530151+00:00",
+ "built_at": "2026-12-08T08:45:15.943086+00:00",
  "items": [
   {
    "data": {},
@@ -1500,6 +1500,17 @@
    "ticker": "NVDA",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001045810.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T08:45:15.943086+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T08:33:01+00:00",
+   "source_id": "src-8d419d0f5f89c19f",
+   "ticker": "NVDA",
+   "title": "The Best 3 Subscription Stocks to Buy and Hold Through 2030",
+   "url": "https://www.fool.com/investing/2026/12/08/the-best-3-subscription-stocks-to-buy-and-hold-through-2030/?.tsrc=rss",
    "verified": false
   }
  ],

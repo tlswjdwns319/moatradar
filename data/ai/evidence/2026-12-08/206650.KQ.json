@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T07:44:12.530151+00:00",
+ "built_at": "2026-12-08T08:45:15.943086+00:00",
  "items": [
   {
    "data": {
@@ -340,6 +340,31 @@
    "ticker": "206650.KQ",
    "title": "DART industry classification",
    "url": "https://opendart.fss.or.kr/guide/main.do",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1304237564.5,
+    "avg_vol20": 150697.95,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 16200.0,
+    "last_close": 8850.0,
+    "last_date": "2026-12-08",
+    "low52": 7330.0,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.27814029363784665,
+    "ret_1m": 0.09394313967861567,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T08:45:15.943086+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-c7f734f544240b56",
+   "ticker": "206650.KQ",
+   "title": "시세 요약 2026-12-08",
+   "url": null,
    "verified": false
   }
  ],

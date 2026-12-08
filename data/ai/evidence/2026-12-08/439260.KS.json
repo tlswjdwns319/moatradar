@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T07:44:12.530151+00:00",
+ "built_at": "2026-12-08T08:45:15.943086+00:00",
  "items": [
   {
    "data": {
@@ -327,6 +327,83 @@
    "ticker": "439260.KS",
    "title": "DART industry classification",
    "url": "https://opendart.fss.or.kr/guide/main.do",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1579835375.0,
+    "avg_vol20": 42778.1,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 106700.0,
+    "last_close": 39300.0,
+    "last_date": "2026-12-08",
+    "low52": 32850.0,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.4564315352697096,
+    "ret_1m": 0.19634703196347036,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T08:45:15.943086+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-0b336c06170f3dd3",
+   "ticker": "439260.KS",
+   "title": "시세 요약 2026-12-08",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정"
+   },
+   "fetched_at": "2026-12-08T08:45:15.943086+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-08",
+   "source_id": "src-3c282928b132fad1",
+   "ticker": "439260.KS",
+   "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정 2026-12-08",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261208800677",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "주주명부폐쇄기간또는기준일설정"
+   },
+   "fetched_at": "2026-12-08T08:45:15.943086+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-08",
+   "source_id": "src-c6c09af3afadd799",
+   "ticker": "439260.KS",
+   "title": "주주명부폐쇄기간또는기준일설정 2026-12-08",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261208800676",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임시주주총회결과"
+   },
+   "fetched_at": "2026-12-08T08:45:15.943086+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-08",
+   "source_id": "src-a7ed5940d8937a66",
+   "ticker": "439260.KS",
+   "title": "임시주주총회결과 2026-12-08",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261208800680",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "독립이사의선임ㆍ해임또는중도퇴임에관한신고"
+   },
+   "fetched_at": "2026-12-08T08:45:15.943086+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-08",
+   "source_id": "src-8e9e67cf89e2da87",
+   "ticker": "439260.KS",
+   "title": "독립이사의선임ㆍ해임또는중도퇴임에관한신고 2026-12-08",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261208000346",
    "verified": false
   }
  ],

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T07:44:12.530151+00:00",
+ "built_at": "2026-12-08T08:45:15.943086+00:00",
  "items": [
   {
    "data": {},
@@ -520,6 +520,42 @@
    "ticker": "000660.KS",
    "title": "DART industry classification",
    "url": "https://opendart.fss.or.kr/guide/main.do",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T08:45:15.943086+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T07:41:39+00:00",
+   "source_id": "src-17b0735bd6fb97be",
+   "ticker": "000660.KS",
+   "title": "SKHY And Samsung Look Cheap To This Analyst — SK Hynix Reportedly Eyes AI Memory That Could Do Some Of A GPU’s Math",
+   "url": "https://stocktwits.com/news-articles/markets/equity/skhy-samsung-cheap-analyst-skhynix-reportedly-ai-memory-gpu-math/cN500KvR9uw?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 4654452063650.0,
+    "avg_vol20": 3908506.0,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 2919000.0,
+    "last_close": 1270000.0,
+    "last_date": "2026-12-08",
+    "low52": 530000.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 1.2010398613518198,
+    "ret_1m": 0.11795774647887325,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-08T08:45:15.943086+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-046a597497b0b27b",
+   "ticker": "000660.KS",
+   "title": "시세 요약 2026-12-08",
+   "url": null,
    "verified": false
   }
  ],

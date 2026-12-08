@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08T07:44:12.530151+00:00",
+ "built_at": "2026-12-08T08:45:15.943086+00:00",
  "items": [
   {
    "data": {},
@@ -1464,6 +1464,17 @@
    "ticker": "CRM",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001108524.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-08T08:45:15.943086+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T07:07:00+00:00",
+   "source_id": "src-aad1ce198f594d6d",
+   "ticker": "CRM",
+   "title": "The Zacks Analyst Blog Highlights SpaceX, Salesforce, Eaton and Koil Energy",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/zacks-analyst-blog-highlights-spacex-070700359.html?.tsrc=rss",
    "verified": false
   }
  ],
