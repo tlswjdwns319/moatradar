@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-08T17:37:34.133007+00:00",
+ "generated_at": "2026-12-08T18:31:12.925825+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -6158,6 +6158,56 @@
     "statement": "JEPI를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "JEPI"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 34.189998626708984,
+     "date": "2026-12-07",
+     "source_id": "src-142933945225bda7",
+     "ticker": "NKE"
+    },
+    "benchmark": {
+     "close": 662.8900146484375,
+     "date": "2026-12-07",
+     "source_id": "src-b5bf2a82a3267051",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261209-nke",
+    "kind": "passed",
+    "made_at": "2026-12-09",
+    "rationale": null,
+    "reason": "12/7 종가 34.19달러, 12개월 -46.2퍼센트, 1개월 -13.6퍼센트, 52주 저점 32.92달러 근처다. SEC 10-K 기준 FCF가 FY24 66.2억, FY25 32.7억, FY26 21.8억달러로 2년 연속 줄었다. 싸진 것만으로는 반등 근거가 안 돼서 제외. 반대 근거는 분기 실적에서 회복이 확인되면 낮은 가격이 기회였을 수 있다는 점.",
+    "statement": "NKE를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "NKE"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 35.470001220703125,
+     "date": "2026-12-07",
+     "source_id": "src-99213b22eb6efddc",
+     "ticker": "SCHD"
+    },
+    "benchmark": {
+     "close": 662.8900146484375,
+     "date": "2026-12-07",
+     "source_id": "src-b5bf2a82a3267051",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261209-schd",
+    "kind": "passed",
+    "made_at": "2026-12-09",
+    "rationale": null,
+    "reason": "12/7 종가 35.47달러, 12개월 가격수익률 +28.6퍼센트(VOO +5.5퍼센트), 52주 고점 36.21달러 근처다. 팩에 분배금, 보수, 구성 종목 가치지표가 없어 지금 가격이 정당한지 계산할 수 없다. 지난 수익률을 쫓는 매수는 안 한다. 제외. 반대 근거는 배당 가치주 순환이 이어지면 놓친 기회가 된다는 점.",
+    "statement": "SCHD를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "SCHD"
    },
    {
     "account_id": "gpt",
