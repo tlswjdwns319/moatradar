@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-08T23:48:21.963438+00:00",
+ "generated_at": "2026-12-08T23:56:50.118861+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -6067,6 +6067,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 1270000.0,
+     "date": "2026-12-08",
+     "source_id": "src-f19e86b9b5f0c0c9",
+     "ticker": "000660.KS"
+    },
+    "benchmark": {
+     "close": 83250.0,
+     "date": "2026-12-08",
+     "source_id": "src-063d851ecc4e9da3",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261209-000660",
+    "kind": "passed",
+    "made_at": "2026-12-09",
+    "rationale": null,
+    "reason": "12/8 종가 127만원 x 유통주식 7억169만주 = 시총 약 891조원. 2025 FCF 25.9조원은 2.9퍼센트, 2023년 -4.0조원이 낀 3년 평균 11.9조원은 1.3퍼센트다. 12개월 +120퍼센트 뒤라 메모리 호황이 이어진다는 가정에 값을 치르는 가격이고 그 지속성을 팩으로 확인 못 했다. 정량 53.4. 반대 근거는 2025 영업이익 47.2조원, 이익률 49퍼센트. 개인과 공동 한국 모두 제외.",
+    "statement": "000660.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "000660.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 270500.0,
      "date": "2026-12-08",
      "source_id": "src-0c9057cd0e73aa9c",
@@ -6237,6 +6262,31 @@
     "statement": "CRM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "CRM"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 117.01000213623047,
+     "date": "2026-12-08",
+     "source_id": "src-e0778e42a3bf95f2",
+     "ticker": "CSCO"
+    },
+    "benchmark": {
+     "close": 665.8800048828125,
+     "date": "2026-12-08",
+     "source_id": "src-04b95256cd3d51ef",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261209-csco",
+    "kind": "passed",
+    "made_at": "2026-12-09",
+    "rationale": null,
+    "reason": "12/8 종가 117.01달러 x 39.42억주 = 시총 약 4613억달러. 최근 3개 회계연도 평균 FCF 120.9억달러는 2.6퍼센트, FY26 127.7억달러도 2.8퍼센트다. 1개월 +24.7퍼센트, 12개월 +47.2퍼센트로 올라 보유 ADBE의 FCF 수익률 9.6퍼센트와 비교하면 갈아탈 이유가 없다. 정량 54.6. 반대 근거는 FY26 매출 633억달러(+11.8퍼센트)와 영업이익 154억달러(+30.7퍼센트). 개인과 공동 미국 모두 제외.",
+    "statement": "CSCO를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "CSCO"
    },
    {
     "account_id": "claude",
