@@ -1,6 +1,6 @@
 {
  "account_id": "claude",
- "cash_krw": 7862696.397811765,
+ "cash_krw": 7675880.768811765,
  "dividends": [],
  "fills": [
   {
@@ -578,6 +578,24 @@
    "shares": 1.31248359988871,
    "side": "buy",
    "ticker": "439260.KS"
+  },
+  {
+   "amount_krw": 186629.0,
+   "currency": "USD",
+   "date": "2026-12-08",
+   "decision_hash": "ea8fe60f4965d38295512674879ab395666bcc3dc8fc72493e520c04cf78ec56",
+   "decision_id": "claude-claude-2026-12-07-kr-quality-v7-voo-buy-20261208",
+   "effective_at": "2026-12-08T14:44:52.497262+00:00",
+   "fee_krw": 186.629,
+   "fill_id": "fill-96d10b8ccd70d04c",
+   "market": "US",
+   "observed_at": "2026-12-08T00:45:14.333330+00:00",
+   "price_krw": 878675.1874299613,
+   "received_at": "2026-12-08T00:45:14.313037+00:00",
+   "recorded_at": "2026-12-08T14:44:36.864874+00:00",
+   "shares": 0.21239816791216276,
+   "side": "buy",
+   "ticker": "VOO"
   }
  ],
  "positions": {
@@ -617,11 +635,11 @@
    "shares": 0.3182128670179557
   },
   "VOO": {
-   "avg_cost_krw": 891655.1523248721,
+   "avg_cost_krw": 889719.876052262,
    "currency": "USD",
    "market": "US",
    "opened": "2026-11-27",
-   "shares": 1.2121636903929445
+   "shares": 1.4245618583051072
   }
  },
  "receivables": [],
