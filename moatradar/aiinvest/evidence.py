@@ -128,7 +128,8 @@ def parse_dart_facts(j, ticker, fetched_at):
         last = max(years)
         published, url, meta = filing_meta(j.get("fin_rows") or [])
         out.append(make_item("financial", ticker, f"dart-facts-{last}", f"연간 재무 {last} (DART 사업보고서, 원화)", url, published, fetched_at,
-                             {"currency": "KRW", "fs_div": j.get("fs_div"), "last_year": last, "years": {str(y): v for y, v in sorted(years.items())}, "period_end": f"{last}-12-31", **meta}))
+                             {"currency": "KRW", "fs_div": j.get("fs_div"), "last_year": last, "years": {str(y): v for y, v in sorted(years.items())}, "period_end": f"{last}-12-31", **meta,
+                              **({"cfs_status": j["cfs_status"]} if j.get("cfs_status") else {})}))
     for r in j.get("shares_rows") or []:
         if str(r.get("se", "")).replace(" ", "") in ("보통주", "보통주식"):
             issued, treas = _dnum(r.get("istc_totqy")), _dnum(r.get("tesstk_co"))

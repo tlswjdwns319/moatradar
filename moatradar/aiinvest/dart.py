@@ -60,9 +60,14 @@ def annual_facts(corp_code, now_year):
     for yr in (now_year - 1, now_year - 2):
         for div in ("CFS", "OFS"):
             status, _msg, rows = financials(corp_code, yr, div)
+            if div == "CFS":
+                cfs_status = status
             if rows:
                 st, srows = shares(corp_code, yr)
-                return {"year": yr, "fs_div": div, "fin_rows": rows, "shares_rows": srows if st == "000" else []}
+                out = {"year": yr, "fs_div": div, "fin_rows": rows, "shares_rows": srows if st == "000" else []}
+                if div == "OFS":
+                    out["cfs_status"] = cfs_status
+                return out
     raise RuntimeError("DART 재무 없음")
 
 
