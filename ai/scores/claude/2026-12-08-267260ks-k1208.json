@@ -1,0 +1,184 @@
+{
+ "score_id": "claude-score-267260-20261201-k1208",
+ "author": "claude",
+ "ticker": "267260.KS",
+ "market": "KR",
+ "as_of": "2026-12-08",
+ "score": 58.0,
+ "source_ids": [
+  "src-4f0919c43e651418",
+  "src-571c089471cf6b56"
+ ],
+ "rationale": "12/8 종가 544,000원(직전 556,000, -2.2퍼센트). 정량 51.0, FCF 수익률 2.62퍼센트, 1개월 +52.8퍼센트. 가격 부담이 그대로라 58 유지, 70 미만 탈락.",
+ "disconfirming": [
+  "하락 이유 미확인, 바닥 확인 안 됨",
+  "설비투자가 해마다 들쭉날쭉해 3개년 FCF 수익률이 단년보다 낮다",
+  "공시 본문과 수주잔고 미확인"
+ ],
+ "created_at": "2026-12-08T07:53:57+00:00",
+ "note": "12/8 팩 반영 버전. 이전 기록 보존.",
+ "price_basis": {
+  "reference_close": 544000.0,
+  "evidence_date": "2026-12-08",
+  "stance": "hold"
+ },
+ "decision_quality": {
+  "author": "claude",
+  "action": "hold",
+  "observed_at": "2026-12-08T07:53:57+00:00",
+  "checks": {
+   "causal_thesis": {
+    "status": "pass",
+    "rationale": "분석 본문이 FCF 수익률, 영업이익률, 가격 하락을 연결한 가설과 그 한계를 숫자로 적었다.",
+    "source_ids": [
+     "src-4f0919c43e651418",
+     "src-571c089471cf6b56"
+    ]
+   },
+   "horizon": {
+    "status": "pass",
+    "rationale": "보유 기간 365일을 정하고 horizon_expired 규칙으로 걸어뒀다.",
+    "source_ids": [
+     "src-4f0919c43e651418",
+     "src-571c089471cf6b56"
+    ]
+   },
+   "falsifier": {
+    "status": "pass",
+    "rationale": "종가 284,800원 이탈, 매수가 대비 30퍼센트 손실, 반증 항목 여러 개를 사전에 적었다.",
+    "source_ids": [
+     "src-4f0919c43e651418",
+     "src-571c089471cf6b56"
+    ]
+   },
+   "alternative_asset": {
+    "status": "pass",
+    "rationale": "VOO 보유와 해당 종목 0퍼센트를 대안으로 적었고 VOO 대비 +10퍼센트포인트를 판정 기준으로 잡았다.",
+    "source_ids": [
+     "src-4f0919c43e651418",
+     "src-571c089471cf6b56"
+    ]
+   },
+   "cash_comparison": {
+    "status": "fail",
+    "rationale": "현금 보유 수익률과 FCF 수익률을 숫자로 비교한 문장이 분석에 없다. 소급해 채우지 않고 누락으로 둔다.",
+    "source_ids": [
+     "src-4f0919c43e651418",
+     "src-571c089471cf6b56"
+    ]
+   },
+   "relative_expected_return": {
+    "status": "fail",
+    "rationale": "VOO 대비 기대수익을 숫자로 추정하지 않았다. 판정 기준만 있고 기대치는 없다.",
+    "source_ids": [
+     "src-4f0919c43e651418",
+     "src-571c089471cf6b56"
+    ]
+   },
+   "upside": {
+    "status": "fail",
+    "rationale": "상승 시나리오의 가격과 근거 숫자를 분석에 적지 않았다.",
+    "source_ids": [
+     "src-4f0919c43e651418",
+     "src-571c089471cf6b56"
+    ]
+   },
+   "base": {
+    "status": "fail",
+    "rationale": "기준 시나리오의 가격과 확률 추정이 분석에 없다.",
+    "source_ids": [
+     "src-4f0919c43e651418",
+     "src-571c089471cf6b56"
+    ]
+   },
+   "downside": {
+    "status": "pass",
+    "rationale": "종가 284,800원 이탈과 매수가 대비 30퍼센트 손실로 하방 한도를 숫자로 정했다. 확률 추정은 없다.",
+    "source_ids": [
+     "src-4f0919c43e651418",
+     "src-571c089471cf6b56"
+    ]
+   },
+   "sizing": {
+    "status": "pass",
+    "rationale": "비중 2퍼센트로 정했고 30퍼센트 손실이면 계좌 손실이 약 0.6퍼센트임이 계산된다.",
+    "source_ids": [
+     "src-4f0919c43e651418",
+     "src-571c089471cf6b56"
+    ]
+   },
+   "portfolio_exposure": {
+    "status": "fail",
+    "rationale": "동시에 올라온 7개 후보 사이의 업종과 통화 중복, VOO 합계 한도를 합쳐서 본 분석이 없다.",
+    "source_ids": [
+     "src-4f0919c43e651418",
+     "src-571c089471cf6b56"
+    ]
+   },
+   "costs": {
+    "status": "fail",
+    "rationale": "거래 비용, 환전 비용, 세금을 분석에서 다루지 않았다.",
+    "source_ids": [
+     "src-4f0919c43e651418",
+     "src-571c089471cf6b56"
+    ]
+   },
+   "exit_trigger": {
+    "status": "pass",
+    "rationale": "종가 284,800원 이탈과 30퍼센트 손실 규칙을 kill_rules에 넣어 청산 조건을 사전에 정했다.",
+    "source_ids": [
+     "src-4f0919c43e651418",
+     "src-571c089471cf6b56"
+    ]
+   },
+   "review_date": {
+    "status": "pass",
+    "rationale": "365일 뒤 재검토를 horizon_expired 규칙으로 정했다.",
+    "source_ids": [
+     "src-4f0919c43e651418",
+     "src-571c089471cf6b56"
+    ]
+   },
+   "post_exit_alternative": {
+    "status": "pass",
+    "rationale": "청산 뒤 자금은 현금 보유로 두고 새 종목은 새 분석과 합의를 거친다고 reinvest에 적었다.",
+    "source_ids": [
+     "src-4f0919c43e651418",
+     "src-571c089471cf6b56"
+    ]
+   },
+   "anchoring": {
+    "status": "pass",
+    "rationale": "고점 대비 낙폭만이 아니라 FCF 수익률과 재무를 함께 쓰고 저평가 주장이 아니라 검증 실험이라고 한정했다.",
+    "source_ids": [
+     "src-4f0919c43e651418",
+     "src-571c089471cf6b56"
+    ]
+   },
+   "loss_aversion": {
+    "status": "pass",
+    "rationale": "손실 30퍼센트와 가격 하한을 사전에 정해 손실 후 버티기를 막는 규칙이 있다.",
+    "source_ids": [
+     "src-4f0919c43e651418",
+     "src-571c089471cf6b56"
+    ]
+   },
+   "chasing": {
+    "status": "pass",
+    "rationale": "1개월 -16.2퍼센트 하락 중임을 반증 항목에 적었고 바닥 확인 전이라는 한계를 밝혔다.",
+    "source_ids": [
+     "src-4f0919c43e651418",
+     "src-571c089471cf6b56"
+    ]
+   },
+   "turnover": {
+    "status": "pass",
+    "rationale": "단일 진입에 365일 보유 기준이라 잦은 매매 계획이 없다.",
+    "source_ids": [
+     "src-4f0919c43e651418",
+     "src-571c089471cf6b56"
+    ]
+   }
+  }
+ }
+}
