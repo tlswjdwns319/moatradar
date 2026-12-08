@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261209-hpq",
+ "kind": "passed",
+ "ticker": "HPQ",
+ "baseline": {
+  "ticker": "HPQ",
+  "date": "2026-12-08",
+  "close": 31.190000534057617,
+  "source_id": "src-d1ce394cc2d75e90"
+ },
+ "reason": "12/8 종가 31.19달러. 새 10-K(2026-10-31) 기준 FCF 31.85억달러이고 정량의 가격 평가는 FCF 수익률 11.03퍼센트로 싸게 나온다. 그러나 영업이익이 31.74억에서 31.07억달러로 줄었고 영업이익률 5.1퍼센트, 자본 5.27억달러로 완충이 얇다. 총부채 결측으로 공동 정량 미산출. 개인과 공동 미국 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-09",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-08",
+  "close": 665.8800048828125,
+  "source_id": "src-04b95256cd3d51ef"
+ },
+ "statement": "HPQ를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
