@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-08T21:48:16.765118+00:00",
+ "generated_at": "2026-12-08T21:54:30.869848+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -1708,9 +1708,9 @@
    },
    {
     "authorizes_order": false,
-    "claude_score": 72.0,
-    "claude_score_id": "claude-score-adbe-20261201-k1208",
-    "combined_score": 74.6,
+    "claude_score": 71.0,
+    "claude_score_id": "claude-score-adbe-20261201-m1209",
+    "combined_score": 74.3,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -1820,7 +1820,7 @@
       "claude": "score_basis"
      },
      "ceilings": {
-      "claude": 214.91000366210938
+      "claude": 220.5800018310547
      },
      "missing": [
       "gpt"
@@ -1969,7 +1969,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-adbe-20261201-k1208",
+      "claude": "claude-score-adbe-20261201-m1209",
       "gpt": "gpt-score-adobe-20261130-price-review-v4"
      },
      "status": "pending"
@@ -1982,7 +1982,7 @@
      ],
      "mode": "shadow",
      "reason": "price_approval_missing",
-     "score": 74.6,
+     "score": 74.3,
      "status": "price_pending",
      "target_weight": 0.01,
      "version": "sizing-shadow-v1"
@@ -1991,8 +1991,8 @@
    },
    {
     "authorizes_order": false,
-    "claude_score": 62.0,
-    "claude_score_id": "claude-score-bmy-20261201-k1208",
+    "claude_score": 63.0,
+    "claude_score_id": "claude-score-bmy-20261201-m1209",
     "combined_score": null,
     "decision_quality": {
      "authorizes_order": false,
@@ -2236,7 +2236,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-bmy-20261201-k1208",
+      "claude": "claude-score-bmy-20261201-m1209",
       "gpt": "gpt-score-bmy-20261128-joint-review-v1"
      },
      "status": "pending"
@@ -2246,7 +2246,7 @@
    {
     "authorizes_order": false,
     "claude_score": 69.0,
-    "claude_score_id": "claude-score-ctsh-20261201-k1208",
+    "claude_score_id": "claude-score-ctsh-20261201-m1209",
     "combined_score": 72.26,
     "decision_quality": {
      "authorizes_order": false,
@@ -2468,7 +2468,7 @@
       "claude": "score_basis"
      },
      "ceilings": {
-      "claude": 63.880001068115234
+      "claude": 64.30000305175781
      },
      "missing": [
       "gpt"
@@ -2539,7 +2539,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-ctsh-20261201-k1208",
+      "claude": "claude-score-ctsh-20261201-m1209",
       "gpt": "gpt-score-cognizant-20261127-backlog-v2-dq-audit"
      },
      "status": "pending"
@@ -2559,7 +2559,7 @@
    {
     "authorizes_order": false,
     "claude_score": 52.0,
-    "claude_score_id": "claude-score-elv-20261201-k1208",
+    "claude_score_id": "claude-score-elv-20261201-m1209",
     "combined_score": null,
     "decision_quality": {
      "authorizes_order": false,
@@ -2719,7 +2719,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-elv-20261201-k1208",
+      "claude": "claude-score-elv-20261201-m1209",
       "gpt": "gpt-score-elv-20261128-joint-review-v1"
      },
      "status": "pending"
@@ -2728,9 +2728,9 @@
    },
    {
     "authorizes_order": false,
-    "claude_score": 66.0,
-    "claude_score_id": "claude-score-ldos-20261201-k1208",
-    "combined_score": 66.62,
+    "claude_score": 65.0,
+    "claude_score_id": "claude-score-ldos-20261201-m1209",
+    "combined_score": 66.32,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -2951,7 +2951,7 @@
       "claude": "score_basis"
      },
      "ceilings": {
-      "claude": 137.85000610351562
+      "claude": 142.3300018310547
      },
      "missing": [
       "gpt"
@@ -3022,7 +3022,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-ldos-20261201-k1208",
+      "claude": "claude-score-ldos-20261201-m1209",
       "gpt": "gpt-score-leidos-20261127-backlog-v2-dq-audit"
      },
      "status": "pending"
@@ -3032,7 +3032,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 66.62,
+     "score": 66.32,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -3042,7 +3042,7 @@
    {
     "authorizes_order": false,
     "claude_score": 62.0,
-    "claude_score_id": "claude-score-pypl-20261201-k1208",
+    "claude_score_id": "claude-score-pypl-20261201-m1209",
     "combined_score": 65.8,
     "decision_quality": {
      "authorizes_order": false,
@@ -3264,7 +3264,7 @@
       "claude": "score_basis"
      },
      "ceilings": {
-      "claude": 57.84000015258789
+      "claude": 57.11000061035156
      },
      "missing": [
       "gpt"
@@ -3335,7 +3335,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-pypl-20261201-k1208",
+      "claude": "claude-score-pypl-20261201-m1209",
       "gpt": "gpt-score-paypal-20261127-backlog-v2-dq-audit"
      },
      "status": "pending"
@@ -3355,7 +3355,7 @@
    {
     "authorizes_order": false,
     "claude_score": 58.0,
-    "claude_score_id": "claude-score-vz-20261201-k1208",
+    "claude_score_id": "claude-score-vz-20261201-m1209",
     "combined_score": null,
     "decision_quality": {
      "authorizes_order": false,
@@ -3593,7 +3593,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-vz-20261201-k1208",
+      "claude": "claude-score-vz-20261201-m1209",
       "gpt": "gpt-score-vz-20261128-joint-review-v1"
      },
      "status": "pending"
@@ -6117,6 +6117,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 135100.0,
+     "date": "2026-12-08",
+     "source_id": "src-5afcfa2d4561bbad",
+     "ticker": "062040.KS"
+    },
+    "benchmark": {
+     "close": 83250.0,
+     "date": "2026-12-08",
+     "source_id": "src-d872b2c5688a7432",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261209-062040",
+    "kind": "passed",
+    "made_at": "2026-12-09",
+    "rationale": null,
+    "reason": "12/8 종가 135100원, 12개월 -8.7퍼센트, 1개월 +18.7퍼센트. 정량 56.1이고 FCF 수익률 항목이 0.31퍼센트로 가치 0점이다. 영업이익률과 부채는 만점이지만 가격이 현금흐름으로 설명되지 않는다. 개인과 공동 한국 모두 제외.",
+    "statement": "062040를 안 산 판단이 이후 069500 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "062040.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 83250.0,
      "date": "2026-12-08",
      "source_id": "src-d872b2c5688a7432",
@@ -6187,6 +6212,31 @@
     "statement": "DIVO를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "DIVO"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 31.190000534057617,
+     "date": "2026-12-08",
+     "source_id": "src-d1ce394cc2d75e90",
+     "ticker": "HPQ"
+    },
+    "benchmark": {
+     "close": 665.8800048828125,
+     "date": "2026-12-08",
+     "source_id": "src-04b95256cd3d51ef",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261209-hpq",
+    "kind": "passed",
+    "made_at": "2026-12-09",
+    "rationale": null,
+    "reason": "12/8 종가 31.19달러. 새 10-K(2026-10-31) 기준 FCF 31.85억달러이고 정량의 가격 평가는 FCF 수익률 11.03퍼센트로 싸게 나온다. 그러나 영업이익이 31.74억에서 31.07억달러로 줄었고 영업이익률 5.1퍼센트, 자본 5.27억달러로 완충이 얇다. 총부채 결측으로 공동 정량 미산출. 개인과 공동 미국 모두 제외.",
+    "statement": "HPQ를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "HPQ"
    },
    {
     "account_id": "claude",
