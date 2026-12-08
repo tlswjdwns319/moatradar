@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261208-cmcsa",
+ "kind": "passed",
+ "ticker": "CMCSA",
+ "baseline": {
+  "ticker": "CMCSA",
+  "date": "2026-12-07",
+  "close": 25.15999984741211,
+  "source_id": "src-90aafbf788ca670a"
+ },
+ "reason": "12/7 종가 25.16달러. 2025년 FCF 218.9억달러에서 주식보상 12.9억달러를 빼면 206.1억달러, 희석 가중평균 37.09억주로 근사한 시총 약 933억달러 대비 22퍼센트로 보이지만 총부채가 팩에 없어 빚을 반영한 가격을 못 잰다. 정량 null(67.8에서 87.8). 현재 발행주식수도 결측이라 개인과 공동 미국 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-08",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-07",
+  "close": 662.8900146484375,
+  "source_id": "src-b5bf2a82a3267051"
+ },
+ "statement": "CMCSA를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
