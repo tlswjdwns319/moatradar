@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-08T02:00:22.882782+00:00",
+ "generated_at": "2026-12-08T03:40:44.821564+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -5259,6 +5259,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 185500.0,
+     "date": "2026-12-07",
+     "source_id": "src-221ac0888e65b560",
+     "ticker": "005930.KS"
+    },
+    "benchmark": {
+     "close": 81760.0,
+     "date": "2026-12-07",
+     "source_id": "src-8ebe297cd99f6f50",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261208-005930",
+    "kind": "passed",
+    "made_at": "2026-12-08",
+    "rationale": null,
+    "reason": "12/7 종가 185500원 기준 정량 51.9, 3년 평균 FCF 수익률 1.42퍼센트(2025 단년 FCF 37.8조원은 보통주 시총 약 1081조원의 3.5퍼센트, 우선주 제외라 실제는 더 낮다). 12/7 조회공시 답변은 미확정이고 재공시 기한은 2027-01-06(뉴스핌 12/7). 보도된 인수액 약 19.8조원은 2025 FCF의 절반쯤인데 가격과 인수 대상 현금흐름을 확인 못 했다. 반대 근거는 2023년부터 영업이익이 6.6조에서 43.6조원으로 늘었다는 점. 개인과 공동 한국 모두 보류.",
+    "statement": "005930.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "005930.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 133400.0,
      "date": "2026-12-07",
      "source_id": "src-e36145eec8f51575",
@@ -5429,6 +5454,31 @@
     "statement": "HPQ를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "HPQ"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 267.9100036621094,
+     "date": "2026-12-07",
+     "source_id": "src-68f0e75687c797cc",
+     "ticker": "JNJ"
+    },
+    "benchmark": {
+     "close": 662.8900146484375,
+     "date": "2026-12-07",
+     "source_id": "src-341060ce4cb08161",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261208-jnj",
+    "kind": "passed",
+    "made_at": "2026-12-08",
+    "rationale": null,
+    "reason": "12/7 종가 267.91달러, 시총 약 6449억달러, FY25 FCF 197.0억달러는 3.1퍼센트다. 3분기 조정 EPS는 2.59달러로 7.5퍼센트 줄었고 올해 조정 EPS 안내 중간값 11.10달러 기준 약 24배(SEC 8-K 10/13). 활석 합의안은 55억달러이고 참여율 95퍼센트 조건이 남았다(SEC 8-K 7/27). 반대 근거는 올해 9개월 FCF 151.2억달러와 안내 상향. 영업이익이 팩에 없어 정량 null(39에서 54), 개인과 공동 미국 모두 제외.",
+    "statement": "JNJ를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "JNJ"
    },
    {
     "account_id": "claude",
