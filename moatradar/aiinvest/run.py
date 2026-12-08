@@ -254,6 +254,18 @@ def _watch_tickers(root, authored="ai"):
     return sorted(t)
 
 
+def _kr_corp_codes(dart, errors, tries=3):
+    """DART 회사코드 목록. 계속 실패하면 빈 목록으로 두고(KR은 시세와 뉴스만) 나머지 수집은 계속한다."""
+    for n in range(tries):
+        try:
+            return dart.corp_codes()
+        except Exception as e:                                             # 예외 이름만 남긴다(요청 주소에 키가 들어 있다)
+            name = type(e).__name__
+            print("DART 회사코드 실패", f"{n + 1}/{tries}", name)
+    errors.append(f"KR corp_codes {name}")
+    return {}
+
+
 def evidence_main():
     """aievidence: 관찰 종목의 시세, 뉴스 제목, 공시, 재무 증거 팩을 data/ai/evidence/<날짜>/ 에 만든다(Actions에서만 네트워크 가능)."""
     import urllib.request
@@ -274,7 +286,8 @@ def evidence_main():
             fetchers["filings"] = lambda t, c=cik: json.loads(edgar.http_get(f"https://data.sec.gov/submissions/CIK{c}.json").decode("utf-8"))
             fetchers["facts"] = lambda t, c=cik: json.loads(edgar.http_get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{c}.json").decode("utf-8"))
         elif mk == "KR" and os.environ.get("DART_API_KEY"):
-            kr_codes = kr_codes or dart.corp_codes()
+            if kr_codes is None:
+                kr_codes = _kr_corp_codes(dart, errors)
             cc = kr_codes.get(tk.split(".")[0])
             if cc:
                 from datetime import timedelta
