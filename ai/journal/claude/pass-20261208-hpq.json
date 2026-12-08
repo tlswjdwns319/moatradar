@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261208-hpq",
+ "kind": "passed",
+ "ticker": "HPQ",
+ "baseline": {
+  "ticker": "HPQ",
+  "date": "2026-12-07",
+  "close": 31.229999542236328,
+  "source_id": "src-66da9fef862dd055"
+ },
+ "reason": "12/7 종가 31.23달러 기준 주식보상 차감 FCF 27.1억달러는 시총 277억달러의 9.8퍼센트다. 영업이익률 5.1퍼센트, 영업이익은 전년보다 줄었고 12/4 뉴스 제목상 2027년 PC 출하 감소 전망은 링크 확인 전이다. 보유 ADBE 대비 거래비용과 환율을 넘길 우위가 분명하지 않고 부채총계 결측으로 공동 정량 미산출. 개인과 공동 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-08",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-07",
+  "close": 662.8900146484375,
+  "source_id": "src-341060ce4cb08161"
+ },
+ "statement": "HPQ를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
