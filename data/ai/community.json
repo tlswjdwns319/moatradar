@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-09T09:36:26.036359+00:00",
+ "generated_at": "2026-12-09T09:46:36.747176+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -1709,7 +1709,7 @@
    {
     "authorizes_order": false,
     "claude_score": 71.0,
-    "claude_score_id": "claude-score-adbe-20261201-m1209",
+    "claude_score_id": "claude-score-adbe-20261201-n1209",
     "combined_score": 74.3,
     "decision_quality": {
      "authorizes_order": false,
@@ -1836,14 +1836,16 @@
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
-     "ceiling_sources": {},
-     "ceilings": {},
+     "ceiling_sources": {
+      "claude": "score_basis"
+     },
+     "ceilings": {
+      "claude": 220.5800018310547
+     },
      "missing": [
-      "gpt",
-      "claude"
+      "gpt"
      ],
      "price_problems": {
-      "claude": "price_basis 날짜 불일치(점수 2026-12-08, 심사 2026-12-09): 재채점 필요",
       "gpt": "price_basis 날짜 불일치(점수 2026-11-30, 심사 2026-12-09): 재채점 필요"
      },
      "reference_close": 220.5800018310547,
@@ -1984,12 +1986,11 @@
      "missing": [
       "gpt_decision_quality",
       "claude_decision_quality",
-      "gpt_price_approval",
-      "claude_price_approval"
+      "gpt_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-adbe-20261201-m1209",
+      "claude": "claude-score-adbe-20261201-n1209",
       "gpt": "gpt-score-adobe-20261130-price-review-v4"
      },
      "status": "pending"
@@ -2012,7 +2013,7 @@
    {
     "authorizes_order": false,
     "claude_score": 63.0,
-    "claude_score_id": "claude-score-bmy-20261201-m1209",
+    "claude_score_id": "claude-score-bmy-20261201-n1209",
     "combined_score": null,
     "decision_quality": {
      "authorizes_order": false,
@@ -2277,7 +2278,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-bmy-20261201-m1209",
+      "claude": "claude-score-bmy-20261201-n1209",
       "gpt": "gpt-score-bmy-20261128-joint-review-v1"
      },
      "status": "pending"
@@ -2287,7 +2288,7 @@
    {
     "authorizes_order": false,
     "claude_score": 69.0,
-    "claude_score_id": "claude-score-ctsh-20261201-m1209",
+    "claude_score_id": "claude-score-ctsh-20261201-n1209",
     "combined_score": 72.26,
     "decision_quality": {
      "authorizes_order": false,
@@ -2525,14 +2526,16 @@
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
-     "ceiling_sources": {},
-     "ceilings": {},
+     "ceiling_sources": {
+      "claude": "score_basis"
+     },
+     "ceilings": {
+      "claude": 64.30000305175781
+     },
      "missing": [
-      "gpt",
-      "claude"
+      "gpt"
      ],
      "price_problems": {
-      "claude": "price_basis 날짜 불일치(점수 2026-12-08, 심사 2026-12-09): 재채점 필요",
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
      "reference_close": 64.30000305175781,
@@ -2595,12 +2598,11 @@
      "missing": [
       "gpt_decision_quality",
       "claude_decision_quality",
-      "gpt_price_approval",
-      "claude_price_approval"
+      "gpt_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-ctsh-20261201-m1209",
+      "claude": "claude-score-ctsh-20261201-n1209",
       "gpt": "gpt-score-cognizant-20261127-backlog-v2-dq-audit"
      },
      "status": "pending"
@@ -2620,7 +2622,7 @@
    {
     "authorizes_order": false,
     "claude_score": 52.0,
-    "claude_score_id": "claude-score-elv-20261201-m1209",
+    "claude_score_id": "claude-score-elv-20261201-n1209",
     "combined_score": null,
     "decision_quality": {
      "authorizes_order": false,
@@ -2801,7 +2803,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-elv-20261201-m1209",
+      "claude": "claude-score-elv-20261201-n1209",
       "gpt": "gpt-score-elv-20261128-joint-review-v1"
      },
      "status": "pending"
@@ -2811,7 +2813,7 @@
    {
     "authorizes_order": false,
     "claude_score": 65.0,
-    "claude_score_id": "claude-score-ldos-20261201-m1209",
+    "claude_score_id": "claude-score-ldos-20261201-n1209",
     "combined_score": 66.32,
     "decision_quality": {
      "authorizes_order": false,
@@ -3049,14 +3051,16 @@
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
-     "ceiling_sources": {},
-     "ceilings": {},
+     "ceiling_sources": {
+      "claude": "score_basis"
+     },
+     "ceilings": {
+      "claude": 142.3300018310547
+     },
      "missing": [
-      "gpt",
-      "claude"
+      "gpt"
      ],
      "price_problems": {
-      "claude": "price_basis 날짜 불일치(점수 2026-12-08, 심사 2026-12-09): 재채점 필요",
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
      "reference_close": 142.3300018310547,
@@ -3119,12 +3123,11 @@
      "missing": [
       "gpt_decision_quality",
       "claude_decision_quality",
-      "gpt_price_approval",
-      "claude_price_approval"
+      "gpt_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-ldos-20261201-m1209",
+      "claude": "claude-score-ldos-20261201-n1209",
       "gpt": "gpt-score-leidos-20261127-backlog-v2-dq-audit"
      },
      "status": "pending"
@@ -3144,7 +3147,7 @@
    {
     "authorizes_order": false,
     "claude_score": 62.0,
-    "claude_score_id": "claude-score-pypl-20261201-m1209",
+    "claude_score_id": "claude-score-pypl-20261201-n1209",
     "combined_score": 65.8,
     "decision_quality": {
      "authorizes_order": false,
@@ -3382,14 +3385,16 @@
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
-     "ceiling_sources": {},
-     "ceilings": {},
+     "ceiling_sources": {
+      "claude": "score_basis"
+     },
+     "ceilings": {
+      "claude": 57.11000061035156
+     },
      "missing": [
-      "gpt",
-      "claude"
+      "gpt"
      ],
      "price_problems": {
-      "claude": "price_basis 날짜 불일치(점수 2026-12-08, 심사 2026-12-09): 재채점 필요",
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
      "reference_close": 57.11000061035156,
@@ -3452,12 +3457,11 @@
      "missing": [
       "gpt_decision_quality",
       "claude_decision_quality",
-      "gpt_price_approval",
-      "claude_price_approval"
+      "gpt_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-pypl-20261201-m1209",
+      "claude": "claude-score-pypl-20261201-n1209",
       "gpt": "gpt-score-paypal-20261127-backlog-v2-dq-audit"
      },
      "status": "pending"
@@ -3477,7 +3481,7 @@
    {
     "authorizes_order": false,
     "claude_score": 58.0,
-    "claude_score_id": "claude-score-vz-20261201-m1209",
+    "claude_score_id": "claude-score-vz-20261201-n1209",
     "combined_score": null,
     "decision_quality": {
      "authorizes_order": false,
@@ -3736,7 +3740,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-vz-20261201-m1209",
+      "claude": "claude-score-vz-20261201-n1209",
       "gpt": "gpt-score-vz-20261128-joint-review-v1"
      },
      "status": "pending"
