@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T08:08:38.236395+00:00",
+ "built_at": "2026-12-09T09:34:38.954864+00:00",
  "items": [
   {
    "data": {},
@@ -1410,6 +1410,17 @@
    "ticker": "NKE",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000320187.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T09:34:38.954864+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T08:49:23+00:00",
+   "source_id": "src-735a6eaa837c3d89",
+   "ticker": "NKE",
+   "title": "Nike or H&R Block: Only One Gets My Dividend Dollars for the Next 10 Years",
+   "url": "https://www.tikr.com/blog/nike-or-hr-block-only-one-gets-my-dividend-dollars-for-the-next-10-years?ref=yahoofinancedividend&tlnk=yf-261209-4rmmc477&.tsrc=rss",
    "verified": false
   }
  ],

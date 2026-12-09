@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T08:08:38.236395+00:00",
+ "built_at": "2026-12-09T09:34:38.954864+00:00",
  "items": [
   {
    "data": {},
@@ -1500,6 +1500,105 @@
    "ticker": "NVDA",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001045810.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T09:34:38.954864+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T09:22:58+00:00",
+   "source_id": "src-b6f39f1dcd5c5677",
+   "ticker": "NVDA",
+   "title": "Market Chatter: Gorilla Technology Seeks $1.7 Billion Loan to Finance Nvidia AI Infrastructure in India",
+   "url": "https://finance.yahoo.com/technology/ai/articles/market-chatter-gorilla-technology-seeks-092258308.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T09:34:38.954864+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T09:19:40+00:00",
+   "source_id": "src-44c93bb0a770c4a7",
+   "ticker": "NVDA",
+   "title": "NOK Stock Eyes Third Straight Annual Gain: Nokia Connects The Dots On AI-Native Networks With Nvidia, SK Telecom",
+   "url": "https://stocktwits.com/news-articles/markets/equity/nok-stock-eyes-third-straight-annual-gain-nokia-connects-the-dots-on-ai-native-networks-with-nvidia-sk-telecom/cN5jqBGR9v6?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T09:34:38.954864+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T09:12:44+00:00",
+   "source_id": "src-40148227a90150b6",
+   "ticker": "NVDA",
+   "title": "3 US Chip Stocks to Watch as China Export Controls Shift Fab Spending",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/3-us-chip-stocks-watch-091244711.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T09:34:38.954864+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T08:56:24+00:00",
+   "source_id": "src-a3a8495581e6b1cb",
+   "ticker": "NVDA",
+   "title": "London’s FTSE 100 edges up near record territory ahead of Fed",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/london-ftse-100-edges-near-085624215.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T09:34:38.954864+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T08:35:24+00:00",
+   "source_id": "src-16474ada4c57512c",
+   "ticker": "NVDA",
+   "title": "European shares tread water ahead of Fed dot-plot and ECB’s comments",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/european-shares-tread-water-ahead-083524413.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T09:34:38.954864+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T08:30:08+00:00",
+   "source_id": "src-780113ad25df6474",
+   "ticker": "NVDA",
+   "title": "Kalshi Trader Made Nearly $1 Million Betting on Jensen Huang’s Return — Now He Sees Tesla-SpaceX Merger Talks Resuming",
+   "url": "https://www.benzinga.com/markets/prediction-markets/26/12/63982904/kalshi-trader-made-nearly-1-million-betting-on-jensen-huangs-return-now-he-sees-tesla-spacex-merger-talks-resuming?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T09:34:38.954864+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T08:20:02+00:00",
+   "source_id": "src-0a57d87a7fe84d20",
+   "ticker": "NVDA",
+   "title": "The Stock Market Is Doing Something For Only the 2nd Time in Over 150 Years, and History Is Clear on What Comes Next",
+   "url": "https://www.fool.com/investing/2026/12/09/the-stock-market-is-doing-something-for-only-the-2nd-time-in-over-150-years-and-history-is-clear-on-what-comes-next/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T09:34:38.954864+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T08:20:02+00:00",
+   "source_id": "src-6a03c6c0141886aa",
+   "ticker": "NVDA",
+   "title": "Pfizer Offers the Highest Dividend Yield in Big Pharma. Here's How Much $10,000 Invested Pays You.",
+   "url": "https://www.fool.com/investing/2026/12/09/pfizer-offers-the-highest-dividend-yield-in-big-pharma-here-s-how-much-usd10-000-invested-pays-you/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T09:34:38.954864+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T08:16:24+00:00",
+   "source_id": "src-ddeb0855d8b313b1",
+   "ticker": "NVDA",
+   "title": "Nvidia Fears Overshadow the FOMC: Market Analysis",
+   "url": "https://finance.yahoo.com/video/nvidia-fears-overshadow-fomc-market-081624026.html?.tsrc=rss",
    "verified": false
   }
  ],

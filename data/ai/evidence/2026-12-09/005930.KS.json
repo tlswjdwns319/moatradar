@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T08:08:38.236395+00:00",
+ "built_at": "2026-12-09T09:34:38.954864+00:00",
  "items": [
   {
    "data": {},
@@ -498,6 +498,42 @@
    "ticker": "005930.KS",
    "title": "DART industry classification",
    "url": "https://opendart.fss.or.kr/guide/main.do",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T09:34:38.954864+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T08:29:27+00:00",
+   "source_id": "src-1c00d9848fa3348c",
+   "ticker": "005930.KS",
+   "title": "Samsung to buy Modexus Solutions for $14.5 bln in AI data centre push",
+   "url": "https://finance.yahoo.com/technology/ai/articles/samsung-buy-modexus-solutions-14-082927034.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 3229865918820.0,
+    "avg_vol20": 17068940.25,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 362500.0,
+    "last_close": 182400.0,
+    "last_date": "2026-12-09",
+    "low52": 102800.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.6826568265682658,
+    "ret_1m": -0.0829562594268477,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-09T09:34:38.954864+00:00",
+   "kind": "market",
+   "published_at": "2026-12-09",
+   "source_id": "src-ffb7af1624c0e06a",
+   "ticker": "005930.KS",
+   "title": "시세 요약 2026-12-09",
+   "url": null,
    "verified": false
   }
  ],

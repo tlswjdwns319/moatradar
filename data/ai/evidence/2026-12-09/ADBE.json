@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T08:08:38.236395+00:00",
+ "built_at": "2026-12-09T09:34:38.954864+00:00",
  "items": [
   {
    "data": {},
@@ -1413,6 +1413,17 @@
    "ticker": "ADBE",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000796343.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T09:34:38.954864+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T08:10:53+00:00",
+   "source_id": "src-dd8f3eaa81985fd0",
+   "ticker": "ADBE",
+   "title": "Adobe (ADBE) Stock Fair Value Edges Lower As Analysts Split On Growth Risks",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/adobe-adbe-stock-fair-value-081053560.html?.tsrc=rss",
    "verified": false
   }
  ],

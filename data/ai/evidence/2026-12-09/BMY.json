@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T08:08:38.236395+00:00",
+ "built_at": "2026-12-09T09:34:38.954864+00:00",
  "items": [
   {
    "data": {},
@@ -1512,6 +1512,17 @@
    "ticker": "BMY",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000014272.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T09:34:38.954864+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T08:50:08+00:00",
+   "source_id": "src-165b46e60abff98a",
+   "ticker": "BMY",
+   "title": "Retirees Are Flocking to This $65 Pharma Stock for Steady Income",
+   "url": "https://finance.yahoo.com/healthcare/articles/retirees-flocking-65-pharma-stock-085008942.html?.tsrc=rss",
    "verified": false
   }
  ],
