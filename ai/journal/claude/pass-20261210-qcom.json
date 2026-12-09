@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261210-qcom",
+ "kind": "passed",
+ "ticker": "QCOM",
+ "baseline": {
+  "ticker": "QCOM",
+  "date": "2026-12-09",
+  "close": 160.97,
+  "source_id": "src-5fffb1c15eafac71"
+ },
+ "reason": "12/9 종가 160.97달러, 시총 약 1722억달러(10.7억주). FY26 FCF 86.5억달러는 5.0퍼센트, 3년 평균 108.8억달러는 6.3퍼센트다. 영업이익은 123.6억에서 86.6억달러로 30퍼센트 줄었고 새 팩 정량 66.2로 68 미달. 반대 근거는 FCF 흑자 연속과 12개월 -11.7퍼센트 가격. 이익 바닥 확인 전이라 개인과 공동 미국 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-10",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-09",
+  "close": 666.08,
+  "source_id": "src-af44acf5f24b5e68"
+ },
+ "statement": "QCOM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
