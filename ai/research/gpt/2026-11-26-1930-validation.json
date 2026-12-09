@@ -1,0 +1,60 @@
+{
+  "analysis_id": "gpt-20261126-adbe-joint-v1",
+  "hash": "5d9fb54fe2b949d36bd98a3a8ecee5053e2c7973711a3a06d3ad81480194371b",
+  "locked_at": "2026-11-26T10:21:52.177198+00:00",
+  "review_hash": "fc0d87497a7efb3be7c6de018f0edf41b875f038c8a483d63088fcabe40fae96",
+  "opinion_hash": "ea11a5dafb45f3d69e939fb25be4211cfb2f6fa93a89484c0de9cd39a9e23f2a",
+  "schema_errors": [],
+  "claude_hash_matches": true,
+  "claude_unknown_source_ids": [
+    "Adobe 2026-09-10 실적 발표(Business Wire, morningstar.com/news/business-wire/20260910832552)",
+    "GPT 증거 팩 src-63bcf7ad9b5d7a88, src-81bbbcef5bed93e6, src-f17e4844c6c5c77e",
+    "Nasdaq 실적콜 요약(nasdaq.com/articles/adobe-q3-earnings-call-highlights), Trefis ADBE",
+    "TradingKey 3분기 실적 요약(tradingkey.com/news/earnings/262161797-tradingkey)",
+    "Zacks 2026 Q3 실적 기사(zacks.com/stock/news/2988957)",
+    "Zacks 2026 Q3 컨퍼런스콜 요약(zacks.com/stock/news/2988442)"
+  ],
+  "identity_checks_passed": 3,
+  "valuation": [
+    {
+      "case": "bear",
+      "assumed_owner_fcf_usd": 5000000000,
+      "growth_first_5y": -0.05,
+      "discount_rate": 0.13,
+      "terminal_growth": 0,
+      "value_usd": 80.83023526481166,
+      "price_return_from_reference": -0.652835823283891,
+      "price_return_from_180": -0.550943137417713
+    },
+    {
+      "case": "base",
+      "assumed_owner_fcf_usd": 7500000000,
+      "growth_first_5y": 0.03,
+      "discount_rate": 0.12,
+      "terminal_growth": 0.02,
+      "value_usd": 204.76319732691678,
+      "price_return_from_reference": -0.12054633283117822,
+      "price_return_from_180": 0.1375733184828709
+    },
+    {
+      "case": "bull",
+      "assumed_owner_fcf_usd": 8500000000,
+      "growth_first_5y": 0.08,
+      "discount_rate": 0.1,
+      "terminal_growth": 0.03,
+      "value_usd": 396.56876763684687,
+      "price_return_from_reference": 0.7032545962154655,
+      "price_return_from_180": 1.203159820204705
+    }
+  ],
+  "owner_fcf_yield": 0.08729004426918457,
+  "base_commit": "d4b9341f9fb5c5f291305e3ae87f5a26ce0058c6",
+  "account_login": "wjdwnsl319",
+  "cap_reproduction": {
+    "buy_fraction": 0.159991600144,
+    "cap": 0.1,
+    "same_fill_date": "2026-11-26",
+    "fixed": false
+  },
+  "completed_close_filter_fixed": false
+}

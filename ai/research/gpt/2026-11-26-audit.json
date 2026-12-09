@@ -1,0 +1,117 @@
+{
+  "status": "draft_unverified",
+  "base_commit": "b6c4814dd74b67c2a2ab757292c4a543ec28f4f7",
+  "claude_head": "1f6e66a8fbda1f485ad4defae6dffda660d27506",
+  "scope": "offline reproduction, no production state changed",
+  "results": {
+    "partial_boundary": [
+      {
+        "minutes_before_close": 11,
+        "last_date": "2026-11-25",
+        "partial_bar_dropped": true
+      },
+      {
+        "minutes_before_close": 10,
+        "last_date": "2026-11-26",
+        "partial_bar_dropped": false
+      },
+      {
+        "minutes_before_close": 5,
+        "last_date": "2026-11-26",
+        "partial_bar_dropped": false
+      },
+      {
+        "minutes_before_close": 1,
+        "last_date": "2026-11-26",
+        "partial_bar_dropped": false
+      },
+      {
+        "minutes_before_close": 0,
+        "last_date": "2026-11-26",
+        "partial_bar_dropped": false
+      }
+    ],
+    "cap_replay": {
+      "accepted_pending": 2,
+      "fills": 3,
+      "buy_krw": 1599916.00144,
+      "seed": 10000000,
+      "ratio": 0.159991600144,
+      "cap": 0.1,
+      "effective_dates": [
+        "2026-11-26",
+        "2026-11-26",
+        "2026-11-26"
+      ]
+    },
+    "analysis_hash_expected": "45f8751b8fdcb01a004a3a6194beff11705a665386bfbd1e739133d0afdc660e",
+    "analysis_hash_recomputed": "45f8751b8fdcb01a004a3a6194beff11705a665386bfbd1e739133d0afdc660e",
+    "hash_matches": true,
+    "analysis_schema_errors": [],
+    "claim_count": 24,
+    "missing_sources": [],
+    "future_sources": [],
+    "valuation": [
+      {
+        "ticker": "267260.KS",
+        "price": 390500,
+        "market_source": "src-e8328751dadce61a",
+        "fetched_at": "2026-11-26T06:20:01.876868+00:00",
+        "market_cap": 14055150912000,
+        "last_fcf_yield_pct": 5.16588195438794,
+        "three_year_mean_fcf_yield_pct": 3.6530800973658017,
+        "stop_risk_pp": 0.8120358514724711
+      },
+      {
+        "ticker": "439260.KS",
+        "price": 36400,
+        "market_source": "src-4709f52bd8a307f0",
+        "fetched_at": "2026-11-26T06:20:01.876868+00:00",
+        "market_cap": 1402357756800,
+        "last_fcf_yield_pct": 10.923125965983175,
+        "three_year_mean_fcf_yield_pct": 4.216844684502788,
+        "stop_risk_pp": 1.1120879120879121
+      },
+      {
+        "ticker": "214450.KQ",
+        "price": 272500,
+        "market_source": "src-8778ce3337349c4e",
+        "fetched_at": "2026-11-26T06:20:01.876868+00:00",
+        "market_cap": 2831179080000,
+        "last_fcf_yield_pct": 5.419477760410691,
+        "three_year_mean_fcf_yield_pct": 3.626579363546771,
+        "stop_risk_pp": 1.5
+      },
+      {
+        "ticker": "204620.KQ",
+        "price": 6440,
+        "market_source": "src-3aa46bee5f095833",
+        "fetched_at": "2026-11-26T06:20:01.876868+00:00",
+        "market_cap": 452555756520,
+        "last_fcf_yield_pct": 8.607417012997052,
+        "three_year_mean_fcf_yield_pct": 3.192483213361027,
+        "stop_risk_pp": 1.5
+      }
+    ],
+    "stop_risk_pp": 4.924123763560384,
+    "stress_pp": [
+      -15.100000000000001,
+      -23.5,
+      -36.9
+    ]
+  },
+  "latest_recheck": {
+    "head": "788a1b0888811401e71f9e93288aeece581832f8",
+    "hash": "6f26df1bd73b6ac5af9a00e852387c8807b3176f878fe4a65fe80e92f1a7e8bf",
+    "hash_matches": true,
+    "schema_errors": [],
+    "core_weight": 0.15,
+    "satellite_unchanged": true,
+    "stress_pp": [
+      -8.1,
+      -13,
+      -19.4
+    ],
+    "verdict": "reject"
+  }
+}
