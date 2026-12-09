@@ -190,6 +190,33 @@
    ],
    "tilt": {},
    "version": "v0"
+  },
+  {
+   "at": "2026-12-09T00:44:24.972494+00:00",
+   "decisions": [
+    {
+     "id": "claude-claude-2026-12-07-kr-quality-v7-voo-buy-20261209",
+     "target_amount": 185764.0,
+     "ticker": "VOO"
+    },
+    {
+     "id": "claude-claude-2026-12-07-kr-quality-v7-439260-ks-buy-20261209",
+     "target_amount": 49537.0,
+     "ticker": "439260.KS"
+    },
+    {
+     "id": "claude-claude-2026-12-07-kr-quality-v7-214450-kq-buy-20261209",
+     "target_amount": 61922.0,
+     "ticker": "214450.KQ"
+    },
+    {
+     "id": "claude-claude-2026-12-07-kr-quality-v7-204620-kq-buy-20261209",
+     "target_amount": 1385.0,
+     "ticker": "204620.KQ"
+    }
+   ],
+   "tilt": {},
+   "version": "v0"
   }
  ],
  "last_eval_n": 0,
