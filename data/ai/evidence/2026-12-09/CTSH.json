@@ -1,0 +1,1496 @@
+{
+ "built_at": "2026-12-09T08:08:38.236395+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T15:59:17+00:00",
+   "source_id": "src-96b9161248957c7f",
+   "ticker": "CTSH",
+   "title": "What Just Happened To Accenture Stock At $248?",
+   "url": "https://www.trefis.com/stock/acn/articles/632206/what-just-happened-to-accenture-stock-at-248/2026-12-08?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T11:00:00+00:00",
+   "source_id": "src-9f648a9c219f08bb",
+   "ticker": "CTSH",
+   "title": "AI for Physical Environments Puts an Additional $1 Trillion of U.S. Work Within Reach of AI, New Cognizant Research Finds",
+   "url": "https://finance.yahoo.com/technology/ai/articles/ai-physical-environments-puts-additional-110000937.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 304611555.6871605,
+    "avg_vol20": 4922965.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 86.69999694824219,
+    "last_close": 64.30000305175781,
+    "last_date": "2026-12-08",
+    "low52": 38.72999954223633,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.20568245242961591,
+    "ret_1m": -0.006489464787138521,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-c1f68c94619c2447",
+   "ticker": "CTSH",
+   "title": "시세 요약 2026-12-08",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-06T21:00:00+00:00",
+   "source_id": "src-7dd97d4e7061491f",
+   "ticker": "CTSH",
+   "title": "Tyro Selects Cognizant to Unify Data Platform and Deploy Agentic AI to Transform the Merchant Experience",
+   "url": "https://finance.yahoo.com/technology/ai/articles/tyro-selects-cognizant-unify-data-210000921.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-04T22:41:31+00:00",
+   "source_id": "src-6376530951ce50c1",
+   "ticker": "CTSH",
+   "title": "Musk Says AI “Probably Doubles the Productivity of White Collar Work.” That’s a Warning for Accenture",
+   "url": "https://www.tikr.com/blog/musk-says-ai-probably-doubles-the-productivity-of-white-collar-work-thats-a-warning-for-accenture?ref=yahoofinance&tlnk=yf-261208-pgghw3g2&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-04T18:29:54+00:00",
+   "source_id": "src-c6b39e9d7b59819e",
+   "ticker": "CTSH",
+   "title": "The Consultants Big Companies Hire to Figure Out AI: $90,000 Across These 3 Consulting Stocks Pays More Than $2,100 a Year",
+   "url": "https://247wallst.com/investing/2026/12/04/the-consultants-big-companies-hire-to-figure-out-ai-90000-across-these-3-consulting-stocks-pays-more-than-2100-a-year/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-04T13:33:20+00:00",
+   "source_id": "src-bc97c37eefb8e28e",
+   "ticker": "CTSH",
+   "title": "COWZ Made Free Cash Flow Famous. Its Small-Cap Sibling CALF Trades at a Lower Price-to-Earnings Ratio",
+   "url": "https://247wallst.com/investing/etf/2026/12/04/cowz-made-free-cash-flow-famous-its-small-cap-sibling-calf-trades-at-a-lower-price-to-earnings-ratio/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-03T19:00:05+00:00",
+   "source_id": "src-f4748cdc326fadc5",
+   "ticker": "CTSH",
+   "title": "EXCLUSIVE: Will AI Kill Entry-Level Jobs? Google and Cognizant Make Their Case as Experts Warn of a Hiring Shake-Up",
+   "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-ai-kill-entry-level-190005793.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-03T14:29:00+00:00",
+   "source_id": "src-835a2d0816cf6e8c",
+   "ticker": "CTSH",
+   "title": "Clinical Trial Data Cloud Global Market Report 2026 Forecasts Growth from $3.82 Billion (2025) to $7.59 Billion by 2030, Profiling Oracle, IQVIA, Veeva, ICON, Cognizant & Other Key Players",
+   "url": "https://finance.yahoo.com/healthcare/articles/clinical-trial-data-cloud-global-142900929.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-03T11:08:20+00:00",
+   "source_id": "src-bededfdad4665263",
+   "ticker": "CTSH",
+   "title": "Cognizant (CTSH) Stock May Be 43% Undervalued On Its AI Insurance Deal",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/cognizant-ctsh-stock-may-43-110820829.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-03T05:13:00+00:00",
+   "source_id": "src-e4fd707f0646add4",
+   "ticker": "CTSH",
+   "title": "Cognizant Technology Solutions (CTSH) Following Illumifin Deal Is The Stock Still Undervalued",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/cognizant-technology-solutions-ctsh-following-051300607.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T20:14:20+00:00",
+   "source_id": "src-1c3b4ce7546c1b0f",
+   "ticker": "CTSH",
+   "title": "Corporate America Hires Accenture for AI—Now It Yields 2.9% at 17x",
+   "url": "https://finance.yahoo.com/technology/ai/articles/corporate-america-hires-accenture-ai-201420531.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T11:00:00+00:00",
+   "source_id": "src-e3a63df090ef63ff",
+   "ticker": "CTSH",
+   "title": "Cognizant Acquires illumifin, Extending its AI Builder Strategy into Agentic Operations for Long-Term Care and Insurance Administration",
+   "url": "https://finance.yahoo.com/technology/ai/articles/cognizant-acquires-illumifin-extending-ai-110000467.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T04:34:37+00:00",
+   "source_id": "src-f8616577303ae1da",
+   "ticker": "CTSH",
+   "title": "Trump’s Immigration Crackdown Bars Microsoft From Sponsoring Green Cards. That’s a Cost Problem for Its Engineers",
+   "url": "https://www.tikr.com/blog/trumps-immigration-crackdown-bars-microsoft-from-sponsoring-green-cards-thats-a-cost-problem-for-its-engineers?ref=yahoofinance&tlnk=yf-261202-x9mgrgj4&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-01T18:19:00+00:00",
+   "source_id": "src-205075937158d321",
+   "ticker": "CTSH",
+   "title": "LatentView Analytics Appoints Ramakrishnan Venkatasubramanian as Chief Technology and AI Officer",
+   "url": "https://finance.yahoo.com/technology/ai/articles/latentview-analytics-appoints-ramakrishnan-venkatasubramanian-181900664.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0001058290-26-000041",
+      "end": "2026-09-30",
+      "filed": "2026-10-29",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001058290-26-000041",
+      "end": "2026-09-30",
+      "filed": "2026-10-29",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0001058290-26-000041",
+      "end": "2026-09-30",
+      "filed": "2026-10-29",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001058290-26-000041",
+      "end": "2026-09-30",
+      "filed": "2026-10-29",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001058290-26-000041",
+      "end": "2026-09-30",
+      "filed": "2026-10-29",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "shares_as_of": "2026-10-23",
+    "shares_outstanding": 447030425,
+    "shares_provenance": {
+     "accn": "0001058290-26-000041",
+     "end": "2026-10-23",
+     "filed": "2026-10-29",
+     "form": "10-Q",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "capex": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 254000000
+     },
+     "cfo": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 1836000000
+     },
+     "net_income": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 1925000000
+     },
+     "operating_income": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 2589000000
+     },
+     "revenue": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 16558000000
+     }
+    },
+    "ytd_quarter_end": "2026-09-30"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": "2026-10-29",
+   "source_id": "src-431b14139fd866f6",
+   "ticker": "CTSH",
+   "title": "주식수와 최근 10-Q 누계 2026-09-30 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000041/",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-29",
+   "source_id": "src-d077218dc4efdbe6",
+   "ticker": "CTSH",
+   "title": "10-Q 2026-10-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000041/ctsh-20260930.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-29",
+   "source_id": "src-17921fe321cf7edb",
+   "ticker": "CTSH",
+   "title": "8-K 2026-10-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000039/ctsh-20261029.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-06",
+   "source_id": "src-56103b45ea10d348",
+   "ticker": "CTSH",
+   "title": "8-K 2026-10-06",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000033/ctsh-20261005.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-29",
+   "source_id": "src-be78f22ee2d42652",
+   "ticker": "CTSH",
+   "title": "10-Q 2026-07-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000031/ctsh-20260630.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-29",
+   "source_id": "src-476605487a5c5a8b",
+   "ticker": "CTSH",
+   "title": "8-K 2026-07-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000030/ctsh-20260729.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-10",
+   "source_id": "src-6c99022292a9eb1c",
+   "ticker": "CTSH",
+   "title": "8-K 2026-07-10",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000025/ctsh-20260630.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-03",
+   "source_id": "src-28846475d5c7ea31",
+   "ticker": "CTSH",
+   "title": "8-K 2026-06-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000022/ctsh-20260602.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "filing",
+   "published_at": "2026-05-21",
+   "source_id": "src-d123ec3babb2a082",
+   "ticker": "CTSH",
+   "title": "8-K 2026-05-21",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000020/ctsh-20260515.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "filing",
+   "published_at": "2026-05-18",
+   "source_id": "src-6c90398af86dfb59",
+   "ticker": "CTSH",
+   "title": "8-K 2026-05-18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000018/ctsh-20260517.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "filing",
+   "published_at": "2026-04-29",
+   "source_id": "src-49a7d346d886f881",
+   "ticker": "CTSH",
+   "title": "10-Q 2026-04-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000016/ctsh-20260331.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 20692000000,
+    "capex": 288000000,
+    "cfo": 2883000000,
+    "equity": 15015000000,
+    "liabilities": 5677000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 2230000000,
+    "operating_income": 3389000000,
+    "period_end": "2025-12-31",
+    "period_start": "2025-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001058290-26-000008",
+      "end": "2025-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001058290-26-000008",
+      "end": "2025-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001058290-26-000008",
+      "end": "2025-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001058290-26-000008",
+      "end": "2025-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001058290-26-000008",
+      "end": "2025-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001058290-26-000008",
+      "end": "2025-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001058290-26-000008",
+      "end": "2025-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001058290-26-000008",
+      "end": "2025-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 21108000000
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-12",
+   "source_id": "src-0336b261e885d330",
+   "ticker": "CTSH",
+   "title": "연간 재무 2025-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000008/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 19966000000,
+    "capex": 297000000,
+    "cfo": 2124000000,
+    "equity": 14408000000,
+    "liabilities": 5558000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 2240000000,
+    "operating_income": 2892000000,
+    "period_end": "2024-12-31",
+    "period_start": "2024-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001058290-26-000008",
+      "end": "2024-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001058290-26-000008",
+      "end": "2024-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001058290-26-000008",
+      "end": "2024-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001058290-26-000008",
+      "end": "2024-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001058290-26-000008",
+      "end": "2024-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001058290-26-000008",
+      "end": "2024-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001058290-26-000008",
+      "end": "2024-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001058290-26-000008",
+      "end": "2024-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 19736000000
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-12",
+   "source_id": "src-02e270d995c495ee",
+   "ticker": "CTSH",
+   "title": "연간 재무 2024-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000008/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 18483000000,
+    "capex": 317000000,
+    "cfo": 2330000000,
+    "equity": 13227000000,
+    "liabilities": 5256000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 2126000000,
+    "operating_income": 2689000000,
+    "period_end": "2023-12-31",
+    "period_start": "2023-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001058290-25-000017",
+      "end": "2023-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001058290-26-000008",
+      "end": "2023-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001058290-26-000008",
+      "end": "2023-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001058290-26-000008",
+      "end": "2023-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001058290-25-000017",
+      "end": "2023-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001058290-26-000008",
+      "end": "2023-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001058290-26-000008",
+      "end": "2023-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001058290-26-000008",
+      "end": "2023-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 19353000000
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-12",
+   "source_id": "src-506bd38e35214385",
+   "ticker": "CTSH",
+   "title": "연간 재무 2023-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 17852000000,
+    "capex": 332000000,
+    "cfo": 2568000000,
+    "equity": 12309000000,
+    "liabilities": 5543000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 2290000000,
+    "operating_income": 2968000000,
+    "period_end": "2022-12-31",
+    "period_start": "2022-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001058290-24-000017",
+      "end": "2022-12-31",
+      "filed": "2024-02-14",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001058290-25-000017",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001058290-25-000017",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001058290-26-000008",
+      "end": "2022-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001058290-24-000017",
+      "end": "2022-12-31",
+      "filed": "2024-02-14",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001058290-25-000017",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001058290-25-000017",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001058290-25-000017",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 19428000000
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-12",
+   "source_id": "src-a3209a64f4cc23bb",
+   "ticker": "CTSH",
+   "title": "연간 재무 2022-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001058290-26-000008",
+      "end": "2025-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 1901000000
+     },
+     "da": {
+      "accn": "0001058290-26-000008",
+      "end": "2025-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 550000000
+     },
+     "diluted_eps": {
+      "accn": "0001058290-26-000008",
+      "end": "2025-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 4.56
+     },
+     "diluted_shares": {
+      "accn": "0001058290-26-000008",
+      "end": "2025-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 489000000
+     },
+     "equity": {
+      "accn": "0001058290-26-000008",
+      "end": "2025-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 15015000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001058290-26-000008",
+      "end": "2025-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 543000000
+     },
+     "repurchase": {
+      "accn": "0001058290-26-000008",
+      "end": "2025-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 1378000000
+     },
+     "sbc": {
+      "accn": "0001058290-26-000008",
+      "end": "2025-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 181000000
+     },
+     "short_borrowings": {
+      "accn": "0001058290-26-000008",
+      "end": "2025-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "ShortTermBorrowings",
+      "val": 33000000
+     }
+    },
+    "v2_period_end": "2025-12-31"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-12",
+   "source_id": "src-6bf9afba3355c74d",
+   "ticker": "CTSH",
+   "title": "SEC supplemental annual facts 2025-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001058290.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001058290-26-000008",
+      "end": "2024-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 2231000000
+     },
+     "da": {
+      "accn": "0001058290-26-000008",
+      "end": "2024-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 542000000
+     },
+     "diluted_eps": {
+      "accn": "0001058290-26-000008",
+      "end": "2024-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 4.51
+     },
+     "diluted_shares": {
+      "accn": "0001058290-26-000008",
+      "end": "2024-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 497000000
+     },
+     "equity": {
+      "accn": "0001058290-26-000008",
+      "end": "2024-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 14408000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001058290-26-000008",
+      "end": "2024-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 875000000
+     },
+     "repurchase": {
+      "accn": "0001058290-26-000008",
+      "end": "2024-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 605000000
+     },
+     "sbc": {
+      "accn": "0001058290-26-000008",
+      "end": "2024-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 175000000
+     },
+     "short_borrowings": {
+      "accn": "0001058290-26-000008",
+      "end": "2024-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "ShortTermBorrowings",
+      "val": 33000000
+     }
+    },
+    "v2_period_end": "2024-12-31"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-12",
+   "source_id": "src-e3ad9e3136cb6cd2",
+   "ticker": "CTSH",
+   "title": "SEC supplemental annual facts 2024-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001058290.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001058290-25-000017",
+      "end": "2023-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 2621000000
+     },
+     "da": {
+      "accn": "0001058290-26-000008",
+      "end": "2023-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 555000000
+     },
+     "diluted_eps": {
+      "accn": "0001058290-26-000008",
+      "end": "2023-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 4.21
+     },
+     "diluted_shares": {
+      "accn": "0001058290-26-000008",
+      "end": "2023-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 505000000
+     },
+     "equity": {
+      "accn": "0001058290-26-000008",
+      "end": "2023-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 13227000000
+     },
+     "interest": {
+      "accn": "0001058290-24-000017",
+      "end": "2023-12-31",
+      "filed": "2024-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2023,
+      "start": "2023-01-01",
+      "tag": "InterestExpense",
+      "val": 41000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001058290-25-000017",
+      "end": "2023-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 606000000
+     },
+     "repurchase": {
+      "accn": "0001058290-26-000008",
+      "end": "2023-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 1064000000
+     },
+     "sbc": {
+      "accn": "0001058290-26-000008",
+      "end": "2023-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 176000000
+     },
+     "short_borrowings": {
+      "accn": "0001058290-25-000017",
+      "end": "2023-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "ShortTermBorrowings",
+      "val": 33000000
+     }
+    },
+    "v2_period_end": "2023-12-31"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-12",
+   "source_id": "src-5b91c13a16453624",
+   "ticker": "CTSH",
+   "title": "SEC supplemental annual facts 2023-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001058290.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001058290-24-000017",
+      "end": "2022-12-31",
+      "filed": "2024-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 2191000000
+     },
+     "da": {
+      "accn": "0001058290-25-000017",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 569000000
+     },
+     "diluted_eps": {
+      "accn": "0001058290-25-000017",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 4.41
+     },
+     "diluted_shares": {
+      "accn": "0001058290-25-000017",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 519000000
+     },
+     "equity": {
+      "accn": "0001058290-26-000008",
+      "end": "2022-12-31",
+      "filed": "2026-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 12309000000
+     },
+     "interest": {
+      "accn": "0001058290-24-000017",
+      "end": "2022-12-31",
+      "filed": "2024-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2023,
+      "start": "2022-01-01",
+      "tag": "InterestExpense",
+      "val": 19000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001058290-24-000017",
+      "end": "2022-12-31",
+      "filed": "2024-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 638000000
+     },
+     "repurchase": {
+      "accn": "0001058290-25-000017",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 1422000000
+     },
+     "sbc": {
+      "accn": "0001058290-25-000017",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 261000000
+     },
+     "short_borrowings": {
+      "accn": "0001058290-24-000017",
+      "end": "2022-12-31",
+      "filed": "2024-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "ShortTermBorrowings",
+      "val": 8000000
+     }
+    },
+    "v2_period_end": "2022-12-31"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-12",
+   "source_id": "src-fc647e4bc6d30098",
+   "ticker": "CTSH",
+   "title": "SEC supplemental annual facts 2022-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001058290.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 17852000000,
+    "capex": 279000000,
+    "cfo": 2495000000,
+    "equity": 11991000000,
+    "liabilities": 5861000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 2137000000,
+    "operating_income": 2826000000,
+    "period_end": "2021-12-31",
+    "period_start": "2021-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001058290-23-000027",
+      "end": "2021-12-31",
+      "filed": "2023-02-15",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001058290-24-000017",
+      "end": "2021-12-31",
+      "filed": "2024-02-14",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001058290-24-000017",
+      "end": "2021-12-31",
+      "filed": "2024-02-14",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001058290-25-000017",
+      "end": "2021-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001058290-23-000027",
+      "end": "2021-12-31",
+      "filed": "2023-02-15",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001058290-24-000017",
+      "end": "2021-12-31",
+      "filed": "2024-02-14",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001058290-24-000017",
+      "end": "2021-12-31",
+      "filed": "2024-02-14",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001058290-24-000017",
+      "end": "2021-12-31",
+      "filed": "2024-02-14",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 18507000000
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": "2025-02-12",
+   "source_id": "src-b2c033e4ccd84363",
+   "ticker": "CTSH",
+   "title": "연간 재무 2021-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001058290-23-000027",
+      "end": "2021-12-31",
+      "filed": "2023-02-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 1792000000
+     },
+     "da": {
+      "accn": "0001058290-24-000017",
+      "end": "2021-12-31",
+      "filed": "2024-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 574000000
+     },
+     "diluted_eps": {
+      "accn": "0001058290-24-000017",
+      "end": "2021-12-31",
+      "filed": "2024-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 4.05
+     },
+     "diluted_shares": {
+      "accn": "0001058290-24-000017",
+      "end": "2021-12-31",
+      "filed": "2024-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 528000000
+     },
+     "equity": {
+      "accn": "0001058290-25-000017",
+      "end": "2021-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2024,
+      "tag": "StockholdersEquity",
+      "val": 11991000000
+     },
+     "interest": {
+      "accn": "0001058290-24-000017",
+      "end": "2021-12-31",
+      "filed": "2024-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "InterestExpense",
+      "val": 9000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001058290-23-000027",
+      "end": "2021-12-31",
+      "filed": "2023-02-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 626000000
+     },
+     "repurchase": {
+      "accn": "0001058290-24-000017",
+      "end": "2021-12-31",
+      "filed": "2024-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 771000000
+     },
+     "sbc": {
+      "accn": "0001058290-24-000017",
+      "end": "2021-12-31",
+      "filed": "2024-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 246000000
+     },
+     "short_borrowings": {
+      "accn": "0001058290-23-000027",
+      "end": "2021-12-31",
+      "filed": "2023-02-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "ShortTermBorrowings",
+      "val": 38000000
+     }
+    },
+    "v2_period_end": "2021-12-31"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": "2025-02-12",
+   "source_id": "src-3f843598edf35d21",
+   "ticker": "CTSH",
+   "title": "SEC supplemental annual facts 2021-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001058290.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "sec_sic": 7371
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-083e6fdb46044f63",
+   "ticker": "CTSH",
+   "title": "SEC industry classification",
+   "url": "https://data.sec.gov/submissions/CIK0001058290.json",
+   "verified": false
+  }
+ ],
+ "ticker": "CTSH"
+}

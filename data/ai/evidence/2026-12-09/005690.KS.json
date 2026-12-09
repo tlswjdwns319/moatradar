@@ -1,0 +1,246 @@
+{
+ "built_at": "2026-12-09T08:08:38.236395+00:00",
+ "items": [
+  {
+   "data": {
+    "avg_dollar_vol20": 3827219556.5,
+    "avg_vol20": 442340.3,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 20250.0,
+    "last_close": 9060.0,
+    "last_date": "2026-12-09",
+    "low52": 7790.0,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.46039309112567006,
+    "ret_1m": 0.07092198581560294,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "market",
+   "published_at": "2026-12-09",
+   "source_id": "src-0a7708d6a5e2d255",
+   "ticker": "005690.KS",
+   "title": "시세 요약 2026-12-09",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "[기재정정]단일판매ㆍ공급계약체결"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-07",
+   "source_id": "src-d61fef2e73ed7744",
+   "ticker": "005690.KS",
+   "title": "[기재정정]단일판매ㆍ공급계약체결 2026-12-07",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261207800921",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "분기보고서 (2026.09)"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-12",
+   "source_id": "src-e34d29e7e1ab3371",
+   "ticker": "005690.KS",
+   "title": "분기보고서 (2026.09) 2026-11-12",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261112000058",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "단일판매ㆍ공급계약체결"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-14",
+   "source_id": "src-aa4ec788b0d27a33",
+   "ticker": "005690.KS",
+   "title": "단일판매ㆍ공급계약체결 2026-10-14",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261014800148",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "기업설명회(IR)개최(안내공시)"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-12",
+   "source_id": "src-b9b8a456f9581651",
+   "ticker": "005690.KS",
+   "title": "기업설명회(IR)개최(안내공시) 2026-10-12",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261012800123",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "주식등의대량보유상황보고서(일반)"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-08",
+   "source_id": "src-235afb46c98f796a",
+   "ticker": "005690.KS",
+   "title": "주식등의대량보유상황보고서(일반) 2026-10-08",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261008000414",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "반기보고서 (2026.06)"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-12",
+   "source_id": "src-25ed2815038537e2",
+   "ticker": "005690.KS",
+   "title": "반기보고서 (2026.06) 2026-08-12",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20260812000044",
+   "verified": false
+  },
+  {
+   "data": {
+    "cfs_status": "013",
+    "corp_code": null,
+    "currency": "KRW",
+    "fs_div": "OFS",
+    "last_year": 2025,
+    "period_end": "2025-12-31",
+    "rcept_nos": [
+     "20260318000243"
+    ],
+    "reprt_code": "11011",
+    "years": {
+     "2023": {
+      "capex": 6016306886.0,
+      "cash": 13724086519.0,
+      "cfo": 11814411690.0,
+      "debt": 12121806513.0,
+      "equity": 80396946327.0,
+      "op": 1295996455.0,
+      "rev": 56227378925.0
+     },
+     "2024": {
+      "capex": 4278211481.0,
+      "cash": 8260836513.0,
+      "cfo": 3498232895.0,
+      "debt": 12825146702.0,
+      "equity": 86439169857.0,
+      "op": 4655636703.0,
+      "rev": 64851303832.0
+     },
+     "2025": {
+      "capex": 7453097928.0,
+      "cash": 28852559418.0,
+      "cfo": 41054698193.0,
+      "debt": 33295200831.0,
+      "equity": 123877690491.0,
+      "op": 34304034471.0,
+      "rev": 114061538479.0
+     }
+    }
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-18",
+   "source_id": "src-0bcbe4407bd41a18",
+   "ticker": "005690.KS",
+   "title": "연간 재무 2025 (DART 사업보고서, 원화)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000243",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "rcept_nos": [
+     "20260318000243"
+    ],
+    "reprt_code": "11011",
+    "shares_as_of": "2025-12-31",
+    "shares_issued": 60016964.0,
+    "shares_outstanding": 60004014.0,
+    "treasury_shares": 12950.0
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-18",
+   "source_id": "src-7bb7b79edd20665b",
+   "ticker": "005690.KS",
+   "title": "보통주 주식수 2025-12-31 (DART)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000243",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "fs_div": "OFS",
+    "last_year": 2022,
+    "period_end": "2022-12-31",
+    "rcept_nos": [
+     "20230314000892"
+    ],
+    "reprt_code": "11011",
+    "years": {
+     "2020": {
+      "capex": 559190307.0,
+      "cash": 20938947506.0,
+      "cfo": 8978054533.0,
+      "debt": 12639164855.0,
+      "equity": 55685821616.0,
+      "op": 5501481239.0,
+      "rev": 33810203611.0
+     },
+     "2021": {
+      "capex": 4303696127.0,
+      "cash": 26211422208.0,
+      "cfo": -5222199635.0,
+      "debt": 30461552643.0,
+      "equity": 63871398815.0,
+      "op": 7862970352.0,
+      "rev": 51811620505.0
+     },
+     "2022": {
+      "capex": 18948532176.0,
+      "cash": 14358779865.0,
+      "cfo": 7914448210.0,
+      "debt": 32982274160.0,
+      "equity": 79711914880.0,
+      "op": 8873366509.0,
+      "rev": 60181806979.0
+     }
+    }
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": "2023-03-14",
+   "source_id": "src-8229f5f2ea73d427",
+   "ticker": "005690.KS",
+   "title": "연간 재무 2022 (DART 사업보고서, 원화)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230314000892",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": "00145163",
+    "induty_code": "262"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-07b34f1bbb81f765",
+   "ticker": "005690.KS",
+   "title": "DART industry classification",
+   "url": "https://opendart.fss.or.kr/guide/main.do",
+   "verified": false
+  }
+ ],
+ "ticker": "005690.KS"
+}

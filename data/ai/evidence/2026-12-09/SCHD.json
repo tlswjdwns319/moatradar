@@ -1,0 +1,196 @@
+{
+ "built_at": "2026-12-09T08:08:38.236395+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T16:07:39+00:00",
+   "source_id": "src-7e9ed0c2d7a1b54f",
+   "ticker": "SCHD",
+   "title": "Has SCHD Run Too Far After Its Big Year?",
+   "url": "https://www.trefis.com/stock/schd/articles/632212/has-schd-run-too-far-after-its-big-year/2026-12-08?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T01:33:55+00:00",
+   "source_id": "src-d845ba55a85f5481",
+   "ticker": "SCHD",
+   "title": "The Dividend Aristocrats Demand 25 Straight Years of Raises. SCHD Charges 0.06% and Returned 66.74% Over Five Years to the Aristocrats’ 45.1%",
+   "url": "https://247wallst.com/investing/etf/2026/12/07/the-dividend-aristocrats-demand-25-straight-years-of-raises-schd-charges-0-06-and-returned-66-74-over-five-years-to-the-aristocrats-45-1/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 915590166.2155724,
+    "avg_vol20": 25957115.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 36.209999084472656,
+    "last_close": 35.56999969482422,
+    "last_date": "2026-12-08",
+    "low52": 27.43000030517578,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.29533870650918503,
+    "ret_1m": 0.01137337352016421,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-1258111ad818689c",
+   "ticker": "SCHD",
+   "title": "시세 요약 2026-12-08",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T20:20:02+00:00",
+   "source_id": "src-52458a4dd114e79d",
+   "ticker": "SCHD",
+   "title": "SCHD Yields 2.95%, but Its Payout Grew Just 2% Over the Past Year",
+   "url": "https://www.fool.com/investing/2026/12/07/schd-yields-2-95-but-its-payout-grew-just-2-over-the-past-year/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T18:06:27+00:00",
+   "source_id": "src-b4bf6037fcae1c93",
+   "ticker": "SCHD",
+   "title": "What $100,000 Pays Every Month in SCHD, JEPI, JEPQ, and O, Ranked",
+   "url": "https://247wallst.com/personal-finance/2026/12/07/what-100000-pays-every-month-in-schd-jepi-jepq-and-o-ranked/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T14:51:02+00:00",
+   "source_id": "src-c4beccff62058b70",
+   "ticker": "SCHD",
+   "title": "The 1 Dividend ETF I'm Buying in 2027 and Holding for Decades",
+   "url": "https://www.fool.com/investing/2026/12/07/the-1-dividend-etf-i-m-buying-in-2027-and-holding-for-decades/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-06T14:41:34+00:00",
+   "source_id": "src-2e180f91e4c225ff",
+   "ticker": "SCHD",
+   "title": "The $1 Million Paycheck Test: SCHD Alone Averages Less Than $3,000 a Month. Add Two Funds and It Clears $5,500",
+   "url": "https://247wallst.com/personal-finance/2026/12/06/the-1-million-paycheck-test-schd-alone-averages-less-than-3000-a-month-add-two-funds-and-it-clears-5500/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-05T14:44:48+00:00",
+   "source_id": "src-c396cb706f38e905",
+   "ticker": "SCHD",
+   "title": "Skip the Stock Picking: $90,000 Across These 3 Dividend ETFs Pays More Than $2,500 a Year",
+   "url": "https://247wallst.com/investing/2026/12/05/skip-the-stock-picking-90000-across-these-3-dividend-etfs-pays-more-than-2500-a-year/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-05T11:35:02+00:00",
+   "source_id": "src-5eeab84fca09f0b2",
+   "ticker": "SCHD",
+   "title": "SCHD vs. VOO: Which One Holds Up Better When the Market Drops?",
+   "url": "https://www.fool.com/investing/2026/12/05/schd-vs-voo-which-one-holds-up-better-when-market-drops/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-04T21:28:02+00:00",
+   "source_id": "src-71e6906b617cd8a4",
+   "ticker": "SCHD",
+   "title": "SCHD's Dividend Has Stalled. What Could $1,000 Become in 10 Years if Growth Stays Slow?",
+   "url": "https://www.fool.com/investing/2026/12/04/schd-s-dividend-has-stalled-what-could-usd1-000-become-in-10-years-if-growth-stays-slow/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-04T20:05:02+00:00",
+   "source_id": "src-55c05c9229ec56b2",
+   "ticker": "SCHD",
+   "title": "Up 29.5%, Here's What It Would Take for SCHD to Crush the S&P 500 Again in 2027",
+   "url": "https://www.fool.com/investing/2026/12/04/up-29-5-here-s-what-it-would-take-for-schd-to-crush-the-s-and-p-500-again-in-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-04T09:29:15+00:00",
+   "source_id": "src-a363ddb57cc69e47",
+   "ticker": "SCHD",
+   "title": "The “Dogs” Dividend ETF That Pays More Than SCHD",
+   "url": "https://247wallst.com/investing/etf/2026/12/04/the-dogs-dividend-etf-that-pays-more-than-schd/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-04T08:58:02+00:00",
+   "source_id": "src-8b87c57a31af8f53",
+   "ticker": "SCHD",
+   "title": "Schwab's Dividend ETF Is Up About 30% in 2026. History Says What Followed Its Other Best Years.",
+   "url": "https://www.fool.com/investing/2026/12/04/schwab-s-dividend-etf-is-up-about-30-in-2026-history-says-what-followed-its-other-best-years/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-03T20:58:52+00:00",
+   "source_id": "src-04c6181a3596593e",
+   "ticker": "SCHD",
+   "title": "Every Dollar She Has Is in CDs. Here’s What a 71-Year-Old’s $750,000 Will Pay a Month in Dividend ETFs Instead",
+   "url": "https://247wallst.com/personal-finance/2026/12/03/every-dollar-she-has-is-in-cds-heres-what-a-71-year-olds-750000-will-pay-a-month-in-dividend-etfs-instead/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T17:45:21+00:00",
+   "source_id": "src-88d12e0115fafcdb",
+   "ticker": "SCHD",
+   "title": "Does Your SCHD Dividend Cover Your Required IRA Withdrawal?",
+   "url": "https://www.trefis.com/stock/schd/articles/630635/does-your-schd-dividend-cover-your-required-ira-withdrawal/2026-12-02?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T16:47:18+00:00",
+   "source_id": "src-687bdd9b32607466",
+   "ticker": "SCHD",
+   "title": "SCHD’s Yield Has Fallen Below 3.5%. Here’s How Much More You Now Need Invested to Collect $5,000 a Month",
+   "url": "https://247wallst.com/personal-finance/2026/12/02/schds-yield-has-fallen-below-3-5-heres-how-much-more-you-now-need-invested-to-collect-5000-a-month/?.tsrc=rss",
+   "verified": false
+  }
+ ],
+ "ticker": "SCHD"
+}

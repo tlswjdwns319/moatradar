@@ -1,0 +1,1471 @@
+{
+ "built_at": "2026-12-09T08:08:38.236395+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T08:01:00+00:00",
+   "source_id": "src-9a542fe944bbbecc",
+   "ticker": "CRM",
+   "title": "Neo4j Showcases AI Momentum",
+   "url": "https://finance.yahoo.com/technology/ai/articles/neo4j-showcases-ai-momentum-080100030.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T00:34:25+00:00",
+   "source_id": "src-b1f844e43cec031d",
+   "ticker": "CRM",
+   "title": "History of Salesforce: Company timeline, facts & milestones",
+   "url": "https://www.thestreet.com/investing/stocks/history-of-salesforce-company-timeline-facts-milestones?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T21:12:02+00:00",
+   "source_id": "src-257e9ac9db2bbca3",
+   "ticker": "CRM",
+   "title": "Salesforce (CRM) Stock Could Be A Bargain On Earnings",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/salesforce-crm-stock-could-bargain-211202940.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T19:44:01+00:00",
+   "source_id": "src-4cd5fee7da0956d4",
+   "ticker": "CRM",
+   "title": "A Tech Stock Rally Is Boosting the Market",
+   "url": "https://finance.yahoo.com/m/66369562-f04b-3d46-9e0a-c195a8c65fa0/a-tech-stock-rally-is.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T18:41:30+00:00",
+   "source_id": "src-5ffeeddb95f9848d",
+   "ticker": "CRM",
+   "title": "What Salesforce’s $50 Billion Buyback Told Jim Cramer About the Sell-Off",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/salesforce-50-billion-buyback-told-184130290.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T18:05:02+00:00",
+   "source_id": "src-1897add1cdd7b88a",
+   "ticker": "CRM",
+   "title": "The Simple Strategy Behind Warren Buffett's Fortune Is a Timeless Lesson in Long-Term Investing",
+   "url": "https://www.fool.com/investing/2026/12/08/the-simple-strategy-behind-warren-buffett-s-fortune-is-a-timeless-lesson-in-long-term-investing/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T16:39:47+00:00",
+   "source_id": "src-38eaa6863f3567ff",
+   "ticker": "CRM",
+   "title": "DocuSign vs. Palantir Technologies: If I Could Only Buy One Stock, It Would Be This.",
+   "url": "https://www.fool.com/coverage/better-buy/2026/12/08/docusign-vs-palantir-technologies-if-i-could-only-buy-one-stock-it-would-be-this/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T16:06:23+00:00",
+   "source_id": "src-b82a0373220defe0",
+   "ticker": "CRM",
+   "title": "Can Salesforce Stock Hit $250?",
+   "url": "https://www.trefis.com/stock/crm/articles/632051/can-salesforce-stock-hit-250/2026-12-08?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:48:00+00:00",
+   "source_id": "src-07daea7cb3f029be",
+   "ticker": "CRM",
+   "title": "Adobe Stock Ahead of Q4 Earnings: To Buy or Not to Buy?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/adobe-stock-ahead-q4-earnings-144800447.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:44:00+00:00",
+   "source_id": "src-6040f8d578c5a9a8",
+   "ticker": "CRM",
+   "title": "AI in Customer Service Market Forecast to Grow from $14.20 Billion (2026) to $79.52 Billion by 2036, Profiling Salesforce, NICE, Genesys, Zendesk & 12 Other Key Players",
+   "url": "https://finance.yahoo.com/technology/ai/articles/ai-customer-market-forecast-grow-144400580.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:17:00+00:00",
+   "source_id": "src-0d2b85f443059f23",
+   "ticker": "CRM",
+   "title": "Agentic AI Tools Market Forecast to Grow from $15.27 Billion (2026) to $65.92 Billion by 2030, Profiling Amazon Web Services, Microsoft, Salesforce, NVIDIA & 22 Other Key Players",
+   "url": "https://finance.yahoo.com/technology/ai/articles/agentic-ai-tools-market-forecast-141700987.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T14:00:00+00:00",
+   "source_id": "src-7b65c0c6f1439ef0",
+   "ticker": "CRM",
+   "title": "SmallBusinessLoans Launches Alto, an AI Agent Powered by Salesforce, to Modernize Small Business Marketplace Experiences",
+   "url": "https://finance.yahoo.com/small-business/articles/smallbusinessloans-launches-alto-ai-agent-140000278.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T13:57:00+00:00",
+   "source_id": "src-ae911ded17b5a183",
+   "ticker": "CRM",
+   "title": "Salesforce's Margins Expand in Q3: Can AI Lift Profitability Further?",
+   "url": "https://finance.yahoo.com/technology/ai/articles/salesforces-margins-expand-q3-ai-135700204.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T13:45:32+00:00",
+   "source_id": "src-a1b27d413e7d0598",
+   "ticker": "CRM",
+   "title": "Adobe’s 38% Year-to-Date Disaster: An Opportunity for 160% Returns Says This Wall Street Analyst",
+   "url": "https://247wallst.com/investing/2026/12/08/adobes-38-year-to-date-disaster-an-opportunity-for-160-returns-says-this-wall-street-analyst/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T12:05:02+00:00",
+   "source_id": "src-f247e968eec33ac7",
+   "ticker": "CRM",
+   "title": "Salesforce Just Unveiled Its Financial Strategy to Beat the \"SaaSpocalypse\" in the Age of AI Agents. Will It Work?",
+   "url": "https://www.fool.com/investing/2026/12/08/how-salesforce-just-unveiled-its-financial-strategy-to-beat-the-saaspocalypse-in-the-age-of-ai-agents/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1684797132.5710297,
+    "avg_vol20": 8746040.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 266.2300109863281,
+    "last_close": 183.3800048828125,
+    "last_date": "2026-12-08",
+    "low52": 150.1199951171875,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.29744842310445696,
+    "ret_1m": -0.14168027090297042,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "market",
+   "published_at": "2026-12-08",
+   "source_id": "src-8ddc2eefd725ac68",
+   "ticker": "CRM",
+   "title": "시세 요약 2026-12-08",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0001108524-26-000260",
+      "end": "2026-10-31",
+      "filed": "2026-12-03",
+      "form": "10-Q",
+      "start": "2026-02-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001108524-26-000260",
+      "end": "2026-10-31",
+      "filed": "2026-12-03",
+      "form": "10-Q",
+      "start": "2026-02-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0001108524-26-000260",
+      "end": "2026-10-31",
+      "filed": "2026-12-03",
+      "form": "10-Q",
+      "start": "2026-02-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001108524-26-000260",
+      "end": "2026-10-31",
+      "filed": "2026-12-03",
+      "form": "10-Q",
+      "start": "2026-02-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001108524-26-000260",
+      "end": "2026-10-31",
+      "filed": "2026-12-03",
+      "form": "10-Q",
+      "start": "2026-02-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "shares_as_of": "2026-11-27",
+    "shares_outstanding": 796000000,
+    "shares_provenance": {
+     "accn": "0001108524-26-000260",
+     "end": "2026-11-27",
+     "filed": "2026-12-03",
+     "form": "10-Q",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "capex": {
+      "end": "2026-10-31",
+      "start": "2026-02-01",
+      "val": 484000000
+     },
+     "cfo": {
+      "end": "2026-10-31",
+      "start": "2026-02-01",
+      "val": 9604000000
+     },
+     "net_income": {
+      "end": "2026-10-31",
+      "start": "2026-02-01",
+      "val": 7667000000
+     },
+     "operating_income": {
+      "end": "2026-10-31",
+      "start": "2026-02-01",
+      "val": 7335000000
+     },
+     "revenue": {
+      "end": "2026-10-31",
+      "start": "2026-02-01",
+      "val": 34108000000
+     }
+    },
+    "ytd_quarter_end": "2026-10-31"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": "2026-12-03",
+   "source_id": "src-3746580c3197204c",
+   "ticker": "CRM",
+   "title": "주식수와 최근 10-Q 누계 2026-10-31 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-03",
+   "source_id": "src-a5d152ffe499f779",
+   "ticker": "CRM",
+   "title": "10-Q 2026-12-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-02",
+   "source_id": "src-c1d91789d8d555a0",
+   "ticker": "CRM",
+   "title": "8-K 2026-12-02",
+   "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-20261202.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-20",
+   "source_id": "src-b65a9df20e56c306",
+   "ticker": "CRM",
+   "title": "8-K 2026-10-20",
+   "url": "https://www.sec.gov/Archives/edgar/data/1108524/000119312526425881/d516983d8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "filing",
+   "published_at": "2026-09-17",
+   "source_id": "src-42ec78de561c5557",
+   "ticker": "CRM",
+   "title": "8-K 2026-09-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000210/crm-20260916.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "filing",
+   "published_at": "2026-09-04",
+   "source_id": "src-ad716502e739c7f9",
+   "ticker": "CRM",
+   "title": "8-K 2026-09-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000197/crm-20260902.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-27",
+   "source_id": "src-c98565ab437ba90b",
+   "ticker": "CRM",
+   "title": "10-Q 2026-08-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/crm-20260731.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-26",
+   "source_id": "src-45563036063d1389",
+   "ticker": "CRM",
+   "title": "8-K 2026-08-26",
+   "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000187/crm-20260826.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "filing",
+   "published_at": "2026-08-05",
+   "source_id": "src-61a92dd968850ef0",
+   "ticker": "CRM",
+   "title": "8-K 2026-08-05",
+   "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000160/crm-20260805.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-02",
+   "source_id": "src-9198f58513b6a3f4",
+   "ticker": "CRM",
+   "title": "8-K 2026-06-02",
+   "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000138/crm-20260527.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-01",
+   "source_id": "src-c52bb95f045d4bf1",
+   "ticker": "CRM",
+   "title": "8-K 2026-06-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000131/crm-20260528.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 112305000000,
+    "capex": 594000000,
+    "cfo": 14996000000,
+    "equity": 59142000000,
+    "liabilities": 53163000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 7457000000,
+    "operating_income": 8331000000,
+    "period_end": "2026-01-31",
+    "period_start": "2025-02-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001108524-26-000060",
+      "end": "2026-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001108524-26-000060",
+      "end": "2026-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "start": "2025-02-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001108524-26-000060",
+      "end": "2026-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "start": "2025-02-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001108524-26-000060",
+      "end": "2026-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001108524-26-000060",
+      "end": "2026-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001108524-26-000060",
+      "end": "2026-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "start": "2025-02-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001108524-26-000060",
+      "end": "2026-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "start": "2025-02-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001108524-26-000060",
+      "end": "2026-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "start": "2025-02-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 41525000000
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-02",
+   "source_id": "src-60dde17cf21e0125",
+   "ticker": "CRM",
+   "title": "연간 재무 2026-01-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 102928000000,
+    "capex": 658000000,
+    "cfo": 13092000000,
+    "equity": 61173000000,
+    "liabilities": 41755000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 6197000000,
+    "operating_income": 7205000000,
+    "period_end": "2025-01-31",
+    "period_start": "2024-02-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001108524-26-000060",
+      "end": "2025-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001108524-26-000060",
+      "end": "2025-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "start": "2024-02-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001108524-26-000060",
+      "end": "2025-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "start": "2024-02-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001108524-26-000060",
+      "end": "2025-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001108524-26-000060",
+      "end": "2025-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001108524-26-000060",
+      "end": "2025-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "start": "2024-02-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001108524-26-000060",
+      "end": "2025-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "start": "2024-02-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001108524-26-000060",
+      "end": "2025-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "start": "2024-02-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 37895000000
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-02",
+   "source_id": "src-871af2100c1596cf",
+   "ticker": "CRM",
+   "title": "연간 재무 2025-01-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 99823000000,
+    "capex": 736000000,
+    "cfo": 10234000000,
+    "equity": 59646000000,
+    "liabilities": 40177000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 4136000000,
+    "operating_income": 5011000000,
+    "period_end": "2024-01-31",
+    "period_start": "2023-02-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001108524-25-000006",
+      "end": "2024-01-31",
+      "filed": "2025-03-05",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001108524-26-000060",
+      "end": "2024-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "start": "2023-02-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001108524-26-000060",
+      "end": "2024-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "start": "2023-02-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001108524-26-000060",
+      "end": "2024-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001108524-25-000006",
+      "end": "2024-01-31",
+      "filed": "2025-03-05",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001108524-26-000060",
+      "end": "2024-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "start": "2023-02-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001108524-26-000060",
+      "end": "2024-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "start": "2023-02-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001108524-26-000060",
+      "end": "2024-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "start": "2023-02-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 34857000000
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-02",
+   "source_id": "src-9b8d77e01cfcbf40",
+   "ticker": "CRM",
+   "title": "연간 재무 2024-01-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 98849000000,
+    "capex": 798000000,
+    "cfo": 7111000000,
+    "equity": 58359000000,
+    "liabilities": 40490000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 208000000,
+    "operating_income": 1030000000,
+    "period_end": "2023-01-31",
+    "period_start": "2022-02-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001108524-24-000005",
+      "end": "2023-01-31",
+      "filed": "2024-03-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001108524-25-000006",
+      "end": "2023-01-31",
+      "filed": "2025-03-05",
+      "form": "10-K",
+      "start": "2022-02-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001108524-25-000006",
+      "end": "2023-01-31",
+      "filed": "2025-03-05",
+      "form": "10-K",
+      "start": "2022-02-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001108524-26-000060",
+      "end": "2023-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001108524-24-000005",
+      "end": "2023-01-31",
+      "filed": "2024-03-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001108524-25-000006",
+      "end": "2023-01-31",
+      "filed": "2025-03-05",
+      "form": "10-K",
+      "start": "2022-02-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001108524-25-000006",
+      "end": "2023-01-31",
+      "filed": "2025-03-05",
+      "form": "10-K",
+      "start": "2022-02-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001108524-25-000006",
+      "end": "2023-01-31",
+      "filed": "2025-03-05",
+      "form": "10-K",
+      "start": "2022-02-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 31352000000
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-02",
+   "source_id": "src-764eecc00fef7742",
+   "ticker": "CRM",
+   "title": "연간 재무 2023-01-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001108524-26-000060",
+      "end": "2026-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 7327000000
+     },
+     "current_debt": {
+      "accn": "0001108524-26-000060",
+      "end": "2026-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "LongTermDebtCurrent",
+      "val": 4000000000
+     },
+     "da": {
+      "accn": "0001108524-26-000060",
+      "end": "2026-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-02-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 1200000000
+     },
+     "diluted_eps": {
+      "accn": "0001108524-26-000060",
+      "end": "2026-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-02-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 7.8
+     },
+     "diluted_shares": {
+      "accn": "0001108524-26-000060",
+      "end": "2026-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-02-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 956000000
+     },
+     "equity": {
+      "accn": "0001108524-26-000060",
+      "end": "2026-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 59142000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001108524-26-000060",
+      "end": "2026-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 10439000000
+     },
+     "repurchase": {
+      "accn": "0001108524-26-000060",
+      "end": "2026-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-02-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 12596000000
+     },
+     "sbc": {
+      "accn": "0001108524-26-000060",
+      "end": "2026-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-02-01",
+      "tag": "ShareBasedCompensation",
+      "val": 3509000000
+     }
+    },
+    "v2_period_end": "2026-01-31"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-02",
+   "source_id": "src-d303d9fc5ebe13f5",
+   "ticker": "CRM",
+   "title": "SEC supplemental annual facts 2026-01-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001108524.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001108524-26-000060",
+      "end": "2025-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 8848000000
+     },
+     "current_debt": {
+      "accn": "0001108524-26-000060",
+      "end": "2025-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "LongTermDebtCurrent",
+      "val": 0
+     },
+     "da": {
+      "accn": "0001108524-26-000060",
+      "end": "2025-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-02-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 1000000000
+     },
+     "diluted_eps": {
+      "accn": "0001108524-26-000060",
+      "end": "2025-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-02-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 6.36
+     },
+     "diluted_shares": {
+      "accn": "0001108524-26-000060",
+      "end": "2025-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-02-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 974000000
+     },
+     "equity": {
+      "accn": "0001108524-26-000060",
+      "end": "2025-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 61173000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001108524-26-000060",
+      "end": "2025-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 8433000000
+     },
+     "repurchase": {
+      "accn": "0001108524-26-000060",
+      "end": "2025-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-02-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 7829000000
+     },
+     "sbc": {
+      "accn": "0001108524-26-000060",
+      "end": "2025-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-02-01",
+      "tag": "ShareBasedCompensation",
+      "val": 3183000000
+     }
+    },
+    "v2_period_end": "2025-01-31"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-02",
+   "source_id": "src-37edd4e3b2f091ac",
+   "ticker": "CRM",
+   "title": "SEC supplemental annual facts 2025-01-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001108524.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001108524-25-000006",
+      "end": "2024-01-31",
+      "filed": "2025-03-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 8472000000
+     },
+     "current_debt": {
+      "accn": "0001108524-25-000006",
+      "end": "2024-01-31",
+      "filed": "2025-03-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2025,
+      "tag": "LongTermDebtCurrent",
+      "val": 999000000
+     },
+     "da": {
+      "accn": "0001108524-26-000060",
+      "end": "2024-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-02-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 1100000000
+     },
+     "diluted_eps": {
+      "accn": "0001108524-26-000060",
+      "end": "2024-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-02-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 4.2
+     },
+     "diluted_shares": {
+      "accn": "0001108524-26-000060",
+      "end": "2024-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-02-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 984000000
+     },
+     "equity": {
+      "accn": "0001108524-26-000060",
+      "end": "2024-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 59646000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001108524-25-000006",
+      "end": "2024-01-31",
+      "filed": "2025-03-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2025,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 8427000000
+     },
+     "repurchase": {
+      "accn": "0001108524-26-000060",
+      "end": "2024-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-02-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 7620000000
+     },
+     "sbc": {
+      "accn": "0001108524-26-000060",
+      "end": "2024-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-02-01",
+      "tag": "ShareBasedCompensation",
+      "val": 2787000000
+     }
+    },
+    "v2_period_end": "2024-01-31"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-02",
+   "source_id": "src-41fcd05a274d3078",
+   "ticker": "CRM",
+   "title": "SEC supplemental annual facts 2024-01-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001108524.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001108524-24-000005",
+      "end": "2023-01-31",
+      "filed": "2024-03-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2024,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 7016000000
+     },
+     "current_debt": {
+      "accn": "0001108524-24-000005",
+      "end": "2023-01-31",
+      "filed": "2024-03-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2024,
+      "tag": "LongTermDebtCurrent",
+      "val": 1182000000
+     },
+     "da": {
+      "accn": "0001108524-25-000006",
+      "end": "2023-01-31",
+      "filed": "2025-03-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2025,
+      "start": "2022-02-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 903000000
+     },
+     "diluted_eps": {
+      "accn": "0001108524-25-000006",
+      "end": "2023-01-31",
+      "filed": "2025-03-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2025,
+      "start": "2022-02-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 0.21
+     },
+     "diluted_shares": {
+      "accn": "0001108524-25-000006",
+      "end": "2023-01-31",
+      "filed": "2025-03-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2025,
+      "start": "2022-02-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 997000000
+     },
+     "equity": {
+      "accn": "0001108524-26-000060",
+      "end": "2023-01-31",
+      "filed": "2026-03-02",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 58359000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001108524-24-000005",
+      "end": "2023-01-31",
+      "filed": "2024-03-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2024,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 9419000000
+     },
+     "repurchase": {
+      "accn": "0001108524-25-000006",
+      "end": "2023-01-31",
+      "filed": "2025-03-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2025,
+      "start": "2022-02-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 4000000000
+     },
+     "sbc": {
+      "accn": "0001108524-25-000006",
+      "end": "2023-01-31",
+      "filed": "2025-03-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2025,
+      "start": "2022-02-01",
+      "tag": "ShareBasedCompensation",
+      "val": 3279000000
+     }
+    },
+    "v2_period_end": "2023-01-31"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-02",
+   "source_id": "src-eda59cd7684fc9c8",
+   "ticker": "CRM",
+   "title": "SEC supplemental annual facts 2023-01-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001108524.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 95209000000,
+    "capex": 717000000,
+    "cfo": 6000000000,
+    "equity": 58131000000,
+    "liabilities": 37078000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 1444000000,
+    "operating_income": 548000000,
+    "period_end": "2022-01-31",
+    "period_start": "2021-02-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001108524-23-000011",
+      "end": "2022-01-31",
+      "filed": "2023-03-08",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001108524-24-000005",
+      "end": "2022-01-31",
+      "filed": "2024-03-06",
+      "form": "10-K",
+      "start": "2021-02-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001108524-24-000005",
+      "end": "2022-01-31",
+      "filed": "2024-03-06",
+      "form": "10-K",
+      "start": "2021-02-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001108524-25-000006",
+      "end": "2022-01-31",
+      "filed": "2025-03-05",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001108524-23-000011",
+      "end": "2022-01-31",
+      "filed": "2023-03-08",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001108524-24-000005",
+      "end": "2022-01-31",
+      "filed": "2024-03-06",
+      "form": "10-K",
+      "start": "2021-02-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001108524-24-000005",
+      "end": "2022-01-31",
+      "filed": "2024-03-06",
+      "form": "10-K",
+      "start": "2021-02-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001108524-24-000005",
+      "end": "2022-01-31",
+      "filed": "2024-03-06",
+      "form": "10-K",
+      "start": "2021-02-01",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+     }
+    },
+    "revenue": 26492000000
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": "2025-03-05",
+   "source_id": "src-72edb3a9c8773dc1",
+   "ticker": "CRM",
+   "title": "연간 재무 2022-01-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001108524-23-000011",
+      "end": "2022-01-31",
+      "filed": "2023-03-08",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2023,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 5464000000
+     },
+     "current_debt": {
+      "accn": "0001108524-23-000011",
+      "end": "2022-01-31",
+      "filed": "2023-03-08",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2023,
+      "tag": "LongTermDebtCurrent",
+      "val": 4000000
+     },
+     "da": {
+      "accn": "0001108524-24-000005",
+      "end": "2022-01-31",
+      "filed": "2024-03-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2024,
+      "start": "2021-02-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 678000000
+     },
+     "diluted_eps": {
+      "accn": "0001108524-24-000005",
+      "end": "2022-01-31",
+      "filed": "2024-03-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2024,
+      "start": "2021-02-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 1.48
+     },
+     "diluted_shares": {
+      "accn": "0001108524-24-000005",
+      "end": "2022-01-31",
+      "filed": "2024-03-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2024,
+      "start": "2021-02-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 974000000
+     },
+     "equity": {
+      "accn": "0001108524-25-000006",
+      "end": "2022-01-31",
+      "filed": "2025-03-05",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 58131000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001108524-23-000011",
+      "end": "2022-01-31",
+      "filed": "2023-03-08",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2023,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 10592000000
+     },
+     "repurchase": {
+      "accn": "0001108524-24-000005",
+      "end": "2022-01-31",
+      "filed": "2024-03-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2024,
+      "start": "2021-02-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 0
+     },
+     "sbc": {
+      "accn": "0001108524-24-000005",
+      "end": "2022-01-31",
+      "filed": "2024-03-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2024,
+      "start": "2021-02-01",
+      "tag": "ShareBasedCompensation",
+      "val": 2779000000
+     }
+    },
+    "v2_period_end": "2022-01-31"
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": "2025-03-05",
+   "source_id": "src-997646c98263d110",
+   "ticker": "CRM",
+   "title": "SEC supplemental annual facts 2022-01-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001108524.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "sec_sic": 7372
+   },
+   "fetched_at": "2026-12-09T08:08:38.236395+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-34870b5fb7e57274",
+   "ticker": "CRM",
+   "title": "SEC industry classification",
+   "url": "https://data.sec.gov/submissions/CIK0001108524.json",
+   "verified": false
+  }
+ ],
+ "ticker": "CRM"
+}
