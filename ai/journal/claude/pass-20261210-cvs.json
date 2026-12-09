@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261210-cvs",
+ "kind": "passed",
+ "ticker": "CVS",
+ "baseline": {
+  "ticker": "CVS",
+  "date": "2026-12-08",
+  "close": 83.30999755859375,
+  "source_id": "src-b7904632aba8ca26"
+ },
+ "reason": "12/8 종가 83.31달러, 12개월 +6.5퍼센트. 정량 56.7로 70 미달이다. FCF 수익률 7.67퍼센트와 FCF 전환 100은 싸 보이는 쪽인데 영업이익률 점수가 4.6에 부채 점수 21로 마진과 재무 쪽이 받쳐주지 않는다. 가치 대비 가격이 싸다는 근거는 FCF 하나뿐이라 점수 통과 기준에 못 미쳐 제외. 반대 근거는 FCF 수익률 7.67퍼센트가 유지되면 놓친 기회가 된다는 점.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-10",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-08",
+  "close": 665.8800048828125,
+  "source_id": "src-bc41d588391c294f"
+ },
+ "statement": "CVS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
