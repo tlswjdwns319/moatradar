@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261210-crm",
+ "kind": "passed",
+ "ticker": "CRM",
+ "baseline": {
+  "ticker": "CRM",
+  "date": "2026-12-09",
+  "close": 174.77000427246094,
+  "source_id": "src-c8b07f781b864964"
+ },
+ "reason": "12/9 종가 174.77달러(직전 183.38, -4.7퍼센트), 주식수 7.96억주면 시총 약 1391억달러다. FY26 FCF에서 주식보상을 뺀 109억달러(팩 밖 확인분)는 7.8퍼센트, 순부채 약 320억달러를 더하면 6.4퍼센트로 보유 ADBE의 9.8퍼센트보다 낮다. ADBE의 성장 안내 급감으로 같은 AI 대체 위험이 커져 개인과 공동 모두 제외. 반대 근거는 팩 정량 80.5와 낮아진 가격.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-10",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-09",
+  "close": 666.0800170898438,
+  "source_id": "src-af44acf5f24b5e68"
+ },
+ "statement": "CRM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
