@@ -163,8 +163,15 @@ def observations(ai_root, data_root, account, today, known=None):
         k = (o["ticker"], o["made_at"])
         if k not in best or (o["kind"] == "hypothesis" and best[k]["kind"] != "hypothesis"):
             best[k] = o
-    skipped += len(obs) - len(best)
-    obs = sorted(best.values(), key=lambda o: (o["matured_at"], o["id"]))
+    # 날짜가 달라도 같은 종목의 평가 기간이 겹치면(매일 반복한 제외 기록 등) 같은 가격 흐름을 다시 세는 것이라 하나만 센다.
+    # 만기 순으로 고르므로 새 관측이 늘어도 먼저 센 관측은 그대로다.
+    kept, last_end = [], {}
+    for o in sorted(best.values(), key=lambda o: (o["matured_at"], o["made_at"], o["id"])):
+        if o["made_at"] >= last_end.get(o["ticker"], ""):
+            kept.append(o)
+            last_end[o["ticker"]] = o["matured_at"]
+    skipped += len(obs) - len(kept)
+    obs = sorted(kept, key=lambda o: (o["matured_at"], o["id"]))
     return obs, skipped
 
 

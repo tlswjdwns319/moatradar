@@ -210,6 +210,23 @@ def test_same_ticker_same_day_counts_once_and_currency_mismatch_is_skipped(tmp_p
     assert [o["id"] for o in obs2] == ["h1"] and sk >= 1          # 원화 종목 vs 달러 기준은 학습에서 제외
 
 
+def test_overlapping_windows_of_the_same_ticker_count_once(tmp_path, monkeypatch):
+    monkeypatch.setattr(S, "PASSED_HORIZON_DAYS", 30)
+    data, ai = tmp_path / "data", tmp_path / "ai"
+    (ai / "journal" / "claude").mkdir(parents=True)
+    days = ["2026-11-01", "2026-11-02", "2026-11-03", "2026-12-05", "2026-12-06", "2026-12-07", "2027-01-10"]
+    for i, d in enumerate(days):
+        pack(data, d, "AAA", [mitem("AAA", f"a{i}", d, 100.0 + i, ret_12m=0.4, ret_1m=0.05, high52=120.0, low52=60.0)])
+        pack(data, d, "VOO", [mitem("VOO", f"v{i}", d, 500.0)])
+    for i in (0, 1, 2, 3):                                                                      # 11월 1, 2, 3일은 같은 기간을 거의 그대로 겹쳐 보는 반복 제외, 12/5는 새 기간
+        e = entry(f"p{i}", "claude", "passed", "AAA", days[i], f"a{i}", 100.0 + i, f"v{i}", 500.0)
+        json.dump(e, open(ai / "journal" / "claude" / f"p{i}.json", "w"))
+    obs, skipped = S.observations(str(ai), str(data), "claude", date(2027, 1, 15), E.known_ids(str(data)))
+    assert [o["id"] for o in obs] == ["p0", "p3"] and skipped == 2
+    early, _ = S.observations(str(ai), str(data), "claude", date(2026, 12, 6), E.known_ids(str(data)))
+    assert [o["id"] for o in early] == ["p0"]                                                   # 나중에 만기가 늘어도 이미 센 관측은 바뀌지 않는다
+
+
 def fin_sec(ticker, period_end, filed, fetched, rev=1000.0, op=200.0, cfo=300.0, capex=50.0, liab=400.0, eq=200.0, mixed=False, sid="f1"):
     return {"source_id": sid, "kind": "financial", "ticker": ticker, "fetched_at": fetched, "published_at": period_end,
             "data": {"revenue": rev, "operating_income": op, "cfo": cfo, "capex": capex, "liabilities": liab, "equity": eq, "period_end": period_end, "mixed_periods": mixed,
