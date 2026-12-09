@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261209-gild",
+ "kind": "passed",
+ "ticker": "GILD",
+ "baseline": {
+  "ticker": "GILD",
+  "date": "2026-12-08",
+  "close": 171.72000122070312,
+  "source_id": "src-2acc197f07b58cca"
+ },
+ "reason": "12/8 종가 171.72달러, 12개월 +43.9퍼센트. 정량 null(51.4에서 71.4)이고 총부채 항목이 팩에 없다. FCF 수익률 4.25퍼센트로 가치 점수 22.5에 그친다. 반대 근거는 영업이익률 만점, FCF 전환 92.6점, FCF 흑자 연속이라는 점. 부채를 못 재고 가격도 싸지 않아 개인과 공동 미국 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-09",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-08",
+  "close": 665.8800048828125,
+  "source_id": "src-bc41d588391c294f"
+ },
+ "statement": "GILD를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
