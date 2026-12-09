@@ -4,19 +4,19 @@
    "benchmarks": {
     "VOO": {
      "from": "2026-11-27",
-     "return_pct": -1.89,
-     "to": "2026-12-08"
+     "return_pct": -1.66,
+     "to": "2026-12-09"
     },
     "VT": {
      "from": "2026-11-27",
-     "return_pct": -1.29,
-     "to": "2026-12-08"
+     "return_pct": -1.0,
+     "to": "2026-12-09"
     },
     "since": "2026-11-27"
    },
-   "cash_krw": 7564310,
-   "equity_krw": 9966765,
-   "fills": 35,
+   "cash_krw": 7378361,
+   "equity_krw": 9966954,
+   "fills": 36,
    "history": [
     {
      "date": "2026-11-25",
@@ -80,7 +80,7 @@
     },
     {
      "date": "2026-12-09",
-     "equity_krw": 9966765,
+     "equity_krw": 9966954,
      "return_pct": -0.33,
      "valuation_complete": true
     }
@@ -125,19 +125,35 @@
      "market": "US",
      "shares": 0.3182128670179557,
      "ticker": "ADBE",
-     "value_krw": 92679
+     "value_krw": 89978
     },
     {
-     "avg_cost_krw": 889719.88,
+     "avg_cost_krw": 888703.74,
      "currency": "USD",
      "market": "US",
-     "shares": 1.4245618583051072,
+     "shares": 1.6352187236816733,
      "ticker": "VOO",
-     "value_krw": 1252496
+     "value_krw": 1441336
     }
    ],
    "receivables_krw": 0,
    "recent_trades": [
+    {
+     "amount_krw": 185764.0,
+     "currency": "USD",
+     "date": "2026-12-09",
+     "effective_at": "2026-12-09T14:49:26.619659+00:00",
+     "fee_krw": 185.764,
+     "fill_id": "fill-3e4d4871475eaed6",
+     "market": "US",
+     "observed_at": "2026-12-09T00:44:24.972494+00:00",
+     "price_krw": 881832.166580149,
+     "received_at": "2026-12-09T00:44:24.946598+00:00",
+     "recorded_at": "2026-12-09T14:49:14.621430+00:00",
+     "shares": 0.21065686537656603,
+     "side": "buy",
+     "ticker": "VOO"
+    },
     {
      "amount_krw": 49537.0,
      "currency": "KRW",
@@ -601,22 +617,6 @@
      "shares": 0.20947859403631516,
      "side": "buy",
      "ticker": "214450.KQ"
-    },
-    {
-     "amount_krw": 99985.43375447446,
-     "currency": "USD",
-     "date": "2026-11-27",
-     "effective_at": "2026-11-27T16:37:12.396545+00:00",
-     "fee_krw": 99.98543375447447,
-     "fill_id": "fill-66abe6cbaaae8d0e",
-     "market": "US",
-     "observed_at": "2026-11-27T15:28:09.036352+00:00",
-     "price_krw": 314209.2734698645,
-     "received_at": "2026-11-27T15:28:09.008994+00:00",
-     "recorded_at": "2026-11-27T16:37:12.396545+00:00",
-     "shares": 0.3182128670179557,
-     "side": "buy",
-     "ticker": "ADBE"
     }
    ],
    "rejects": 9,
@@ -740,7 +740,7 @@
      "range_position": 0.25
     }
    },
-   "vs_voo_pp": 1.56
+   "vs_voo_pp": 1.33
   },
   "gpt": {
    "benchmarks": null,
@@ -1070,17 +1070,17 @@
  "benchmarks": {
   "VOO": {
    "from": "2026-11-27",
-   "return_pct": -1.89,
-   "to": "2026-12-08"
+   "return_pct": -1.64,
+   "to": "2026-12-09"
   },
   "VT": {
    "from": "2026-11-27",
-   "return_pct": -1.29,
-   "to": "2026-12-08"
+   "return_pct": -0.99,
+   "to": "2026-12-09"
   },
   "since": "2026-11-27"
  },
- "generated_at": "2026-12-09T09:10:08.488425+00:00",
+ "generated_at": "2026-12-09T14:49:14.621430+00:00",
  "history": [
   {
    "accounts": {
@@ -1290,7 +1290,7 @@
   {
    "accounts": {
     "claude": {
-     "equity_krw": 9966765,
+     "equity_krw": 9966954,
      "return_pct": -0.33,
      "valuation_complete": true
     },
@@ -1306,7 +1306,7 @@
     }
    },
    "date": "2026-12-09",
-   "voo_return_pct": -1.89
+   "voo_return_pct": -1.64
   }
  ]
 }
