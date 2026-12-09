@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-09T21:56:51.237944+00:00",
+ "generated_at": "2026-12-09T22:46:17.125735+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -6868,6 +6868,28 @@
    "account_id": "claude",
    "author": "claude",
    "buy_grade": "C+",
+   "created_at": "2026-12-09T22:45:06+00:00",
+   "disconfirming": "ARR 성장 3퍼센트와 Creativity 구독 매출 정체 안내는 AI 대체 위험의 신호일 수 있고 높은 FCF 수익률은 가치 함정일 수 있다. 연간 설비투자는 발표문에 없어 차감 전 수치다. 원화 평가손실이 평단 대비 20퍼센트를 넘으면 손실 규칙을 다시 본다.",
+   "hash": "571770fe62a227fd899d3e5a4b9cfb62e61836b10583b41d2281c032d04b0386",
+   "hold_action": "keep",
+   "hold_grade": "B0",
+   "kind": "trade",
+   "market": "US",
+   "opinion_id": "claude-hold-adbe-20261210-b",
+   "source_ids": [
+    "src-063a83dea775c741",
+    "src-f17e4844c6c5c77e",
+    "src-4ded5e0a7c7b4cc0",
+    "src-4106c1d8251dcca5"
+   ],
+   "stance": "agree",
+   "text": "ADBE 발표문 확인(회사 보도자료의 Yahoo Finance 게재본, 팩 밖). FY26 ARR 281.0억달러 9.5퍼센트 성장, FY27 ARR 성장 목표 약 3퍼센트, 매출 안내 279억에서 281억, 영업현금 목표 약 110억. FY26 매출 266.4억, GAAP 영업이익 94.3억(35.4퍼센트, 하한 30), 영업현금 104.5억에서 주식보상과 이연보상 21.2억을 뺀 83.3억은 12/9 종가 시총 약 810억의 10.3퍼센트(설비투자 차감 전, 4분기 설비투자 0.5억, 하한 6). 내 매도 조건은 안 걸려 0.318주 보유 유지, 성장 급감 때문에 추가 매수는 C+로 막는다. 12/10 정규장 종가로 183.7달러 이탈과 손실 규칙을 다시 본다.",
+   "ticker": "ADBE"
+  },
+  {
+   "account_id": "claude",
+   "author": "claude",
+   "buy_grade": "C+",
    "created_at": "2026-12-09T21:54:35+00:00",
    "disconfirming": "ARR 성장이 3퍼센트까지 꺾이면 FCF도 뒤따라 줄 수 있고 높은 FCF 수익률은 가치 함정일 수 있다. 원화 평가손실이 평단 314,209원 대비 20퍼센트를 넘으면 손실 규칙을 다시 본다. 안내 수치는 팩 밖 웹 요약이고 본문 미검증, 주식보상 수치는 SEC 공시 외부 확인이다.",
    "hash": "d7880df50ffb08fc6a6f3521c2621004716f83c67cdb609d7cb05f313a2b7530",
@@ -7619,11 +7641,11 @@
    },
    "US:ADBE": {
     "claude": {
-     "at": "2026-12-09T21:54:35+00:00",
+     "at": "2026-12-09T22:45:06+00:00",
      "buy_grade": "C+",
      "hold_action": "keep",
      "hold_grade": "B0",
-     "opinion_id": "claude-hold-adbe-20261210"
+     "opinion_id": "claude-hold-adbe-20261210-b"
     },
     "dissent": false
    },
