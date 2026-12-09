@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T09:34:38.954864+00:00",
+ "built_at": "2026-12-09T21:44:36.509686+00:00",
  "items": [
   {
    "data": {},
@@ -189,6 +189,53 @@
    "ticker": "JEPI",
    "title": "This Covered Call ETF Has Been Paying Income Since 2014, Six Years Before JEPI Existed",
    "url": "https://247wallst.com/investing/etf/2026/11/30/this-covered-call-etf-has-been-paying-income-since-2014-six-years-before-jepi-existed/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T21:15:13+00:00",
+   "source_id": "src-d91ea114e06d24f3",
+   "ticker": "JEPI",
+   "title": "Was JEPI's Calm 2022 Worth About $242,000?",
+   "url": "https://www.trefis.com/stock/jepi/articles/632339/was-jepi-s-calm-2022-worth-about-242-000/2026-12-09?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T12:15:58+00:00",
+   "source_id": "src-92fb9397a5aed9da",
+   "ticker": "JEPI",
+   "title": "Living Off Savings? Keep JEPI Over JEPQ",
+   "url": "https://www.trefis.com/stock/jepq/articles/632422/living-off-savings-keep-jepi-over-jepq/2026-12-09?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 268342988.81708735,
+    "avg_vol20": 4755028.35,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 59.880001068115234,
+    "last_close": 56.47999954223633,
+    "last_date": "2026-12-09",
+    "low52": 54.25,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.0161992737789165,
+    "ret_1m": -0.019274190092213095,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "market",
+   "published_at": "2026-12-09",
+   "source_id": "src-1beba2b16da09f29",
+   "ticker": "JEPI",
+   "title": "시세 요약 2026-12-09",
+   "url": null,
    "verified": false
   }
  ],

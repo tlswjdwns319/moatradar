@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T09:34:38.954864+00:00",
+ "built_at": "2026-12-09T21:44:36.509686+00:00",
  "items": [
   {
    "data": {},
@@ -1190,6 +1190,119 @@
    "ticker": "VZ",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000732712.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T20:46:36+00:00",
+   "source_id": "src-c55aa3f85cac81b2",
+   "ticker": "VZ",
+   "title": "She’ll Inherit $400,000 From Her Mother at 60. Here’s the Monthly Dividend Paycheck It Can Add Without Touching the Principal",
+   "url": "https://247wallst.com/personal-finance/2026/12/09/shell-inherit-400000-from-her-mother-at-60-heres-the-monthly-dividend-paycheck-it-can-add-without-touching-the-principal/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T14:56:27+00:00",
+   "source_id": "src-60922e4a38c1e544",
+   "ticker": "VZ",
+   "title": "Fiber Overbuilders “Take 20% Market Share” in Year One, Then 10%, 6%, 4%, per Craig Moffett. Bad News for Comcast",
+   "url": "https://www.tikr.com/blog/fiber-overbuilders-take-20-market-share-in-year-one-then-10-6-4-per-craig-moffett-bad-news-for-comcast?ref=yahoofinance&tlnk=yf-261209-gwh9mffr&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T13:38:01+00:00",
+   "source_id": "src-51d2cd1f4c50dc4b",
+   "ticker": "VZ",
+   "title": "Broadcom (0.8% Yield) vs. Verizon (5.8% Yield): Which Dividend Stock Could Pay You More Over the Long Haul?",
+   "url": "https://www.fool.com/investing/2026/12/09/broadcom-0-8-yield-vs-verizon-5-8-yield-which-dividend-stock-could-pay-you-more-over-the-long-haul/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T13:00:06+00:00",
+   "source_id": "src-1ee33d06f4c49b98",
+   "ticker": "VZ",
+   "title": "Investors Heavily Search Verizon Communications Inc. (VZ): Here is What You Need to Know",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/investors-heavily-search-verizon-communications-130006326.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T13:00:00+00:00",
+   "source_id": "src-1adc366d93b760b8",
+   "ticker": "VZ",
+   "title": "Led By Disney+, Bundling Accelerates",
+   "url": "https://www.mediapost.com/publications/article/419887/bundling-grows-led-by-disney-bundled-with-hulu.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T11:30:29+00:00",
+   "source_id": "src-d8cf036bd140485c",
+   "ticker": "VZ",
+   "title": "Is T-Mobile Stock Worth More Than Its Rivals?",
+   "url": "https://www.trefis.com/stock/tmus/articles/632354/is-t-mobile-stock-worth-more-than-its-rivals/2026-12-09?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T10:43:21+00:00",
+   "source_id": "src-15a9dceff37bc29c",
+   "ticker": "VZ",
+   "title": "SpaceX says AT&T, Verizon and T-Mobile are 'freaked out' by Starlink Mobile",
+   "url": "https://finance.yahoo.com/markets/article/spacex-says-att-verizon-and-t-mobile-are-freaked-out-by-starlink-mobile-104321167.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T08:32:22+00:00",
+   "source_id": "src-87eef4942ec7e83d",
+   "ticker": "VZ",
+   "title": "SpaceX “Can’t Compete Without a Terrestrial Network,” Warns Verizon’s CEO. He Puts the Bill at Up to $500 Billion",
+   "url": "https://www.tikr.com/blog/spacex-cant-compete-without-a-terrestrial-network-warns-verizons-ceo-he-puts-the-bill-at-up-to-500-billion?ref=yahoofinance&tlnk=yf-261209-p44xhxqh&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 932385947.9281559,
+    "avg_vol20": 19767036.55,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 51.45000076293945,
+    "last_close": 48.400001525878906,
+    "last_date": "2026-12-09",
+    "low52": 38.90999984741211,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.21242494353445096,
+    "ret_1m": 0.050803301841514825,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "market",
+   "published_at": "2026-12-09",
+   "source_id": "src-1a7c40bf3e46efe7",
+   "ticker": "VZ",
+   "title": "시세 요약 2026-12-09",
+   "url": null,
    "verified": false
   }
  ],

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T09:34:38.954864+00:00",
+ "built_at": "2026-12-09T21:44:36.509686+00:00",
  "items": [
   {
    "data": {},
@@ -1357,6 +1357,108 @@
    "ticker": "MRK",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000310158.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T18:33:00+00:00",
+   "source_id": "src-c81577a36b74e217",
+   "ticker": "MRK",
+   "title": "Wall Street veteran thinks Merck's best days are ahead",
+   "url": "https://www.thestreet.com/investing/stocks/wall-street-veteran-thinks-mercks-best-days-are-ahead?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T18:19:41+00:00",
+   "source_id": "src-e0ce512d9edeedf4",
+   "ticker": "MRK",
+   "title": "Is Merck Stock Priced Right Against Its Rivals?",
+   "url": "https://www.trefis.com/stock/mrk/articles/632338/is-merck-stock-priced-right-against-its-rivals/2026-12-09?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T17:11:30+00:00",
+   "source_id": "src-e2930abb6059af6e",
+   "ticker": "MRK",
+   "title": "Merck (MRK) Completes Acquisition To Deepen Drug Manufacturing Quality Control",
+   "url": "https://finance.yahoo.com/healthcare/articles/merck-mrk-completes-acquisition-deepen-171130366.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T15:05:00+00:00",
+   "source_id": "src-73634fc627c68245",
+   "ticker": "MRK",
+   "title": "Merck Completes Acquisition of Rapid Micro Biosystems, Advancing Automation in Pharmaceutical Quality Control",
+   "url": "https://finance.yahoo.com/healthcare/articles/merck-completes-acquisition-rapid-micro-150500643.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T14:18:00+00:00",
+   "source_id": "src-b2e5b5a4f0580aa0",
+   "ticker": "MRK",
+   "title": "Merck's Keytruda Drives its 2026 Revenue Surge: What's Ahead?",
+   "url": "https://finance.yahoo.com/healthcare/articles/mercks-keytruda-drives-2026-revenue-141800615.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T13:12:00+00:00",
+   "source_id": "src-59d1558596f8e57e",
+   "ticker": "MRK",
+   "title": "Moderna's Stock Surges 88% in Three Months: Time to Invest or Exit?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/modernas-stock-surges-88-three-131200811.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T12:21:44+00:00",
+   "source_id": "src-7e8e1286c8293ad8",
+   "ticker": "MRK",
+   "title": "Moderna Is Up 770% in 2026 While Merck Is Only Up 37%: Which Is the Better Buy?",
+   "url": "https://www.tikr.com/blog/moderna-is-up-770-in-2026-while-merck-is-only-up-37-which-is-the-better-buy?ref=yahoofinance&tlnk=yf-261209-78g2q4f2&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1547177716.7473176,
+    "avg_vol20": 10962122.3,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 156.4499969482422,
+    "last_close": 141.91000366210938,
+    "last_date": "2026-12-09",
+    "low52": 97.62000274658203,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.4536980093158016,
+    "ret_1m": -0.04604726470604825,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "market",
+   "published_at": "2026-12-09",
+   "source_id": "src-a32a15be7a6264f5",
+   "ticker": "MRK",
+   "title": "시세 요약 2026-12-09",
+   "url": null,
    "verified": false
   }
  ],

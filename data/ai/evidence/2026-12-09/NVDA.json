@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T09:34:38.954864+00:00",
+ "built_at": "2026-12-09T21:44:36.509686+00:00",
  "items": [
   {
    "data": {},
@@ -1599,6 +1599,314 @@
    "ticker": "NVDA",
    "title": "Nvidia Fears Overshadow the FOMC: Market Analysis",
    "url": "https://finance.yahoo.com/video/nvidia-fears-overshadow-fomc-market-081624026.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T21:43:42+00:00",
+   "source_id": "src-1b60a7aeab478dc1",
+   "ticker": "NVDA",
+   "title": "OpenAI's growth may be stalling, but AI chip rental prices keep climbing",
+   "url": "https://finance.yahoo.com/video/openais-growth-may-be-stalling-but-ai-chip-rental-prices-keep-climbing-214342929.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T21:36:43+00:00",
+   "source_id": "src-03840be9c2ef66c9",
+   "ticker": "NVDA",
+   "title": "Dow Jones Futures: Nvidia 10-Q Filing, Broadcom Earnings In Focus After Stocks Rally Off Fed Lows",
+   "url": "https://finance.yahoo.com/m/e3fd8bc8-e33d-354f-938b-0eb574867919/dow-jones-futures%3A-nvidia.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T21:36:02+00:00",
+   "source_id": "src-1733e2e61e7675a7",
+   "ticker": "NVDA",
+   "title": "AI Productivity Gains Won’t Prevent More Rate Hikes, Fed Chair Says",
+   "url": "https://decrypt.co/384925/ai-productivity-gains-rate-hikes-fed?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T21:24:03+00:00",
+   "source_id": "src-925aeab63bdb77fc",
+   "ticker": "NVDA",
+   "title": "Deirdre Bosa on what the Fed's 25 bps hike means for AI stocks",
+   "url": "https://finance.yahoo.com/video/deirdre-bosa-on-what-the-feds-25-bps-hike-means-for-ai-stocks-212403622.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T20:56:10+00:00",
+   "source_id": "src-c5066875af179a18",
+   "ticker": "NVDA",
+   "title": "Update: US Equity Indexes Drop as Fed Guides to Policy Tightening Next Year, Investors Await Nvidia's Regulatory Filing",
+   "url": "https://finance.yahoo.com/economy/policy/articles/us-equity-indexes-drop-fed-205610573.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T20:50:01+00:00",
+   "source_id": "src-76360d0be91705b8",
+   "ticker": "NVDA",
+   "title": "Prediction: This Will Be Nvidia's Stock Price by the End of 2027",
+   "url": "https://www.fool.com/investing/2026/12/09/prediction-this-will-be-nvidia-s-stock-price-by-the-end-of-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T20:50:01+00:00",
+   "source_id": "src-25d5ca2d3772328b",
+   "ticker": "NVDA",
+   "title": "AMD, Broadcom, or Nvidia: Which AI Chip Stock Is the Best Buy for 2027?",
+   "url": "https://www.fool.com/investing/2026/12/09/amd-broadcom-or-nvidia-which-ai-chip-stock-is-the-best-buy-for-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T20:50:01+00:00",
+   "source_id": "src-382ac4f762d16d7d",
+   "ticker": "NVDA",
+   "title": "Prediction: This Will Be Anthropic's Stock Price by the End of 2027",
+   "url": "https://www.fool.com/investing/2026/12/09/prediction-this-will-be-anthropic-s-stock-price-by-the-end-of-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T20:50:00+00:00",
+   "source_id": "src-9ed3e87392af064f",
+   "ticker": "NVDA",
+   "title": "Rubio Distances Himself From Nvidia Scandal",
+   "url": "https://finance.yahoo.com/video/rubio-distances-himself-nvidia-scandal-205000491.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T20:42:39+00:00",
+   "source_id": "src-574edff1b2c55253",
+   "ticker": "NVDA",
+   "title": "Cathie Wood makes a surprising shift from Nvidia to AMD",
+   "url": "https://finance.yahoo.com/technology/articles/cathie-wood-makes-surprising-shift-204239804.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T20:42:21+00:00",
+   "source_id": "src-a19d93d4bbe1ba38",
+   "ticker": "NVDA",
+   "title": "Lisa Su Makes Bold Move in AMD's Battle With Nvidia",
+   "url": "https://finance.yahoo.com/technology/articles/lisa-su-makes-bold-move-204221706.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T20:42:04+00:00",
+   "source_id": "src-964303e331793e3f",
+   "ticker": "NVDA",
+   "title": "HSBC Sees Major Stock Market Shift Heading Into 2027",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/hsbc-sees-major-stock-market-204204028.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T20:41:50+00:00",
+   "source_id": "src-5f1006721144d0bd",
+   "ticker": "NVDA",
+   "title": "Citi Makes Surprising $270 Call on Oracle Stock",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/citi-makes-surprising-270-call-204150631.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T20:41:47+00:00",
+   "source_id": "src-743783f7e4734422",
+   "ticker": "NVDA",
+   "title": "Dear Investors, Oracle Stock Could Swing 15% Next Monday",
+   "url": "https://finance.yahoo.com/markets/options/articles/dear-investors-oracle-stock-could-204147644.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T20:41:22+00:00",
+   "source_id": "src-d08e497bd4120c14",
+   "ticker": "NVDA",
+   "title": "Sector Update: Tech Stocks Mixed Late Afternoon",
+   "url": "https://finance.yahoo.com/technology/ai/articles/sector-tech-stocks-mixed-afternoon-204122504.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 55649419213.517456,
+    "avg_vol20": 367582613.75,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 239.24000549316406,
+    "last_close": 132.82000732421875,
+    "last_date": "2026-12-09",
+    "low52": 125.52999877929688,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.27728801715945406,
+    "ret_1m": -0.2566182980612789,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "market",
+   "published_at": "2026-12-09",
+   "source_id": "src-247fb24d01e960a1",
+   "ticker": "NVDA",
+   "title": "시세 요약 2026-12-09",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0001045810-26-000101",
+      "end": "2026-10-25",
+      "filed": "2026-12-09",
+      "form": "10-Q",
+      "start": "2026-01-26",
+      "tag": "PaymentsToAcquireProductiveAssets"
+     },
+     "cfo": {
+      "accn": "0001045810-26-000101",
+      "end": "2026-10-25",
+      "filed": "2026-12-09",
+      "form": "10-Q",
+      "start": "2026-01-26",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0001045810-26-000101",
+      "end": "2026-10-25",
+      "filed": "2026-12-09",
+      "form": "10-Q",
+      "start": "2026-01-26",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001045810-26-000101",
+      "end": "2026-10-25",
+      "filed": "2026-12-09",
+      "form": "10-Q",
+      "start": "2026-01-26",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001045810-26-000101",
+      "end": "2026-10-25",
+      "filed": "2026-12-09",
+      "form": "10-Q",
+      "start": "2026-01-26",
+      "tag": "Revenues"
+     }
+    },
+    "shares_as_of": "2026-12-07",
+    "shares_outstanding": 24000000000,
+    "shares_provenance": {
+     "accn": "0001045810-26-000101",
+     "end": "2026-12-07",
+     "filed": "2026-12-09",
+     "form": "10-Q",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "capex": {
+      "end": "2026-10-25",
+      "start": "2026-01-26",
+      "val": 8856000000
+     },
+     "cfo": {
+      "end": "2026-10-25",
+      "start": "2026-01-26",
+      "val": 122675000000
+     },
+     "net_income": {
+      "end": "2026-10-25",
+      "start": "2026-01-26",
+      "val": 183297000000
+     },
+     "operating_income": {
+      "end": "2026-10-25",
+      "start": "2026-01-26",
+      "val": 194791000000
+     },
+     "revenue": {
+      "end": "2026-10-25",
+      "start": "2026-01-26",
+      "val": 293681000000
+     }
+    },
+    "ytd_quarter_end": "2026-10-25"
+   },
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "financial",
+   "published_at": "2026-12-09",
+   "source_id": "src-ec1945704b27e613",
+   "ticker": "NVDA",
+   "title": "주식수와 최근 10-Q 누계 2026-10-25 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-09",
+   "source_id": "src-7df06884e8c449b1",
+   "ticker": "NVDA",
+   "title": "10-Q 2026-12-09",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-09",
+   "source_id": "src-f2c8da607576c304",
+   "ticker": "NVDA",
+   "title": "8-K 2026-12-09",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm",
    "verified": false
   }
  ],

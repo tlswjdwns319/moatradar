@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T09:34:38.954864+00:00",
+ "built_at": "2026-12-09T21:44:36.509686+00:00",
  "items": [
   {
    "data": {
@@ -1439,6 +1439,141 @@
    "ticker": "HPQ",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000047217.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T21:31:00+00:00",
+   "source_id": "src-f08b45e92ab20889",
+   "ticker": "HPQ",
+   "title": "PayPal Stock (PYPL) Could Benefit from Higher Margins in 2027",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/paypal-stock-pypl-could-benefit-213100341.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T20:30:00+00:00",
+   "source_id": "src-ad2e07aaeb763415",
+   "ticker": "HPQ",
+   "title": "HP Reinvents the Partner Experience with Agentic AI",
+   "url": "https://finance.yahoo.com/technology/ai/articles/hp-reinvents-partner-experience-agentic-203000062.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T20:30:00+00:00",
+   "source_id": "src-df421a52349fa8d2",
+   "ticker": "HPQ",
+   "title": "HP Amplify: HP Puts AI to Work Across the Intelligent Workplace",
+   "url": "https://finance.yahoo.com/technology/ai/articles/hp-amplify-hp-puts-ai-203000718.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T18:45:00+00:00",
+   "source_id": "src-75f19960929cc9b2",
+   "ticker": "HPQ",
+   "title": "HP Brings Trusted AI to Work with Connected Intelligence Across Devices, Security, and Management",
+   "url": "https://finance.yahoo.com/technology/ai/articles/hp-brings-trusted-ai-connected-184500256.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T18:45:00+00:00",
+   "source_id": "src-aaf23a6c5181c13b",
+   "ticker": "HPQ",
+   "title": "HP Brings AI Closer to Where Work Happens",
+   "url": "https://finance.yahoo.com/technology/ai/articles/hp-brings-ai-closer-where-184500614.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T18:45:00+00:00",
+   "source_id": "src-084a67ee677ee07f",
+   "ticker": "HPQ",
+   "title": "HP Introduces New AI-Powered Innovations to Help Organizations Manage Intelligent Workplaces",
+   "url": "https://finance.yahoo.com/technology/ai/articles/hp-introduces-ai-powered-innovations-184500198.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T18:45:00+00:00",
+   "source_id": "src-08f0f0af166363ef",
+   "ticker": "HPQ",
+   "title": "HP Launches HP Wolf for AI to Contain Rogue Agents and Shine a Light on Shadow AI",
+   "url": "https://finance.yahoo.com/technology/ai/articles/hp-launches-hp-wolf-ai-184500741.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T18:45:00+00:00",
+   "source_id": "src-47dcf4bdfee41480",
+   "ticker": "HPQ",
+   "title": "HP Advances Connected Work Experiences with HP IQ and HP Project Clarity",
+   "url": "https://finance.yahoo.com/technology/ai/articles/hp-advances-connected-experiences-hp-184500255.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T18:45:00+00:00",
+   "source_id": "src-6ff64db53f356eeb",
+   "ticker": "HPQ",
+   "title": "HP Brings AI to Document Work and Simplifies Enterprise Printer Management",
+   "url": "https://finance.yahoo.com/technology/ai/articles/hp-brings-ai-document-simplifies-184500885.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T13:52:33+00:00",
+   "source_id": "src-0589e5bb7cfef517",
+   "ticker": "HPQ",
+   "title": "HPQ vs DELL: growth momentum against valuation and income",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/hpq-vs-dell-growth-momentum-135233341.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 435843641.75250053,
+    "avg_vol20": 14538275.65,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 35.47999954223633,
+    "last_close": 31.110000610351562,
+    "last_date": "2026-12-09",
+    "low52": 18.200000762939453,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.22047865397006494,
+    "ret_1m": 0.10123895965846241,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "market",
+   "published_at": "2026-12-09",
+   "source_id": "src-9416177667e99907",
+   "ticker": "HPQ",
+   "title": "시세 요약 2026-12-09",
+   "url": null,
    "verified": false
   }
  ],

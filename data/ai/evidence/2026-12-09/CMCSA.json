@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T09:34:38.954864+00:00",
+ "built_at": "2026-12-09T21:44:36.509686+00:00",
  "items": [
   {
    "data": {},
@@ -1356,6 +1356,141 @@
    "ticker": "CMCSA",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001166691.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T21:15:16+00:00",
+   "source_id": "src-48b98b3ea18abb64",
+   "ticker": "CMCSA",
+   "title": "How Investors Are Reacting To Comcast (CMCSA) Planned Media Spinoff",
+   "url": "https://finance.yahoo.com/media-advertising/articles/investors-reacting-comcast-cmcsa-planned-211516376.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T21:04:13+00:00",
+   "source_id": "src-415cddbdadd3b2a6",
+   "ticker": "CMCSA",
+   "title": "Comcast’s Cavanagh pushes back on M&A rumors as NBCUniversal spinoff nears -report",
+   "url": "https://finance.yahoo.com/media-advertising/articles/comcast-cavanagh-pushes-back-m-210413454.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T19:58:44+00:00",
+   "source_id": "src-e910d3b24ff80652",
+   "ticker": "CMCSA",
+   "title": "AT&T’s CEO Just Sparked a Rally in Comcast and Charter Stock",
+   "url": "https://247wallst.com/investing/2026/12/09/atts-ceo-just-sparked-a-rally-in-comcast-and-charter-stock/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T17:18:57+00:00",
+   "source_id": "src-4bb9059f326485fa",
+   "ticker": "CMCSA",
+   "title": "Craig Moffett: One View Says “Back Up the Truck and Buy Cable Stocks.” Comcast Needs Fiber Builds to Slow",
+   "url": "https://www.tikr.com/blog/craig-moffett-one-view-says-back-up-the-truck-and-buy-cable-stocks-comcast-needs-fiber-builds-to-slow?ref=yahoofinance&tlnk=yf-261209-qv9jgq3r&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T14:56:27+00:00",
+   "source_id": "src-b57448d608d524b2",
+   "ticker": "CMCSA",
+   "title": "Fiber Overbuilders “Take 20% Market Share” in Year One, Then 10%, 6%, 4%, per Craig Moffett. Bad News for Comcast",
+   "url": "https://www.tikr.com/blog/fiber-overbuilders-take-20-market-share-in-year-one-then-10-6-4-per-craig-moffett-bad-news-for-comcast?ref=yahoofinance&tlnk=yf-261209-gwh9mffr&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T14:21:00+00:00",
+   "source_id": "src-97f7da25141493a7",
+   "ticker": "CMCSA",
+   "title": "What Triggered The Move In Comcast Stock?",
+   "url": "https://www.trefis.com/stock/cmcsa/articles/632543/what-triggered-the-move-in-comcast-stock/2026-12-09?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T14:15:00+00:00",
+   "source_id": "src-aa02ea687674d5b4",
+   "ticker": "CMCSA",
+   "title": "Xfinity and Comcast Business Fiber Internet Now Available in Five New Missouri Communities",
+   "url": "https://finance.yahoo.com/technology/articles/xfinity-comcast-business-fiber-internet-141500011.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T13:39:12+00:00",
+   "source_id": "src-82c3266c39b151ba",
+   "ticker": "CMCSA",
+   "title": "What Is Driving Lumen Stock?",
+   "url": "https://www.trefis.com/stock/lumn/articles/632541/what-is-driving-lumen-stock/2026-12-09?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T13:10:08+00:00",
+   "source_id": "src-fbb79ff2a6d8f956",
+   "ticker": "CMCSA",
+   "title": "The 3 Highest-Yielding Dividend Stocks Among David Einhorn’s Top Holdings",
+   "url": "https://www.tikr.com/blog/the-3-highest-yielding-dividend-stocks-among-david-einhorns-top-holdings-2?ref=yahoofinancedividend&tlnk=yf-261209-2836q826&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T12:52:59+00:00",
+   "source_id": "src-e5e456b75cd1e55a",
+   "ticker": "CMCSA",
+   "title": "What Has Comcast Stopped Telling Shareholders?",
+   "url": "https://www.trefis.com/stock/cmcsa/articles/632479/what-has-comcast-stopped-telling-shareholders/2026-12-09?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 732630487.7595792,
+    "avg_vol20": 28755601.85,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 32.47999954223633,
+    "last_close": 27.170000076293945,
+    "last_date": "2026-12-09",
+    "low52": 20.65999984741211,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.051138195820124244,
+    "ret_1m": 0.1085271245439503,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "market",
+   "published_at": "2026-12-09",
+   "source_id": "src-edb7d28a6dd24a12",
+   "ticker": "CMCSA",
+   "title": "시세 요약 2026-12-09",
+   "url": null,
    "verified": false
   }
  ],

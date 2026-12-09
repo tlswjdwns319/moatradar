@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T09:34:38.954864+00:00",
+ "built_at": "2026-12-09T21:44:36.509686+00:00",
  "items": [
   {
    "data": {},
@@ -1534,6 +1534,97 @@
    "ticker": "QCOM",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000804328.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T19:48:59+00:00",
+   "source_id": "src-64d7cca5c4a217be",
+   "ticker": "QCOM",
+   "title": "Applied Materials vs. Qualcomm: Which Stock Is a Better Buy for 2027?",
+   "url": "https://www.fool.com/coverage/better-buy/2026/12/09/applied-materials-vs-qualcomm-which-stock-is-a-better-buy-for-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T17:35:00+00:00",
+   "source_id": "src-1d69a16261ab0d57",
+   "ticker": "QCOM",
+   "title": "Three Lessons From the Field as Afterschool Educators Bring AI Literacy to Life",
+   "url": "https://finance.yahoo.com/technology/ai/articles/three-lessons-field-afterschool-educators-173500616.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T17:08:23+00:00",
+   "source_id": "src-e6430671faa510a4",
+   "ticker": "QCOM",
+   "title": "Photronics Sinks 22% on Weak Outlook as CEO Blames “Tight Memory Conditions”",
+   "url": "https://www.tikr.com/blog/photronics-sinks-22-on-weak-outlook-as-ceo-blames-tight-memory-conditions?ref=yahoofinance&tlnk=yf-261209-8x9jj7cm&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T15:22:19+00:00",
+   "source_id": "src-772e532dfd7bc76d",
+   "ticker": "QCOM",
+   "title": "Should You Buy Qualcomm Stock Now Or Wait?",
+   "url": "https://www.trefis.com/stock/qcom/articles/632470/should-you-buy-qualcomm-stock-now-or-wait-2/2026-12-09?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T14:38:00+00:00",
+   "source_id": "src-5e7572bd0d94dc2e",
+   "ticker": "QCOM",
+   "title": "AI Audio and Video SoC Market Forecast to Grow from $11.4 Billion (2025) to $160.0 Billion by 2032, Profiling Qualcomm, MediaTek, Ambarella, Broadcom & 16 Other Key Players",
+   "url": "https://finance.yahoo.com/technology/ai/articles/ai-audio-video-soc-market-143800907.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T13:37:00+00:00",
+   "source_id": "src-efc20b1fc6d534f9",
+   "ticker": "QCOM",
+   "title": "TSM vs. Qualcomm: Which Chip Stock Has More Growth Potential?",
+   "url": "https://finance.yahoo.com/technology/articles/tsm-vs-qualcomm-chip-stock-133700304.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 2035766975.963707,
+    "avg_vol20": 12274051.25,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 251.02000427246094,
+    "last_close": 160.97000122070312,
+    "last_date": "2026-12-09",
+    "low52": 124.06999969482422,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.11656882010063385,
+    "ret_1m": -0.06123520105703617,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "market",
+   "published_at": "2026-12-09",
+   "source_id": "src-5fffb1c15eafac71",
+   "ticker": "QCOM",
+   "title": "시세 요약 2026-12-09",
+   "url": null,
    "verified": false
   }
  ],

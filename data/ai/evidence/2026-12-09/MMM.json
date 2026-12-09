@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T09:34:38.954864+00:00",
+ "built_at": "2026-12-09T21:44:36.509686+00:00",
  "items": [
   {
    "data": {
@@ -1448,6 +1448,42 @@
    "ticker": "MMM",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000066740.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T13:04:58+00:00",
+   "source_id": "src-dce766ee51788aba",
+   "ticker": "MMM",
+   "title": "6 Dow Giants Quietly Turn October Breakouts Into Solid Gains",
+   "url": "https://finance.yahoo.com/m/4723fe8f-96d7-35dd-8db1-a5be1d84b512/6-dow-giants-quietly-turn.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 619408267.0116371,
+    "avg_vol20": 3318994.05,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 193.9499969482422,
+    "last_close": 192.72999572753906,
+    "last_date": "2026-12-09",
+    "low52": 141.1999969482422,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.16340692663899348,
+    "ret_1m": 0.021735623912397806,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "market",
+   "published_at": "2026-12-09",
+   "source_id": "src-93ce34327a133512",
+   "ticker": "MMM",
+   "title": "시세 요약 2026-12-09",
+   "url": null,
    "verified": false
   }
  ],

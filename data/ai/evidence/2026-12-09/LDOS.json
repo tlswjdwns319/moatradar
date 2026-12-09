@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T09:34:38.954864+00:00",
+ "built_at": "2026-12-09T21:44:36.509686+00:00",
  "items": [
   {
    "data": {},
@@ -1402,6 +1402,42 @@
    "ticker": "LDOS",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001336920.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T14:00:00+00:00",
+   "source_id": "src-c25a0a04880b613d",
+   "ticker": "LDOS",
+   "title": "Leidos to expand U.S. Navy undersea autonomy with Sea Dart production",
+   "url": "https://finance.yahoo.com/technology/articles/leidos-expand-u-navy-undersea-140000914.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 141671048.5404091,
+    "avg_vol20": 1068776.75,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 198.33999633789062,
+    "last_close": 142.38999938964844,
+    "last_date": "2026-12-09",
+    "low52": 100.0,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.243853214190909,
+    "ret_1m": 0.04883621943928884,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "market",
+   "published_at": "2026-12-09",
+   "source_id": "src-a48b59e43ab7c47b",
+   "ticker": "LDOS",
+   "title": "시세 요약 2026-12-09",
+   "url": null,
    "verified": false
   }
  ],

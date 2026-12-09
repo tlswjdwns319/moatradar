@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T09:34:38.954864+00:00",
+ "built_at": "2026-12-09T21:44:36.509686+00:00",
  "items": [
   {
    "data": {
@@ -189,6 +189,42 @@
    "ticker": "GPIX",
    "title": "How Much Do You Need at 61 to Replace a $150,000 Salary With Dividends?",
    "url": "https://247wallst.com/personal-finance/2026/10/24/how-much-do-you-need-at-61-to-replace-a-150000-salary-with-dividends/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T21:15:13+00:00",
+   "source_id": "src-1d49154b67e84dc6",
+   "ticker": "GPIX",
+   "title": "Was JEPI's Calm 2022 Worth About $242,000?",
+   "url": "https://www.trefis.com/stock/jepi/articles/632339/was-jepi-s-calm-2022-worth-about-242-000/2026-12-09?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 80038357.9299759,
+    "avg_vol20": 1517931.2,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 56.66999816894531,
+    "last_close": 52.41999816894531,
+    "last_date": "2026-12-09",
+    "low52": 48.68000030517578,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.008323920475326041,
+    "ret_1m": -0.038870603428583284,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "market",
+   "published_at": "2026-12-09",
+   "source_id": "src-d63bcf4f87267f64",
+   "ticker": "GPIX",
+   "title": "시세 요약 2026-12-09",
+   "url": null,
    "verified": false
   }
  ],

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T09:34:38.954864+00:00",
+ "built_at": "2026-12-09T21:44:36.509686+00:00",
  "items": [
   {
    "data": {},
@@ -1464,6 +1464,152 @@
    "ticker": "CRM",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001108524.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T20:59:00+00:00",
+   "source_id": "src-812aa13112f19a7e",
+   "ticker": "CRM",
+   "title": "Braze revenue grows 24% as Salesforce takeover offer puts focus on deal completion, UBS says",
+   "url": "https://www.proactiveinvestors.com/companies/news/1103271/braze-revenue-grows-24-as-salesforce-takeover-offer-puts-focus-on-deal-completion-ubs-says-1103271.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T20:26:18+00:00",
+   "source_id": "src-b21a5160e9b796f3",
+   "ticker": "CRM",
+   "title": "Braze earnings analysis: questions answered and next catalysts",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/braze-earnings-analysis-questions-answered-202618188.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T20:20:05+00:00",
+   "source_id": "src-e09bfe88ce7eda3a",
+   "ticker": "CRM",
+   "title": "Stock Market Today: Nasdaq Slumps On Hawkish Warsh Comments; These Software Stocks Tumble (Live Coverage)",
+   "url": "https://finance.yahoo.com/m/a2a43f41-6242-376e-8a19-f71f91ed563c/stock-market-today%3A-nasdaq.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T19:43:00+00:00",
+   "source_id": "src-829327604d16bfc5",
+   "ticker": "CRM",
+   "title": "Certinia Named a Leader in IDC MarketScape for Worldwide Professional Services Automation (PSA) Agents",
+   "url": "https://finance.yahoo.com/technology/ai/articles/certinia-named-leader-idc-marketscape-194300284.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T17:03:10+00:00",
+   "source_id": "src-bb23fb84f046e5cd",
+   "ticker": "CRM",
+   "title": "Palantir Stock Has Another 50% Rally Potential",
+   "url": "https://247wallst.com/investing/2026/12/09/palantir-stock-has-another-50-rally-potential/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T15:37:00+00:00",
+   "source_id": "src-4be8382ff0c03372",
+   "ticker": "CRM",
+   "title": "Google Cloud and Salesforce Launch Geminiforce so Sellers Can Prep, Pitch, and Follow Up Without Switching Apps",
+   "url": "https://finance.yahoo.com/technology/ai/articles/google-cloud-salesforce-launch-geminiforce-153700644.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T14:44:00+00:00",
+   "source_id": "src-a8704f0fccc74198",
+   "ticker": "CRM",
+   "title": "Emma and Windfall Partner to Connect Donor Insights to Email and SMS Outreach Through the CRM",
+   "url": "https://finance.yahoo.com/small-business/articles/emma-windfall-partner-connect-donor-144400199.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T13:00:00+00:00",
+   "source_id": "src-9bfd75247b7fab45",
+   "ticker": "CRM",
+   "title": "CData and DBeaver Expand Partnership, Bringing CData Drivers to DBeaver PRO",
+   "url": "https://finance.yahoo.com/technology/ai/articles/cdata-dbeaver-expand-partnership-bringing-130000712.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T13:00:00+00:00",
+   "source_id": "src-0a5aa8d1f6f850cb",
+   "ticker": "CRM",
+   "title": "CFOs Talk Up AI Agents but Stay Quiet on Job Cuts, Datarails Study Finds",
+   "url": "https://finance.yahoo.com/technology/ai/articles/cfos-talk-ai-agents-stay-130000394.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T12:50:00+00:00",
+   "source_id": "src-2c3d12559dbbf933",
+   "ticker": "CRM",
+   "title": "Is Now the Right Time to Invest in Software ETFs Ahead of 2027?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/now-time-invest-software-etfs-125000951.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T11:43:17+00:00",
+   "source_id": "src-24ec53a43515b64e",
+   "ticker": "CRM",
+   "title": "Can Salesforce's Cash Take Its Stock To $280?",
+   "url": "https://www.trefis.com/stock/crm/articles/632369/can-salesforce-s-cash-take-its-stock-to-280/2026-12-09?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1664177189.759339,
+    "avg_vol20": 8715262.15,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 266.2300109863281,
+    "last_close": 174.77000427246094,
+    "last_date": "2026-12-09",
+    "low52": 150.1199951171875,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.33849357987346174,
+    "ret_1m": -0.18688935383210414,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "market",
+   "published_at": "2026-12-09",
+   "source_id": "src-c8b07f781b864964",
+   "ticker": "CRM",
+   "title": "시세 요약 2026-12-09",
+   "url": null,
    "verified": false
   }
  ],

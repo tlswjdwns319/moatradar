@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T09:34:38.954864+00:00",
+ "built_at": "2026-12-09T21:44:36.509686+00:00",
  "items": [
   {
    "data": {
@@ -534,6 +534,64 @@
    "ticker": "005380.KS",
    "title": "시세 요약 2026-12-09",
    "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T18:00:00+00:00",
+   "source_id": "src-edbca183c6d6bc8f",
+   "ticker": "005380.KS",
+   "title": "Hyundai and Children's of Alabama Expand Efforts to Advance Child Passenger Safety",
+   "url": "https://finance.yahoo.com/healthcare/articles/hyundai-childrens-alabama-expand-efforts-180000617.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T13:14:23+00:00",
+   "source_id": "src-db25968fcab57b46",
+   "ticker": "005380.KS",
+   "title": "Motional’s Las Vegas launch marks key commercial test – GlobalData",
+   "url": "https://www.just-auto.com/news/motionals-las-vegas-launch-marks-key-commercial-test-globaldata/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 127335614650.0,
+    "avg_vol20": 471883.0,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 750000.0,
+    "last_close": 274500.0,
+    "last_date": "2026-12-09",
+    "low52": 247500.0,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.10586319218241047,
+    "ret_1m": -0.0018181818181818299,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "market",
+   "published_at": "2026-12-09",
+   "source_id": "src-e8a0e4ca4cbe78b9",
+   "ticker": "005380.KS",
+   "title": "시세 요약 2026-12-09",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-03T07:27:00+00:00",
+   "source_id": "src-78e5e04d4832169a",
+   "ticker": "005380.KS",
+   "title": "Hyundai Motor Completes Ulsan EV Plant, Leading Future Mobility Manufacturing Innovation",
+   "url": "https://finance.yahoo.com/technology/articles/hyundai-motor-completes-ulsan-ev-072700848.html?.tsrc=rss",
    "verified": false
   }
  ],

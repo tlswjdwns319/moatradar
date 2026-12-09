@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T09:34:38.954864+00:00",
+ "built_at": "2026-12-09T21:44:36.509686+00:00",
  "items": [
   {
    "data": {},
@@ -1308,6 +1308,75 @@
    "ticker": "TGT",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000027419.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T20:39:48+00:00",
+   "source_id": "src-d39c8efb3894b612",
+   "ticker": "TGT",
+   "title": "What Just Happened To Target Stock This Year?",
+   "url": "https://www.trefis.com/stock/tgt/articles/632374/what-just-happened-to-target-stock-this-year/2026-12-09?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T15:19:00+00:00",
+   "source_id": "src-20c5f742035cf275",
+   "ticker": "TGT",
+   "title": "How Investors Should Play Costco Stock Ahead of Q1 Earnings Report?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/investors-play-costco-stock-ahead-151900308.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T15:11:00+00:00",
+   "source_id": "src-8c020f91e086decd",
+   "ticker": "TGT",
+   "title": "Can Dollar Tree's Consumables Strength Offset Discretionary Weakness?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/dollar-trees-consumables-strength-offset-151100566.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T14:03:40+00:00",
+   "source_id": "src-982156b0b26349fe",
+   "ticker": "TGT",
+   "title": "Applegreen becomes 2nd US retailer to roll out popular UK candy brands",
+   "url": "https://www.cstoredive.com/news/applegreen-becomes-2nd-us-retailer-to-roll-out-mss-percy-pig-colin-candi/876747/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 781131854.2352417,
+    "avg_vol20": 4623563.2,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 178.6999969482422,
+    "last_close": 171.77000427246094,
+    "last_date": "2026-12-09",
+    "low52": 94.30000305175781,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.8153667225365391,
+    "ret_1m": 0.03538282454452202,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "market",
+   "published_at": "2026-12-09",
+   "source_id": "src-fb9a2f033cf20607",
+   "ticker": "TGT",
+   "title": "시세 요약 2026-12-09",
+   "url": null,
    "verified": false
   }
  ],

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T09:34:38.954864+00:00",
+ "built_at": "2026-12-09T21:44:36.509686+00:00",
  "items": [
   {
    "data": {},
@@ -1449,6 +1449,64 @@
    "ticker": "KHC",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001637459.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T13:52:55+00:00",
+   "source_id": "src-656b783f8f7e5efb",
+   "ticker": "KHC",
+   "title": "Campbell’s Rallied 23% Into a Quarter Its CEO Warned Would Squeeze Margins",
+   "url": "https://www.tikr.com/blog/campbells-stock-earnings-preview-margin-squeeze?ref=yahoofinance&tlnk=yf-261209-6vh39rjr&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T13:00:49+00:00",
+   "source_id": "src-4a8a59b46211b303",
+   "ticker": "KHC",
+   "title": "Berkshire Hathaway Held These Consumer Dividend Stocks. Here’s What Each One Pays",
+   "url": "https://247wallst.com/investing/2026/12/09/berkshire-hathaway-held-these-consumer-dividend-stocks-heres-what-each-one-pays/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T09:24:40+00:00",
+   "source_id": "src-779c67b0e872c20b",
+   "ticker": "KHC",
+   "title": "How Is Kraft Heinz's Stock Performance Compared to Other Consumer Defensive Stocks",
+   "url": "https://www.barchart.com/story/news/9201081/how-is-kraft-heinz-s-stock-performance-compared-to-other-consumer-defensive-stocks?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 422606225.7573222,
+    "avg_vol20": 16721016.15,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 27.6200008392334,
+    "last_close": 24.6299991607666,
+    "last_date": "2026-12-09",
+    "low52": 21.209999084472656,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.011498922994266358,
+    "ret_1m": 0.008599471081759624,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "market",
+   "published_at": "2026-12-09",
+   "source_id": "src-4f799d69997dea2d",
+   "ticker": "KHC",
+   "title": "시세 요약 2026-12-09",
+   "url": null,
    "verified": false
   }
  ],

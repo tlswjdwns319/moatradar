@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T09:34:38.954864+00:00",
+ "built_at": "2026-12-09T21:44:36.509686+00:00",
  "items": [
   {
    "data": {},
@@ -1421,6 +1421,152 @@
    "ticker": "NKE",
    "title": "Nike or H&R Block: Only One Gets My Dividend Dollars for the Next 10 Years",
    "url": "https://www.tikr.com/blog/nike-or-hr-block-only-one-gets-my-dividend-dollars-for-the-next-10-years?ref=yahoofinancedividend&tlnk=yf-261209-4rmmc477&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T20:58:09+00:00",
+   "source_id": "src-32d49f5648ac8486",
+   "ticker": "NKE",
+   "title": "Nike Stock: Why BofA Says to Sell Ahead of Q2 Earnings",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nike-stock-why-bofa-says-205809089.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T20:09:11+00:00",
+   "source_id": "src-55e92a13c747eaf3",
+   "ticker": "NKE",
+   "title": "Lululemon’s Footwear Exit: What Drove the Decision and Why Some Consumers Aren’t Happy",
+   "url": "https://wwd.com/footwear-news/shoe-industry-news/lululemon-shoes-exit-consumer-wall-street-reactions-1239488236/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T19:22:07+00:00",
+   "source_id": "src-8e279527120a8685",
+   "ticker": "NKE",
+   "title": "“Our Patience May Be Tested”: Why One Dividend Manager Is Buying Nike Stock at $35",
+   "url": "https://247wallst.com/investing/2026/12/09/our-patience-may-be-tested-why-one-dividend-manager-is-buying-nike-stock-at-35/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T19:10:20+00:00",
+   "source_id": "src-692fb82981b0980a",
+   "ticker": "NKE",
+   "title": "NIKE And 2 More Dividend Stocks To Watch",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nike-2-more-dividend-stocks-191020336.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T19:03:00+00:00",
+   "source_id": "src-2b94cd6b1673cfc2",
+   "ticker": "NKE",
+   "title": "Lululemon's ex-Nike CEO just did the one thing Nike wouldn't",
+   "url": "https://www.thestreet.com/retail/lululemon-ex-nike-ceo-quits-shoes?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T17:34:56+00:00",
+   "source_id": "src-f31e85a622a6cdc1",
+   "ticker": "NKE",
+   "title": "Analysts Wonder How Deep Lululemon’s 2027 ‘Reset’ Will Be",
+   "url": "https://wwd.com/business-news/financial/lululemon-2027-reset-brand-challenges-ceo-strategy-1239487850/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T14:08:18+00:00",
+   "source_id": "src-e99ad43d0d5a4197",
+   "ticker": "NKE",
+   "title": "Lululemon Bails On Footwear, Braces For Double-Digit Declines",
+   "url": "https://www.mediapost.com/publications/article/419978/lululemon-bails-on-footwear-braces-for-double-dig.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T14:01:15+00:00",
+   "source_id": "src-60ad0a0a817ba31d",
+   "ticker": "NKE",
+   "title": "Nike Ramps Up Running Initiatives With New ‘World of Race’ Program",
+   "url": "https://wwd.com/footwear-news/shoe-industry-news/nike-world-of-race-program-details-1239486877/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T13:45:37+00:00",
+   "source_id": "src-2adf5173412d1827",
+   "ticker": "NKE",
+   "title": "LULU vs NKE: earnings risks and valuation compared",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/lulu-vs-nke-earnings-risks-134537469.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T13:09:56+00:00",
+   "source_id": "src-1a72e1fe6292d39e",
+   "ticker": "NKE",
+   "title": "One Reason Nike Stock Looks Better Than Its Price",
+   "url": "https://www.trefis.com/stock/nke/articles/632525/one-reason-nike-stock-looks-better-than-its-price/2026-12-09?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T12:47:43+00:00",
+   "source_id": "src-814f3f5ca41fc5c1",
+   "ticker": "NKE",
+   "title": "Nike Expects to Earn as Little as $1.15 per Share in 2027 but Pays $1.64 in Dividends",
+   "url": "https://247wallst.com/investing/2026/12/09/nike-expects-to-earn-as-little-as-1-15-per-share-in-2027-but-pays-1-64-in-dividends/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 886355778.1255188,
+    "avg_vol20": 24846089.75,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 67.77999877929688,
+    "last_close": 35.25,
+    "last_date": "2026-12-09",
+    "low52": 32.91999816894531,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.46420429382179085,
+    "ret_1m": -0.11609831855839647,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "market",
+   "published_at": "2026-12-09",
+   "source_id": "src-0815318bdaaa1ecc",
+   "ticker": "NKE",
+   "title": "시세 요약 2026-12-09",
+   "url": null,
    "verified": false
   }
  ],

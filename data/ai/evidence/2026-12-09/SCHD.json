@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T09:34:38.954864+00:00",
+ "built_at": "2026-12-09T21:44:36.509686+00:00",
  "items": [
   {
    "data": {},
@@ -189,6 +189,64 @@
    "ticker": "SCHD",
    "title": "SCHD’s Yield Has Fallen Below 3.5%. Here’s How Much More You Now Need Invested to Collect $5,000 a Month",
    "url": "https://247wallst.com/personal-finance/2026/12/02/schds-yield-has-fallen-below-3-5-heres-how-much-more-you-now-need-invested-to-collect-5000-a-month/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T18:50:02+00:00",
+   "source_id": "src-89d036b3f94380b3",
+   "ticker": "SCHD",
+   "title": "Think Owning Both SCHD and VYM Doubles Your Dividend Safety? Look Under the Hood Before Buying Both in 2027.",
+   "url": "https://www.fool.com/investing/2026/12/09/think-owning-both-schd-and-vym-doubles-your-dividend-safety-look-under-the-hood-before-buying-both-in-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 912077036.6798779,
+    "avg_vol20": 25883068.65,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 36.209999084472656,
+    "last_close": 35.18000030517578,
+    "last_date": "2026-12-09",
+    "low52": 27.43000030517578,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.2760246896839904,
+    "ret_1m": -0.013183764392322495,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "market",
+   "published_at": "2026-12-09",
+   "source_id": "src-12c960357a96834a",
+   "ticker": "SCHD",
+   "title": "시세 요약 2026-12-09",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T21:27:13+00:00",
+   "source_id": "src-e74537e0f9dc1b28",
+   "ticker": "SCHD",
+   "title": "He’ll Downsize at 67 and Walk Away With $350,000 From the House Sale. Here’s the Monthly Dividend Paycheck That Money Can Add",
+   "url": "https://247wallst.com/personal-finance/2026/12/08/hell-downsize-at-67-and-walk-away-with-350000-from-the-house-sale-heres-the-monthly-dividend-paycheck-that-money-can-add/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T01:33:02+00:00",
+   "source_id": "src-5564e3a4a6419673",
+   "ticker": "SCHD",
+   "title": "The Best 3 ETFs to Buy for 2027 That Don't Lean on AI Stocks",
+   "url": "https://www.fool.com/investing/2026/12/06/the-best-3-etfs-to-buy-for-2027-that-don-t-lean-on-ai-stocks/?.tsrc=rss",
    "verified": false
   }
  ],

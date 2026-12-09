@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T09:34:38.954864+00:00",
+ "built_at": "2026-12-09T21:44:36.509686+00:00",
  "items": [
   {
    "data": {},
@@ -1559,6 +1559,86 @@
    "ticker": "CSCO",
    "title": "Schools and Businesses Buy Tech Through CDW—Has It Run Too Far?",
    "url": "https://finance.yahoo.com/markets/stocks/articles/schools-businesses-buy-tech-cdw-085155889.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T20:48:35+00:00",
+   "source_id": "src-c3fdb8e1e35f6496",
+   "ticker": "CSCO",
+   "title": "84% Upside for Broadcom? JPMorgan Thinks So, and Here’s How",
+   "url": "https://www.tikr.com/blog/84-upside-for-broadcom-jpmorgan-thinks-so-and-heres-how?ref=yahoofinance&tlnk=yf-261209-wpxj5pv3&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T20:20:05+00:00",
+   "source_id": "src-a951ffbe5d2eec5d",
+   "ticker": "CSCO",
+   "title": "Stock Market Today: Nasdaq Slumps On Hawkish Warsh Comments; These Software Stocks Tumble (Live Coverage)",
+   "url": "https://finance.yahoo.com/m/a2a43f41-6242-376e-8a19-f71f91ed563c/stock-market-today%3A-nasdaq.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T19:48:45+00:00",
+   "source_id": "src-f36719afdf579464",
+   "ticker": "CSCO",
+   "title": "What Is Zoom No Longer Telling You?",
+   "url": "https://www.trefis.com/stock/zm/articles/632457/what-is-zoom-no-longer-telling-you/2026-12-09?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T12:25:31+00:00",
+   "source_id": "src-29476fceaaba6c14",
+   "ticker": "CSCO",
+   "title": "What Was Cisco Telling You Before Its Stock Ran?",
+   "url": "https://www.trefis.com/stock/csco/articles/632431/what-was-cisco-telling-you-before-its-stock-ran-2/2026-12-09?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T11:00:00+00:00",
+   "source_id": "src-bd3a3fcaee2e8b3a",
+   "ticker": "CSCO",
+   "title": "Big Tech AI spending on track to top $1 trillion, rivaling dot-com telecom boom: Chart of the Day",
+   "url": "https://finance.yahoo.com/markets/article/big-tech-ai-spending-on-track-to-top-1-trillion-rivaling-dot-com-telecom-boom-chart-of-the-day-110000293.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 2494302499.624902,
+    "avg_vol20": 24505885.1,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 130.0,
+    "last_close": 120.56999969482422,
+    "last_date": "2026-12-09",
+    "low52": 73.3499984741211,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.5024299027392427,
+    "ret_1m": 0.2221996738965588,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "market",
+   "published_at": "2026-12-09",
+   "source_id": "src-cd725d8e19620317",
+   "ticker": "CSCO",
+   "title": "시세 요약 2026-12-09",
+   "url": null,
    "verified": false
   }
  ],

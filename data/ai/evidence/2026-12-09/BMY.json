@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-09T09:34:38.954864+00:00",
+ "built_at": "2026-12-09T21:44:36.509686+00:00",
  "items": [
   {
    "data": {},
@@ -1523,6 +1523,64 @@
    "ticker": "BMY",
    "title": "Retirees Are Flocking to This $65 Pharma Stock for Steady Income",
    "url": "https://finance.yahoo.com/healthcare/articles/retirees-flocking-65-pharma-stock-085008942.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T14:58:00+00:00",
+   "source_id": "src-37dc0ccd114c23ee",
+   "ticker": "BMY",
+   "title": "CYTK Strikes $585M Commercialization Deal With Medison, Shares Down",
+   "url": "https://finance.yahoo.com/healthcare/articles/cytk-strikes-585m-commercialization-deal-145800427.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T14:18:00+00:00",
+   "source_id": "src-64fa43472a58012d",
+   "ticker": "BMY",
+   "title": "Merck's Keytruda Drives its 2026 Revenue Surge: What's Ahead?",
+   "url": "https://finance.yahoo.com/healthcare/articles/mercks-keytruda-drives-2026-revenue-141800615.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T11:51:55+00:00",
+   "source_id": "src-9d59cb41b9349184",
+   "ticker": "BMY",
+   "title": "BMS partners with Medra on AI and robotics for therapeutic discovery",
+   "url": "https://www.pharmaceutical-technology.com/news/bms-medra-ai-robotics-therapeutic/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 705377115.4206829,
+    "avg_vol20": 11406640.25,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 68.08999633789062,
+    "last_close": 62.349998474121094,
+    "last_date": "2026-12-09",
+    "low52": 51.20000076293945,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.21753562954126648,
+    "ret_1m": 0.003379451022454294,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-09T21:44:36.509686+00:00",
+   "kind": "market",
+   "published_at": "2026-12-09",
+   "source_id": "src-b057b001c3662f52",
+   "ticker": "BMY",
+   "title": "시세 요약 2026-12-09",
+   "url": null,
    "verified": false
   }
  ],
