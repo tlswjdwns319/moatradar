@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-09T02:01:46.768606+00:00",
+ "generated_at": "2026-12-09T04:00:16.493684+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -6242,6 +6242,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 89700.0,
+     "date": "2026-12-08",
+     "source_id": "src-d1a117cbf7dae199",
+     "ticker": "095610.KQ"
+    },
+    "benchmark": {
+     "close": 83250.0,
+     "date": "2026-12-08",
+     "source_id": "src-063d851ecc4e9da3",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261209-095610",
+    "kind": "passed",
+    "made_at": "2026-12-09",
+    "rationale": null,
+    "reason": "12/8 종가 89,700원, 12개월 +129.7퍼센트. 정량 53.4로 68 미달. FCF 수익률 0.76퍼센트라 가치 항목 0점이다. 반대 근거는 11/26 자사주 취득 신탁과 소각 결정, 12/7 공급계약 공시가 있다는 점인데 본문은 확인 못 했다. 개인과 공동 한국 모두 제외.",
+    "statement": "095610.KQ를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "095610.KQ"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 8850.0,
      "date": "2026-12-08",
      "source_id": "src-a56bbdce9d986705",
@@ -6262,6 +6287,31 @@
     "statement": "206650.KQ를 안 산 판단이 이후 229200.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "206650.KQ"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 11925.0,
+     "date": "2026-12-08",
+     "source_id": "src-3583d6b61cf3dfa5",
+     "ticker": "229200.KS"
+    },
+    "benchmark": {
+     "close": 83250.0,
+     "date": "2026-12-08",
+     "source_id": "src-063d851ecc4e9da3",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261209-229200",
+    "kind": "passed",
+    "made_at": "2026-12-09",
+    "rationale": null,
+    "reason": "12/8 종가 11,925원, 12개월 -25.2퍼센트, 1개월 +16.0퍼센트. ETF라 팩에 재무와 구성 종목 근거가 없어 정량 null(11.8에서 96.8)이다. 반등 가격만으로는 살 근거가 안 된다. 반대 근거는 52주 저점 10,280원 근처에서 반등 중이라는 점. 개인과 공동 한국 모두 제외.",
+    "statement": "229200.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "229200.KS"
    },
    {
     "account_id": "claude",
@@ -6392,6 +6442,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 171.72000122070312,
+     "date": "2026-12-08",
+     "source_id": "src-2acc197f07b58cca",
+     "ticker": "GILD"
+    },
+    "benchmark": {
+     "close": 665.8800048828125,
+     "date": "2026-12-08",
+     "source_id": "src-bc41d588391c294f",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261209-gild",
+    "kind": "passed",
+    "made_at": "2026-12-09",
+    "rationale": null,
+    "reason": "12/8 종가 171.72달러, 12개월 +43.9퍼센트. 정량 null(51.4에서 71.4)이고 총부채 항목이 팩에 없다. FCF 수익률 4.25퍼센트로 가치 점수 22.5에 그친다. 반대 근거는 영업이익률 만점, FCF 전환 92.6점, FCF 흑자 연속이라는 점. 부채를 못 재고 가격도 싸지 않아 개인과 공동 미국 모두 제외.",
+    "statement": "GILD를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "GILD"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 31.190000534057617,
      "date": "2026-12-08",
      "source_id": "src-d1ce394cc2d75e90",
@@ -6437,6 +6512,31 @@
     "statement": "JEPI를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "JEPI"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 143.85000610351562,
+     "date": "2026-12-08",
+     "source_id": "src-653b488e2d4a448a",
+     "ticker": "MRK"
+    },
+    "benchmark": {
+     "close": 665.8800048828125,
+     "date": "2026-12-08",
+     "source_id": "src-bc41d588391c294f",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261209-mrk",
+    "kind": "passed",
+    "made_at": "2026-12-09",
+    "rationale": null,
+    "reason": "12/8 종가 143.85달러, 12개월 +48.5퍼센트. 정량 null이고 빈 항목(영업이익, 총부채)이 만점이어도 65.1이라 68에 못 닿는다. FCF 수익률 3.72퍼센트로 가치 점수 17.2. 반대 근거는 FCF 흑자가 이어진다는 점. 개인과 공동 미국 모두 제외.",
+    "statement": "MRK를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "MRK"
    },
    {
     "account_id": "claude",
