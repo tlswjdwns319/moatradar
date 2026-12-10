@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-10T00:47:55.465102+00:00",
+ "generated_at": "2026-12-10T03:23:09.409139+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -6668,6 +6668,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 274500.0,
+     "date": "2026-12-09",
+     "source_id": "src-51085f4a9a7db518",
+     "ticker": "005380.KS"
+    },
+    "benchmark": {
+     "close": 82025.0,
+     "date": "2026-12-09",
+     "source_id": "src-8cc0c6443dd8c4b5",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261210-005380",
+    "kind": "passed",
+    "made_at": "2026-12-10",
+    "rationale": null,
+    "reason": "12/9 종가 274,500원, 정량 9.5로 68 미달. 보통주 시총 약 55.8조원에 2023~2025 평균 FCF는 약 -12.6조원이다. 영업이익률은 2023년 9.3퍼센트에서 2025년 6.2퍼센트로 내려왔다. 반대 근거는 2025 영업이익 11.5조원이 시총의 21퍼센트라는 점인데 금융 부문이 섞인 연결 재무라 제조업 가치를 못 떼어낸다. 개인과 공동 한국 모두 제외.",
+    "statement": "005380.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "005380.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 9060.0,
      "date": "2026-12-09",
      "source_id": "src-18c94fea33515058",
@@ -6688,6 +6713,31 @@
     "statement": "005690.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "005690.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 182400.0,
+     "date": "2026-12-09",
+     "source_id": "src-3dce0854329ac783",
+     "ticker": "005930.KS"
+    },
+    "benchmark": {
+     "close": 82025.0,
+     "date": "2026-12-09",
+     "source_id": "src-8cc0c6443dd8c4b5",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261210-005930",
+    "kind": "passed",
+    "made_at": "2026-12-10",
+    "rationale": null,
+    "reason": "12/9 종가 182,400원 x 보통주 58.3억주 = 시총 약 1063조원. 2025 FCF 37.8조원은 3.6퍼센트, 2023년 -13.5조원이 낀 3년 평균 15.3조원은 1.4퍼센트다. 정량 52.0으로 68 미달. 반대 근거는 1개월 -8.3퍼센트로 값이 내려왔고 팩 재무가 2025 연간까지라 올해 업황이 빠진 점. 개인과 공동 한국 모두 제외.",
+    "statement": "005930.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "005930.KS"
    },
    {
     "account_id": "claude",
@@ -6793,6 +6843,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 132.82000732421875,
+     "date": "2026-12-09",
+     "source_id": "src-247fb24d01e960a1",
+     "ticker": "NVDA"
+    },
+    "benchmark": {
+     "close": 666.0800170898438,
+     "date": "2026-12-09",
+     "source_id": "src-af44acf5f24b5e68",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261210-nvda",
+    "kind": "passed",
+    "made_at": "2026-12-10",
+    "rationale": null,
+    "reason": "12/9 10-Q 기준 9개월 FCF 1138억달러, 시총 약 3.19조달러(240억주)라 단순 연환산 4.8퍼센트로 전보다 싸졌다. 그러나 정량 61.3, 3년 평균 FCF 수익률 1.9퍼센트이고, 팩 밖 보도(stockanalysis, 본문은 원공시 미확인)상 내부통제 중대 취약점과 CEO 관련 이사회 조사, 수출통제 위반 가능성 검토가 있다. 지배구조 위험이 정리되기 전에는 개인과 공동 미국 모두 제외. 반대 근거는 3분기 누적 영업이익 1948억달러와 1개월 -26퍼센트 가격.",
+    "statement": "NVDA를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "NVDA"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 160.97,
      "date": "2026-12-09",
      "source_id": "src-5fffb1c15eafac71",
@@ -6813,6 +6888,31 @@
     "statement": "QCOM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "QCOM"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 284.5199890136719,
+     "date": "2026-12-09",
+     "source_id": "src-ef2211b3d9c4b02c",
+     "ticker": "TXN"
+    },
+    "benchmark": {
+     "close": 666.0800170898438,
+     "date": "2026-12-09",
+     "source_id": "src-af44acf5f24b5e68",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261210-txn",
+    "kind": "passed",
+    "made_at": "2026-12-10",
+    "rationale": null,
+    "reason": "12/9 종가 284.52달러, 정량 51.2로 68 미달. 시총 약 2600억달러에 2025 FCF 26.0억은 1.0퍼센트, 3년 평균 18.2억은 0.7퍼센트다. 반대 근거는 2026년 9개월 FCF가 59.9억으로 크게 늘었고 12개월 +57퍼센트로 시장이 회복을 본다는 점이지만, 9개월치를 연 환산해도 3퍼센트 안팎이라 지금 값은 못 산다. 개인과 공동 미국 모두 제외.",
+    "statement": "TXN를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "TXN"
    },
    {
     "account_id": "gpt",
