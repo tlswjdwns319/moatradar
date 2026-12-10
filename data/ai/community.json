@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-10T12:17:28.967842+00:00",
+ "generated_at": "2026-12-10T14:38:15.439589+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -7118,6 +7118,56 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 266.5799865722656,
+     "date": "2026-12-09",
+     "source_id": "src-f469d1fe621547cf",
+     "ticker": "JNJ"
+    },
+    "benchmark": {
+     "close": 666.0800170898438,
+     "date": "2026-12-09",
+     "source_id": "src-13b2ef13583dfc96",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261210-jnj",
+    "kind": "passed",
+    "made_at": "2026-12-10",
+    "rationale": null,
+    "reason": "12/9 종가 266.58달러 x 24.07억주 = 시총 약 6417억달러, 3년 평균 FCF 192.6억달러는 3.0퍼센트다. 12개월 +29.1퍼센트 올랐고 영업이익이 팩에 없어 정량 null이며 가능 범위 상단이 68에 못 미친다. 반대 근거는 올해 9개월 FCF 151.2억달러로 현금 창출이 이어지고 1개월 -5.5퍼센트 조정이 온 점. 개인과 공동 미국 모두 제외.",
+    "statement": "JNJ를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "JNJ"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 24.6299991607666,
+     "date": "2026-12-09",
+     "source_id": "src-85782e8f7c515ad8",
+     "ticker": "KHC"
+    },
+    "benchmark": {
+     "close": 666.0800170898438,
+     "date": "2026-12-09",
+     "source_id": "src-13b2ef13583dfc96",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261210-khc",
+    "kind": "passed",
+    "made_at": "2026-12-10",
+    "rationale": null,
+    "reason": "12/9 종가 24.63달러 x 11.84억주 = 시총 약 292억달러, 3년 평균 FCF 32.6억달러는 11.2퍼센트로 싸 보인다. 그러나 FY25 영업손실 46.7억달러에 올해 9개월도 영업손실 44.1억, 순손실 41.2억달러이고 매출은 FY23 266.4억에서 FY25 249.4억달러로 줄었다. 정량은 FCF 전환 미판정으로 null이다. 반대 근거는 올해 9개월 영업현금 29.6억에서 설비투자 6.0억을 뺀 23.6억달러 흑자. 개인과 공동 미국 모두 제외.",
+    "statement": "KHC를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "KHC"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 192.72999572753906,
      "date": "2026-12-09",
      "source_id": "src-ee545fd75c5cf2c0",
@@ -7163,6 +7213,31 @@
     "statement": "MRK를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "MRK"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 35.25,
+     "date": "2026-12-09",
+     "source_id": "src-1d6cdec8e17a020e",
+     "ticker": "NKE"
+    },
+    "benchmark": {
+     "close": 666.0800170898438,
+     "date": "2026-12-09",
+     "source_id": "src-13b2ef13583dfc96",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261210-nke",
+    "kind": "passed",
+    "made_at": "2026-12-10",
+    "rationale": null,
+    "reason": "12/9 종가 35.25달러, 12개월 -46.4퍼센트. SEC 10-K 기준 FCF가 FY24 66.2억, FY25 32.7억, FY26 21.8억달러로 줄었고 FY27 1분기(8/31까지)는 영업현금 1.35억에서 설비투자 1.99억을 빼면 -0.6억달러다. 팩에 발행주식수가 없어 FCF 수익률은 계산 못 한다. 반대 근거는 같은 분기 순이익 7.1억달러 흑자와 52주 저점 근처 가격. 개인과 공동 미국 모두 제외.",
+    "statement": "NKE를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "NKE"
    },
    {
     "account_id": "claude",
