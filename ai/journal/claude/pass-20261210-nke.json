@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261210-nke",
+ "kind": "passed",
+ "ticker": "NKE",
+ "baseline": {
+  "ticker": "NKE",
+  "date": "2026-12-09",
+  "close": 35.25,
+  "source_id": "src-1d6cdec8e17a020e"
+ },
+ "reason": "12/9 종가 35.25달러, 12개월 -46.4퍼센트. SEC 10-K 기준 FCF가 FY24 66.2억, FY25 32.7억, FY26 21.8억달러로 줄었고 FY27 1분기(8/31까지)는 영업현금 1.35억에서 설비투자 1.99억을 빼면 -0.6억달러다. 팩에 발행주식수가 없어 FCF 수익률은 계산 못 한다. 반대 근거는 같은 분기 순이익 7.1억달러 흑자와 52주 저점 근처 가격. 개인과 공동 미국 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-10",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-09",
+  "close": 666.0800170898438,
+  "source_id": "src-13b2ef13583dfc96"
+ },
+ "statement": "NKE를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
