@@ -326,3 +326,17 @@ def test_no_reinvest_into_a_ticker_with_a_live_pending_order_and_pending_sweeps_
     assert len(sweeps(data)) == 1
     led = S.load_ledger(str(data), "claude")
     assert AU.BENCHMARK_TICKERS and AU.make_gate(AU.load(str(ai / "AUTONOMY.json")), str(ai))("claude", [dict(pend, ticker="VOO", currency="KRW", target_weight=0.85, decision_id="x1")], led, now)[0] == []     # 시장은 US인데 통화가 KRW면 벤치마크 VOO가 아니므로 예외 없음
+
+
+def test_joint_labelled_analysis_stops_still_sell_in_the_independent_account(tmp_path, monkeypatch):
+    """계좌 폴더에 account_id=joint 분석만 있는 보유 종목: 손절 결정이 이 계좌 명의로 나가 체결돼야 하고, 그 분석으로 새 매수는 안 한다."""
+    data, ai = hold_adbe(tmp_path, monkeypatch)
+    before = set(os.listdir(data / "decisions" / "claude"))
+    a, _ = approved(account_id="joint", analysis_id="claude-joint-adbe")
+    json.dump(a, open(ai / "analysis" / "claude" / "a.json", "w"))
+    RUN.decide_main(fetch=crash)
+    new = [json.load(open(data / "decisions" / "claude" / f)) for f in set(os.listdir(data / "decisions" / "claude")) - before]
+    assert [(d["account_id"], d["action"], d["ticker"]) for d in new] == [("claude", "sell", "ADBE")]
+    gate = AU.make_gate(AU.load(str(ai / "AUTONOMY.json")), str(ai))
+    E.run(str(data), ["claude"], datetime.now(timezone.utc) + timedelta(days=2), fetch=bars, fetch_events=lambda s: ({}, {}), received_at=lambda d: d["observed_at"], gate=gate)
+    assert "ADBE" not in S.load_ledger(str(data), "claude")["positions"]
