@@ -228,8 +228,8 @@
  {
   "accounts": {
    "claude": {
-    "equity_krw": 9961991,
-    "return_pct": -0.38,
+    "equity_krw": 9925770,
+    "return_pct": -0.74,
     "valuation_complete": true
    },
    "gpt": {
@@ -244,6 +244,6 @@
    }
   },
   "date": "2026-12-10",
-  "voo_return_pct": -1.7
+  "voo_return_pct": -4.16
  }
 ]
