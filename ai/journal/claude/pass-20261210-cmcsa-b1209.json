@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261210-cmcsa-b1209",
+ "kind": "passed",
+ "ticker": "CMCSA",
+ "baseline": {
+  "ticker": "CMCSA",
+  "date": "2026-12-09",
+  "close": 27.170000076293945,
+  "source_id": "src-ca5d2c64bc7a1593"
+ },
+ "reason": "12/9 종가 27.17달러, 정량 점수 null(64.1에서 84.1). 2025 FCF 218.9억달러는 크지만 총부채가 팩에 없어 빚을 반영한 가격을 못 재서 매수 근거가 모자란다. 분사 계획과 통신주 동반 상승은 뉴스 제목뿐이라 가치에 안 넣는다. 반대 근거는 2023~2025 FCF가 계속 흑자라는 점. 개인과 공동 미국 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-10",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-09",
+  "close": 666.0800170898438,
+  "source_id": "src-af44acf5f24b5e68"
+ },
+ "statement": "CMCSA를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
