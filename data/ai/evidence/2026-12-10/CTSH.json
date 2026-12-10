@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T09:39:02.246377+00:00",
+ "built_at": "2026-12-10T21:44:52.295724+00:00",
  "items": [
   {
    "data": {},
@@ -1489,6 +1489,42 @@
    "ticker": "CTSH",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001058290.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T14:39:00+00:00",
+   "source_id": "src-0b486bb1e7600b51",
+   "ticker": "CTSH",
+   "title": "AI Vehicle Inspection System Market Forecast to Grow from $2.21 Billion (2026) to $4.16 Billion by 2030, Profiling Cognizant, Tekion, Hunter Engineering, UVeye, Tractable & 15 Other Key Players",
+   "url": "https://finance.yahoo.com/technology/ai/articles/ai-vehicle-inspection-system-market-143900203.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 307126974.17417526,
+    "avg_vol20": 4972602.5,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 86.69999694824219,
+    "last_close": 62.66999816894531,
+    "last_date": "2026-12-10",
+    "low52": 38.72999954223633,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.2523264328666526,
+    "ret_1m": -0.035846182016225914,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "market",
+   "published_at": "2026-12-10",
+   "source_id": "src-e3e0382e0400f444",
+   "ticker": "CTSH",
+   "title": "시세 요약 2026-12-10",
+   "url": null,
    "verified": false
   }
  ],

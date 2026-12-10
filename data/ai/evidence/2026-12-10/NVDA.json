@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T09:39:02.246377+00:00",
+ "built_at": "2026-12-10T21:44:52.295724+00:00",
  "items": [
   {
    "data": {},
@@ -1566,6 +1566,174 @@
    "ticker": "NVDA",
    "title": "GE Vernova Expects $250 Billion in Orders Waiting to Be Filled by the End of 2027. Here's What That Could Mean for the Stock.",
    "url": "https://www.fool.com/investing/2026/12/10/ge-vernova-expects-250-billion-in-orders-waiting-to-be-filled-by-the-end-of-2027-heres-what-that-could-mean-for-the-stock/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T21:32:26+00:00",
+   "source_id": "src-87c295d763881752",
+   "ticker": "NVDA",
+   "title": "Broadcom (AVGO) Growth May Not Be Enough to Drive More Upside in 2027",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/broadcom-avgo-growth-may-not-213226949.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T21:22:14+00:00",
+   "source_id": "src-c1e5f156d3ab5224",
+   "ticker": "NVDA",
+   "title": "Nvidia Stock Falls Anew After Disclosure Of Risks",
+   "url": "https://finance.yahoo.com/m/1f3f78c1-bbcf-3b99-ae32-5090e5dbe508/nvidia-stock-falls-anew-after.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T21:21:18+00:00",
+   "source_id": "src-69d59071edf6aa28",
+   "ticker": "NVDA",
+   "title": "Marvell Sinks 6% on Nvidia’s Neocloud Warning; CEO Says Demand Isn’t Slowing",
+   "url": "https://www.tikr.com/blog/marvell-sinks-6-on-nvidias-neocloud-warning-ceo-says-demand-isnt-slowing?ref=yahoofinance&tlnk=yf-261210-j4hm4gf9&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T21:18:29+00:00",
+   "source_id": "src-7692214d5d0e336e",
+   "ticker": "NVDA",
+   "title": "Dow tumbles almost 1,600 points as rate hike reality collides with AI worries",
+   "url": "https://www.cnn.com/2026/12/10/investing/wall-street-faces-rate-hike-reality?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T21:16:49+00:00",
+   "source_id": "src-103f31aaac997f9e",
+   "ticker": "NVDA",
+   "title": "US Equity Markets End Lower After Higher Inflation Data",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/us-equity-markets-end-lower-211649236.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T21:07:22+00:00",
+   "source_id": "src-6233e2edae1a1961",
+   "ticker": "NVDA",
+   "title": "Nvidia Shares Fall as Jensen Huang Faces Fresh Scrutiny Over AI Chip Smuggling to China",
+   "url": "https://decrypt.co/384983/nvidia-shares-fall-jensen-huang-scrutiny-ai-chip-china?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T21:01:58+00:00",
+   "source_id": "src-aaa2e05485e28456",
+   "ticker": "NVDA",
+   "title": "Economic Fears Stoke Vicious Selloff–and No Sector Is Safe",
+   "url": "https://finance.yahoo.com/m/e78388f0-2603-3130-a774-6506633811bf/economic-fears-stoke-vicious.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T20:57:01+00:00",
+   "source_id": "src-d2a5db70be19cdb1",
+   "ticker": "NVDA",
+   "title": "Why Frequency Electronics Stock Jumped 27.5% Today",
+   "url": "https://www.fool.com/investing/2026/12/10/why-frequency-electronics-stock-jumped-27-5-today/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T20:49:03+00:00",
+   "source_id": "src-8f8cb578acf31c59",
+   "ticker": "NVDA",
+   "title": "Stock Market Today: Dow Tanks By 1,500 Points On Inflation, AI Woes; Caterpillar, Banks Drop (Live Coverage)",
+   "url": "https://finance.yahoo.com/m/776e7730-6ce1-3c7e-aa3f-9806f79ad674/stock-market-today%3A-dow-tanks.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T20:46:33+00:00",
+   "source_id": "src-51bb493392dade8f",
+   "ticker": "NVDA",
+   "title": "Riot Platforms Falls 5%, MARA Down 7% as Bitcoin Slips Below $50,000 After Hawkish Fed",
+   "url": "https://www.tikr.com/blog/riot-platforms-falls-5-mara-down-7-as-bitcoin-slips-below-50000-after-hawkish-fed?ref=yahoofinance&tlnk=yf-261210-vqhf9qj6&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T20:45:06+00:00",
+   "source_id": "src-ee769dcbf3337225",
+   "ticker": "NVDA",
+   "title": "Nvidia Slips as Delayed Filing Reveals Risk of Material Fines",
+   "url": "https://finance.yahoo.com/technology/articles/nvidia-slips-delayed-filing-reveals-204506696.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T20:40:39+00:00",
+   "source_id": "src-e45d0a2b2c9b7a95",
+   "ticker": "NVDA",
+   "title": "Sector Update: Tech Stocks Drop Late Afternoon",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-drop-afternoon-204039302.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T20:40:39+00:00",
+   "source_id": "src-bb4e95d98813e2a2",
+   "ticker": "NVDA",
+   "title": "Super Micro Falls 4%, Dell Down 6% as Rate-Hike Sell-Off Hits AI Server Stocks",
+   "url": "https://www.tikr.com/blog/super-micro-falls-4-dell-down-6-as-rate-hike-sell-off-hits-ai-server-stocks?ref=yahoofinance&tlnk=yf-261210-7qmjpjr9&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 54571790766.03188,
+    "avg_vol20": 365391504.2,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 239.24000549316406,
+    "last_close": 125.56999969482422,
+    "last_date": "2026-12-10",
+    "low52": 125.52999877929688,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.305974659934684,
+    "ret_1m": -0.25649831163111114,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "market",
+   "published_at": "2026-12-10",
+   "source_id": "src-e7c672f9b67d7269",
+   "ticker": "NVDA",
+   "title": "시세 요약 2026-12-10",
+   "url": null,
    "verified": false
   }
  ],

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T09:39:02.246377+00:00",
+ "built_at": "2026-12-10T21:44:52.295724+00:00",
  "items": [
   {
    "data": {},
@@ -1356,6 +1356,86 @@
    "ticker": "ACN",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001467373.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T15:33:08+00:00",
+   "source_id": "src-c3d0efc685d0d70a",
+   "ticker": "ACN",
+   "title": "Is IBM Stock Priced Right Against Its Peers?",
+   "url": "https://www.trefis.com/stock/ibm/articles/633557/is-ibm-stock-priced-right-against-its-peers/2026-12-10?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T14:17:00+00:00",
+   "source_id": "src-886f03dc850d4232",
+   "ticker": "ACN",
+   "title": "CB Insights selects Datavations as one of New York City's 50 most promising early-stage AI companies",
+   "url": "https://finance.yahoo.com/technology/ai/articles/cb-insights-selects-datavations-one-141700812.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T14:14:00+00:00",
+   "source_id": "src-54a4afa01ab46cae",
+   "ticker": "ACN",
+   "title": "Implied Volatility Surging for Accenture Stock Options",
+   "url": "https://finance.yahoo.com/markets/options/articles/implied-volatility-surging-accenture-stock-141400715.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T14:00:02+00:00",
+   "source_id": "src-90be694265f747ef",
+   "ticker": "ACN",
+   "title": "Accenture (ACN) Expected to Beat Earnings Estimates: Should You Buy?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/accenture-acn-expected-beat-earnings-140002385.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T13:00:03+00:00",
+   "source_id": "src-27991f4314c599b4",
+   "ticker": "ACN",
+   "title": "Is Trending Stock Accenture PLC (ACN) a Buy Now?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/trending-stock-accenture-plc-acn-130003096.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1054855627.6855476,
+    "avg_vol20": 4425027.65,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 288.5400085449219,
+    "last_close": 240.0500030517578,
+    "last_date": "2026-12-10",
+    "low52": 124.44000244140625,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.11214259205163646,
+    "ret_1m": -0.0714092530908329,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "market",
+   "published_at": "2026-12-10",
+   "source_id": "src-c86bfeb07fa89372",
+   "ticker": "ACN",
+   "title": "시세 요약 2026-12-10",
+   "url": null,
    "verified": false
   }
  ],

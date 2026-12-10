@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T09:39:02.246377+00:00",
+ "built_at": "2026-12-10T21:44:52.295724+00:00",
  "items": [
   {
    "data": {
@@ -189,6 +189,31 @@
    "ticker": "DIVO",
    "title": "$500,000 in These 3 Monthly Payers Produces $3,471 a Month, and Unlike an Annuity, You Still Own the Shares",
    "url": "https://247wallst.com/investing/etf/2026/10/16/500000-in-these-3-monthly-payers-produces-3471-a-month-and-unlike-an-annuity-you-still-own-the-shares/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 50381550.711775206,
+    "avg_vol20": 1107768.3,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 48.810001373291016,
+    "last_close": 44.459999084472656,
+    "last_date": "2026-12-10",
+    "low52": 43.97999954223633,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.03158354972247268,
+    "ret_1m": -0.057052011757195986,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "market",
+   "published_at": "2026-12-10",
+   "source_id": "src-0490ee74702079f9",
+   "ticker": "DIVO",
+   "title": "시세 요약 2026-12-10",
+   "url": null,
    "verified": false
   }
  ],

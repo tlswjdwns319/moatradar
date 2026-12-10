@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T09:39:02.246377+00:00",
+ "built_at": "2026-12-10T21:44:52.295724+00:00",
  "items": [
   {
    "data": {},
@@ -189,6 +189,64 @@
    "ticker": "SCHD",
    "title": "Schwab's Dividend ETF Is Up About 30% in 2026. History Says What Followed Its Other Best Years.",
    "url": "https://www.fool.com/investing/2026/12/04/schwab-s-dividend-etf-is-up-about-30-in-2026-history-says-what-followed-its-other-best-years/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T21:33:40+00:00",
+   "source_id": "src-203a11bdef62a3b7",
+   "ticker": "SCHD",
+   "title": "The Fed Raised Rates Again. Here’s How JEPI, SCHD and Treasury Bills Stack Up for Income Now",
+   "url": "https://247wallst.com/investing/etf/2026/12/10/the-fed-raised-rates-again-heres-how-jepi-schd-and-treasury-bills-stack-up-for-income-now/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T20:05:00+00:00",
+   "source_id": "src-1504a1e5d03588ca",
+   "ticker": "SCHD",
+   "title": "Which Winning Fund Sectors Can Ride Higher? Consider These.",
+   "url": "https://finance.yahoo.com/m/bd933976-476a-3491-a4d5-f9da37345c45/which-winning-fund-sectors.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T14:42:52+00:00",
+   "source_id": "src-e3f94e6f8ed9ac19",
+   "ticker": "SCHD",
+   "title": "International Dividend ETFs Often Yield More Than U.S. Ones. What $250,000 Split Between Them Pays a Month, and the Currency Catch",
+   "url": "https://247wallst.com/personal-finance/2026/12/10/international-dividend-etfs-often-yield-more-than-u-s-ones-what-250000-split-between-them-pays-a-month-and-the-currency-catch/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 925763955.1995895,
+    "avg_vol20": 26340657.2,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 36.209999084472656,
+    "last_close": 34.349998474121094,
+    "last_date": "2026-12-10",
+    "low52": 27.43000030517578,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.2409681392849592,
+    "ret_1m": -0.04130625959529932,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "market",
+   "published_at": "2026-12-10",
+   "source_id": "src-50617d908b9d5e5c",
+   "ticker": "SCHD",
+   "title": "시세 요약 2026-12-10",
+   "url": null,
    "verified": false
   }
  ],

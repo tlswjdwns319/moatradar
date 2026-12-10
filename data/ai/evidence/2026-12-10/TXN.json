@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T09:39:02.246377+00:00",
+ "built_at": "2026-12-10T21:44:52.295724+00:00",
  "items": [
   {
    "data": {},
@@ -1465,6 +1465,119 @@
    "ticker": "TXN",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000097476.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T18:49:37+00:00",
+   "source_id": "src-d8e006a572444adc",
+   "ticker": "TXN",
+   "title": "Microchip Technology Stocks Fall 3.86% With the Weakest Balance Sheet in the Chip Group",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/microchip-technology-stocks-fall-3-184937682.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T18:46:32+00:00",
+   "source_id": "src-960e22bb8d82ca3c",
+   "ticker": "TXN",
+   "title": "Texas Instruments Stocks Fall 3.3% With a 41% Operating Margin and a 36 Times Multiple",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/texas-instruments-stocks-fall-3-184632521.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T18:24:56+00:00",
+   "source_id": "src-cc372034d7c83ddd",
+   "ticker": "TXN",
+   "title": "Analog Devices Stocks Fall 3% Despite Top Marks for Momentum and Value at GuruFocus",
+   "url": "https://finance.yahoo.com/news/analog-devices-stocks-fall-3-182456627.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T16:02:09+00:00",
+   "source_id": "src-0093a8f0c128adf3",
+   "ticker": "TXN",
+   "title": "SEALSQ Soars 19% on Long-Term Texas Instruments Deal as TI Plans to “Offer Discrete Security Products”",
+   "url": "https://www.tikr.com/blog/sealsq-soars-19-on-long-term-texas-instruments-deal-as-ti-plans-to-offer-discrete-security-products?ref=yahoofinance&tlnk=yf-261210-q8vgvg62&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T14:46:00+00:00",
+   "source_id": "src-f0664a751c586c4e",
+   "ticker": "TXN",
+   "title": "Small-cap SEALSQ jumps 19% as Texas Instruments opens a door to quantum security",
+   "url": "https://finance.yahoo.com/technology/ai/articles/small-cap-sealsq-jumps-19-144600285.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T14:31:00+00:00",
+   "source_id": "src-5875b8067281501a",
+   "ticker": "TXN",
+   "title": "Is Texas Instruments a Smart Investment Option Heading Into 2027?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/texas-instruments-smart-investment-option-143100910.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T13:00:03+00:00",
+   "source_id": "src-1538f9dc75cdc97b",
+   "ticker": "TXN",
+   "title": "Investors Heavily Search Texas Instruments Incorporated (TXN): Here is What You Need to Know",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/investors-heavily-search-texas-instruments-130003451.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T12:26:31+00:00",
+   "source_id": "src-4ed8f2b8bf834d4c",
+   "ticker": "TXN",
+   "title": "What Changed For Texas Instruments Stock, And What Did Not?",
+   "url": "https://www.trefis.com/stock/txn/articles/633535/why-did-texas-instruments-stock-rise-about-62/2026-12-10?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 2202743186.7339644,
+    "avg_vol20": 7817547.45,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 332.2799987792969,
+    "last_close": 269.7900085449219,
+    "last_date": "2026-12-10",
+    "low52": 173.49000549316406,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.4850553820891699,
+    "ret_1m": -0.10225602819169533,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "market",
+   "published_at": "2026-12-10",
+   "source_id": "src-37847b418cab84bd",
+   "ticker": "TXN",
+   "title": "시세 요약 2026-12-10",
+   "url": null,
    "verified": false
   }
  ],

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T09:39:02.246377+00:00",
+ "built_at": "2026-12-10T21:44:52.295724+00:00",
  "items": [
   {
    "data": {},
@@ -1448,6 +1448,42 @@
    "ticker": "MMM",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000066740.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T13:08:00+00:00",
+   "source_id": "src-425c489507281390",
+   "ticker": "MMM",
+   "title": "4 Diversified Operations Stocks to Consider on Promising Industry Trends",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/4-diversified-operations-stocks-consider-130800252.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 629691254.4512123,
+    "avg_vol20": 3377119.15,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 193.9499969482422,
+    "last_close": 184.4600067138672,
+    "last_date": "2026-12-10",
+    "low52": 141.1999969482422,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.09406880211269963,
+    "ret_1m": -0.025928016739303783,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "market",
+   "published_at": "2026-12-10",
+   "source_id": "src-7515705080ffa8e6",
+   "ticker": "MMM",
+   "title": "시세 요약 2026-12-10",
+   "url": null,
    "verified": false
   }
  ],

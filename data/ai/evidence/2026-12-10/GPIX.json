@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T09:39:02.246377+00:00",
+ "built_at": "2026-12-10T21:44:52.295724+00:00",
  "items": [
   {
    "data": {},
@@ -189,6 +189,31 @@
    "ticker": "GPIX",
    "title": "How Do You Tell a Yield Trap From a Real $6,400-a-Month Dividend Portfolio?",
    "url": "https://247wallst.com/personal-finance/2026/10/26/how-do-you-tell-a-yield-trap-from-a-real-6400-a-month-dividend-portfolio/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 81479140.46245328,
+    "avg_vol20": 1550528.45,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 56.66999816894531,
+    "last_close": 50.9900016784668,
+    "last_date": "2026-12-10",
+    "low52": 48.68000030517578,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.03719783685916722,
+    "ret_1m": -0.06182146991695259,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "market",
+   "published_at": "2026-12-10",
+   "source_id": "src-0d02b9d1b2bd484a",
+   "ticker": "GPIX",
+   "title": "시세 요약 2026-12-10",
+   "url": null,
    "verified": false
   }
  ],

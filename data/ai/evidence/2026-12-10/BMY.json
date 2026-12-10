@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T09:39:02.246377+00:00",
+ "built_at": "2026-12-10T21:44:52.295724+00:00",
  "items": [
   {
    "data": {},
@@ -1512,6 +1512,196 @@
    "ticker": "BMY",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000014272.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T20:57:42+00:00",
+   "source_id": "src-882d971502fc1b6f",
+   "ticker": "BMY",
+   "title": "Sector Update: Healthcare Stocks Retreat Late Afternoon",
+   "url": "https://finance.yahoo.com/healthcare/articles/sector-healthcare-stocks-retreat-afternoon-205742200.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T20:14:56+00:00",
+   "source_id": "src-d7eed7dc07eb71db",
+   "ticker": "BMY",
+   "title": "Bristol Myers Strikes Major Deal Amid Looming Revenue Threat",
+   "url": "https://finance.yahoo.com/healthcare/articles/bristol-myers-strikes-major-deal-201456025.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T20:14:00+00:00",
+   "source_id": "src-1001992648e94307",
+   "ticker": "BMY",
+   "title": "Sotyktu’s Psoriatic Arthritis Launch Gains Traction Among Existing Prescribers, but Broader Adoption Remains Measured, According to Spherix Global Insights",
+   "url": "https://finance.yahoo.com/healthcare/articles/sotyktu-psoriatic-arthritis-launch-gains-201400950.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T18:52:01+00:00",
+   "source_id": "src-d52b1f7e3799bc32",
+   "ticker": "BMY",
+   "title": "Amgen vs. Bristol Myers Squibb: Which Drugmaker Stock Is a Better Buy for 2027?",
+   "url": "https://www.fool.com/coverage/better-buy/2026/12/10/amgen-vs-bristol-myers-squibb-which-drugmaker-stock-is-a-better-buy-for-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T16:51:00+00:00",
+   "source_id": "src-6a76360763fc18c7",
+   "ticker": "BMY",
+   "title": "North America Cancer Drugs Market Forecast to Grow from $104.23 Billion (2024) to $236.26 Billion by 2031, Profiling Roche, Pfizer, AstraZeneca, Bristol-Myers Squibb, AbbVie & 5 Other Key Players",
+   "url": "https://finance.yahoo.com/healthcare/articles/north-america-cancer-drugs-market-165100562.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T16:39:00+00:00",
+   "source_id": "src-2028f8c50ff37a8e",
+   "ticker": "BMY",
+   "title": "BMY Gains 9.6% in Six Months: How to Play the Stock?",
+   "url": "https://finance.yahoo.com/healthcare/articles/bmy-gains-9-6-six-163900430.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T16:12:49+00:00",
+   "source_id": "src-221139e9e3269e74",
+   "ticker": "BMY",
+   "title": "Bristol Myers Squibb Is Going Shopping Again: A $2 Billion-Plus Halia Therapeutics Deal Could Land Thursday",
+   "url": "https://247wallst.com/investing/2026/12/10/bristol-myers-squibb-is-going-shopping-again-a-2-billion-plus-halia-therapeutics-deal-could-land-thursday/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T16:04:00+00:00",
+   "source_id": "src-a574d8f4bd26c40a",
+   "ticker": "BMY",
+   "title": "Bristol to buy Halia for $1.8B in bid for a better blood disease drug",
+   "url": "https://www.biopharmadive.com/news/bristol-myers-halia-deal-acquire-myelodysplastic-syndromes-drug/876934/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T15:50:02+00:00",
+   "source_id": "src-20d9f6ffa216b474",
+   "ticker": "BMY",
+   "title": "Kevin Warsh Says Investors Are Getting “More Discerning.” These 3 Stocks Could Benefit",
+   "url": "https://www.fool.com/investing/2026/12/10/kevin-warsh-says-investors-are-getting-more-discerning-these-3-stocks-could-benefit/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T15:49:54+00:00",
+   "source_id": "src-12ba84147ab30efe",
+   "ticker": "BMY",
+   "title": "Bristol-Myers Squibb to Acquire Halia Therapeutics in $1.8 Billion Deal",
+   "url": "https://finance.yahoo.com/healthcare/articles/bristol-myers-squibb-acquire-halia-154954243.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T15:31:01+00:00",
+   "source_id": "src-8dde51126413284d",
+   "ticker": "BMY",
+   "title": "What Could Send Tempus AI Stock Higher From Here?",
+   "url": "https://www.trefis.com/stock/tem/articles/633547/what-could-send-tempus-ai-stock-higher-from-here/2026-12-10?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T15:29:37+00:00",
+   "source_id": "src-07a331831fc1696e",
+   "ticker": "BMY",
+   "title": "BMS strikes first M&A of the year with $1.8bn Halia takeover",
+   "url": "https://www.pharmaceutical-technology.com/news/bms-strikes-first-ma-of-the-year-with-1-8bn-halia-takeover/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T15:00:00+00:00",
+   "source_id": "src-673a71dc83eacf13",
+   "ticker": "BMY",
+   "title": "CAR T-Cell Therapy Market to Reach USD 193.6 Billion by 2035 as CARVYKTI Scales, In Vivo Deals Multiply and Low-Cost Access Models Spread",
+   "url": "https://finance.yahoo.com/healthcare/articles/car-t-cell-therapy-market-150000708.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T12:09:00+00:00",
+   "source_id": "src-d08a9ebd99203f90",
+   "ticker": "BMY",
+   "title": "Bristol Myers to Buy Halia Therapeutics for $1.8 Billion",
+   "url": "https://www.wsj.com/health/pharma/bristol-myers-to-buy-halia-therapeutics-for-1-8-billion-4bbbb5a3?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T11:00:00+00:00",
+   "source_id": "src-3c63f95d17ef8fb9",
+   "ticker": "BMY",
+   "title": "Bristol Myers Squibb to Acquire Halia Therapeutics",
+   "url": "https://finance.yahoo.com/healthcare/articles/bristol-myers-squibb-acquire-halia-110000976.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 722657118.5011375,
+    "avg_vol20": 11699532.05,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 68.08999633789062,
+    "last_close": 61.0,
+    "last_date": "2026-12-10",
+    "low52": 51.20000076293945,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.19140623224666364,
+    "ret_1m": -0.028662408581659693,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "market",
+   "published_at": "2026-12-10",
+   "source_id": "src-6fe4b7938d435c42",
+   "ticker": "BMY",
+   "title": "시세 요약 2026-12-10",
+   "url": null,
    "verified": false
   }
  ],

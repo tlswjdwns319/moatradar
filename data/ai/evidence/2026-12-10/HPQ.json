@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T09:39:02.246377+00:00",
+ "built_at": "2026-12-10T21:44:52.295724+00:00",
  "items": [
   {
    "data": {},
@@ -1439,6 +1439,88 @@
    "ticker": "HPQ",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000047217.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T21:15:00+00:00",
+   "source_id": "src-2954ed1352d22ba1",
+   "ticker": "HPQ",
+   "title": "HP Inc. Names George Davis to Board of Directors",
+   "url": "https://finance.yahoo.com/technology/articles/hp-inc-names-george-davis-211500046.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T15:12:16+00:00",
+   "source_id": "src-bbfa600b1883b997",
+   "ticker": "HPQ",
+   "title": "HP (HPQ) Faces A Fresh Valuation Test After Its AI Push",
+   "url": "https://finance.yahoo.com/technology/ai/articles/hp-hpq-faces-fresh-valuation-151216118.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T12:10:26+00:00",
+   "source_id": "src-7f54caf72ba09539",
+   "ticker": "HPQ",
+   "title": "HP (HPQ) Stock Could Be 43% Undervalued On Fresh AI Workplace Push",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/hp-hpq-stock-could-43-121026673.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T11:17:06+00:00",
+   "source_id": "src-59a4e0d7efa93259",
+   "ticker": "HPQ",
+   "title": "What Is HP (HPQ) Telling Investors With Its Broad New Enterprise AI Push?",
+   "url": "https://finance.yahoo.com/technology/ai/articles/hp-hpq-telling-investors-broad-111706468.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 438598015.32053673,
+    "avg_vol20": 14624535.35,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 35.47999954223633,
+    "last_close": 29.350000381469727,
+    "last_date": "2026-12-10",
+    "low52": 18.200000762939453,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.15505708609671198,
+    "ret_1m": 0.03272344485148415,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "market",
+   "published_at": "2026-12-10",
+   "source_id": "src-fa3575f2bec42aaa",
+   "ticker": "HPQ",
+   "title": "시세 요약 2026-12-10",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-10",
+   "source_id": "src-4f922a4f161d8a4e",
+   "ticker": "HPQ",
+   "title": "8-K 2026-12-10",
+   "url": "https://www.sec.gov/Archives/edgar/data/47217/000114036126047696/ef20087471_8k.htm",
    "verified": false
   }
  ],

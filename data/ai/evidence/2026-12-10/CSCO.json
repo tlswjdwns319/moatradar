@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T09:39:02.246377+00:00",
+ "built_at": "2026-12-10T21:44:52.295724+00:00",
  "items": [
   {
    "data": {},
@@ -1548,6 +1548,119 @@
    "ticker": "CSCO",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000858877.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T18:13:15+00:00",
+   "source_id": "src-a05d97a12b310456",
+   "ticker": "CSCO",
+   "title": "Own the iShares Telecom ETF? Ciena’s 11% Plunge Just Hit About 2.6% of Your Fund",
+   "url": "https://247wallst.com/investing/etf/2026/12/10/own-the-ishares-telecom-etf-cienas-11-plunge-just-hit-about-2-6-of-your-fund/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T15:00:00+00:00",
+   "source_id": "src-a40bc62f2e909d11",
+   "ticker": "CSCO",
+   "title": "Lyte Names Former OpenAI Robotics Operations Head Morgan Teachworth Chief Operating Officer",
+   "url": "https://finance.yahoo.com/technology/ai/articles/lyte-names-former-openai-robotics-150000889.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T14:54:00+00:00",
+   "source_id": "src-ea30d43227e5c548",
+   "ticker": "CSCO",
+   "title": "HPE Plunges 36% From Its 52-Week High: Hold or Fold the Stock?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/hpe-plunges-36-52-week-145400193.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T14:15:38+00:00",
+   "source_id": "src-ef9b30a35b866dd2",
+   "ticker": "CSCO",
+   "title": "Cisco (CSCO) Must Patch Actively Exploited Email Gateway Flaw Under CISA Order",
+   "url": "https://finance.yahoo.com/technology/articles/cisco-csco-must-patch-actively-141538010.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T14:05:00+00:00",
+   "source_id": "src-66045a4e9de67943",
+   "ticker": "CSCO",
+   "title": "Opsera Appoints Former Honeywell Chief Digital Technology Officer Sheila Jordan to Board of Directors",
+   "url": "https://finance.yahoo.com/technology/ai/articles/opsera-appoints-former-honeywell-chief-140500695.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T13:07:34+00:00",
+   "source_id": "src-ff6c3a08a1a43ba6",
+   "ticker": "CSCO",
+   "title": "Arista’s CFO Sees “a $220 Billion” Market Just 12 Years After IPO. Plenty of Room to Run",
+   "url": "https://www.tikr.com/blog/aristas-cfo-sees-a-220-billion-market-just-12-years-after-ipo-plenty-of-room-to-run?ref=yahoofinance&tlnk=yf-261210-x7gq23p7&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T13:00:00+00:00",
+   "source_id": "src-63a0110fde922e2f",
+   "ticker": "CSCO",
+   "title": "SASE Market Grows 23 Percent in 3Q 2026, With SD-WAN Reshaping Vendor Leadership, According to Dell'Oro Group",
+   "url": "https://finance.yahoo.com/technology/articles/sase-market-grows-23-percent-130000057.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T12:58:55+00:00",
+   "source_id": "src-136a12ba173a9ea5",
+   "ticker": "CSCO",
+   "title": "Cisco Soars 19% in a Week as the NSA Pushes Post-Quantum Encryption: “Time to Accelerate, Not Pause,” Cisco Says",
+   "url": "https://www.tikr.com/blog/cisco-soars-19-in-a-week-as-the-nsa-pushes-post-quantum-encryption-time-to-accelerate-not-pause-cisco-says?ref=yahoofinance&tlnk=yf-261210-35864947&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 2558718823.7638083,
+    "avg_vol20": 24934136.05,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 130.0,
+    "last_close": 116.08000183105469,
+    "last_date": "2026-12-10",
+    "low52": 73.3499984741211,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.46436239115456024,
+    "ret_1m": 0.18267957235281584,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "market",
+   "published_at": "2026-12-10",
+   "source_id": "src-a83f2b4fecf6f7e3",
+   "ticker": "CSCO",
+   "title": "시세 요약 2026-12-10",
+   "url": null,
    "verified": false
   }
  ],

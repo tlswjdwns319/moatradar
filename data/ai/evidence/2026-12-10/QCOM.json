@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T09:39:02.246377+00:00",
+ "built_at": "2026-12-10T21:44:52.295724+00:00",
  "items": [
   {
    "data": {},
@@ -1534,6 +1534,119 @@
    "ticker": "QCOM",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000804328.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T21:15:00+00:00",
+   "source_id": "src-037e0a951d1c3d0b",
+   "ticker": "QCOM",
+   "title": "HP Inc. Names George Davis to Board of Directors",
+   "url": "https://finance.yahoo.com/technology/articles/hp-inc-names-george-davis-211500046.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T20:12:46+00:00",
+   "source_id": "src-390caf73c4b08bab",
+   "ticker": "QCOM",
+   "title": "Qualcomm Sees Automotive AI Growth Despite Memory Crunch, Targets Data Centers and Robotics",
+   "url": "https://www.marketbeat.com/instant-alerts/event-qualcomm-sees-automotive-ai-growth-despite-memory-crunch-targets-data-centers-and-robotics-2026-12-10/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T18:47:46+00:00",
+   "source_id": "src-0443db3d8f68d0a4",
+   "ticker": "QCOM",
+   "title": "Prediction: Qualcomm Could Become an AI Winner Without Winning the Data Center",
+   "url": "https://247wallst.com/investing/2026/12/10/prediction-qualcomm-could-become-an-ai-winner-without-winning-the-data-center/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T17:45:39+00:00",
+   "source_id": "src-e4dadc5bdec8fbee",
+   "ticker": "QCOM",
+   "title": "Intel’s 45% Drop Over 3 Months: Why One Analyst Still Sees 145% Gains Within a Year After Its Recent Troubles",
+   "url": "https://247wallst.com/investing/2026/12/10/intels-45-drop-over-3-months-why-one-analyst-still-sees-145-gains-within-a-year-after-its-recent-troubles/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T16:38:36+00:00",
+   "source_id": "src-37ee239596d85284",
+   "ticker": "QCOM",
+   "title": "Software and Subscriptions Are “Already at $3 Billion,” Over 10% of EBIT, Says GM’s CFO. A Software Multiple Next?",
+   "url": "https://www.tikr.com/blog/software-and-subscriptions-are-already-at-3-billion-over-10-of-ebit-says-gms-cfo-a-software-multiple-next?ref=yahoofinance&tlnk=yf-261210-v957jc44&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T16:09:08+00:00",
+   "source_id": "src-3c239ec5a271fbdb",
+   "ticker": "QCOM",
+   "title": "Is Handset Weakness Altering The Investment Case For Qualcomm (QCOM)?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/handset-weakness-altering-investment-case-160908489.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T14:30:00+00:00",
+   "source_id": "src-c3613e58a29a2fcb",
+   "ticker": "QCOM",
+   "title": "Can QCOM's Automotive Technology Shape the Future of Smart Vehicles?",
+   "url": "https://finance.yahoo.com/technology/articles/qcoms-automotive-technology-shape-future-143000124.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T14:13:38+00:00",
+   "source_id": "src-4af92de85e3e16cf",
+   "ticker": "QCOM",
+   "title": "Qualcomm Is 38% Below Its High. Fiscal 2027 Needs Its $5 Billion Data Center Bet to Land",
+   "url": "https://www.tikr.com/blog/qualcomm-is-38-below-its-high-fiscal-2027-needs-its-5-billion-data-center-bet-to-land?ref=yahoofinance&tlnk=yf-261210-98f9prg6&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1983175833.0709305,
+    "avg_vol20": 12044096.5,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 251.02000427246094,
+    "last_close": 151.9600067138672,
+    "last_date": "2026-12-10",
+    "low52": 124.06999969482422,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.1616924856168639,
+    "ret_1m": -0.124301228704919,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "market",
+   "published_at": "2026-12-10",
+   "source_id": "src-0e36f9c7577662cb",
+   "ticker": "QCOM",
+   "title": "시세 요약 2026-12-10",
+   "url": null,
    "verified": false
   }
  ],

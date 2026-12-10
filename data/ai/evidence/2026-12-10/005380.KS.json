@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T09:39:02.246377+00:00",
+ "built_at": "2026-12-10T21:44:52.295724+00:00",
  "items": [
   {
    "data": {
@@ -542,6 +542,75 @@
    "kind": "market",
    "published_at": "2026-12-10",
    "source_id": "src-8930bb85f643870a",
+   "ticker": "005380.KS",
+   "title": "시세 요약 2026-12-10",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T16:30:00+00:00",
+   "source_id": "src-8fe06c08a1674ff1",
+   "ticker": "005380.KS",
+   "title": "North America Industrial Fasteners Market Report 2026-2031 | EV and Aerospace Demand Fuels 4.04% CAGR and a $27.17 Billion Market",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/north-america-industrial-fasteners-market-163000264.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T13:00:00+00:00",
+   "source_id": "src-5a6efa7acc04b497",
+   "ticker": "005380.KS",
+   "title": "Hyundai Earns Highest Score Among All Automotive Brands in JD Power 2026 U.S. OEM ICE App Report",
+   "url": "https://finance.yahoo.com/technology/articles/hyundai-earns-highest-score-among-130000123.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T10:05:12+00:00",
+   "source_id": "src-4dac6f56793f7ef7",
+   "ticker": "005380.KS",
+   "title": "Hyundai breaks ground on new R&D centre in India",
+   "url": "https://www.just-auto.com/news/hyundai-breaks-ground-on-new-rd-centre-in-india/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T09:59:09+00:00",
+   "source_id": "src-120dd36788fe2ef8",
+   "ticker": "005380.KS",
+   "title": "South Korean import sales rise 12% in November",
+   "url": "https://www.just-auto.com/news/south-korean-import-sales-rise-12-in-november/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 125857703975.0,
+    "avg_vol20": 465204.25,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 750000.0,
+    "last_close": 278000.0,
+    "last_date": "2026-12-10",
+    "low52": 247500.0,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.08099173553719008,
+    "ret_1m": 0.020183486238532167,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "market",
+   "published_at": "2026-12-10",
+   "source_id": "src-24e6ff9c2bed9296",
    "ticker": "005380.KS",
    "title": "시세 요약 2026-12-10",
    "url": null,

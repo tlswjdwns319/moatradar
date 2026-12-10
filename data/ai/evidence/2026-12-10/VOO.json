@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T09:39:02.246377+00:00",
+ "built_at": "2026-12-10T21:44:52.295724+00:00",
  "items": [
   {
    "data": {},
@@ -189,6 +189,53 @@
    "ticker": "VOO",
    "title": "Vanguard Economists See Modest Returns (Only 5% to 8%) for U.S. Stocks in 3 to 5 Years",
    "url": "https://www.fool.com/investing/2026/12/04/vanguard-economists-see-modest-returns-only-5-8-for-u-s-stocks-in-3-5-years/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T20:33:07+00:00",
+   "source_id": "src-50aba4d8d533e220",
+   "ticker": "VOO",
+   "title": "The Walton Family’s Walton Investment Team Reported a $6.5 Billion 13F Portfolio Across Just 23 Positions, Up 4.6% From the Prior Quarter",
+   "url": "https://247wallst.com/investing/2026/12/10/the-walton-familys-walton-investment-team-reported-a-6-5-billion-13f-portfolio-across-just-23-positions-up-4-6-from-the-prior-quarter/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T12:30:00+00:00",
+   "source_id": "src-53008276e919c55b",
+   "ticker": "VOO",
+   "title": "‘There will be a reckoning’: Fed Reserve’s warning to 100% of Americans with savings account. Is your cash safe in 2027?",
+   "url": "https://finance.yahoo.com/economy/policy/articles/reckoning-fed-warning-100-americans-123000520.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 7713813077.818848,
+    "avg_vol20": 11608019.75,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 716.2000122070312,
+    "last_close": 646.72998046875,
+    "last_date": "2026-12-10",
+    "low52": 580.9299926757812,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.02054560926078519,
+    "ret_1m": -0.062030485179477846,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "market",
+   "published_at": "2026-12-10",
+   "source_id": "src-a9f6dc7d5139965c",
+   "ticker": "VOO",
+   "title": "시세 요약 2026-12-10",
+   "url": null,
    "verified": false
   }
  ],

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T09:39:02.246377+00:00",
+ "built_at": "2026-12-10T21:44:52.295724+00:00",
  "items": [
   {
    "data": {},
@@ -542,6 +542,130 @@
    "kind": "market",
    "published_at": "2026-12-10",
    "source_id": "src-0ae5f827cca17df2",
+   "ticker": "005930.KS",
+   "title": "시세 요약 2026-12-10",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T20:30:00+00:00",
+   "source_id": "src-fb7a56965a714762",
+   "ticker": "005930.KS",
+   "title": "Safe Pro Group (SPAI) Launches Ground Truth Scout Mobile Explosive Threat Detection Software",
+   "url": "https://finance.yahoo.com/technology/ai/articles/safe-pro-group-spai-launches-203000966.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T20:00:48+00:00",
+   "source_id": "src-35ad28bfb5348acc",
+   "ticker": "005930.KS",
+   "title": "Samsung Electronics Stocks Rise 2.47% in Seoul on Micron's 11% Buyback Rally",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/samsung-electronics-stocks-rise-2-200048239.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T19:56:02+00:00",
+   "source_id": "src-5b20ec60b946f47f",
+   "ticker": "005930.KS",
+   "title": "SK hynix Stocks Climb 3.17% After Giving Back Half of a 6.75% Intraday Surge",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/sk-hynix-stocks-climb-3-195602044.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T18:06:24+00:00",
+   "source_id": "src-fc78531a3fc7364f",
+   "ticker": "005930.KS",
+   "title": "Micron Sees Supply Growth “in the Low 20s” for 2027 and 2028, Yet Tighter Than 2026. Bernstein Has a Problem",
+   "url": "https://www.tikr.com/blog/micron-sees-supply-growth-in-the-low-20s-for-2027-and-2028-yet-tighter-than-2026-bernstein-has-a-problem?ref=yahoofinance&tlnk=yf-261210-h8xvjmpw&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T16:41:28+00:00",
+   "source_id": "src-9759745dc1aa8e31",
+   "ticker": "005930.KS",
+   "title": "Nvidia Just Committed $390 Billion to Suppliers, Mainly for Memory and Capacity. Here’s What That Means for Micron",
+   "url": "https://www.tikr.com/blog/nvidia-just-committed-390-billion-to-suppliers-mainly-for-memory-and-capacity-heres-what-that-means-for-micron?ref=yahoofinance&tlnk=yf-261210-hxh7c63j&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T14:49:00+00:00",
+   "source_id": "src-28610c0acd2ff9ca",
+   "ticker": "005930.KS",
+   "title": "AI-Powered Sleep Tech Device Market Forecast to Grow from $43.4 Billion (2026) to $89.85 Billion by 2030, Profiling Apple, Samsung, ResMed, Oura, Philips & 17 Other Key Players",
+   "url": "https://finance.yahoo.com/technology/ai/articles/ai-powered-sleep-tech-device-144900808.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T13:43:36+00:00",
+   "source_id": "src-fbeaaf9e4894549c",
+   "ticker": "005930.KS",
+   "title": "UBS flags 3 memory stocks to buy after massive pullback",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/ubs-flags-3-memory-stocks-134336631.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T13:31:00+00:00",
+   "source_id": "src-c1b4d6cbd28cde2d",
+   "ticker": "005930.KS",
+   "title": "Safe Pro Launches “Ground Truth Scout” App for Government-Issued Samsung Android Mobile Devices Delivering Real-Time AI-Powered Explosive Threat Detection for Drone Operations without Internet Connectivity",
+   "url": "https://finance.yahoo.com/technology/ai/articles/safe-pro-launches-ground-truth-133100777.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T10:57:00+00:00",
+   "source_id": "src-3d76ca3a0d148ea0",
+   "ticker": "005930.KS",
+   "title": "ZWC Partners' Portfolio Company Gentle Monster Unveils Its First Intelligent Eyewear Collection",
+   "url": "https://finance.yahoo.com/technology/ai/articles/zwc-partners-portfolio-company-gentle-105700653.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 3251552109505.0,
+    "avg_vol20": 17295200.55,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 362500.0,
+    "last_close": 186900.0,
+    "last_date": "2026-12-10",
+    "low52": 102800.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.7305555555555556,
+    "ret_1m": -0.09271844660194173,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "market",
+   "published_at": "2026-12-10",
+   "source_id": "src-e0a4c428993bca84",
    "ticker": "005930.KS",
    "title": "시세 요약 2026-12-10",
    "url": null,

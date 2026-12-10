@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T09:39:02.246377+00:00",
+ "built_at": "2026-12-10T21:44:52.295724+00:00",
  "items": [
   {
    "data": {},
@@ -1464,6 +1464,130 @@
    "ticker": "CRM",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001108524.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T20:55:27+00:00",
+   "source_id": "src-03ba253a34f3ddc4",
+   "ticker": "CRM",
+   "title": "Salesforce vs ServiceNow valuation: which stock offers better value now",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/salesforce-vs-servicenow-valuation-stock-205527195.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T18:13:20+00:00",
+   "source_id": "src-257e0d02614db1f8",
+   "ticker": "CRM",
+   "title": "Salesforce Bets on Hybrid AI Pricing as It Targets $63 Billion in Revenue",
+   "url": "https://www.marketbeat.com/instant-alerts/event-salesforce-bets-on-hybrid-ai-pricing-as-it-targets-63-billion-in-revenue-2026-12-10/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T15:51:27+00:00",
+   "source_id": "src-a01e48395eace82e",
+   "ticker": "CRM",
+   "title": "IBM CEO: Post-Quantum Fixes Could Take “2% of the Entire Enterprise Tech Spending.” That’s Budget Taken From Software",
+   "url": "https://www.tikr.com/blog/ibm-post-quantum-encryption-tech-spending-software-stocks?ref=yahoofinance&tlnk=yf-261210-j5p7hrg4&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T15:38:15+00:00",
+   "source_id": "src-ebc0c5195f7637a4",
+   "ticker": "CRM",
+   "title": "Salesforce Co-Founder Parker Harris Just Cashed Out $25 Million of Stock",
+   "url": "https://247wallst.com/investing/2026/12/10/salesforce-co-founder-parker-harris-just-cashed-out-25-million-of-stock/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T15:00:00+00:00",
+   "source_id": "src-0610454a498c0be1",
+   "ticker": "CRM",
+   "title": "PandaPay Reaches 628% ROI Less Than 3 Months After Deploying Zoho One, Zoho's All-in-One Business Operating System",
+   "url": "https://finance.yahoo.com/small-business/articles/pandapay-reaches-628-roi-less-150000507.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T14:23:49+00:00",
+   "source_id": "src-29a86f7058f5729f",
+   "ticker": "CRM",
+   "title": "Snowflake Is Up 30% in a Year. TD Cowen Sees Another 54%",
+   "url": "https://www.tikr.com/blog/snowflake-is-up-31-in-a-year-td-cowen-sees-another-54?ref=yahoofinance&tlnk=yf-261210-5599vjcc&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T13:00:16+00:00",
+   "source_id": "src-0c7719e29f4d053f",
+   "ticker": "CRM",
+   "title": "What Happens To Salesforce Stock If Cash Stalls?",
+   "url": "https://www.trefis.com/stock/crm/articles/633582/what-happens-to-salesforce-stock-if-cash-stalls/2026-12-10?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T12:04:20+00:00",
+   "source_id": "src-debae94507ac8332",
+   "ticker": "CRM",
+   "title": "Salesforce Takes the AI Bet Jim Cramer Highlighted Into Pharma",
+   "url": "https://finance.yahoo.com/technology/ai/articles/salesforce-takes-ai-bet-jim-120420963.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T10:40:01+00:00",
+   "source_id": "src-039c173b530dd3ed",
+   "ticker": "CRM",
+   "title": "Is Salesforce's Sell-Off a Buying Opportunity Ahead of an Agentic AI Boom?",
+   "url": "https://www.fool.com/investing/2026/12/10/is-salesforce-sell-off-buying-opportunity-ahead-agentic-ai-boom/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1694351650.140754,
+    "avg_vol20": 8981886.05,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 266.2300109863281,
+    "last_close": 169.4199981689453,
+    "last_date": "2026-12-10",
+    "low52": 150.1199951171875,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.35422148188516855,
+    "ret_1m": -0.2063893500111682,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "market",
+   "published_at": "2026-12-10",
+   "source_id": "src-23cd349d79af6bd8",
+   "ticker": "CRM",
+   "title": "시세 요약 2026-12-10",
+   "url": null,
    "verified": false
   }
  ],

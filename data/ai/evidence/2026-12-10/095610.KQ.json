@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T09:39:02.246377+00:00",
+ "built_at": "2026-12-10T21:44:52.295724+00:00",
  "items": [
   {
    "data": {
@@ -336,6 +336,31 @@
    "kind": "market",
    "published_at": "2026-12-10",
    "source_id": "src-d3dbcf4051af7926",
+   "ticker": "095610.KQ",
+   "title": "시세 요약 2026-12-10",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 25406949640.0,
+    "avg_vol20": 295599.05,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 217500.0,
+    "last_close": 90300.0,
+    "last_date": "2026-12-10",
+    "low52": 36500.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 1.2977099236641223,
+    "ret_1m": -0.03936170212765955,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "market",
+   "published_at": "2026-12-10",
+   "source_id": "src-113393be54b3b445",
    "ticker": "095610.KQ",
    "title": "시세 요약 2026-12-10",
    "url": null,

@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T09:39:02.246377+00:00",
+ "built_at": "2026-12-10T21:44:52.295724+00:00",
  "items": [
   {
    "data": {},
@@ -1357,6 +1357,108 @@
    "ticker": "MRK",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000310158.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T18:11:42+00:00",
+   "source_id": "src-19da81de4be8bd6c",
+   "ticker": "MRK",
+   "title": "Is Merck (MRK) Reasonably Valued After Its $11.3b Deal?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/merck-mrk-reasonably-valued-11-181142899.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T16:42:00+00:00",
+   "source_id": "src-2ea0294a336c0904",
+   "ticker": "MRK",
+   "title": "Asia-Pacific Veterinary Vaccines Market Forecast to Grow from $2.56 Billion (2024) to $4.52 Billion by 2031, Profiling Zoetis, Boehringer Ingelheim, Merck, Ceva, Hester Biosciences & 5 Other Key Players",
+   "url": "https://finance.yahoo.com/healthcare/articles/asia-pacific-veterinary-vaccines-market-164200242.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T14:48:00+00:00",
+   "source_id": "src-c33bba129098edf0",
+   "ticker": "MRK",
+   "title": "Over-the-Counter (OTC) Veterinary Drugs Market Forecast to Grow from $9.70 Billion (2026) to $13.57 Billion by 2030, Profiling Zoetis, Elanco, Merck, Boehringer Ingelheim, Virbac & 15 Other Key Players",
+   "url": "https://finance.yahoo.com/healthcare/articles/over-counter-otc-veterinary-drugs-144800647.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T14:46:00+00:00",
+   "source_id": "src-965b02b450691554",
+   "ticker": "MRK",
+   "title": "Global Animal Antibiotics and Antimicrobials Market Report 2026 | Capitalize on $5.73 Billion in Revenue by 2030 with Zoetis, Merck, Boehringer Ingelheim and Dechra",
+   "url": "https://finance.yahoo.com/healthcare/articles/global-animal-antibiotics-antimicrobials-market-144600895.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T12:50:34+00:00",
+   "source_id": "src-d4c843289e216273",
+   "ticker": "MRK",
+   "title": "Pfizer Is Up 12% in a Year After Raising Its Guidance. Is It a Buy Before Its 2027 Outlook?",
+   "url": "https://www.tikr.com/blog/pfizer-is-up-12-in-a-year-after-raising-its-guidance-is-it-a-buy-before-its-2027-outlook?ref=yahoofinance&tlnk=yf-261210-qrj9fxvx&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T12:06:22+00:00",
+   "source_id": "src-43176cb76ef16ddb",
+   "ticker": "MRK",
+   "title": "Merck’s AI Cancer Drug Deal Adds a Pipeline Bet to Jim Cramer’s Defensive Pick",
+   "url": "https://finance.yahoo.com/healthcare/articles/merck-ai-cancer-drug-deal-120622643.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T11:43:08+00:00",
+   "source_id": "src-65d00bac37ec906e",
+   "ticker": "MRK",
+   "title": "Immutep Reports Final Phase IIb Head and Neck Cancer Trial Results With Median Overall Survival of 17.6 Months",
+   "url": "https://investorshub.advfn.com/market-news/article/41630/immutep-reports-final-phase-iib-head-and-neck-cancer-trial-results-with-median-overall-survival-of-17-6-months?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1567147564.0410829,
+    "avg_vol20": 11122897.4,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 156.4499969482422,
+    "last_close": 139.47999572753906,
+    "last_date": "2026-12-10",
+    "low52": 98.2699966430664,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.40874651770661385,
+    "ret_1m": -0.05788589765325913,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "market",
+   "published_at": "2026-12-10",
+   "source_id": "src-be0453c7911b2494",
+   "ticker": "MRK",
+   "title": "시세 요약 2026-12-10",
+   "url": null,
    "verified": false
   }
  ],

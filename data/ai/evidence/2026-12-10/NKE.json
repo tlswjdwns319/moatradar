@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T09:39:02.246377+00:00",
+ "built_at": "2026-12-10T21:44:52.295724+00:00",
  "items": [
   {
    "data": {},
@@ -1410,6 +1410,108 @@
    "ticker": "NKE",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000320187.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T16:10:01+00:00",
+   "source_id": "src-c3ae9dc394bdd281",
+   "ticker": "NKE",
+   "title": "Will Nike (NKE) Beat Estimates Again in Its Next Earnings Report?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nike-nke-beat-estimates-again-161001295.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T15:15:00+00:00",
+   "source_id": "src-05d0182172173ee1",
+   "ticker": "NKE",
+   "title": "SNIPES to Open its Newest Store in the Borough That Birthed Hip Hop, Kicking Off its Official Partnership with The Hip Hop Museum",
+   "url": "https://finance.yahoo.com/media-advertising/articles/snipes-open-newest-store-borough-151500862.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T15:14:00+00:00",
+   "source_id": "src-c6899aa066710605",
+   "ticker": "NKE",
+   "title": "Nike (NKE) Stock May Be Reasonable As Moodys Cuts Its Rating",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nike-nke-stock-may-reasonable-151400417.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T13:22:01+00:00",
+   "source_id": "src-71aff8bdd37e34b9",
+   "ticker": "NKE",
+   "title": "Is Buying Nike Stock Before 2027 a Brilliant Move or a Disaster Waiting to Happen?",
+   "url": "https://www.fool.com/investing/2026/12/10/buying-nike-stock-before-2027-brilliant-move-disaster-waiting-to-happen/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T12:00:00+00:00",
+   "source_id": "src-27c9028da5dc9a20",
+   "ticker": "NKE",
+   "title": "Can Arc'teryx succeed where Lululemon couldn't?",
+   "url": "https://finance.yahoo.com/video/arcteryx-succeed-where-lululemon-couldnt-120000314.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T11:50:02+00:00",
+   "source_id": "src-c980df27649e139d",
+   "ticker": "NKE",
+   "title": "Nike vs. Coca-Cola: Which Dividend Stock Is the Better Buy Over the Next 5 Years?",
+   "url": "https://www.fool.com/investing/2026/12/10/nike-vs-coca-cola-which-dividend-stock-better-buy-over-next-5-years/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T11:00:00+00:00",
+   "source_id": "src-25b5ce748d769955",
+   "ticker": "NKE",
+   "title": "How Arc'teryx gets people to buy $1K jackets in this economy: CEO",
+   "url": "https://finance.yahoo.com/video/arcteryx-gets-people-buy-1k-110000431.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 895015940.0529677,
+    "avg_vol20": 25218506.35,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 67.77999877929688,
+    "last_close": 34.09000015258789,
+    "last_date": "2026-12-10",
+    "low52": 32.91999816894531,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.49675227003777644,
+    "ret_1m": -0.11843801999544645,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "market",
+   "published_at": "2026-12-10",
+   "source_id": "src-8d48b8970ed2c68f",
+   "ticker": "NKE",
+   "title": "시세 요약 2026-12-10",
+   "url": null,
    "verified": false
   }
  ],

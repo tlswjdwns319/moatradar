@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T09:39:02.246377+00:00",
+ "built_at": "2026-12-10T21:44:52.295724+00:00",
  "items": [
   {
    "data": {},
@@ -1308,6 +1308,152 @@
    "ticker": "TGT",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000027419.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T21:12:43+00:00",
+   "source_id": "src-4fe60efa43815e31",
+   "ticker": "TGT",
+   "title": "Costco Earnings Due; Its Surging Sales Face A Rising-Rates Test",
+   "url": "https://finance.yahoo.com/m/38c92f24-facc-3ca0-83fb-f4b804f8567d/costco-earnings-due%3B-its.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T20:35:35+00:00",
+   "source_id": "src-94035660a5c13c2d",
+   "ticker": "TGT",
+   "title": "Goldman Sachs Issues Stark Warning on Target Stock for 2027",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/goldman-sachs-issues-stark-warning-203535416.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T19:00:00+00:00",
+   "source_id": "src-dfc6c4ed16f60e38",
+   "ticker": "TGT",
+   "title": "e.l.f. Beauty's prestige-inspired launches signal potential sales growth pickup, Jefferies says",
+   "url": "https://www.proactiveinvestors.com/companies/news/1103355/e-l-f-beauty-s-prestige-inspired-launches-signal-potential-sales-growth-pickup-jefferies-says-1103355.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T17:19:03+00:00",
+   "source_id": "src-7ba9efbf7b1002a1",
+   "ticker": "TGT",
+   "title": "Target Falls Below Buy Point As Analysts Say 'Sell,' Warning Of 2027 Headwinds",
+   "url": "https://finance.yahoo.com/m/06fe640c-351f-3f81-8bc1-19e79b24314b/target-falls-below-buy-point.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T16:53:00+00:00",
+   "source_id": "src-b7be6fad355ced4d",
+   "ticker": "TGT",
+   "title": "Target shares fall after Goldman Sachs downgrade",
+   "url": "https://www.proactiveinvestors.com/companies/news/1103342/target-shares-fall-after-goldman-sachs-downgrade-1103342.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T16:39:00+00:00",
+   "source_id": "src-1cb4b3f257dc4634",
+   "ticker": "TGT",
+   "title": "Bullion International Group Names Zac Bensinger President, Retail eCommerce",
+   "url": "https://finance.yahoo.com/small-business/articles/bullion-international-group-names-zac-163900746.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T16:34:00+00:00",
+   "source_id": "src-f04e279c6e693762",
+   "ticker": "TGT",
+   "title": "Target Stock Surges More Than 70% YTD: Lock in Gains or Hold on?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/target-stock-surges-more-70-163400393.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T14:41:12+00:00",
+   "source_id": "src-8aab7dd4abda68dc",
+   "ticker": "TGT",
+   "title": "Target downgraded, Five Below upgraded: Wall Street's top analyst calls",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/micron-downgraded-five-below-upgraded-133947861.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T14:24:00+00:00",
+   "source_id": "src-dbeaf1e2afe9c34e",
+   "ticker": "TGT",
+   "title": "Is Dollar General Stock a Buy After Its Q3 Earnings Beat?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/dollar-general-stock-buy-q3-142400521.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T12:20:59+00:00",
+   "source_id": "src-e7c45dd4aba172f7",
+   "ticker": "TGT",
+   "title": "Goldman Sachs cuts Target to Sell on tough comparisons, competition",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/goldman-sachs-cuts-target-sell-122059481.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T05:22:05+00:00",
+   "source_id": "src-bc98729459ab8ba9",
+   "ticker": "TGT",
+   "title": "Oppenheimer Raises Its Costco Target to $1,200. Is It Still Too Low?",
+   "url": "https://www.tikr.com/blog/oppenheimer-raises-its-costco-target-to-1200-is-it-still-too-low?ref=yahoofinance&tlnk=yf-261210-xq2f3823&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 798875963.9714088,
+    "avg_vol20": 4728770.65,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 178.6999969482422,
+    "last_close": 164.99000549316406,
+    "last_date": "2026-12-10",
+    "low52": 94.30000305175781,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.7014540931854567,
+    "ret_1m": 0.019841802065076797,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "market",
+   "published_at": "2026-12-10",
+   "source_id": "src-ad33623e4025e5b9",
+   "ticker": "TGT",
+   "title": "시세 요약 2026-12-10",
+   "url": null,
    "verified": false
   }
  ],

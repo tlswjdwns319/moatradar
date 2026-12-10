@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T09:39:02.246377+00:00",
+ "built_at": "2026-12-10T21:44:52.295724+00:00",
  "items": [
   {
    "data": {},
@@ -1190,6 +1190,196 @@
    "ticker": "VZ",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000732712.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T20:51:09+00:00",
+   "source_id": "src-2a278fa4b2e145bd",
+   "ticker": "VZ",
+   "title": "A $1,500,000 Portfolio in Verizon, Americold Realty Trust and Eastman Chemical Pays $89,287 a Year in Dividends. Here’s What Happens if One Cuts",
+   "url": "https://www.tikr.com/blog/a-1500000-portfolio-in-verizon-americold-realty-trust-and-eastman-chemical-pays-86198-a-year-in-dividends-heres-what-happens-if-one-cuts?ref=yahoofinancedividend&tlnk=yf-261210-w5hmr587&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T20:10:10+00:00",
+   "source_id": "src-b61b75b64aecbb2f",
+   "ticker": "VZ",
+   "title": "Why Is T-Mobile US (TMUS) Being Accused Of Blocking A Wireless Rival?",
+   "url": "https://finance.yahoo.com/technology/articles/why-t-mobile-us-tmus-201010723.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T18:33:31+00:00",
+   "source_id": "src-68524d102bdd1aee",
+   "ticker": "VZ",
+   "title": "3 Stocks I’d Buy in a Market Crash",
+   "url": "https://www.tikr.com/blog/3-stocks-id-buy-in-a-market-crash?ref=yahoofinance&tlnk=yf-261210-gjh92cr9&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T16:23:13+00:00",
+   "source_id": "src-55932a0961f534fb",
+   "ticker": "VZ",
+   "title": "20 Years On Wall Street Taught Me: 5 Large-Cap High-Yield Dividend Giants You Never Sell",
+   "url": "https://247wallst.com/investing/2026/12/10/20-years-on-wall-street-taught-me-5-large-cap-high-yield-dividend-giants-you-never-sell-2/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T16:17:11+00:00",
+   "source_id": "src-b95c7727a3c17a67",
+   "ticker": "VZ",
+   "title": "2 Utility Dividend Stocks That Could Add $15,000 a Year to Your Social Security Income",
+   "url": "https://247wallst.com/investing/2026/12/10/2-utility-dividend-stocks-that-could-add-15000-a-year-to-your-social-security-income/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T15:36:44+00:00",
+   "source_id": "src-385aa4b541641053",
+   "ticker": "VZ",
+   "title": "Verizon’s Frontier Deal Has a Problem: AT&T Says Cable Is “Doing a Little Bit Better”",
+   "url": "https://www.tikr.com/blog/verizons-frontier-deal-has-a-problem-att-says-cable-is-doing-a-little-bit-better?ref=yahoofinance&tlnk=yf-261210-v94w79hw&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T15:06:39+00:00",
+   "source_id": "src-e2274d6fc007f0c2",
+   "ticker": "VZ",
+   "title": "BNP Paribas Exane Sees 17% Downside in Verizon",
+   "url": "https://www.tikr.com/blog/bnp-paribas-exane-sees-18-downside-in-verizon?ref=yahoofinance&tlnk=yf-261210-fwv435g2&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T14:51:23+00:00",
+   "source_id": "src-f8a2ec7960f99bcc",
+   "ticker": "VZ",
+   "title": "Verizon’s CEO Wants “the Largest High-Speed Broadband Network in the Country.” AT&T Has Competition",
+   "url": "https://www.tikr.com/blog/verizons-ceo-wants-the-largest-high-speed-broadband-network-in-the-country-att-has-competition?ref=yahoofinance&tlnk=yf-261210-m3f9vwx4&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T13:56:08+00:00",
+   "source_id": "src-8fc6bbf8a2004104",
+   "ticker": "VZ",
+   "title": "Are You Overpaying For AT&T Versus Its Rivals?",
+   "url": "https://www.trefis.com/stock/t/articles/632964/are-you-overpaying-for-at-t-versus-its-rivals/2026-12-10?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T13:33:53+00:00",
+   "source_id": "src-b8bc9fb59f5a1bfc",
+   "ticker": "VZ",
+   "title": "Verizon’s Wireless Service Growth “Inflected Positive in November”",
+   "url": "https://www.tikr.com/blog/verizons-wireless-service-growth-inflected-positive-in-november?ref=yahoofinance&tlnk=yf-261210-h692wc5c&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T13:30:06+00:00",
+   "source_id": "src-8d24d65d866a00b6",
+   "ticker": "VZ",
+   "title": "SpaceX CFO Accuses AT&T, Verizon and T-Mobile of Forming ‘Cartel’ to Stop Elon Musk’s Wireless Push With Starlink Mobile: ‘Pretty Freaked Out’",
+   "url": "https://finance.yahoo.com/technology/articles/spacex-cfo-accuses-t-verizon-133006160.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T13:23:00+00:00",
+   "source_id": "src-3087e5795d72932a",
+   "ticker": "VZ",
+   "title": "Verizon vs. Arista: Which Networking Stock is the Better Buy Now?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/verizon-vs-arista-networking-stock-132300276.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T13:09:59+00:00",
+   "source_id": "src-2944e1f12b5ca967",
+   "ticker": "VZ",
+   "title": "Verizon’s CEO: It May Be “Net Account Positive for the Full Year.” Finally, Some Good News",
+   "url": "https://www.tikr.com/blog/verizons-ceo-it-may-be-net-account-positive-for-the-full-year-finally-some-good-news?ref=yahoofinance&tlnk=yf-261210-2phwf48r&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T13:09:10+00:00",
+   "source_id": "src-bbbef48b4c1d1c3f",
+   "ticker": "VZ",
+   "title": "“We Will Start to Price Our Network” for AI Agents, Says Verizon’s CEO. A New Revenue Line",
+   "url": "https://www.tikr.com/blog/we-will-start-to-price-our-network-for-ai-agents-says-verizons-ceo-a-new-revenue-line?ref=yahoofinance&tlnk=yf-261210-5hf6r2vw&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T13:08:21+00:00",
+   "source_id": "src-c1d5a3a146bd7258",
+   "ticker": "VZ",
+   "title": "Shots Fired: Verizon’s CEO Calls Rival Offers “Ridiculous Ways to Compete.” A Price War Hurts AT&T Too",
+   "url": "https://www.tikr.com/blog/shots-fired-verizons-ceo-calls-rival-offers-ridiculous-ways-to-compete-a-price-war-hurts-att-too?ref=yahoofinance&tlnk=yf-261210-gfhjqp8r&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 941269512.3361517,
+    "avg_vol20": 19929970.55,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 51.45000076293945,
+    "last_close": 48.0099983215332,
+    "last_date": "2026-12-10",
+    "low52": 38.90999984741211,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.1936846560019545,
+    "ret_1m": 0.036709067109262694,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "market",
+   "published_at": "2026-12-10",
+   "source_id": "src-b858a6e0dd47d92c",
+   "ticker": "VZ",
+   "title": "시세 요약 2026-12-10",
+   "url": null,
    "verified": false
   }
  ],

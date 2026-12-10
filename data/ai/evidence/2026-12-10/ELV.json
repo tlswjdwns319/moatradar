@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T09:39:02.246377+00:00",
+ "built_at": "2026-12-10T21:44:52.295724+00:00",
  "items": [
   {
    "data": {},
@@ -1490,6 +1490,55 @@
    "ticker": "ELV",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001156039.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T13:25:00+00:00",
+   "source_id": "src-025398ba28824246",
+   "ticker": "ELV",
+   "title": "3 Health Insurers That Could Gain From Coverage Sticker Shock",
+   "url": "https://finance.yahoo.com/healthcare/articles/3-health-insurers-could-gain-132500635.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 613993521.1296082,
+    "avg_vol20": 1551270.5,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 446.2799987792969,
+    "last_close": 377.6300048828125,
+    "last_date": "2026-12-10",
+    "low52": 280.739990234375,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.04833158515104907,
+    "ret_1m": -0.12107526999338225,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "market",
+   "published_at": "2026-12-10",
+   "source_id": "src-d92ceaa5f99fb45b",
+   "ticker": "ELV",
+   "title": "시세 요약 2026-12-10",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-10",
+   "source_id": "src-43e44108a9b82d41",
+   "ticker": "ELV",
+   "title": "8-K 2026-12-10",
+   "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000077/elv-20261209.htm",
    "verified": false
   }
  ],

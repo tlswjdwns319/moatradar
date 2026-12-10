@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T09:39:02.246377+00:00",
+ "built_at": "2026-12-10T21:44:52.295724+00:00",
  "items": [
   {
    "data": {},
@@ -1506,6 +1506,64 @@
    "ticker": "PYPL",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001633917.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T21:00:00+00:00",
+   "source_id": "src-e3f5327db47b1df3",
+   "ticker": "PYPL",
+   "title": "Coinbase sets Jan 19th deadline for quantum readiness",
+   "url": "https://finance.yahoo.com/video/coinbase-sets-jan-19th-deadline-210000702.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T17:12:00+00:00",
+   "source_id": "src-b1f59d1d845f3be0",
+   "ticker": "PYPL",
+   "title": "Sezzle Transaction Volume Rises: Can Growth Momentum Continue?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/sezzle-transaction-volume-rises-growth-171200469.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T16:02:15+00:00",
+   "source_id": "src-26d6ba143012f1db",
+   "ticker": "PYPL",
+   "title": "PayPal Will Take “More Than $1.5 Billion of OpEx” Out, Then Spend It Again. Don’t Expect Margin Help",
+   "url": "https://www.tikr.com/blog/paypal-will-take-more-than-1-5-billion-of-opex-out-then-spend-it-again-dont-expect-margin-help?ref=yahoofinance&tlnk=yf-261210-pf85cmmw&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 556992631.856711,
+    "avg_vol20": 9718883.45,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 62.29999923706055,
+    "last_close": 54.560001373291016,
+    "last_date": "2026-12-10",
+    "low52": 39.08000183105469,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.11557784749781141,
+    "ret_1m": -0.0717930842743093,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "market",
+   "published_at": "2026-12-10",
+   "source_id": "src-4f0f4690914eab1e",
+   "ticker": "PYPL",
+   "title": "시세 요약 2026-12-10",
+   "url": null,
    "verified": false
   }
  ],

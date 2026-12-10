@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T09:39:02.246377+00:00",
+ "built_at": "2026-12-10T21:44:52.295724+00:00",
  "items": [
   {
    "data": {},
@@ -1449,6 +1449,42 @@
    "ticker": "KHC",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001637459.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T16:02:48+00:00",
+   "source_id": "src-38ed0b8ab40be53c",
+   "ticker": "KHC",
+   "title": "Retirees: 4 High-Yield Consumer Staples Stocks That Are Perfect Picks for 2027",
+   "url": "https://247wallst.com/investing/2026/12/10/retirees-4-high-yield-consumer-staples-stocks-that-are-perfect-picks-for-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 438737531.0043049,
+    "avg_vol20": 17349044.35,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 27.6200008392334,
+    "last_close": 25.0,
+    "last_date": "2026-12-10",
+    "low52": 21.209999084472656,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.025010275753039046,
+    "ret_1m": 0.03135314505189779,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-10T21:44:52.295724+00:00",
+   "kind": "market",
+   "published_at": "2026-12-10",
+   "source_id": "src-15ef1a99ddffa509",
+   "ticker": "KHC",
+   "title": "시세 요약 2026-12-10",
+   "url": null,
    "verified": false
   }
  ],
