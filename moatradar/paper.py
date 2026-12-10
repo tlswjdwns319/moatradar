@@ -1516,7 +1516,13 @@ def timing_notes(notes, timing=None):
 def buffett_notes(notes, timing=None):
     """버핏 계좌 사유의 '타이밍 통과'에 실제 수치를 붙인다."""
     t0 = timing or {}
-    return {t: (n.replace("타이밍 통과", t0[t][1], 1) if t in t0 and t0[t][0] and "타이밍 통과" in n else n) for t, n in (notes or {}).items()}
+    def fill(t, n):
+        if t not in t0 or not t0[t][0] or "타이밍 통과" not in n:
+            return n
+        if not t0[t][1]:   # 가격 흐름을 안 보는 판정은 수치가 없다. 꼬리표째 뺀다
+            return n.replace(" + 타이밍 통과", "", 1)
+        return n.replace("타이밍 통과", t0[t][1], 1)
+    return {t: fill(t, n) for t, n in (notes or {}).items()}
 
 
 def base_notes(notes, timing=None):

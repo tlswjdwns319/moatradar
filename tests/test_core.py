@@ -1580,6 +1580,14 @@ def test_paper_trade_reasons_carry_real_timing_numbers_and_why_today():
     assert msg in bf["AAA"]
 
 
+def test_buffett_reason_has_no_dangling_plus_when_price_trend_is_ignored():
+    """버핏 계좌 타이밍 판정은 (True, "")라 '타이밍 통과'가 빈 글자로 바뀌어 사유가 '근거 충족 5/5 + '로 끝났다."""
+    from moatradar import paper as P
+    notes = {"AAA": "S6 선정(점수표 통과 + FCF 수익률 6% 이상): ROIC 30.0%, 근거 충족 5/5 + 타이밍 통과"}
+    bf = P.buffett_notes(notes, {"AAA": (True, "")})
+    assert bf["AAA"] == "S6 선정(점수표 통과 + FCF 수익률 6% 이상): ROIC 30.0%, 근거 충족 5/5"
+
+
 def test_paper_timing_account_holds_cash_and_returns_parked_voo_to_cash():
     P, fx, prices, led = _cost_probe()
     a = P.step(led, [], prices, "2026-11-23", "base", None, "", fx, park="voo")   # 먼저 파킹된 상태(옛 동작)
