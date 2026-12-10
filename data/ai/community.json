@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-10T05:25:19.902809+00:00",
+ "generated_at": "2026-12-10T07:21:19.032921+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -6668,6 +6668,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 1229000.0,
+     "date": "2026-12-09",
+     "source_id": "src-35c7b0d6fcc9a4ca",
+     "ticker": "000660.KS"
+    },
+    "benchmark": {
+     "close": 82025.0,
+     "date": "2026-12-09",
+     "source_id": "src-8cc0c6443dd8c4b5",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261210-000660",
+    "kind": "passed",
+    "made_at": "2026-12-10",
+    "rationale": null,
+    "reason": "12/9 종가 122.9만원 x 유통주식 7억169만주 = 시총 약 862조원. 2025 FCF 25.9조원은 3.0퍼센트, 2023년 -4.0조원이 낀 3년 평균 11.9조원은 1.4퍼센트다. 정량 53.4로 68 미달. 메모리 업황 지속성은 팩으로 확인 못 했다. 반대 근거는 2025 매출 97.1조원(+47퍼센트), 영업이익 47.2조원. 개인과 공동 한국 모두 제외.",
+    "statement": "000660.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "000660.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 274500.0,
      "date": "2026-12-09",
      "source_id": "src-51085f4a9a7db518",
@@ -6793,6 +6818,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 82025.0,
+     "date": "2026-12-09",
+     "source_id": "src-cf055f440adf9dc4",
+     "ticker": "069500.KS"
+    },
+    "benchmark": {
+     "close": 666.0800170898438,
+     "date": "2026-12-09",
+     "source_id": "src-af44acf5f24b5e68",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261210-069500",
+    "kind": "passed",
+    "made_at": "2026-12-10",
+    "rationale": null,
+    "reason": "12/9 종가 82,025원, 12개월 +39.7퍼센트, 1개월 +0.0퍼센트, 52주 고점 148,355원 대비 -44.7퍼센트. 팩에 시세만 있고 구성종목 이익과 밸류 자료가 없어 낙폭만으로 싸다고 못 한다. 시장 ETF라 공동 점수 후보도 아니다. VOO를 이길 근거가 없어 제외. 반대 근거는 반등장에서는 개별주보다 덜 위험하게 따라간다는 점.",
+    "statement": "069500.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "069500.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 88300.0,
      "date": "2026-12-09",
      "source_id": "src-002306f872bb2aa2",
@@ -6863,6 +6913,31 @@
     "statement": "CRM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "CRM"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 120.56999969482422,
+     "date": "2026-12-09",
+     "source_id": "src-cd725d8e19620317",
+     "ticker": "CSCO"
+    },
+    "benchmark": {
+     "close": 666.0800170898438,
+     "date": "2026-12-09",
+     "source_id": "src-af44acf5f24b5e68",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261210-csco",
+    "kind": "passed",
+    "made_at": "2026-12-10",
+    "rationale": null,
+    "reason": "12/9 종가 120.57달러 x 39.42억주 = 시총 약 4753억달러. 최근 3개 회계연도 평균 FCF 120.9억달러는 2.5퍼센트, FY26 127.7억달러도 2.7퍼센트다(주식보상 차감 전). 1개월 +22.2퍼센트, 12개월 +50.2퍼센트 올라 현금 대신 살 가격 근거가 없다. 반대 근거는 FY26 영업이익 153.7억달러가 전년 대비 +30.7퍼센트라는 점. 개인과 공동 미국 모두 제외.",
+    "statement": "CSCO를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "CSCO"
    },
    {
     "account_id": "claude",
@@ -6988,6 +7063,31 @@
     "statement": "QCOM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "QCOM"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 171.77000427246094,
+     "date": "2026-12-09",
+     "source_id": "src-fb9a2f033cf20607",
+     "ticker": "TGT"
+    },
+    "benchmark": {
+     "close": 666.0800170898438,
+     "date": "2026-12-09",
+     "source_id": "src-af44acf5f24b5e68",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261210-tgt",
+    "kind": "passed",
+    "made_at": "2026-12-10",
+    "rationale": null,
+    "reason": "12/9 종가 171.77달러 x 4.527억주 = 시총 약 778억달러. 최근 3개 회계연도 평균 FCF 37.1억달러는 4.8퍼센트, FY25 28.4억달러는 3.6퍼센트다. FY25 매출 -1.7퍼센트, 영업이익 -8.1퍼센트인데 12개월 +82퍼센트 올랐다. 부채총계가 팩에 없어 정량은 미산출이고 최대치도 56.4로 68 미달. 반대 근거는 올해 9개월 영업이익 53.7억달러가 전년 연간 51.2억달러를 넘었다는 점(원인 미확인). 개인과 공동 미국 모두 제외.",
+    "statement": "TGT를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "TGT"
    },
    {
     "account_id": "claude",
