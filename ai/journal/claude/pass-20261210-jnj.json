@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261210-jnj",
+ "kind": "passed",
+ "ticker": "JNJ",
+ "baseline": {
+  "ticker": "JNJ",
+  "date": "2026-12-09",
+  "close": 266.5799865722656,
+  "source_id": "src-f469d1fe621547cf"
+ },
+ "reason": "12/9 종가 266.58달러 x 24.07억주 = 시총 약 6417억달러, 3년 평균 FCF 192.6억달러는 3.0퍼센트다. 12개월 +29.1퍼센트 올랐고 영업이익이 팩에 없어 정량 null이며 가능 범위 상단이 68에 못 미친다. 반대 근거는 올해 9개월 FCF 151.2억달러로 현금 창출이 이어지고 1개월 -5.5퍼센트 조정이 온 점. 개인과 공동 미국 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-10",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-09",
+  "close": 666.0800170898438,
+  "source_id": "src-13b2ef13583dfc96"
+ },
+ "statement": "JNJ를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
