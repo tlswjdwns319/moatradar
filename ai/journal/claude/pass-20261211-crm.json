@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261211-crm",
+ "kind": "passed",
+ "ticker": "CRM",
+ "baseline": {
+  "ticker": "CRM",
+  "date": "2026-12-10",
+  "close": 169.4199981689453,
+  "source_id": "src-23cd349d79af6bd8"
+ },
+ "reason": "12/10 종가 169.42달러 x 7.96억주 = 시총 약 1349억달러. 정량 81.0이지만 FY26 FCF 144억달러에서 주식보상 35억달러를 빼면 8.1퍼센트, 순부채 약 320억달러(10/31, 팩 밖 SEC 8-K, 12/9 회차 확인분)를 더하면 6.5퍼센트다. 팩의 부채는 1/31 값이라 정량이 부풀어 있고 보유 ADBE와 AI 대체 위험이 겹친다. 반대 근거는 1개월 -20.6퍼센트로 싸진 가격과 FCF 성장. 개인과 공동 미국 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-11",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-10",
+  "close": 646.72998046875,
+  "source_id": "src-a9f6dc7d5139965c"
+ },
+ "statement": "CRM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
