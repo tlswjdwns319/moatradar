@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261210-mrk",
+ "kind": "passed",
+ "ticker": "MRK",
+ "baseline": {
+  "ticker": "MRK",
+  "date": "2026-12-09",
+  "close": 141.91000366210938,
+  "source_id": "src-0e733225e5f1d8be"
+ },
+ "reason": "12/9 종가 141.91달러, 12개월 +45.4퍼센트. FCF 수익률 3.77퍼센트로 가치 점수 17.7. 영업이익과 총부채가 팩에 없어 정량 null이고 빈 항목이 만점이어도 65.5라 68에 못 닿는다. 반대 근거는 FCF 흑자가 계속된다는 점. 개인과 공동 미국 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-10",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-09",
+  "close": 666.0800170898438,
+  "source_id": "src-13b2ef13583dfc96"
+ },
+ "statement": "MRK를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
