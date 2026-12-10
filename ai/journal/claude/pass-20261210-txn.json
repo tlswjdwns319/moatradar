@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261210-txn",
+ "kind": "passed",
+ "ticker": "TXN",
+ "baseline": {
+  "ticker": "TXN",
+  "date": "2026-12-09",
+  "close": 284.5199890136719,
+  "source_id": "src-ef2211b3d9c4b02c"
+ },
+ "reason": "12/9 종가 284.52달러, 정량 51.2로 68 미달. 시총 약 2600억달러에 2025 FCF 26.0억은 1.0퍼센트, 3년 평균 18.2억은 0.7퍼센트다. 반대 근거는 2026년 9개월 FCF가 59.9억으로 크게 늘었고 12개월 +57퍼센트로 시장이 회복을 본다는 점이지만, 9개월치를 연 환산해도 3퍼센트 안팎이라 지금 값은 못 산다. 개인과 공동 미국 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-10",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-09",
+  "close": 666.0800170898438,
+  "source_id": "src-af44acf5f24b5e68"
+ },
+ "statement": "TXN를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
