@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-10T07:44:20.695426+00:00",
+ "built_at": "2026-12-10T09:39:02.246377+00:00",
  "items": [
   {
    "data": {},
@@ -1500,6 +1500,72 @@
    "ticker": "NVDA",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001045810.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T09:39:02.246377+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T09:15:02+00:00",
+   "source_id": "src-c444642816a7f1d0",
+   "ticker": "NVDA",
+   "title": "Buy the Nvidia Dip: Jensen Huang Congressional Hearing Noise and Delayed Filing Doesn't Change the AI Bull Case",
+   "url": "https://www.fool.com/investing/2026/12/10/buy-nvidia-dip-jensen-huang-congressional-hearing-noise-delayed-filing-change-ai-bull-case/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T09:39:02.246377+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T08:50:28+00:00",
+   "source_id": "src-2df8cb2962978586",
+   "ticker": "NVDA",
+   "title": "London’s FTSE 100 treads water near record highs ahead domestic data deluge",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/london-ftse-100-treads-water-085028586.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T09:39:02.246377+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T08:49:44+00:00",
+   "source_id": "src-c4250c2a9dde2c3c",
+   "ticker": "NVDA",
+   "title": "European shares slip as hawkish Fed and Nvidia risk sour mood",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/european-shares-slip-hawkish-fed-084944151.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T09:39:02.246377+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T08:30:00+00:00",
+   "source_id": "src-495ec7e0b0b05405",
+   "ticker": "NVDA",
+   "title": "LTM Named a Leader Across All Three Quadrants in ISG Provider Lens® NVIDIA Ecosystem 2026 U.S. Report",
+   "url": "https://finance.yahoo.com/technology/ai/articles/ltm-named-leader-across-three-083000104.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T09:39:02.246377+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T08:04:37+00:00",
+   "source_id": "src-3f39c223254b73bf",
+   "ticker": "NVDA",
+   "title": "Dan Ives Cuts Jensen Huang’s Odds Of Staying Nvidia CEO To 70% — Sees A Decision Within 4 Weeks",
+   "url": "https://stocktwits.com/news-articles/markets/equity/dan-ives-cuts-jensen-huang-odds-nvidia-ceo-sees-decision-within-4-weeks/cN5ZwhSR9Dy?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-10T09:39:02.246377+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T07:50:01+00:00",
+   "source_id": "src-e0a680b443f58549",
+   "ticker": "NVDA",
+   "title": "GE Vernova Expects $250 Billion in Orders Waiting to Be Filled by the End of 2027. Here's What That Could Mean for the Stock.",
+   "url": "https://www.fool.com/investing/2026/12/10/ge-vernova-expects-250-billion-in-orders-waiting-to-be-filled-by-the-end-of-2027-heres-what-that-could-mean-for-the-stock/?.tsrc=rss",
    "verified": false
   }
  ],
