@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-10T03:23:09.409139+00:00",
+ "generated_at": "2026-12-10T05:25:19.902809+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -6768,6 +6768,56 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 131800.0,
+     "date": "2026-12-09",
+     "source_id": "src-8247ae06c9ab7aa8",
+     "ticker": "062040.KS"
+    },
+    "benchmark": {
+     "close": 82025.0,
+     "date": "2026-12-09",
+     "source_id": "src-8cc0c6443dd8c4b5",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261210-062040",
+    "kind": "passed",
+    "made_at": "2026-12-10",
+    "rationale": null,
+    "reason": "12/9 종가 131,800원, 정량 56.0으로 68 미달. 보통주 시총 약 4.0조원에 2025 FCF 1,002억원은 2.5퍼센트, 2023~2025 평균 128억원은 0.3퍼센트다. 반대 근거는 영업이익이 2023년 466억에서 2025년 1,786억원으로 늘고 2025 영업이익률 35.6퍼센트라는 점인데 지금 값은 성장 지속을 이미 크게 반영한다. 개인과 공동 한국 모두 제외.",
+    "statement": "062040.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "062040.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 88300.0,
+     "date": "2026-12-09",
+     "source_id": "src-002306f872bb2aa2",
+     "ticker": "095610.KQ"
+    },
+    "benchmark": {
+     "close": 82025.0,
+     "date": "2026-12-09",
+     "source_id": "src-8cc0c6443dd8c4b5",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261210-095610",
+    "kind": "passed",
+    "made_at": "2026-12-10",
+    "rationale": null,
+    "reason": "12/9 종가 88,300원 x 유통주식 1773만주 = 시총 약 1조5660억원. 2025 FCF 495억원은 3.2퍼센트, 2024년 -243억원이 낀 3년 평균 121억원은 0.8퍼센트다. 정량 53.4로 68 미달. 반대 근거는 2025 매출 3511억원(+46퍼센트), 영업이익 578억원으로 개선 중이고 자사주 소각 공시가 있다는 점. 개인과 공동 한국 모두 제외.",
+    "statement": "095610.KQ를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "095610.KQ"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 9000.0,
      "date": "2026-12-09",
      "source_id": "src-c0235ce0da8c4306",
@@ -6838,6 +6888,56 @@
     "statement": "CVS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "CVS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 171.57000732421875,
+     "date": "2026-12-09",
+     "source_id": "src-0e286236319a3012",
+     "ticker": "GILD"
+    },
+    "benchmark": {
+     "close": 666.0800170898438,
+     "date": "2026-12-09",
+     "source_id": "src-af44acf5f24b5e68",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261210-gild",
+    "kind": "passed",
+    "made_at": "2026-12-10",
+    "rationale": null,
+    "reason": "12/9 종가 171.57달러, 정량 null(51.5에서 71.5, 총부채 항목 없음). 시총 약 2128억달러에 3개년 평균 FCF 수익률 4.26퍼센트. 2026년 9개월 누계는 영업손익 -43.5억, 순손익 -60.5억달러로 적자인데 원인을 팩으로 확인 못 했다. 반대 근거는 같은 기간 FCF 106.6억달러(시총의 5.0퍼센트)로 현금창출이 강하다는 점. 부채와 적자 원인이 미확인이라 개인과 공동 미국 모두 제외.",
+    "statement": "GILD를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "GILD"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 31.110000610351562,
+     "date": "2026-12-09",
+     "source_id": "src-9416177667e99907",
+     "ticker": "HPQ"
+    },
+    "benchmark": {
+     "close": 666.0800170898438,
+     "date": "2026-12-09",
+     "source_id": "src-af44acf5f24b5e68",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261210-hpq",
+    "kind": "passed",
+    "made_at": "2026-12-10",
+    "rationale": null,
+    "reason": "12/9 종가 31.11달러, 3년 평균 FCF 수익률 11.06퍼센트로 싸다. 총부채 항목은 비었지만 자산 475.5억에서 자본 5.27억을 빼면 약 470억달러라 부채가 자본의 89배, 레버리지 0점을 넣으면 정량 62.1로 68 미달. 영업이익률 5.1퍼센트에 영업이익도 감소. 반대 근거는 매출 +9.5퍼센트와 꾸준한 FCF. 개인과 공동 미국 모두 제외.",
+    "statement": "HPQ를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "HPQ"
    },
    {
     "account_id": "claude",
