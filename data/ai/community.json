@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-10T18:09:47.056837+00:00",
+ "generated_at": "2026-12-10T20:09:25.484357+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -7518,6 +7518,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 45.58000183105469,
+     "date": "2026-12-09",
+     "source_id": "src-22b0cd410d8c8651",
+     "ticker": "DIVO"
+    },
+    "benchmark": {
+     "close": 666.0800170898438,
+     "date": "2026-12-09",
+     "source_id": "src-13b2ef13583dfc96",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261211-divo",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "12/9 종가 45.58달러, 12개월 가격수익률 +0.5퍼센트(VOO +5.4퍼센트), 52주 고점 48.81 대비 6.6퍼센트 아래. 팩에 시세와 뉴스만 있고 분배금, 보수, 편입 종목이 없어 총수익 비교 불가. 반대 근거는 분배 포함 시 격차가 줄거나 뒤집힐 수 있다는 점. 제외.",
+    "statement": "DIVO를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "DIVO"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 52.41999816894531,
      "date": "2026-12-09",
      "source_id": "src-e7935d4dcf9c43f9",
@@ -7538,6 +7563,31 @@
     "statement": "GPIX를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "GPIX"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 56.47999954223633,
+     "date": "2026-12-09",
+     "source_id": "src-9415c0c65403b2c0",
+     "ticker": "JEPI"
+    },
+    "benchmark": {
+     "close": 666.0800170898438,
+     "date": "2026-12-09",
+     "source_id": "src-13b2ef13583dfc96",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261211-jepi",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "12/9 종가 56.48달러, 12개월 가격수익률 -1.6퍼센트(VOO +5.4퍼센트), 52주 고점 59.88 대비 5.7퍼센트 아래. 1개월은 -1.9퍼센트로 VOO -3.7퍼센트보다 덜 빠졌지만 분배금과 보수와 옵션 구조가 팩에 없다. 반대 근거는 하락장 방어와 분배 수익. 제외.",
+    "statement": "JEPI를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "JEPI"
    },
    {
     "account_id": "gpt",
