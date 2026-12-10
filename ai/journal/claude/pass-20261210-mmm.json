@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261210-mmm",
+ "kind": "passed",
+ "ticker": "MMM",
+ "baseline": {
+  "ticker": "MMM",
+  "date": "2026-12-09",
+  "close": 192.72999572753906,
+  "source_id": "src-ee545fd75c5cf2c0"
+ },
+ "reason": "12/9 종가 192.73달러 x 발행주식 5.17억주 = 시총 약 996억달러. 2023~2025 평균 FCF 23.7억달러는 2.4퍼센트, FY25 FCF에서 주식보상을 뺀 11.7억달러는 1.2퍼센트다. 정량 32.8, 부채총계가 자본의 7배, 52주 고점 193.95달러 바로 아래다. 반대 근거는 2026년 9개월 영업이익률 20.6퍼센트. 개인과 공동 미국 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-10",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-09",
+  "close": 666.0800170898438,
+  "source_id": "src-13b2ef13583dfc96"
+ },
+ "statement": "MMM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
