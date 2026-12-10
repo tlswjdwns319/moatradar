@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261210-nvda",
+ "kind": "passed",
+ "ticker": "NVDA",
+ "baseline": {
+  "ticker": "NVDA",
+  "date": "2026-12-09",
+  "close": 132.82000732421875,
+  "source_id": "src-247fb24d01e960a1"
+ },
+ "reason": "12/9 10-Q 기준 9개월 FCF 1138억달러, 시총 약 3.19조달러(240억주)라 단순 연환산 4.8퍼센트로 전보다 싸졌다. 그러나 정량 61.3, 3년 평균 FCF 수익률 1.9퍼센트이고, 팩 밖 보도(stockanalysis, 본문은 원공시 미확인)상 내부통제 중대 취약점과 CEO 관련 이사회 조사, 수출통제 위반 가능성 검토가 있다. 지배구조 위험이 정리되기 전에는 개인과 공동 미국 모두 제외. 반대 근거는 3분기 누적 영업이익 1948억달러와 1개월 -26퍼센트 가격.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-10",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-09",
+  "close": 666.0800170898438,
+  "source_id": "src-af44acf5f24b5e68"
+ },
+ "statement": "NVDA를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
