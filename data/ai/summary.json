@@ -4,18 +4,18 @@
    "benchmarks": {
     "VOO": {
      "from": "2026-11-27",
-     "return_pct": -1.98,
-     "to": "2026-12-08"
+     "return_pct": -1.8,
+     "to": "2026-12-09"
     },
     "VT": {
      "from": "2026-11-27",
-     "return_pct": -1.38,
-     "to": "2026-12-08"
+     "return_pct": -1.0,
+     "to": "2026-12-09"
     },
     "since": "2026-11-27"
    },
    "cash_krw": 7350266,
-   "equity_krw": 9979151,
+   "equity_krw": 9962736,
    "fills": 38,
    "history": [
     {
@@ -86,8 +86,8 @@
     },
     {
      "date": "2026-12-10",
-     "equity_krw": 9979151,
-     "return_pct": -0.21,
+     "equity_krw": 9962736,
+     "return_pct": -0.37,
      "valuation_complete": true
     }
    ],
@@ -99,7 +99,7 @@
      "market": "KR",
      "shares": 7.196862398293941,
      "ticker": "204620.KQ",
-     "value_krw": 46924
+     "value_krw": 46492
     },
     {
      "avg_cost_krw": 261318.82,
@@ -107,7 +107,7 @@
      "market": "KR",
      "shares": 1.9133715517859249,
      "ticker": "214450.KQ",
-     "value_krw": 484083
+     "value_krw": 482170
     },
     {
      "avg_cost_krw": 487650.3,
@@ -115,7 +115,7 @@
      "market": "KR",
      "shares": 0.30144757652218424,
      "ticker": "267260.KS",
-     "value_krw": 158863
+     "value_krw": 160672
     },
     {
      "avg_cost_krw": 39025.93,
@@ -123,7 +123,7 @@
      "market": "KR",
      "shares": 10.249595623063465,
      "ticker": "439260.KS",
-     "value_krw": 409984
+     "value_krw": 396659
     },
     {
      "avg_cost_krw": 314209.27,
@@ -131,7 +131,7 @@
      "market": "US",
      "shares": 0.3182128670179557,
      "ticker": "ADBE",
-     "value_krw": 92597
+     "value_krw": 87487
     },
     {
      "avg_cost_krw": 888703.74,
@@ -139,7 +139,7 @@
      "market": "US",
      "shares": 1.6352187236816733,
      "ticker": "VOO",
-     "value_krw": 1436434
+     "value_krw": 1438990
     }
    ],
    "receivables_krw": 0,
@@ -626,7 +626,7 @@
     }
    ],
    "rejects": 9,
-   "return_pct": -0.21,
+   "return_pct": -0.37,
    "skipped_decisions": [
     {
      "decision_id": "claude-claude-2026-12-07-kr-quality-v7-204620-kq-buy-20261208",
@@ -741,7 +741,7 @@
      "range_position": 0.25
     }
    },
-   "vs_voo_pp": 1.77
+   "vs_voo_pp": 1.43
   },
   "gpt": {
    "benchmarks": null,
@@ -1083,17 +1083,17 @@
  "benchmarks": {
   "VOO": {
    "from": "2026-11-27",
-   "return_pct": -1.98,
-   "to": "2026-12-08"
+   "return_pct": -1.8,
+   "to": "2026-12-09"
   },
   "VT": {
    "from": "2026-11-27",
-   "return_pct": -1.38,
-   "to": "2026-12-08"
+   "return_pct": -1.0,
+   "to": "2026-12-09"
   },
   "since": "2026-11-27"
  },
- "generated_at": "2026-12-10T01:24:06.587201+00:00",
+ "generated_at": "2026-12-10T09:18:58.254879+00:00",
  "history": [
   {
    "accounts": {
@@ -1324,8 +1324,8 @@
   {
    "accounts": {
     "claude": {
-     "equity_krw": 9979151,
-     "return_pct": -0.21,
+     "equity_krw": 9962736,
+     "return_pct": -0.37,
      "valuation_complete": true
     },
     "gpt": {
@@ -1340,7 +1340,7 @@
     }
    },
    "date": "2026-12-10",
-   "voo_return_pct": -1.98
+   "voo_return_pct": -1.8
   }
  ]
 }
