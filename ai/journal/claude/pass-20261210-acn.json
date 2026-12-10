@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261210-acn",
+ "kind": "passed",
+ "ticker": "ACN",
+ "baseline": {
+  "ticker": "ACN",
+  "date": "2026-12-09",
+  "close": 243.6999969482422,
+  "source_id": "src-d1b00bdcb48542ee"
+ },
+ "reason": "12/9 종가 243.70달러 x 희석 가중평균 6.17억주(현재 발행주식수는 팩에 없어 근사) = 시총 약 1504억달러. 3년 평균 FCF 103.7억달러는 6.9퍼센트, FY26 FCF에서 주식보상을 뺀 95.2억달러는 6.3퍼센트다. 부채총계 결측이라 정량 null(61.2에서 81.2). 반대 근거는 가격이 전날보다 내렸고 FCF가 느는 점. 보유 ADBE를 갈아탈 우위는 입증 못 해 개인과 공동 미국 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-10",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-09",
+  "close": 666.0800170898438,
+  "source_id": "src-13b2ef13583dfc96"
+ },
+ "statement": "ACN를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
