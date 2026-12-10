@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-09T23:42:04.908931+00:00",
+ "generated_at": "2026-12-10T00:47:55.465102+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -3606,7 +3606,7 @@
   "version": "screen-shadow-v1.1"
  },
  "journal": {
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "calibration": {
    "claude": {
     "hypotheses": {
@@ -6668,6 +6668,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 9060.0,
+     "date": "2026-12-09",
+     "source_id": "src-18c94fea33515058",
+     "ticker": "005690.KS"
+    },
+    "benchmark": {
+     "close": 82025.0,
+     "date": "2026-12-09",
+     "source_id": "src-8cc0c6443dd8c4b5",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261210-005690",
+    "kind": "passed",
+    "made_at": "2026-12-10",
+    "rationale": null,
+    "reason": "12/9 종가 9060원 x 6000만주 = 시총 약 5436억원. 2025 별도 FCF 336억원은 6.2퍼센트지만 2023년 58억원, 2024년 -8억원이라 3년 평균 129억원, 수익률 2.4퍼센트다. 새 팩에서 가격 평가가 붙은 정량은 61.6으로 68 미달. 반대 근거는 2025 영업이익 343억원(2024년 47억원)과 낮은 순부채. 개인과 공동 한국 모두 제외.",
+    "statement": "005690.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "005690.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 171500.0,
      "date": "2026-12-09",
      "source_id": "src-bae3f43a17c42d23",
@@ -6763,6 +6788,31 @@
     "statement": "CVS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "CVS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 160.97,
+     "date": "2026-12-09",
+     "source_id": "src-5fffb1c15eafac71",
+     "ticker": "QCOM"
+    },
+    "benchmark": {
+     "close": 666.08,
+     "date": "2026-12-09",
+     "source_id": "src-af44acf5f24b5e68",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261210-qcom",
+    "kind": "passed",
+    "made_at": "2026-12-10",
+    "rationale": null,
+    "reason": "12/9 종가 160.97달러, 시총 약 1722억달러(10.7억주). FY26 FCF 86.5억달러는 5.0퍼센트, 3년 평균 108.8억달러는 6.3퍼센트다. 영업이익은 123.6억에서 86.6억달러로 30퍼센트 줄었고 새 팩 정량 66.2로 68 미달. 반대 근거는 FCF 흑자 연속과 12개월 -11.7퍼센트 가격. 이익 바닥 확인 전이라 개인과 공동 미국 모두 제외.",
+    "statement": "QCOM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "QCOM"
    },
    {
     "account_id": "gpt",
