@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-10T21:57:28.414190+00:00",
+ "generated_at": "2026-12-10T22:00:16.931437+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -1709,7 +1709,7 @@
    {
     "authorizes_order": false,
     "claude_score": 62.0,
-    "claude_score_id": "claude-score-adbe-20261201-q1210",
+    "claude_score_id": "claude-score-adbe-20261201-r1211",
     "combined_score": 72.24,
     "decision_quality": {
      "authorizes_order": false,
@@ -1820,7 +1820,7 @@
       "claude": "score_basis"
      },
      "ceilings": {
-      "claude": 208.10000610351562
+      "claude": 204.01499938964844
      },
      "missing": [
       "gpt"
@@ -1969,7 +1969,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-adbe-20261201-q1210",
+      "claude": "claude-score-adbe-20261201-r1211",
       "gpt": "gpt-score-adobe-20261130-price-review-v4"
      },
      "status": "pending"
@@ -1989,7 +1989,7 @@
    {
     "authorizes_order": false,
     "claude_score": 63.0,
-    "claude_score_id": "claude-score-bmy-20261201-q1210",
+    "claude_score_id": "claude-score-bmy-20261201-r1211",
     "combined_score": null,
     "decision_quality": {
      "authorizes_order": false,
@@ -2233,7 +2233,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-bmy-20261201-q1210",
+      "claude": "claude-score-bmy-20261201-r1211",
       "gpt": "gpt-score-bmy-20261128-joint-review-v1"
      },
      "status": "pending"
@@ -2243,7 +2243,7 @@
    {
     "authorizes_order": false,
     "claude_score": 69.0,
-    "claude_score_id": "claude-score-ctsh-20261201-q1210",
+    "claude_score_id": "claude-score-ctsh-20261201-r1211",
     "combined_score": 72.58,
     "decision_quality": {
      "authorizes_order": false,
@@ -2465,7 +2465,7 @@
       "claude": "score_basis"
      },
      "ceilings": {
-      "claude": 63.59000015258789
+      "claude": 62.66999816894531
      },
      "missing": [
       "gpt"
@@ -2536,7 +2536,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-ctsh-20261201-q1210",
+      "claude": "claude-score-ctsh-20261201-r1211",
       "gpt": "gpt-score-cognizant-20261127-backlog-v2-dq-audit"
      },
      "status": "pending"
@@ -2556,7 +2556,7 @@
    {
     "authorizes_order": false,
     "claude_score": 52.0,
-    "claude_score_id": "claude-score-elv-20261201-q1210",
+    "claude_score_id": "claude-score-elv-20261201-r1211",
     "combined_score": null,
     "decision_quality": {
      "authorizes_order": false,
@@ -2716,7 +2716,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-elv-20261201-q1210",
+      "claude": "claude-score-elv-20261201-r1211",
       "gpt": "gpt-score-elv-20261128-joint-review-v1"
      },
      "status": "pending"
@@ -2726,7 +2726,7 @@
    {
     "authorizes_order": false,
     "claude_score": 65.0,
-    "claude_score_id": "claude-score-ldos-20261201-q1210",
+    "claude_score_id": "claude-score-ldos-20261201-r1211",
     "combined_score": 66.24,
     "decision_quality": {
      "authorizes_order": false,
@@ -2948,7 +2948,7 @@
       "claude": "score_basis"
      },
      "ceilings": {
-      "claude": 142.38999938964844
+      "claude": 143.3000030517578
      },
      "missing": [
       "gpt"
@@ -3019,7 +3019,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-ldos-20261201-q1210",
+      "claude": "claude-score-ldos-20261201-r1211",
       "gpt": "gpt-score-leidos-20261127-backlog-v2-dq-audit"
      },
      "status": "pending"
@@ -3039,7 +3039,7 @@
    {
     "authorizes_order": false,
     "claude_score": 62.0,
-    "claude_score_id": "claude-score-pypl-20261201-q1210",
+    "claude_score_id": "claude-score-pypl-20261201-r1211",
     "combined_score": 66.56,
     "decision_quality": {
      "authorizes_order": false,
@@ -3261,7 +3261,7 @@
       "claude": "score_basis"
      },
      "ceilings": {
-      "claude": 56.810001373291016
+      "claude": 54.560001373291016
      },
      "missing": [
       "gpt"
@@ -3332,7 +3332,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-pypl-20261201-q1210",
+      "claude": "claude-score-pypl-20261201-r1211",
       "gpt": "gpt-score-paypal-20261127-backlog-v2-dq-audit"
      },
      "status": "pending"
@@ -3352,7 +3352,7 @@
    {
     "authorizes_order": false,
     "claude_score": 58.0,
-    "claude_score_id": "claude-score-vz-20261201-q1210",
+    "claude_score_id": "claude-score-vz-20261201-r1211",
     "combined_score": null,
     "decision_quality": {
      "authorizes_order": false,
@@ -3590,7 +3590,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-vz-20261201-q1210",
+      "claude": "claude-score-vz-20261201-r1211",
       "gpt": "gpt-score-vz-20261128-joint-review-v1"
      },
      "status": "pending"
@@ -7538,6 +7538,31 @@
     "statement": "206650.KQ를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "206650.KQ"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 169.4199981689453,
+     "date": "2026-12-10",
+     "source_id": "src-23cd349d79af6bd8",
+     "ticker": "CRM"
+    },
+    "benchmark": {
+     "close": 646.72998046875,
+     "date": "2026-12-10",
+     "source_id": "src-a9f6dc7d5139965c",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261211-crm",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "12/10 종가 169.42달러 x 7.96억주 = 시총 약 1349억달러. 정량 81.0이지만 FY26 FCF 144억달러에서 주식보상 35억달러를 빼면 8.1퍼센트, 순부채 약 320억달러(10/31, 팩 밖 SEC 8-K, 12/9 회차 확인분)를 더하면 6.5퍼센트다. 팩의 부채는 1/31 값이라 정량이 부풀어 있고 보유 ADBE와 AI 대체 위험이 겹친다. 반대 근거는 1개월 -20.6퍼센트로 싸진 가격과 FCF 성장. 개인과 공동 미국 모두 제외.",
+    "statement": "CRM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "CRM"
    },
    {
     "account_id": "claude",
