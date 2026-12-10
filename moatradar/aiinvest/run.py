@@ -404,6 +404,10 @@ def decide_main(fetch=None):
             if a.get("status") == "approved_for_decision":
                 approved.append((str(a.get("created_at")), fn, a))
         approved.sort(key=lambda x: (x[0], x[1]))
+        # 다른 계좌 명의(joint 등) 분석은 진입과 재투자에 안 쓴다. 이 계좌 승인본에 없는 보유 종목의 청산 규칙만 빌려 쓰고, 매도 결정은 이 계좌 명의로 낸다
+        # (그대로 내면 장부가 "다른 계좌의 결정"으로 거부해서 손절이 안 걸린다)
+        covered = {s.get("ticker") for x in approved if x[2].get("account_id") == acct for s in x[2].get("satellite", [])}
+        approved.sort(key=lambda x: x[2].get("account_id") == acct)      # 안정 정렬: 빌려 쓰는 분석이 앞, 자기 최신 승인본이 맨 뒤
         busy, committed = set(), 0.0                         # 체결 안 된 채 살아 있는 주문이 있는 종목과, 이미 재투자로 약속된 비중
         outstanding, exiting = {}, set()                    # 분할 진입으로 나갔지만 아직 체결 안 된 금액(종목별 원)과, 청산 주문이 살아 있는 종목
         filled_ids = {f.get("decision_id") for f in led["fills"]} | {r.get("decision_id") for r in led.get("rejects", [])}
@@ -424,7 +428,8 @@ def decide_main(fetch=None):
                 elif old.get("action") == "sell":
                     exiting.add(old.get("ticker"))
         for idx, (_, fn, a) in enumerate(approved):
-            active = idx == len(approved) - 1                # 계좌마다 활성 분석은 가장 최근 승인본 하나. 옛 승인본은 이미 보유한 포지션의 청산 규칙에만 쓴다(진입과 재투자는 중복 배정되므로 안 만든다)
+            mine = a.get("account_id") == acct
+            active = mine and idx == len(approved) - 1                # 계좌마다 활성 분석은 가장 최근 승인본 하나. 옛 승인본은 이미 보유한 포지션의 청산 규칙에만 쓴다(진입과 재투자는 중복 배정되므로 안 만든다)
             plan, errs = rules.entry_decisions(a, now, known, lessons, existing, tcap)
             if errs:
                 print(acct, fn, "거부(청산도 만들지 않음):", errs[:3])
@@ -432,7 +437,11 @@ def decide_main(fetch=None):
             ds = []
             last, val = latest_marks(led, fetch) if led["positions"] else ({}, {})
             hits = rules.triggered_exits(a, led, last, val, now.date().isoformat())
-            ex = rules.exit_decisions(a, hits, now, existing)
+            if not mine:
+                hits = [h for h in hits if h[0] not in covered | exiting]
+            ex = rules.exit_decisions(a if mine else dict(a, account_id=acct), hits, now, existing)
+            if not mine:
+                exiting |= {d["ticker"] for d in ex}
             if active:                                       # 목표 비중은 도달할 모양이고, 오늘 사는 양은 하루 총량 상한 안에서 나눠서 낸다
                 sst = strategy.load(root, acct)                # 계좌별 학습 상태(활성 버전이 학습된 것일 때만 배분을 조금 기울인다)
                 feats = {d["ticker"]: strategy.latest_features(known, d["ticker"], now.isoformat()) for d in plan}
