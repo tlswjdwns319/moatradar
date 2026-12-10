@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-10T16:18:22.288318+00:00",
+ "generated_at": "2026-12-10T18:09:47.056837+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -7388,6 +7388,156 @@
     "statement": "TXN를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "TXN"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 1268000.0,
+     "date": "2026-12-10",
+     "source_id": "src-31bbcbf0cddd792a",
+     "ticker": "000660.KS"
+    },
+    "benchmark": {
+     "close": 83695.0,
+     "date": "2026-12-10",
+     "source_id": "src-46b251ee34cc1037",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261211-000660",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "12/10 종가 126.8만원 x 유통주식 7억169만주 = 시총 약 890조원. 2025 FCF 25.9조원은 2.9퍼센트, 2023년 -4.0조원이 낀 3년 평균 11.9조원은 1.3퍼센트다. 정량 53.4로 68 미달. 12/10 자기주식처분결정 공시는 본문을 못 읽어 근거에서 뺐다. 반대 근거는 2025 매출 97.1조원(+47퍼센트), 영업이익 47.2조원. 개인과 공동 한국 모두 제외.",
+    "statement": "000660.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "000660.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 9220.0,
+     "date": "2026-12-10",
+     "source_id": "src-9aa58c2e558c3104",
+     "ticker": "005690.KS"
+    },
+    "benchmark": {
+     "close": 83695.0,
+     "date": "2026-12-10",
+     "source_id": "src-46b251ee34cc1037",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261211-005690",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "12/10 종가 9220원 x 유통주식 6000만주 = 시총 약 5533억원. 2025 별도 FCF 336억원은 6.1퍼센트지만 2023년 58억원, 2024년 -8억원이라 3년 평균 129억원, 수익률 2.3퍼센트다. 정량 61.5로 68 미달. 12/10 공급계약 공시는 금액이 팩에 없어 점수에 안 넣었다. 반대 근거는 2025 영업이익 343억원(2024년 47억원). 개인과 공동 한국 모두 제외.",
+    "statement": "005690.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "005690.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 90300.0,
+     "date": "2026-12-10",
+     "source_id": "src-598fb3d7afc2c9f5",
+     "ticker": "095610.KQ"
+    },
+    "benchmark": {
+     "close": 83695.0,
+     "date": "2026-12-10",
+     "source_id": "src-46b251ee34cc1037",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261211-095610",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "12/10 종가 9만300원 x 유통주식 1773만주 = 시총 약 1조6014억원. 2025 FCF 496억원은 3.1퍼센트, 2024년 -243억원이 낀 3년 평균 122억원은 0.8퍼센트다. 12개월 +130퍼센트로 가격이 먼저 갔고 정량 53.4로 68 미달. 반대 근거는 2025 영업이익 578억원(2024년 385억원)과 11/26 주식소각, 자사주 신탁 공시. 개인과 공동 한국 모두 제외.",
+    "statement": "095610.KQ를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "095610.KQ"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 8970.0,
+     "date": "2026-12-10",
+     "source_id": "src-e2f9fcbc3f408991",
+     "ticker": "206650.KQ"
+    },
+    "benchmark": {
+     "close": 83695.0,
+     "date": "2026-12-10",
+     "source_id": "src-46b251ee34cc1037",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261211-206650",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "12/10 종가 8,970원 x 발행주식 3667만주 = 시총 약 3289억원. 2025 별도 FCF 436억원은 13.2퍼센트, 3년 평균 335억원은 10.2퍼센트, 정량 85.3으로 숫자는 싸다. 다만 2020~2022년 3년 연속 영업적자에 FCF 합계 약 -206억원이었고 흑자 이력이 3년뿐이다. 11/26 공급계약 정정 공시는 제목만 확인했고 제품 편중과 설비 자금조달은 팩으로 확인 못 했다. 개인과 공동 한국 모두 보류.",
+    "statement": "206650.KQ를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "206650.KQ"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 83.76000213623047,
+     "date": "2026-12-09",
+     "source_id": "src-bb0268dd100daab3",
+     "ticker": "CVS"
+    },
+    "benchmark": {
+     "close": 666.0800170898438,
+     "date": "2026-12-09",
+     "source_id": "src-13b2ef13583dfc96",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261211-cvs",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "12/9 종가 83.76달러 x 12.79억주 = 시총 약 1072억달러. 2025 FCF 78.1억달러는 7.3퍼센트, 3년 평균 81.8억달러는 7.6퍼센트로 싸 보인다. 하지만 2025 영업이익률 1.2퍼센트에 총부채가 자본의 2.4배라 정량 56.5로 68 미달. 반대 근거는 2026년 9개월 영업현금 153억달러와 영업이익 129억달러로 회복 중이라는 점. 개인과 공동 미국 모두 제외.",
+    "statement": "CVS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "CVS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 52.41999816894531,
+     "date": "2026-12-09",
+     "source_id": "src-e7935d4dcf9c43f9",
+     "ticker": "GPIX"
+    },
+    "benchmark": {
+     "close": 666.0800170898438,
+     "date": "2026-12-09",
+     "source_id": "src-13b2ef13583dfc96",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261211-gpix",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "12/9 종가 52.42달러, 12개월 가격수익률 -0.8퍼센트(VOO +5.4퍼센트), 1개월 -3.9퍼센트(VOO -3.7퍼센트)라 하락 방어가 가격으로는 안 보인다. 팩에 분배금, 보수, 옵션 구조 데이터가 없어 총수익 비교가 안 된다. 반대 근거는 분배금을 더하면 격차가 줄거나 뒤집힐 수 있다는 점. 뉴스 제목 수익률은 안 쓴다. 보류.",
+    "statement": "GPIX를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "GPIX"
    },
    {
     "account_id": "gpt",
