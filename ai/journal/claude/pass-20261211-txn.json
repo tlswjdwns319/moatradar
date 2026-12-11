@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261211-txn",
+ "kind": "passed",
+ "ticker": "TXN",
+ "baseline": {
+  "ticker": "TXN",
+  "date": "2026-12-10",
+  "close": 269.7900085449219,
+  "source_id": "src-37847b418cab84bd"
+ },
+ "reason": "12/10 종가 269.79달러 x 9.14억주 = 시총 약 2465억달러, 정량 51.8로 68 미달. 2023~2025 평균 FCF 18.2억달러는 0.7퍼센트다. 반대 근거는 설비투자가 줄며 2026년 9개월 FCF가 59.9억달러로 뛴 것인데, 단순 연환산 약 80억달러로 쳐도 3.2퍼센트라 보유 ADBE 10.4퍼센트보다 낮다. 개인과 공동 미국 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-11",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-10",
+  "close": 646.72998046875,
+  "source_id": "src-a9f6dc7d5139965c"
+ },
+ "statement": "TXN를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
