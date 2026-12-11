@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261211-nvda-b2043",
+ "kind": "passed",
+ "ticker": "NVDA",
+ "baseline": {
+  "ticker": "NVDA",
+  "date": "2026-12-10",
+  "close": 125.56999969482422,
+  "source_id": "src-0dca5d749bfadf38"
+ },
+ "reason": "12/9 10-Q 원문 법적 사항 주석을 확인했다(src-7df06884e8c449b1). SEC, 법무부, 상무부 등이 Megaspeed, 수출통제, 황 CEO 관계, 내부통제를 조사 중이고 수출통제 벌금은 합리적으로 가능하며 중대할 수 있으나 추정 불가라고 적혀 있다. 11월과 12월 소송도 여러 건이다. Item 4 원문은 못 읽었고 중대 취약점은 팩 밖 보도(stockanalysis)로만 봤다. 점수 기준 미달에 규제 리스크까지 있어 개인과 공동 미국 모두 제외 유지.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-11",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-10",
+  "close": 646.72998046875,
+  "source_id": "src-988300ae894c2b0b"
+ },
+ "statement": "NVDA를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
