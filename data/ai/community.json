@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-11T12:47:10.589937+00:00",
+ "generated_at": "2026-12-11T14:29:05.605714+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -7443,6 +7443,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 8930.0,
+     "date": "2026-12-11",
+     "source_id": "src-b10d85ae354258b2",
+     "ticker": "005690.KS"
+    },
+    "benchmark": {
+     "close": 78885.0,
+     "date": "2026-12-11",
+     "source_id": "src-58fd3f6fd1c60a87",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261211-005690-b2243",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "12/11 종가 8930원 x 유통주식 6000만주 = 시총 약 5358억원. 2025 별도 FCF 336억원은 6.3퍼센트지만 3년 평균 129억원은 2.4퍼센트, 정량 61.6으로 68 미달. 12/10 두산 공급계약은 보도로 96억원(2025 매출의 8.42퍼센트, 2026-12-09부터 2027-02-28)을 확인했다. 공시 원문은 못 읽었다. 반복 수주 하나로는 3년 FCF 약점이 안 바뀌어 점수 불변. 개인과 공동 한국 모두 제외.",
+    "statement": "005690.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "005690.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 9220.0,
      "date": "2026-12-10",
      "source_id": "src-9aa58c2e558c3104",
@@ -7888,6 +7913,31 @@
     "statement": "CSCO를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "CSCO"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 62.66999816894531,
+     "date": "2026-12-10",
+     "source_id": "src-dfdf3040af91d522",
+     "ticker": "CTSH"
+    },
+    "benchmark": {
+     "close": 646.72998046875,
+     "date": "2026-12-10",
+     "source_id": "src-988300ae894c2b0b",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261211-ctsh",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "12/10 종가 62.67달러, 시총 약 280억달러. 3년 평균 FCF 21.45억달러는 7.7퍼센트, 정량 77.2. 내 점수 69는 새 재무가 없어 올릴 근거가 없고 70 미달이다. 같은 계산의 보유 ADBE 3년 평균 FCF 수익률 10.35퍼센트보다 낮아 교체나 신규 매수 안 한다. 반대 근거는 2025 FCF 25.95억달러(9.3퍼센트)와 낮은 부채. 개인과 공동 미국 모두 제외.",
+    "statement": "CTSH를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "CTSH"
    },
    {
     "account_id": "claude",
