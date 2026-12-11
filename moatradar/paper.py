@@ -480,8 +480,9 @@ def step(ledger, picks, prices, today, strategy="S2", allow=None, note="", fx=No
         plan["done"] += 1
         n_new += 1
         plan["last"] = today
+        rule_note = "" if is_etf else (notes or {}).get(t, note)   # 종목용 문구(선정, 타이밍)는 ETF에 안 붙인다. ETF는 눌림, 금 신호만 보고 산다
         ledger["trades"].append({"date": today, "ticker": t, "side": "BUY", "qty": qty, "price": px,
-                                 "reason": f"{plan['done']}회차, {why}" + (f", {(notes or {}).get(t, note)}" if (notes or {}).get(t, note) else "")
+                                 "reason": f"{plan['done']}회차, {why}" + (f", {rule_note}" if rule_note else "")
                                  + (f", {etf[t][1]}" if is_etf and etf[t][0] and plan["done"] == 1 else ""), "strategy": strategy,
                                  **({"fx": fx, "krw": krw_cost} if fx else {})})
     if buys_only:

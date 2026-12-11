@@ -2509,3 +2509,16 @@ def test_mark_account_and_report_show_sell_state_badges(monkeypatch):
     s2.update({"grades": {"AAA": "A0"}, "hold_grades": s["hold_grades"], "sell_states": s["sell_states"], "hold_sells_on_warning": False})
     t = P.morning_text("기본", "d", s2, [], [])
     assert "보유 A0 · 매수 A0 · D 관찰" in t and "관찰: 선정 제외 48/60거래일" in t
+
+
+def test_paper_etf_buy_reason_has_no_stock_rule_note():
+    """ETF는 눌림 규칙으로만 산다. 종목용 문구(타이밍 통과, 점수표 통과)가 붙으면 확인하지 않은 조건을 확인했다고 적게 된다."""
+    from moatradar import paper
+    prices = {"QQQM": 100.0, "AAA": 50.0, paper.BENCH: 500.0}
+    etf = {"QQQM": (True, "ETF 눌림 (1년 고점 대비 -6.0%)")}
+    for note, notes in ((paper.TIMING_NOTE, paper.timing_notes({"AAA": "엔진 S2 선정: ROIC 50%"})),
+                        (paper.BUFFETT_NOTE, {"AAA": paper.BUFFETT_NOTE})):
+        led = paper.step(paper.new_ledger("2026-12-09", prices), ["AAA"], prices, "2026-12-10", note=note, notes=notes, etf=etf, allow={"AAA": (True, "")})
+        why = {t["ticker"]: t["reason"] for t in led["trades"]}
+        assert why["QQQM"] == "1회차, 첫 매수 (목표의 33%), ETF 눌림 (1년 고점 대비 -6.0%)"
+        assert notes["AAA"] in why["AAA"]   # 종목 사유는 그대로
