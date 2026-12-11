@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-11T07:45:08.103338+00:00",
+ "built_at": "2026-12-11T09:24:57.517416+00:00",
  "items": [
   {
    "data": {},
@@ -1500,6 +1500,83 @@
    "ticker": "NVDA",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0001045810.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T09:24:57.517416+00:00",
+   "kind": "news",
+   "published_at": "2026-12-11T09:18:20+00:00",
+   "source_id": "src-4166667bdf92ef5c",
+   "ticker": "NVDA",
+   "title": "Stock market today: Dow, S&P 500, Nasdaq futures fall as investors go risk-off amid AI, Fed worries",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-11-dow-sp-500-nasdaq-091820304.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T09:24:57.517416+00:00",
+   "kind": "news",
+   "published_at": "2026-12-11T09:05:02+00:00",
+   "source_id": "src-a2dc63e854679fa2",
+   "ticker": "NVDA",
+   "title": "How Risky Is Nvidia Stock Right Now?",
+   "url": "https://www.fool.com/investing/2026/12/11/how-risky-is-nvidia-stock-right-now/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T09:24:57.517416+00:00",
+   "kind": "news",
+   "published_at": "2026-12-11T09:04:41+00:00",
+   "source_id": "src-e3d8ad940619c864",
+   "ticker": "NVDA",
+   "title": "European chip stocks slide as Fed hike fears and AI funding worries bite",
+   "url": "https://finance.yahoo.com/technology/ai/articles/european-chip-stocks-slide-fed-090441904.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T09:24:57.517416+00:00",
+   "kind": "news",
+   "published_at": "2026-12-11T08:43:19+00:00",
+   "source_id": "src-0eb56ac90262e988",
+   "ticker": "NVDA",
+   "title": "European shares slide to 2-week lows as AI financing rout hammers tech",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/european-shares-slide-2-week-084319250.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T09:24:57.517416+00:00",
+   "kind": "news",
+   "published_at": "2026-12-11T08:15:08+00:00",
+   "source_id": "src-f656aac18850749c",
+   "ticker": "NVDA",
+   "title": "Lockheed Martin Wins New $4 Billion F-35 Contract Modification",
+   "url": "https://www.fool.com/investing/2026/12/11/lockheed-martin-wins-new-4-billion-f-35-contract-modification/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T09:24:57.517416+00:00",
+   "kind": "news",
+   "published_at": "2026-12-11T08:13:07+00:00",
+   "source_id": "src-b9fd923875dcff78",
+   "ticker": "NVDA",
+   "title": "Nvidia Stock Faces Export Probe And AI Project Funding Risks",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-faces-export-probe-081307505.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T09:24:57.517416+00:00",
+   "kind": "news",
+   "published_at": "2026-12-11T07:31:01+00:00",
+   "source_id": "src-3b8aad9db95320ce",
+   "ticker": "NVDA",
+   "title": "Nvidia Stock Is Down 47% From Its High. History Suggests a $5,000 Investment Now Will Be Worth This Much by 2028.",
+   "url": "https://www.fool.com/investing/2026/12/11/nvidia-stock-is-down-40-from-its-high-history-suggests-a-5000-investment-now-will-be-worth-this-much-by-2028/?.tsrc=rss",
    "verified": false
   }
  ],

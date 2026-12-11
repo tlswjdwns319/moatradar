@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-11T07:45:08.103338+00:00",
+ "built_at": "2026-12-11T09:24:57.517416+00:00",
  "items": [
   {
    "data": {},
@@ -1413,6 +1413,17 @@
    "ticker": "ADBE",
    "title": "SEC industry classification",
    "url": "https://data.sec.gov/submissions/CIK0000796343.json",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T09:24:57.517416+00:00",
+   "kind": "news",
+   "published_at": "2026-12-11T08:50:45+00:00",
+   "source_id": "src-2e5d21391f092c0a",
+   "ticker": "ADBE",
+   "title": "Wall Street Wrap: Roblox And Ulta Win Analysts While Birkenstock, Adobe And Uber Face Doubts",
+   "url": "https://stocktwits.com/news-articles/markets/equity/wall-street-wrap-roblox-and-ulta-win-analysts-while-birkenstock-adobe-and-uber-face-doubts/cN582AvR9yG?.tsrc=rss",
    "verified": false
   }
  ],
