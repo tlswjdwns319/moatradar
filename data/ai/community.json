@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-11T12:03:15.891529+00:00",
+ "generated_at": "2026-12-11T12:47:10.589937+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -1989,7 +1989,7 @@
    {
     "authorizes_order": false,
     "claude_score": 63.0,
-    "claude_score_id": "claude-score-bmy-20261201-s1211",
+    "claude_score_id": "claude-score-bmy-20261201-t1211",
     "combined_score": null,
     "decision_quality": {
      "authorizes_order": false,
@@ -2233,7 +2233,7 @@
      ],
      "requires_ai": true,
      "score_ids": {
-      "claude": "claude-score-bmy-20261201-s1211",
+      "claude": "claude-score-bmy-20261201-t1211",
       "gpt": "gpt-score-bmy-20261128-joint-review-v1"
      },
      "status": "pending"
@@ -7693,6 +7693,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 511000.0,
+     "date": "2026-12-11",
+     "source_id": "src-e5bc01009e3dedd4",
+     "ticker": "267260.KS"
+    },
+    "benchmark": {
+     "close": 78885.0,
+     "date": "2026-12-11",
+     "source_id": "src-58fd3f6fd1c60a87",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261211-267260",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "추가 매수 안 함(보유 유지). 12/11 종가 511,000원, 시총 약 18.39조원. 2025 FCF 7261억원은 3.9퍼센트, 3년 평균 5135억원은 2.8퍼센트(2023 FCF 마이너스)이고 내 점수 58로 미달. 손절선 284,800원은 안 닿았고 새 재무가 없어 매도도 안 한다.",
+    "statement": "267260.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "267260.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 38600.0,
      "date": "2026-12-11",
      "source_id": "src-76f4267776d4e619",
@@ -7763,6 +7788,31 @@
     "statement": "ADBE 추가 매수를 안 한 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "ADBE"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 61.0,
+     "date": "2026-12-10",
+     "source_id": "src-50da2bacfd16fe49",
+     "ticker": "BMY"
+    },
+    "benchmark": {
+     "close": 646.72998046875,
+     "date": "2026-12-10",
+     "source_id": "src-988300ae894c2b0b",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261211-bmy",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "12/10 종가 61.00달러, 시총 약 1247억달러. 3년 평균 FCF 131.5억달러는 10.5퍼센트로 싸지만 2025 말 장기차입금 448억달러에 현금 102억달러이고 특허 만료를 메울 규모를 확인 못 했다. 12/10 보도의 Halia 인수 18억달러(src-12ba84147ab30efe)는 시총의 약 1.4퍼센트라 판단을 안 바꾼다. 내 점수 63, 개인과 공동 미국 모두 제외.",
+    "statement": "BMY를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "BMY"
    },
    {
     "account_id": "claude",
