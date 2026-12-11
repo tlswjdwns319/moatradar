@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261211-cmcsa",
+ "kind": "passed",
+ "ticker": "CMCSA",
+ "baseline": {
+  "ticker": "CMCSA",
+  "date": "2026-12-10",
+  "close": 26.280000686645508,
+  "source_id": "src-9637d54b52103761"
+ },
+ "reason": "12/10 종가 26.28달러, 1개월 +6.2퍼센트. FCF는 2023에서 2025 각각 162.6억, 154.9억, 218.9억달러, 2026년 9개월 145.8억달러로 계속 흑자다. 하지만 팩에 발행주식수와 부채총계가 없어 시총 대비 가격도 빚도 못 재고 정량 null(65.8에서 85.8)이다. 분사 계획은 뉴스 제목뿐이라 가치에 안 넣는다. 개인과 공동 미국 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-11",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-10",
+  "close": 646.73,
+  "source_id": "src-a9f6dc7d5139965c"
+ },
+ "statement": "CMCSA를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
