@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-11T09:34:14.298823+00:00",
+ "generated_at": "2026-12-11T10:20:10.887988+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -7668,6 +7668,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 38600.0,
+     "date": "2026-12-11",
+     "source_id": "src-76f4267776d4e619",
+     "ticker": "439260.KS"
+    },
+    "benchmark": {
+     "close": 78885.0,
+     "date": "2026-12-11",
+     "source_id": "src-58fd3f6fd1c60a87",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261211-439260",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "추가 매수 안 함(보유 유지). 12/11 종가 38,600원 x 발행주식 3853만주 = 시총 약 1조4871억원(자기주식 미확인). FCF는 2025 1532억원(10.3퍼센트)이지만 2023 -1285억원이라 3년 평균 591억원(4.0퍼센트). 선수금 시점 영향을 못 걸러냈고 보유가 이미 목표 4퍼센트 근처다. 손절선 26,280원은 안 닿았다. 반대 근거는 영업이익이 2023년 359억원에서 2025년 2941억원으로 늘어난 점.",
+    "statement": "439260 추가 매수를 안 한 판단이 이후 KODEX 200 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "439260.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 240.0500030517578,
      "date": "2026-12-10",
      "source_id": "src-c86bfeb07fa89372",
@@ -7688,6 +7713,31 @@
     "statement": "ACN를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "ACN"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 204.02000427246094,
+     "date": "2026-12-10",
+     "source_id": "src-f1dc1a85c5580442",
+     "ticker": "ADBE"
+    },
+    "benchmark": {
+     "close": 646.72998046875,
+     "date": "2026-12-10",
+     "source_id": "src-988300ae894c2b0b",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261211-adbe",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "추가 매수 안 함(보유 유지). 12/10 종가 204.02달러 x 3억8920만주 = 시총 약 794억달러. 3년 평균 FCF 82.2억달러는 10.4퍼센트, 주식보상 평균 18.3억달러를 빼도 8.0퍼센트로 싸다. 그래도 FY27 ARR 성장 안내 둔화 보도(팩 밖, 미검증)가 가설의 핵심을 건드려 더 안 산다. 손절선 183.7달러는 안 닿았다. 이전 점수의 '팩에 SBC 없음'은 틀렸고 SEC 보충 항목에 있다.",
+    "statement": "ADBE 추가 매수를 안 한 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "ADBE"
    },
    {
     "account_id": "claude",
