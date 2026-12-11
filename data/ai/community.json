@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-10T23:50:55.239774+00:00",
+ "generated_at": "2026-12-11T02:26:18.717524+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -3606,7 +3606,7 @@
   "version": "screen-shadow-v1.1"
  },
  "journal": {
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-11",
   "calibration": {
    "claude": {
     "hypotheses": {
@@ -7530,6 +7530,31 @@
      "ticker": "069500.KS"
     },
     "due_date": null,
+    "entry_id": "pass-20261211-206650-b0943",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "아침 보류의 빈칸을 팩 밖 보도로 확인했다(원공시 미확인). 2025 매출의 97.3퍼센트가 경구 콜레라 백신이고 유니세프 공급에 기댄다(히트뉴스 11/30). 약 1115억원 3공장(2027년 2분기 착공)은 시총 약 3289억원의 34퍼센트인데 자금조달 방식은 확인 못 했다. 반대 근거는 3분기 매출 496억원과 영업이익 219억원 분기 최대(뉴스1 11/13), 정량 85.3, 3년 평균 FCF 수익률 10.2퍼센트. 2027 물량과 단가, 3공장 자금이 확인되기 전에는 개인과 공동 한국 모두 보류.",
+    "statement": "206650.KQ를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "206650.KQ"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 8970.0,
+     "date": "2026-12-10",
+     "source_id": "src-e2f9fcbc3f408991",
+     "ticker": "206650.KQ"
+    },
+    "benchmark": {
+     "close": 83695.0,
+     "date": "2026-12-10",
+     "source_id": "src-46b251ee34cc1037",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
     "entry_id": "pass-20261211-206650",
     "kind": "passed",
     "made_at": "2026-12-11",
@@ -7563,6 +7588,31 @@
     "statement": "CRM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "CRM"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 116.08000183105469,
+     "date": "2026-12-10",
+     "source_id": "src-a83f2b4fecf6f7e3",
+     "ticker": "CSCO"
+    },
+    "benchmark": {
+     "close": 646.72998046875,
+     "date": "2026-12-10",
+     "source_id": "src-a9f6dc7d5139965c",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261211-csco",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "12/10 종가 116.08달러 x 39.42억주 = 시총 약 4576억달러. 3개 회계연도 평균 FCF 120.9억달러는 2.6퍼센트, FY26 127.7억달러도 2.8퍼센트다. 정량 54.7로 68 미달, 1개월 +18.3퍼센트와 12개월 +46.4퍼센트 오른 뒤라 현금 대신 살 가격 근거가 없다. 이메일 게이트웨이 취약점 보도는 제목만 확인해 근거에서 뺐다. 반대 근거는 FY26 영업이익 153.7억달러(+30.7퍼센트). 개인과 공동 미국 모두 제외.",
+    "statement": "CSCO를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "CSCO"
    },
    {
     "account_id": "claude",
@@ -7618,6 +7668,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 169.38999938964844,
+     "date": "2026-12-10",
+     "source_id": "src-18587fdea3b84114",
+     "ticker": "GILD"
+    },
+    "benchmark": {
+     "close": 646.72998046875,
+     "date": "2026-12-10",
+     "source_id": "src-a9f6dc7d5139965c",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261211-gild",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "12/10 종가 169.39달러 x 12.40억주 = 시총 약 2101억달러. 3개년 평균 FCF 90.6억달러는 4.3퍼센트로 가치 점수 23.1이고 정량은 null(51.9에서 71.9, 총부채 항목 없음)이다. 2026년 9개월 영업손익 -43.5억, 순손익 -60.5억달러 적자 원인을 팩으로 확인하지 못했다. 반대 근거는 같은 기간 FCF 106.6억달러(시총의 5.1퍼센트). 개인과 공동 미국 모두 제외.",
+    "statement": "GILD를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "GILD"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 52.41999816894531,
      "date": "2026-12-09",
      "source_id": "src-e7935d4dcf9c43f9",
@@ -7643,6 +7718,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 29.350000381469727,
+     "date": "2026-12-10",
+     "source_id": "src-fa3575f2bec42aaa",
+     "ticker": "HPQ"
+    },
+    "benchmark": {
+     "close": 646.72998046875,
+     "date": "2026-12-10",
+     "source_id": "src-a9f6dc7d5139965c",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261211-hpq",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "12/10 종가 29.35달러 x 8억8581만주 = 시총 약 260억달러. 3개년 평균 FCF 30.5억달러는 11.7퍼센트로 싸다. 그러나 자본 5.27억달러에 부채 약 470억달러(자산 빼기 자본)라 완충이 없고, 총부채 결측으로 정량은 null(64.8에서 84.8), 레버리지를 0점으로 보면 64.8로 68 미달이다. 영업이익률 5.1퍼센트, 영업이익은 31.7억에서 31.1억달러로 감소. 반대 근거는 매출 605억달러(+9.5퍼센트)와 꾸준한 FCF. 개인과 공동 미국 모두 제외.",
+    "statement": "HPQ를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "HPQ"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 56.47999954223633,
      "date": "2026-12-09",
      "source_id": "src-9415c0c65403b2c0",
@@ -7663,6 +7763,31 @@
     "statement": "JEPI를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "JEPI"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 125.56999969482422,
+     "date": "2026-12-10",
+     "source_id": "src-e7c672f9b67d7269",
+     "ticker": "NVDA"
+    },
+    "benchmark": {
+     "close": 646.73,
+     "date": "2026-12-10",
+     "source_id": "src-a9f6dc7d5139965c",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261211-nvda",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "12/10 종가 125.57달러 x 240억주 = 시총 약 3.01조달러, 52주 저점 부근이고 1개월 -25.6퍼센트. 12/9 10-Q 9개월 FCF 1138억달러를 단순 연환산하면 5.0퍼센트지만 3년 평균 FCF 수익률은 2.04퍼센트, 정량 60.9로 68 미달이다. 12/10 회차에 본 내부통제와 이사회 조사 보도는 해소를 확인하지 못했다. 반대 근거는 9개월 영업이익 1948억달러. 개인과 공동 미국 모두 제외.",
+    "statement": "NVDA를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "NVDA"
    },
    {
     "account_id": "claude",
