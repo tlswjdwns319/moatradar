@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261211-mmm",
+ "kind": "passed",
+ "ticker": "MMM",
+ "baseline": {
+  "ticker": "MMM",
+  "date": "2026-12-10",
+  "close": 184.4600067138672,
+  "source_id": "src-7515705080ffa8e6"
+ },
+ "reason": "12/10 종가 184.46달러, 정량 34.2로 68 미달. FCF 수익률은 2.48퍼센트로 보유 ADBE 10.36퍼센트보다 낮고 부채 항목 점수는 0이다. 반대 근거는 12/9 종가 192.73에서 내려와 가격 부담이 조금 줄고 FCF가 계속 흑자인 것. 그래도 개인과 공동 미국 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-11",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-10",
+  "close": 646.72998046875,
+  "source_id": "src-a9f6dc7d5139965c"
+ },
+ "statement": "MMM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
