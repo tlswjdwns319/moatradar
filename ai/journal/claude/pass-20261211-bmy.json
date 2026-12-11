@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261211-bmy",
+ "kind": "passed",
+ "ticker": "BMY",
+ "baseline": {
+  "ticker": "BMY",
+  "date": "2026-12-10",
+  "close": 61.0,
+  "source_id": "src-50da2bacfd16fe49"
+ },
+ "reason": "12/10 종가 61.00달러, 시총 약 1247억달러. 3년 평균 FCF 131.5억달러는 10.5퍼센트로 싸지만 2025 말 장기차입금 448억달러에 현금 102억달러이고 특허 만료를 메울 규모를 확인 못 했다. 12/10 보도의 Halia 인수 18억달러(src-12ba84147ab30efe)는 시총의 약 1.4퍼센트라 판단을 안 바꾼다. 내 점수 63, 개인과 공동 미국 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-11",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-10",
+  "close": 646.72998046875,
+  "source_id": "src-988300ae894c2b0b"
+ },
+ "statement": "BMY를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
