@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-11T02:26:18.717524+00:00",
+ "generated_at": "2026-12-11T04:17:59.043047+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -7518,6 +7518,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 6460.0,
+     "date": "2026-12-10",
+     "source_id": "src-b31287217de9a6d2",
+     "ticker": "204620.KQ"
+    },
+    "benchmark": {
+     "close": 83695.0,
+     "date": "2026-12-10",
+     "source_id": "src-ddf96ce15b042121",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261211-204620",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "추가 매수 안 함(보유 유지). 12/10 종가 6460원 x 7027만주 = 시총 약 4540억원, 52주 범위의 92퍼센트 위치, 1개월 +12.0퍼센트. 2025 FCF 390억원은 8.6퍼센트지만 3년 평균 144억원은 3.2퍼센트다. 업종코드 661이라 정량은 null(30.6에서 75.6). 12/10 대량보유 보고 2건은 본문을 못 읽어 호재로도 악재로도 안 센다. 손절선 3200원과 손실 30퍼센트 규칙은 안 닿아 매도 근거도 없다. 개인과 공동 한국 모두 신규 제외.",
+    "statement": "204620.KQ를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "204620.KQ"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 8970.0,
      "date": "2026-12-10",
      "source_id": "src-e2f9fcbc3f408991",
@@ -7563,6 +7588,56 @@
     "statement": "206650.KQ를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "206650.KQ"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 240.0500030517578,
+     "date": "2026-12-10",
+     "source_id": "src-c86bfeb07fa89372",
+     "ticker": "ACN"
+    },
+    "benchmark": {
+     "close": 646.73,
+     "date": "2026-12-10",
+     "source_id": "src-a9f6dc7d5139965c",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261211-acn",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "12/10 종가 240.05달러 x 희석 가중평균 약 6.17억주(현재 발행주식수는 팩에 없어 근사) = 시총 약 1481억달러. 3년 평균 FCF 103.7억달러는 7.0퍼센트로 가격은 나쁘지 않지만 부채총계와 주식수 결측이라 정량 null(61.7에서 81.7)이다. 12/17 실적 보도 제목이 있어 발표 전에 추정으로 들어가지 않는다. 보유 ADBE(FCF 수익률 10.4퍼센트)를 갈아탈 우위도 없다. 개인과 공동 미국 모두 제외.",
+    "statement": "ACN를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "ACN"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 26.280000686645508,
+     "date": "2026-12-10",
+     "source_id": "src-9637d54b52103761",
+     "ticker": "CMCSA"
+    },
+    "benchmark": {
+     "close": 646.73,
+     "date": "2026-12-10",
+     "source_id": "src-a9f6dc7d5139965c",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261211-cmcsa",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "12/10 종가 26.28달러, 1개월 +6.2퍼센트. FCF는 2023에서 2025 각각 162.6억, 154.9억, 218.9억달러, 2026년 9개월 145.8억달러로 계속 흑자다. 하지만 팩에 발행주식수와 부채총계가 없어 시총 대비 가격도 빚도 못 재고 정량 null(65.8에서 85.8)이다. 분사 계획은 뉴스 제목뿐이라 가치에 안 넣는다. 개인과 공동 미국 모두 제외.",
+    "statement": "CMCSA를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "CMCSA"
    },
    {
     "account_id": "claude",
@@ -7768,6 +7843,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 139.47999572753906,
+     "date": "2026-12-10",
+     "source_id": "src-be0453c7911b2494",
+     "ticker": "MRK"
+    },
+    "benchmark": {
+     "close": 646.72998046875,
+     "date": "2026-12-10",
+     "source_id": "src-a9f6dc7d5139965c",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261211-mrk",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "12/10 종가 139.48달러 x 24.65억주 = 시총 약 3438억달러. 2023~2025 평균 FCF 132억달러는 3.8퍼센트다. 부채총계와 영업이익 결측이라 정량 null(31.1에서 66.1)이고 상한으로 쳐도 68 미달이다. 2026년 9개월 순손익은 -5.1억달러, 장기부채는 2024년 말 345억에서 2025년 말 468억달러로 늘었다. 반대 근거는 2026년 9개월 FCF 129억달러지만 보유 ADBE(FCF 수익률 10.4퍼센트)를 갈아탈 우위가 없다. 개인과 공동 미국 모두 제외.",
+    "statement": "MRK를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "MRK"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 125.56999969482422,
      "date": "2026-12-10",
      "source_id": "src-e7c672f9b67d7269",
@@ -7813,6 +7913,31 @@
     "statement": "QCOM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "QCOM"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 269.7900085449219,
+     "date": "2026-12-10",
+     "source_id": "src-37847b418cab84bd",
+     "ticker": "TXN"
+    },
+    "benchmark": {
+     "close": 646.72998046875,
+     "date": "2026-12-10",
+     "source_id": "src-a9f6dc7d5139965c",
+     "ticker": "VOO"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261211-txn",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "12/10 종가 269.79달러 x 9.14억주 = 시총 약 2465억달러, 정량 51.8로 68 미달. 2023~2025 평균 FCF 18.2억달러는 0.7퍼센트다. 반대 근거는 설비투자가 줄며 2026년 9개월 FCF가 59.9억달러로 뛴 것인데, 단순 연환산 약 80억달러로 쳐도 3.2퍼센트라 보유 ADBE 10.4퍼센트보다 낮다. 개인과 공동 미국 모두 제외.",
+    "statement": "TXN를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "TXN"
    },
    {
     "account_id": "gpt",
