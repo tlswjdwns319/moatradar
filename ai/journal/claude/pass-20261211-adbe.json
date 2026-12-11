@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261211-adbe",
+ "kind": "passed",
+ "ticker": "ADBE",
+ "baseline": {
+  "ticker": "ADBE",
+  "date": "2026-12-10",
+  "close": 204.02000427246094,
+  "source_id": "src-f1dc1a85c5580442"
+ },
+ "reason": "추가 매수 안 함(보유 유지). 12/10 종가 204.02달러 x 3억8920만주 = 시총 약 794억달러. 3년 평균 FCF 82.2억달러는 10.4퍼센트, 주식보상 평균 18.3억달러를 빼도 8.0퍼센트로 싸다. 그래도 FY27 ARR 성장 안내 둔화 보도(팩 밖, 미검증)가 가설의 핵심을 건드려 더 안 산다. 손절선 183.7달러는 안 닿았다. 이전 점수의 '팩에 SBC 없음'은 틀렸고 SEC 보충 항목에 있다.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-11",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-10",
+  "close": 646.72998046875,
+  "source_id": "src-988300ae894c2b0b"
+ },
+ "statement": "ADBE 추가 매수를 안 한 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
