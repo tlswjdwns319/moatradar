@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-11T07:55:51.527689+00:00",
+ "generated_at": "2026-12-11T08:38:10.298533+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -7468,6 +7468,31 @@
     "account_id": "claude",
     "as_of": null,
     "baseline": {
+     "close": 175900.0,
+     "date": "2026-12-11",
+     "source_id": "src-95c6727b4533f7d7",
+     "ticker": "005930.KS"
+    },
+    "benchmark": {
+     "close": 78885.0,
+     "date": "2026-12-11",
+     "source_id": "src-58fd3f6fd1c60a87",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261211-005930",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "12/11 종가 175,900원(전일 대비 -5.9퍼센트, KODEX 200 -5.7퍼센트와 거의 같음). 정량 51.9로 68 미달, 3년 평균 FCF 수익률 1.49퍼센트. 시장 전체와 같이 빠진 것이라 종목 고유의 가격 매력이 생겼다고 볼 근거가 없다. 반대 근거는 1개월 -15.4퍼센트로 값이 내려왔고 팩 재무가 2025 연간까지라 올해 업황이 빠진 점. 개인과 공동 한국 모두 제외.",
+    "statement": "005930.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "005930.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
      "close": 170400.0,
      "date": "2026-12-10",
      "source_id": "src-0ce716ac21b9138c",
@@ -7488,6 +7513,31 @@
     "statement": "042700.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "no_data",
     "ticker": "042700.KS"
+   },
+   {
+    "account_id": "claude",
+    "as_of": null,
+    "baseline": {
+     "close": 129500.0,
+     "date": "2026-12-11",
+     "source_id": "src-e297bef659f25802",
+     "ticker": "062040.KS"
+    },
+    "benchmark": {
+     "close": 78885.0,
+     "date": "2026-12-11",
+     "source_id": "src-58fd3f6fd1c60a87",
+     "ticker": "069500.KS"
+    },
+    "due_date": null,
+    "entry_id": "pass-20261211-062040",
+    "kind": "passed",
+    "made_at": "2026-12-11",
+    "rationale": null,
+    "reason": "12/11 종가 129,500원(전일 대비 -6.0퍼센트). 정량 55.9로 68 미달, FCF 수익률 0.33퍼센트라 가치 항목 0점이다. 시장 급락(KODEX 200 -5.7퍼센트)만큼 빠져서는 가격 부담이 안 풀린다. 반대 근거는 영업이익률과 부채 항목이 만점이라는 점. 개인과 공동 한국 모두 제외.",
+    "statement": "062040.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
+    "status": "no_data",
+    "ticker": "062040.KS"
    },
    {
     "account_id": "claude",
