@@ -1,0 +1,196 @@
+{
+ "built_at": "2026-12-11T07:45:08.103338+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T20:33:07+00:00",
+   "source_id": "src-50aba4d8d533e220",
+   "ticker": "VOO",
+   "title": "The Walton Family’s Walton Investment Team Reported a $6.5 Billion 13F Portfolio Across Just 23 Positions, Up 4.6% From the Prior Quarter",
+   "url": "https://247wallst.com/investing/2026/12/10/the-walton-familys-walton-investment-team-reported-a-6-5-billion-13f-portfolio-across-just-23-positions-up-4-6-from-the-prior-quarter/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T12:30:00+00:00",
+   "source_id": "src-53008276e919c55b",
+   "ticker": "VOO",
+   "title": "‘There will be a reckoning’: Fed Reserve’s warning to 100% of Americans with savings account. Is your cash safe in 2027?",
+   "url": "https://finance.yahoo.com/economy/policy/articles/reckoning-fed-warning-100-americans-123000520.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 7808433069.293823,
+    "avg_vol20": 11754325.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 716.2000122070312,
+    "last_close": 646.72998046875,
+    "last_date": "2026-12-10",
+    "low52": 580.9299926757812,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.02054560926078519,
+    "ret_1m": -0.062030485179477846,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "market",
+   "published_at": "2026-12-10",
+   "source_id": "src-988300ae894c2b0b",
+   "ticker": "VOO",
+   "title": "시세 요약 2026-12-10",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T16:20:02+00:00",
+   "source_id": "src-75d8cb1b444ddf50",
+   "ticker": "VOO",
+   "title": "4 Vanguard ETFs to Buy in 2027 for a Well-Rounded Portfolio",
+   "url": "https://www.fool.com/investing/2026/12/09/4-vanguard-etfs-to-buy-in-2027-for-a-well-rounded-portfolio/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T16:11:14+00:00",
+   "source_id": "src-bd244895ff246346",
+   "ticker": "VOO",
+   "title": "How Can ETFs Cushion Amazon Risk After New EU Cloud Rules?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/etfs-cushion-amazon-risk-eu-161114076.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T15:42:04+00:00",
+   "source_id": "src-a913cf578bc169b4",
+   "ticker": "VOO",
+   "title": "The Company Behind the S&P 500 Is Quietly Indexing a Form of Gambling Retirees Never Expected",
+   "url": "https://247wallst.com/investing/etf/2026/12/09/the-company-behind-the-sp-500-is-quietly-indexing-a-form-of-gambling-retirees-never-expected/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T20:05:01+00:00",
+   "source_id": "src-84a76b8316f1d227",
+   "ticker": "VOO",
+   "title": "The Stock Market Now Trades Almost Around the Clock. 3 Ways to Prepare Your Portfolio.",
+   "url": "https://www.fool.com/investing/2026/12/08/the-stock-market-now-trades-almost-around-the-clock-3-ways-to-prepare-your-portfolio/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T19:43:00+00:00",
+   "source_id": "src-174dcc9de0910b24",
+   "ticker": "VOO",
+   "title": "How to Invest Like Warren Buffett: 5 Timeless Lessons",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/invest-warren-buffett-5-timeless-194300164.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T14:04:09+00:00",
+   "source_id": "src-ad60bd3ca5e046db",
+   "ticker": "VOO",
+   "title": "VTI Owns the Whole Market, but Your Money Mostly Goes to the Same Few Giants",
+   "url": "https://247wallst.com/investing/etf/2026/12/07/vti-owns-the-whole-market-but-your-money-mostly-goes-to-the-same-few-giants/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T12:51:25+00:00",
+   "source_id": "src-58c8f1febe5a7d15",
+   "ticker": "VOO",
+   "title": "Is VOO Enough For Retirement On Its Own?",
+   "url": "https://www.trefis.com/stock/voo/articles/631964/is-voo-enough-for-retirement-on-its-own/2026-12-07?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T11:02:01+00:00",
+   "source_id": "src-eb09d5a3ef90614b",
+   "ticker": "VOO",
+   "title": "If You'd Invested $5,000 in the Vanguard S&P 500 ETF (VOO) in 2016, Here's What You'd Have Today",
+   "url": "https://www.fool.com/investing/2026/12/07/if-invest-usd5000-vanguard-sp-500-etf-voo-2016-what-you-have-today/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T10:04:02+00:00",
+   "source_id": "src-0749b4f43b235973",
+   "ticker": "VOO",
+   "title": "Could Investing $200 per Month in VOO Actually Make You a Millionaire? Here's the Honest Answer.",
+   "url": "https://www.fool.com/investing/2026/12/07/could-investing-200-per-month-in-voo-actually-make-you-a-millionaire-heres-the-honest-answer/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T01:33:02+00:00",
+   "source_id": "src-283be8d1cbe5097b",
+   "ticker": "VOO",
+   "title": "The Best 3 ETFs to Buy for 2027 That Don't Lean on AI Stocks",
+   "url": "https://www.fool.com/investing/2026/12/06/the-best-3-etfs-to-buy-for-2027-that-don-t-lean-on-ai-stocks/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-12-06T13:31:02+00:00",
+   "source_id": "src-7b897bbc8eaeb7ec",
+   "ticker": "VOO",
+   "title": "What If You \"Only\" Earn the Stock Market's Average Return? You Could Still Get Rich. Here's the Math.",
+   "url": "https://www.fool.com/investing/2026/12/06/what-if-you-only-earn-the-stock-market-s-average-return-you-could-still-get-rich-here-s-the-math/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-12-06T10:45:02+00:00",
+   "source_id": "src-b9cbd2fea4f661a5",
+   "ticker": "VOO",
+   "title": "If I Only Had $50 a Week to Invest, Here's the 1 ETF I'd Buy Without Hesitation",
+   "url": "https://www.fool.com/investing/2026/12/06/if-i-only-had-50-a-week-to-invest-heres-the-1-etf-id-buy-without-hesitation/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-12-06T02:57:02+00:00",
+   "source_id": "src-37a5447a2b5e8d59",
+   "ticker": "VOO",
+   "title": "The Best Index Funds to Buy With Your First $1,000 in 2027",
+   "url": "https://www.fool.com/investing/2026/12/05/the-best-index-funds-to-buy-with-your-first-usd1-000-in-2027/?.tsrc=rss",
+   "verified": false
+  }
+ ],
+ "ticker": "VOO"
+}

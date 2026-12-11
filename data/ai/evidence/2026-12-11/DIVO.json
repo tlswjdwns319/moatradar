@@ -1,0 +1,196 @@
+{
+ "built_at": "2026-12-11T07:45:08.103338+00:00",
+ "items": [
+  {
+   "data": {
+    "avg_dollar_vol20": 50390962.89358139,
+    "avg_vol20": 1107980.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 48.810001373291016,
+    "last_close": 44.459999084472656,
+    "last_date": "2026-12-10",
+    "low52": 43.97999954223633,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.03158354972247268,
+    "ret_1m": -0.057052011757195986,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "market",
+   "published_at": "2026-12-10",
+   "source_id": "src-9d3759817f243c47",
+   "ticker": "DIVO",
+   "title": "시세 요약 2026-12-10",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-12-06T19:14:19+00:00",
+   "source_id": "src-8187adac71573253",
+   "ticker": "DIVO",
+   "title": "At a 6.5% Yield, $7,500 a Month Takes Less Than $1.4 Million. Here’s the Catch",
+   "url": "https://247wallst.com/personal-finance/2026/12/06/at-a-6-5-yield-7500-a-month-takes-less-than-1-4-million-heres-the-catch/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-11-24T18:39:41+00:00",
+   "source_id": "src-f485cc169d16ca3a",
+   "ticker": "DIVO",
+   "title": "A 68-Year-Old Swapped JEPQ for DIVO in a $1.23 Million Portfolio. Here’s What Happened to His $7,718 Monthly Paycheck",
+   "url": "https://247wallst.com/personal-finance/2026/11/24/a-68-year-old-swapped-jepq-for-divo-in-a-1-23-million-portfolio-heres-what-happened-to-his-7718-monthly-paycheck/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-11-19T17:05:48+00:00",
+   "source_id": "src-16e3379ad66e2797",
+   "ticker": "DIVO",
+   "title": "How a 68-Year-Old Collects $5,225 a Month From Just Three Tickers: VYM, DIVO, and ARCC",
+   "url": "https://247wallst.com/personal-finance/2026/11/19/how-a-68-year-old-collects-5225-a-month-from-just-three-tickers-vym-divo-and-arcc/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-11-18T22:06:21+00:00",
+   "source_id": "src-52f89a2cadeb40c3",
+   "ticker": "DIVO",
+   "title": "Retiring Before You Claim Social Security? 3 Monthly ETFs for the Bridge Years",
+   "url": "https://247wallst.com/investing/etf/2026/11/18/retiring-before-you-claim-social-security-3-monthly-etfs-for-the-bridge-years/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-11-13T15:30:52+00:00",
+   "source_id": "src-570f874be082e4d9",
+   "ticker": "DIVO",
+   "title": "Covered Call ETFs Pay Huge Yields. Here’s What Retirees Need to Know First.",
+   "url": "https://247wallst.com/investing/2026/11/13/covered-call-etfs-pay-huge-yields-heres-what-retirees-need-to-know-first/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-11-12T18:11:46+00:00",
+   "source_id": "src-ca10af4306b85677",
+   "ticker": "DIVO",
+   "title": "How a 67-Year-Old Collects $4,750 a Month From Just Three Tickers: DIVO, ADC, and BXSL",
+   "url": "https://247wallst.com/personal-finance/2026/11/12/how-a-67-year-old-collects-4750-a-month-from-just-three-tickers-divo-adc-and-bxsl/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-11-11T11:33:24+00:00",
+   "source_id": "src-bdb2bcafa33fcc03",
+   "ticker": "DIVO",
+   "title": "Retired at 67, Single, With No Kids to Call if the Money Runs Short? The Portfolio Is the Only Backup. These 3 ETFs Are Built to Be It",
+   "url": "https://247wallst.com/investing/etf/2026/11/11/retired-at-67-single-with-no-kids-to-call-if-the-money-runs-short-the-portfolio-is-the-only-backup-these-3-etfs-are-built-to-be-it/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-11-10T19:03:07+00:00",
+   "source_id": "src-bc45f8f8f51a00d6",
+   "ticker": "DIVO",
+   "title": "How Much Do You Need at 63 to Replace a $190,000 Salary With Dividends?",
+   "url": "https://247wallst.com/personal-finance/2026/11/10/how-much-do-you-need-at-63-to-replace-a-190000-salary-with-dividends/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-11-08T18:37:43+00:00",
+   "source_id": "src-4635c6131e36c506",
+   "ticker": "DIVO",
+   "title": "A 68-Year-Old Swapped His Bond Funds for DIVO and GPIX in a $1.1 Million Portfolio. Here’s What Happened to His $6,700 Monthly Paycheck",
+   "url": "https://247wallst.com/personal-finance/2026/11/08/a-68-year-old-swapped-his-bond-funds-for-divo-and-gpix-in-a-1-1-million-portfolio-heres-what-happened-to-his-6700-monthly-paycheck/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-11-05T13:11:36+00:00",
+   "source_id": "src-4a327a3e034e8e53",
+   "ticker": "DIVO",
+   "title": "Sitting on a $960,000 IRA at 63? The Roth Conversion Math That Turns Future RMDs Into $4,700 a Month Tax-Free",
+   "url": "https://247wallst.com/personal-finance/2026/11/05/sitting-on-a-960000-ira-at-63-the-roth-conversion-math-that-turns-future-rmds-into-4700-a-month-tax-free/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-10-26T14:49:58+00:00",
+   "source_id": "src-090ce5b23699f786",
+   "ticker": "DIVO",
+   "title": "How Do You Tell a Yield Trap From a Real $6,400-a-Month Dividend Portfolio?",
+   "url": "https://247wallst.com/personal-finance/2026/10/26/how-do-you-tell-a-yield-trap-from-a-real-6400-a-month-dividend-portfolio/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-10-24T20:02:03+00:00",
+   "source_id": "src-102968cf7533fd06",
+   "ticker": "DIVO",
+   "title": "How Much Do You Need at 61 to Replace a $150,000 Salary With Dividends?",
+   "url": "https://247wallst.com/personal-finance/2026/10/24/how-much-do-you-need-at-61-to-replace-a-150000-salary-with-dividends/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-10-21T22:03:44+00:00",
+   "source_id": "src-77bd338ac01c22fa",
+   "ticker": "DIVO",
+   "title": "These 3 ETFs Pay 6.29% to 11.80%. Spending That Income Isn’t a Way Around the 4 Percent Rule",
+   "url": "https://247wallst.com/investing/etf/2026/10/21/these-3-etfs-pay-6-29-to-11-80-spending-that-income-isnt-a-way-around-the-4-percent-rule/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-10-21T17:53:08+00:00",
+   "source_id": "src-8be64aa52349f505",
+   "ticker": "DIVO",
+   "title": "What Does It Take to Collect $6,300 a Month for Life After 74?",
+   "url": "https://247wallst.com/personal-finance/2026/10/21/what-does-it-take-to-collect-6300-a-month-for-life-after-74/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-11T07:45:08.103338+00:00",
+   "kind": "news",
+   "published_at": "2026-10-16T21:03:39+00:00",
+   "source_id": "src-a39ccce7af86145f",
+   "ticker": "DIVO",
+   "title": "$500,000 in These 3 Monthly Payers Produces $3,471 a Month, and Unlike an Annuity, You Still Own the Shares",
+   "url": "https://247wallst.com/investing/etf/2026/10/16/500000-in-these-3-monthly-payers-produces-3471-a-month-and-unlike-an-annuity-you-still-own-the-shares/?.tsrc=rss",
+   "verified": false
+  }
+ ],
+ "ticker": "DIVO"
+}
