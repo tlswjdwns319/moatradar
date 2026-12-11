@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261211-jnj",
+ "kind": "passed",
+ "ticker": "JNJ",
+ "baseline": {
+  "ticker": "JNJ",
+  "date": "2026-12-10",
+  "close": 257.19000244140625,
+  "source_id": "src-a2064ab006e9ebfb"
+ },
+ "reason": "12/10 종가 257.19달러 기준 팩 FCF 수익률 3.1퍼센트, 가치 점수 11.1이다. 영업이익 결측으로 정량 null이고 상단이 55.4라 68 미달. 1개월 -8.4퍼센트 조정에도 12개월 +22.5퍼센트라 싸다고 볼 숫자가 없다. 반대 근거는 팩상 FCF 일관성 100으로 현금 창출이 꾸준하다는 점. 개인과 공동 미국 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-11",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-10",
+  "close": 646.72998046875,
+  "source_id": "src-a9f6dc7d5139965c"
+ },
+ "statement": "JNJ를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
