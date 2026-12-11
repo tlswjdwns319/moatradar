@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261211-khc",
+ "kind": "passed",
+ "ticker": "KHC",
+ "baseline": {
+  "ticker": "KHC",
+  "date": "2026-12-10",
+  "close": 25.0,
+  "source_id": "src-15ef1a99ddffa509"
+ },
+ "reason": "12/10 종가 25.00달러 x 11.84억주 = 시총 약 296억달러, 팩 FCF 수익률 11.0퍼센트로 싸 보인다. 하지만 올해 9개월 영업손실 44.1억, 순손실 41.2억달러라 FCF 전환이 미판정이고 정량은 null(확인 점수 58.6, 상단 73.6)이다. 미판정 항목을 통과로 쳐 줄 근거가 없어 68 미달로 본다. 반대 근거는 같은 기간 영업현금 29.6억에서 설비투자 6.0억을 뺀 23.6억달러 흑자. 개인과 공동 미국 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-11",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-10",
+  "close": 646.72998046875,
+  "source_id": "src-a9f6dc7d5139965c"
+ },
+ "statement": "KHC를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}

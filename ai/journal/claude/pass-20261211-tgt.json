@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261211-tgt",
+ "kind": "passed",
+ "ticker": "TGT",
+ "baseline": {
+  "ticker": "TGT",
+  "date": "2026-12-10",
+  "close": 164.99000549316406,
+  "source_id": "src-ad33623e4025e5b9"
+ },
+ "reason": "12/10 종가 164.99달러 x 4.527억주 = 시총 약 747억달러, 팩 FCF 수익률 5.0퍼센트다. 정량은 부채총계 결측으로 null이고 상단이 57.5라 68에 못 미친다. 12개월 +70퍼센트 올라 가격 여유가 작다. 반대 근거는 올해 9개월 영업이익 53.7억달러와 순이익 38.7억달러로 이익이 살아 있다는 점. 개인과 공동 미국 모두 제외.",
+ "account_id": "claude",
+ "author": "claude",
+ "made_at": "2026-12-11",
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-10",
+  "close": 646.72998046875,
+  "source_id": "src-a9f6dc7d5139965c"
+ },
+ "statement": "TGT를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외)."
+}
