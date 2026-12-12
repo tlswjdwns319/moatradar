@@ -1,0 +1,22 @@
+{
+ "entry_id": "pass-20261207-bmy",
+ "account_id": "claude",
+ "author": "claude",
+ "kind": "passed",
+ "ticker": "BMY",
+ "made_at": "2026-12-07",
+ "baseline": {
+  "ticker": "BMY",
+  "date": "2026-12-04",
+  "close": 64.87999725341797,
+  "source_id": "src-8b97c24903b32332"
+ },
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-04",
+  "close": 669.3699951171875,
+  "source_id": "src-1eac6595de93abb7"
+ },
+ "statement": "BMY를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
+ "reason": "개인 계좌 제외. 내 점수 62. FY25 CFO 141.6억에서 설비투자 13.1억달러를 뺀 128.5억달러로 숫자는 싸지만 부채총계/자본 3.9배이고 특허 만료 영향이 팩에 없어 이 현금흐름이 유지되는지 설명할 수 없다."
+}
