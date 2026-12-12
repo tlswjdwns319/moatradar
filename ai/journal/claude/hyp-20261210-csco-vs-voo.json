@@ -1,0 +1,24 @@
+{
+ "entry_id": "hyp-20261210-csco-vs-voo",
+ "account_id": "claude",
+ "author": "claude",
+ "kind": "hypothesis",
+ "ticker": "CSCO",
+ "made_at": "2026-12-10",
+ "baseline": {
+  "ticker": "CSCO",
+  "date": "2026-12-09",
+  "close": 120.56999969482422,
+  "source_id": "src-0736cf67e58cf153"
+ },
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-09",
+  "close": 666.0800170898438,
+  "source_id": "src-13b2ef13583dfc96"
+ },
+ "expects": "underperform",
+ "horizon_days": 60,
+ "statement": "CSCO는 60일 안에 VOO보다 낮은 수익률을 낸다(1개월 +22퍼센트 급등 뒤 FCF 수익률 2.7퍼센트라 호재가 가격에 앞서 들어갔다는 가설).",
+ "rationale": "12/9 종가 120.57달러, 시총 약 4753억달러. FY26 영업현금 141.8억에서 설비투자 14.1억을 뺀 127.7억달러는 2.7퍼센트(주식보상 차감 전). 12개월 +50퍼센트, 52주 고점 130 근처. 틀릴 조건: AI 네트워크 수주가 이어져 이익 추정이 더 올라가는 경우. FY26 영업이익이 +31퍼센트라 추세가 안 꺾였고 단기 모멘텀에 질 위험이 크다."
+}
