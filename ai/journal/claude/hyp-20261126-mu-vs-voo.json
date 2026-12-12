@@ -1,0 +1,24 @@
+{
+  "entry_id": "hyp-20261126-mu-vs-voo",
+  "account_id": "claude",
+  "author": "claude",
+  "kind": "hypothesis",
+  "ticker": "MU",
+  "made_at": "2026-11-26",
+  "baseline": {
+    "ticker": "MU",
+    "date": "2026-11-25",
+    "close": 601.25,
+    "source_id": "src-005d3a8e38d9854e"
+  },
+  "benchmark": {
+    "ticker": "VOO",
+    "date": "2026-11-25",
+    "close": 658.8699951171875,
+    "source_id": "src-732c709ac1d690df"
+  },
+  "statement": "마이크론은 90일 안에 VOO보다 낮은 수익률을 낸다(메모리 사이클 정점 우려 가설).",
+  "expects": "underperform",
+  "horizon_days": 90,
+  "rationale": "12개월 +161%, 52주 고점 대비 -50%인데 한 달 -35%. 사이클주는 급등 뒤 변동이 커서 VOO 대비 열위일 수 있다는 가설. 시세만 본 것이라 확신 낮음. 틀릴 조건: 수주잔고와 공급부족이 공시로 확인되며 가격이 반등."
+}
