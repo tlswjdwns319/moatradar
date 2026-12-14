@@ -1,0 +1,174 @@
+{
+ "built_at": "2026-12-14T09:56:29.667734+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-14T00:20:02+00:00",
+   "source_id": "src-1189efd24665cd47",
+   "ticker": "VOO",
+   "title": "If I Had Only $300 per Month to Invest in ETFs, This Is the Portfolio I'd Build",
+   "url": "https://www.fool.com/investing/2026/12/13/if-i-had-only-300-per-month-to-invest-in-etfs-this-is-the-portfolio-id-build/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-12T10:06:19+00:00",
+   "source_id": "src-4b8207a665a2cb94",
+   "ticker": "VOO",
+   "title": "Critics Called It ‘Bogle’s Folly.’ In 1976 Jack Bogle’s First Index Fund Raised $11.3 Million of a $150 Million Goal. It Now Holds $1.73 Trillion, and Warren Buffett Wrote That if a Statue Is Ever Erected, Bogle Should Be the Choice",
+   "url": "https://247wallst.com/investing/2026/12/12/critics-called-it-bogles-folly-in-1976-jack-bogles-first-index-fund-raised-11-3-million-of-a-150-million-goal-it-now-holds-1-73-trillion-and-warren-buffett-wrote-that-if-a-statue-is-ever/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-11T17:40:01+00:00",
+   "source_id": "src-61ec801a9e7f5f47",
+   "ticker": "VOO",
+   "title": "Can You Retire a Millionaire With Only S&P 500 Index Funds? Here's the Math.",
+   "url": "https://www.fool.com/investing/2026/12/11/can-you-retire-a-millionaire-with-only-s-and-p-500-index-funds-here-s-the-math/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-11T17:20:32+00:00",
+   "source_id": "src-9906fa34b062c0e4",
+   "ticker": "VOO",
+   "title": "Prices Fell 0.1% In November. Gasoline Did All Of It. Here's What Stocks Did The Last 6 Times",
+   "url": "https://www.trefis.com/stock/spy/articles/633669/prices-fell-0-1-in-november-gasoline-did-all-of-it-here-s-what-stocks-did-the-last-6-times/2026-12-11?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-11T16:05:02+00:00",
+   "source_id": "src-cf32028d9022ac27",
+   "ticker": "VOO",
+   "title": "I've Been Investing for 25 Years. These 3 Rules Have Never Let Me Down.",
+   "url": "https://www.fool.com/investing/2026/12/11/i-ve-been-investing-for-25-years-these-3-rules-have-never-let-me-down/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-11T14:05:24+00:00",
+   "source_id": "src-39b572ef17f9b4f9",
+   "ticker": "VOO",
+   "title": "Why The Fed Said No To Trump: In The Nixon Era, $1M In Stocks Fell To $532,000 After Inflation",
+   "url": "https://www.trefis.com/stock/spy/articles/633675/why-the-fed-said-no-to-trump-under-nixon-1m-in-stocks-fell-to-532-000/2026-12-11?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 7917806269.382019,
+    "avg_vol20": 11945695.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 716.2000122070312,
+    "last_close": 648.4299926757812,
+    "last_date": "2026-12-11",
+    "low52": 580.9299926757812,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.03439309223049247,
+    "ret_1m": -0.07148275886781819,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "market",
+   "published_at": "2026-12-11",
+   "source_id": "src-115021a88d708021",
+   "ticker": "VOO",
+   "title": "시세 요약 2026-12-11",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T20:33:07+00:00",
+   "source_id": "src-50aba4d8d533e220",
+   "ticker": "VOO",
+   "title": "The Walton Family’s Walton Investment Team Reported a $6.5 Billion 13F Portfolio Across Just 23 Positions, Up 4.6% From the Prior Quarter",
+   "url": "https://247wallst.com/investing/2026/12/10/the-walton-familys-walton-investment-team-reported-a-6-5-billion-13f-portfolio-across-just-23-positions-up-4-6-from-the-prior-quarter/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T12:30:00+00:00",
+   "source_id": "src-53008276e919c55b",
+   "ticker": "VOO",
+   "title": "‘There will be a reckoning’: Fed Reserve’s warning to 100% of Americans with savings account. Is your cash safe in 2027?",
+   "url": "https://finance.yahoo.com/economy/policy/articles/reckoning-fed-warning-100-americans-123000520.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T16:20:02+00:00",
+   "source_id": "src-75d8cb1b444ddf50",
+   "ticker": "VOO",
+   "title": "4 Vanguard ETFs to Buy in 2027 for a Well-Rounded Portfolio",
+   "url": "https://www.fool.com/investing/2026/12/09/4-vanguard-etfs-to-buy-in-2027-for-a-well-rounded-portfolio/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T16:11:14+00:00",
+   "source_id": "src-bd244895ff246346",
+   "ticker": "VOO",
+   "title": "How Can ETFs Cushion Amazon Risk After New EU Cloud Rules?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/etfs-cushion-amazon-risk-eu-161114076.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T15:42:04+00:00",
+   "source_id": "src-a913cf578bc169b4",
+   "ticker": "VOO",
+   "title": "The Company Behind the S&P 500 Is Quietly Indexing a Form of Gambling Retirees Never Expected",
+   "url": "https://247wallst.com/investing/etf/2026/12/09/the-company-behind-the-sp-500-is-quietly-indexing-a-form-of-gambling-retirees-never-expected/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T20:05:01+00:00",
+   "source_id": "src-84a76b8316f1d227",
+   "ticker": "VOO",
+   "title": "The Stock Market Now Trades Almost Around the Clock. 3 Ways to Prepare Your Portfolio.",
+   "url": "https://www.fool.com/investing/2026/12/08/the-stock-market-now-trades-almost-around-the-clock-3-ways-to-prepare-your-portfolio/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T19:43:00+00:00",
+   "source_id": "src-174dcc9de0910b24",
+   "ticker": "VOO",
+   "title": "How to Invest Like Warren Buffett: 5 Timeless Lessons",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/invest-warren-buffett-5-timeless-194300164.html?.tsrc=rss",
+   "verified": false
+  }
+ ],
+ "ticker": "VOO"
+}

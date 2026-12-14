@@ -1,0 +1,527 @@
+{
+ "built_at": "2026-12-14T09:56:29.667734+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-14T08:34:02+00:00",
+   "source_id": "src-aadef6ca25a0f50b",
+   "ticker": "000660.KS",
+   "title": "5 Cheap Tech Stocks to Buy Before the New Year",
+   "url": "https://www.fool.com/investing/2026/12/14/5-cheap-tech-stocks-to-buy-before-the-new-year/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-14T06:19:40+00:00",
+   "source_id": "src-aa98e50d865f35c9",
+   "ticker": "000660.KS",
+   "title": "SK Hynix Sinks Nearly 60% From Peak — South Korea’s President Touts ‘Cheapest Time to Buy’ Local Stocks",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/sk-hynix-sinks-nearly-60-061940686.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-14T04:08:15+00:00",
+   "source_id": "src-a02ceda36cc4f636",
+   "ticker": "000660.KS",
+   "title": "Asia stocks rise as chipmakers rebound; AI concerns remain",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/asia-stocks-rise-chipmakers-rebound-040815164.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-14T02:02:00+00:00",
+   "source_id": "src-c17f412ba50d947f",
+   "ticker": "000660.KS",
+   "title": "JPMorgan Is Bullish on Memory Stocks but Starts Pricing in the Downturn",
+   "url": "https://beincrypto.com/jpmorgan-memory-stocks-price-peak/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 4413051486150.0,
+    "avg_vol20": 3709965.65,
+    "bars": 244,
+    "currency": "KRW",
+    "high52": 2919000.0,
+    "last_close": 1191000.0,
+    "last_date": "2026-12-14",
+    "low52": 530000.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 1.1498194945848375,
+    "ret_1m": -0.02055921052631582,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "market",
+   "published_at": "2026-12-14",
+   "source_id": "src-dcb68e7fd26b6060",
+   "ticker": "000660.KS",
+   "title": "시세 요약 2026-12-14",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-13T20:21:26+00:00",
+   "source_id": "src-3296d826ec2d0fa6",
+   "ticker": "000660.KS",
+   "title": "A Korean Memory Maker Will “Reduce NAND Equipment Orders”, per FundaAI. Less Supply Helps Sandisk. The Reason Doesn’t",
+   "url": "https://www.tikr.com/blog/a-korean-memory-maker-will-reduce-nand-equipment-orders-per-fundaai-less-supply-helps-sandisk-the-reason-doesnt?ref=yahoofinance&tlnk=yf-261213-6gqfqr46&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-13T15:35:47+00:00",
+   "source_id": "src-8add657b04400097",
+   "ticker": "000660.KS",
+   "title": "Opinion: Korea’s Chip Export Growth “May Have Topped”, per Ryan Detrick. SK Hynix Owners Should Watch the Comps",
+   "url": "https://www.tikr.com/blog/opinion-koreas-chip-export-growth-may-have-topped-per-ryan-detrick-sk-hynix-owners-should-watch-the-comps?ref=yahoofinance&tlnk=yf-261213-2qhjgj38&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-13T15:09:17+00:00",
+   "source_id": "src-bd527cfe2e31129b",
+   "ticker": "000660.KS",
+   "title": "SK hynix (KOSE:A000660) Stock Fair Value Moves Lower After Bearish Analyst Price Target Cuts",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/sk-hynix-kose-a000660-stock-150917343.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-13T12:22:05+00:00",
+   "source_id": "src-1df3fcafc9b361ed",
+   "ticker": "000660.KS",
+   "title": "Memory Prices Needn’t Fall “Until Memory Makers Lose Money Again”, per SemiAnalysis. This Downturn Looks Shallower for Micron",
+   "url": "https://www.tikr.com/blog/memory-prices-neednt-fall-until-memory-makers-lose-money-again-per-semianalysis-this-downturn-looks-shallower-for-micron?ref=yahoofinance&tlnk=yf-261213-5vw6cpg6&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-13T09:30:02+00:00",
+   "source_id": "src-d6ef7921f738590f",
+   "ticker": "000660.KS",
+   "title": "5 big analyst AI moves: Micron and Tesla downgraded, 2027 top picks unveiled",
+   "url": "https://finance.yahoo.com/technology/ai/articles/5-big-analyst-ai-moves-093002603.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-13T08:30:43+00:00",
+   "source_id": "src-b0454f0b36f818a6",
+   "ticker": "000660.KS",
+   "title": "China’s Alibaba, Tencent and ByteDance Want Korean Memory Deals “Into 2035”. Bernstein Heard Order Cuts. Who’s Right?",
+   "url": "https://www.tikr.com/blog/chinas-alibaba-tencent-and-bytedance-want-korean-memory-deals-into-2035-bernstein-heard-order-cuts-whos-right?ref=yahoofinance&tlnk=yf-261213-9v36rvfx&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-13T06:10:11+00:00",
+   "source_id": "src-40e5799eea0ea2c6",
+   "ticker": "000660.KS",
+   "title": "3 AI Stocks With Revenue Growth Up To 40% To Watch",
+   "url": "https://finance.yahoo.com/technology/ai/articles/3-ai-stocks-revenue-growth-061011028.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-13T01:26:57+00:00",
+   "source_id": "src-4619307cc54182a6",
+   "ticker": "000660.KS",
+   "title": "SK Hynix leveraged ETF crash triggers regulatory crackdown across Asia",
+   "url": "https://finance.yahoo.com/markets/options/articles/sk-hynix-leveraged-etf-crash-012657866.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-13T00:00:00+00:00",
+   "source_id": "src-50f8ea5ffe701ffc",
+   "ticker": "000660.KS",
+   "title": "AI Boom’s Biggest Leveraged ETF Bet Ends in Crash and Reckoning",
+   "url": "https://finance.yahoo.com/news/ai-boom-biggest-leveraged-etf-000000299.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-12T23:30:00+00:00",
+   "source_id": "src-9a8e730d93c622c6",
+   "ticker": "000660.KS",
+   "title": "SK hynix Wins Major Honor at GSA Awards for Second Consecutive Year",
+   "url": "https://finance.yahoo.com/technology/articles/sk-hynix-wins-major-honor-233000021.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "news",
+   "published_at": "2026-12-11T21:16:43+00:00",
+   "source_id": "src-1a0a02d8bc004149",
+   "ticker": "000660.KS",
+   "title": "SK Hynix (NasdaqGS:SKHY) Says DRAM And HBM Are Booked Through 2029",
+   "url": "https://finance.yahoo.com/technology/articles/sk-hynix-nasdaqgs-skhy-says-211643436.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "주요사항보고서(자기주식처분결정)"
+   },
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-10",
+   "source_id": "src-257dbc3eb48b77c4",
+   "ticker": "000660.KS",
+   "title": "주요사항보고서(자기주식처분결정) 2026-12-10",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261210000762",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-09",
+   "source_id": "src-814b70bccf7928cd",
+   "ticker": "000660.KS",
+   "title": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서 2026-12-09",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261209000475",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-09",
+   "source_id": "src-cf8313f19bd4b3ce",
+   "ticker": "000660.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-12-09",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261209000448",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "조회공시요구(풍문또는보도)에대한답변(부인)"
+   },
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-08",
+   "source_id": "src-5df62d2cf879b24d",
+   "ticker": "000660.KS",
+   "title": "조회공시요구(풍문또는보도)에대한답변(부인) 2026-12-08",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261208800566",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-03",
+   "source_id": "src-e17762a585a95706",
+   "ticker": "000660.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-12-03",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261203000407",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-03",
+   "source_id": "src-cbefcaeb6c143954",
+   "ticker": "000660.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-12-03",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261203000402",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "조회공시요구(풍문또는보도)에대한답변(부인)"
+   },
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-01",
+   "source_id": "src-048d9b61ad2b6fd7",
+   "ticker": "000660.KS",
+   "title": "조회공시요구(풍문또는보도)에대한답변(부인) 2026-12-01",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261201800674",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "조회공시요구(풍문또는보도)"
+   },
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-01",
+   "source_id": "src-1b9c0606e0067753",
+   "ticker": "000660.KS",
+   "title": "조회공시요구(풍문또는보도) 2026-12-01",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261201800250",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "풍문또는보도에대한해명(미확정)"
+   },
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-27",
+   "source_id": "src-99f4ee36182e0374",
+   "ticker": "000660.KS",
+   "title": "풍문또는보도에대한해명(미확정) 2026-11-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127801094",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "특수관계인에대한증여"
+   },
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-27",
+   "source_id": "src-84176e16f298b0a8",
+   "ticker": "000660.KS",
+   "title": "특수관계인에대한증여 2026-11-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127000377",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "대규모기업집단현황공시[분기별공시(개별회사용)]"
+   },
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-27",
+   "source_id": "src-fbf197e513094266",
+   "ticker": "000660.KS",
+   "title": "대규모기업집단현황공시[분기별공시(개별회사용)] 2026-11-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127000257",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "기업가치제고계획(자율공시)"
+   },
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-25",
+   "source_id": "src-ad279e5ee714b861",
+   "ticker": "000660.KS",
+   "title": "기업가치제고계획(자율공시) 2026-11-25",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261125800766",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-23",
+   "source_id": "src-49f3331b25ba3732",
+   "ticker": "000660.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-23",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261123000192",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "[기재정정]타법인주식및출자증권취득결정"
+   },
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-20",
+   "source_id": "src-e4d6f3d6684935a4",
+   "ticker": "000660.KS",
+   "title": "[기재정정]타법인주식및출자증권취득결정 2026-11-20",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261120800721",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "분기보고서 (2026.09)"
+   },
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-16",
+   "source_id": "src-db70eff958f3bb1b",
+   "ticker": "000660.KS",
+   "title": "분기보고서 (2026.09) 2026-11-16",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261116001715",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "fs_div": "CFS",
+    "last_year": 2025,
+    "period_end": "2025-12-31",
+    "rcept_nos": [
+     "20260317000635"
+    ],
+    "reprt_code": "11011",
+    "years": {
+     "2023": {
+      "capex": 8325138000000.0,
+      "cash": 7587329000000.0,
+      "cfo": 4278191000000.0,
+      "debt": 46826413000000.0,
+      "equity": 53503752000000.0,
+      "op": -7730313000000.0,
+      "rev": 32765719000000.0
+     },
+     "2024": {
+      "capex": 15945534000000.0,
+      "cash": 11205117000000.0,
+      "cfo": 29795885000000.0,
+      "debt": 45939505000000.0,
+      "equity": 73915704000000.0,
+      "op": 23467319000000.0,
+      "rev": 66192960000000.0
+     },
+     "2025": {
+      "capex": 27518924000000.0,
+      "cash": 14923766000000.0,
+      "cfo": 53373126000000.0,
+      "debt": 55440908000000.0,
+      "equity": 120666751000000.0,
+      "op": 47206319000000.0,
+      "rev": 97146675000000.0
+     }
+    }
+   },
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-17",
+   "source_id": "src-989dcac409ac2e3b",
+   "ticker": "000660.KS",
+   "title": "연간 재무 2025 (DART 사업보고서, 원화)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000635",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "rcept_nos": [
+     "20260317000635"
+    ],
+    "reprt_code": "11011",
+    "shares_as_of": "2025-12-31",
+    "shares_issued": 728002365.0,
+    "shares_outstanding": 701691520.0,
+    "treasury_shares": 26310845.0
+   },
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-17",
+   "source_id": "src-1459e0886c566c9a",
+   "ticker": "000660.KS",
+   "title": "보통주 주식수 2025-12-31 (DART)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000635",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "fs_div": "CFS",
+    "last_year": 2022,
+    "period_end": "2022-12-31",
+    "rcept_nos": [
+     "20230321001209"
+    ],
+    "reprt_code": "11011",
+    "years": {
+     "2020": {
+      "capex": 10068662000000.0,
+      "cash": 2975989000000.0,
+      "cfo": 12314571000000.0,
+      "debt": 19264756000000.0,
+      "equity": 51909097000000.0,
+      "op": 5012624000000.0,
+      "rev": 31900418000000.0
+     },
+     "2021": {
+      "capex": 12486635000000.0,
+      "cash": 5057982000000.0,
+      "cfo": 19797648000000.0,
+      "debt": 34155467000000.0,
+      "equity": 62191058000000.0,
+      "op": 12410340000000.0,
+      "rev": 42997792000000.0
+     },
+     "2022": {
+      "capex": 19010261000000.0,
+      "cash": 4977007000000.0,
+      "cfo": 14780517000000.0,
+      "debt": 40580970000000.0,
+      "equity": 63290542000000.0,
+      "op": 6809417000000.0,
+      "rev": 44621568000000.0
+     }
+    }
+   },
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "financial",
+   "published_at": "2023-03-21",
+   "source_id": "src-84a9d5f3069d1734",
+   "ticker": "000660.KS",
+   "title": "연간 재무 2022 (DART 사업보고서, 원화)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230321001209",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": "00164779",
+    "induty_code": "2612"
+   },
+   "fetched_at": "2026-12-14T09:56:29.667734+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-ab7fceb7d2f7de7f",
+   "ticker": "000660.KS",
+   "title": "DART industry classification",
+   "url": "https://opendart.fss.or.kr/guide/main.do",
+   "verified": false
+  }
+ ],
+ "ticker": "000660.KS"
+}
