@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-14T09:42:40.563876+00:00",
+ "generated_at": "2026-12-14T09:58:35.082001+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -648,125 +648,143 @@
     "authorizes_order": false,
     "claude_score": 72.0,
     "claude_score_id": "claude-score-214450-20261201-k1211",
-    "combined_score": 67.82,
+    "combined_score": 67.66,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 100,
+       "coverage": 0,
        "criteria": {
         "alternative_asset": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "anchoring": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "base": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "causal_thesis": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "chasing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "costs": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "downside": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "exit_trigger": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "falsifier": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "horizon": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "loss_aversion": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 5
         },
         "post_exit_alternative": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "review_date": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "sizing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "turnover": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "upside": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         }
        },
-       "errors": [],
+       "errors": [
+        "unverified criterion: causal_thesis",
+        "unverified criterion: horizon",
+        "unverified criterion: falsifier",
+        "unverified criterion: alternative_asset",
+        "unverified criterion: cash_comparison",
+        "unverified criterion: relative_expected_return",
+        "unverified criterion: upside",
+        "unverified criterion: base",
+        "unverified criterion: downside",
+        "unverified criterion: sizing",
+        "unverified criterion: portfolio_exposure",
+        "unverified criterion: costs",
+        "unverified criterion: exit_trigger",
+        "unverified criterion: review_date",
+        "unverified criterion: post_exit_alternative",
+        "unverified criterion: anchoring",
+        "unverified criterion: loss_aversion",
+        "unverified criterion: chasing",
+        "unverified criterion: turnover"
+       ],
        "mode": "shadow",
        "possible_range": [
-        67,
-        67
+        0,
+        100
        ],
-       "score": 67,
-       "verified_points": 67,
+       "score": null,
+       "verified_points": 0,
        "version": "dq-shadow-v1"
       }
      },
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-12-11",
+    "evidence_date": "2026-12-14",
     "gpt_score": 65.0,
     "gpt_score_id": "gpt-score-pharmaresearch-20261128-price-review-v2",
     "market": "KR",
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
-     "ceiling_sources": {
-      "claude": "score_basis"
-     },
-     "ceilings": {
-      "claude": 240000.0
-     },
+     "ceiling_sources": {},
+     "ceilings": {},
      "missing": [
-      "gpt"
+      "gpt",
+      "claude"
      ],
      "price_problems": {
-      "gpt": "price_basis 날짜 불일치(점수 2026-11-27, 심사 2026-12-11): 재채점 필요"
+      "claude": "price_basis 날짜 불일치(점수 2026-12-11, 심사 2026-12-14): 재채점 필요",
+      "gpt": "price_basis 날짜 불일치(점수 2026-11-27, 심사 2026-12-14): 재채점 필요"
      },
-     "reference_close": 240000.0,
+     "reference_close": 256500.0,
      "status": "pending"
     },
     "quant": {
@@ -774,27 +792,27 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 59.6,
-      "fcf_valuation": 21.2,
+      "fcf_valuation": 18.5,
       "leverage": 90.0,
       "op_margin": 100.0,
-      "price_position": 69.6
+      "price_position": 76.9
      },
      "coverage": 1.0,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      66.8,
-      66.8
+      66.4,
+      66.4
      ],
-     "score": 66.8,
+     "score": 66.4,
      "ticker": "214450.KQ",
      "valuation": {
-      "fcf_yield_pct": 4.12,
+      "fcf_yield_pct": 3.85,
       "share_basis": "shares_issued",
-      "valuation_score": 21.2
+      "valuation_score": 18.5
      },
-     "verified_points": 66.8,
+     "verified_points": 66.4,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -900,10 +918,12 @@
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-12-11",
+     "evidence_date": "2026-12-14",
      "missing": [
       "gpt_decision_quality",
-      "gpt_price_approval"
+      "claude_decision_quality",
+      "gpt_price_approval",
+      "claude_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
@@ -917,7 +937,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "component_below_68",
-     "score": 67.82,
+     "score": 67.66,
      "status": "rejected",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -934,93 +954,113 @@
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 100,
+       "coverage": 0,
        "criteria": {
         "alternative_asset": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "anchoring": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "base": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "causal_thesis": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "chasing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "costs": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "downside": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "exit_trigger": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "falsifier": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "horizon": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "loss_aversion": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 5
         },
         "post_exit_alternative": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "review_date": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "sizing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "turnover": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "upside": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         }
        },
-       "errors": [],
+       "errors": [
+        "unverified criterion: causal_thesis",
+        "unverified criterion: horizon",
+        "unverified criterion: falsifier",
+        "unverified criterion: alternative_asset",
+        "unverified criterion: cash_comparison",
+        "unverified criterion: relative_expected_return",
+        "unverified criterion: upside",
+        "unverified criterion: base",
+        "unverified criterion: downside",
+        "unverified criterion: sizing",
+        "unverified criterion: portfolio_exposure",
+        "unverified criterion: costs",
+        "unverified criterion: exit_trigger",
+        "unverified criterion: review_date",
+        "unverified criterion: post_exit_alternative",
+        "unverified criterion: anchoring",
+        "unverified criterion: loss_aversion",
+        "unverified criterion: chasing",
+        "unverified criterion: turnover"
+       ],
        "mode": "shadow",
        "possible_range": [
-        67,
-        67
+        0,
+        100
        ],
-       "score": 67,
-       "verified_points": 67,
+       "score": null,
+       "verified_points": 0,
        "version": "dq-shadow-v1"
       },
       "gpt": {
@@ -1138,23 +1178,21 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-12-11",
+    "evidence_date": "2026-12-14",
     "gpt_score": 62.0,
     "gpt_score_id": "gpt-score-hd-hyundai-electric-20261127-backlog-v2-dq-audit",
     "market": "KR",
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
-     "ceiling_sources": {
-      "claude": "score_basis"
-     },
-     "ceilings": {
-      "claude": 511000.0
-     },
+     "ceiling_sources": {},
+     "ceilings": {},
      "missing": [
-      "gpt"
+      "gpt",
+      "claude"
      ],
      "price_problems": {
+      "claude": "price_basis 날짜 불일치(점수 2026-12-11, 심사 2026-12-14): 재채점 필요",
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
      "reference_close": 511000.0,
@@ -1291,10 +1329,12 @@
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-12-11",
+     "evidence_date": "2026-12-14",
      "missing": [
       "gpt_decision_quality",
-      "gpt_price_approval"
+      "claude_decision_quality",
+      "gpt_price_approval",
+      "claude_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
@@ -1319,99 +1359,119 @@
     "authorizes_order": false,
     "claude_score": 65.0,
     "claude_score_id": "claude-score-439260-20261201-k1211",
-    "combined_score": 62.24,
+    "combined_score": 62.16,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 100,
+       "coverage": 0,
        "criteria": {
         "alternative_asset": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "anchoring": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "base": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "causal_thesis": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "chasing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "costs": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "downside": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "exit_trigger": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "falsifier": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "horizon": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "loss_aversion": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 5
         },
         "post_exit_alternative": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "review_date": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "sizing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "turnover": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "upside": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         }
        },
-       "errors": [],
+       "errors": [
+        "unverified criterion: causal_thesis",
+        "unverified criterion: horizon",
+        "unverified criterion: falsifier",
+        "unverified criterion: alternative_asset",
+        "unverified criterion: cash_comparison",
+        "unverified criterion: relative_expected_return",
+        "unverified criterion: upside",
+        "unverified criterion: base",
+        "unverified criterion: downside",
+        "unverified criterion: sizing",
+        "unverified criterion: portfolio_exposure",
+        "unverified criterion: costs",
+        "unverified criterion: exit_trigger",
+        "unverified criterion: review_date",
+        "unverified criterion: post_exit_alternative",
+        "unverified criterion: anchoring",
+        "unverified criterion: loss_aversion",
+        "unverified criterion: chasing",
+        "unverified criterion: turnover"
+       ],
        "mode": "shadow",
        "possible_range": [
-        67,
-        67
+        0,
+        100
        ],
-       "score": 67,
-       "verified_points": 67,
+       "score": null,
+       "verified_points": 0,
        "version": "dq-shadow-v1"
       },
       "gpt": {
@@ -1529,26 +1589,24 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-12-11",
+    "evidence_date": "2026-12-14",
     "gpt_score": 65.0,
     "gpt_score_id": "gpt-score-daehan-shipbuilding-20261127-backlog-v2-dq-audit",
     "market": "KR",
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
-     "ceiling_sources": {
-      "claude": "score_basis"
-     },
-     "ceilings": {
-      "claude": 38600.0
-     },
+     "ceiling_sources": {},
+     "ceilings": {},
      "missing": [
-      "gpt"
+      "gpt",
+      "claude"
      ],
      "price_problems": {
+      "claude": "price_basis 날짜 불일치(점수 2026-12-11, 심사 2026-12-14): 재채점 필요",
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 38600.0,
+     "reference_close": 39600.0,
      "status": "pending"
     },
     "quant": {
@@ -1556,27 +1614,27 @@
      "components": {
       "fcf_consistency": 66.7,
       "fcf_conversion": 43.4,
-      "fcf_valuation": 19.8,
+      "fcf_valuation": 18.8,
       "leverage": 89.5,
       "op_margin": 95.8,
-      "price_position": 68.3
+      "price_position": 70.2
      },
      "coverage": 1.0,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      58.1,
-      58.1
+      57.9,
+      57.9
      ],
-     "score": 58.1,
+     "score": 57.9,
      "ticker": "439260.KS",
      "valuation": {
-      "fcf_yield_pct": 3.98,
+      "fcf_yield_pct": 3.88,
       "share_basis": "shares_issued",
-      "valuation_score": 19.8
+      "valuation_score": 18.8
      },
-     "verified_points": 58.1,
+     "verified_points": 57.9,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -1682,10 +1740,12 @@
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-12-11",
+     "evidence_date": "2026-12-14",
      "missing": [
       "gpt_decision_quality",
-      "gpt_price_approval"
+      "claude_decision_quality",
+      "gpt_price_approval",
+      "claude_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
@@ -1699,7 +1759,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 62.24,
+     "score": 62.16,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -1710,125 +1770,143 @@
     "authorizes_order": false,
     "claude_score": 62.0,
     "claude_score_id": "claude-score-adbe-20261201-s1211",
-    "combined_score": 72.24,
+    "combined_score": 72.08,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 100,
+       "coverage": 0,
        "criteria": {
         "alternative_asset": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "anchoring": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "base": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "causal_thesis": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "chasing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "costs": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "downside": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "exit_trigger": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "falsifier": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "horizon": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "loss_aversion": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 5
         },
         "post_exit_alternative": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "review_date": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "sizing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "turnover": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "upside": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         }
        },
-       "errors": [],
+       "errors": [
+        "unverified criterion: causal_thesis",
+        "unverified criterion: horizon",
+        "unverified criterion: falsifier",
+        "unverified criterion: alternative_asset",
+        "unverified criterion: cash_comparison",
+        "unverified criterion: relative_expected_return",
+        "unverified criterion: upside",
+        "unverified criterion: base",
+        "unverified criterion: downside",
+        "unverified criterion: sizing",
+        "unverified criterion: portfolio_exposure",
+        "unverified criterion: costs",
+        "unverified criterion: exit_trigger",
+        "unverified criterion: review_date",
+        "unverified criterion: post_exit_alternative",
+        "unverified criterion: anchoring",
+        "unverified criterion: loss_aversion",
+        "unverified criterion: chasing",
+        "unverified criterion: turnover"
+       ],
        "mode": "shadow",
        "possible_range": [
-        67,
-        67
+        0,
+        100
        ],
-       "score": 67,
-       "verified_points": 67,
+       "score": null,
+       "verified_points": 0,
        "version": "dq-shadow-v1"
       }
      },
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-12-11",
+    "evidence_date": "2026-12-14",
     "gpt_score": 68.0,
     "gpt_score_id": "gpt-score-adobe-20261130-price-review-v4",
     "market": "US",
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
-     "ceiling_sources": {
-      "claude": "score_basis"
-     },
-     "ceilings": {
-      "claude": 204.02000427246094
-     },
+     "ceiling_sources": {},
+     "ceilings": {},
      "missing": [
-      "gpt"
+      "gpt",
+      "claude"
      ],
      "price_problems": {
-      "gpt": "price_basis 날짜 불일치(점수 2026-11-30, 심사 2026-12-11): 재채점 필요"
+      "claude": "price_basis 날짜 불일치(점수 2026-12-11, 심사 2026-12-14): 재채점 필요",
+      "gpt": "price_basis 날짜 불일치(점수 2026-11-30, 심사 2026-12-14): 재채점 필요"
      },
-     "reference_close": 204.02000427246094,
+     "reference_close": 207.88999938964844,
      "status": "pending"
     },
     "quant": {
@@ -1836,27 +1914,27 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 100.0,
-      "fcf_valuation": 83.5,
+      "fcf_valuation": 81.6,
       "leverage": 48.7,
       "op_margin": 100.0,
-      "price_position": 66.4
+      "price_position": 69.7
      },
      "coverage": 1.0,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      83.1,
-      83.1
+      82.7,
+      82.7
      ],
-     "score": 83.1,
+     "score": 82.7,
      "ticker": "ADBE",
      "valuation": {
-      "fcf_yield_pct": 10.35,
+      "fcf_yield_pct": 10.16,
       "share_basis": "shares_outstanding",
-      "valuation_score": 83.5
+      "valuation_score": 81.6
      },
-     "verified_points": 83.1,
+     "verified_points": 82.7,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -1914,8 +1992,8 @@
       },
       "owner_fcf_yield_pct": {
        "full_at": 10,
-       "points": 14.928,
-       "value": 9.961641300650433,
+       "points": 14.58,
+       "value": 9.77619946455502,
        "weight": 15,
        "zero_at": 2
       },
@@ -1951,21 +2029,23 @@
      "coverage": 0.33,
      "mode": "shadow",
      "possible_range": [
-      31.242,
-      98.242
+      30.894,
+      97.894
      ],
      "profile": "software",
      "reason": "metrics_missing_or_unverified",
      "score": null,
-     "verified_points": 31.242,
+     "verified_points": 30.894,
      "version": "screen-shadow-v2"
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-12-11",
+     "evidence_date": "2026-12-14",
      "missing": [
       "gpt_decision_quality",
-      "gpt_price_approval"
+      "claude_decision_quality",
+      "gpt_price_approval",
+      "claude_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
@@ -1979,7 +2059,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 72.24,
+     "score": 72.08,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -1996,100 +2076,120 @@
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 100,
+       "coverage": 0,
        "criteria": {
         "alternative_asset": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 8
         },
         "anchoring": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "base": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "causal_thesis": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "chasing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "costs": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "downside": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 8
         },
         "exit_trigger": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "falsifier": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 8
         },
         "horizon": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "loss_aversion": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 5
         },
         "post_exit_alternative": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "review_date": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "sizing": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "turnover": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "upside": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         }
        },
-       "errors": [],
+       "errors": [
+        "unverified criterion: causal_thesis",
+        "unverified criterion: horizon",
+        "unverified criterion: falsifier",
+        "unverified criterion: alternative_asset",
+        "unverified criterion: cash_comparison",
+        "unverified criterion: relative_expected_return",
+        "unverified criterion: upside",
+        "unverified criterion: base",
+        "unverified criterion: downside",
+        "unverified criterion: sizing",
+        "unverified criterion: portfolio_exposure",
+        "unverified criterion: costs",
+        "unverified criterion: exit_trigger",
+        "unverified criterion: review_date",
+        "unverified criterion: post_exit_alternative",
+        "unverified criterion: anchoring",
+        "unverified criterion: loss_aversion",
+        "unverified criterion: chasing",
+        "unverified criterion: turnover"
+       ],
        "mode": "shadow",
        "possible_range": [
-        18,
-        18
+        0,
+        100
        ],
-       "score": 18,
-       "verified_points": 18,
+       "score": null,
+       "verified_points": 0,
        "version": "dq-shadow-v1"
       }
      },
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-12-11",
+    "evidence_date": "2026-12-14",
     "gpt_score": 68.0,
     "gpt_score_id": "gpt-score-bmy-20261128-joint-review-v1",
     "market": "US",
@@ -2099,27 +2199,27 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 100.0,
-      "fcf_valuation": 85.4,
+      "fcf_valuation": 87.4,
       "leverage": 0.0,
       "op_margin": "unknown",
-      "price_position": 60.0
+      "price_position": 74.6
      },
      "coverage": 0.85,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      58.6,
-      73.6
+      59.9,
+      74.9
      ],
      "score": null,
      "ticker": "BMY",
      "valuation": {
-      "fcf_yield_pct": 10.54,
+      "fcf_yield_pct": 10.74,
       "share_basis": "shares_outstanding",
-      "valuation_score": 85.4
+      "valuation_score": 87.4
      },
-     "verified_points": 58.6,
+     "verified_points": 59.9,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -2163,8 +2263,8 @@
       },
       "owner_fcf_yield_pct": {
        "full_at": 10,
-       "points": 14.734,
-       "value": 9.858108385924792,
+       "points": 15,
+       "value": 10.03914184011515,
        "weight": 15,
        "zero_at": 2
       },
@@ -2214,22 +2314,23 @@
      "coverage": 0.3,
      "mode": "shadow",
      "possible_range": [
-      20.779,
-      90.779
+      21.045,
+      91.045
      ],
      "profile": "pharma",
      "reason": "metrics_missing_or_unverified",
      "score": null,
-     "verified_points": 20.779,
+     "verified_points": 21.045,
      "version": "screen-shadow-v2"
     },
     "reason": "종합 점수 대기: 정량 없음",
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-12-11",
+     "evidence_date": "2026-12-14",
      "missing": [
       "quant",
-      "gpt_decision_quality"
+      "gpt_decision_quality",
+      "claude_decision_quality"
      ],
      "requires_ai": true,
      "score_ids": {
@@ -2244,99 +2345,119 @@
     "authorizes_order": false,
     "claude_score": 69.0,
     "claude_score_id": "claude-score-ctsh-20261201-s1211",
-    "combined_score": 72.58,
+    "combined_score": 72.86,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 100,
+       "coverage": 0,
        "criteria": {
         "alternative_asset": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "anchoring": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "base": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "causal_thesis": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "chasing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "costs": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "downside": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "exit_trigger": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "falsifier": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "horizon": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "loss_aversion": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 5
         },
         "post_exit_alternative": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "review_date": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "sizing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "turnover": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "upside": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         }
        },
-       "errors": [],
+       "errors": [
+        "unverified criterion: causal_thesis",
+        "unverified criterion: horizon",
+        "unverified criterion: falsifier",
+        "unverified criterion: alternative_asset",
+        "unverified criterion: cash_comparison",
+        "unverified criterion: relative_expected_return",
+        "unverified criterion: upside",
+        "unverified criterion: base",
+        "unverified criterion: downside",
+        "unverified criterion: sizing",
+        "unverified criterion: portfolio_exposure",
+        "unverified criterion: costs",
+        "unverified criterion: exit_trigger",
+        "unverified criterion: review_date",
+        "unverified criterion: post_exit_alternative",
+        "unverified criterion: anchoring",
+        "unverified criterion: loss_aversion",
+        "unverified criterion: chasing",
+        "unverified criterion: turnover"
+       ],
        "mode": "shadow",
        "possible_range": [
-        67,
-        67
+        0,
+        100
        ],
-       "score": 67,
-       "verified_points": 67,
+       "score": null,
+       "verified_points": 0,
        "version": "dq-shadow-v1"
       },
       "gpt": {
@@ -2454,26 +2575,24 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-12-11",
+    "evidence_date": "2026-12-14",
     "gpt_score": 70.0,
     "gpt_score_id": "gpt-score-cognizant-20261127-backlog-v2-dq-audit",
     "market": "US",
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
-     "ceiling_sources": {
-      "claude": "score_basis"
-     },
-     "ceilings": {
-      "claude": 62.66999816894531
-     },
+     "ceiling_sources": {},
+     "ceilings": {},
      "missing": [
-      "gpt"
+      "gpt",
+      "claude"
      ],
      "price_problems": {
+      "claude": "price_basis 날짜 불일치(점수 2026-12-11, 심사 2026-12-14): 재채점 필요",
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 62.66999816894531,
+     "reference_close": 61.41999816894531,
      "status": "pending"
     },
     "quant": {
@@ -2481,27 +2600,27 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 97.0,
-      "fcf_valuation": 56.6,
+      "fcf_valuation": 58.1,
       "leverage": 87.4,
       "op_margin": 64.2,
-      "price_position": 71.6
+      "price_position": 75.3
      },
      "coverage": 1.0,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      77.2,
-      77.2
+      77.9,
+      77.9
      ],
-     "score": 77.2,
+     "score": 77.9,
      "ticker": "CTSH",
      "valuation": {
-      "fcf_yield_pct": 7.66,
+      "fcf_yield_pct": 7.81,
       "share_basis": "shares_outstanding",
-      "valuation_score": 56.6
+      "valuation_score": 58.1
      },
-     "verified_points": 77.2,
+     "verified_points": 77.9,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -2529,10 +2648,12 @@
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-12-11",
+     "evidence_date": "2026-12-14",
      "missing": [
       "gpt_decision_quality",
-      "gpt_price_approval"
+      "claude_decision_quality",
+      "gpt_price_approval",
+      "claude_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
@@ -2546,7 +2667,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 72.58,
+     "score": 72.86,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -2563,100 +2684,120 @@
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 100,
+       "coverage": 0,
        "criteria": {
         "alternative_asset": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 8
         },
         "anchoring": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "base": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "causal_thesis": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "chasing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "costs": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "downside": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 8
         },
         "exit_trigger": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "falsifier": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 8
         },
         "horizon": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "loss_aversion": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 5
         },
         "post_exit_alternative": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "review_date": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "sizing": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "turnover": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "upside": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         }
        },
-       "errors": [],
+       "errors": [
+        "unverified criterion: causal_thesis",
+        "unverified criterion: horizon",
+        "unverified criterion: falsifier",
+        "unverified criterion: alternative_asset",
+        "unverified criterion: cash_comparison",
+        "unverified criterion: relative_expected_return",
+        "unverified criterion: upside",
+        "unverified criterion: base",
+        "unverified criterion: downside",
+        "unverified criterion: sizing",
+        "unverified criterion: portfolio_exposure",
+        "unverified criterion: costs",
+        "unverified criterion: exit_trigger",
+        "unverified criterion: review_date",
+        "unverified criterion: post_exit_alternative",
+        "unverified criterion: anchoring",
+        "unverified criterion: loss_aversion",
+        "unverified criterion: chasing",
+        "unverified criterion: turnover"
+       ],
        "mode": "shadow",
        "possible_range": [
-        18,
-        18
+        0,
+        100
        ],
-       "score": 18,
-       "verified_points": 18,
+       "score": null,
+       "verified_points": 0,
        "version": "dq-shadow-v1"
       }
      },
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-12-11",
+    "evidence_date": "2026-12-14",
     "gpt_score": 65.0,
     "gpt_score_id": "gpt-score-elv-20261128-joint-review-v1",
     "market": "US",
@@ -2668,20 +2809,20 @@
       "fcf_conversion": "unknown",
       "leverage": "unknown",
       "op_margin": 14.5,
-      "price_position": 59.2
+      "price_position": 66.1
      },
      "coverage": 0.55,
      "mode": "shadow",
      "model": "industry_model_required",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      27.5,
-      72.5
+      28.5,
+      73.5
      ],
      "score": null,
      "ticker": "ELV",
      "valuation": null,
-     "verified_points": 27.5,
+     "verified_points": 28.5,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -2709,10 +2850,11 @@
     "reason": "종합 점수 대기: 정량 없음",
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-12-11",
+     "evidence_date": "2026-12-14",
      "missing": [
       "quant",
-      "gpt_decision_quality"
+      "gpt_decision_quality",
+      "claude_decision_quality"
      ],
      "requires_ai": true,
      "score_ids": {
@@ -2727,99 +2869,119 @@
     "authorizes_order": false,
     "claude_score": 65.0,
     "claude_score_id": "claude-score-ldos-20261201-s1211",
-    "combined_score": 66.24,
+    "combined_score": 66.4,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 100,
+       "coverage": 0,
        "criteria": {
         "alternative_asset": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "anchoring": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "base": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "causal_thesis": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "chasing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "costs": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "downside": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "exit_trigger": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "falsifier": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "horizon": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "loss_aversion": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 5
         },
         "post_exit_alternative": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "review_date": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "sizing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "turnover": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "upside": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         }
        },
-       "errors": [],
+       "errors": [
+        "unverified criterion: causal_thesis",
+        "unverified criterion: horizon",
+        "unverified criterion: falsifier",
+        "unverified criterion: alternative_asset",
+        "unverified criterion: cash_comparison",
+        "unverified criterion: relative_expected_return",
+        "unverified criterion: upside",
+        "unverified criterion: base",
+        "unverified criterion: downside",
+        "unverified criterion: sizing",
+        "unverified criterion: portfolio_exposure",
+        "unverified criterion: costs",
+        "unverified criterion: exit_trigger",
+        "unverified criterion: review_date",
+        "unverified criterion: post_exit_alternative",
+        "unverified criterion: anchoring",
+        "unverified criterion: loss_aversion",
+        "unverified criterion: chasing",
+        "unverified criterion: turnover"
+       ],
        "mode": "shadow",
        "possible_range": [
-        67,
-        67
+        0,
+        100
        ],
-       "score": 67,
-       "verified_points": 67,
+       "score": null,
+       "verified_points": 0,
        "version": "dq-shadow-v1"
       },
       "gpt": {
@@ -2937,26 +3099,24 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-12-11",
+    "evidence_date": "2026-12-14",
     "gpt_score": 69.0,
     "gpt_score_id": "gpt-score-leidos-20261127-backlog-v2-dq-audit",
     "market": "US",
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
-     "ceiling_sources": {
-      "claude": "score_basis"
-     },
-     "ceilings": {
-      "claude": 143.3000030517578
-     },
+     "ceiling_sources": {},
+     "ceilings": {},
      "missing": [
-      "gpt"
+      "gpt",
+      "claude"
      ],
      "price_problems": {
+      "claude": "price_basis 날짜 불일치(점수 2026-12-11, 심사 2026-12-14): 재채점 필요",
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 143.3000030517578,
+     "reference_close": 141.5800018310547,
      "status": "pending"
     },
     "quant": {
@@ -2964,27 +3124,27 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 93.5,
-      "fcf_valuation": 54.2,
+      "fcf_valuation": 55.1,
       "leverage": 42.2,
       "op_margin": 49.1,
-      "price_position": 80.0
+      "price_position": 82.5
      },
      "coverage": 1.0,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      65.1,
-      65.1
+      65.5,
+      65.5
      ],
-     "score": 65.1,
+     "score": 65.5,
      "ticker": "LDOS",
      "valuation": {
-      "fcf_yield_pct": 7.42,
+      "fcf_yield_pct": 7.51,
       "share_basis": "shares_outstanding",
-      "valuation_score": 54.2
+      "valuation_score": 55.1
      },
-     "verified_points": 65.1,
+     "verified_points": 65.5,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -3012,10 +3172,12 @@
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-12-11",
+     "evidence_date": "2026-12-14",
      "missing": [
       "gpt_decision_quality",
-      "gpt_price_approval"
+      "claude_decision_quality",
+      "gpt_price_approval",
+      "claude_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
@@ -3029,7 +3191,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 66.24,
+     "score": 66.4,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -3040,99 +3202,119 @@
     "authorizes_order": false,
     "claude_score": 62.0,
     "claude_score_id": "claude-score-pypl-20261201-s1211",
-    "combined_score": 66.56,
+    "combined_score": 66.4,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 100,
+       "coverage": 0,
        "criteria": {
         "alternative_asset": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "anchoring": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "base": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "causal_thesis": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "chasing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "costs": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "downside": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "exit_trigger": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "falsifier": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "horizon": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "loss_aversion": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 5
         },
         "post_exit_alternative": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "review_date": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 4
         },
         "sizing": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 6
         },
         "turnover": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "upside": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         }
        },
-       "errors": [],
+       "errors": [
+        "unverified criterion: causal_thesis",
+        "unverified criterion: horizon",
+        "unverified criterion: falsifier",
+        "unverified criterion: alternative_asset",
+        "unverified criterion: cash_comparison",
+        "unverified criterion: relative_expected_return",
+        "unverified criterion: upside",
+        "unverified criterion: base",
+        "unverified criterion: downside",
+        "unverified criterion: sizing",
+        "unverified criterion: portfolio_exposure",
+        "unverified criterion: costs",
+        "unverified criterion: exit_trigger",
+        "unverified criterion: review_date",
+        "unverified criterion: post_exit_alternative",
+        "unverified criterion: anchoring",
+        "unverified criterion: loss_aversion",
+        "unverified criterion: chasing",
+        "unverified criterion: turnover"
+       ],
        "mode": "shadow",
        "possible_range": [
-        67,
-        67
+        0,
+        100
        ],
-       "score": 67,
-       "verified_points": 67,
+       "score": null,
+       "verified_points": 0,
        "version": "dq-shadow-v1"
       },
       "gpt": {
@@ -3250,26 +3432,24 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-12-11",
+    "evidence_date": "2026-12-14",
     "gpt_score": 64.0,
     "gpt_score_id": "gpt-score-paypal-20261127-backlog-v2-dq-audit",
     "market": "US",
     "mode": "shadow",
     "price_screen": {
      "authorizes_order": false,
-     "ceiling_sources": {
-      "claude": "score_basis"
-     },
-     "ceilings": {
-      "claude": 54.560001373291016
-     },
+     "ceiling_sources": {},
+     "ceilings": {},
      "missing": [
-      "gpt"
+      "gpt",
+      "claude"
      ],
      "price_problems": {
+      "claude": "price_basis 날짜 불일치(점수 2026-12-11, 심사 2026-12-14): 재채점 필요",
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 54.560001373291016,
+     "reference_close": 55.4900016784668,
      "status": "pending"
     },
     "quant": {
@@ -3277,27 +3457,27 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 88.6,
-      "fcf_valuation": 100.0,
+      "fcf_valuation": 99.7,
       "leverage": 1.4,
       "op_margin": 73.1,
-      "price_position": 47.6
+      "price_position": 41.9
      },
      "coverage": 1.0,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      71.9,
-      71.9
+      71.5,
+      71.5
      ],
-     "score": 71.9,
+     "score": 71.5,
      "ticker": "PYPL",
      "valuation": {
-      "fcf_yield_pct": 12.17,
+      "fcf_yield_pct": 11.97,
       "share_basis": "shares_outstanding",
-      "valuation_score": 100.0
+      "valuation_score": 99.7
      },
-     "verified_points": 71.9,
+     "verified_points": 71.5,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -3325,10 +3505,12 @@
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-12-11",
+     "evidence_date": "2026-12-14",
      "missing": [
       "gpt_decision_quality",
-      "gpt_price_approval"
+      "claude_decision_quality",
+      "gpt_price_approval",
+      "claude_price_approval"
      ],
      "requires_ai": true,
      "score_ids": {
@@ -3342,7 +3524,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 66.56,
+     "score": 66.4,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -3359,100 +3541,120 @@
      "by_author": {
       "claude": {
        "authorizes_order": false,
-       "coverage": 100,
+       "coverage": 0,
        "criteria": {
         "alternative_asset": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 8
         },
         "anchoring": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 3
         },
         "base": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "cash_comparison": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "causal_thesis": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 8
         },
         "chasing": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 2
         },
         "costs": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "downside": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 8
         },
         "exit_trigger": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "falsifier": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 8
         },
         "horizon": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "loss_aversion": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 3
         },
         "portfolio_exposure": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 5
         },
         "post_exit_alternative": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 5
         },
         "relative_expected_return": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "review_date": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 4
         },
         "sizing": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         },
         "turnover": {
-         "status": "pass",
+         "status": "unknown",
          "weight": 2
         },
         "upside": {
-         "status": "fail",
+         "status": "unknown",
          "weight": 6
         }
        },
-       "errors": [],
+       "errors": [
+        "unverified criterion: causal_thesis",
+        "unverified criterion: horizon",
+        "unverified criterion: falsifier",
+        "unverified criterion: alternative_asset",
+        "unverified criterion: cash_comparison",
+        "unverified criterion: relative_expected_return",
+        "unverified criterion: upside",
+        "unverified criterion: base",
+        "unverified criterion: downside",
+        "unverified criterion: sizing",
+        "unverified criterion: portfolio_exposure",
+        "unverified criterion: costs",
+        "unverified criterion: exit_trigger",
+        "unverified criterion: review_date",
+        "unverified criterion: post_exit_alternative",
+        "unverified criterion: anchoring",
+        "unverified criterion: loss_aversion",
+        "unverified criterion: chasing",
+        "unverified criterion: turnover"
+       ],
        "mode": "shadow",
        "possible_range": [
-        13,
-        13
+        0,
+        100
        ],
-       "score": 13,
-       "verified_points": 13,
+       "score": null,
+       "verified_points": 0,
        "version": "dq-shadow-v1"
       }
      },
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-12-11",
+    "evidence_date": "2026-12-14",
     "gpt_score": 62.0,
     "gpt_score_id": "gpt-score-vz-20261128-joint-review-v1",
     "market": "US",
@@ -3464,20 +3666,20 @@
       "fcf_conversion": "unknown",
       "leverage": "unknown",
       "op_margin": "unknown",
-      "price_position": 39.2
+      "price_position": 40.1
      },
      "coverage": 0.15,
      "mode": "shadow",
      "model": "v1_legacy",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      5.9,
-      90.9
+      6.0,
+      91.0
      ],
      "score": null,
      "ticker": "VZ",
      "valuation": null,
-     "verified_points": 5.9,
+     "verified_points": 6.0,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -3583,10 +3785,11 @@
     "reason": "종합 점수 대기: 정량 없음",
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-12-11",
+     "evidence_date": "2026-12-14",
      "missing": [
       "quant",
-      "gpt_decision_quality"
+      "gpt_decision_quality",
+      "claude_decision_quality"
      ],
      "requires_ai": true,
      "score_ids": {
@@ -3616,9 +3819,9 @@
      "wrong": 0
     },
     "passed": {
-     "avoided": 3,
-     "missed": 4,
-     "neutral": 20
+     "avoided": 2,
+     "missed": 9,
+     "neutral": 46
     }
    },
    "gpt": {
@@ -3638,14 +3841,14 @@
   "entries": [
    {
     "account_id": "claude",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 130.6199951171875,
      "date": "2026-11-25",
      "source_id": "src-311d5b66d5d6950d",
      "ticker": "LDOS"
     },
-    "bench_pct": -1.84,
+    "bench_pct": -1.58,
     "benchmark": {
      "close": 658.8699951171875,
      "date": "2026-11-25",
@@ -3654,7 +3857,7 @@
     },
     "due_date": "2027-02-25",
     "entry_id": "hyp-20261127-ldos-vs-voo",
-    "excess_pp": 11.55,
+    "excess_pp": 9.98,
     "kind": "hypothesis",
     "made_at": "2026-11-27",
     "rationale": "내 공동 분석 v1의 DCF 기준 시나리오 121.94, 보수 64.41, 낙관 175.47. 현재가는 기준 가치 위, 12개월 -31%, 1개월 -6.5%로 하락 추세가 안 멈췄다. 틀릴 조건: 정부 IT 계약 낙관이나 바닥 반등으로 VOO를 앞서는 경우. 52주 저점이 정확히 100.00이라 데이터 이상 가능성은 미확인.",
@@ -3662,19 +3865,19 @@
     "statement": "리도스(LDOS)는 90일 안에 VOO보다 낮은 수익률을 낸다(종가 130.62가 내 기준 시나리오 가치 121.94보다 높아 안전마진이 없다는 가설).",
     "status": "open",
     "ticker": "LDOS",
-    "ticker_pct": 9.71,
+    "ticker_pct": 8.39,
     "verdict": "pending"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 238.35000610351562,
      "date": "2026-11-30",
      "source_id": "src-22b5a9cd7fd17b07",
      "ticker": "ACN"
     },
-    "bench_pct": -3.88,
+    "bench_pct": -3.63,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -3683,7 +3886,7 @@
     },
     "due_date": "2027-01-30",
     "entry_id": "hyp-20261201-acn-vs-voo",
-    "excess_pp": 4.59,
+    "excess_pp": 3.87,
     "kind": "hypothesis",
     "made_at": "2026-12-01",
     "rationale": "FY2026 FCF 116.2억달러, 시총 약 1493억달러 기준 FCF 수익률 7.8퍼센트, SBC 차감 후 약 6.4퍼센트. 52주 고점 대비 -17퍼센트. 틀릴 조건: IT서비스 수요 둔화로 매출 감소가 확인되거나 AI 대체 우려가 계속되어 추가 하락하는 경우. 매출 추이와 부채는 팩에 없어 매수 근거는 아니고 가설 검증용 기록이다.",
@@ -3691,19 +3894,19 @@
     "statement": "ACN은 60일 안에 VOO보다 높은 수익률을 낸다(주식보상 차감 FCF 수익률 약 6퍼센트에 12개월 -7퍼센트라 낙폭이 수요 둔화를 과하게 반영했다는 가설).",
     "status": "open",
     "ticker": "ACN",
-    "ticker_pct": 0.71,
+    "ticker_pct": 0.24,
     "verdict": "pending"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 284.44000244140625,
      "date": "2026-11-30",
      "source_id": "src-313a79e916698c9f",
      "ticker": "TXN"
     },
-    "bench_pct": -3.88,
+    "bench_pct": -3.63,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -3712,7 +3915,7 @@
     },
     "due_date": "2027-01-30",
     "entry_id": "hyp-20261201-txn-vs-voo",
-    "excess_pp": -1.27,
+    "excess_pp": 0.61,
     "kind": "hypothesis",
     "made_at": "2026-12-01",
     "rationale": "2025 FCF 26.0억달러로 시총 대비 약 1.0퍼센트, 2026년 9개월 FCF 59.9억(연환산 안 함)도 2.3퍼센트. 설비투자 부담이 아직 커서 가격이 아날로그 사이클 회복을 앞서 반영했다고 본다. 틀릴 조건: 설비투자 정점 통과와 FCF 급증이 확인되어 재평가되는 경우. 1개월 -9퍼센트라 이미 일부 조정됐을 가능성이 있어 확신은 낮다.",
@@ -3720,19 +3923,19 @@
     "statement": "TXN은 60일 안에 VOO보다 낮은 수익률을 낸다(12개월 +69퍼센트 뒤 FCF 수익률이 시총 대비 1~2퍼센트대라 가격이 회복을 이미 반영했다는 가설).",
     "status": "open",
     "ticker": "TXN",
-    "ticker_pct": -5.15,
+    "ticker_pct": -3.02,
     "verdict": "pending"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 190.0399932861328,
      "date": "2026-11-30",
      "source_id": "src-8a9c7f00d909a4e6",
      "ticker": "MMM"
     },
-    "bench_pct": -3.88,
+    "bench_pct": -3.63,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -3741,7 +3944,7 @@
     },
     "due_date": "2027-01-31",
     "entry_id": "hyp-20261202-mmm-vs-voo",
-    "excess_pp": 0.94,
+    "excess_pp": 1.79,
     "kind": "hypothesis",
     "made_at": "2026-12-02",
     "rationale": "FY2025 FCF 14.0억달러, 2026년 9개월 13.4억달러로 시총 약 982억달러 대비 1.4퍼센트. 부채총계 330억달러가 자기자본 47억달러의 7배라 재무 여유가 얇고 가격은 52주 고점 193.95 바로 아래다. 틀릴 조건: 영업이익 회복(9개월 39.4억달러)이 FCF로 확인되며 재평가되는 경우, 또는 모멘텀이 이어지는 경우. 고점 근처 종목은 모멘텀이 이어지는 일이 흔해서 확신은 낮다. TXN 가설과 같은 계열(회복 선반영) 이라 둘이 같이 틀릴 수 있다.",
@@ -3749,19 +3952,19 @@
     "statement": "MMM은 60일 안에 VOO보다 낮은 수익률을 낸다(52주 고점 근처에서 FCF 수익률 1.4퍼센트라 회복이 이미 가격에 있다는 가설).",
     "status": "open",
     "ticker": "MMM",
-    "ticker_pct": -2.94,
+    "ticker_pct": -1.84,
     "verdict": "pending"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 217.80999755859375,
      "date": "2026-12-03",
      "source_id": "src-ca41f2f7a451f21f",
      "ticker": "ADBE"
     },
-    "bench_pct": -4.82,
+    "bench_pct": -4.57,
     "benchmark": {
      "close": 679.47998046875,
      "date": "2026-12-03",
@@ -3770,7 +3973,7 @@
     },
     "due_date": "2027-03-04",
     "entry_id": "hyp-20261204-adbe-vs-voo",
-    "excess_pp": -1.51,
+    "excess_pp": 0.02,
     "kind": "hypothesis",
     "made_at": "2026-12-04",
     "rationale": "12/3 종가 217.81달러는 52주 고점 대비 -39퍼센트, 12개월 -33.7퍼센트, 최근 1개월 -11.5퍼센트다. 점수 72 근거는 영업이익률 36.6퍼센트와 주식보상 차감 FCF 수익률 약 8.7퍼센트(종가 234.79 기준, 지금은 가격이 7퍼센트 낮아 더 높다)다. 틀릴 조건: 생성형 AI가 제품 수요를 깎아 매출 성장이 꺾이거나 종가 183.7달러를 이탈하는 경우. 팩에 SBC와 매출 추이 항목이 없어 SBC는 SEC 공시 수작업 값이고, 이 가설은 이미 보유한 비중 1퍼센트 안 종목의 판정 기록이지 추가 매수 근거가 아니다.",
@@ -3778,19 +3981,19 @@
     "statement": "ADBE는 90일 안에 VOO보다 높은 수익률을 낸다(12개월 -34퍼센트에 1개월 -11퍼센트로 AI 대체 우려가 이미 가격에 과하게 반영됐다는 가설, 보유 중인 종목의 책임 기록).",
     "status": "open",
     "ticker": "ADBE",
-    "ticker_pct": -6.33,
+    "ticker_pct": -4.55,
     "verdict": "pending"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 63.31999969482422,
      "date": "2026-11-25",
      "source_id": "src-ca837d4499e68d56",
      "ticker": "CTSH"
     },
-    "bench_pct": -1.84,
+    "bench_pct": -1.58,
     "benchmark": {
      "close": 658.8699951171875,
      "date": "2026-11-25",
@@ -3799,7 +4002,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261127-ctsh",
-    "excess_pp": 0.82,
+    "excess_pp": -1.42,
     "kind": "passed",
     "made_at": "2026-11-27",
     "rationale": null,
@@ -3807,19 +4010,19 @@
     "statement": "CTSH를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CTSH",
-    "ticker_pct": -1.03,
+    "ticker_pct": -3.0,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 57.810001373291016,
      "date": "2026-11-25",
      "source_id": "src-c3b07f61d8f49097",
      "ticker": "PYPL"
     },
-    "bench_pct": -1.84,
+    "bench_pct": -1.58,
     "benchmark": {
      "close": 658.8699951171875,
      "date": "2026-11-25",
@@ -3828,7 +4031,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261127-pypl",
-    "excess_pp": -3.78,
+    "excess_pp": -2.43,
     "kind": "passed",
     "made_at": "2026-11-27",
     "rationale": null,
@@ -3836,19 +4039,19 @@
     "statement": "PYPL을 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "PYPL",
-    "ticker_pct": -5.62,
+    "ticker_pct": -4.01,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 176.74000549316406,
      "date": "2026-11-25",
      "source_id": "src-32bf1f17f88f0d74",
      "ticker": "GILD"
     },
-    "bench_pct": -1.84,
+    "bench_pct": -1.58,
     "benchmark": {
      "close": 658.8699951171875,
      "date": "2026-11-25",
@@ -3857,7 +4060,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261128-gild",
-    "excess_pp": -2.32,
+    "excess_pp": -4.36,
     "kind": "passed",
     "made_at": "2026-11-28",
     "rationale": null,
@@ -3865,19 +4068,19 @@
     "statement": "GILD를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "GILD",
-    "ticker_pct": -4.16,
+    "ticker_pct": -5.95,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 141.32000732421875,
      "date": "2026-11-27",
      "source_id": "src-a1547954c334c7f4",
      "ticker": "MRK"
     },
-    "bench_pct": -3.44,
+    "bench_pct": -3.19,
     "benchmark": {
      "close": 669.7899780273438,
      "date": "2026-11-27",
@@ -3886,7 +4089,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261128-mrk",
-    "excess_pp": 2.14,
+    "excess_pp": 1.67,
     "kind": "passed",
     "made_at": "2026-11-28",
     "rationale": null,
@@ -3894,19 +4097,19 @@
     "statement": "MRK를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "MRK",
-    "ticker_pct": -1.3,
+    "ticker_pct": -1.52,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-11",
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 161200.0,
      "date": "2026-11-27",
      "source_id": "src-757a54d5b1c0e3de",
      "ticker": "042700.KS"
     },
-    "bench_pct": -3.44,
+    "bench_pct": -3.19,
     "benchmark": {
      "close": 669.7899780273438,
      "date": "2026-11-27",
@@ -3915,7 +4118,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261130-042700",
-    "excess_pp": 2.02,
+    "excess_pp": 5.48,
     "kind": "passed",
     "made_at": "2026-11-30",
     "rationale": null,
@@ -3923,19 +4126,19 @@
     "statement": "042700.KS를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "042700.KS",
-    "ticker_pct": -1.43,
-    "verdict": "neutral"
+    "ticker_pct": 2.3,
+    "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 179.27000427246094,
      "date": "2026-11-27",
      "source_id": "src-9094586a0dcc5850",
      "ticker": "QCOM"
     },
-    "bench_pct": -3.44,
+    "bench_pct": -3.19,
     "benchmark": {
      "close": 669.7899780273438,
      "date": "2026-11-27",
@@ -3944,7 +4147,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261130-qcom",
-    "excess_pp": -11.79,
+    "excess_pp": -9.99,
     "kind": "passed",
     "made_at": "2026-11-30",
     "rationale": null,
@@ -3952,19 +4155,19 @@
     "statement": "QCOM를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "QCOM",
-    "ticker_pct": -15.23,
+    "ticker_pct": -13.18,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-11",
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 1260000.0,
      "date": "2026-12-01",
      "source_id": "src-1433c91dc18203de",
      "ticker": "000660.KS"
     },
-    "bench_pct": -3.88,
+    "bench_pct": -3.63,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -3973,7 +4176,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-000660",
-    "excess_pp": -3.66,
+    "excess_pp": -1.85,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -3981,19 +4184,19 @@
     "statement": "000660.KS를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "000660.KS",
-    "ticker_pct": -7.54,
+    "ticker_pct": -5.48,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-11",
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 179100.0,
      "date": "2026-11-27",
      "source_id": "src-f51a216fe99faad5",
      "ticker": "005930.KS"
     },
-    "bench_pct": -3.44,
+    "bench_pct": -3.19,
     "benchmark": {
      "close": 669.7899780273438,
      "date": "2026-11-27",
@@ -4002,7 +4205,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-005930",
-    "excess_pp": 1.66,
+    "excess_pp": 1.18,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -4010,19 +4213,19 @@
     "statement": "005930.KS를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "005930.KS",
-    "ticker_pct": -1.79,
+    "ticker_pct": -2.01,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-11",
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 173400.0,
      "date": "2026-12-01",
      "source_id": "src-fee1bb51ddd907ce",
      "ticker": "042700.KS"
     },
-    "bench_pct": -3.88,
+    "bench_pct": -3.63,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4031,7 +4234,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-042700",
-    "excess_pp": -4.48,
+    "excess_pp": -1.27,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -4039,19 +4242,19 @@
     "statement": "042700.KS를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "042700.KS",
-    "ticker_pct": -8.36,
+    "ticker_pct": -4.9,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-11",
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 114600.0,
      "date": "2026-11-30",
      "source_id": "src-f3df6527f45bd896",
      "ticker": "062040.KS"
     },
-    "bench_pct": -3.44,
+    "bench_pct": -3.19,
     "benchmark": {
      "close": 669.7899780273438,
      "date": "2026-11-27",
@@ -4060,7 +4263,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-062040",
-    "excess_pp": 16.44,
+    "excess_pp": 16.45,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -4068,19 +4271,19 @@
     "statement": "062040.KS를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "062040.KS",
-    "ticker_pct": 13.0,
+    "ticker_pct": 13.26,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-11",
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 91000.0,
      "date": "2026-12-01",
      "source_id": "src-40ef895dc6bc935d",
      "ticker": "095610.KQ"
     },
-    "bench_pct": -3.88,
+    "bench_pct": -3.63,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4089,7 +4292,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-095610",
-    "excess_pp": -3.48,
+    "excess_pp": -2.09,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -4097,19 +4300,19 @@
     "statement": "095610.KQ를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "095610.KQ",
-    "ticker_pct": -7.36,
+    "ticker_pct": -5.71,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 238.35000610351562,
      "date": "2026-11-30",
      "source_id": "src-22b5a9cd7fd17b07",
      "ticker": "ACN"
     },
-    "bench_pct": -3.88,
+    "bench_pct": -3.63,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4118,7 +4321,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-acn",
-    "excess_pp": 4.59,
+    "excess_pp": 3.87,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -4126,19 +4329,19 @@
     "statement": "ACN를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "ACN",
-    "ticker_pct": 0.71,
+    "ticker_pct": 0.24,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 25.600000381469727,
      "date": "2026-11-30",
      "source_id": "src-7aa23f80d7a01169",
      "ticker": "CMCSA"
     },
-    "bench_pct": -3.88,
+    "bench_pct": -3.63,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4147,7 +4350,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-cmcsa",
-    "excess_pp": 6.54,
+    "excess_pp": 6.67,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -4155,19 +4358,19 @@
     "statement": "CMCSA를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CMCSA",
-    "ticker_pct": 2.66,
+    "ticker_pct": 3.05,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 97.04000091552734,
      "date": "2026-11-27",
      "source_id": "src-3f20e513794ec311",
      "ticker": "CSCO"
     },
-    "bench_pct": -3.44,
+    "bench_pct": -3.19,
     "benchmark": {
      "close": 669.7899780273438,
      "date": "2026-11-27",
@@ -4176,7 +4379,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-csco",
-    "excess_pp": 23.06,
+    "excess_pp": 24.36,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -4184,19 +4387,19 @@
     "statement": "CSCO를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CSCO",
-    "ticker_pct": 19.62,
+    "ticker_pct": 21.17,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 175.05999755859375,
      "date": "2026-11-30",
      "source_id": "src-e4527f5ab7fd850a",
      "ticker": "GILD"
     },
-    "bench_pct": -3.88,
+    "bench_pct": -3.63,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4205,7 +4408,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-gild",
-    "excess_pp": 0.64,
+    "excess_pp": -1.42,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -4213,19 +4416,19 @@
     "statement": "GILD를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "GILD",
-    "ticker_pct": -3.24,
+    "ticker_pct": -5.04,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 30.65999984741211,
      "date": "2026-11-30",
      "source_id": "src-f18dee0ff3d45d11",
      "ticker": "HPQ"
     },
-    "bench_pct": -3.88,
+    "bench_pct": -3.63,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4234,7 +4437,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-hpq",
-    "excess_pp": -0.39,
+    "excess_pp": -3.78,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -4242,19 +4445,19 @@
     "statement": "HPQ를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "HPQ",
-    "ticker_pct": -4.27,
+    "ticker_pct": -7.4,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 141.32000732421875,
      "date": "2026-11-27",
      "source_id": "src-2c36f11f76201aaa",
      "ticker": "MRK"
     },
-    "bench_pct": -3.44,
+    "bench_pct": -3.19,
     "benchmark": {
      "close": 669.7899780273438,
      "date": "2026-11-27",
@@ -4263,7 +4466,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-mrk",
-    "excess_pp": 2.14,
+    "excess_pp": 1.67,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -4271,19 +4474,19 @@
     "statement": "MRK를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "MRK",
-    "ticker_pct": -1.3,
+    "ticker_pct": -1.52,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 281.8500061035156,
      "date": "2026-11-27",
      "source_id": "src-efd5a7e027dcdd4e",
      "ticker": "TXN"
     },
-    "bench_pct": -3.44,
+    "bench_pct": -3.19,
     "benchmark": {
      "close": 669.7899780273438,
      "date": "2026-11-27",
@@ -4292,7 +4495,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-txn",
-    "excess_pp": -0.84,
+    "excess_pp": 1.06,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -4300,19 +4503,19 @@
     "statement": "TXN를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "TXN",
-    "ticker_pct": -4.28,
+    "ticker_pct": -2.13,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-11",
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 6310.0,
      "date": "2026-12-01",
      "source_id": "src-9fe8fae6a6cfdd15",
      "ticker": "204620.KQ"
     },
-    "bench_pct": -5.07,
+    "bench_pct": -4.14,
     "benchmark": {
      "close": 83095.0,
      "date": "2026-12-01",
@@ -4321,7 +4524,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261202-204620",
-    "excess_pp": 8.08,
+    "excess_pp": 6.2,
     "kind": "passed",
     "made_at": "2026-12-02",
     "rationale": null,
@@ -4329,19 +4532,19 @@
     "statement": "204620.KQ를 KODEX 200 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "204620.KQ",
-    "ticker_pct": 3.01,
+    "ticker_pct": 2.06,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 82.55000305175781,
      "date": "2026-11-30",
      "source_id": "src-bc1d0507223d8622",
      "ticker": "CVS"
     },
-    "bench_pct": -3.88,
+    "bench_pct": -3.63,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4350,7 +4553,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261202-cvs",
-    "excess_pp": 3.27,
+    "excess_pp": 0.73,
     "kind": "passed",
     "made_at": "2026-12-02",
     "rationale": null,
@@ -4358,19 +4561,19 @@
     "statement": "CVS를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CVS",
-    "ticker_pct": -0.61,
+    "ticker_pct": -2.9,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 25.350000381469727,
      "date": "2026-11-30",
      "source_id": "src-b74c18485e726fbb",
      "ticker": "KHC"
     },
-    "bench_pct": -3.88,
+    "bench_pct": -3.63,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4379,7 +4582,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261202-khc",
-    "excess_pp": 2.5,
+    "excess_pp": 0.55,
     "kind": "passed",
     "made_at": "2026-12-02",
     "rationale": null,
@@ -4387,19 +4590,19 @@
     "statement": "KHC를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "KHC",
-    "ticker_pct": -1.38,
+    "ticker_pct": -3.08,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 190.0399932861328,
      "date": "2026-11-30",
      "source_id": "src-8a9c7f00d909a4e6",
      "ticker": "MMM"
     },
-    "bench_pct": -3.88,
+    "bench_pct": -3.63,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4408,7 +4611,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261202-mmm",
-    "excess_pp": 0.94,
+    "excess_pp": 1.79,
     "kind": "passed",
     "made_at": "2026-12-02",
     "rationale": null,
@@ -4416,19 +4619,19 @@
     "statement": "MMM을 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "MMM",
-    "ticker_pct": -2.94,
+    "ticker_pct": -1.84,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 36.27000045776367,
      "date": "2026-11-30",
      "source_id": "src-4663fb897690ee50",
      "ticker": "NKE"
     },
-    "bench_pct": -3.88,
+    "bench_pct": -3.63,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4437,7 +4640,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261202-nke",
-    "excess_pp": -2.13,
+    "excess_pp": -2.19,
     "kind": "passed",
     "made_at": "2026-12-02",
     "rationale": null,
@@ -4445,19 +4648,19 @@
     "statement": "NKE를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "NKE",
-    "ticker_pct": -6.01,
+    "ticker_pct": -5.82,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 152.5500030517578,
      "date": "2026-11-30",
      "source_id": "src-13e7918b73332c42",
      "ticker": "NVDA"
     },
-    "bench_pct": -3.88,
+    "bench_pct": -3.63,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4466,7 +4669,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261202-nvda",
-    "excess_pp": -13.81,
+    "excess_pp": -12.77,
     "kind": "passed",
     "made_at": "2026-12-02",
     "rationale": null,
@@ -4474,19 +4677,19 @@
     "statement": "NVDA를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "NVDA",
-    "ticker_pct": -17.69,
+    "ticker_pct": -16.4,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 170.99000549316406,
      "date": "2026-11-30",
      "source_id": "src-d2a2fe1cacb469a8",
      "ticker": "TGT"
     },
-    "bench_pct": -3.88,
+    "bench_pct": -3.63,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4495,7 +4698,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261202-tgt",
-    "excess_pp": 0.37,
+    "excess_pp": -0.28,
     "kind": "passed",
     "made_at": "2026-12-02",
     "rationale": null,
@@ -4503,19 +4706,19 @@
     "statement": "TGT를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "TGT",
-    "ticker_pct": -3.51,
+    "ticker_pct": -3.91,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-11",
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 173400.0,
      "date": "2026-12-01",
      "source_id": "src-468ce180fd5ae889",
      "ticker": "042700.KS"
     },
-    "bench_pct": -4.8,
+    "bench_pct": -4.55,
     "benchmark": {
      "close": 679.3300170898438,
      "date": "2026-12-01",
@@ -4524,7 +4727,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261203-042700",
-    "excess_pp": -3.56,
+    "excess_pp": -0.35,
     "kind": "passed",
     "made_at": "2026-12-03",
     "rationale": null,
@@ -4532,19 +4735,19 @@
     "statement": "042700.KS를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "042700.KS",
-    "ticker_pct": -8.36,
+    "ticker_pct": -4.9,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 170.6699981689453,
      "date": "2026-12-01",
      "source_id": "src-e9d60a9f87e9a7d3",
      "ticker": "QCOM"
     },
-    "bench_pct": -4.8,
+    "bench_pct": -4.55,
     "benchmark": {
      "close": 679.3300170898438,
      "date": "2026-12-01",
@@ -4553,7 +4756,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261203-qcom",
-    "excess_pp": -6.16,
+    "excess_pp": -4.25,
     "kind": "passed",
     "made_at": "2026-12-03",
     "rationale": null,
@@ -4561,18 +4764,19 @@
     "statement": "QCOM를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "QCOM",
-    "ticker_pct": -10.96,
-    "verdict": "avoided"
+    "ticker_pct": -8.8,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 1253000.0,
      "date": "2026-12-04",
      "source_id": "src-27226742cdb091f2",
      "ticker": "000660.KS"
     },
+    "bench_pct": -3.13,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -4581,23 +4785,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-000660",
+    "excess_pp": -1.82,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
     "reason": "2025 FCF는 영업현금 53.4조에서 설비투자 27.5조를 뺀 25.9조원이지만 2023년 -4.0조를 포함한 3년 평균은 약 11.9조원이라 시총 약 879조원(1253000 곱하기 유통 7.02억주) 대비 1.35퍼센트다. 정량 53.5로 하한 68 미달이고 12개월 +117퍼센트 뒤라 가격 매력도 약하다. 개인과 공동 모두 제외.",
     "statement": "000660.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "000660.KS"
+    "status": "open",
+    "ticker": "000660.KS",
+    "ticker_pct": -4.95,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 269500.0,
      "date": "2026-12-04",
      "source_id": "src-ec8cf5083528e487",
      "ticker": "005380.KS"
     },
+    "bench_pct": -3.13,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -4606,23 +4814,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-005380",
+    "excess_pp": 3.68,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
     "reason": "DART 연결 재무 기준 정량 스크린 9.4, FCF 수익률 마이너스 22.9퍼센트, FCF 일관성 0이다. 금융 자회사가 섞여 제조업 현금흐름을 따로 볼 자료가 팩에 없다. 12개월 -14.6퍼센트 하락만으로는 살 근거가 안 된다. 제외.",
     "statement": "005380.KS를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "005380.KS"
+    "status": "open",
+    "ticker": "005380.KS",
+    "ticker_pct": 0.56,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 8900.0,
      "date": "2026-12-07",
      "source_id": "src-fe6aab89ecaadc79",
      "ticker": "005690.KS"
     },
+    "bench_pct": -2.57,
     "benchmark": {
      "close": 81760.0,
      "date": "2026-12-07",
@@ -4631,23 +4843,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-005690",
+    "excess_pp": 6.39,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
     "reason": "정량 85.5(가치 항목 없는 구형 모델)지만 내 점수 66. 시총 약 5340억원 대비 2025 FCF 336억원은 6.3퍼센트인데 2024년 FCF가 -8억원이라 3년 평균 129억원으로 보면 2.4퍼센트다. 3분기 누적 영업이익 382억원(+55퍼센트, 한경 11/12 보도)은 팩에 없는 숫자고 현금흐름과 두산 매출 의존도를 확인 못 했다. 12/7 정정공시는 두산 납품 종료로 74억이 72억원이 된 것이라 큰 악재는 아니다. 3분기 현금흐름과 고객 비중이 확인되면 다시 본다. 개인과 공동 모두 보류.",
     "statement": "005690.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "005690.KS"
+    "status": "open",
+    "ticker": "005690.KS",
+    "ticker_pct": 3.82,
+    "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 188800.0,
      "date": "2026-12-04",
      "source_id": "src-b048c1e23db16a57",
      "ticker": "005930.KS"
     },
+    "bench_pct": -3.13,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -4656,23 +4872,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-005930",
+    "excess_pp": -3.92,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
     "reason": "정량 51.8이다. 3개년 평균 FCF 수익률 1.39퍼센트(2025 단년 약 3.4퍼센트)다. 12/7 조회공시요구가 있고 150억달러 인수설 보도는 미검증이라 답변 전에는 현금 사용 규모를 알 수 없다. 개인과 공동 모두 제외.",
     "statement": "005930.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "005930.KS"
+    "status": "open",
+    "ticker": "005930.KS",
+    "ticker_pct": -7.04,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 169100.0,
      "date": "2026-12-04",
      "source_id": "src-6c0f858c8915f07d",
      "ticker": "042700.KS"
     },
+    "bench_pct": -3.13,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -4681,23 +4901,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-042700",
+    "excess_pp": 0.64,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
     "reason": "12/4 종가 169100원 기준 스크린 61.8, 3년 평균 FCF 수익률 0.54퍼센트다. 2025년 FCF만 써도 영업현금 2286억에서 설비투자 746억을 뺀 1540억원으로 시총 약 16.0조원 대비 1.0퍼센트에 못 미친다. 매출은 2024년 5589억에서 2025년 5767억원으로 3퍼센트 느는 데 그쳤고 영업이익은 소폭 줄었다. 가격이 숫자로 정당화되지 않아 개인과 공동 한국 후보에서 뺀다.",
     "statement": "042700.KS를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "042700.KS"
+    "status": "open",
+    "ticker": "042700.KS",
+    "ticker_pct": -2.48,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 134000.0,
      "date": "2026-12-04",
      "source_id": "src-f701f5039bd1372c",
      "ticker": "062040.KS"
     },
+    "bench_pct": -3.13,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -4706,23 +4930,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-062040",
+    "excess_pp": -0.01,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
     "reason": "정량 56.0이다. 12/3 단일판매 공급계약 공시가 새로 있지만 본문과 금액은 팩에 없다. 3개년 평균 FCF 약 128억원은 시총 약 4.07조원 대비 0.31퍼센트(2025 단년 약 2.5퍼센트)라 가격이 정당화되지 않는다. 개인과 공동 모두 제외.",
     "statement": "062040.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "062040.KS"
+    "status": "open",
+    "ticker": "062040.KS",
+    "ticker_pct": -3.13,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 81760.0,
      "date": "2026-12-07",
      "source_id": "src-ac62d3864524239e",
      "ticker": "069500.KS"
     },
+    "bench_pct": -3.13,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -4731,23 +4959,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-069500",
+    "excess_pp": 0.55,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
     "reason": "KODEX 200은 내 한국 종목의 비교 기준이다. 12/7 종가 81760원, 52주 고점 148355원보다 45퍼센트 아래지만 ETF라 팩에 구성 종목 이익과 현금흐름이 없어 싼지 판단할 숫자가 없다. 공동 정량도 미산출. 가격 하락만으로는 안 산다. 개인과 공동 모두 제외.",
     "statement": "069500.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "069500.KS"
+    "status": "open",
+    "ticker": "069500.KS",
+    "ticker_pct": -2.57,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 93100.0,
      "date": "2026-12-04",
      "source_id": "src-872628102897dd67",
      "ticker": "095610.KQ"
     },
+    "bench_pct": -3.25,
     "benchmark": {
      "close": 82330.0,
      "date": "2026-12-04",
@@ -4756,23 +4988,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-095610",
+    "excess_pp": -4.59,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
     "reason": "스크린 53.4로 70 미만이다. FCF는 2023년 112억, 2024년 -243억, 2025년 495억원이라 3년 평균 수익률 0.74퍼센트(종가 93100 곱하기 1773만주)이고 2025년만 봐도 약 3.0퍼센트다. 순차입금 약 836억원이며 12개월 +138퍼센트 올랐다. 11/26 자사주 신탁과 소각 공시는 제목만 확인했다. 개인과 공동 모두 제외.",
     "statement": "095610.KQ를 KODEX 200 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "095610.KQ"
+    "status": "open",
+    "ticker": "095610.KQ",
+    "ticker_pct": -7.84,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 11430.0,
      "date": "2026-12-07",
      "source_id": "src-010654a4d9150419",
      "ticker": "229200.KS"
     },
+    "bench_pct": -3.13,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -4781,13 +5017,16 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-229200",
+    "excess_pp": 5.71,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
     "reason": "12/7 종가 11,430원, 12개월 -28.3퍼센트, 1개월 +8.8퍼센트, 52주 고점 대비 -45.8퍼센트다. 팩에 구성종목 이익과 밸류에이션이 없어 싸졌는지 판단할 수 없다. 낙폭만으로는 사지 않는다.",
     "statement": "229200.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "229200.KS"
+    "status": "open",
+    "ticker": "229200.KS",
+    "ticker_pct": 2.58,
+    "verdict": "missed"
    },
    {
     "account_id": "claude",
@@ -5241,13 +5480,14 @@
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 1234000.0,
      "date": "2026-12-07",
      "source_id": "src-517e1ae7287421e7",
      "ticker": "000660.KS"
     },
+    "bench_pct": -2.57,
     "benchmark": {
      "close": 81760.0,
      "date": "2026-12-07",
@@ -5256,23 +5496,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-000660",
+    "excess_pp": -0.91,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
     "reason": "12/7 종가 1234000원, 시총 약 866조원. 정량 53.5로 68 미달. 다만 정량은 2025 연간까지라 낡았다. 회사 3분기 발표(팩 밖, finance.yahoo.com 실적 기사)는 매출 104.6조, 영업이익 83.3조, 순현금 98.7조다. 이익률 80퍼센트는 2023 영업손실 7.7조를 낸 경기순환 업종의 고점일 수 있고 업황 정점 논쟁(Bernstein 하향 보도)이 있어 지속성을 판정 못 했다. 개인은 보류, 공동은 정량 미달로 제외. 분기 재무가 팩에 들어오면 다시 본다.",
     "statement": "000660.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "000660.KS"
+    "status": "open",
+    "ticker": "000660.KS",
+    "ticker_pct": -3.48,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 268000.0,
      "date": "2026-12-07",
      "source_id": "src-aa8ce00ddb3daed1",
      "ticker": "005380.KS"
     },
+    "bench_pct": -2.18,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -5281,23 +5525,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-005380",
+    "excess_pp": 3.3,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
     "reason": "12/7 종가 26만8000원, 정량 9.4. 보통주 시총 약 54.4조원 대비 2023~2025 평균 FCF가 약 -12.6조원이다. 영업이익률도 2023년 9.3퍼센트에서 2025년 6.2퍼센트로 내려왔다. 반대 근거는 2025 영업이익 11.5조원이 시총의 21퍼센트라는 점인데, 금융 자회사가 섞인 연결 재무라 제조업 가치를 분리 못 한다. 제외.",
     "statement": "005380.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "005380.KS"
+    "status": "open",
+    "ticker": "005380.KS",
+    "ticker_pct": 1.12,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 8900.0,
      "date": "2026-12-07",
      "source_id": "src-fe6aab89ecaadc79",
      "ticker": "005690.KS"
     },
+    "bench_pct": -2.18,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -5306,23 +5554,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-005690",
+    "excess_pp": 6.0,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
     "reason": "12/7 종가 8900원(12개월 -46.2퍼센트, 52주 고점 20250원). 정량은 구 모델 85.5인데 시가총액과 FCF 수익률 같은 가치 항목이 팩에 없어 가격이 싼지 판정 불가다. 검증 안 된 점수로 사지 않는다. 반대 근거는 1개월 +11.8퍼센트로 이미 바닥 반등 중일 수 있다는 점. 가치 대비 가격을 못 정해 제외.",
     "statement": "005690.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "005690.KS"
+    "status": "open",
+    "ticker": "005690.KS",
+    "ticker_pct": 3.82,
+    "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 185500.0,
      "date": "2026-12-07",
      "source_id": "src-221ac0888e65b560",
      "ticker": "005930.KS"
     },
+    "bench_pct": -2.57,
     "benchmark": {
      "close": 81760.0,
      "date": "2026-12-07",
@@ -5331,23 +5583,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-005930",
+    "excess_pp": -2.82,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
     "reason": "12/7 종가 185500원 기준 정량 51.9, 3년 평균 FCF 수익률 1.42퍼센트(2025 단년 FCF 37.8조원은 보통주 시총 약 1081조원의 3.5퍼센트, 우선주 제외라 실제는 더 낮다). 12/7 조회공시 답변은 미확정이고 재공시 기한은 2027-01-06(뉴스핌 12/7). 보도된 인수액 약 19.8조원은 2025 FCF의 절반쯤인데 가격과 인수 대상 현금흐름을 확인 못 했다. 반대 근거는 2023년부터 영업이익이 6.6조에서 43.6조원으로 늘었다는 점. 개인과 공동 한국 모두 보류.",
     "statement": "005930.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "005930.KS"
+    "status": "open",
+    "ticker": "005930.KS",
+    "ticker_pct": -5.39,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 167500.0,
      "date": "2026-12-07",
      "source_id": "src-fddc2b686918c339",
      "ticker": "042700.KS"
     },
+    "bench_pct": -2.57,
     "benchmark": {
      "close": 81760.0,
      "date": "2026-12-07",
@@ -5356,23 +5612,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-042700",
+    "excess_pp": 1.02,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
     "reason": "12/7 종가 167500원, 시총 약 15.9조원. 정량 61.8, 3년 평균 FCF 수익률 0.54퍼센트, 2025 단년 FCF 1540억원도 1퍼센트가 안 된다. 3분기 잠정 영업이익 908억원은 전년보다 33.9퍼센트 늘었지만 2분기보다 30.3퍼센트 줄었고 1에서 3분기 누적 매출 4831억원은 2.1퍼센트 감소다(vlsi.kr, 10/30 공시 인용). 반대 근거는 영업이익률 50.2퍼센트. 가격이 숫자로 정당화되지 않아 개인과 공동 한국 모두 제외.",
     "statement": "042700.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "042700.KS"
+    "status": "open",
+    "ticker": "042700.KS",
+    "ticker_pct": -1.55,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 133400.0,
      "date": "2026-12-07",
      "source_id": "src-e36145eec8f51575",
      "ticker": "062040.KS"
     },
+    "bench_pct": -2.18,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -5381,23 +5641,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-062040",
+    "excess_pp": -0.52,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
     "reason": "12/7 종가 133400원, 12개월 -9.9퍼센트, 1개월 +14.6퍼센트. 정량 56.0이고 3개년 평균 FCF 수익률 0.32퍼센트라 가치 항목 0점이다. 2025 단년 FCF 수익률도 약 2.5퍼센트로 보유 파마리서치 3.87퍼센트보다 낮아 교체 근거가 없다. 반대 근거는 영업이익률과 부채 항목 만점, 12/3 공급계약 공시. 가격이 비싸서 제외.",
     "statement": "062040.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "062040.KS"
+    "status": "open",
+    "ticker": "062040.KS",
+    "ticker_pct": -2.7,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 89700.0,
      "date": "2026-12-08",
      "source_id": "src-017f25ed036f954f",
      "ticker": "095610.KQ"
     },
+    "bench_pct": -4.32,
     "benchmark": {
      "close": 83250.0,
      "date": "2026-12-08",
@@ -5406,23 +5670,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-095610",
+    "excess_pp": -0.03,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
     "reason": "12/8 종가 89,700원, 시총 약 1조5908억원(2025년말 유통주식 1773만주). 2025 FCF 495억원 수익률 3.1퍼센트지만 2024년 -243억, 2023년 112억원이라 3년 평균 수익률 0.8퍼센트다. 12개월 +130퍼센트 오른 뒤고 12/7 공급계약, 11/26 소각 공시는 금액이 팩에 없어 가치에 못 넣는다. 정량 53.4로 68 미달. 개인과 공동 한국 모두 제외.",
     "statement": "095610.KQ를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "095610.KQ"
+    "status": "open",
+    "ticker": "095610.KQ",
+    "ticker_pct": -4.35,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 6490.0,
      "date": "2026-12-08",
      "source_id": "src-7b0541d40530571b",
      "ticker": "204620.KQ"
     },
+    "bench_pct": -4.32,
     "benchmark": {
      "close": 83250.0,
      "date": "2026-12-08",
@@ -5431,23 +5699,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-204620",
+    "excess_pp": 3.55,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
     "reason": "추가 매수 안 함(보유는 유지). 12/8 종가 6490원, 1개월 +16.7퍼센트, 52주 범위의 93퍼센트 위치. 시총 약 4561억원 대비 2025 FCF 약 390억원은 8.5퍼센트지만 3년 평균은 약 144억원으로 3.2퍼센트다. 업종코드 661이라 정량 모델이 FCF 전환과 부채 항목을 판정하지 못해 점수가 안 나오고 환급 예수금 혼입도 확인 못 했다. 손절선 3200원과 손실 30퍼센트 규칙은 안 닿아 매도 근거 없음. 공동 한국 후보로도 올리지 않는다.",
     "statement": "204620.KQ를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "204620.KQ"
+    "status": "open",
+    "ticker": "204620.KQ",
+    "ticker_pct": -0.77,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 8700.0,
      "date": "2026-12-07",
      "source_id": "src-15e6263589fd7b41",
      "ticker": "206650.KQ"
     },
+    "bench_pct": 2.58,
     "benchmark": {
      "close": 11430.0,
      "date": "2026-12-07",
@@ -5456,23 +5728,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-206650",
+    "excess_pp": 2.48,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
     "reason": "유바이오로직스. 정량 84.5(가치 항목 없는 구형 모델). 별도 재무 2025 FCF 436억원은 시총 약 3190억원(발행주식 3667만주 x 8700원, 자기주식 미확인)의 13.7퍼센트, 3년 평균 335억원도 10.5퍼센트라 싸 보인다. 그러나 콜레라 백신 비중이 올해 3분기 누적 97.7퍼센트(뉴스웨이 12/2), 유니세프 평균 단가는 2024년 1.74달러에서 올해 1.51달러 예상, 제3공장 약 1115억원(3년 평균 FCF의 3년치 넘음)의 조달 방식과 2026년 현금흐름은 팩으로 확인 못 했다. 3분기 영업이익 219억원 최대치(뉴스1 11/13)는 반대 근거다. 내 점수 66, 개인과 공동 한국 모두 보류. 올해 영업현금과 공장 자금조달이 확인되면 다시 본다.",
     "statement": "206650.KQ를 안 산 판단이 이후 229200.KS 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "206650.KQ"
+    "status": "open",
+    "ticker": "206650.KQ",
+    "ticker_pct": 5.06,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 11925.0,
      "date": "2026-12-08",
      "source_id": "src-263f91c642f8ba32",
      "ticker": "229200.KS"
     },
+    "bench_pct": -2.18,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -5481,23 +5757,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-229200",
+    "excess_pp": 0.5,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
     "reason": "KODEX 코스닥150. 12/8 종가 11925원, 1개월 +16.0퍼센트, 12개월 -25.2퍼센트, 52주 고점 21100원. ETF라 팩에 이익과 현금흐름이 없어 가치 대비 가격을 판정할 수 없고 한 달 급반등 뒤라 따라 사지 않는다. 반대 근거는 고점 대비 43퍼센트 아래라 반등이 더 이어질 수 있다는 점.",
     "statement": "229200를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "229200.KS"
+    "status": "open",
+    "ticker": "229200.KS",
+    "ticker_pct": -1.68,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 544000.0,
      "date": "2026-12-08",
      "source_id": "src-230cc04f7515bef6",
      "ticker": "267260.KS"
     },
+    "bench_pct": -4.32,
     "benchmark": {
      "close": 83250.0,
      "date": "2026-12-08",
@@ -5506,13 +5786,16 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-267260",
+    "excess_pp": -1.75,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
     "reason": "추가 매수 안 함(보유는 유지). 12/8 종가 544000원, 1개월 +52.8퍼센트. 시총 약 19.6조원 대비 2025 FCF 7261억원은 3.7퍼센트, 3년 평균 5134억원은 2.6퍼센트이고 정량 51.0, 내 점수 58로 공동 통과선 미달이다. 손절선 284800원과 손실 30퍼센트 규칙은 안 닿았고 12/7 보유 평가 이후 가설을 바꿀 새 재무가 없어 매도하지 않는다.",
     "statement": "267260.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "267260.KS"
+    "status": "open",
+    "ticker": "267260.KS",
+    "ticker_pct": -6.07,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
@@ -6066,13 +6349,14 @@
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 1270000.0,
      "date": "2026-12-08",
      "source_id": "src-f19e86b9b5f0c0c9",
      "ticker": "000660.KS"
     },
+    "bench_pct": -4.32,
     "benchmark": {
      "close": 83250.0,
      "date": "2026-12-08",
@@ -6081,23 +6365,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-000660",
+    "excess_pp": -1.9,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
     "reason": "12/8 종가 127만원 x 유통주식 7억169만주 = 시총 약 891조원. 2025 FCF 25.9조원은 2.9퍼센트, 2023년 -4.0조원이 낀 3년 평균 11.9조원은 1.3퍼센트다. 12개월 +120퍼센트 뒤라 메모리 호황이 이어진다는 가정에 값을 치르는 가격이고 그 지속성을 팩으로 확인 못 했다. 정량 53.4. 반대 근거는 2025 영업이익 47.2조원, 이익률 49퍼센트. 개인과 공동 한국 모두 제외.",
     "statement": "000660.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "000660.KS"
+    "status": "open",
+    "ticker": "000660.KS",
+    "ticker_pct": -6.22,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 270500.0,
      "date": "2026-12-08",
      "source_id": "src-0c9057cd0e73aa9c",
      "ticker": "005380.KS"
     },
+    "bench_pct": -4.32,
     "benchmark": {
      "close": 83250.0,
      "date": "2026-12-08",
@@ -6106,23 +6394,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-005380",
+    "excess_pp": 4.5,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
     "reason": "12/8 종가 270,500원, 정량 9.4. 보통주 시총 약 54.9조원에 2023~2025 평균 FCF는 약 -12.6조원이다. 영업이익률은 2023년 9.3퍼센트에서 2025년 6.2퍼센트로 내려왔다. 반대 근거는 2025 영업이익 11.5조원이 시총의 21퍼센트라는 점인데 금융 자회사가 섞인 연결 재무라 제조업 가치를 못 떼어낸다. 개인과 공동 한국 모두 제외.",
     "statement": "005380.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "005380.KS"
+    "status": "open",
+    "ticker": "005380.KS",
+    "ticker_pct": 0.18,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 9170.0,
      "date": "2026-12-08",
      "source_id": "src-2edebc1f4c21d147",
      "ticker": "005690.KS"
     },
+    "bench_pct": -4.32,
     "benchmark": {
      "close": 83250.0,
      "date": "2026-12-08",
@@ -6131,23 +6423,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-005690",
+    "excess_pp": 5.08,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
     "reason": "12/8 종가 9170원 x 유통주식 6000만주 = 시총 약 5502억원. 별도 재무 2025 FCF 336억원은 수익률 6.1퍼센트지만 2023년 58억원, 2024년 -8억원이라 3년 평균 129억원, 수익률 2.3퍼센트다. 12/8 제외 기록의 '가치 항목이 팩에 없다'는 틀렸고 여기서 바로잡는다. 반대 근거는 영업이익이 2024년 47억원에서 2025년 343억원으로 뛴 것. 한 해 실적이 이어진다는 확인 전까지 개인과 공동 모두 보류.",
     "statement": "005690.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "005690.KS"
+    "status": "open",
+    "ticker": "005690.KS",
+    "ticker_pct": 0.76,
+    "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 187000.0,
      "date": "2026-12-08",
      "source_id": "src-1174f3b688c4ddd9",
      "ticker": "005930.KS"
     },
+    "bench_pct": -4.32,
     "benchmark": {
      "close": 83250.0,
      "date": "2026-12-08",
@@ -6156,23 +6452,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-005930",
+    "excess_pp": -1.83,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
     "reason": "12/8 종가 187,000원, 12개월 +70.8퍼센트. 정량 51.8로 68 미달. 2025 FCF 37.8조원이지만 2023년 -13.5조, 2024년 21.6조라 3년 평균 수익률은 1.4퍼센트(보통주 58.3억주 기준)로 가치 항목 0점이다. 반대 근거는 순차입 부담이 작고 팩의 재무가 2025 연간까지라 올해 업황 개선이 빠져 있다는 점. 개인과 공동 한국 모두 제외.",
     "statement": "005930.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "005930.KS"
+    "status": "open",
+    "ticker": "005930.KS",
+    "ticker_pct": -6.15,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 171000.0,
      "date": "2026-12-08",
      "source_id": "src-0e9bc1c708c6df57",
      "ticker": "042700.KS"
     },
+    "bench_pct": -4.32,
     "benchmark": {
      "close": 83250.0,
      "date": "2026-12-08",
@@ -6181,23 +6481,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-042700",
+    "excess_pp": 0.75,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
     "reason": "12/8 종가 171000원 x 9485만주 = 시총 약 16.2조원. 2025 FCF 1540억원은 0.95퍼센트, 3년 평균 FCF 수익률은 0.53퍼센트다. 어제 제외 때 167500원보다 2.1퍼센트 올라 가격 부담이 더 커졌다. 정량 61.8. 반대 근거는 2025 영업이익 2514억원(매출 5767억원의 43.6퍼센트)과 순현금 재무. 개인과 공동 한국 모두 제외.",
     "statement": "042700.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "042700.KS"
+    "status": "open",
+    "ticker": "042700.KS",
+    "ticker_pct": -3.57,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 135100.0,
      "date": "2026-12-08",
      "source_id": "src-5afcfa2d4561bbad",
      "ticker": "062040.KS"
     },
+    "bench_pct": -4.32,
     "benchmark": {
      "close": 83250.0,
      "date": "2026-12-08",
@@ -6206,23 +6510,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-062040",
+    "excess_pp": 0.4,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
     "reason": "12/8 종가 135100원, 12개월 -8.7퍼센트, 1개월 +18.7퍼센트. 정량 56.1이고 FCF 수익률 항목이 0.31퍼센트로 가치 0점이다. 영업이익률과 부채는 만점이지만 가격이 현금흐름으로 설명되지 않는다. 개인과 공동 한국 모두 제외.",
     "statement": "062040를 안 산 판단이 이후 069500 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "062040.KS"
+    "status": "open",
+    "ticker": "062040.KS",
+    "ticker_pct": -3.92,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 83250.0,
      "date": "2026-12-08",
      "source_id": "src-d872b2c5688a7432",
      "ticker": "069500.KS"
     },
+    "bench_pct": -2.18,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -6231,23 +6539,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-069500",
+    "excess_pp": -2.14,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
     "reason": "12/8 종가 83,250원, 12개월 +41.1퍼센트, 1개월 +6.1퍼센트, 52주 고점 대비 -43.9퍼센트. 팩에 시세만 있고 구성종목 이익과 밸류 자료가 없어 낙폭만으로 싸다고 못 한다. VOO를 이길 근거가 없어 제외. 반대 근거는 시장 반등이면 개별주보다 안전하게 따라갈 수 있다는 점.",
     "statement": "069500.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "069500.KS"
+    "status": "open",
+    "ticker": "069500.KS",
+    "ticker_pct": -4.32,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 89700.0,
      "date": "2026-12-08",
      "source_id": "src-d1a117cbf7dae199",
      "ticker": "095610.KQ"
     },
+    "bench_pct": -4.32,
     "benchmark": {
      "close": 83250.0,
      "date": "2026-12-08",
@@ -6256,23 +6568,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-095610",
+    "excess_pp": -0.03,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
     "reason": "12/8 종가 89,700원, 12개월 +129.7퍼센트. 정량 53.4로 68 미달. FCF 수익률 0.76퍼센트라 가치 항목 0점이다. 반대 근거는 11/26 자사주 취득 신탁과 소각 결정, 12/7 공급계약 공시가 있다는 점인데 본문은 확인 못 했다. 개인과 공동 한국 모두 제외.",
     "statement": "095610.KQ를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "095610.KQ"
+    "status": "open",
+    "ticker": "095610.KQ",
+    "ticker_pct": -4.35,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 8850.0,
      "date": "2026-12-08",
      "source_id": "src-a56bbdce9d986705",
      "ticker": "206650.KQ"
     },
+    "bench_pct": -1.68,
     "benchmark": {
      "close": 11925.0,
      "date": "2026-12-08",
@@ -6281,23 +6597,27 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-206650",
+    "excess_pp": 4.95,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
     "reason": "12/8 종가 8850원 재확인. 발행주식 3667만주 기준 시총 약 3246억원, 2025 별도 FCF 436억원은 13.4퍼센트, 3년 평균 335억원은 10.3퍼센트다. 다만 2020~2022년은 3년 내리 영업적자에 FCF 합계 약 -206억원이라 평균이 좋은 해만 담고 있다. 콜레라 백신 편중과 제3공장 자금조달 미확인도 그대로라 점수 66 유지, 개인과 공동 모두 보류. 반대 근거는 2025 영업이익 607억원으로 이익률 40퍼센트까지 개선된 점.",
     "statement": "206650.KQ를 안 산 판단이 이후 229200.KS 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "206650.KQ"
+    "status": "open",
+    "ticker": "206650.KQ",
+    "ticker_pct": 3.28,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": null,
+    "as_of": "2026-12-14",
     "baseline": {
      "close": 11925.0,
      "date": "2026-12-08",
      "source_id": "src-3583d6b61cf3dfa5",
      "ticker": "229200.KS"
     },
+    "bench_pct": -4.32,
     "benchmark": {
      "close": 83250.0,
      "date": "2026-12-08",
@@ -6306,13 +6626,16 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-229200",
+    "excess_pp": 2.64,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
     "reason": "12/8 종가 11,925원, 12개월 -25.2퍼센트, 1개월 +16.0퍼센트. ETF라 팩에 재무와 구성 종목 근거가 없어 정량 null(11.8에서 96.8)이다. 반등 가격만으로는 살 근거가 안 된다. 반대 근거는 52주 저점 10,280원 근처에서 반등 중이라는 점. 개인과 공동 한국 모두 제외.",
     "statement": "229200.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
-    "status": "no_data",
-    "ticker": "229200.KS"
+    "status": "open",
+    "ticker": "229200.KS",
+    "ticker_pct": -1.68,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
@@ -8391,14 +8714,14 @@
    },
    {
     "account_id": "gpt",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 240.49000549316406,
      "date": "2026-11-25",
      "source_id": "src-31aabdbce9d3af33",
      "ticker": "ACN"
     },
-    "bench_pct": -1.84,
+    "bench_pct": -1.58,
     "benchmark": {
      "close": 658.8699951171875,
      "date": "2026-11-25",
@@ -8407,7 +8730,7 @@
     },
     "due_date": null,
     "entry_id": "gpt-20261127-pass-acn",
-    "excess_pp": 1.66,
+    "excess_pp": 0.94,
     "kind": "passed",
     "made_at": "2026-11-27T02:37:38.912289+00:00",
     "rationale": null,
@@ -8415,19 +8738,19 @@
     "statement": "고객 수주 증가에도 현재 가치 안전마진 미확인으로 매수 보류. 이후 VOO 대비 흐름으로 놓친 기회인지 평가함.",
     "status": "open",
     "ticker": "ACN",
-    "ticker_pct": -0.18,
+    "ticker_pct": -0.65,
     "verdict": "neutral"
    },
    {
     "account_id": "gpt",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 176.74000549316406,
      "date": "2026-11-25",
      "source_id": "src-32bf1f17f88f0d74",
      "ticker": "GILD"
     },
-    "bench_pct": -1.84,
+    "bench_pct": -1.58,
     "benchmark": {
      "close": 658.8699951171875,
      "date": "2026-11-25",
@@ -8436,7 +8759,7 @@
     },
     "due_date": null,
     "entry_id": "gpt-20261127-pass-gild",
-    "excess_pp": -2.32,
+    "excess_pp": -4.36,
     "kind": "passed",
     "made_at": "2026-11-27T01:54:07.976923+00:00",
     "rationale": null,
@@ -8444,19 +8767,19 @@
     "statement": "현재 정상화 현금흐름 가정의 안전마진 미확인으로 매수 보류. 향후 VOO 대비 비용차감 기회비용으로 놓친 기회인지 판정함.",
     "status": "open",
     "ticker": "GILD",
-    "ticker_pct": -4.16,
+    "ticker_pct": -5.95,
     "verdict": "neutral"
    },
    {
     "account_id": "gpt",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "baseline": {
      "close": 168.66000366210938,
      "date": "2026-11-25",
      "source_id": "src-99af1aec9e1300c8",
      "ticker": "QCOM"
     },
-    "bench_pct": -1.84,
+    "bench_pct": -1.58,
     "benchmark": {
      "close": 658.8699951171875,
      "date": "2026-11-25",
@@ -8465,7 +8788,7 @@
     },
     "due_date": null,
     "entry_id": "gpt-20261127-pass-qcom",
-    "excess_pp": -8.06,
+    "excess_pp": -6.13,
     "kind": "passed",
     "made_at": "2026-11-27T01:54:07.976923+00:00",
     "rationale": null,
@@ -8473,7 +8796,7 @@
     "statement": "현재 정상화 현금흐름 가정의 안전마진 미확인으로 매수 보류. 향후 VOO 대비 비용차감 기회비용으로 놓친 기회인지 판정함.",
     "status": "open",
     "ticker": "QCOM",
-    "ticker_pct": -9.9,
+    "ticker_pct": -7.71,
     "verdict": "avoided"
    }
   ],
