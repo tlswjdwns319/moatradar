@@ -4,18 +4,18 @@
    "benchmarks": {
     "VOO": {
      "from": "2026-11-27",
-     "return_pct": -4.2,
-     "to": "2026-12-14"
+     "return_pct": -5.33,
+     "to": "2026-12-15"
     },
     "VT": {
      "from": "2026-11-27",
-     "return_pct": -3.54,
-     "to": "2026-12-14"
+     "return_pct": -4.63,
+     "to": "2026-12-15"
     },
     "since": "2026-11-27"
    },
    "cash_krw": 7303445,
-   "equity_krw": 9922616,
+   "equity_krw": 9902103,
    "fills": 39,
    "history": [
     {
@@ -104,8 +104,8 @@
     },
     {
      "date": "2026-12-15",
-     "equity_krw": 9922616,
-     "return_pct": -0.77,
+     "equity_krw": 9902103,
+     "return_pct": -0.98,
      "valuation_complete": true
     }
    ],
@@ -149,7 +149,7 @@
      "market": "US",
      "shares": 0.3182128670179557,
      "ticker": "ADBE",
-     "value_krw": 87371
+     "value_krw": 84495
     },
     {
      "avg_cost_krw": 888464.2,
@@ -157,7 +157,7 @@
      "market": "US",
      "shares": 1.6883066320480418,
      "ticker": "VOO",
-     "value_krw": 1450005
+     "value_krw": 1432368
     }
    ],
    "receivables_krw": 0,
@@ -644,7 +644,7 @@
     }
    ],
    "rejects": 9,
-   "return_pct": -0.77,
+   "return_pct": -0.98,
    "skipped_decisions": [
     {
      "decision_id": "claude-claude-2026-12-07-kr-quality-v7-204620-kq-buy-20261208",
@@ -757,7 +757,7 @@
      "range_position": 0.25
     }
    },
-   "vs_voo_pp": 3.43
+   "vs_voo_pp": 4.35
   },
   "gpt": {
    "benchmarks": null,
@@ -1135,17 +1135,17 @@
  "benchmarks": {
   "VOO": {
    "from": "2026-11-27",
-   "return_pct": -4.2,
-   "to": "2026-12-14"
+   "return_pct": -5.33,
+   "to": "2026-12-15"
   },
   "VT": {
    "from": "2026-11-27",
-   "return_pct": -3.54,
-   "to": "2026-12-14"
+   "return_pct": -4.63,
+   "to": "2026-12-15"
   },
   "since": "2026-11-27"
  },
- "generated_at": "2026-12-15T09:07:26.914863+00:00",
+ "generated_at": "2026-12-15T23:52:46.132880+00:00",
  "history": [
   {
    "accounts": {
@@ -1439,8 +1439,8 @@
   {
    "accounts": {
     "claude": {
-     "equity_krw": 9922616,
-     "return_pct": -0.77,
+     "equity_krw": 9902103,
+     "return_pct": -0.98,
      "valuation_complete": true
     },
     "gpt": {
@@ -1455,7 +1455,7 @@
     }
    },
    "date": "2026-12-15",
-   "voo_return_pct": -4.2
+   "voo_return_pct": -5.33
   }
  ]
 }
