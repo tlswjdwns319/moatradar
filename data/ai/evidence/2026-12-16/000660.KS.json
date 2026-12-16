@@ -1,0 +1,527 @@
+{
+ "built_at": "2026-12-16T08:22:48.814199+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "news",
+   "published_at": "2026-12-16T05:56:47+00:00",
+   "source_id": "src-3f9667bf8215664c",
+   "ticker": "000660.KS",
+   "title": "MU, SKHY, SNDK Rise Overnight Ahead Of Micron Earnings: Sam Altman Says AI Could Make ‘Lots Of Cheap RAM’",
+   "url": "https://stocktwits.com/news-articles/markets/equity/mu-skhy-sndk-micron-earnings-sam-altman-ai-cheap-ram/cN56yuvRaRL?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "news",
+   "published_at": "2026-12-16T04:28:00+00:00",
+   "source_id": "src-6d07a7f814541de6",
+   "ticker": "000660.KS",
+   "title": "Asian stocks are mixed after losses in major technology stocks deepen on Wall St",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-mixed-losses-major-042800009.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 4400354921700.0,
+    "avg_vol20": 3685047.0,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 2919000.0,
+    "last_close": 1176000.0,
+    "last_date": "2026-12-16",
+    "low52": 530000.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 1.2188679245283018,
+    "ret_1m": 0.0710382513661203,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "market",
+   "published_at": "2026-12-16",
+   "source_id": "src-2caba1df1693aa42",
+   "ticker": "000660.KS",
+   "title": "시세 요약 2026-12-16",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T17:47:46+00:00",
+   "source_id": "src-62ae1a90d1083502",
+   "ticker": "000660.KS",
+   "title": "SK hynix Stocks Fall 3.02% as Japan Packaging Plant Report Meets Seoul Chip Selloff",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/sk-hynix-stocks-fall-3-174746916.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T17:27:02+00:00",
+   "source_id": "src-b108c7692848a364",
+   "ticker": "000660.KS",
+   "title": "Memory Prices Backing “90% Gross Margins” Aren’t Sustainable, per SemiAnalysis. Micron and Sandisk Owners Should Plan for Less",
+   "url": "https://www.tikr.com/blog/memory-prices-backing-90-gross-margins-arent-sustainable-per-semianalysis-micron-and-sandisk-owners-should-plan-for-less?ref=yahoofinance&tlnk=yf-261215-v9wm74jf&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T17:21:01+00:00",
+   "source_id": "src-a01ec8ffb9d0c101",
+   "ticker": "000660.KS",
+   "title": "5 Best Affordable Growth Stocks to Buy for the Next 5 Years",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/5-best-affordable-growth-stocks-172101166.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T16:37:25+00:00",
+   "source_id": "src-e69a997afe02185b",
+   "ticker": "000660.KS",
+   "title": "Goldman Sachs Overtakes JPMorgan in Lucrative Business",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/goldman-sachs-overtakes-jpmorgan-lucrative-163725517.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T15:03:00+00:00",
+   "source_id": "src-134de63337b6b8c0",
+   "ticker": "000660.KS",
+   "title": "GDDR7 for AI Inference GPU Market Forecast to Grow from $890 Million (2026) to $5.03 Billion by 2031, Profiling Samsung Electronics, SK hynix, Micron & 7 Other Key Players",
+   "url": "https://finance.yahoo.com/technology/ai/articles/gddr7-ai-inference-gpu-market-150300810.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T15:01:00+00:00",
+   "source_id": "src-b348880dd96620c5",
+   "ticker": "000660.KS",
+   "title": "HBM for AI GPUs Market Forecast to Grow from $12.56 Billion (2026) to $46.82 Billion by 2031, Profiling SK hynix, Samsung Electronics, Micron & 21 Other Key Players",
+   "url": "https://finance.yahoo.com/technology/ai/articles/hbm-ai-gpus-market-forecast-150100492.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T14:33:00+00:00",
+   "source_id": "src-7fa50962567baf8b",
+   "ticker": "000660.KS",
+   "title": "Can SK hynix's HBM, DRAM & NAND Portfolio Drive Long-Term Growth?",
+   "url": "https://finance.yahoo.com/technology/articles/sk-hynixs-hbm-dram-nand-143300702.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T14:31:00+00:00",
+   "source_id": "src-bc6a8f42b770454d",
+   "ticker": "000660.KS",
+   "title": "SK Hynix Says DRAM and HBM Are Booked Through 2029. Micron’s Order Book Looks Short Next to That",
+   "url": "https://www.tikr.com/blog/sk-hynix-vs-micron-dram-hbm-booked-through-2029?ref=yahoofinance&tlnk=yf-261215-j8j66wx2&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T14:21:09+00:00",
+   "source_id": "src-10fb98a7ebef0b62",
+   "ticker": "000660.KS",
+   "title": "‘You Could Do Worse Than Paying 4 Times Next Year’s Earnings,’ Says Jim Cramer. Micron Has Jumped 12% in a Week, but Omdia Now Sees DRAM Prices Falling in 2028",
+   "url": "https://247wallst.com/investing/2026/12/15/you-could-do-worse-than-paying-4-times-next-years-earnings-says-jim-cramer-micron-has-jumped-12-in-a-week-but-omdia-now-sees-dram-prices-falling-in-2028/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T14:16:49+00:00",
+   "source_id": "src-cb6a93800d26a6cd",
+   "ticker": "000660.KS",
+   "title": "Chip stocks attempt comeback as Oracle earnings beat lifts AI trade",
+   "url": "https://finance.yahoo.com/markets/article/nvidia-edges-higher-as-chip-stocks-attempt-comeback-141649141.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T14:15:04+00:00",
+   "source_id": "src-194cb43e19845d5a",
+   "ticker": "000660.KS",
+   "title": "SK Hynix Sinks 8% as Its Buyback Support Nears Its End. Shareholders Need a New Reason to Hold",
+   "url": "https://www.tikr.com/blog/sk-hynix-stock-falls-as-buyback-nears-end?ref=yahoofinance&tlnk=yf-261215-6hx5f2vg&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T13:52:35+00:00",
+   "source_id": "src-c2f8b5d5fb03bd20",
+   "ticker": "000660.KS",
+   "title": "Samsung Reportedly Moves HBM4E for Nvidia’s Rubin Ultra Up Three Months, to March. Micron’s HBM Share Faces a Faster Rival",
+   "url": "https://www.tikr.com/blog/samsung-reportedly-moves-hbm4e-for-nvidias-rubin-ultra-up-three-months-to-march-microns-hbm-share-faces-a-faster-rival?ref=yahoofinance&tlnk=yf-261215-9wvvvrqq&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T12:39:04+00:00",
+   "source_id": "src-0fb25ba900ed8cc2",
+   "ticker": "000660.KS",
+   "title": "Why Is Samsung So Cheap? “Inferior Returns on Capital” to SK Hynix and Micron, Suggests CNBC’s Kelly Evans",
+   "url": "https://www.tikr.com/blog/why-is-samsung-stock-so-cheap-vs-sk-hynix-micron?ref=yahoofinance&tlnk=yf-261215-phw23p84&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "주주명부폐쇄기간또는기준일설정"
+   },
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-15",
+   "source_id": "src-e70df3f287d984a0",
+   "ticker": "000660.KS",
+   "title": "주주명부폐쇄기간또는기준일설정 2026-12-15",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261215801205",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "주요사항보고서(자기주식처분결정)"
+   },
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-10",
+   "source_id": "src-257dbc3eb48b77c4",
+   "ticker": "000660.KS",
+   "title": "주요사항보고서(자기주식처분결정) 2026-12-10",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261210000762",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-09",
+   "source_id": "src-814b70bccf7928cd",
+   "ticker": "000660.KS",
+   "title": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서 2026-12-09",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261209000475",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-09",
+   "source_id": "src-cf8313f19bd4b3ce",
+   "ticker": "000660.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-12-09",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261209000448",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "조회공시요구(풍문또는보도)에대한답변(부인)"
+   },
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-08",
+   "source_id": "src-5df62d2cf879b24d",
+   "ticker": "000660.KS",
+   "title": "조회공시요구(풍문또는보도)에대한답변(부인) 2026-12-08",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261208800566",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-03",
+   "source_id": "src-e17762a585a95706",
+   "ticker": "000660.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-12-03",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261203000407",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-03",
+   "source_id": "src-cbefcaeb6c143954",
+   "ticker": "000660.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-12-03",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261203000402",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "조회공시요구(풍문또는보도)에대한답변(부인)"
+   },
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-01",
+   "source_id": "src-048d9b61ad2b6fd7",
+   "ticker": "000660.KS",
+   "title": "조회공시요구(풍문또는보도)에대한답변(부인) 2026-12-01",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261201800674",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "조회공시요구(풍문또는보도)"
+   },
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-01",
+   "source_id": "src-1b9c0606e0067753",
+   "ticker": "000660.KS",
+   "title": "조회공시요구(풍문또는보도) 2026-12-01",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261201800250",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "풍문또는보도에대한해명(미확정)"
+   },
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-27",
+   "source_id": "src-99f4ee36182e0374",
+   "ticker": "000660.KS",
+   "title": "풍문또는보도에대한해명(미확정) 2026-11-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127801094",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "특수관계인에대한증여"
+   },
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-27",
+   "source_id": "src-84176e16f298b0a8",
+   "ticker": "000660.KS",
+   "title": "특수관계인에대한증여 2026-11-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127000377",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "대규모기업집단현황공시[분기별공시(개별회사용)]"
+   },
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-27",
+   "source_id": "src-fbf197e513094266",
+   "ticker": "000660.KS",
+   "title": "대규모기업집단현황공시[분기별공시(개별회사용)] 2026-11-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127000257",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "기업가치제고계획(자율공시)"
+   },
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-25",
+   "source_id": "src-ad279e5ee714b861",
+   "ticker": "000660.KS",
+   "title": "기업가치제고계획(자율공시) 2026-11-25",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261125800766",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-23",
+   "source_id": "src-49f3331b25ba3732",
+   "ticker": "000660.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-23",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261123000192",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "[기재정정]타법인주식및출자증권취득결정"
+   },
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-20",
+   "source_id": "src-e4d6f3d6684935a4",
+   "ticker": "000660.KS",
+   "title": "[기재정정]타법인주식및출자증권취득결정 2026-11-20",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261120800721",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "fs_div": "CFS",
+    "last_year": 2025,
+    "period_end": "2025-12-31",
+    "rcept_nos": [
+     "20260317000635"
+    ],
+    "reprt_code": "11011",
+    "years": {
+     "2023": {
+      "capex": 8325138000000.0,
+      "cash": 7587329000000.0,
+      "cfo": 4278191000000.0,
+      "debt": 46826413000000.0,
+      "equity": 53503752000000.0,
+      "op": -7730313000000.0,
+      "rev": 32765719000000.0
+     },
+     "2024": {
+      "capex": 15945534000000.0,
+      "cash": 11205117000000.0,
+      "cfo": 29795885000000.0,
+      "debt": 45939505000000.0,
+      "equity": 73915704000000.0,
+      "op": 23467319000000.0,
+      "rev": 66192960000000.0
+     },
+     "2025": {
+      "capex": 27518924000000.0,
+      "cash": 14923766000000.0,
+      "cfo": 53373126000000.0,
+      "debt": 55440908000000.0,
+      "equity": 120666751000000.0,
+      "op": 47206319000000.0,
+      "rev": 97146675000000.0
+     }
+    }
+   },
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-17",
+   "source_id": "src-989dcac409ac2e3b",
+   "ticker": "000660.KS",
+   "title": "연간 재무 2025 (DART 사업보고서, 원화)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000635",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "rcept_nos": [
+     "20260317000635"
+    ],
+    "reprt_code": "11011",
+    "shares_as_of": "2025-12-31",
+    "shares_issued": 728002365.0,
+    "shares_outstanding": 701691520.0,
+    "treasury_shares": 26310845.0
+   },
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-17",
+   "source_id": "src-1459e0886c566c9a",
+   "ticker": "000660.KS",
+   "title": "보통주 주식수 2025-12-31 (DART)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000635",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "fs_div": "CFS",
+    "last_year": 2022,
+    "period_end": "2022-12-31",
+    "rcept_nos": [
+     "20230321001209"
+    ],
+    "reprt_code": "11011",
+    "years": {
+     "2020": {
+      "capex": 10068662000000.0,
+      "cash": 2975989000000.0,
+      "cfo": 12314571000000.0,
+      "debt": 19264756000000.0,
+      "equity": 51909097000000.0,
+      "op": 5012624000000.0,
+      "rev": 31900418000000.0
+     },
+     "2021": {
+      "capex": 12486635000000.0,
+      "cash": 5057982000000.0,
+      "cfo": 19797648000000.0,
+      "debt": 34155467000000.0,
+      "equity": 62191058000000.0,
+      "op": 12410340000000.0,
+      "rev": 42997792000000.0
+     },
+     "2022": {
+      "capex": 19010261000000.0,
+      "cash": 4977007000000.0,
+      "cfo": 14780517000000.0,
+      "debt": 40580970000000.0,
+      "equity": 63290542000000.0,
+      "op": 6809417000000.0,
+      "rev": 44621568000000.0
+     }
+    }
+   },
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "financial",
+   "published_at": "2023-03-21",
+   "source_id": "src-84a9d5f3069d1734",
+   "ticker": "000660.KS",
+   "title": "연간 재무 2022 (DART 사업보고서, 원화)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230321001209",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": "00164779",
+    "induty_code": "2612"
+   },
+   "fetched_at": "2026-12-16T08:22:48.814199+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-ab7fceb7d2f7de7f",
+   "ticker": "000660.KS",
+   "title": "DART industry classification",
+   "url": "https://opendart.fss.or.kr/guide/main.do",
+   "verified": false
+  }
+ ],
+ "ticker": "000660.KS"
+}
