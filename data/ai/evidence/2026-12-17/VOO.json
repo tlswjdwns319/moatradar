@@ -1,0 +1,196 @@
+{
+ "built_at": "2026-12-17T08:21:10.895201+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-12-17T08:21:10.895201+00:00",
+   "kind": "news",
+   "published_at": "2026-12-16T22:28:56+00:00",
+   "source_id": "src-cc6b1bd551ce68ba",
+   "ticker": "VOO",
+   "title": "Your Target-Date Fund Gets Safer at 65. As the WSJ Reports, Your Brokerage Account Got Riskier Without You Touching It",
+   "url": "https://247wallst.com/investing/2026/12/16/your-target-date-fund-gets-safer-at-65-as-the-wsj-reports-your-brokerage-account-got-riskier-without-you-touching-it/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-17T08:21:10.895201+00:00",
+   "kind": "news",
+   "published_at": "2026-12-16T16:35:02+00:00",
+   "source_id": "src-267a418fb96035d5",
+   "ticker": "VOO",
+   "title": "Own the S&P 500 and the Nasdaq-100? You Might Be Taking More Risk Than You Realize.",
+   "url": "https://www.fool.com/investing/2026/12/16/own-sp-500-and-nasdaq-100-you-might-be-taking-more-risk-than-you-realize/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-17T08:21:10.895201+00:00",
+   "kind": "news",
+   "published_at": "2026-12-16T15:30:00+00:00",
+   "source_id": "src-2432e448eaf7627b",
+   "ticker": "VOO",
+   "title": "3 Overvalued Stocks to Sell and 3 Value Stocks to Buy",
+   "url": "https://www.kiplinger.com/investing/stocks-to-buy/overvalued-stocks-to-sell-and-value-stocks-to-buy?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-17T08:21:10.895201+00:00",
+   "kind": "news",
+   "published_at": "2026-12-16T06:50:02+00:00",
+   "source_id": "src-d6874bf2585783bb",
+   "ticker": "VOO",
+   "title": "This S&P 500 ETF Has an Underrated Buy-the-Dip Strategy That Most Investors Don't Know Exists",
+   "url": "https://www.fool.com/investing/2026/12/16/this-sp-500-etf-has-underrated-buy-the-dip-strategy-most-investors-dont-know-exists/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 8705622274.49768,
+    "avg_vol20": 13254350.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 716.2000122070312,
+    "last_close": 639.8300170898438,
+    "last_date": "2026-12-16",
+    "low52": 580.9299926757812,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.036413772402874134,
+    "ret_1m": -0.05943314629021168,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-17T08:21:10.895201+00:00",
+   "kind": "market",
+   "published_at": "2026-12-16",
+   "source_id": "src-581f1bca934192c4",
+   "ticker": "VOO",
+   "title": "시세 요약 2026-12-16",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-17T08:21:10.895201+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T22:58:02+00:00",
+   "source_id": "src-033180a156d0a7f6",
+   "ticker": "VOO",
+   "title": "Vanguard Split 5 of Its ETFs in April. Will Its S&P 500 Fund Be Next?",
+   "url": "https://www.fool.com/investing/2026/12/15/vanguard-split-5-of-its-etfs-in-april-will-its-s-and-p-500-fund-be-next/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-17T08:21:10.895201+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T18:35:01+00:00",
+   "source_id": "src-19c8e6668a2a64f4",
+   "ticker": "VOO",
+   "title": "Vanguard's Value ETF Is Beating VOO for the First Time in 4 Years. History Says This Is What Happens Next.",
+   "url": "https://www.fool.com/investing/2026/12/15/vanguard-s-value-etf-is-beating-voo-for-the-first-time-in-4-years-history-says-this-is-what-happens-next/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-17T08:21:10.895201+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T16:07:06+00:00",
+   "source_id": "src-caee746bb1cc7d2a",
+   "ticker": "VOO",
+   "title": "The $3 Million Retiree and Nvidia’s 48% Plunge: The Exact Nightmare the Wall Street Journal Was Warning About",
+   "url": "https://247wallst.com/investing/2026/12/15/the-3-million-retiree-and-nvidias-48-plunge-the-exact-nightmare-the-wall-street-journal-was-warning-about/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-17T08:21:10.895201+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T14:33:52+00:00",
+   "source_id": "src-e2c7dea5d8ab0e0a",
+   "ticker": "VOO",
+   "title": "2 Million Kids Just Got SpaceX Stock in Their Trump Accounts",
+   "url": "https://247wallst.com/investing/2026/12/15/2-million-kids-just-got-spacex-stock-in-their-trump-accounts/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-17T08:21:10.895201+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T14:22:58+00:00",
+   "source_id": "src-035300c0ca1b454a",
+   "ticker": "VOO",
+   "title": "Today’s 63-Year-Olds Hold More Stock Than Pre-Retirees Did Before the 2008 Crash",
+   "url": "https://247wallst.com/investing/2026/12/15/todays-63-year-olds-hold-more-stock-than-pre-retirees-did-before-the-2008-crash/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-17T08:21:10.895201+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T09:47:58+00:00",
+   "source_id": "src-d68f12eaeb563ea1",
+   "ticker": "VOO",
+   "title": "Vanguard’s Top Economist Told the WSJ You May Be “Sitting on Too Much Risk.” Here’s the 5-Minute Check",
+   "url": "https://247wallst.com/investing/2026/12/15/vanguards-top-economist-told-the-wsj-you-may-be-sitting-on-too-much-risk-heres-the-5-minute-check/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-17T08:21:10.895201+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T09:03:02+00:00",
+   "source_id": "src-5e6226a5299f9e77",
+   "ticker": "VOO",
+   "title": "The Stock Market Is on Track to Do Something This Quarter That Happened in Only 4 Others in the Last 23 Years. History Says What Happened Next.",
+   "url": "https://www.fool.com/investing/2026/12/15/the-stock-market-is-on-track-to-do-something-this-quarter-that-happened-in-only-4-others-in-the-last-23-years-history-says-what-happened-next/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-17T08:21:10.895201+00:00",
+   "kind": "news",
+   "published_at": "2026-12-14T17:32:25+00:00",
+   "source_id": "src-19cbdabb22221f7e",
+   "ticker": "VOO",
+   "title": "Billionaire Charles Schwab’s Schwab Investment Management Reported a $774 Billion 13F Portfolio, Up 3.1%, Led by Nvidia, Apple and Microsoft",
+   "url": "https://247wallst.com/investing/2026/12/14/billionaire-charles-schwabs-schwab-investment-management-reported-a-774-billion-13f-portfolio-up-3-1-led-by-nvidia-apple-and-microsoft/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-17T08:21:10.895201+00:00",
+   "kind": "news",
+   "published_at": "2026-12-14T16:14:06+00:00",
+   "source_id": "src-0cbbae5e992fb4c2",
+   "ticker": "VOO",
+   "title": "America’s Richest 1% Are Now Worth $60 Trillion. They’re Doing Something Most Americans Aren’t.",
+   "url": "https://247wallst.com/investing/2026/12/14/americas-richest-1-are-now-worth-60-trillion-theyre-doing-something-most-americans-arent/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-17T08:21:10.895201+00:00",
+   "kind": "news",
+   "published_at": "2026-12-14T13:13:18+00:00",
+   "source_id": "src-b2a903053bbf5f4c",
+   "ticker": "VOO",
+   "title": "Goldman Sachs Sees the S&P 500 Rising 23% by the End of 2027",
+   "url": "https://247wallst.com/investing/2026/12/14/goldman-sachs-sees-the-sp-500-rising-23-by-the-end-of-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-17T08:21:10.895201+00:00",
+   "kind": "news",
+   "published_at": "2026-12-14T00:20:02+00:00",
+   "source_id": "src-1189efd24665cd47",
+   "ticker": "VOO",
+   "title": "If I Had Only $300 per Month to Invest in ETFs, This Is the Portfolio I'd Build",
+   "url": "https://www.fool.com/investing/2026/12/13/if-i-had-only-300-per-month-to-invest-in-etfs-this-is-the-portfolio-id-build/?.tsrc=rss",
+   "verified": false
+  }
+ ],
+ "ticker": "VOO"
+}
