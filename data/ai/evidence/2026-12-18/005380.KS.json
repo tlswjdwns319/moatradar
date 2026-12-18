@@ -1,0 +1,527 @@
+{
+ "built_at": "2026-12-18T08:21:49.634222+00:00",
+ "items": [
+  {
+   "data": {
+    "avg_dollar_vol20": 133720132075.0,
+    "avg_vol20": 492146.95,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 750000.0,
+    "last_close": 272500.0,
+    "last_date": "2026-12-18",
+    "low52": 247500.0,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.03539823008849563,
+    "ret_1m": 0.01869158878504673,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "market",
+   "published_at": "2026-12-18",
+   "source_id": "src-9ea06a748f9d3960",
+   "ticker": "005380.KS",
+   "title": "시세 요약 2026-12-18",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-17T15:00:00+00:00",
+   "source_id": "src-8c602c8ef2b5c0eb",
+   "ticker": "005380.KS",
+   "title": "Hyundai Motor Company Names Randy Parker Head of Global Sales; Tedros Mengiste Appointed President and CEO of Hyundai Motor North America",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/hyundai-motor-company-names-randy-150000589.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-16T20:11:54+00:00",
+   "source_id": "src-73d3ed242dbf8330",
+   "ticker": "005380.KS",
+   "title": "GM reportedly drops plan to build EV van with Hyundai. What we know",
+   "url": "https://www.freep.com/story/money/cars/general-motors/2026/12/16/commercial-electric-van-plan-scrapped-gm-hyundai/93265014007/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-16T15:47:00+00:00",
+   "source_id": "src-5c6854c32ddb66b4",
+   "ticker": "005380.KS",
+   "title": "ROOT's Idaho Launch Adds to Its Expanding Distribution Strategy",
+   "url": "https://finance.yahoo.com/healthcare/articles/roots-idaho-launch-adds-expanding-154700150.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-16T14:00:00+00:00",
+   "source_id": "src-f0c356b4f81174c8",
+   "ticker": "005380.KS",
+   "title": "Hyundai Celebrates \"Best of Both Worlds\" Campaign with $30,000 Donation to Paris, Texas, Community",
+   "url": "https://finance.yahoo.com/media-advertising/articles/hyundai-celebrates-best-both-worlds-140000259.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-16T10:05:00+00:00",
+   "source_id": "src-34357ec93e98ce50",
+   "ticker": "005380.KS",
+   "title": "All-New Hyundai Tucson Named One of World's Most Anticipated New Vehicles 2027 by Newsweek",
+   "url": "https://finance.yahoo.com/technology/articles/hyundai-tucson-named-one-worlds-100500950.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T11:25:45+00:00",
+   "source_id": "src-0145111e8c0062a6",
+   "ticker": "005380.KS",
+   "title": "Hyundai to acquire majority stake in Hyundai Motor Argentina",
+   "url": "https://www.just-auto.com/news/hyundai-to-acquire-majority-stake-in-hyundai-motor-argentina/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "기타경영사항(자율공시)              (배당기준일 변경 안내)"
+   },
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-15",
+   "source_id": "src-f2967b8fa70c5c69",
+   "ticker": "005380.KS",
+   "title": "기타경영사항(자율공시)              (배당기준일 변경 안내) 2026-12-15",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261215801234",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "주주명부폐쇄기간또는기준일설정"
+   },
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-15",
+   "source_id": "src-07a1d62549f09b38",
+   "ticker": "005380.KS",
+   "title": "주주명부폐쇄기간또는기준일설정 2026-12-15",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261215801156",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-14T22:08:06+00:00",
+   "source_id": "src-f5e165f7382a5c31",
+   "ticker": "005380.KS",
+   "title": "Uber (UBER) Begins Fully Driverless Robotaxi Rides In Las Vegas",
+   "url": "https://finance.yahoo.com/technology/articles/uber-uber-begins-fully-driverless-220806008.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-11T14:37:00+00:00",
+   "source_id": "src-d340017611b6fe8f",
+   "ticker": "005380.KS",
+   "title": "Turner, Hochtief partner with Hyundai on nuclear construction",
+   "url": "https://www.constructiondive.com/news/turner-hochtief-partner-hyundai-nuclear-construction/877054/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-11T10:25:39+00:00",
+   "source_id": "src-36f6d94147d3e5a5",
+   "ticker": "005380.KS",
+   "title": "Hyundai Nexo sets new record for FCEV driving range",
+   "url": "https://www.just-auto.com/news/hyundai-nexo-sets-new-record-for-fcev-driving-range/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-11T10:21:23+00:00",
+   "source_id": "src-adc27da70af579fb",
+   "ticker": "005380.KS",
+   "title": "Vietnam market plunges 32% in November – VAMA",
+   "url": "https://www.just-auto.com/news/vietnam-market-plunges-32-in-november-vama/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "특수관계인으로부터기타유가증권매수"
+   },
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-11",
+   "source_id": "src-7b6e480ea7406aca",
+   "ticker": "005380.KS",
+   "title": "특수관계인으로부터기타유가증권매수 2026-12-11",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261211000544",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T16:30:00+00:00",
+   "source_id": "src-8fe06c08a1674ff1",
+   "ticker": "005380.KS",
+   "title": "North America Industrial Fasteners Market Report 2026-2031 | EV and Aerospace Demand Fuels 4.04% CAGR and a $27.17 Billion Market",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/north-america-industrial-fasteners-market-163000264.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T13:00:00+00:00",
+   "source_id": "src-5a6efa7acc04b497",
+   "ticker": "005380.KS",
+   "title": "Hyundai Earns Highest Score Among All Automotive Brands in JD Power 2026 U.S. OEM ICE App Report",
+   "url": "https://finance.yahoo.com/technology/articles/hyundai-earns-highest-score-among-130000123.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T10:05:12+00:00",
+   "source_id": "src-4dac6f56793f7ef7",
+   "ticker": "005380.KS",
+   "title": "Hyundai breaks ground on new R&D centre in India",
+   "url": "https://www.just-auto.com/news/hyundai-breaks-ground-on-new-rd-centre-in-india/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T09:59:09+00:00",
+   "source_id": "src-120dd36788fe2ef8",
+   "ticker": "005380.KS",
+   "title": "South Korean import sales rise 12% in November",
+   "url": "https://www.just-auto.com/news/south-korean-import-sales-rise-12-in-november/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T18:00:00+00:00",
+   "source_id": "src-edbca183c6d6bc8f",
+   "ticker": "005380.KS",
+   "title": "Hyundai and Children's of Alabama Expand Efforts to Advance Child Passenger Safety",
+   "url": "https://finance.yahoo.com/healthcare/articles/hyundai-childrens-alabama-expand-efforts-180000617.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "영업(잠정)실적(공정공시)"
+   },
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-01",
+   "source_id": "src-d0c3847230ba6bab",
+   "ticker": "005380.KS",
+   "title": "영업(잠정)실적(공정공시) 2026-12-01",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261201800598",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "주식등의대량보유상황보고서(일반)"
+   },
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-30",
+   "source_id": "src-e4f5a1a8d89f7a57",
+   "ticker": "005380.KS",
+   "title": "주식등의대량보유상황보고서(일반) 2026-11-30",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261130001504",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "최대주주등소유주식변동신고서"
+   },
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-30",
+   "source_id": "src-326926a593c5ea6c",
+   "ticker": "005380.KS",
+   "title": "최대주주등소유주식변동신고서 2026-11-30",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261130800810",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "대표이사(대표집행임원)변경(안내공시)"
+   },
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-30",
+   "source_id": "src-a68239efa548533a",
+   "ticker": "005380.KS",
+   "title": "대표이사(대표집행임원)변경(안내공시) 2026-11-30",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261130800361",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "특수관계인으로부터기타유가증권매수"
+   },
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-27",
+   "source_id": "src-fa818fabe61c0668",
+   "ticker": "005380.KS",
+   "title": "특수관계인으로부터기타유가증권매수 2026-11-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127001743",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "대규모기업집단현황공시[분기별공시(대표회사용)]"
+   },
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-27",
+   "source_id": "src-9e834b2fcf810371",
+   "ticker": "005380.KS",
+   "title": "대규모기업집단현황공시[분기별공시(대표회사용)] 2026-11-27",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261127000563",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "자기주식처분결과보고서"
+   },
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-24",
+   "source_id": "src-b5bfb444c8370f85",
+   "ticker": "005380.KS",
+   "title": "자기주식처분결과보고서 2026-11-24",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261124000343",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "분기보고서 (2026.09)"
+   },
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-16",
+   "source_id": "src-8a1b2147555bedcd",
+   "ticker": "005380.KS",
+   "title": "분기보고서 (2026.09) 2026-11-16",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261116001437",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-16",
+   "source_id": "src-7240b936581cd476",
+   "ticker": "005380.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-16",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261116000767",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "임원ㆍ주요주주특정증권등소유상황보고서"
+   },
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-09",
+   "source_id": "src-ef5b74663d23a172",
+   "ticker": "005380.KS",
+   "title": "임원ㆍ주요주주특정증권등소유상황보고서 2026-11-09",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261109000357",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "기업설명회(IR)개최(안내공시)"
+   },
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-04",
+   "source_id": "src-401103e48ee5ea8a",
+   "ticker": "005380.KS",
+   "title": "기업설명회(IR)개최(안내공시) 2026-11-04",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261104800225",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "영업(잠정)실적(공정공시)"
+   },
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-02",
+   "source_id": "src-b21093ef6388aa19",
+   "ticker": "005380.KS",
+   "title": "영업(잠정)실적(공정공시) 2026-11-02",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261102800520",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "fs_div": "CFS",
+    "last_year": 2025,
+    "period_end": "2025-12-31",
+    "rcept_nos": [
+     "20260318001394"
+    ],
+    "reprt_code": "11011",
+    "years": {
+     "2023": {
+      "capex": 7070758000000.0,
+      "cash": 19166619000000.0,
+      "cfo": -2518760000000.0,
+      "debt": 180653915000000.0,
+      "equity": 101809440000000.0,
+      "op": 15126901000000.0,
+      "rev": 162663579000000.0
+     },
+     "2024": {
+      "capex": 8061333000000.0,
+      "cash": 19014944000000.0,
+      "cfo": -5661641000000.0,
+      "debt": 219522496000000.0,
+      "equity": 120275933000000.0,
+      "op": 14239592000000.0,
+      "rev": 175231153000000.0
+     },
+     "2025": {
+      "capex": 8366764000000.0,
+      "cash": 18360566000000.0,
+      "cfo": -5991270000000.0,
+      "debt": 241196612000000.0,
+      "equity": 127648237000000.0,
+      "op": 11467851000000.0,
+      "rev": 186254472000000.0
+     }
+    }
+   },
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-18",
+   "source_id": "src-346e9e0fde618842",
+   "ticker": "005380.KS",
+   "title": "연간 재무 2025 (DART 사업보고서, 원화)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001394",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "rcept_nos": [
+     "20260318001394"
+    ],
+    "reprt_code": "11011",
+    "shares_as_of": "2025-12-31",
+    "shares_issued": 204757766.0,
+    "shares_outstanding": 203109208.0,
+    "treasury_shares": 1648558.0
+   },
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-18",
+   "source_id": "src-b9857e44f855629f",
+   "ticker": "005380.KS",
+   "title": "보통주 주식수 2025-12-31 (DART)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001394",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "fs_div": "CFS",
+    "last_year": 2022,
+    "period_end": "2022-12-31",
+    "rcept_nos": [
+     "20240314001531"
+    ],
+    "reprt_code": "11011",
+    "years": {
+     "2020": {
+      "capex": 4687842000000.0,
+      "cash": 9862136000000.0,
+      "cfo": -409807000000.0,
+      "debt": 133003242000000.0,
+      "equity": 76340970000000.0,
+      "op": 2394671000000.0,
+      "rev": 103997601000000.0
+     },
+     "2021": {
+      "capex": 4304334000000.0,
+      "cash": 12795554000000.0,
+      "cfo": -1176416000000.0,
+      "debt": 151330626000000.0,
+      "equity": 82615789000000.0,
+      "op": 6678949000000.0,
+      "rev": 117610626000000.0
+     },
+     "2022": {
+      "capex": 4014969000000.0,
+      "cash": 20864879000000.0,
+      "cfo": 10627311000000.0,
+      "debt": 164845917000000.0,
+      "equity": 90896545000000.0,
+      "op": 9819769000000.0,
+      "rev": 142527535000000.0
+     }
+    }
+   },
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-d23b8b9869b1c5ac",
+   "ticker": "005380.KS",
+   "title": "연간 재무 2022 (DART 사업보고서, 원화)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240314001531",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": "00164742",
+    "induty_code": "30121"
+   },
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-1795e3539708fa96",
+   "ticker": "005380.KS",
+   "title": "DART industry classification",
+   "url": "https://opendart.fss.or.kr/guide/main.do",
+   "verified": false
+  }
+ ],
+ "ticker": "005380.KS"
+}

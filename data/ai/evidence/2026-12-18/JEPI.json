@@ -1,0 +1,196 @@
+{
+ "built_at": "2026-12-18T08:21:49.634222+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-17T13:47:15+00:00",
+   "source_id": "src-55bc5f682356a3ab",
+   "ticker": "JEPI",
+   "title": "JEPI Payouts And Medicare's $2,378 Cliff For Retired Couples",
+   "url": "https://www.trefis.com/stock/jepi/articles/635506/can-1-of-extra-income-cost-a-retired-couple-over-2-000/2026-12-17?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 292876963.3602333,
+    "avg_vol20": 5258710.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 59.880001068115234,
+    "last_close": 55.65999984741211,
+    "last_date": "2026-12-17",
+    "low52": 54.029998779296875,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.03048249441998363,
+    "ret_1m": -0.01730225199146862,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "market",
+   "published_at": "2026-12-17",
+   "source_id": "src-f6127516fe386863",
+   "ticker": "JEPI",
+   "title": "시세 요약 2026-12-17",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-16T13:35:01+00:00",
+   "source_id": "src-c341a6a7c91525f1",
+   "ticker": "JEPI",
+   "title": "A 65-Year-Old Will Retire With $750,000 and a $2,400 Monthly Social Security Check. Here’s How Much More Income the Portfolio Can Add Each Month",
+   "url": "https://247wallst.com/personal-finance/2026/12/16/a-65-year-old-will-retire-with-750000-and-a-2400-monthly-social-security-check-heres-how-much-more-income-the-portfolio-can-add-each-month/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-14T12:22:34+00:00",
+   "source_id": "src-cb11577360791e9d",
+   "ticker": "JEPI",
+   "title": "JEPI Works Beside Stocks, Not In Place Of Them",
+   "url": "https://www.trefis.com/stock/jepi/articles/634678/why-jepi-fell-less-but-recovered-less/2026-12-14?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-13T17:11:56+00:00",
+   "source_id": "src-b51f706a6ba50eed",
+   "ticker": "JEPI",
+   "title": "A 64-Year-Old Will Put $500,000 Into Covered Call ETFs for the Monthly Checks. Here’s What They Pay, and What She Gives Up When Stocks Rally",
+   "url": "https://247wallst.com/personal-finance/2026/12/13/a-64-year-old-will-put-500000-into-covered-call-etfs-for-the-monthly-checks-heres-what-they-pay-and-what-she-gives-up-when-stocks-rally/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T21:33:40+00:00",
+   "source_id": "src-b6d7ba524249eda0",
+   "ticker": "JEPI",
+   "title": "The Fed Raised Rates Again. Here’s How JEPI, SCHD and Treasury Bills Stack Up for Income Now",
+   "url": "https://247wallst.com/investing/etf/2026/12/10/the-fed-raised-rates-again-heres-how-jepi-schd-and-treasury-bills-stack-up-for-income-now/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T21:15:13+00:00",
+   "source_id": "src-d91ea114e06d24f3",
+   "ticker": "JEPI",
+   "title": "Was JEPI's Calm 2022 Worth About $242,000?",
+   "url": "https://www.trefis.com/stock/jepi/articles/632339/was-jepi-s-calm-2022-worth-about-242-000/2026-12-09?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T12:15:58+00:00",
+   "source_id": "src-92fb9397a5aed9da",
+   "ticker": "JEPI",
+   "title": "Living Off Savings? Keep JEPI Over JEPQ",
+   "url": "https://www.trefis.com/stock/jepq/articles/632422/living-off-savings-keep-jepi-over-jepq/2026-12-09?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T21:27:13+00:00",
+   "source_id": "src-dd4ce6ed37502486",
+   "ticker": "JEPI",
+   "title": "He’ll Downsize at 67 and Walk Away With $350,000 From the House Sale. Here’s the Monthly Dividend Paycheck That Money Can Add",
+   "url": "https://247wallst.com/personal-finance/2026/12/08/hell-downsize-at-67-and-walk-away-with-350000-from-the-house-sale-heres-the-monthly-dividend-paycheck-that-money-can-add/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-07T18:06:27+00:00",
+   "source_id": "src-0351f27609e7820d",
+   "ticker": "JEPI",
+   "title": "What $100,000 Pays Every Month in SCHD, JEPI, JEPQ, and O, Ranked",
+   "url": "https://247wallst.com/personal-finance/2026/12/07/what-100000-pays-every-month-in-schd-jepi-jepq-and-o-ranked/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-06T19:14:19+00:00",
+   "source_id": "src-6fda43a749600bc2",
+   "ticker": "JEPI",
+   "title": "At a 6.5% Yield, $7,500 a Month Takes Less Than $1.4 Million. Here’s the Catch",
+   "url": "https://247wallst.com/personal-finance/2026/12/06/at-a-6-5-yield-7500-a-month-takes-less-than-1-4-million-heres-the-catch/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-06T17:33:52+00:00",
+   "source_id": "src-2068bf8ffaabb26d",
+   "ticker": "JEPI",
+   "title": "When Stocks Fell Nearly 20% in 2022, JEPI’s Monthly Check Rose More Than 50%. XYLD’s and LQD’s Rose Less",
+   "url": "https://247wallst.com/investing/etf/2026/12/06/when-stocks-fell-nearly-20-in-2022-jepis-monthly-check-rose-more-than-50-xylds-and-lqds-rose-less/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-06T14:41:34+00:00",
+   "source_id": "src-19a5d1efdccd0e04",
+   "ticker": "JEPI",
+   "title": "The $1 Million Paycheck Test: SCHD Alone Averages Less Than $3,000 a Month. Add Two Funds and It Clears $5,500",
+   "url": "https://247wallst.com/personal-finance/2026/12/06/the-1-million-paycheck-test-schd-alone-averages-less-than-3000-a-month-add-two-funds-and-it-clears-5500/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-03T20:58:52+00:00",
+   "source_id": "src-6fb9eed04e0f9325",
+   "ticker": "JEPI",
+   "title": "Every Dollar She Has Is in CDs. Here’s What a 71-Year-Old’s $750,000 Will Pay a Month in Dividend ETFs Instead",
+   "url": "https://247wallst.com/personal-finance/2026/12/03/every-dollar-she-has-is-in-cds-heres-what-a-71-year-olds-750000-will-pay-a-month-in-dividend-etfs-instead/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T21:33:12+00:00",
+   "source_id": "src-084d2dec76ceae10",
+   "ticker": "JEPI",
+   "title": "JEPI and JEPQ Pay December’s First Distribution on Dec. 3. Here’s What $100,000 Collects From Each, and Why a Payout Landing in January Can Still Count on Your 2026 Taxes",
+   "url": "https://247wallst.com/investing/etf/2026/12/02/jepi-and-jepq-pay-decembers-first-distribution-on-dec-3-heres-what-100000-collects-from-each-and-why-a-payout-landing-in-january-can-still-count-on-your-2026-taxes/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-02T18:34:42+00:00",
+   "source_id": "src-65eef889f389c015",
+   "ticker": "JEPI",
+   "title": "JEPI vs. SPYI: Which Monthly Income ETF Is Better for You?",
+   "url": "https://www.fool.com/investing/2026/12/02/jepi-vs-spyi-which-monthly-income-etf-is-better-for-you/?.tsrc=rss",
+   "verified": false
+  }
+ ],
+ "ticker": "JEPI"
+}

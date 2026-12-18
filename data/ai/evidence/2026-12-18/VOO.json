@@ -1,0 +1,196 @@
+{
+ "built_at": "2026-12-18T08:21:49.634222+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-18T04:20:02+00:00",
+   "source_id": "src-bc3d996682c5f2c5",
+   "ticker": "VOO",
+   "title": "Is VOO Still the Best S&P 500 ETF? A Breakdown of the Top ETFs Heading Into 2027",
+   "url": "https://www.fool.com/investing/2026/12/17/is-voo-still-best-sp-500-etf-breakdown-top-etfs-heading-into-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-17T22:33:07+00:00",
+   "source_id": "src-26ca19ac9f543980",
+   "ticker": "VOO",
+   "title": "The Dow’s ETF Pays Monthly. Its Checks Range From $0.11 to $1.41 a Share, and That Matters for Retirees",
+   "url": "https://247wallst.com/investing/etf/2026/12/17/the-dows-etf-pays-monthly-its-checks-range-from-0-11-to-1-41-a-share-and-that-matters-for-retirees/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-17T19:29:37+00:00",
+   "source_id": "src-f63065498bec48a8",
+   "ticker": "VOO",
+   "title": "S&P 500 Nears A Slide Not Seen Since 1941",
+   "url": "https://www.trefis.com/stock/spy/articles/635644/sell-stocks-before-january-a-slide-not-seen-since-1941/2026-12-17?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-17T15:41:50+00:00",
+   "source_id": "src-fdaf1cbd599ffa32",
+   "ticker": "VOO",
+   "title": "XLK, QQQ And VOO: Count The Stocks, Not Funds",
+   "url": "https://www.trefis.com/stock/xlk/articles/635536/voo-qqq-and-xlk-do-you-own-816-000-of-the-same-three-stocks/2026-12-17?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 8830260756.334534,
+    "avg_vol20": 13450775.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 716.2000122070312,
+    "last_close": 660.9500122070312,
+    "last_date": "2026-12-17",
+    "low52": 580.9299926757812,
+    "partial_bar_dropped": false,
+    "ret_12m": 0.06260349806280274,
+    "ret_1m": -0.01818207369388314,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "market",
+   "published_at": "2026-12-17",
+   "source_id": "src-29376ea49e7f4977",
+   "ticker": "VOO",
+   "title": "시세 요약 2026-12-17",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-16T22:28:56+00:00",
+   "source_id": "src-cc6b1bd551ce68ba",
+   "ticker": "VOO",
+   "title": "Your Target-Date Fund Gets Safer at 65. As the WSJ Reports, Your Brokerage Account Got Riskier Without You Touching It",
+   "url": "https://247wallst.com/investing/2026/12/16/your-target-date-fund-gets-safer-at-65-as-the-wsj-reports-your-brokerage-account-got-riskier-without-you-touching-it/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-16T16:35:02+00:00",
+   "source_id": "src-267a418fb96035d5",
+   "ticker": "VOO",
+   "title": "Own the S&P 500 and the Nasdaq-100? You Might Be Taking More Risk Than You Realize.",
+   "url": "https://www.fool.com/investing/2026/12/16/own-sp-500-and-nasdaq-100-you-might-be-taking-more-risk-than-you-realize/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-16T15:30:00+00:00",
+   "source_id": "src-2432e448eaf7627b",
+   "ticker": "VOO",
+   "title": "3 Overvalued Stocks to Sell and 3 Value Stocks to Buy",
+   "url": "https://www.kiplinger.com/investing/stocks-to-buy/overvalued-stocks-to-sell-and-value-stocks-to-buy?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-16T06:50:02+00:00",
+   "source_id": "src-d6874bf2585783bb",
+   "ticker": "VOO",
+   "title": "This S&P 500 ETF Has an Underrated Buy-the-Dip Strategy That Most Investors Don't Know Exists",
+   "url": "https://www.fool.com/investing/2026/12/16/this-sp-500-etf-has-underrated-buy-the-dip-strategy-most-investors-dont-know-exists/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T22:58:02+00:00",
+   "source_id": "src-033180a156d0a7f6",
+   "ticker": "VOO",
+   "title": "Vanguard Split 5 of Its ETFs in April. Will Its S&P 500 Fund Be Next?",
+   "url": "https://www.fool.com/investing/2026/12/15/vanguard-split-5-of-its-etfs-in-april-will-its-s-and-p-500-fund-be-next/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T18:35:01+00:00",
+   "source_id": "src-19c8e6668a2a64f4",
+   "ticker": "VOO",
+   "title": "Vanguard's Value ETF Is Beating VOO for the First Time in 4 Years. History Says This Is What Happens Next.",
+   "url": "https://www.fool.com/investing/2026/12/15/vanguard-s-value-etf-is-beating-voo-for-the-first-time-in-4-years-history-says-this-is-what-happens-next/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T16:07:06+00:00",
+   "source_id": "src-caee746bb1cc7d2a",
+   "ticker": "VOO",
+   "title": "The $3 Million Retiree and Nvidia’s 48% Plunge: The Exact Nightmare the Wall Street Journal Was Warning About",
+   "url": "https://247wallst.com/investing/2026/12/15/the-3-million-retiree-and-nvidias-48-plunge-the-exact-nightmare-the-wall-street-journal-was-warning-about/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T14:33:52+00:00",
+   "source_id": "src-e2c7dea5d8ab0e0a",
+   "ticker": "VOO",
+   "title": "2 Million Kids Just Got SpaceX Stock in Their Trump Accounts",
+   "url": "https://247wallst.com/investing/2026/12/15/2-million-kids-just-got-spacex-stock-in-their-trump-accounts/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T14:22:58+00:00",
+   "source_id": "src-035300c0ca1b454a",
+   "ticker": "VOO",
+   "title": "Today’s 63-Year-Olds Hold More Stock Than Pre-Retirees Did Before the 2008 Crash",
+   "url": "https://247wallst.com/investing/2026/12/15/todays-63-year-olds-hold-more-stock-than-pre-retirees-did-before-the-2008-crash/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T09:03:02+00:00",
+   "source_id": "src-5e6226a5299f9e77",
+   "ticker": "VOO",
+   "title": "The Stock Market Is on Track to Do Something This Quarter That Happened in Only 4 Others in the Last 23 Years. History Says What Happened Next.",
+   "url": "https://www.fool.com/investing/2026/12/15/the-stock-market-is-on-track-to-do-something-this-quarter-that-happened-in-only-4-others-in-the-last-23-years-history-says-what-happened-next/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-18T08:21:49.634222+00:00",
+   "kind": "news",
+   "published_at": "2026-12-14T17:32:25+00:00",
+   "source_id": "src-19cbdabb22221f7e",
+   "ticker": "VOO",
+   "title": "Billionaire Charles Schwab’s Schwab Investment Management Reported a $774 Billion 13F Portfolio, Up 3.1%, Led by Nvidia, Apple and Microsoft",
+   "url": "https://247wallst.com/investing/2026/12/14/billionaire-charles-schwabs-schwab-investment-management-reported-a-774-billion-13f-portfolio-up-3-1-led-by-nvidia-apple-and-microsoft/?.tsrc=rss",
+   "verified": false
+  }
+ ],
+ "ticker": "VOO"
+}
