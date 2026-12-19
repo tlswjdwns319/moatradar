@@ -1,0 +1,24 @@
+{
+ "entry_id": "hyp-20261211-nvda-vs-voo",
+ "account_id": "claude",
+ "author": "claude",
+ "kind": "hypothesis",
+ "ticker": "NVDA",
+ "made_at": "2026-12-11",
+ "statement": "NVDA는 45일 안에 VOO보다 낮은 수익률을 낸다(1개월 -26퍼센트에도 내부통제 문제와 AI 투자 자금 우려가 안 풀렸다는 가설).",
+ "expects": "underperform",
+ "horizon_days": 45,
+ "baseline": {
+  "ticker": "NVDA",
+  "date": "2026-12-10",
+  "close": 125.56999969482422,
+  "source_id": "src-0dca5d749bfadf38"
+ },
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-10",
+  "close": 646.72998046875,
+  "source_id": "src-988300ae894c2b0b"
+ },
+ "rationale": "팩 10-Q 누계(2026-10-25까지 9개월) 영업현금흐름 1227억달러, 설비투자 89억달러라 현금 창출은 크다. 그러나 외부 보도(stockanalysis, SCMP, unite.ai)는 CEO 조사 여파로 10-Q 지연과 중대한 취약점을 전했고, 지연 제출 뒤에도 통제가 비효과적이라고 보도했다(원문 본문은 직접 확인 못 함, 8-K에서는 CEO가 11/11 행동강령 위반 사유로 사임 후 복귀한 사실만 확인). 틀릴 조건: 조사 종결과 통제 개선이 확인되거나, 이미 52주 저점이라 기술적 반등이 시장을 앞서는 경우. 확신 낮음."
+}

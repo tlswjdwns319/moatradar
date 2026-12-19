@@ -1,0 +1,24 @@
+{
+ "entry_id": "hyp-20261211-vz-vs-voo",
+ "account_id": "claude",
+ "author": "claude",
+ "kind": "hypothesis",
+ "ticker": "VZ",
+ "made_at": "2026-12-11",
+ "statement": "VZ는 45일 안에 VOO보다 높은 수익률을 낸다(AI와 금리 우려 조정장에서 방어주가 지수를 앞선다는 가설).",
+ "expects": "outperform",
+ "horizon_days": 45,
+ "baseline": {
+  "ticker": "VZ",
+  "date": "2026-12-10",
+  "close": 48.0099983215332,
+  "source_id": "src-e8497b99d14f44e5"
+ },
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-10",
+  "close": 646.72998046875,
+  "source_id": "src-988300ae894c2b0b"
+ },
+ "rationale": "시총 약 1990억달러(48.01 x 41.4억주)에 2025 순이익 172억달러로 약 11.6배, 1개월 +3.7퍼센트로 같은 기간 VOO -6.2퍼센트를 앞섰다. 팩에 설비투자와 부채총계가 없어 FCF와 레버리지를 못 재므로 매수 근거는 아니다. 틀릴 조건: 금리 상승으로 고부채 배당주가 더 눌리거나 시장이 빠르게 반등해 방어주가 뒤처지는 경우. NVDA 가설과 같은 거시 요인에 걸려 있어 둘이 같이 맞거나 틀릴 수 있다."
+}
