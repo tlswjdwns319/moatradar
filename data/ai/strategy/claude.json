@@ -275,6 +275,18 @@
    ],
    "tilt": {},
    "version": "v0"
+  },
+  {
+   "at": "2026-12-21T04:27:39.985699+00:00",
+   "decisions": [
+    {
+     "id": "claude-claude-2026-12-07-kr-quality-v7-204620-kq-buy-20261221",
+     "target_amount": 3125.0,
+     "ticker": "204620.KQ"
+    }
+   ],
+   "tilt": {},
+   "version": "v0"
   }
  ],
  "last_eval_n": 0,
