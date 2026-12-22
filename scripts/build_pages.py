@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-PAPER_FILES = ("summary.json", "summary_buffett.json", "summary_timing.json", "market_history.json", "company_profiles.json", "position_history_seed.json")
+PAPER_FILES = ("summary.json", "summary_buffett.json", "summary_timing.json", "market_history.json", "company_profiles.json", "position_history_seed.json", "panel.json")
 AI_FILES = ("summary.json", "community.json", "symbol_names.json", "stock_history.json", "account_valuations.json")
 ALLOWLIST = tuple("data/paper/" + n for n in PAPER_FILES) + tuple("data/ai/" + n for n in AI_FILES) + ("data/etf3/etf3.json",)
 GENERATED = ("data/build.json",)
@@ -134,7 +134,24 @@ def _etf3(d):
     return None
 
 
+def _panel(d):
+    """docs/app.html loadPanel()과 같은 계약."""
+    why = _versioned("symbols")(d)
+    if why:
+        return why
+    if not isinstance(d.get("investors"), dict):
+        return "investors는 객체"
+    for t, s in d["symbols"].items():
+        if not isinstance(s, dict) or not isinstance(s.get("views"), dict):
+            return "invalid panel symbol"
+        if any(k not in d["investors"] or not isinstance(v, dict) or v.get("signal") not in ("bullish", "neutral", "bearish")
+               or not _fin(v.get("confidence")) or not isinstance(v.get("reason"), str) for k, v in s["views"].items()):
+            return "invalid panel view"
+    return None
+
+
 CONTRACTS = {
+    "data/paper/panel.json": _panel,
     "data/etf3/etf3.json": _etf3,
     "data/paper/summary.json": _paper_summary,
     "data/paper/summary_buffett.json": _paper_summary,

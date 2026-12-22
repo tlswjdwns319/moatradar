@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "updated": null,
+ "models": [],
+ "investors": {
+  "buffett": {
+   "name": "버핏",
+   "days": 365
+  },
+  "munger": {
+   "name": "멍거",
+   "days": 365
+  },
+  "graham": {
+   "name": "그레이엄",
+   "days": 365
+  },
+  "lynch": {
+   "name": "린치",
+   "days": 365
+  },
+  "druckenmiller": {
+   "name": "드러켄밀러",
+   "days": 183
+  }
+ },
+ "symbols": {},
+ "missing": [],
+ "scorecard": {
+  "buffett": {
+   "graded": 0,
+   "hits": 0,
+   "pending": 0
+  },
+  "munger": {
+   "graded": 0,
+   "hits": 0,
+   "pending": 0
+  },
+  "graham": {
+   "graded": 0,
+   "hits": 0,
+   "pending": 0
+  },
+  "lynch": {
+   "graded": 0,
+   "hits": 0,
+   "pending": 0
+  },
+  "druckenmiller": {
+   "graded": 0,
+   "hits": 0,
+   "pending": 0
+  }
+ },
+ "log": []
+}
