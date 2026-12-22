@@ -750,7 +750,14 @@
    "shares": 1.6883066320480418
   }
  },
- "receivables": [],
+ "receivables": [
+  {
+   "amount_krw": 4632.486574178937,
+   "ex_date": "2026-12-21",
+   "pay_date_assumed": "2027-01-11",
+   "ticker": "VOO"
+  }
+ ],
  "received": {
   "claude-claude-2026-11-26-kr-quality-v5-204620-kq-buy-20261126": {
    "at": "2026-11-26T14:07:06.646094+00:00",
