@@ -2,7 +2,9 @@ name: moatradar-panel
 
 on:
   schedule:
-    - cron: "23 2 * * 6"   # 토요일 02:23 UTC = 11:23 KST. 미국 장이 쉬는 날 한 번만
+    - cron: "23 2 * * 6"   # 토요일 02:23 UTC = 11:23 KST. 미국 장이 쉬는 날
+    - cron: "23 8 * * 6"   # 17:23 KST. 재미나이가 바빠서 빠진 심사위원만 다시 묻는다(다 받았으면 호출 없음)
+    - cron: "23 2 * * 0"   # 일요일 11:23 KST. 마지막 재시도
   workflow_dispatch: {}
 
 permissions:

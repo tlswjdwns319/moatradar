@@ -77,3 +77,44 @@ def test_held_tickers_are_companies_only():
 def test_trading_code_never_reads_the_panel():
     files = [p for p in (ROOT / "moatradar").rglob("*.py") if p.name not in ("panel.py", "__main__.py")]
     assert not [p.name for p in files if re.search(r"import .*\bpanel\b|panel\.json", p.read_text(encoding="utf-8"))]
+
+
+def test_rerun_asks_only_the_missing_investor_and_keeps_others():
+    first = N.run({"AAA": "표"}, [], {}, NOW, lambda p, t: ({}, None) if "멍거" in p else ({"AAA": OK}, "m"))
+    asked = []
+
+    def again(prompt, tickers):
+        asked.append(prompt)
+        return {"AAA": OK}, "m"
+    out = N.run({"AAA": "표"}, [], first, NOW, again)
+    assert len(asked) == 1 and "멍거" in asked[0]
+    assert out["symbols"]["AAA"]["tally"]["abstain"] == 0 and len(out["log"]) == 5
+
+
+def test_old_view_expires_and_kept_view_is_not_logged_as_new():
+    first = N.run({"AAA": "표"}, [], {}, NOW, lambda p, t: ({"AAA": OK}, "m"))
+    fail = lambda p, t: ({}, None)
+    kept = N.run({"AAA": "표"}, [], first, datetime(2027, 1, 9, tzinfo=timezone.utc), fail)
+    assert len(kept["symbols"]["AAA"]["views"]) == 5 and len(kept["log"]) == 5
+    with pytest.raises(RuntimeError):
+        N.run({"AAA": "표"}, [], first, datetime(2027, 3, 1, tzinfo=timezone.utc), fail)
+
+
+def test_ask_drops_models_without_quota_and_retries_busy_ones(monkeypatch):
+    import io
+    import urllib.error
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    monkeypatch.setitem(N.ai._state, "order", ["pro", "flash"])
+    calls = []
+
+    class R(io.BytesIO):
+        pass
+
+    def opener(req, timeout):
+        m = req.full_url.split("/")[-1].split(":")[0]
+        calls.append(m)
+        if m == "pro" or calls.count("flash") < 3:
+            raise urllib.error.HTTPError(req.full_url, 429 if m == "pro" else 503, "", {}, None)
+        return R(json.dumps({"candidates": [{"content": {"parts": [{"text": _ans({"ticker": "AAA"})}]}}]}).encode())
+    assert N.ask("p", {"AAA"}, opener, lambda s: None) == ({"AAA": OK}, "flash")
+    assert calls == ["pro", "flash", "flash", "flash"] and N.ai._state["order"] == ["flash"]
