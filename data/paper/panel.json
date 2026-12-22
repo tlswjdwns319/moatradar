@@ -1,7 +1,9 @@
 {
  "version": 1,
- "updated": null,
- "models": [],
+ "updated": "2026-12-22T16:47:14Z",
+ "models": [
+  "gemini-3.5-flash"
+ ],
  "investors": {
   "buffett": {
    "name": "버핏",
@@ -24,13 +26,240 @@
    "days": 183
   }
  },
- "symbols": {},
- "missing": [],
+ "symbols": {
+  "AAPL": {
+   "views": {
+    "buffett": {
+     "signal": "neutral",
+     "confidence": 85,
+     "reason": "사업은 아주 훌륭하지만 주가가 너무 비싸서 지금 사기에는 망설여져"
+    }
+   },
+   "tally": {
+    "bullish": 0,
+    "neutral": 1,
+    "bearish": 0,
+    "abstain": 4,
+    "split": false
+   }
+  },
+  "ADBE": {
+   "views": {
+    "buffett": {
+     "signal": "bullish",
+     "confidence": 90,
+     "reason": "자본수익률이 높고 벌어들이는 돈에 비해 주가가 싼 편이야"
+    }
+   },
+   "tally": {
+    "bullish": 1,
+    "neutral": 0,
+    "bearish": 0,
+    "abstain": 4,
+    "split": false
+   }
+  },
+  "CMG": {
+   "views": {
+    "buffett": {
+     "signal": "neutral",
+     "confidence": 80,
+     "reason": "빚이 없고 훌륭한 사업이지만 주가가 조금 부담스러운 수준이야"
+    }
+   },
+   "tally": {
+    "bullish": 0,
+    "neutral": 1,
+    "bearish": 0,
+    "abstain": 4,
+    "split": false
+   }
+  },
+  "CTAS": {
+   "views": {
+    "buffett": {
+     "signal": "neutral",
+     "confidence": 85,
+     "reason": "꾸준히 잘 벌고 안정적이지만 주가가 너무 높아서 부담스러워"
+    }
+   },
+   "tally": {
+    "bullish": 0,
+    "neutral": 1,
+    "bearish": 0,
+    "abstain": 4,
+    "split": false
+   }
+  },
+  "EXPE": {
+   "views": {
+    "buffett": {
+     "signal": "bearish",
+     "confidence": 85,
+     "reason": "현금은 잘 벌지만 빚이 너무 많아서 오랫동안 들고 가기 위험해"
+    }
+   },
+   "tally": {
+    "bullish": 0,
+    "neutral": 0,
+    "bearish": 1,
+    "abstain": 4,
+    "split": false
+   }
+  },
+  "FIX": {
+   "views": {
+    "buffett": {
+     "signal": "neutral",
+     "confidence": 80,
+     "reason": "이익 성장이 빠르고 빚도 적지만 지금 가격은 너무 비싸 보여"
+    }
+   },
+   "tally": {
+    "bullish": 0,
+    "neutral": 1,
+    "bearish": 0,
+    "abstain": 4,
+    "split": false
+   }
+  },
+  "IDXX": {
+   "views": {
+    "buffett": {
+     "signal": "neutral",
+     "confidence": 85,
+     "reason": "사업은 꾸준하고 훌륭하지만 너무 비싼 가격이 발목을 잡아"
+    }
+   },
+   "tally": {
+    "bullish": 0,
+    "neutral": 1,
+    "bearish": 0,
+    "abstain": 4,
+    "split": false
+   }
+  },
+  "LDOS": {
+   "views": {
+    "buffett": {
+     "signal": "neutral",
+     "confidence": 90,
+     "reason": "진짜 현금흐름 자료가 없어서 사업을 제대로 평가하기 어려워"
+    }
+   },
+   "tally": {
+    "bullish": 0,
+    "neutral": 1,
+    "bearish": 0,
+    "abstain": 4,
+    "split": false
+   }
+  },
+  "NVDA": {
+   "views": {
+    "buffett": {
+     "signal": "neutral",
+     "confidence": 90,
+     "reason": "현금흐름 자료가 빠져 있어서 제대로 된 심사를 할 수 없어"
+    }
+   },
+   "tally": {
+    "bullish": 0,
+    "neutral": 1,
+    "bearish": 0,
+    "abstain": 4,
+    "split": false
+   }
+  },
+  "PYPL": {
+   "views": {
+    "buffett": {
+     "signal": "bullish",
+     "confidence": 85,
+     "reason": "빚이 적고 현금을 잘 버는데 가격까지 매력적인 수준이야"
+    }
+   },
+   "tally": {
+    "bullish": 1,
+    "neutral": 0,
+    "bearish": 0,
+    "abstain": 4,
+    "split": false
+   }
+  },
+  "ROST": {
+   "views": {
+    "buffett": {
+     "signal": "neutral",
+     "confidence": 80,
+     "reason": "일부 과거 자료가 부족하고 주가도 싼 편이 아니라 중립이야"
+    }
+   },
+   "tally": {
+    "bullish": 0,
+    "neutral": 1,
+    "bearish": 0,
+    "abstain": 4,
+    "split": false
+   }
+  },
+  "TJX": {
+   "views": {
+    "buffett": {
+     "signal": "neutral",
+     "confidence": 95,
+     "reason": "매출과 영업이익 자료가 없어서 사업 성과를 확인하기 힘들어"
+    }
+   },
+   "tally": {
+    "bullish": 0,
+    "neutral": 1,
+    "bearish": 0,
+    "abstain": 4,
+    "split": false
+   }
+  },
+  "TPR": {
+   "views": {
+    "buffett": {
+     "signal": "bearish",
+     "confidence": 85,
+     "reason": "자본수익률은 높지만 빚이 너무 많아서 사업의 안정성이 떨어져"
+    }
+   },
+   "tally": {
+    "bullish": 0,
+    "neutral": 0,
+    "bearish": 1,
+    "abstain": 4,
+    "split": false
+   }
+  },
+  "TSCO": {
+   "views": {
+    "buffett": {
+     "signal": "bullish",
+     "confidence": 80,
+     "reason": "빚이 거의 없고 수익성이 안정적이며 가격도 적당한 편이야"
+    }
+   },
+   "tally": {
+    "bullish": 1,
+    "neutral": 0,
+    "bearish": 0,
+    "abstain": 4,
+    "split": false
+   }
+  }
+ },
+ "missing": [
+  "APH"
+ ],
  "scorecard": {
   "buffett": {
    "graded": 0,
    "hits": 0,
-   "pending": 0
+   "pending": 14
   },
   "munger": {
    "graded": 0,
@@ -53,5 +282,118 @@
    "pending": 0
   }
  },
- "log": []
+ "log": [
+  {
+   "date": "2026-12-22",
+   "who": "buffett",
+   "ticker": "AAPL",
+   "signal": "neutral",
+   "confidence": 85,
+   "excess": null
+  },
+  {
+   "date": "2026-12-22",
+   "who": "buffett",
+   "ticker": "ADBE",
+   "signal": "bullish",
+   "confidence": 90,
+   "excess": null
+  },
+  {
+   "date": "2026-12-22",
+   "who": "buffett",
+   "ticker": "CMG",
+   "signal": "neutral",
+   "confidence": 80,
+   "excess": null
+  },
+  {
+   "date": "2026-12-22",
+   "who": "buffett",
+   "ticker": "CTAS",
+   "signal": "neutral",
+   "confidence": 85,
+   "excess": null
+  },
+  {
+   "date": "2026-12-22",
+   "who": "buffett",
+   "ticker": "EXPE",
+   "signal": "bearish",
+   "confidence": 85,
+   "excess": null
+  },
+  {
+   "date": "2026-12-22",
+   "who": "buffett",
+   "ticker": "FIX",
+   "signal": "neutral",
+   "confidence": 80,
+   "excess": null
+  },
+  {
+   "date": "2026-12-22",
+   "who": "buffett",
+   "ticker": "IDXX",
+   "signal": "neutral",
+   "confidence": 85,
+   "excess": null
+  },
+  {
+   "date": "2026-12-22",
+   "who": "buffett",
+   "ticker": "LDOS",
+   "signal": "neutral",
+   "confidence": 90,
+   "excess": null
+  },
+  {
+   "date": "2026-12-22",
+   "who": "buffett",
+   "ticker": "NVDA",
+   "signal": "neutral",
+   "confidence": 90,
+   "excess": null
+  },
+  {
+   "date": "2026-12-22",
+   "who": "buffett",
+   "ticker": "PYPL",
+   "signal": "bullish",
+   "confidence": 85,
+   "excess": null
+  },
+  {
+   "date": "2026-12-22",
+   "who": "buffett",
+   "ticker": "ROST",
+   "signal": "neutral",
+   "confidence": 80,
+   "excess": null
+  },
+  {
+   "date": "2026-12-22",
+   "who": "buffett",
+   "ticker": "TJX",
+   "signal": "neutral",
+   "confidence": 95,
+   "excess": null
+  },
+  {
+   "date": "2026-12-22",
+   "who": "buffett",
+   "ticker": "TPR",
+   "signal": "bearish",
+   "confidence": 85,
+   "excess": null
+  },
+  {
+   "date": "2026-12-22",
+   "who": "buffett",
+   "ticker": "TSCO",
+   "signal": "bullish",
+   "confidence": 80,
+   "excess": null
+  }
+ ]
 }
