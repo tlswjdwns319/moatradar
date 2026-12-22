@@ -23,6 +23,8 @@ SUMMARIES = ("summary.json", "summary_buffett.json", "summary_timing.json")
 NOT_COMPANY = {"BRK-B", "GLD", "SGOV"}   # 지주사와 현금, 금은 같은 표로 심사할 수 없다
 SIGNALS = ("bullish", "neutral", "bearish")
 MAX_REASON = 160
+FRESH_DAYS = 5    # 이 안에 받은 판정이 있으면 다시 안 묻는다(다시 돌리면 빠진 사람만 채운다)
+KEEP_DAYS = 35    # 새로 못 받으면 이 기간까지는 지난 판정을 날짜와 함께 그대로 보여 준다
 
 PERSONAS = {
     "buffett": {"name": "버핏", "days": 365, "view": "사업을 통째로 사서 십 년 들고 갈 주인의 눈으로 본다. 꾸준히 높은 자본수익률, 안정된 이익률, 적은 빚, 진짜 현금흐름을 먼저 보고 그다음 가격이 합리적인지 본다. 평범한 회사를 싸게 사는 것보다 훌륭한 회사를 적당한 값에 사는 걸 택한다. 훌륭해도 너무 비싸면 중립이다."},
@@ -133,7 +135,7 @@ def ask(prompt, tickers, opener=urllib.request.urlopen, sleep=time.sleep):
     for model in list(ai._order(key, opener)):
         req = urllib.request.Request(f"{ai.BASE}/models/{model}:generateContent", data=body,
                                      headers={"Content-Type": "application/json", "x-goog-api-key": key})
-        for attempt in (1, 2):
+        for attempt in (1, 2, 3):
             try:
                 with opener(req, timeout=120) as r:
                     c0 = json.loads(r.read().decode("utf-8"))["candidates"][0]
@@ -145,9 +147,11 @@ def ask(prompt, tickers, opener=urllib.request.urlopen, sleep=time.sleep):
                 raise ValueError("쓸 수 있는 판정 없음")
             except urllib.error.HTTPError as e:
                 print(f"[panel] {model} HTTP {e.code}", file=sys.stderr)
-                if e.code not in (429, 500, 503) or attempt == 2:
+                if e.code in (404, 429):   # 없는 모델이거나 한도가 없는 모델은 다음 심사위원 때도 안 되니 이번 실행에서 뺀다
+                    ai._drop(model)
+                if e.code not in (500, 503) or attempt == 3:
                     break
-                sleep(30)
+                sleep(30 * attempt)
             except Exception as e:
                 print(f"[panel] {model} 실패 {type(e).__name__}", file=sys.stderr)
     return {}, None
@@ -165,7 +169,7 @@ def log_views(log, symbols, today):
     seen = {(e["who"], e["ticker"], e["date"][:7]) for e in log}
     for t, s in symbols.items():
         for who, v in s["views"].items():
-            if (who, t, today[:7]) not in seen:
+            if v["date"] == today and (who, t, today[:7]) not in seen:
                 log.append({"date": today, "who": who, "ticker": t, "signal": v["signal"], "confidence": v["confidence"], "excess": None})
     return log
 
@@ -223,19 +227,25 @@ def collect(tickers, today):
 
 def run(facts, missing, prev, now, asker=ask, get_rows=None):
     today = now.date().isoformat()
-    symbols, models = {t: {"views": {}} for t in facts}, set()
+    age = lambda v: (now.date() - date.fromisoformat(v["date"])).days
+    old = {t: {w: v for w, v in s.get("views", {}).items() if w in PERSONAS and v.get("date") and age(v) <= KEEP_DAYS}
+           for t, s in prev.get("symbols", {}).items()}
+    symbols, models = {t: {"views": dict(old.get(t, {}))} for t in facts}, set()
     for who, p in PERSONAS.items():
-        got, model = asker(PROMPT.format(name=p["name"], view=p["view"], table="\n\n".join(facts.values())), set(facts))
+        todo = [t for t in facts if who not in symbols[t]["views"] or age(symbols[t]["views"][who]) > FRESH_DAYS]
+        if not todo:
+            continue
+        got, model = asker(PROMPT.format(name=p["name"], view=p["view"], table="\n\n".join(facts[t] for t in todo)), set(todo))
         if model:
             models.add(model)
         for t, v in got.items():
-            symbols[t]["views"][who] = v
+            symbols[t]["views"][who] = {**v, "date": today}
     if not any(s["views"] for s in symbols.values()):
         raise RuntimeError("심사 결과가 하나도 없음. 이전 기록을 그대로 둔다")
     for s in symbols.values():
         s["tally"] = tally(s["views"])
     log = grade(log_views(list(prev.get("log", [])), symbols, today), today, get_rows or (lambda t: None))
-    return {"version": 1, "updated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "models": sorted(models),
+    return {"version": 1, "updated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "models": sorted(models) or prev.get("models", []),
             "investors": {k: {"name": p["name"], "days": p["days"]} for k, p in PERSONAS.items()},
             "symbols": symbols, "missing": missing, "scorecard": scorecard(log), "log": log}
 
