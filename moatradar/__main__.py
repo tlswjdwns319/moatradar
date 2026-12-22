@@ -47,6 +47,7 @@ def main(argv=None):
     sub.add_parser("buytest", help="ETF 눌림 매수 규칙 vs 바로 매수 과거 시험(Yahoo 필요, EXPERIMENTAL)")
     sub.add_parser("cashtest", help="현금성 자산(SGOV) 위험 회피 규칙 과거 시험(Yahoo 필요, EXPERIMENTAL)")
     sub.add_parser("paper", help="모의투자 하루치 실행(가상 거래만, 진짜 주문 없음)")
+    sub.add_parser("panel", help="거장 심사: 투자자 다섯 관점으로 보유 기업을 심사(표시와 기록만, 매매에 안 씀)")
     pv = sub.add_parser("paper-preview", help="가장 최근 거래일 모의투자 보고를 텔레그램으로 다시 보냄(장부 안 건드림)")
     pv.add_argument("--sample", action="store_true", help="화면 확인용: 첫 매수에 임의 점수를 붙임(버핏 계좌만)")
     js = sub.add_parser("jointsign", help="공동투자 스레드에 서명 투표를 추가(비밀키는 환경 변수 JOINT_KEY, 화면에 안 찍음)")
@@ -212,6 +213,11 @@ def main(argv=None):
     if args.cmd == "paper":
         from . import paper
         print("\n".join(paper.main(args.data_dir)))
+        return 0
+
+    if args.cmd == "panel":
+        from . import panel
+        print("\n".join(panel.main(args.data_dir)))
         return 0
 
     if args.cmd == "jointsign":
