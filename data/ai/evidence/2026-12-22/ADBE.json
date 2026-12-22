@@ -1,0 +1,1420 @@
+{
+ "built_at": "2026-12-22T15:14:45.047441+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "news",
+   "published_at": "2026-12-22T14:32:29+00:00",
+   "source_id": "src-9a3698bb892abede",
+   "ticker": "ADBE",
+   "title": "Adobe (ADBE): Freemium User Expansion Positions Platform for Long-Term Monetization Conversion",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/adobe-adbe-freemium-user-expansion-143229437.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "news",
+   "published_at": "2026-12-22T12:47:00+00:00",
+   "source_id": "src-93b648ccdf40d9e4",
+   "ticker": "ADBE",
+   "title": "Salesforce vs. Adobe: Which AI Software Stock Has the Edge?",
+   "url": "https://finance.yahoo.com/technology/ai/articles/salesforce-vs-adobe-ai-software-124700092.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "news",
+   "published_at": "2026-12-22T01:09:21+00:00",
+   "source_id": "src-99921c47da18608a",
+   "ticker": "ADBE",
+   "title": "Is Adobe (ADBE) Trading At A Discount As It Expands AI Commerce Tools?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/adobe-adbe-trading-discount-expands-010921988.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "news",
+   "published_at": "2026-12-21T18:25:02+00:00",
+   "source_id": "src-65403dd781220133",
+   "ticker": "ADBE",
+   "title": "Adobe vs. Axon Enterprise: Is the Software Publisher or Taser Maker Seeing the Better Revenue Trend?",
+   "url": "https://www.fool.com/coverage/charts/2026/12/21/adobe-vs-axon-enterprise-is-the-software-publisher-or-taser-maker-seeing-the-better-revenue-trend/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "news",
+   "published_at": "2026-12-21T16:50:02+00:00",
+   "source_id": "src-90ba49cb09057f70",
+   "ticker": "ADBE",
+   "title": "Nasdaq Sell-Off: You'll Regret Not Buying These 3 Stocks Trading Below 20 Times Forward Earnings Heading Into 2027",
+   "url": "https://www.fool.com/investing/2026/12/21/nasdaq-sell-off-regret-not-buying-stocks-trading-below-20-times-forward-earnings-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "news",
+   "published_at": "2026-12-21T15:28:00+00:00",
+   "source_id": "src-c9d2a247d61d756e",
+   "ticker": "ADBE",
+   "title": "On-Set Collaboration Tools Market Forecast to Grow from $1.74 Billion (2026) to $2.92 Billion by 2030, Profiling Adobe, Blackmagic Design, Autodesk Flow Capture & 19 Other Key Players",
+   "url": "https://finance.yahoo.com/media-advertising/articles/set-collaboration-tools-market-forecast-152800032.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 1241765153.263092,
+    "avg_vol20": 5872120.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 357.5299987792969,
+    "last_close": 202.61000061035156,
+    "last_date": "2026-12-21",
+    "low52": 193.41000366210938,
+    "partial_bar_dropped": true,
+    "ret_12m": -0.4333062923331851,
+    "ret_1m": -0.08602486780717533,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "market",
+   "published_at": "2026-12-21",
+   "source_id": "src-e22f5f9a70e57cb3",
+   "ticker": "ADBE",
+   "title": "시세 요약 2026-12-21",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "news",
+   "published_at": "2026-12-20T09:00:02+00:00",
+   "source_id": "src-73723f7b24a676d6",
+   "ticker": "ADBE",
+   "title": "2 No-Brainer E-Commerce Stocks to Buy Hand Over Fist Before 2027",
+   "url": "https://www.fool.com/investing/2026/12/20/2-no-brainer-e-commerce-stocks-to-buy-hand-over-fist-before-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "news",
+   "published_at": "2026-12-18T20:54:00+00:00",
+   "source_id": "src-85a7ae57a1ffcf0d",
+   "ticker": "ADBE",
+   "title": "GCC App Analytics Market Forecast to Grow from $238.25 Million (2025) to $1.43 Billion by 2034, Profiling Adobe, Amplitude, IBM & 4 Other Key Players",
+   "url": "https://finance.yahoo.com/technology/articles/gcc-app-analytics-market-forecast-205400580.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "news",
+   "published_at": "2026-12-18T20:33:54+00:00",
+   "source_id": "src-cdb479960ab99112",
+   "ticker": "ADBE",
+   "title": "Adobe’s Chances of Success? “A 0% Chance. It’s Too Late,” per Jason Lemkin. Adobe Holders Should Hope He’s Wrong",
+   "url": "https://www.tikr.com/blog/adobes-chances-of-success-a-0-chance-its-too-late-per-jason-lemkin-adobe-holders-should-hope-hes-wrong?ref=yahoofinance&tlnk=yf-261218-q8mgvwh8&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "news",
+   "published_at": "2026-12-18T20:08:56+00:00",
+   "source_id": "src-300882b4ab21eac7",
+   "ticker": "ADBE",
+   "title": "Adobe’s Zero-Growth Guide Is “Your Last Flashing Red Warning Sign.” The SaaSpocalypse is Here.",
+   "url": "https://www.tikr.com/blog/adobes-zero-growth-guide-is-your-last-flashing-red-warning-sign-the-saaspocalypse-is-here?ref=yahoofinance&tlnk=yf-261218-p75wf4cm&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "news",
+   "published_at": "2026-12-18T20:07:10+00:00",
+   "source_id": "src-77bbecc8f2f1d728",
+   "ticker": "ADBE",
+   "title": "“What’s the Catalyst for Adobe to Ever Return to Growth?” Asks Jason Lemkin. Salesforce Holders Should Ask Too",
+   "url": "https://www.tikr.com/blog/whats-the-catalyst-for-adobe-to-ever-return-to-growth-asks-jason-lemkin-salesforce-holders-should-ask-too?ref=yahoofinance&tlnk=yf-261218-x364r5mq&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "news",
+   "published_at": "2026-12-18T14:25:00+00:00",
+   "source_id": "src-f3e55bb86013b7df",
+   "ticker": "ADBE",
+   "title": "Global AI Content Generation Market Opportunities and Strategies to 2035 | Capitalize on Cloud, Video and SME Growth with OpenAI, Google, Microsoft and Adobe",
+   "url": "https://finance.yahoo.com/technology/ai/articles/global-ai-content-generation-market-142500513.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "news",
+   "published_at": "2026-12-18T13:18:14+00:00",
+   "source_id": "src-ca620d18134a11e1",
+   "ticker": "ADBE",
+   "title": "Adobe Stock: Executive Chair Just Sold 41% of His Shares",
+   "url": "https://247wallst.com/investing/2026/12/18/adobe-stock-executive-chair-just-sold-41-of-his-shares/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "news",
+   "published_at": "2026-12-18T13:17:32+00:00",
+   "source_id": "src-71c7d3e670a952f0",
+   "ticker": "ADBE",
+   "title": "The Bull Case for Adobe Stock May Come Down to One Question: AI Monetization",
+   "url": "https://247wallst.com/investing/2026/12/18/the-bull-case-for-adobe-stock-may-come-down-to-one-question-ai-monetization/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "news",
+   "published_at": "2026-12-18T12:54:00+00:00",
+   "source_id": "src-8c6ced3c386e216b",
+   "ticker": "ADBE",
+   "title": "Adobe's AI-First Revenues Top $450M: Can ADBE Double It in FY27?",
+   "url": "https://finance.yahoo.com/technology/ai/articles/adobes-ai-first-revenues-top-125400791.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-09",
+   "source_id": "src-4ded5e0a7c7b4cc0",
+   "ticker": "ADBE",
+   "title": "8-K 2026-12-09",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbe-20261209.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0000796343-26-000156",
+      "end": "2026-08-28",
+      "filed": "2026-09-22",
+      "form": "10-Q",
+      "start": "2025-11-29",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000796343-26-000156",
+      "end": "2026-08-28",
+      "filed": "2026-09-22",
+      "form": "10-Q",
+      "start": "2025-11-29",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0000796343-26-000156",
+      "end": "2026-08-28",
+      "filed": "2026-09-22",
+      "form": "10-Q",
+      "start": "2025-11-29",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000796343-26-000156",
+      "end": "2026-08-28",
+      "filed": "2026-09-22",
+      "form": "10-Q",
+      "start": "2025-11-29",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000796343-26-000156",
+      "end": "2026-08-28",
+      "filed": "2026-09-22",
+      "form": "10-Q",
+      "start": "2025-11-29",
+      "tag": "Revenues"
+     }
+    },
+    "shares_as_of": "2026-09-18",
+    "shares_outstanding": 389200000,
+    "shares_provenance": {
+     "accn": "0000796343-26-000156",
+     "end": "2026-09-18",
+     "filed": "2026-09-22",
+     "form": "10-Q",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "capex": {
+      "end": "2026-08-28",
+      "start": "2025-11-29",
+      "val": 180000000
+     },
+     "cfo": {
+      "end": "2026-08-28",
+      "start": "2025-11-29",
+      "val": 7646000000
+     },
+     "net_income": {
+      "end": "2026-08-28",
+      "start": "2025-11-29",
+      "val": 5428000000
+     },
+     "operating_income": {
+      "end": "2026-08-28",
+      "start": "2025-11-29",
+      "val": 7010000000
+     },
+     "revenue": {
+      "end": "2026-08-28",
+      "start": "2025-11-29",
+      "val": 19776000000
+     }
+    },
+    "ytd_quarter_end": "2026-08-28"
+   },
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "financial",
+   "published_at": "2026-09-22",
+   "source_id": "src-f17e4844c6c5c77e",
+   "ticker": "ADBE",
+   "title": "주식수와 최근 10-Q 누계 2026-08-28 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "filing",
+   "published_at": "2026-09-22",
+   "source_id": "src-ac7884c2512bc2a2",
+   "ticker": "ADBE",
+   "title": "10-Q 2026-09-22",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "filing",
+   "published_at": "2026-09-10",
+   "source_id": "src-ea339a4627f1263d",
+   "ticker": "ADBE",
+   "title": "8-K 2026-09-10",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000147/adbe-20260910.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "filing",
+   "published_at": "2026-09-08",
+   "source_id": "src-a05b88199d24cc50",
+   "ticker": "ADBE",
+   "title": "8-K 2026-09-08",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000144/adbe-20260902.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-17",
+   "source_id": "src-c3dbe1f73b13bd26",
+   "ticker": "ADBE",
+   "title": "8-K 2026-07-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000120/adbe-20260714.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-15",
+   "source_id": "src-f5c2ffa3ce9e973a",
+   "ticker": "ADBE",
+   "title": "10-Q 2026-06-15",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000112/adbe-20260529.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-11",
+   "source_id": "src-37a3ee559203ff30",
+   "ticker": "ADBE",
+   "title": "8-K 2026-06-11",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000109/adbe-20260608.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "filing",
+   "published_at": "2026-04-21",
+   "source_id": "src-3782d4dcefe88f64",
+   "ticker": "ADBE",
+   "title": "8-K 2026-04-21",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000101/adbe-20260415.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "filing",
+   "published_at": "2026-03-25",
+   "source_id": "src-bf67aef0b50918c5",
+   "ticker": "ADBE",
+   "title": "10-Q 2026-03-25",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000056/adbe-20260227.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "filing",
+   "published_at": "2026-03-12",
+   "source_id": "src-862e1b1ce4f49d39",
+   "ticker": "ADBE",
+   "title": "8-K 2026-03-12",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000048/adbe-20260309.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 29496000000,
+    "capex": 179000000,
+    "cfo": 10031000000,
+    "equity": 11623000000,
+    "liabilities": 17873000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 7130000000,
+    "operating_income": 8706000000,
+    "period_end": "2025-11-28",
+    "period_start": "2024-11-30",
+    "provenance": {
+     "assets": {
+      "accn": "0000796343-26-000003",
+      "end": "2025-11-28",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000796343-26-000003",
+      "end": "2025-11-28",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": "2024-11-30",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000796343-26-000003",
+      "end": "2025-11-28",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": "2024-11-30",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000796343-26-000003",
+      "end": "2025-11-28",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000796343-26-000003",
+      "end": "2025-11-28",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000796343-26-000003",
+      "end": "2025-11-28",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": "2024-11-30",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000796343-26-000003",
+      "end": "2025-11-28",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": "2024-11-30",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000796343-26-000003",
+      "end": "2025-11-28",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": "2024-11-30",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 23769000000
+   },
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "financial",
+   "published_at": "2026-01-15",
+   "source_id": "src-81bbbcef5bed93e6",
+   "ticker": "ADBE",
+   "title": "연간 재무 2025-11-28 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 30230000000,
+    "capex": 183000000,
+    "cfo": 8056000000,
+    "equity": 14105000000,
+    "liabilities": 16125000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 5560000000,
+    "operating_income": 6741000000,
+    "period_end": "2024-11-29",
+    "period_start": "2023-12-02",
+    "provenance": {
+     "assets": {
+      "accn": "0000796343-26-000003",
+      "end": "2024-11-29",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000796343-26-000003",
+      "end": "2024-11-29",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": "2023-12-02",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000796343-26-000003",
+      "end": "2024-11-29",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": "2023-12-02",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000796343-26-000003",
+      "end": "2024-11-29",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000796343-26-000003",
+      "end": "2024-11-29",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000796343-26-000003",
+      "end": "2024-11-29",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": "2023-12-02",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000796343-26-000003",
+      "end": "2024-11-29",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": "2023-12-02",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000796343-26-000003",
+      "end": "2024-11-29",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": "2023-12-02",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 21505000000
+   },
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "financial",
+   "published_at": "2026-01-15",
+   "source_id": "src-053755f1c6f6da46",
+   "ticker": "ADBE",
+   "title": "연간 재무 2024-11-29 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 29779000000,
+    "capex": 360000000,
+    "cfo": 7302000000,
+    "equity": 16518000000,
+    "liabilities": 13261000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 5428000000,
+    "operating_income": 6650000000,
+    "period_end": "2023-12-01",
+    "period_start": "2022-12-03",
+    "provenance": {
+     "assets": {
+      "accn": "0000796343-25-000004",
+      "end": "2023-12-01",
+      "filed": "2025-01-13",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000796343-26-000003",
+      "end": "2023-12-01",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": "2022-12-03",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000796343-26-000003",
+      "end": "2023-12-01",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": "2022-12-03",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000796343-26-000003",
+      "end": "2023-12-01",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000796343-25-000004",
+      "end": "2023-12-01",
+      "filed": "2025-01-13",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000796343-26-000003",
+      "end": "2023-12-01",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": "2022-12-03",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000796343-26-000003",
+      "end": "2023-12-01",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": "2022-12-03",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000796343-26-000003",
+      "end": "2023-12-01",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": "2022-12-03",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 19409000000
+   },
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "financial",
+   "published_at": "2026-01-15",
+   "source_id": "src-d3c082e82dc50752",
+   "ticker": "ADBE",
+   "title": "연간 재무 2023-12-01 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 27165000000,
+    "capex": 442000000,
+    "cfo": 7838000000,
+    "equity": 14051000000,
+    "liabilities": 13114000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 4756000000,
+    "operating_income": 6098000000,
+    "period_end": "2022-12-02",
+    "period_start": "2021-12-04",
+    "provenance": {
+     "assets": {
+      "accn": "0000796343-24-000006",
+      "end": "2022-12-02",
+      "filed": "2024-01-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000796343-25-000004",
+      "end": "2022-12-02",
+      "filed": "2025-01-13",
+      "form": "10-K",
+      "start": "2021-12-04",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000796343-25-000004",
+      "end": "2022-12-02",
+      "filed": "2025-01-13",
+      "form": "10-K",
+      "start": "2021-12-04",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000796343-26-000003",
+      "end": "2022-12-02",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000796343-24-000006",
+      "end": "2022-12-02",
+      "filed": "2024-01-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000796343-25-000004",
+      "end": "2022-12-02",
+      "filed": "2025-01-13",
+      "form": "10-K",
+      "start": "2021-12-04",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000796343-25-000004",
+      "end": "2022-12-02",
+      "filed": "2025-01-13",
+      "form": "10-K",
+      "start": "2021-12-04",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000796343-25-000004",
+      "end": "2022-12-02",
+      "filed": "2025-01-13",
+      "form": "10-K",
+      "start": "2021-12-04",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 17606000000
+   },
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "financial",
+   "published_at": "2026-01-15",
+   "source_id": "src-aa772f78b7cafb69",
+   "ticker": "ADBE",
+   "title": "연간 재무 2022-12-02 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000796343-26-000003",
+      "end": "2025-11-28",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 5431000000
+     },
+     "current_debt": {
+      "accn": "0000796343-26-000003",
+      "end": "2025-11-28",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "LongTermDebtCurrent",
+      "val": 0
+     },
+     "da": {
+      "accn": "0000796343-26-000003",
+      "end": "2025-11-28",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2024-11-30",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 818000000
+     },
+     "diluted_eps": {
+      "accn": "0000796343-26-000003",
+      "end": "2025-11-28",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2024-11-30",
+      "tag": "EarningsPerShareDiluted",
+      "val": 16.7
+     },
+     "diluted_shares": {
+      "accn": "0000796343-26-000003",
+      "end": "2025-11-28",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2024-11-30",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 427000000
+     },
+     "equity": {
+      "accn": "0000796343-26-000003",
+      "end": "2025-11-28",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 11623000000
+     },
+     "repurchase": {
+      "accn": "0000796343-26-000003",
+      "end": "2025-11-28",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2024-11-30",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 11281000000
+     },
+     "sbc": {
+      "accn": "0000796343-26-000003",
+      "end": "2025-11-28",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2024-11-30",
+      "tag": "ShareBasedCompensation",
+      "val": 1942000000
+     }
+    },
+    "v2_period_end": "2025-11-28"
+   },
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "financial",
+   "published_at": "2026-01-15",
+   "source_id": "src-66b8e186e3787277",
+   "ticker": "ADBE",
+   "title": "SEC supplemental annual facts 2025-11-28",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000796343.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000796343-26-000003",
+      "end": "2024-11-29",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 7613000000
+     },
+     "current_debt": {
+      "accn": "0000796343-26-000003",
+      "end": "2024-11-29",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "LongTermDebtCurrent",
+      "val": 1500000000
+     },
+     "da": {
+      "accn": "0000796343-26-000003",
+      "end": "2024-11-29",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2023-12-02",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 857000000
+     },
+     "diluted_eps": {
+      "accn": "0000796343-26-000003",
+      "end": "2024-11-29",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2023-12-02",
+      "tag": "EarningsPerShareDiluted",
+      "val": 12.36
+     },
+     "diluted_shares": {
+      "accn": "0000796343-26-000003",
+      "end": "2024-11-29",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2023-12-02",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 449700000
+     },
+     "equity": {
+      "accn": "0000796343-26-000003",
+      "end": "2024-11-29",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 14105000000
+     },
+     "repurchase": {
+      "accn": "0000796343-26-000003",
+      "end": "2024-11-29",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2023-12-02",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 9500000000
+     },
+     "sbc": {
+      "accn": "0000796343-26-000003",
+      "end": "2024-11-29",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2023-12-02",
+      "tag": "ShareBasedCompensation",
+      "val": 1833000000
+     }
+    },
+    "v2_period_end": "2024-11-29"
+   },
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "financial",
+   "published_at": "2026-01-15",
+   "source_id": "src-d5e5d0c96aa1f67d",
+   "ticker": "ADBE",
+   "title": "SEC supplemental annual facts 2024-11-29",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000796343.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000796343-25-000004",
+      "end": "2023-12-01",
+      "filed": "2025-01-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 7141000000
+     },
+     "da": {
+      "accn": "0000796343-26-000003",
+      "end": "2023-12-01",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-12-03",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 872000000
+     },
+     "diluted_eps": {
+      "accn": "0000796343-26-000003",
+      "end": "2023-12-01",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-12-03",
+      "tag": "EarningsPerShareDiluted",
+      "val": 11.82
+     },
+     "diluted_shares": {
+      "accn": "0000796343-26-000003",
+      "end": "2023-12-01",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-12-03",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 459100000
+     },
+     "equity": {
+      "accn": "0000796343-26-000003",
+      "end": "2023-12-01",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 16518000000
+     },
+     "interest": {
+      "accn": "0000796343-24-000006",
+      "end": "2023-12-01",
+      "filed": "2024-01-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2023,
+      "start": "2022-12-03",
+      "tag": "InterestExpense",
+      "val": 113000000
+     },
+     "repurchase": {
+      "accn": "0000796343-26-000003",
+      "end": "2023-12-01",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-12-03",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 4400000000
+     },
+     "sbc": {
+      "accn": "0000796343-26-000003",
+      "end": "2023-12-01",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2022-12-03",
+      "tag": "ShareBasedCompensation",
+      "val": 1718000000
+     }
+    },
+    "v2_period_end": "2023-12-01"
+   },
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "financial",
+   "published_at": "2026-01-15",
+   "source_id": "src-89aeb73bbf6df52f",
+   "ticker": "ADBE",
+   "title": "SEC supplemental annual facts 2023-12-01",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000796343.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000796343-24-000006",
+      "end": "2022-12-02",
+      "filed": "2024-01-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 4236000000
+     },
+     "da": {
+      "accn": "0000796343-25-000004",
+      "end": "2022-12-02",
+      "filed": "2025-01-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-12-04",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 856000000
+     },
+     "diluted_eps": {
+      "accn": "0000796343-25-000004",
+      "end": "2022-12-02",
+      "filed": "2025-01-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-12-04",
+      "tag": "EarningsPerShareDiluted",
+      "val": 10.1
+     },
+     "diluted_shares": {
+      "accn": "0000796343-25-000004",
+      "end": "2022-12-02",
+      "filed": "2025-01-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-12-04",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 470900000
+     },
+     "equity": {
+      "accn": "0000796343-26-000003",
+      "end": "2022-12-02",
+      "filed": "2026-01-15",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 14051000000
+     },
+     "interest": {
+      "accn": "0000796343-24-000006",
+      "end": "2022-12-02",
+      "filed": "2024-01-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2023,
+      "start": "2021-12-04",
+      "tag": "InterestExpense",
+      "val": 112000000
+     },
+     "repurchase": {
+      "accn": "0000796343-25-000004",
+      "end": "2022-12-02",
+      "filed": "2025-01-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-12-04",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 6550000000
+     },
+     "sbc": {
+      "accn": "0000796343-25-000004",
+      "end": "2022-12-02",
+      "filed": "2025-01-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2021-12-04",
+      "tag": "ShareBasedCompensation",
+      "val": 1440000000
+     }
+    },
+    "v2_period_end": "2022-12-02"
+   },
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "financial",
+   "published_at": "2026-01-15",
+   "source_id": "src-747ee7b3d21542e6",
+   "ticker": "ADBE",
+   "title": "SEC supplemental annual facts 2022-12-02",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000796343.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 27241000000,
+    "capex": 348000000,
+    "cfo": 7230000000,
+    "equity": 14797000000,
+    "liabilities": 12444000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 4822000000,
+    "operating_income": 5802000000,
+    "period_end": "2021-12-03",
+    "period_start": "2020-11-28",
+    "provenance": {
+     "assets": {
+      "accn": "0000796343-23-000007",
+      "end": "2021-12-03",
+      "filed": "2023-01-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000796343-24-000006",
+      "end": "2021-12-03",
+      "filed": "2024-01-17",
+      "form": "10-K",
+      "start": "2020-11-28",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000796343-24-000006",
+      "end": "2021-12-03",
+      "filed": "2024-01-17",
+      "form": "10-K",
+      "start": "2020-11-28",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000796343-25-000004",
+      "end": "2021-12-03",
+      "filed": "2025-01-13",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000796343-23-000007",
+      "end": "2021-12-03",
+      "filed": "2023-01-17",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000796343-24-000006",
+      "end": "2021-12-03",
+      "filed": "2024-01-17",
+      "form": "10-K",
+      "start": "2020-11-28",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0000796343-24-000006",
+      "end": "2021-12-03",
+      "filed": "2024-01-17",
+      "form": "10-K",
+      "start": "2020-11-28",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000796343-24-000006",
+      "end": "2021-12-03",
+      "filed": "2024-01-17",
+      "form": "10-K",
+      "start": "2020-11-28",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 15785000000
+   },
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "financial",
+   "published_at": "2025-01-13",
+   "source_id": "src-8c036ec11c1d18f2",
+   "ticker": "ADBE",
+   "title": "연간 재무 2021-12-03 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000796343-23-000007",
+      "end": "2021-12-03",
+      "filed": "2023-01-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 3844000000
+     },
+     "da": {
+      "accn": "0000796343-24-000006",
+      "end": "2021-12-03",
+      "filed": "2024-01-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2020-11-28",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 788000000
+     },
+     "diluted_eps": {
+      "accn": "0000796343-24-000006",
+      "end": "2021-12-03",
+      "filed": "2024-01-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2020-11-28",
+      "tag": "EarningsPerShareDiluted",
+      "val": 10.02
+     },
+     "diluted_shares": {
+      "accn": "0000796343-24-000006",
+      "end": "2021-12-03",
+      "filed": "2024-01-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2020-11-28",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 481000000
+     },
+     "equity": {
+      "accn": "0000796343-25-000004",
+      "end": "2021-12-03",
+      "filed": "2025-01-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2024,
+      "tag": "StockholdersEquity",
+      "val": 14797000000
+     },
+     "interest": {
+      "accn": "0000796343-24-000006",
+      "end": "2021-12-03",
+      "filed": "2024-01-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2020-11-28",
+      "tag": "InterestExpense",
+      "val": 113000000
+     },
+     "repurchase": {
+      "accn": "0000796343-24-000006",
+      "end": "2021-12-03",
+      "filed": "2024-01-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2020-11-28",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 3950000000
+     },
+     "sbc": {
+      "accn": "0000796343-24-000006",
+      "end": "2021-12-03",
+      "filed": "2024-01-17",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2020-11-28",
+      "tag": "ShareBasedCompensation",
+      "val": 1069000000
+     }
+    },
+    "v2_period_end": "2021-12-03"
+   },
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "financial",
+   "published_at": "2025-01-13",
+   "source_id": "src-3726f7fe3e3eaaa2",
+   "ticker": "ADBE",
+   "title": "SEC supplemental annual facts 2021-12-03",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000796343.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "sec_sic": 7372
+   },
+   "fetched_at": "2026-12-22T15:14:45.047441+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-71541a165bbbfd4c",
+   "ticker": "ADBE",
+   "title": "SEC industry classification",
+   "url": "https://data.sec.gov/submissions/CIK0000796343.json",
+   "verified": false
+  }
+ ],
+ "ticker": "ADBE"
+}
