@@ -1,0 +1,1497 @@
+{
+ "built_at": "2026-12-23T15:05:20.568156+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "news",
+   "published_at": "2026-12-22T13:40:03+00:00",
+   "source_id": "src-b6fdd6596535ea07",
+   "ticker": "ELV",
+   "title": "Are Medical Stocks Lagging  Alpha Cognition Inc. (ACOG) This Year?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/medical-stocks-lagging-alpha-cognition-134003689.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "news",
+   "published_at": "2026-12-22T12:41:00+00:00",
+   "source_id": "src-280870b160e0889c",
+   "ticker": "ELV",
+   "title": "Elevance Health Estimates Rise: Is the Stock a Buy Right Now?",
+   "url": "https://finance.yahoo.com/healthcare/articles/elevance-health-estimates-rise-stock-124100334.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "news",
+   "published_at": "2026-12-22T12:20:00+00:00",
+   "source_id": "src-f4d8c4edb688e5a8",
+   "ticker": "ELV",
+   "title": "CVS' 2027 Growth Outlook Hinges on Consumer and Membership Trends",
+   "url": "https://finance.yahoo.com/healthcare/articles/cvs-2027-growth-outlook-hinges-122000700.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "news",
+   "published_at": "2026-12-21T15:33:47+00:00",
+   "source_id": "src-1d0c0e7fd4456503",
+   "ticker": "ELV",
+   "title": "Elevance Turned $1,000 Into $891 in Five Years While the S&P 500 Reached $1,703",
+   "url": "https://247wallst.com/investing/2026/12/21/elevance-turned-1000-into-891-in-five-years-while-the-sp-500-reached-1703/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 641927756.9459534,
+    "avg_vol20": 1707260.0,
+    "bars": 250,
+    "currency": "USD",
+    "high52": 446.2799987792969,
+    "last_close": 378.8699951171875,
+    "last_date": "2026-12-21",
+    "low52": 280.739990234375,
+    "partial_bar_dropped": true,
+    "ret_12m": 0.10386922023684786,
+    "ret_1m": -0.028936868051445352,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "market",
+   "published_at": "2026-12-21",
+   "source_id": "src-40404fdce66d5add",
+   "ticker": "ELV",
+   "title": "시세 요약 2026-12-21",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "news",
+   "published_at": "2026-12-20T20:05:56+00:00",
+   "source_id": "src-a3450fa9e5b4e439",
+   "ticker": "ELV",
+   "title": "3 US Defensive Stocks for Investors Worried About Inflation and Higher Rates",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/3-us-defensive-stocks-investors-200556794.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "news",
+   "published_at": "2026-12-18T18:08:58+00:00",
+   "source_id": "src-d12a88e9a4393084",
+   "ticker": "ELV",
+   "title": "How Clear Choice Flex Will Impact Elevance Health Stock Investors",
+   "url": "https://finance.yahoo.com/healthcare/articles/clear-choice-flex-impact-elevance-180858407.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "news",
+   "published_at": "2026-12-18T17:09:11+00:00",
+   "source_id": "src-2c4c6ac564af5b4d",
+   "ticker": "ELV",
+   "title": "Elevance Health (ELV) Stock May Be Cheap Following New Plan Launch",
+   "url": "https://finance.yahoo.com/healthcare/articles/elevance-health-elv-stock-may-170911684.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "news",
+   "published_at": "2026-12-18T16:10:56+00:00",
+   "source_id": "src-bf2a30ac5abcd19b",
+   "ticker": "ELV",
+   "title": "Is Elevance Health (ELV) Undervalued Following Its Clear Choice Flex Launch?",
+   "url": "https://finance.yahoo.com/healthcare/articles/elevance-health-elv-undervalued-following-161056615.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "news",
+   "published_at": "2026-12-17T21:42:00+00:00",
+   "source_id": "src-aa38812a186a1ad4",
+   "ticker": "ELV",
+   "title": "AM Best Affirms Credit Ratings of Elevance Health, Inc. and Its Subsidiaries",
+   "url": "https://finance.yahoo.com/healthcare/articles/am-best-affirms-credit-ratings-214200751.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "news",
+   "published_at": "2026-12-17T14:46:52+00:00",
+   "source_id": "src-9b469ed5b8a63acc",
+   "ticker": "ELV",
+   "title": "UnitedHealth Expects “About $8 Billion of Returns” From $3.6 Billion of AI, Says Its CFO. Cue Margin Recovery?",
+   "url": "https://www.tikr.com/blog/unitedhealth-expects-about-8-billion-of-returns-from-3-6-billion-of-ai-says-its-cfo-cue-margin-recovery?ref=yahoofinance&tlnk=yf-261217-hhmqpp7w&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "news",
+   "published_at": "2026-12-17T12:17:09+00:00",
+   "source_id": "src-900a91625c06ba17",
+   "ticker": "ELV",
+   "title": "UnitedHealth Is Down 17% in a Month but These 3 Health Insurers Keep Raising Their Dividends",
+   "url": "https://247wallst.com/investing/2026/12/17/unitedhealth-is-down-17-in-a-month-but-these-3-health-insurers-keep-raising-their-dividends/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "news",
+   "published_at": "2026-12-17T12:14:00+00:00",
+   "source_id": "src-fe7a07bef4de959c",
+   "ticker": "ELV",
+   "title": "Can Clear Choice Flex Help Elevance Health Rebuild Enrollment?",
+   "url": "https://finance.yahoo.com/healthcare/articles/clear-choice-flex-help-elevance-121400046.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "news",
+   "published_at": "2026-12-16T13:00:00+00:00",
+   "source_id": "src-fbda71cc4b9a4f0d",
+   "ticker": "ELV",
+   "title": "Elevance Health Unveils New Health Plan Without Traditional Deductibles or Copays",
+   "url": "https://finance.yahoo.com/healthcare/articles/elevance-health-unveils-health-plan-130000903.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "news",
+   "published_at": "2026-12-15T11:43:30+00:00",
+   "source_id": "src-f6862c5d44a179fa",
+   "ticker": "ELV",
+   "title": "Is Elevance Health Stock A Buy After Its Slide?",
+   "url": "https://www.trefis.com/stock/elv/articles/634894/is-elevance-health-stock-a-buy-after-its-slide/2026-12-15?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "news",
+   "published_at": "2026-12-14T20:27:00+00:00",
+   "source_id": "src-d2d3edd5b71d13d5",
+   "ticker": "ELV",
+   "title": "Lowey Dannenberg Promotes Anthony M. Christina and Nicole A. Veno to Partner",
+   "url": "https://finance.yahoo.com/healthcare/articles/lowey-dannenberg-promotes-anthony-m-202700168.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-10",
+   "source_id": "src-43e44108a9b82d41",
+   "ticker": "ELV",
+   "title": "8-K 2026-12-10",
+   "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000077/elv-20261209.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-10",
+   "source_id": "src-251ef8ff26592d44",
+   "ticker": "ELV",
+   "title": "8-K 2026-11-10",
+   "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000074/elv-20261110.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0001156039-26-000071",
+      "end": "2026-09-30",
+      "filed": "2026-10-21",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001156039-26-000071",
+      "end": "2026-09-30",
+      "filed": "2026-10-21",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0001156039-26-000071",
+      "end": "2026-09-30",
+      "filed": "2026-10-21",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001156039-26-000071",
+      "end": "2026-09-30",
+      "filed": "2026-10-21",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001156039-26-000071",
+      "end": "2026-09-30",
+      "filed": "2026-10-21",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "shares_as_of": "2026-10-15",
+    "shares_outstanding": 216055891,
+    "shares_provenance": {
+     "accn": "0001156039-26-000071",
+     "end": "2026-10-15",
+     "filed": "2026-10-21",
+     "form": "10-Q",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "capex": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 789000000
+     },
+     "cfo": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 7512000000
+     },
+     "net_income": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 4592000000
+     },
+     "operating_income": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 5118000000
+     },
+     "revenue": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 152084000000
+     }
+    },
+    "ytd_quarter_end": "2026-09-30"
+   },
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "financial",
+   "published_at": "2026-10-21",
+   "source_id": "src-03120b10d52a3165",
+   "ticker": "ELV",
+   "title": "주식수와 최근 10-Q 누계 2026-09-30 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000071/",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-21",
+   "source_id": "src-9b3f06473a1e8449",
+   "ticker": "ELV",
+   "title": "10-Q 2026-10-21",
+   "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000071/elv-20260930.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-21",
+   "source_id": "src-5dfbbf3b9539f463",
+   "ticker": "ELV",
+   "title": "8-K 2026-10-21",
+   "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000068/elv-20261021.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "filing",
+   "published_at": "2026-09-10",
+   "source_id": "src-d63f33ba3dc27d10",
+   "ticker": "ELV",
+   "title": "8-K 2026-09-10",
+   "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000063/elv-20260910.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-15",
+   "source_id": "src-a83d5d0ddc5f21eb",
+   "ticker": "ELV",
+   "title": "10-Q 2026-07-15",
+   "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000060/elv-20260630.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-15",
+   "source_id": "src-0f9cc8cfb32a4753",
+   "ticker": "ELV",
+   "title": "8-K 2026-07-15",
+   "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000058/elv-20260715.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "filing",
+   "published_at": "2026-06-10",
+   "source_id": "src-bdd879e6a6058d4e",
+   "ticker": "ELV",
+   "title": "8-K 2026-06-10",
+   "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000049/elv-20260610.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "filing",
+   "published_at": "2026-05-13",
+   "source_id": "src-dfb6c8ad680b22e4",
+   "ticker": "ELV",
+   "title": "8-K 2026-05-13",
+   "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000046/elv-20260513.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "filing",
+   "published_at": "2026-04-22",
+   "source_id": "src-90ebf3888e5b2ca4",
+   "ticker": "ELV",
+   "title": "10-Q 2026-04-22",
+   "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000043/elv-20260331.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 121494000000,
+    "capex": 1116000000,
+    "cfo": 4290000000,
+    "equity": 43882000000,
+    "liabilities": 77468000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 5662000000,
+    "operating_income": 7199000000,
+    "period_end": "2025-12-31",
+    "period_start": "2025-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001156039-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001156039-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001156039-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001156039-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001156039-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001156039-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001156039-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001156039-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 199125000000
+   },
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-06",
+   "source_id": "src-b29358d9c82c9233",
+   "ticker": "ELV",
+   "title": "연간 재무 2025-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000013/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 116889000000,
+    "capex": 1256000000,
+    "cfo": 5808000000,
+    "equity": 41315000000,
+    "liabilities": 75463000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 5980000000,
+    "operating_income": 7862000000,
+    "period_end": "2024-12-31",
+    "period_start": "2024-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001156039-26-000013",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001156039-26-000013",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001156039-26-000013",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001156039-26-000013",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0001156039-26-000013",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001156039-26-000013",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001156039-26-000013",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001156039-26-000013",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 177011000000
+   },
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-06",
+   "source_id": "src-cbe840c71a2d1e06",
+   "ticker": "ELV",
+   "title": "연간 재무 2024-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000013/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 108928000000,
+    "capex": 1296000000,
+    "cfo": 8061000000,
+    "equity": 39405000000,
+    "liabilities": 69523000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 5987000000,
+    "operating_income": 8499000000,
+    "period_end": "2023-12-31",
+    "period_start": "2023-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001156039-25-000010",
+      "end": "2023-12-31",
+      "filed": "2025-02-20",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001156039-26-000013",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001156039-26-000013",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001156039-26-000013",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "liabilities": {
+      "accn": "0001156039-25-000010",
+      "end": "2023-12-31",
+      "filed": "2025-02-20",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001156039-26-000013",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001156039-26-000013",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001156039-26-000013",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 171340000000
+   },
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-06",
+   "source_id": "src-c9790c4f599efeb9",
+   "ticker": "ELV",
+   "title": "연간 재무 2023-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 102755000000,
+    "capex": 1152000000,
+    "cfo": 8399000000,
+    "equity": 36330000000,
+    "liabilities": 66425000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 5894000000,
+    "operating_income": 8283000000,
+    "period_end": "2022-12-31",
+    "period_start": "2022-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001156039-24-000015",
+      "end": "2022-12-31",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001156039-25-000010",
+      "end": "2022-12-31",
+      "filed": "2025-02-20",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001156039-25-000010",
+      "end": "2022-12-31",
+      "filed": "2025-02-20",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001156039-26-000013",
+      "end": "2022-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "liabilities": {
+      "accn": "0001156039-24-000015",
+      "end": "2022-12-31",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001156039-25-000010",
+      "end": "2022-12-31",
+      "filed": "2025-02-20",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001156039-25-000010",
+      "end": "2022-12-31",
+      "filed": "2025-02-20",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001156039-25-000010",
+      "end": "2022-12-31",
+      "filed": "2025-02-20",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 156595000000
+   },
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-06",
+   "source_id": "src-bc877d511c250bcd",
+   "ticker": "ELV",
+   "title": "연간 재무 2022-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001156039-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 9491000000
+     },
+     "current_debt": {
+      "accn": "0001156039-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "LongTermDebtCurrent",
+      "val": 1099000000
+     },
+     "diluted_eps": {
+      "accn": "0001156039-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 25.21
+     },
+     "diluted_shares": {
+      "accn": "0001156039-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 224600000
+     },
+     "equity": {
+      "accn": "0001156039-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 43882000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001156039-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 30797000000
+     },
+     "repurchase": {
+      "accn": "0001156039-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 2605000000
+     },
+     "sbc": {
+      "accn": "0001156039-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 276000000
+     },
+     "short_borrowings": {
+      "accn": "0001156039-26-000013",
+      "end": "2025-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "ShortTermBorrowings",
+      "val": 150000000
+     }
+    },
+    "v2_period_end": "2025-12-31"
+   },
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-06",
+   "source_id": "src-c1238c26f9918cdd",
+   "ticker": "ELV",
+   "title": "SEC supplemental annual facts 2025-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001156039.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001156039-26-000013",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 8288000000
+     },
+     "current_debt": {
+      "accn": "0001156039-26-000013",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "LongTermDebtCurrent",
+      "val": 1649000000
+     },
+     "diluted_eps": {
+      "accn": "0001156039-26-000013",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 25.68
+     },
+     "diluted_shares": {
+      "accn": "0001156039-26-000013",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 232900000
+     },
+     "equity": {
+      "accn": "0001156039-26-000013",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 41315000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001156039-26-000013",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 29218000000
+     },
+     "repurchase": {
+      "accn": "0001156039-26-000013",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 2900000000
+     },
+     "sbc": {
+      "accn": "0001156039-26-000013",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 191000000
+     },
+     "short_borrowings": {
+      "accn": "0001156039-26-000013",
+      "end": "2024-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "ShortTermBorrowings",
+      "val": 365000000
+     }
+    },
+    "v2_period_end": "2024-12-31"
+   },
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-06",
+   "source_id": "src-542f99cd3b9197f4",
+   "ticker": "ELV",
+   "title": "SEC supplemental annual facts 2024-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001156039.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001156039-25-000010",
+      "end": "2023-12-31",
+      "filed": "2025-02-20",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 6526000000
+     },
+     "current_debt": {
+      "accn": "0001156039-25-000010",
+      "end": "2023-12-31",
+      "filed": "2025-02-20",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "LongTermDebtCurrent",
+      "val": 1649000000
+     },
+     "diluted_eps": {
+      "accn": "0001156039-26-000013",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 25.22
+     },
+     "diluted_shares": {
+      "accn": "0001156039-26-000013",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 237400000
+     },
+     "equity": {
+      "accn": "0001156039-25-000010",
+      "end": "2023-12-31",
+      "filed": "2025-02-20",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "StockholdersEquity",
+      "val": 39306000000
+     },
+     "interest": {
+      "accn": "0001156039-24-000015",
+      "end": "2023-12-31",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2023,
+      "start": "2023-01-01",
+      "tag": "InterestExpense",
+      "val": 1030000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001156039-25-000010",
+      "end": "2023-12-31",
+      "filed": "2025-02-20",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 23246000000
+     },
+     "repurchase": {
+      "accn": "0001156039-26-000013",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 2676000000
+     },
+     "sbc": {
+      "accn": "0001156039-26-000013",
+      "end": "2023-12-31",
+      "filed": "2026-02-06",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 289000000
+     },
+     "short_borrowings": {
+      "accn": "0001156039-25-000010",
+      "end": "2023-12-31",
+      "filed": "2025-02-20",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "ShortTermBorrowings",
+      "val": 225000000
+     }
+    },
+    "v2_period_end": "2023-12-31"
+   },
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-06",
+   "source_id": "src-054d38021e0aa63c",
+   "ticker": "ELV",
+   "title": "SEC supplemental annual facts 2023-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001156039.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 97460000000,
+    "capex": 1087000000,
+    "cfo": 8364000000,
+    "equity": 36140000000,
+    "liabilities": 61332000000,
+    "missing_fields": [],
+    "mixed_periods": false,
+    "net_income": 6158000000,
+    "operating_income": 7559000000,
+    "period_end": "2021-12-31",
+    "period_start": "2021-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0001156039-23-000007",
+      "end": "2021-12-31",
+      "filed": "2023-02-15",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0001156039-24-000015",
+      "end": "2021-12-31",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0001156039-24-000015",
+      "end": "2021-12-31",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0001156039-25-000010",
+      "end": "2021-12-31",
+      "filed": "2025-02-20",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+     },
+     "liabilities": {
+      "accn": "0001156039-23-000007",
+      "end": "2021-12-31",
+      "filed": "2023-02-15",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0001156039-24-000015",
+      "end": "2021-12-31",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "operating_income": {
+      "accn": "0001156039-24-000015",
+      "end": "2021-12-31",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "OperatingIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0001156039-24-000015",
+      "end": "2021-12-31",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 138639000000
+   },
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "financial",
+   "published_at": "2025-02-20",
+   "source_id": "src-a4074f3e1f327262",
+   "ticker": "ELV",
+   "title": "연간 재무 2021-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001156039-24-000015",
+      "end": "2022-12-31",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 7387000000
+     },
+     "current_debt": {
+      "accn": "0001156039-24-000015",
+      "end": "2022-12-31",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "LongTermDebtCurrent",
+      "val": 1500000000
+     },
+     "diluted_eps": {
+      "accn": "0001156039-25-000010",
+      "end": "2022-12-31",
+      "filed": "2025-02-20",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 24.28
+     },
+     "diluted_shares": {
+      "accn": "0001156039-25-000010",
+      "end": "2022-12-31",
+      "filed": "2025-02-20",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 242800000
+     },
+     "equity": {
+      "accn": "0001156039-24-000015",
+      "end": "2022-12-31",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "StockholdersEquity",
+      "val": 36243000000
+     },
+     "interest": {
+      "accn": "0001156039-24-000015",
+      "end": "2022-12-31",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2023,
+      "start": "2022-01-01",
+      "tag": "InterestExpense",
+      "val": 851000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001156039-24-000015",
+      "end": "2022-12-31",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 22349000000
+     },
+     "repurchase": {
+      "accn": "0001156039-25-000010",
+      "end": "2022-12-31",
+      "filed": "2025-02-20",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 2316000000
+     },
+     "sbc": {
+      "accn": "0001156039-25-000010",
+      "end": "2022-12-31",
+      "filed": "2025-02-20",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 264000000
+     },
+     "short_borrowings": {
+      "accn": "0001156039-24-000015",
+      "end": "2022-12-31",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "ShortTermBorrowings",
+      "val": 265000000
+     }
+    },
+    "v2_period_end": "2022-12-31"
+   },
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "financial",
+   "published_at": "2025-02-20",
+   "source_id": "src-e372da7b453fe965",
+   "ticker": "ELV",
+   "title": "SEC supplemental annual facts 2022-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001156039.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0001156039-23-000007",
+      "end": "2021-12-31",
+      "filed": "2023-02-15",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2022,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 4880000000
+     },
+     "current_debt": {
+      "accn": "0001156039-23-000007",
+      "end": "2021-12-31",
+      "filed": "2023-02-15",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2022,
+      "tag": "LongTermDebtCurrent",
+      "val": 1599000000
+     },
+     "diluted_eps": {
+      "accn": "0001156039-24-000015",
+      "end": "2021-12-31",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 24.95
+     },
+     "diluted_shares": {
+      "accn": "0001156039-24-000015",
+      "end": "2021-12-31",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 246800000
+     },
+     "equity": {
+      "accn": "0001156039-23-000007",
+      "end": "2021-12-31",
+      "filed": "2023-02-15",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2022,
+      "tag": "StockholdersEquity",
+      "val": 36060000000
+     },
+     "interest": {
+      "accn": "0001156039-24-000015",
+      "end": "2021-12-31",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "InterestExpense",
+      "val": 798000000
+     },
+     "noncurrent_debt": {
+      "accn": "0001156039-23-000007",
+      "end": "2021-12-31",
+      "filed": "2023-02-15",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2022,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 21157000000
+     },
+     "repurchase": {
+      "accn": "0001156039-24-000015",
+      "end": "2021-12-31",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 1900000000
+     },
+     "sbc": {
+      "accn": "0001156039-24-000015",
+      "end": "2021-12-31",
+      "filed": "2024-02-21",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 255000000
+     },
+     "short_borrowings": {
+      "accn": "0001156039-23-000007",
+      "end": "2021-12-31",
+      "filed": "2023-02-15",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2022,
+      "tag": "ShortTermBorrowings",
+      "val": 275000000
+     }
+    },
+    "v2_period_end": "2021-12-31"
+   },
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "financial",
+   "published_at": "2024-02-21",
+   "source_id": "src-f90b2249b04c9e64",
+   "ticker": "ELV",
+   "title": "SEC supplemental annual facts 2021-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001156039.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "sec_sic": 6324
+   },
+   "fetched_at": "2026-12-23T15:05:20.568156+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-795ac74d9cb8b005",
+   "ticker": "ELV",
+   "title": "SEC industry classification",
+   "url": "https://data.sec.gov/submissions/CIK0001156039.json",
+   "verified": false
+  }
+ ],
+ "ticker": "ELV"
+}
