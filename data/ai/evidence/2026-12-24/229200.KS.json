@@ -1,0 +1,31 @@
+{
+ "built_at": "2026-12-24T15:00:17.695958+00:00",
+ "items": [
+  {
+   "data": {
+    "avg_dollar_vol20": 568406660876.25,
+    "avg_vol20": 47977462.85,
+    "bars": 244,
+    "currency": "KRW",
+    "high52": 21100.0,
+    "last_close": 11755.0,
+    "last_date": "2026-12-23",
+    "low52": 10280.0,
+    "partial_bar_dropped": false,
+    "ret_12m": -0.22867454068241466,
+    "ret_1m": 0.07302601551802823,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-24T15:00:17.695958+00:00",
+   "kind": "market",
+   "published_at": "2026-12-23",
+   "source_id": "src-bb1d6d483885063e",
+   "ticker": "229200.KS",
+   "title": "시세 요약 2026-12-23",
+   "url": null,
+   "verified": false
+  }
+ ],
+ "ticker": "229200.KS"
+}

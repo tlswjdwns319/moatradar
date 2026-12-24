@@ -1,0 +1,196 @@
+{
+ "built_at": "2026-12-24T15:00:17.695958+00:00",
+ "items": [
+  {
+   "data": {
+    "avg_dollar_vol20": 264337377.4938774,
+    "avg_vol20": 4724185.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 59.880001068115234,
+    "last_close": 56.77000045776367,
+    "last_date": "2026-12-23",
+    "low52": 54.029998779296875,
+    "partial_bar_dropped": true,
+    "ret_12m": -0.020700374981377223,
+    "ret_1m": 0.015563486728743747,
+    "type": "ETF",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-24T15:00:17.695958+00:00",
+   "kind": "market",
+   "published_at": "2026-12-23",
+   "source_id": "src-80e67aa52bd3b06f",
+   "ticker": "JEPI",
+   "title": "시세 요약 2026-12-23",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-24T15:00:17.695958+00:00",
+   "kind": "news",
+   "published_at": "2026-12-22T18:03:57+00:00",
+   "source_id": "src-8be91b8b58a7c55b",
+   "ticker": "JEPI",
+   "title": "That 10% Distribution Might Be Partly Your Own Money Coming Back. What a $400,000 Income Portfolio Should Look Like Instead",
+   "url": "https://247wallst.com/personal-finance/2026/12/22/that-10-distribution-might-be-partly-your-own-money-coming-back-what-a-400000-income-portfolio-should-look-like-instead/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-24T15:00:17.695958+00:00",
+   "kind": "news",
+   "published_at": "2026-12-21T21:23:00+00:00",
+   "source_id": "src-daac7b692f60150c",
+   "ticker": "JEPI",
+   "title": "2027 Market Outlook: Why Stocks Could Keep Climbing",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/2027-market-outlook-why-stocks-212300107.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-24T15:00:17.695958+00:00",
+   "kind": "news",
+   "published_at": "2026-12-21T20:10:16+00:00",
+   "source_id": "src-d470d22e1d2ce042",
+   "ticker": "JEPI",
+   "title": "JEPI's Lean Year: $20,000 Of Income Took About $270,000",
+   "url": "https://www.trefis.com/stock/jepi/articles/636992/want-20-000-a-year-from-jepi-plan-on-272-000-not-178-000/2026-12-21?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-24T15:00:17.695958+00:00",
+   "kind": "news",
+   "published_at": "2026-12-21T18:40:47+00:00",
+   "source_id": "src-22975934701ad558",
+   "ticker": "JEPI",
+   "title": "Is The RDVI ETF Worth Holding After Its Slide?",
+   "url": "https://www.trefis.com/stock/rdvi/articles/637194/is-the-rdvi-dividend-etf-worth-holding-after-its-slide/2026-12-21?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-24T15:00:17.695958+00:00",
+   "kind": "news",
+   "published_at": "2026-12-20T15:14:29+00:00",
+   "source_id": "src-30ab25aff637a664",
+   "ticker": "JEPI",
+   "title": "At 80, She Never Wants to Sell a Share Again. How a $600,000 Portfolio Built Only for Income Covers Her Bills",
+   "url": "https://247wallst.com/personal-finance/2026/12/20/at-80-she-never-wants-to-sell-a-share-again-how-a-600000-portfolio-built-only-for-income-covers-her-bills/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-24T15:00:17.695958+00:00",
+   "kind": "news",
+   "published_at": "2026-12-18T14:09:13+00:00",
+   "source_id": "src-2dd133a94258c12f",
+   "ticker": "JEPI",
+   "title": "Her Divorce Settlement Left Her $450,000 at 61. Turning It Into a Monthly Check Comes Down to Three Choices",
+   "url": "https://247wallst.com/personal-finance/2026/12/18/her-divorce-settlement-left-her-450000-at-61-turning-it-into-a-monthly-check-comes-down-to-three-choices/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-24T15:00:17.695958+00:00",
+   "kind": "news",
+   "published_at": "2026-12-18T13:27:50+00:00",
+   "source_id": "src-e8f9e8e2dd92e382",
+   "ticker": "JEPI",
+   "title": "What $1 Million In JEPI Paid Over Five Years",
+   "url": "https://www.trefis.com/stock/jepi/articles/635510/1-million-in-jepi-five-years-ago-what-did-it-pay-you/2026-12-18?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-24T15:00:17.695958+00:00",
+   "kind": "news",
+   "published_at": "2026-12-17T13:47:15+00:00",
+   "source_id": "src-55bc5f682356a3ab",
+   "ticker": "JEPI",
+   "title": "JEPI Payouts And Medicare's $2,378 Cliff For Retired Couples",
+   "url": "https://www.trefis.com/stock/jepi/articles/635506/can-1-of-extra-income-cost-a-retired-couple-over-2-000/2026-12-17?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-24T15:00:17.695958+00:00",
+   "kind": "news",
+   "published_at": "2026-12-16T13:35:01+00:00",
+   "source_id": "src-c341a6a7c91525f1",
+   "ticker": "JEPI",
+   "title": "A 65-Year-Old Will Retire With $750,000 and a $2,400 Monthly Social Security Check. Here’s How Much More Income the Portfolio Can Add Each Month",
+   "url": "https://247wallst.com/personal-finance/2026/12/16/a-65-year-old-will-retire-with-750000-and-a-2400-monthly-social-security-check-heres-how-much-more-income-the-portfolio-can-add-each-month/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-24T15:00:17.695958+00:00",
+   "kind": "news",
+   "published_at": "2026-12-14T12:22:34+00:00",
+   "source_id": "src-cb11577360791e9d",
+   "ticker": "JEPI",
+   "title": "JEPI Works Beside Stocks, Not In Place Of Them",
+   "url": "https://www.trefis.com/stock/jepi/articles/634678/why-jepi-fell-less-but-recovered-less/2026-12-14?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-24T15:00:17.695958+00:00",
+   "kind": "news",
+   "published_at": "2026-12-13T17:11:56+00:00",
+   "source_id": "src-b51f706a6ba50eed",
+   "ticker": "JEPI",
+   "title": "A 64-Year-Old Will Put $500,000 Into Covered Call ETFs for the Monthly Checks. Here’s What They Pay, and What She Gives Up When Stocks Rally",
+   "url": "https://247wallst.com/personal-finance/2026/12/13/a-64-year-old-will-put-500000-into-covered-call-etfs-for-the-monthly-checks-heres-what-they-pay-and-what-she-gives-up-when-stocks-rally/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-24T15:00:17.695958+00:00",
+   "kind": "news",
+   "published_at": "2026-12-10T21:33:40+00:00",
+   "source_id": "src-b6d7ba524249eda0",
+   "ticker": "JEPI",
+   "title": "The Fed Raised Rates Again. Here’s How JEPI, SCHD and Treasury Bills Stack Up for Income Now",
+   "url": "https://247wallst.com/investing/etf/2026/12/10/the-fed-raised-rates-again-heres-how-jepi-schd-and-treasury-bills-stack-up-for-income-now/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-24T15:00:17.695958+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T21:15:13+00:00",
+   "source_id": "src-d91ea114e06d24f3",
+   "ticker": "JEPI",
+   "title": "Was JEPI's Calm 2022 Worth About $242,000?",
+   "url": "https://www.trefis.com/stock/jepi/articles/632339/was-jepi-s-calm-2022-worth-about-242-000/2026-12-09?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-24T15:00:17.695958+00:00",
+   "kind": "news",
+   "published_at": "2026-12-09T12:15:58+00:00",
+   "source_id": "src-92fb9397a5aed9da",
+   "ticker": "JEPI",
+   "title": "Living Off Savings? Keep JEPI Over JEPQ",
+   "url": "https://www.trefis.com/stock/jepq/articles/632422/living-off-savings-keep-jepi-over-jepq/2026-12-09?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-24T15:00:17.695958+00:00",
+   "kind": "news",
+   "published_at": "2026-12-08T21:27:13+00:00",
+   "source_id": "src-dd4ce6ed37502486",
+   "ticker": "JEPI",
+   "title": "He’ll Downsize at 67 and Walk Away With $350,000 From the House Sale. Here’s the Monthly Dividend Paycheck That Money Can Add",
+   "url": "https://247wallst.com/personal-finance/2026/12/08/hell-downsize-at-67-and-walk-away-with-350000-from-the-house-sale-heres-the-monthly-dividend-paycheck-that-money-can-add/?.tsrc=rss",
+   "verified": false
+  }
+ ],
+ "ticker": "JEPI"
+}
