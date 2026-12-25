@@ -1,0 +1,527 @@
+{
+ "built_at": "2026-12-25T15:01:30.444955+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "news",
+   "published_at": "2026-12-25T14:37:17+00:00",
+   "source_id": "src-0a89e7f028092c70",
+   "ticker": "000660.KS",
+   "title": "Opinion: Buy “the Best Memory,” Not the Whole AI Basket, per Stuart Kaiser. So Which Memory Stock Makes the Cut?",
+   "url": "https://www.tikr.com/blog/opinion-buy-the-best-memory-not-the-whole-ai-basket-per-stuart-kaiser-so-which-memory-stock-makes-the-cut?ref=yahoofinance&tlnk=yf-261225-wpx68qhr&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "news",
+   "published_at": "2026-12-25T13:06:36+00:00",
+   "source_id": "src-f087ca4e4c1f67bf",
+   "ticker": "000660.KS",
+   "title": "SK Hynix’s Buyback Is Done. Next: $10 Billion for an AI Fund With No Named Targets. Bad Sign for Holders?",
+   "url": "https://www.tikr.com/blog/sk-hynixs-buyback-is-done-next-10-billion-for-an-ai-fund-with-no-named-targets-bad-sign-for-holders?ref=yahoofinance&tlnk=yf-261225-h888j96q&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "news",
+   "published_at": "2026-12-25T07:22:41+00:00",
+   "source_id": "src-d0e20f8fbf5035bd",
+   "ticker": "000660.KS",
+   "title": "Falling P/Es Mean Stocks “Tend to Miss or Disappoint,” per Michael Batnick. Micron’s Shrinking Multiple Is a Warning",
+   "url": "https://www.tikr.com/blog/falling-p-es-mean-stocks-tend-to-miss-or-disappoint-per-michael-batnick-microns-shrinking-multiple-is-a-warning?ref=yahoofinance&tlnk=yf-261225-cxc6x2j7&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "news",
+   "published_at": "2026-12-24T19:17:54+00:00",
+   "source_id": "src-8e06d34168356ae7",
+   "ticker": "000660.KS",
+   "title": "SK Hynix Puts $10 Billion Into an AI Fund, About Two Weeks' Profit",
+   "url": "https://finance.yahoo.com/technology/ai/articles/sk-hynix-puts-10-billion-191754637.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "news",
+   "published_at": "2026-12-24T17:43:39+00:00",
+   "source_id": "src-25f7632d8210c0d5",
+   "ticker": "000660.KS",
+   "title": "Record IPO Year: Anthropic and SpaceX Are Winning, Cerebras and SK Hynix Are Losing",
+   "url": "https://247wallst.com/investing/2026/12/24/record-ipo-year-anthropic-and-spacex-are-winning-cerebras-and-sk-hynix-are-losing/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "news",
+   "published_at": "2026-12-24T17:38:37+00:00",
+   "source_id": "src-d6fe81483c8109c3",
+   "ticker": "000660.KS",
+   "title": "SK Hynix Bets $10 Billion on AI Beyond Memory Chips",
+   "url": "https://finance.yahoo.com/technology/ai/articles/sk-hynix-bets-10-billion-173837817.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "news",
+   "published_at": "2026-12-24T17:08:54+00:00",
+   "source_id": "src-a5601ff4a65c1ab1",
+   "ticker": "000660.KS",
+   "title": "SK Hynix (KOSE:A000660) Is Exposed To New US Chip Export Curbs",
+   "url": "https://finance.yahoo.com/technology/ai/articles/sk-hynix-kose-a000660-exposed-170854077.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "news",
+   "published_at": "2026-12-24T16:33:47+00:00",
+   "source_id": "src-c8e5da69910bcf72",
+   "ticker": "000660.KS",
+   "title": "SK Hynix Takes Its AI Ambitions in an Unexpected Direction",
+   "url": "https://finance.yahoo.com/technology/ai/articles/sk-hynix-takes-ai-ambitions-163347146.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "news",
+   "published_at": "2026-12-24T15:56:02+00:00",
+   "source_id": "src-0cebe376a0d0b3c8",
+   "ticker": "000660.KS",
+   "title": "Micron Has Soared 171% This Year, but Memory Fears Linger. What Will It Take to Get MU Stock Back to $800?",
+   "url": "https://247wallst.com/investing/2026/12/24/micron-has-soared-171-this-year-but-memory-fears-linger-what-will-it-take-to-get-mu-stock-back-to-800/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "news",
+   "published_at": "2026-12-24T15:44:15+00:00",
+   "source_id": "src-517628665ae8cd9b",
+   "ticker": "000660.KS",
+   "title": "XPLR Infrastructure Soars, SK Hynix Down | Stock Movers",
+   "url": "https://finance.yahoo.com/video/xplr-infrastructure-soars-sk-hynix-154415904.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "news",
+   "published_at": "2026-12-24T15:08:38+00:00",
+   "source_id": "src-e03ab91c77af1274",
+   "ticker": "000660.KS",
+   "title": "SK Hynix Put $10 Billion Into AI the Same Day the SK Chairman’s $706 Million Divorce Bill Became Final",
+   "url": "https://247wallst.com/investing/2026/12/24/sk-hynix-put-10-billion-into-ai-the-same-day-the-sk-chairmans-706-million-divorce-bill-became-final/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "news",
+   "published_at": "2026-12-24T15:06:41+00:00",
+   "source_id": "src-043746bad201b9c3",
+   "ticker": "000660.KS",
+   "title": "Micron Can “Have People Deal With More Problems Rather Than Have More People,” Says Its CFO. Profits Should Outrun Headcount",
+   "url": "https://www.tikr.com/blog/micron-can-have-people-deal-with-more-problems-rather-than-have-more-people-says-its-cfo-profits-should-outrun-headcount?ref=yahoofinance&tlnk=yf-261224-jrpxwwpg&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "news",
+   "published_at": "2026-12-24T14:57:02+00:00",
+   "source_id": "src-a65ddb3358d57f98",
+   "ticker": "000660.KS",
+   "title": "Micron, SanDisk and SK hynix Stocks Slide as China Chip War Threatens Memory Supply Chains",
+   "url": "https://finance.yahoo.com/technology/articles/micron-sandisk-sk-hynix-stocks-145702617.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "news",
+   "published_at": "2026-12-24T14:42:12+00:00",
+   "source_id": "src-e315465eaff5680f",
+   "ticker": "000660.KS",
+   "title": "US-China extend trade truce, SK Hynix commits $10B to AI, SpaceX admits slowing Ukraine Starlink",
+   "url": "https://finance.yahoo.com/video/us-china-extend-trade-truce-sk-hynix-commits-10b-to-ai-spacex-admits-slowing-ukraine-starlink-144212130.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "news",
+   "published_at": "2026-12-24T14:07:12+00:00",
+   "source_id": "src-4c12bcaeb5bbdb94",
+   "ticker": "000660.KS",
+   "title": "Memory Buyers Are Reportedly Signing 7-Year Deals, and Micron Stock Is Still 36% Off Its High",
+   "url": "https://247wallst.com/investing/2026/12/24/memory-buyers-are-reportedly-signing-7-year-deals-and-micron-stock-is-still-36-off-its-high/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 4107916763900.0,
+    "avg_vol20": 3346118.75,
+    "bars": 245,
+    "currency": "KRW",
+    "high52": 2919000.0,
+    "last_close": 1178000.0,
+    "last_date": "2026-12-24",
+    "low52": 588000.0,
+    "partial_bar_dropped": false,
+    "ret_12m": 1.0034013605442178,
+    "ret_1m": 0.14368932038834958,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "market",
+   "published_at": "2026-12-24",
+   "source_id": "src-285d23230bcf2fcd",
+   "ticker": "000660.KS",
+   "title": "시세 요약 2026-12-24",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "동일인등출자계열회사와의상품ㆍ용역거래"
+   },
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-24",
+   "source_id": "src-4972c91b31ed68b5",
+   "ticker": "000660.KS",
+   "title": "동일인등출자계열회사와의상품ㆍ용역거래 2026-12-24",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261224000239",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "특수관계인과의내부거래"
+   },
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-24",
+   "source_id": "src-0f53f43c4e071f27",
+   "ticker": "000660.KS",
+   "title": "특수관계인과의내부거래 2026-12-24",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261224000228",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "동일인등출자계열회사와의상품ㆍ용역거래"
+   },
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-24",
+   "source_id": "src-1ddf57dd9b2dd602",
+   "ticker": "000660.KS",
+   "title": "동일인등출자계열회사와의상품ㆍ용역거래 2026-12-24",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261224000217",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "특수관계인과의내부거래"
+   },
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-24",
+   "source_id": "src-4668cb4c11b64b30",
+   "ticker": "000660.KS",
+   "title": "특수관계인과의내부거래 2026-12-24",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261224000206",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "동일인등출자계열회사와의상품ㆍ용역거래"
+   },
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-24",
+   "source_id": "src-09dc589b2b8d99f7",
+   "ticker": "000660.KS",
+   "title": "동일인등출자계열회사와의상품ㆍ용역거래 2026-12-24",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261224000202",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "투자판단관련주요경영사항"
+   },
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-24",
+   "source_id": "src-4da7571a50e0e73b",
+   "ticker": "000660.KS",
+   "title": "투자판단관련주요경영사항 2026-12-24",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261224800001",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "특수관계인에대한증여"
+   },
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-22",
+   "source_id": "src-4e1ff22187f0d2ed",
+   "ticker": "000660.KS",
+   "title": "특수관계인에대한증여 2026-12-22",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261222000515",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "특수관계인에대한부동산임대"
+   },
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-22",
+   "source_id": "src-3f52f6bfe193599f",
+   "ticker": "000660.KS",
+   "title": "특수관계인에대한부동산임대 2026-12-22",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261222000511",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "특수관계인에대한부동산임대"
+   },
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-22",
+   "source_id": "src-0b9e4d45d7563330",
+   "ticker": "000660.KS",
+   "title": "특수관계인에대한부동산임대 2026-12-22",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261222000509",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "동일인등출자계열회사와의상품ㆍ용역거래"
+   },
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-22",
+   "source_id": "src-23014060c4750113",
+   "ticker": "000660.KS",
+   "title": "동일인등출자계열회사와의상품ㆍ용역거래 2026-12-22",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261222000498",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "동일인등출자계열회사와의상품ㆍ용역거래"
+   },
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-22",
+   "source_id": "src-eaeb7aeb73df6ad9",
+   "ticker": "000660.KS",
+   "title": "동일인등출자계열회사와의상품ㆍ용역거래 2026-12-22",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261222000481",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "동일인등출자계열회사와의상품ㆍ용역거래변경"
+   },
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-22",
+   "source_id": "src-851b0288ddd6a49e",
+   "ticker": "000660.KS",
+   "title": "동일인등출자계열회사와의상품ㆍ용역거래변경 2026-12-22",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261222000475",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "동일인등출자계열회사와의상품ㆍ용역거래"
+   },
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-22",
+   "source_id": "src-99e4e456231086d1",
+   "ticker": "000660.KS",
+   "title": "동일인등출자계열회사와의상품ㆍ용역거래 2026-12-22",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261222000469",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "동일인등출자계열회사와의상품ㆍ용역거래변경"
+   },
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-22",
+   "source_id": "src-f0c966f32d5a18a4",
+   "ticker": "000660.KS",
+   "title": "동일인등출자계열회사와의상품ㆍ용역거래변경 2026-12-22",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261222000461",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "동일인등출자계열회사와의상품ㆍ용역거래"
+   },
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-22",
+   "source_id": "src-0449664d3ce232b7",
+   "ticker": "000660.KS",
+   "title": "동일인등출자계열회사와의상품ㆍ용역거래 2026-12-22",
+   "url": "https://dart.fss.or.kr/dsp/viewer.do?rcpNo=20261222000456",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "fs_div": "CFS",
+    "last_year": 2025,
+    "period_end": "2025-12-31",
+    "rcept_nos": [
+     "20260317000635"
+    ],
+    "reprt_code": "11011",
+    "years": {
+     "2023": {
+      "capex": 8325138000000.0,
+      "cash": 7587329000000.0,
+      "cfo": 4278191000000.0,
+      "debt": 46826413000000.0,
+      "equity": 53503752000000.0,
+      "op": -7730313000000.0,
+      "rev": 32765719000000.0
+     },
+     "2024": {
+      "capex": 15945534000000.0,
+      "cash": 11205117000000.0,
+      "cfo": 29795885000000.0,
+      "debt": 45939505000000.0,
+      "equity": 73915704000000.0,
+      "op": 23467319000000.0,
+      "rev": 66192960000000.0
+     },
+     "2025": {
+      "capex": 27518924000000.0,
+      "cash": 14923766000000.0,
+      "cfo": 53373126000000.0,
+      "debt": 55440908000000.0,
+      "equity": 120666751000000.0,
+      "op": 47206319000000.0,
+      "rev": 97146675000000.0
+     }
+    }
+   },
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-17",
+   "source_id": "src-989dcac409ac2e3b",
+   "ticker": "000660.KS",
+   "title": "연간 재무 2025 (DART 사업보고서, 원화)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000635",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "rcept_nos": [
+     "20260317000635"
+    ],
+    "reprt_code": "11011",
+    "shares_as_of": "2025-12-31",
+    "shares_issued": 728002365.0,
+    "shares_outstanding": 701691520.0,
+    "treasury_shares": 26310845.0
+   },
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "financial",
+   "published_at": "2026-03-17",
+   "source_id": "src-1459e0886c566c9a",
+   "ticker": "000660.KS",
+   "title": "보통주 주식수 2025-12-31 (DART)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000635",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": null,
+    "currency": "KRW",
+    "fs_div": "CFS",
+    "last_year": 2022,
+    "period_end": "2022-12-31",
+    "rcept_nos": [
+     "20230321001209"
+    ],
+    "reprt_code": "11011",
+    "years": {
+     "2020": {
+      "capex": 10068662000000.0,
+      "cash": 2975989000000.0,
+      "cfo": 12314571000000.0,
+      "debt": 19264756000000.0,
+      "equity": 51909097000000.0,
+      "op": 5012624000000.0,
+      "rev": 31900418000000.0
+     },
+     "2021": {
+      "capex": 12486635000000.0,
+      "cash": 5057982000000.0,
+      "cfo": 19797648000000.0,
+      "debt": 34155467000000.0,
+      "equity": 62191058000000.0,
+      "op": 12410340000000.0,
+      "rev": 42997792000000.0
+     },
+     "2022": {
+      "capex": 19010261000000.0,
+      "cash": 4977007000000.0,
+      "cfo": 14780517000000.0,
+      "debt": 40580970000000.0,
+      "equity": 63290542000000.0,
+      "op": 6809417000000.0,
+      "rev": 44621568000000.0
+     }
+    }
+   },
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "financial",
+   "published_at": "2023-03-21",
+   "source_id": "src-84a9d5f3069d1734",
+   "ticker": "000660.KS",
+   "title": "연간 재무 2022 (DART 사업보고서, 원화)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230321001209",
+   "verified": false
+  },
+  {
+   "data": {
+    "corp_code": "00164779",
+    "induty_code": "2612"
+   },
+   "fetched_at": "2026-12-25T15:01:30.444955+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-ab7fceb7d2f7de7f",
+   "ticker": "000660.KS",
+   "title": "DART industry classification",
+   "url": "https://opendart.fss.or.kr/guide/main.do",
+   "verified": false
+  }
+ ],
+ "ticker": "000660.KS"
+}
