@@ -4,18 +4,18 @@
    "benchmarks": {
     "VOO": {
      "from": "2026-11-27",
-     "return_pct": 1.56,
+     "return_pct": 2.25,
      "to": "2026-12-24"
     },
     "VT": {
      "from": "2026-11-27",
-     "return_pct": 0.17,
+     "return_pct": 0.85,
      "to": "2026-12-24"
     },
     "since": "2026-11-27"
    },
    "cash_krw": 7303445,
-   "equity_krw": 9978344,
+   "equity_krw": 9989432,
    "fills": 39,
    "history": [
     {
@@ -158,8 +158,8 @@
     },
     {
      "date": "2026-12-25",
-     "equity_krw": 9978344,
-     "return_pct": -0.22,
+     "equity_krw": 9989432,
+     "return_pct": -0.11,
      "valuation_complete": true
     }
    ],
@@ -203,7 +203,7 @@
      "market": "US",
      "shares": 0.3182128670179557,
      "ticker": "ADBE",
-     "value_krw": 88782
+     "value_krw": 89389
     },
     {
      "avg_cost_krw": 888464.2,
@@ -211,7 +211,7 @@
      "market": "US",
      "shares": 1.6883066320480418,
      "ticker": "VOO",
-     "value_krw": 1531902
+     "value_krw": 1542383
     }
    ],
    "receivables_krw": 4632,
@@ -698,7 +698,7 @@
     }
    ],
    "rejects": 9,
-   "return_pct": -0.22,
+   "return_pct": -0.11,
    "skipped_decisions": [
     {
      "decision_id": "claude-claude-2026-12-07-kr-quality-v7-204620-kq-buy-20261208",
@@ -823,7 +823,7 @@
      "range_position": 0.25
     }
    },
-   "vs_voo_pp": -1.78
+   "vs_voo_pp": -2.36
   },
   "gpt": {
    "benchmarks": null,
@@ -1309,17 +1309,17 @@
  "benchmarks": {
   "VOO": {
    "from": "2026-11-27",
-   "return_pct": 1.56,
+   "return_pct": 2.25,
    "to": "2026-12-24"
   },
   "VT": {
    "from": "2026-11-27",
-   "return_pct": 0.17,
+   "return_pct": 0.85,
    "to": "2026-12-24"
   },
   "since": "2026-11-27"
  },
- "generated_at": "2026-12-25T02:45:18.817053+00:00",
+ "generated_at": "2026-12-25T14:43:58.401726+00:00",
  "history": [
   {
    "accounts": {
@@ -1802,8 +1802,8 @@
   {
    "accounts": {
     "claude": {
-     "equity_krw": 9978344,
-     "return_pct": -0.22,
+     "equity_krw": 9989432,
+     "return_pct": -0.11,
      "valuation_complete": true
     },
     "gpt": {
@@ -1818,7 +1818,7 @@
     }
    },
    "date": "2026-12-25",
-   "voo_return_pct": 1.56
+   "voo_return_pct": 2.25
   }
  ]
 }
