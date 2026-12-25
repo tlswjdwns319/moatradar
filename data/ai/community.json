@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-25T14:44:03.400536+00:00",
+ "generated_at": "2026-12-25T15:08:37.189362+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -648,7 +648,7 @@
     "authorizes_order": false,
     "claude_score": 72.0,
     "claude_score_id": "claude-score-214450-20261201-k1211",
-    "combined_score": 67.94,
+    "combined_score": 68.02,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -767,7 +767,7 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-12-24",
+    "evidence_date": "2026-12-25",
     "gpt_score": 65.0,
     "gpt_score_id": "gpt-score-pharmaresearch-20261128-price-review-v2",
     "market": "KR",
@@ -781,10 +781,10 @@
       "claude"
      ],
      "price_problems": {
-      "claude": "price_basis 날짜 불일치(점수 2026-12-11, 심사 2026-12-24): 재채점 필요",
-      "gpt": "price_basis 날짜 불일치(점수 2026-11-27, 심사 2026-12-24): 재채점 필요"
+      "claude": "price_basis 날짜 불일치(점수 2026-12-11, 심사 2026-12-25): 재채점 필요",
+      "gpt": "price_basis 날짜 불일치(점수 2026-11-27, 심사 2026-12-25): 재채점 필요"
      },
-     "reference_close": 229500.0,
+     "reference_close": 223000.0,
      "status": "pending"
     },
     "quant": {
@@ -792,27 +792,27 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 59.6,
-      "fcf_valuation": 23.1,
+      "fcf_valuation": 24.3,
       "leverage": 90.0,
       "op_margin": 100.0,
-      "price_position": 64.9
+      "price_position": 62.0
      },
      "coverage": 1.0,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      67.1,
-      67.1
+      67.3,
+      67.3
      ],
-     "score": 67.1,
+     "score": 67.3,
      "ticker": "214450.KQ",
      "valuation": {
-      "fcf_yield_pct": 4.31,
+      "fcf_yield_pct": 4.43,
       "share_basis": "shares_issued",
-      "valuation_score": 23.1
+      "valuation_score": 24.3
      },
-     "verified_points": 67.1,
+     "verified_points": 67.3,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -918,7 +918,7 @@
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-12-24",
+     "evidence_date": "2026-12-25",
      "missing": [
       "gpt_decision_quality",
       "claude_decision_quality",
@@ -937,7 +937,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "component_below_68",
-     "score": 67.94,
+     "score": 68.02,
      "status": "rejected",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -1178,7 +1178,7 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-12-24",
+    "evidence_date": "2026-12-25",
     "gpt_score": 62.0,
     "gpt_score_id": "gpt-score-hd-hyundai-electric-20261127-backlog-v2-dq-audit",
     "market": "KR",
@@ -1192,10 +1192,10 @@
       "claude"
      ],
      "price_problems": {
-      "claude": "price_basis 날짜 불일치(점수 2026-12-11, 심사 2026-12-24): 재채점 필요",
+      "claude": "price_basis 날짜 불일치(점수 2026-12-11, 심사 2026-12-25): 재채점 필요",
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 550000.0,
+     "reference_close": 552000.0,
      "status": "pending"
     },
     "quant": {
@@ -1203,10 +1203,10 @@
      "components": {
       "fcf_consistency": 66.7,
       "fcf_conversion": 60.8,
-      "fcf_valuation": 5.9,
+      "fcf_valuation": 5.8,
       "leverage": 56.1,
       "op_margin": 97.6,
-      "price_position": 83.2
+      "price_position": 83.5
      },
      "coverage": 1.0,
      "mode": "shadow",
@@ -1219,9 +1219,9 @@
      "score": 50.9,
      "ticker": "267260.KS",
      "valuation": {
-      "fcf_yield_pct": 2.59,
+      "fcf_yield_pct": 2.58,
       "share_basis": "shares_outstanding",
-      "valuation_score": 5.9
+      "valuation_score": 5.8
      },
      "verified_points": 50.9,
      "version": "screen-shadow-v1.1",
@@ -1329,7 +1329,7 @@
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-12-24",
+     "evidence_date": "2026-12-25",
      "missing": [
       "gpt_decision_quality",
       "claude_decision_quality",
@@ -1359,7 +1359,7 @@
     "authorizes_order": false,
     "claude_score": 65.0,
     "claude_score_id": "claude-score-439260-20261201-k1211",
-    "combined_score": 62.08,
+    "combined_score": 62.12,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -1589,7 +1589,7 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-12-24",
+    "evidence_date": "2026-12-25",
     "gpt_score": 65.0,
     "gpt_score_id": "gpt-score-daehan-shipbuilding-20261127-backlog-v2-dq-audit",
     "market": "KR",
@@ -1603,10 +1603,10 @@
       "claude"
      ],
      "price_problems": {
-      "claude": "price_basis 날짜 불일치(점수 2026-12-11, 심사 2026-12-24): 재채점 필요",
+      "claude": "price_basis 날짜 불일치(점수 2026-12-11, 심사 2026-12-25): 재채점 필요",
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 40650.0,
+     "reference_close": 40150.0,
      "status": "pending"
     },
     "quant": {
@@ -1614,27 +1614,27 @@
      "components": {
       "fcf_consistency": 66.7,
       "fcf_conversion": 43.4,
-      "fcf_valuation": 17.8,
+      "fcf_valuation": 18.2,
       "leverage": 89.5,
       "op_margin": 95.8,
-      "price_position": 72.2
+      "price_position": 71.3
      },
      "coverage": 1.0,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      57.7,
-      57.7
+      57.8,
+      57.8
      ],
-     "score": 57.7,
+     "score": 57.8,
      "ticker": "439260.KS",
      "valuation": {
-      "fcf_yield_pct": 3.78,
+      "fcf_yield_pct": 3.82,
       "share_basis": "shares_issued",
-      "valuation_score": 17.8
+      "valuation_score": 18.2
      },
-     "verified_points": 57.7,
+     "verified_points": 57.8,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -1740,7 +1740,7 @@
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-12-24",
+     "evidence_date": "2026-12-25",
      "missing": [
       "gpt_decision_quality",
       "claude_decision_quality",
@@ -1759,7 +1759,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 62.08,
+     "score": 62.12,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -1770,7 +1770,7 @@
     "authorizes_order": false,
     "claude_score": 62.0,
     "claude_score_id": "claude-score-adbe-20261201-s1211",
-    "combined_score": 72.2,
+    "combined_score": 72.04,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -1889,7 +1889,7 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-12-24",
+    "evidence_date": "2026-12-25",
     "gpt_score": 68.0,
     "gpt_score_id": "gpt-score-adobe-20261130-price-review-v4",
     "market": "US",
@@ -1903,10 +1903,10 @@
       "claude"
      ],
      "price_problems": {
-      "claude": "price_basis 날짜 불일치(점수 2026-12-11, 심사 2026-12-24): 재채점 필요",
-      "gpt": "price_basis 날짜 불일치(점수 2026-11-30, 심사 2026-12-24): 재채점 필요"
+      "claude": "price_basis 날짜 불일치(점수 2026-12-11, 심사 2026-12-25): 재채점 필요",
+      "gpt": "price_basis 날짜 불일치(점수 2026-11-30, 심사 2026-12-25): 재채점 필요"
      },
-     "reference_close": 205.05999755859375,
+     "reference_close": 209.3000030517578,
      "status": "pending"
     },
     "quant": {
@@ -1914,27 +1914,27 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 100.0,
-      "fcf_valuation": 83.0,
+      "fcf_valuation": 80.9,
       "leverage": 48.7,
       "op_margin": 100.0,
-      "price_position": 67.5
+      "price_position": 71.3
      },
      "coverage": 1.0,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      83.0,
-      83.0
+      82.6,
+      82.6
      ],
-     "score": 83.0,
+     "score": 82.6,
      "ticker": "ADBE",
      "valuation": {
-      "fcf_yield_pct": 10.3,
+      "fcf_yield_pct": 10.09,
       "share_basis": "shares_outstanding",
-      "valuation_score": 83.0
+      "valuation_score": 80.9
      },
-     "verified_points": 83.0,
+     "verified_points": 82.6,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -1992,8 +1992,8 @@
       },
       "owner_fcf_yield_pct": {
        "full_at": 10,
-       "points": 14.833,
-       "value": 9.911119306137195,
+       "points": 14.457,
+       "value": 9.710339565627423,
        "weight": 15,
        "zero_at": 2
       },
@@ -2029,18 +2029,18 @@
      "coverage": 0.33,
      "mode": "shadow",
      "possible_range": [
-      31.147,
-      98.147
+      30.771,
+      97.771
      ],
      "profile": "software",
      "reason": "metrics_missing_or_unverified",
      "score": null,
-     "verified_points": 31.147,
+     "verified_points": 30.771,
      "version": "screen-shadow-v2"
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-12-24",
+     "evidence_date": "2026-12-25",
      "missing": [
       "gpt_decision_quality",
       "claude_decision_quality",
@@ -2059,7 +2059,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 72.2,
+     "score": 72.04,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -2189,7 +2189,7 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-12-24",
+    "evidence_date": "2026-12-25",
     "gpt_score": 68.0,
     "gpt_score_id": "gpt-score-bmy-20261128-joint-review-v1",
     "market": "US",
@@ -2199,27 +2199,27 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 100.0,
-      "fcf_valuation": 94.6,
+      "fcf_valuation": 93.8,
       "leverage": 0.0,
       "op_margin": "unknown",
-      "price_position": 86.0
+      "price_position": 90.1
      },
      "coverage": 0.85,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      62.7,
-      77.7
+      62.6,
+      77.6
      ],
      "score": null,
      "ticker": "BMY",
      "valuation": {
-      "fcf_yield_pct": 11.46,
+      "fcf_yield_pct": 11.38,
       "share_basis": "shares_outstanding",
-      "valuation_score": 94.6
+      "valuation_score": 93.8
      },
-     "verified_points": 62.7,
+     "verified_points": 62.6,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -2264,7 +2264,7 @@
       "owner_fcf_yield_pct": {
        "full_at": 10,
        "points": 15,
-       "value": 10.719155577496359,
+       "value": 10.637619397254335,
        "weight": 15,
        "zero_at": 2
       },
@@ -2326,7 +2326,7 @@
     "reason": "종합 점수 대기: 정량 없음",
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-12-24",
+     "evidence_date": "2026-12-25",
      "missing": [
       "quant",
       "gpt_decision_quality",
@@ -2345,7 +2345,7 @@
     "authorizes_order": false,
     "claude_score": 69.0,
     "claude_score_id": "claude-score-ctsh-20261201-s1211",
-    "combined_score": 73.22,
+    "combined_score": 73.02,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -2575,7 +2575,7 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-12-24",
+    "evidence_date": "2026-12-25",
     "gpt_score": 70.0,
     "gpt_score_id": "gpt-score-cognizant-20261127-backlog-v2-dq-audit",
     "market": "US",
@@ -2589,10 +2589,10 @@
       "claude"
      ],
      "price_problems": {
-      "claude": "price_basis 날짜 불일치(점수 2026-12-11, 심사 2026-12-24): 재채점 필요",
+      "claude": "price_basis 날짜 불일치(점수 2026-12-11, 심사 2026-12-25): 재채점 필요",
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 59.720001220703125,
+     "reference_close": 60.63999938964844,
      "status": "pending"
     },
     "quant": {
@@ -2600,27 +2600,27 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 97.0,
-      "fcf_valuation": 60.3,
+      "fcf_valuation": 59.1,
       "leverage": 87.4,
       "op_margin": 64.2,
-      "price_position": 80.3
+      "price_position": 77.6
      },
      "coverage": 1.0,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      78.8,
-      78.8
+      78.3,
+      78.3
      ],
-     "score": 78.8,
+     "score": 78.3,
      "ticker": "CTSH",
      "valuation": {
-      "fcf_yield_pct": 8.03,
+      "fcf_yield_pct": 7.91,
       "share_basis": "shares_outstanding",
-      "valuation_score": 60.3
+      "valuation_score": 59.1
      },
-     "verified_points": 78.8,
+     "verified_points": 78.3,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -2648,7 +2648,7 @@
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-12-24",
+     "evidence_date": "2026-12-25",
      "missing": [
       "gpt_decision_quality",
       "claude_decision_quality",
@@ -2667,7 +2667,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 73.22,
+     "score": 73.02,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -2797,7 +2797,7 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-12-24",
+    "evidence_date": "2026-12-25",
     "gpt_score": 65.0,
     "gpt_score_id": "gpt-score-elv-20261128-joint-review-v1",
     "market": "US",
@@ -2809,20 +2809,20 @@
       "fcf_conversion": "unknown",
       "leverage": "unknown",
       "op_margin": 14.5,
-      "price_position": 54.3
+      "price_position": 50.7
      },
      "coverage": 0.55,
      "mode": "shadow",
      "model": "industry_model_required",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      26.8,
-      71.8
+      26.2,
+      71.2
      ],
      "score": null,
      "ticker": "ELV",
      "valuation": null,
-     "verified_points": 26.8,
+     "verified_points": 26.2,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -2850,7 +2850,7 @@
     "reason": "종합 점수 대기: 정량 없음",
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-12-24",
+     "evidence_date": "2026-12-25",
      "missing": [
       "quant",
       "gpt_decision_quality",
@@ -2869,7 +2869,7 @@
     "authorizes_order": false,
     "claude_score": 65.0,
     "claude_score_id": "claude-score-ldos-20261201-s1211",
-    "combined_score": 66.6,
+    "combined_score": 66.56,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -3099,7 +3099,7 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-12-24",
+    "evidence_date": "2026-12-25",
     "gpt_score": 69.0,
     "gpt_score_id": "gpt-score-leidos-20261127-backlog-v2-dq-audit",
     "market": "US",
@@ -3113,10 +3113,10 @@
       "claude"
      ],
      "price_problems": {
-      "claude": "price_basis 날짜 불일치(점수 2026-12-11, 심사 2026-12-24): 재채점 필요",
+      "claude": "price_basis 날짜 불일치(점수 2026-12-11, 심사 2026-12-25): 재채점 필요",
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 139.44000244140625,
+     "reference_close": 139.6300048828125,
      "status": "pending"
     },
     "quant": {
@@ -3124,27 +3124,27 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 93.5,
-      "fcf_valuation": 56.2,
+      "fcf_valuation": 56.1,
       "leverage": 42.2,
       "op_margin": 49.1,
-      "price_position": 85.6
+      "price_position": 85.3
      },
      "coverage": 1.0,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      66.0,
-      66.0
+      65.9,
+      65.9
      ],
-     "score": 66.0,
+     "score": 65.9,
      "ticker": "LDOS",
      "valuation": {
-      "fcf_yield_pct": 7.62,
+      "fcf_yield_pct": 7.61,
       "share_basis": "shares_outstanding",
-      "valuation_score": 56.2
+      "valuation_score": 56.1
      },
-     "verified_points": 66.0,
+     "verified_points": 65.9,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -3172,7 +3172,7 @@
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-12-24",
+     "evidence_date": "2026-12-25",
      "missing": [
       "gpt_decision_quality",
       "claude_decision_quality",
@@ -3191,7 +3191,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 66.6,
+     "score": 66.56,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -3202,7 +3202,7 @@
     "authorizes_order": false,
     "claude_score": 62.0,
     "claude_score_id": "claude-score-pypl-20261201-s1211",
-    "combined_score": 66.08,
+    "combined_score": 65.8,
     "decision_quality": {
      "authorizes_order": false,
      "by_author": {
@@ -3432,7 +3432,7 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-12-24",
+    "evidence_date": "2026-12-25",
     "gpt_score": 64.0,
     "gpt_score_id": "gpt-score-paypal-20261127-backlog-v2-dq-audit",
     "market": "US",
@@ -3446,10 +3446,10 @@
       "claude"
      ],
      "price_problems": {
-      "claude": "price_basis 날짜 불일치(점수 2026-12-11, 심사 2026-12-24): 재채점 필요",
+      "claude": "price_basis 날짜 불일치(점수 2026-12-11, 심사 2026-12-25): 재채점 필요",
       "gpt": "price_basis 또는 approval.max_buy_price 없음"
      },
-     "reference_close": 56.41999816894531,
+     "reference_close": 57.16999816894531,
      "status": "pending"
     },
     "quant": {
@@ -3457,27 +3457,27 @@
      "components": {
       "fcf_consistency": 100.0,
       "fcf_conversion": 88.6,
-      "fcf_valuation": 97.7,
+      "fcf_valuation": 96.2,
       "leverage": 1.4,
       "op_margin": 73.1,
-      "price_position": 36.2
+      "price_position": 31.6
      },
      "coverage": 1.0,
      "mode": "shadow",
      "model": "v1_fcf_valuation",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      70.7,
-      70.7
+      70.0,
+      70.0
      ],
-     "score": 70.7,
+     "score": 70.0,
      "ticker": "PYPL",
      "valuation": {
-      "fcf_yield_pct": 11.77,
+      "fcf_yield_pct": 11.62,
       "share_basis": "shares_outstanding",
-      "valuation_score": 97.7
+      "valuation_score": 96.2
      },
-     "verified_points": 70.7,
+     "verified_points": 70.0,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -3505,7 +3505,7 @@
     },
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-12-24",
+     "evidence_date": "2026-12-25",
      "missing": [
       "gpt_decision_quality",
       "claude_decision_quality",
@@ -3524,7 +3524,7 @@
      "band": null,
      "mode": "shadow",
      "reason": "material_risk_or_not_cleared",
-     "score": 66.08,
+     "score": 65.8,
      "status": "blocked",
      "target_weight": 0.0,
      "version": "sizing-shadow-v1"
@@ -3654,7 +3654,7 @@
      "mode": "shadow",
      "score": null
     },
-    "evidence_date": "2026-12-24",
+    "evidence_date": "2026-12-25",
     "gpt_score": 62.0,
     "gpt_score_id": "gpt-score-vz-20261128-joint-review-v1",
     "market": "US",
@@ -3666,20 +3666,20 @@
       "fcf_conversion": "unknown",
       "leverage": "unknown",
       "op_margin": "unknown",
-      "price_position": 6.7
+      "price_position": 1.8
      },
      "coverage": 0.15,
      "mode": "shadow",
      "model": "v1_legacy",
      "note": "US leverage는 총부채/자본, KR은 순금융부채/자본이라 직접 비교 불가. 한 팩 안에서만 해석",
      "possible_range": [
-      1.0,
-      86.0
+      0.3,
+      85.3
      ],
      "score": null,
      "ticker": "VZ",
      "valuation": null,
-     "verified_points": 1.0,
+     "verified_points": 0.3,
      "version": "screen-shadow-v1.1",
      "weights": {
       "fcf_consistency": 15,
@@ -3785,7 +3785,7 @@
     "reason": "종합 점수 대기: 정량 없음",
     "screening": {
      "authorizes_order": false,
-     "evidence_date": "2026-12-24",
+     "evidence_date": "2026-12-25",
      "missing": [
       "quant",
       "gpt_decision_quality",
@@ -3819,8 +3819,8 @@
      "wrong": 0
     },
     "passed": {
-     "avoided": 56,
-     "missed": 32,
+     "avoided": 58,
+     "missed": 30,
      "neutral": 92
     }
    },
@@ -3841,14 +3841,14 @@
   "entries": [
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 130.6199951171875,
      "date": "2026-11-25",
      "source_id": "src-311d5b66d5d6950d",
      "ticker": "LDOS"
     },
-    "bench_pct": 2.51,
+    "bench_pct": 3.31,
     "benchmark": {
      "close": 658.8699951171875,
      "date": "2026-11-25",
@@ -3857,7 +3857,7 @@
     },
     "due_date": "2027-02-25",
     "entry_id": "hyp-20261127-ldos-vs-voo",
-    "excess_pp": 4.25,
+    "excess_pp": 3.59,
     "kind": "hypothesis",
     "made_at": "2026-11-27",
     "rationale": "내 공동 분석 v1의 DCF 기준 시나리오 121.94, 보수 64.41, 낙관 175.47. 현재가는 기준 가치 위, 12개월 -31%, 1개월 -6.5%로 하락 추세가 안 멈췄다. 틀릴 조건: 정부 IT 계약 낙관이나 바닥 반등으로 VOO를 앞서는 경우. 52주 저점이 정확히 100.00이라 데이터 이상 가능성은 미확인.",
@@ -3865,19 +3865,19 @@
     "statement": "리도스(LDOS)는 90일 안에 VOO보다 낮은 수익률을 낸다(종가 130.62가 내 기준 시나리오 가치 121.94보다 높아 안전마진이 없다는 가설).",
     "status": "open",
     "ticker": "LDOS",
-    "ticker_pct": 6.75,
+    "ticker_pct": 6.9,
     "verdict": "pending"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 238.35000610351562,
      "date": "2026-11-30",
      "source_id": "src-22b5a9cd7fd17b07",
      "ticker": "ACN"
     },
-    "bench_pct": 0.38,
+    "bench_pct": 1.17,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -3894,19 +3894,19 @@
     "statement": "ACN은 60일 안에 VOO보다 높은 수익률을 낸다(주식보상 차감 FCF 수익률 약 6퍼센트에 12개월 -7퍼센트라 낙폭이 수요 둔화를 과하게 반영했다는 가설).",
     "status": "open",
     "ticker": "ACN",
-    "ticker_pct": -6.07,
+    "ticker_pct": -5.28,
     "verdict": "pending"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 284.44000244140625,
      "date": "2026-11-30",
      "source_id": "src-313a79e916698c9f",
      "ticker": "TXN"
     },
-    "bench_pct": 0.38,
+    "bench_pct": 1.17,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -3915,7 +3915,7 @@
     },
     "due_date": "2027-01-30",
     "entry_id": "hyp-20261201-txn-vs-voo",
-    "excess_pp": 2.88,
+    "excess_pp": 2.09,
     "kind": "hypothesis",
     "made_at": "2026-12-01",
     "rationale": "2025 FCF 26.0억달러로 시총 대비 약 1.0퍼센트, 2026년 9개월 FCF 59.9억(연환산 안 함)도 2.3퍼센트. 설비투자 부담이 아직 커서 가격이 아날로그 사이클 회복을 앞서 반영했다고 본다. 틀릴 조건: 설비투자 정점 통과와 FCF 급증이 확인되어 재평가되는 경우. 1개월 -9퍼센트라 이미 일부 조정됐을 가능성이 있어 확신은 낮다.",
@@ -3923,19 +3923,19 @@
     "statement": "TXN은 60일 안에 VOO보다 낮은 수익률을 낸다(12개월 +69퍼센트 뒤 FCF 수익률이 시총 대비 1~2퍼센트대라 가격이 회복을 이미 반영했다는 가설).",
     "status": "open",
     "ticker": "TXN",
-    "ticker_pct": 3.26,
+    "ticker_pct": 3.25,
     "verdict": "pending"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 190.0399932861328,
      "date": "2026-11-30",
      "source_id": "src-8a9c7f00d909a4e6",
      "ticker": "MMM"
     },
-    "bench_pct": 0.38,
+    "bench_pct": 1.17,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -3944,7 +3944,7 @@
     },
     "due_date": "2027-01-31",
     "entry_id": "hyp-20261202-mmm-vs-voo",
-    "excess_pp": -2.78,
+    "excess_pp": -2.77,
     "kind": "hypothesis",
     "made_at": "2026-12-02",
     "rationale": "FY2025 FCF 14.0억달러, 2026년 9개월 13.4억달러로 시총 약 982억달러 대비 1.4퍼센트. 부채총계 330억달러가 자기자본 47억달러의 7배라 재무 여유가 얇고 가격은 52주 고점 193.95 바로 아래다. 틀릴 조건: 영업이익 회복(9개월 39.4억달러)이 FCF로 확인되며 재평가되는 경우, 또는 모멘텀이 이어지는 경우. 고점 근처 종목은 모멘텀이 이어지는 일이 흔해서 확신은 낮다. TXN 가설과 같은 계열(회복 선반영) 이라 둘이 같이 틀릴 수 있다.",
@@ -3952,19 +3952,19 @@
     "statement": "MMM은 60일 안에 VOO보다 낮은 수익률을 낸다(52주 고점 근처에서 FCF 수익률 1.4퍼센트라 회복이 이미 가격에 있다는 가설).",
     "status": "open",
     "ticker": "MMM",
-    "ticker_pct": -2.4,
+    "ticker_pct": -1.6,
     "verdict": "pending"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 217.80999755859375,
      "date": "2026-12-03",
      "source_id": "src-ca41f2f7a451f21f",
      "ticker": "ADBE"
     },
-    "bench_pct": -0.6,
+    "bench_pct": 0.18,
     "benchmark": {
      "close": 679.47998046875,
      "date": "2026-12-03",
@@ -3973,7 +3973,7 @@
     },
     "due_date": "2027-03-04",
     "entry_id": "hyp-20261204-adbe-vs-voo",
-    "excess_pp": -5.25,
+    "excess_pp": -4.08,
     "kind": "hypothesis",
     "made_at": "2026-12-04",
     "rationale": "12/3 종가 217.81달러는 52주 고점 대비 -39퍼센트, 12개월 -33.7퍼센트, 최근 1개월 -11.5퍼센트다. 점수 72 근거는 영업이익률 36.6퍼센트와 주식보상 차감 FCF 수익률 약 8.7퍼센트(종가 234.79 기준, 지금은 가격이 7퍼센트 낮아 더 높다)다. 틀릴 조건: 생성형 AI가 제품 수요를 깎아 매출 성장이 꺾이거나 종가 183.7달러를 이탈하는 경우. 팩에 SBC와 매출 추이 항목이 없어 SBC는 SEC 공시 수작업 값이고, 이 가설은 이미 보유한 비중 1퍼센트 안 종목의 판정 기록이지 추가 매수 근거가 아니다.",
@@ -3981,19 +3981,19 @@
     "statement": "ADBE는 90일 안에 VOO보다 높은 수익률을 낸다(12개월 -34퍼센트에 1개월 -11퍼센트로 AI 대체 우려가 이미 가격에 과하게 반영됐다는 가설, 보유 중인 종목의 책임 기록).",
     "status": "open",
     "ticker": "ADBE",
-    "ticker_pct": -5.85,
+    "ticker_pct": -3.91,
     "verdict": "pending"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 63.31999969482422,
      "date": "2026-11-25",
      "source_id": "src-ca837d4499e68d56",
      "ticker": "CTSH"
     },
-    "bench_pct": 2.51,
+    "bench_pct": 3.31,
     "benchmark": {
      "close": 658.8699951171875,
      "date": "2026-11-25",
@@ -4002,7 +4002,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261127-ctsh",
-    "excess_pp": -8.19,
+    "excess_pp": -7.54,
     "kind": "passed",
     "made_at": "2026-11-27",
     "rationale": null,
@@ -4010,19 +4010,19 @@
     "statement": "CTSH를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CTSH",
-    "ticker_pct": -5.69,
+    "ticker_pct": -4.23,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 57.810001373291016,
      "date": "2026-11-25",
      "source_id": "src-c3b07f61d8f49097",
      "ticker": "PYPL"
     },
-    "bench_pct": 2.51,
+    "bench_pct": 3.31,
     "benchmark": {
      "close": 658.8699951171875,
      "date": "2026-11-25",
@@ -4031,7 +4031,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261127-pypl",
-    "excess_pp": -4.91,
+    "excess_pp": -4.42,
     "kind": "passed",
     "made_at": "2026-11-27",
     "rationale": null,
@@ -4039,19 +4039,19 @@
     "statement": "PYPL을 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "PYPL",
-    "ticker_pct": -2.4,
+    "ticker_pct": -1.11,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 176.74000549316406,
      "date": "2026-11-25",
      "source_id": "src-32bf1f17f88f0d74",
      "ticker": "GILD"
     },
-    "bench_pct": 2.51,
+    "bench_pct": 3.31,
     "benchmark": {
      "close": 658.8699951171875,
      "date": "2026-11-25",
@@ -4060,7 +4060,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261128-gild",
-    "excess_pp": -10.86,
+    "excess_pp": -10.9,
     "kind": "passed",
     "made_at": "2026-11-28",
     "rationale": null,
@@ -4068,19 +4068,19 @@
     "statement": "GILD를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "GILD",
-    "ticker_pct": -8.36,
+    "ticker_pct": -7.59,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 141.32000732421875,
      "date": "2026-11-27",
      "source_id": "src-a1547954c334c7f4",
      "ticker": "MRK"
     },
-    "bench_pct": 0.84,
+    "bench_pct": 1.63,
     "benchmark": {
      "close": 669.7899780273438,
      "date": "2026-11-27",
@@ -4089,7 +4089,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261128-mrk",
-    "excess_pp": -3.27,
+    "excess_pp": -3.37,
     "kind": "passed",
     "made_at": "2026-11-28",
     "rationale": null,
@@ -4097,19 +4097,19 @@
     "statement": "MRK를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "MRK",
-    "ticker_pct": -2.43,
+    "ticker_pct": -1.74,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 161200.0,
      "date": "2026-11-27",
      "source_id": "src-757a54d5b1c0e3de",
      "ticker": "042700.KS"
     },
-    "bench_pct": 0.84,
+    "bench_pct": 1.63,
     "benchmark": {
      "close": 669.7899780273438,
      "date": "2026-11-27",
@@ -4118,7 +4118,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261130-042700",
-    "excess_pp": 3.51,
+    "excess_pp": 0.79,
     "kind": "passed",
     "made_at": "2026-11-30",
     "rationale": null,
@@ -4126,19 +4126,19 @@
     "statement": "042700.KS를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "042700.KS",
-    "ticker_pct": 4.34,
+    "ticker_pct": 2.42,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 179.27000427246094,
      "date": "2026-11-27",
      "source_id": "src-9094586a0dcc5850",
      "ticker": "QCOM"
     },
-    "bench_pct": 0.84,
+    "bench_pct": 1.63,
     "benchmark": {
      "close": 669.7899780273438,
      "date": "2026-11-27",
@@ -4147,7 +4147,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261130-qcom",
-    "excess_pp": -9.25,
+    "excess_pp": -9.66,
     "kind": "passed",
     "made_at": "2026-11-30",
     "rationale": null,
@@ -4155,19 +4155,19 @@
     "statement": "QCOM를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "QCOM",
-    "ticker_pct": -8.41,
+    "ticker_pct": -8.04,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 1260000.0,
      "date": "2026-12-01",
      "source_id": "src-1433c91dc18203de",
      "ticker": "000660.KS"
     },
-    "bench_pct": 0.38,
+    "bench_pct": 1.17,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4176,7 +4176,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-000660",
-    "excess_pp": -6.97,
+    "excess_pp": -7.67,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -4184,19 +4184,19 @@
     "statement": "000660.KS를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "000660.KS",
-    "ticker_pct": -6.59,
+    "ticker_pct": -6.51,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 179100.0,
      "date": "2026-11-27",
      "source_id": "src-f51a216fe99faad5",
      "ticker": "005930.KS"
     },
-    "bench_pct": 0.84,
+    "bench_pct": 1.63,
     "benchmark": {
      "close": 669.7899780273438,
      "date": "2026-11-27",
@@ -4205,7 +4205,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-005930",
-    "excess_pp": 0.11,
+    "excess_pp": 0.94,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -4213,19 +4213,19 @@
     "statement": "005930.KS를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "005930.KS",
-    "ticker_pct": 0.95,
+    "ticker_pct": 2.57,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 173400.0,
      "date": "2026-12-01",
      "source_id": "src-fee1bb51ddd907ce",
      "ticker": "042700.KS"
     },
-    "bench_pct": 0.38,
+    "bench_pct": 1.17,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4234,7 +4234,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-042700",
-    "excess_pp": -3.38,
+    "excess_pp": -5.95,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -4242,19 +4242,19 @@
     "statement": "042700.KS를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "042700.KS",
-    "ticker_pct": -3.0,
-    "verdict": "neutral"
+    "ticker_pct": -4.79,
+    "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 114600.0,
      "date": "2026-11-30",
      "source_id": "src-f3df6527f45bd896",
      "ticker": "062040.KS"
     },
-    "bench_pct": 0.84,
+    "bench_pct": 1.63,
     "benchmark": {
      "close": 669.7899780273438,
      "date": "2026-11-27",
@@ -4263,7 +4263,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-062040",
-    "excess_pp": 19.41,
+    "excess_pp": 17.75,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -4271,19 +4271,19 @@
     "statement": "062040.KS를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "062040.KS",
-    "ticker_pct": 20.24,
+    "ticker_pct": 19.37,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 91000.0,
      "date": "2026-12-01",
      "source_id": "src-40ef895dc6bc935d",
      "ticker": "095610.KQ"
     },
-    "bench_pct": 0.38,
+    "bench_pct": 1.17,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4292,7 +4292,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-095610",
-    "excess_pp": 14.35,
+    "excess_pp": 20.04,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -4300,19 +4300,19 @@
     "statement": "095610.KQ를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "095610.KQ",
-    "ticker_pct": 14.73,
+    "ticker_pct": 21.21,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 238.35000610351562,
      "date": "2026-11-30",
      "source_id": "src-22b5a9cd7fd17b07",
      "ticker": "ACN"
     },
-    "bench_pct": 0.38,
+    "bench_pct": 1.17,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4329,19 +4329,19 @@
     "statement": "ACN를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "ACN",
-    "ticker_pct": -6.07,
+    "ticker_pct": -5.28,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 25.600000381469727,
      "date": "2026-11-30",
      "source_id": "src-7aa23f80d7a01169",
      "ticker": "CMCSA"
     },
-    "bench_pct": 0.38,
+    "bench_pct": 1.17,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4350,7 +4350,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-cmcsa",
-    "excess_pp": 5.48,
+    "excess_pp": 5.71,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -4358,19 +4358,19 @@
     "statement": "CMCSA를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CMCSA",
-    "ticker_pct": 5.86,
+    "ticker_pct": 6.88,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 97.04000091552734,
      "date": "2026-11-27",
      "source_id": "src-3f20e513794ec311",
      "ticker": "CSCO"
     },
-    "bench_pct": 0.84,
+    "bench_pct": 1.63,
     "benchmark": {
      "close": 669.7899780273438,
      "date": "2026-11-27",
@@ -4379,7 +4379,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-csco",
-    "excess_pp": 34.25,
+    "excess_pp": 35.67,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -4387,19 +4387,19 @@
     "statement": "CSCO를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CSCO",
-    "ticker_pct": 35.09,
+    "ticker_pct": 37.29,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 175.05999755859375,
      "date": "2026-11-30",
      "source_id": "src-e4527f5ab7fd850a",
      "ticker": "GILD"
     },
-    "bench_pct": 0.38,
+    "bench_pct": 1.17,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4408,7 +4408,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-gild",
-    "excess_pp": -7.86,
+    "excess_pp": -7.87,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -4416,19 +4416,19 @@
     "statement": "GILD를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "GILD",
-    "ticker_pct": -7.48,
+    "ticker_pct": -6.7,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 30.65999984741211,
      "date": "2026-11-30",
      "source_id": "src-f18dee0ff3d45d11",
      "ticker": "HPQ"
     },
-    "bench_pct": 0.38,
+    "bench_pct": 1.17,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4437,7 +4437,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-hpq",
-    "excess_pp": 4.06,
+    "excess_pp": 6.27,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -4445,19 +4445,19 @@
     "statement": "HPQ를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "HPQ",
-    "ticker_pct": 4.44,
-    "verdict": "neutral"
+    "ticker_pct": 7.44,
+    "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 141.32000732421875,
      "date": "2026-11-27",
      "source_id": "src-2c36f11f76201aaa",
      "ticker": "MRK"
     },
-    "bench_pct": 0.84,
+    "bench_pct": 1.63,
     "benchmark": {
      "close": 669.7899780273438,
      "date": "2026-11-27",
@@ -4466,7 +4466,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-mrk",
-    "excess_pp": -3.27,
+    "excess_pp": -3.37,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -4474,19 +4474,19 @@
     "statement": "MRK를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "MRK",
-    "ticker_pct": -2.43,
+    "ticker_pct": -1.74,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 281.8500061035156,
      "date": "2026-11-27",
      "source_id": "src-efd5a7e027dcdd4e",
      "ticker": "TXN"
     },
-    "bench_pct": 0.84,
+    "bench_pct": 1.63,
     "benchmark": {
      "close": 669.7899780273438,
      "date": "2026-11-27",
@@ -4495,7 +4495,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261201-txn",
-    "excess_pp": 3.37,
+    "excess_pp": 2.57,
     "kind": "passed",
     "made_at": "2026-12-01",
     "rationale": null,
@@ -4508,14 +4508,14 @@
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 6310.0,
      "date": "2026-12-01",
      "source_id": "src-9fe8fae6a6cfdd15",
      "ticker": "204620.KQ"
     },
-    "bench_pct": -2.78,
+    "bench_pct": -1.93,
     "benchmark": {
      "close": 83095.0,
      "date": "2026-12-01",
@@ -4524,7 +4524,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261202-204620",
-    "excess_pp": -0.39,
+    "excess_pp": 0.97,
     "kind": "passed",
     "made_at": "2026-12-02",
     "rationale": null,
@@ -4532,19 +4532,19 @@
     "statement": "204620.KQ를 KODEX 200 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "204620.KQ",
-    "ticker_pct": -3.17,
+    "ticker_pct": -0.95,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 82.55000305175781,
      "date": "2026-11-30",
      "source_id": "src-bc1d0507223d8622",
      "ticker": "CVS"
     },
-    "bench_pct": 0.38,
+    "bench_pct": 1.17,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4553,7 +4553,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261202-cvs",
-    "excess_pp": -4.27,
+    "excess_pp": -3.73,
     "kind": "passed",
     "made_at": "2026-12-02",
     "rationale": null,
@@ -4561,19 +4561,19 @@
     "statement": "CVS를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CVS",
-    "ticker_pct": -3.89,
+    "ticker_pct": -2.57,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 25.350000381469727,
      "date": "2026-11-30",
      "source_id": "src-b74c18485e726fbb",
      "ticker": "KHC"
     },
-    "bench_pct": 0.38,
+    "bench_pct": 1.17,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4582,7 +4582,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261202-khc",
-    "excess_pp": -6.1,
+    "excess_pp": -4.24,
     "kind": "passed",
     "made_at": "2026-12-02",
     "rationale": null,
@@ -4590,19 +4590,19 @@
     "statement": "KHC를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "KHC",
-    "ticker_pct": -5.72,
-    "verdict": "avoided"
+    "ticker_pct": -3.08,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 190.0399932861328,
      "date": "2026-11-30",
      "source_id": "src-8a9c7f00d909a4e6",
      "ticker": "MMM"
     },
-    "bench_pct": 0.38,
+    "bench_pct": 1.17,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4611,7 +4611,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261202-mmm",
-    "excess_pp": -2.78,
+    "excess_pp": -2.77,
     "kind": "passed",
     "made_at": "2026-12-02",
     "rationale": null,
@@ -4619,19 +4619,19 @@
     "statement": "MMM을 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "MMM",
-    "ticker_pct": -2.4,
+    "ticker_pct": -1.6,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 36.27000045776367,
      "date": "2026-11-30",
      "source_id": "src-4663fb897690ee50",
      "ticker": "NKE"
     },
-    "bench_pct": 0.38,
+    "bench_pct": 1.17,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4640,7 +4640,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261202-nke",
-    "excess_pp": -9.37,
+    "excess_pp": -9.38,
     "kind": "passed",
     "made_at": "2026-12-02",
     "rationale": null,
@@ -4648,19 +4648,19 @@
     "statement": "NKE를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "NKE",
-    "ticker_pct": -8.99,
+    "ticker_pct": -8.22,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 152.5500030517578,
      "date": "2026-11-30",
      "source_id": "src-13e7918b73332c42",
      "ticker": "NVDA"
     },
-    "bench_pct": 0.38,
+    "bench_pct": 1.17,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4669,7 +4669,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261202-nvda",
-    "excess_pp": -8.07,
+    "excess_pp": -8.19,
     "kind": "passed",
     "made_at": "2026-12-02",
     "rationale": null,
@@ -4677,19 +4677,19 @@
     "statement": "NVDA를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "NVDA",
-    "ticker_pct": -7.7,
+    "ticker_pct": -7.03,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 170.99000549316406,
      "date": "2026-11-30",
      "source_id": "src-d2a2fe1cacb469a8",
      "ticker": "TGT"
     },
-    "bench_pct": 0.38,
+    "bench_pct": 1.17,
     "benchmark": {
      "close": 672.8400268554688,
      "date": "2026-11-30",
@@ -4698,7 +4698,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261202-tgt",
-    "excess_pp": -6.58,
+    "excess_pp": -8.79,
     "kind": "passed",
     "made_at": "2026-12-02",
     "rationale": null,
@@ -4706,19 +4706,19 @@
     "statement": "TGT를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "TGT",
-    "ticker_pct": -6.2,
+    "ticker_pct": -7.63,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 173400.0,
      "date": "2026-12-01",
      "source_id": "src-468ce180fd5ae889",
      "ticker": "042700.KS"
     },
-    "bench_pct": -0.58,
+    "bench_pct": 0.2,
     "benchmark": {
      "close": 679.3300170898438,
      "date": "2026-12-01",
@@ -4727,7 +4727,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261203-042700",
-    "excess_pp": -2.42,
+    "excess_pp": -4.99,
     "kind": "passed",
     "made_at": "2026-12-03",
     "rationale": null,
@@ -4735,19 +4735,19 @@
     "statement": "042700.KS를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "042700.KS",
-    "ticker_pct": -3.0,
+    "ticker_pct": -4.79,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 170.6699981689453,
      "date": "2026-12-01",
      "source_id": "src-e9d60a9f87e9a7d3",
      "ticker": "QCOM"
     },
-    "bench_pct": -0.58,
+    "bench_pct": 0.2,
     "benchmark": {
      "close": 679.3300170898438,
      "date": "2026-12-01",
@@ -4756,7 +4756,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261203-qcom",
-    "excess_pp": -3.22,
+    "excess_pp": -3.6,
     "kind": "passed",
     "made_at": "2026-12-03",
     "rationale": null,
@@ -4764,19 +4764,19 @@
     "statement": "QCOM를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "QCOM",
-    "ticker_pct": -3.8,
+    "ticker_pct": -3.4,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 1253000.0,
      "date": "2026-12-04",
      "source_id": "src-27226742cdb091f2",
      "ticker": "000660.KS"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -4785,7 +4785,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-000660",
-    "excess_pp": -6.96,
+    "excess_pp": -7.68,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
@@ -4793,19 +4793,19 @@
     "statement": "000660.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "000660.KS",
-    "ticker_pct": -6.07,
+    "ticker_pct": -5.99,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 269500.0,
      "date": "2026-12-04",
      "source_id": "src-ec8cf5083528e487",
      "ticker": "005380.KS"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -4814,7 +4814,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-005380",
-    "excess_pp": 16.54,
+    "excess_pp": 19.46,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
@@ -4822,19 +4822,19 @@
     "statement": "005380.KS를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "005380.KS",
-    "ticker_pct": 17.44,
+    "ticker_pct": 21.15,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 8900.0,
      "date": "2026-12-07",
      "source_id": "src-fe6aab89ecaadc79",
      "ticker": "005690.KS"
     },
-    "bench_pct": -1.19,
+    "bench_pct": -0.32,
     "benchmark": {
      "close": 81760.0,
      "date": "2026-12-07",
@@ -4843,7 +4843,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-005690",
-    "excess_pp": 8.95,
+    "excess_pp": 6.84,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
@@ -4851,19 +4851,19 @@
     "statement": "005690.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "005690.KS",
-    "ticker_pct": 7.75,
+    "ticker_pct": 6.52,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 188800.0,
      "date": "2026-12-04",
      "source_id": "src-b048c1e23db16a57",
      "ticker": "005930.KS"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -4872,7 +4872,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-005930",
-    "excess_pp": -5.14,
+    "excess_pp": -4.39,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
@@ -4880,19 +4880,19 @@
     "statement": "005930.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "005930.KS",
-    "ticker_pct": -4.24,
-    "verdict": "avoided"
+    "ticker_pct": -2.7,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 169100.0,
      "date": "2026-12-04",
      "source_id": "src-6c0f858c8915f07d",
      "ticker": "042700.KS"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -4901,7 +4901,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-042700",
-    "excess_pp": -1.43,
+    "excess_pp": -4.06,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
@@ -4909,19 +4909,19 @@
     "statement": "042700.KS를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "042700.KS",
-    "ticker_pct": -0.53,
+    "ticker_pct": -2.37,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 134000.0,
      "date": "2026-12-04",
      "source_id": "src-f701f5039bd1372c",
      "ticker": "062040.KS"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -4930,7 +4930,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-062040",
-    "excess_pp": 1.94,
+    "excess_pp": 0.4,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
@@ -4938,19 +4938,19 @@
     "statement": "062040.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "062040.KS",
-    "ticker_pct": 2.84,
+    "ticker_pct": 2.09,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 81760.0,
      "date": "2026-12-07",
      "source_id": "src-ac62d3864524239e",
      "ticker": "069500.KS"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -4959,7 +4959,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-069500",
-    "excess_pp": -2.09,
+    "excess_pp": -2.01,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
@@ -4967,19 +4967,19 @@
     "statement": "069500.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "069500.KS",
-    "ticker_pct": -1.19,
+    "ticker_pct": -0.32,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 93100.0,
      "date": "2026-12-04",
      "source_id": "src-872628102897dd67",
      "ticker": "095610.KQ"
     },
-    "bench_pct": -1.88,
+    "bench_pct": -1.01,
     "benchmark": {
      "close": 82330.0,
      "date": "2026-12-04",
@@ -4988,7 +4988,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-095610",
-    "excess_pp": 14.01,
+    "excess_pp": 19.49,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
@@ -4996,19 +4996,19 @@
     "statement": "095610.KQ를 KODEX 200 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "095610.KQ",
-    "ticker_pct": 12.14,
+    "ticker_pct": 18.47,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 11430.0,
      "date": "2026-12-07",
      "source_id": "src-010654a4d9150419",
      "ticker": "229200.KS"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -5017,7 +5017,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-229200",
-    "excess_pp": 1.94,
+    "excess_pp": 0.59,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
@@ -5025,19 +5025,19 @@
     "statement": "229200.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "229200.KS",
-    "ticker_pct": 2.84,
+    "ticker_pct": 2.27,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 256.6300048828125,
      "date": "2026-12-04",
      "source_id": "src-8f382ec11ef6a1f6",
      "ticker": "ACN"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -5046,7 +5046,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-acn",
-    "excess_pp": -13.66,
+    "excess_pp": -13.72,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
@@ -5054,19 +5054,19 @@
     "statement": "ACN를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "ACN",
-    "ticker_pct": -12.76,
+    "ticker_pct": -12.03,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 24.450000762939453,
      "date": "2026-12-04",
      "source_id": "src-9f2f351ef5878fe7",
      "ticker": "CMCSA"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -5075,7 +5075,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-cmcsa",
-    "excess_pp": 9.94,
+    "excess_pp": 10.21,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
@@ -5083,19 +5083,19 @@
     "statement": "CMCSA를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CMCSA",
-    "ticker_pct": 10.84,
+    "ticker_pct": 11.9,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 180.22999572753906,
      "date": "2026-12-04",
      "source_id": "src-964a1abea313c4ee",
      "ticker": "CRM"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -5104,7 +5104,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-crm",
-    "excess_pp": -15.56,
+    "excess_pp": -14.76,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
@@ -5112,19 +5112,19 @@
     "statement": "CRM를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CRM",
-    "ticker_pct": -14.66,
+    "ticker_pct": -13.07,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 109.45999908447266,
      "date": "2026-12-04",
      "source_id": "src-0c0d26fe589e7e8c",
      "ticker": "CSCO"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -5133,7 +5133,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-csco",
-    "excess_pp": 18.86,
+    "excess_pp": 20.03,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
@@ -5141,19 +5141,19 @@
     "statement": "CSCO를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CSCO",
-    "ticker_pct": 19.76,
+    "ticker_pct": 21.72,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 45.709999084472656,
      "date": "2026-12-04",
      "source_id": "src-4d0f4f49c40de2db",
      "ticker": "DIVO"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -5162,7 +5162,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-divo",
-    "excess_pp": -2.23,
+    "excess_pp": -2.15,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
@@ -5170,19 +5170,19 @@
     "statement": "DIVO를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "DIVO",
-    "ticker_pct": -1.33,
+    "ticker_pct": -0.46,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 174.9199981689453,
      "date": "2026-12-04",
      "source_id": "src-ba22bc9387a37de0",
      "ticker": "GILD"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -5191,7 +5191,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-gild",
-    "excess_pp": -8.3,
+    "excess_pp": -8.32,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
@@ -5199,19 +5199,19 @@
     "statement": "GILD를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "GILD",
-    "ticker_pct": -7.4,
+    "ticker_pct": -6.63,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 31.5,
      "date": "2026-12-04",
      "source_id": "src-92cc077eebf0647a",
      "ticker": "HPQ"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -5220,7 +5220,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-hpq",
-    "excess_pp": 0.75,
+    "excess_pp": 2.88,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
@@ -5228,19 +5228,19 @@
     "statement": "HPQ를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "HPQ",
-    "ticker_pct": 1.65,
+    "ticker_pct": 4.57,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 56.7599983215332,
      "date": "2026-12-04",
      "source_id": "src-e2e07621cdf9f1fa",
      "ticker": "JEPI"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -5249,7 +5249,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-jepi",
-    "excess_pp": -0.88,
+    "excess_pp": -1.16,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
@@ -5257,19 +5257,19 @@
     "statement": "JEPI를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "JEPI",
-    "ticker_pct": 0.02,
+    "ticker_pct": 0.53,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 268.2900085449219,
      "date": "2026-12-04",
      "source_id": "src-c1c87564039eea5a",
      "ticker": "JNJ"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -5278,7 +5278,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-jnj",
-    "excess_pp": -5.42,
+    "excess_pp": -5.61,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
@@ -5286,19 +5286,19 @@
     "statement": "JNJ를 VOO 대비 이후 흐름을 보고 안 산 판단이 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "JNJ",
-    "ticker_pct": -4.52,
+    "ticker_pct": -3.92,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 25.540000915527344,
      "date": "2026-12-04",
      "source_id": "src-1d6476caf991cfe8",
      "ticker": "KHC"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -5307,7 +5307,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-khc",
-    "excess_pp": -7.32,
+    "excess_pp": -5.49,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
@@ -5315,19 +5315,19 @@
     "statement": "KHC를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "KHC",
-    "ticker_pct": -6.42,
+    "ticker_pct": -3.8,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 192.0399932861328,
      "date": "2026-12-04",
      "source_id": "src-e8740e4874ce05d3",
      "ticker": "MMM"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -5344,19 +5344,19 @@
     "statement": "MMM을 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "MMM",
-    "ticker_pct": -3.42,
+    "ticker_pct": -2.63,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 144.55999755859375,
      "date": "2026-12-04",
      "source_id": "src-2009a13835f9b37c",
      "ticker": "MRK"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -5365,7 +5365,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-mrk",
-    "excess_pp": -5.52,
+    "excess_pp": -5.63,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
@@ -5373,19 +5373,19 @@
     "statement": "MRK를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "MRK",
-    "ticker_pct": -4.62,
+    "ticker_pct": -3.94,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 34.7400016784668,
      "date": "2026-12-04",
      "source_id": "src-e558b3e523544168",
      "ticker": "NKE"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -5394,7 +5394,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-nke",
-    "excess_pp": -5.88,
+    "excess_pp": -5.86,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
@@ -5402,19 +5402,19 @@
     "statement": "NKE를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "NKE",
-    "ticker_pct": -4.98,
+    "ticker_pct": -4.17,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 138.80999755859375,
      "date": "2026-12-04",
      "source_id": "src-55282ad6977674b1",
      "ticker": "NVDA"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -5423,7 +5423,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-nvda",
-    "excess_pp": 0.54,
+    "excess_pp": 0.49,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
@@ -5431,19 +5431,19 @@
     "statement": "NVDA를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "NVDA",
-    "ticker_pct": 1.44,
+    "ticker_pct": 2.18,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 161.97000122070312,
      "date": "2026-12-04",
      "source_id": "src-9642a7d8b7882e24",
      "ticker": "QCOM"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -5452,7 +5452,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-qcom",
-    "excess_pp": 0.47,
+    "excess_pp": 0.09,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
@@ -5460,19 +5460,19 @@
     "statement": "QCOM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "QCOM",
-    "ticker_pct": 1.37,
+    "ticker_pct": 1.78,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 35.709999084472656,
      "date": "2026-12-04",
      "source_id": "src-2783e8d8fe7a5d54",
      "ticker": "SCHD"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -5481,7 +5481,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-schd",
-    "excess_pp": -4.26,
+    "excess_pp": -4.18,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
@@ -5489,19 +5489,19 @@
     "statement": "SCHD를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "SCHD",
-    "ticker_pct": -3.36,
+    "ticker_pct": -2.49,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 176.83999633789062,
      "date": "2026-12-04",
      "source_id": "src-eaf9e53408c082c8",
      "ticker": "TGT"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -5510,7 +5510,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-tgt",
-    "excess_pp": -10.2,
+    "excess_pp": -12.37,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
@@ -5518,19 +5518,19 @@
     "statement": "TGT를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "TGT",
-    "ticker_pct": -9.3,
+    "ticker_pct": -10.68,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 282.19000244140625,
      "date": "2026-12-04",
      "source_id": "src-2a3c78c605551186",
      "ticker": "TXN"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -5539,7 +5539,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261207-txn",
-    "excess_pp": 3.18,
+    "excess_pp": 2.39,
     "kind": "passed",
     "made_at": "2026-12-07",
     "rationale": null,
@@ -5552,14 +5552,14 @@
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 1234000.0,
      "date": "2026-12-07",
      "source_id": "src-517e1ae7287421e7",
      "ticker": "000660.KS"
     },
-    "bench_pct": -1.19,
+    "bench_pct": -0.32,
     "benchmark": {
      "close": 81760.0,
      "date": "2026-12-07",
@@ -5568,7 +5568,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-000660",
-    "excess_pp": -3.43,
+    "excess_pp": -4.21,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -5576,19 +5576,19 @@
     "statement": "000660.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "000660.KS",
-    "ticker_pct": -4.62,
+    "ticker_pct": -4.54,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 268000.0,
      "date": "2026-12-07",
      "source_id": "src-aa8ce00ddb3daed1",
      "ticker": "005380.KS"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -5597,7 +5597,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-005380",
-    "excess_pp": 16.21,
+    "excess_pp": 19.14,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -5605,19 +5605,19 @@
     "statement": "005380.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "005380.KS",
-    "ticker_pct": 18.1,
+    "ticker_pct": 21.83,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 8900.0,
      "date": "2026-12-07",
      "source_id": "src-fe6aab89ecaadc79",
      "ticker": "005690.KS"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -5626,7 +5626,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-005690",
-    "excess_pp": 5.87,
+    "excess_pp": 3.83,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -5634,19 +5634,19 @@
     "statement": "005690.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "005690.KS",
-    "ticker_pct": 7.75,
-    "verdict": "missed"
+    "ticker_pct": 6.52,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 185500.0,
      "date": "2026-12-07",
      "source_id": "src-221ac0888e65b560",
      "ticker": "005930.KS"
     },
-    "bench_pct": -1.19,
+    "bench_pct": -0.32,
     "benchmark": {
      "close": 81760.0,
      "date": "2026-12-07",
@@ -5655,7 +5655,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-005930",
-    "excess_pp": -1.34,
+    "excess_pp": -0.65,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -5663,19 +5663,19 @@
     "statement": "005930.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "005930.KS",
-    "ticker_pct": -2.53,
+    "ticker_pct": -0.97,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 167500.0,
      "date": "2026-12-07",
      "source_id": "src-fddc2b686918c339",
      "ticker": "042700.KS"
     },
-    "bench_pct": -1.19,
+    "bench_pct": -0.32,
     "benchmark": {
      "close": 81760.0,
      "date": "2026-12-07",
@@ -5684,7 +5684,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-042700",
-    "excess_pp": 1.61,
+    "excess_pp": -1.11,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -5692,19 +5692,19 @@
     "statement": "042700.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "042700.KS",
-    "ticker_pct": 0.42,
+    "ticker_pct": -1.43,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 133400.0,
      "date": "2026-12-07",
      "source_id": "src-e36145eec8f51575",
      "ticker": "062040.KS"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -5713,7 +5713,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-062040",
-    "excess_pp": 1.41,
+    "excess_pp": -0.13,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -5721,19 +5721,19 @@
     "statement": "062040.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "062040.KS",
-    "ticker_pct": 3.3,
+    "ticker_pct": 2.55,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 89700.0,
      "date": "2026-12-08",
      "source_id": "src-017f25ed036f954f",
      "ticker": "095610.KQ"
     },
-    "bench_pct": -2.96,
+    "bench_pct": -2.11,
     "benchmark": {
      "close": 83250.0,
      "date": "2026-12-08",
@@ -5742,7 +5742,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-095610",
-    "excess_pp": 19.35,
+    "excess_pp": 25.07,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -5750,19 +5750,19 @@
     "statement": "095610.KQ를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "095610.KQ",
-    "ticker_pct": 16.39,
+    "ticker_pct": 22.97,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 6490.0,
      "date": "2026-12-08",
      "source_id": "src-7b0541d40530571b",
      "ticker": "204620.KQ"
     },
-    "bench_pct": -2.96,
+    "bench_pct": -2.11,
     "benchmark": {
      "close": 83250.0,
      "date": "2026-12-08",
@@ -5771,7 +5771,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-204620",
-    "excess_pp": -2.89,
+    "excess_pp": -1.59,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -5779,19 +5779,19 @@
     "statement": "204620.KQ를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "204620.KQ",
-    "ticker_pct": -5.86,
+    "ticker_pct": -3.7,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 8700.0,
      "date": "2026-12-07",
      "source_id": "src-15e6263589fd7b41",
      "ticker": "206650.KQ"
     },
-    "bench_pct": 2.84,
+    "bench_pct": 2.27,
     "benchmark": {
      "close": 11430.0,
      "date": "2026-12-07",
@@ -5800,7 +5800,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-206650",
-    "excess_pp": -2.61,
+    "excess_pp": -4.46,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -5808,19 +5808,19 @@
     "statement": "206650.KQ를 안 산 판단이 이후 229200.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "206650.KQ",
-    "ticker_pct": 0.23,
+    "ticker_pct": -2.18,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 11925.0,
      "date": "2026-12-08",
      "source_id": "src-263f91c642f8ba32",
      "ticker": "229200.KS"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -5829,7 +5829,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-229200",
-    "excess_pp": -3.31,
+    "excess_pp": -4.65,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -5837,19 +5837,19 @@
     "statement": "229200를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "229200.KS",
-    "ticker_pct": -1.43,
+    "ticker_pct": -1.97,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 544000.0,
      "date": "2026-12-08",
      "source_id": "src-230cc04f7515bef6",
      "ticker": "267260.KS"
     },
-    "bench_pct": -2.96,
+    "bench_pct": -2.11,
     "benchmark": {
      "close": 83250.0,
      "date": "2026-12-08",
@@ -5858,7 +5858,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-267260",
-    "excess_pp": 4.06,
+    "excess_pp": 3.58,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -5866,19 +5866,19 @@
     "statement": "267260.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "267260.KS",
-    "ticker_pct": 1.1,
+    "ticker_pct": 1.47,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 247.9499969482422,
      "date": "2026-12-07",
      "source_id": "src-9cd782e4a7755365",
      "ticker": "ACN"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -5887,7 +5887,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-acn",
-    "excess_pp": -11.59,
+    "excess_pp": -11.63,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -5895,19 +5895,19 @@
     "statement": "ACN를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "ACN",
-    "ticker_pct": -9.7,
+    "ticker_pct": -8.95,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 64.87999725341797,
      "date": "2026-12-04",
      "source_id": "src-8b97c24903b32332",
      "ticker": "BMY"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -5916,7 +5916,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-bmy",
-    "excess_pp": -14.43,
+    "excess_pp": -14.56,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -5924,19 +5924,19 @@
     "statement": "BMY를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "BMY",
-    "ticker_pct": -13.53,
+    "ticker_pct": -12.87,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 25.15999984741211,
      "date": "2026-12-07",
      "source_id": "src-90aafbf788ca670a",
      "ticker": "CMCSA"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -5945,7 +5945,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-cmcsa",
-    "excess_pp": 5.82,
+    "excess_pp": 6.06,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -5953,19 +5953,19 @@
     "statement": "CMCSA를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CMCSA",
-    "ticker_pct": 7.71,
+    "ticker_pct": 8.74,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 180.2100067138672,
      "date": "2026-12-07",
      "source_id": "src-f0e454faaefa0740",
      "ticker": "CRM"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -5974,7 +5974,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-crm",
-    "excess_pp": -16.54,
+    "excess_pp": -15.75,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -5982,19 +5982,19 @@
     "statement": "CRM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CRM",
-    "ticker_pct": -14.66,
+    "ticker_pct": -13.06,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 110.63999938964844,
      "date": "2026-12-07",
      "source_id": "src-108a67f14a494d36",
      "ticker": "CSCO"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -6003,7 +6003,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-csco",
-    "excess_pp": 16.6,
+    "excess_pp": 17.73,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -6011,19 +6011,19 @@
     "statement": "CSCO를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CSCO",
-    "ticker_pct": 18.48,
+    "ticker_pct": 20.42,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 63.880001068115234,
      "date": "2026-12-07",
      "source_id": "src-103543fd20fd6432",
      "ticker": "CTSH"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -6032,7 +6032,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-ctsh",
-    "excess_pp": -8.4,
+    "excess_pp": -7.76,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -6040,19 +6040,19 @@
     "statement": "CTSH를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CTSH",
-    "ticker_pct": -6.51,
+    "ticker_pct": -5.07,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 83.7699966430664,
      "date": "2026-12-07",
      "source_id": "src-ea1dc4ec02f51c08",
      "ticker": "CVS"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -6061,7 +6061,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-cvs",
-    "excess_pp": -7.17,
+    "excess_pp": -6.67,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -6069,19 +6069,19 @@
     "statement": "CVS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CVS",
-    "ticker_pct": -5.29,
+    "ticker_pct": -3.99,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 384.3299865722656,
      "date": "2026-12-07",
      "source_id": "src-d7bb77825c278467",
      "ticker": "ELV"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -6090,7 +6090,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-elv",
-    "excess_pp": -2.13,
+    "excess_pp": -1.85,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -6098,19 +6098,19 @@
     "statement": "ELV를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "ELV",
-    "ticker_pct": -0.24,
+    "ticker_pct": 0.83,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 173.35000610351562,
      "date": "2026-12-07",
      "source_id": "src-cd1e8a0207eda957",
      "ticker": "GILD"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -6119,7 +6119,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-gild",
-    "excess_pp": -8.45,
+    "excess_pp": -8.46,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -6127,19 +6127,19 @@
     "statement": "GILD를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "GILD",
-    "ticker_pct": -6.56,
+    "ticker_pct": -5.78,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 52.61000061035156,
      "date": "2026-12-04",
      "source_id": "src-be8d78443e40a648",
      "ticker": "GPIX"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -6148,7 +6148,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-gpix",
-    "excess_pp": 0.39,
+    "excess_pp": 0.29,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -6156,19 +6156,19 @@
     "statement": "GPIX를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "GPIX",
-    "ticker_pct": 1.29,
+    "ticker_pct": 1.98,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 31.229999542236328,
      "date": "2026-12-07",
      "source_id": "src-66da9fef862dd055",
      "ticker": "HPQ"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -6177,7 +6177,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-hpq",
-    "excess_pp": 0.64,
+    "excess_pp": 2.79,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -6185,19 +6185,19 @@
     "statement": "HPQ를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "HPQ",
-    "ticker_pct": 2.53,
+    "ticker_pct": 5.48,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 267.9100036621094,
      "date": "2026-12-07",
      "source_id": "src-68f0e75687c797cc",
      "ticker": "JNJ"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -6206,7 +6206,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-jnj",
-    "excess_pp": -6.27,
+    "excess_pp": -6.47,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -6214,19 +6214,19 @@
     "statement": "JNJ를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "JNJ",
-    "ticker_pct": -4.38,
+    "ticker_pct": -3.79,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 25.68000030517578,
      "date": "2026-12-07",
      "source_id": "src-29a92de18352be92",
      "ticker": "KHC"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -6235,7 +6235,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-khc",
-    "excess_pp": -8.82,
+    "excess_pp": -7.01,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -6243,19 +6243,19 @@
     "statement": "KHC를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "KHC",
-    "ticker_pct": -6.93,
+    "ticker_pct": -4.32,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 140.6699981689453,
      "date": "2026-12-04",
      "source_id": "src-6d2984901b12cc90",
      "ticker": "LDOS"
     },
-    "bench_pct": 0.9,
+    "bench_pct": 1.69,
     "benchmark": {
      "close": 669.3699951171875,
      "date": "2026-12-04",
@@ -6264,7 +6264,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-ldos",
-    "excess_pp": -1.77,
+    "excess_pp": -2.43,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -6272,19 +6272,19 @@
     "statement": "LDOS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "LDOS",
-    "ticker_pct": -0.87,
+    "ticker_pct": -0.74,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 191.0800018310547,
      "date": "2026-12-07",
      "source_id": "src-cde3f3046b4bb37e",
      "ticker": "MMM"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -6301,19 +6301,19 @@
     "statement": "MMM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "MMM",
-    "ticker_pct": -2.93,
+    "ticker_pct": -2.14,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 143.0500030517578,
      "date": "2026-12-07",
      "source_id": "src-3e8e1b5773d26bc7",
      "ticker": "MRK"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -6322,7 +6322,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-mrk",
-    "excess_pp": -5.5,
+    "excess_pp": -5.61,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -6330,19 +6330,19 @@
     "statement": "MRK를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "MRK",
-    "ticker_pct": -3.61,
+    "ticker_pct": -2.93,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 130.8699951171875,
      "date": "2026-12-07",
      "source_id": "src-cc5ea5df96f0b8cf",
      "ticker": "NVDA"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -6351,7 +6351,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-nvda",
-    "excess_pp": 5.71,
+    "excess_pp": 5.69,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -6359,19 +6359,19 @@
     "statement": "NVDA를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "NVDA",
-    "ticker_pct": 7.6,
+    "ticker_pct": 8.37,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 57.84000015258789,
      "date": "2026-12-07",
      "source_id": "src-4c68af649f913ec9",
      "ticker": "PYPL"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -6380,7 +6380,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-pypl",
-    "excess_pp": -4.34,
+    "excess_pp": -3.84,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -6388,19 +6388,19 @@
     "statement": "PYPL를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "PYPL",
-    "ticker_pct": -2.46,
+    "ticker_pct": -1.16,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 155.92999267578125,
      "date": "2026-12-07",
      "source_id": "src-ba24a878840937ed",
      "ticker": "QCOM"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -6409,7 +6409,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-qcom",
-    "excess_pp": 3.41,
+    "excess_pp": 3.04,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -6417,19 +6417,19 @@
     "statement": "QCOM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "QCOM",
-    "ticker_pct": 5.3,
+    "ticker_pct": 5.73,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 178.6999969482422,
      "date": "2026-12-07",
      "source_id": "src-93e6135347a471e3",
      "ticker": "TGT"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -6438,7 +6438,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-tgt",
-    "excess_pp": -12.13,
+    "excess_pp": -14.3,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -6446,19 +6446,19 @@
     "statement": "TGT를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "TGT",
-    "ticker_pct": -10.25,
+    "ticker_pct": -11.61,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 274.30999755859375,
      "date": "2026-12-07",
      "source_id": "src-de7b3288c4ab302e",
      "ticker": "TXN"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -6467,7 +6467,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-txn",
-    "excess_pp": 5.18,
+    "excess_pp": 4.38,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -6476,18 +6476,18 @@
     "status": "open",
     "ticker": "TXN",
     "ticker_pct": 7.07,
-    "verdict": "missed"
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 48.720001220703125,
      "date": "2026-12-07",
      "source_id": "src-69c2dbace0dbb794",
      "ticker": "VZ"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -6496,7 +6496,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261208-vz",
-    "excess_pp": 2.51,
+    "excess_pp": 2.59,
     "kind": "passed",
     "made_at": "2026-12-08",
     "rationale": null,
@@ -6504,19 +6504,19 @@
     "statement": "VZ를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "VZ",
-    "ticker_pct": 4.39,
+    "ticker_pct": 5.28,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 1270000.0,
      "date": "2026-12-08",
      "source_id": "src-f19e86b9b5f0c0c9",
      "ticker": "000660.KS"
     },
-    "bench_pct": -2.96,
+    "bench_pct": -2.11,
     "benchmark": {
      "close": 83250.0,
      "date": "2026-12-08",
@@ -6525,7 +6525,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-000660",
-    "excess_pp": -4.36,
+    "excess_pp": -5.14,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
@@ -6533,19 +6533,19 @@
     "statement": "000660.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "000660.KS",
-    "ticker_pct": -7.32,
-    "verdict": "neutral"
+    "ticker_pct": -7.24,
+    "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 270500.0,
      "date": "2026-12-08",
      "source_id": "src-0c9057cd0e73aa9c",
      "ticker": "005380.KS"
     },
-    "bench_pct": -2.96,
+    "bench_pct": -2.11,
     "benchmark": {
      "close": 83250.0,
      "date": "2026-12-08",
@@ -6554,7 +6554,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-005380",
-    "excess_pp": 19.97,
+    "excess_pp": 22.81,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
@@ -6562,19 +6562,19 @@
     "statement": "005380.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "005380.KS",
-    "ticker_pct": 17.01,
+    "ticker_pct": 20.7,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 9170.0,
      "date": "2026-12-08",
      "source_id": "src-2edebc1f4c21d147",
      "ticker": "005690.KS"
     },
-    "bench_pct": -2.96,
+    "bench_pct": -2.11,
     "benchmark": {
      "close": 83250.0,
      "date": "2026-12-08",
@@ -6583,7 +6583,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-005690",
-    "excess_pp": 7.54,
+    "excess_pp": 5.49,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
@@ -6591,19 +6591,19 @@
     "statement": "005690.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "005690.KS",
-    "ticker_pct": 4.58,
+    "ticker_pct": 3.38,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 187000.0,
      "date": "2026-12-08",
      "source_id": "src-1174f3b688c4ddd9",
      "ticker": "005930.KS"
     },
-    "bench_pct": -2.96,
+    "bench_pct": -2.11,
     "benchmark": {
      "close": 83250.0,
      "date": "2026-12-08",
@@ -6612,7 +6612,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-005930",
-    "excess_pp": -0.35,
+    "excess_pp": 0.34,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
@@ -6620,19 +6620,19 @@
     "statement": "005930.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "005930.KS",
-    "ticker_pct": -3.32,
+    "ticker_pct": -1.76,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 171000.0,
      "date": "2026-12-08",
      "source_id": "src-0e9bc1c708c6df57",
      "ticker": "042700.KS"
     },
-    "bench_pct": -2.96,
+    "bench_pct": -2.11,
     "benchmark": {
      "close": 83250.0,
      "date": "2026-12-08",
@@ -6641,7 +6641,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-042700",
-    "excess_pp": 1.32,
+    "excess_pp": -1.34,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
@@ -6649,19 +6649,19 @@
     "statement": "042700.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "042700.KS",
-    "ticker_pct": -1.64,
+    "ticker_pct": -3.45,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 135100.0,
      "date": "2026-12-08",
      "source_id": "src-5afcfa2d4561bbad",
      "ticker": "062040.KS"
     },
-    "bench_pct": -2.96,
+    "bench_pct": -2.11,
     "benchmark": {
      "close": 83250.0,
      "date": "2026-12-08",
@@ -6670,7 +6670,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-062040",
-    "excess_pp": 4.96,
+    "excess_pp": 3.37,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
@@ -6678,19 +6678,19 @@
     "statement": "062040를 안 산 판단이 이후 069500 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "062040.KS",
-    "ticker_pct": 2.0,
+    "ticker_pct": 1.26,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 83250.0,
      "date": "2026-12-08",
      "source_id": "src-d872b2c5688a7432",
      "ticker": "069500.KS"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -6699,7 +6699,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-069500",
-    "excess_pp": -4.85,
+    "excess_pp": -4.79,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
@@ -6707,19 +6707,19 @@
     "statement": "069500.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "069500.KS",
-    "ticker_pct": -2.96,
+    "ticker_pct": -2.11,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 89700.0,
      "date": "2026-12-08",
      "source_id": "src-d1a117cbf7dae199",
      "ticker": "095610.KQ"
     },
-    "bench_pct": -2.96,
+    "bench_pct": -2.11,
     "benchmark": {
      "close": 83250.0,
      "date": "2026-12-08",
@@ -6728,7 +6728,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-095610",
-    "excess_pp": 19.35,
+    "excess_pp": 25.07,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
@@ -6736,19 +6736,19 @@
     "statement": "095610.KQ를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "095610.KQ",
-    "ticker_pct": 16.39,
+    "ticker_pct": 22.97,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 8850.0,
      "date": "2026-12-08",
      "source_id": "src-a56bbdce9d986705",
      "ticker": "206650.KQ"
     },
-    "bench_pct": -1.43,
+    "bench_pct": -1.97,
     "benchmark": {
      "close": 11925.0,
      "date": "2026-12-08",
@@ -6757,7 +6757,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-206650",
-    "excess_pp": -0.04,
+    "excess_pp": -1.87,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
@@ -6765,19 +6765,19 @@
     "statement": "206650.KQ를 안 산 판단이 이후 229200.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "206650.KQ",
-    "ticker_pct": -1.47,
+    "ticker_pct": -3.84,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 11925.0,
      "date": "2026-12-08",
      "source_id": "src-3583d6b61cf3dfa5",
      "ticker": "229200.KS"
     },
-    "bench_pct": -2.96,
+    "bench_pct": -2.11,
     "benchmark": {
      "close": 83250.0,
      "date": "2026-12-08",
@@ -6786,7 +6786,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-229200",
-    "excess_pp": 1.54,
+    "excess_pp": 0.14,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
@@ -6794,19 +6794,19 @@
     "statement": "229200.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "229200.KS",
-    "ticker_pct": -1.43,
+    "ticker_pct": -1.97,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 251.9499969482422,
      "date": "2026-12-08",
      "source_id": "src-f29d609f11d2c653",
      "ticker": "ACN"
     },
-    "bench_pct": 1.43,
+    "bench_pct": 2.22,
     "benchmark": {
      "close": 665.8800048828125,
      "date": "2026-12-08",
@@ -6815,7 +6815,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-acn",
-    "excess_pp": -12.57,
+    "excess_pp": -12.62,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
@@ -6823,19 +6823,19 @@
     "statement": "ACN를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "ACN",
-    "ticker_pct": -11.14,
+    "ticker_pct": -10.39,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 27.309999465942383,
      "date": "2026-12-08",
      "source_id": "src-d87fe17dc044fec2",
      "ticker": "CMCSA"
     },
-    "bench_pct": 1.43,
+    "bench_pct": 2.22,
     "benchmark": {
      "close": 665.8800048828125,
      "date": "2026-12-08",
@@ -6844,7 +6844,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-cmcsa",
-    "excess_pp": -2.2,
+    "excess_pp": -2.04,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
@@ -6852,19 +6852,19 @@
     "statement": "CMCSA를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CMCSA",
-    "ticker_pct": -0.77,
+    "ticker_pct": 0.18,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 183.3800048828125,
      "date": "2026-12-08",
      "source_id": "src-68aede32d6245be5",
      "ticker": "CRM"
     },
-    "bench_pct": 1.43,
+    "bench_pct": 2.22,
     "benchmark": {
      "close": 665.8800048828125,
      "date": "2026-12-08",
@@ -6873,7 +6873,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-crm",
-    "excess_pp": -17.56,
+    "excess_pp": -16.79,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
@@ -6881,19 +6881,19 @@
     "statement": "CRM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CRM",
-    "ticker_pct": -16.13,
+    "ticker_pct": -14.57,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 117.01000213623047,
      "date": "2026-12-08",
      "source_id": "src-e0778e42a3bf95f2",
      "ticker": "CSCO"
     },
-    "bench_pct": 1.43,
+    "bench_pct": 2.22,
     "benchmark": {
      "close": 665.8800048828125,
      "date": "2026-12-08",
@@ -6902,7 +6902,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-csco",
-    "excess_pp": 10.6,
+    "excess_pp": 11.64,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
@@ -6910,19 +6910,19 @@
     "statement": "CSCO를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CSCO",
-    "ticker_pct": 12.03,
+    "ticker_pct": 13.86,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 45.38999938964844,
      "date": "2026-12-07",
      "source_id": "src-7a5cd77dd4c7bba1",
      "ticker": "DIVO"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -6931,7 +6931,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-divo",
-    "excess_pp": -2.52,
+    "excess_pp": -2.44,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
@@ -6939,19 +6939,19 @@
     "statement": "DIVO를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "DIVO",
-    "ticker_pct": -0.64,
+    "ticker_pct": 0.24,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 171.72000122070312,
      "date": "2026-12-08",
      "source_id": "src-2acc197f07b58cca",
      "ticker": "GILD"
     },
-    "bench_pct": 1.43,
+    "bench_pct": 2.22,
     "benchmark": {
      "close": 665.8800048828125,
      "date": "2026-12-08",
@@ -6968,19 +6968,19 @@
     "statement": "GILD를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "GILD",
-    "ticker_pct": -5.68,
+    "ticker_pct": -4.89,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 31.190000534057617,
      "date": "2026-12-08",
      "source_id": "src-d1ce394cc2d75e90",
      "ticker": "HPQ"
     },
-    "bench_pct": 1.43,
+    "bench_pct": 2.22,
     "benchmark": {
      "close": 665.8800048828125,
      "date": "2026-12-08",
@@ -6989,7 +6989,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-hpq",
-    "excess_pp": 1.23,
+    "excess_pp": 3.39,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
@@ -6997,19 +6997,19 @@
     "statement": "HPQ를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "HPQ",
-    "ticker_pct": 2.66,
+    "ticker_pct": 5.61,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 56.310001373291016,
      "date": "2026-12-07",
      "source_id": "src-c17b0432f8f77ee5",
      "ticker": "JEPI"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -7018,7 +7018,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-jepi",
-    "excess_pp": -1.07,
+    "excess_pp": -1.35,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
@@ -7026,19 +7026,19 @@
     "statement": "JEPI를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "JEPI",
-    "ticker_pct": 0.82,
+    "ticker_pct": 1.33,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 267.8399963378906,
      "date": "2026-12-08",
      "source_id": "src-fc3094cb22838cad",
      "ticker": "JNJ"
     },
-    "bench_pct": 1.43,
+    "bench_pct": 2.22,
     "benchmark": {
      "close": 665.8800048828125,
      "date": "2026-12-08",
@@ -7047,7 +7047,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-jnj",
-    "excess_pp": -5.79,
+    "excess_pp": -5.99,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
@@ -7055,19 +7055,19 @@
     "statement": "JNJ를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "JNJ",
-    "ticker_pct": -4.36,
+    "ticker_pct": -3.76,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 25.34000015258789,
      "date": "2026-12-08",
      "source_id": "src-1a6252b3512063eb",
      "ticker": "KHC"
     },
-    "bench_pct": 1.43,
+    "bench_pct": 2.22,
     "benchmark": {
      "close": 665.8800048828125,
      "date": "2026-12-08",
@@ -7076,7 +7076,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-khc",
-    "excess_pp": -7.11,
+    "excess_pp": -5.26,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
@@ -7084,19 +7084,19 @@
     "statement": "KHC를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "KHC",
-    "ticker_pct": -5.68,
+    "ticker_pct": -3.04,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 143.85000610351562,
      "date": "2026-12-08",
      "source_id": "src-653b488e2d4a448a",
      "ticker": "MRK"
     },
-    "bench_pct": 1.43,
+    "bench_pct": 2.22,
     "benchmark": {
      "close": 665.8800048828125,
      "date": "2026-12-08",
@@ -7105,7 +7105,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-mrk",
-    "excess_pp": -5.58,
+    "excess_pp": -5.69,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
@@ -7113,19 +7113,19 @@
     "statement": "MRK를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "MRK",
-    "ticker_pct": -4.15,
+    "ticker_pct": -3.47,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 34.189998626708984,
      "date": "2026-12-07",
      "source_id": "src-142933945225bda7",
      "ticker": "NKE"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -7134,7 +7134,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-nke",
-    "excess_pp": -5.34,
+    "excess_pp": -5.32,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
@@ -7142,19 +7142,19 @@
     "statement": "NKE를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "NKE",
-    "ticker_pct": -3.45,
+    "ticker_pct": -2.63,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 155.92999267578125,
      "date": "2026-12-07",
      "source_id": "src-e1a1c0f64e696087",
      "ticker": "QCOM"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -7163,7 +7163,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-qcom",
-    "excess_pp": 3.41,
+    "excess_pp": 3.04,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
@@ -7171,19 +7171,19 @@
     "statement": "QCOM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "QCOM",
-    "ticker_pct": 5.3,
+    "ticker_pct": 5.73,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 35.470001220703125,
      "date": "2026-12-07",
      "source_id": "src-99213b22eb6efddc",
      "ticker": "SCHD"
     },
-    "bench_pct": 1.89,
+    "bench_pct": 2.68,
     "benchmark": {
      "close": 662.8900146484375,
      "date": "2026-12-07",
@@ -7192,7 +7192,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261209-schd",
-    "excess_pp": -4.59,
+    "excess_pp": -4.52,
     "kind": "passed",
     "made_at": "2026-12-09",
     "rationale": null,
@@ -7200,19 +7200,19 @@
     "statement": "SCHD를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "SCHD",
-    "ticker_pct": -2.71,
+    "ticker_pct": -1.83,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 1229000.0,
      "date": "2026-12-09",
      "source_id": "src-35c7b0d6fcc9a4ca",
      "ticker": "000660.KS"
     },
-    "bench_pct": -1.51,
+    "bench_pct": -0.65,
     "benchmark": {
      "close": 82025.0,
      "date": "2026-12-09",
@@ -7221,7 +7221,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-000660",
-    "excess_pp": -2.72,
+    "excess_pp": -3.5,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -7229,19 +7229,19 @@
     "statement": "000660.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "000660.KS",
-    "ticker_pct": -4.23,
+    "ticker_pct": -4.15,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 274500.0,
      "date": "2026-12-09",
      "source_id": "src-51085f4a9a7db518",
      "ticker": "005380.KS"
     },
-    "bench_pct": -1.51,
+    "bench_pct": -0.65,
     "benchmark": {
      "close": 82025.0,
      "date": "2026-12-09",
@@ -7250,7 +7250,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-005380",
-    "excess_pp": 16.81,
+    "excess_pp": 19.59,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -7258,19 +7258,19 @@
     "statement": "005380.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "005380.KS",
-    "ticker_pct": 15.3,
+    "ticker_pct": 18.94,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 9060.0,
      "date": "2026-12-09",
      "source_id": "src-18c94fea33515058",
      "ticker": "005690.KS"
     },
-    "bench_pct": -1.51,
+    "bench_pct": -0.65,
     "benchmark": {
      "close": 82025.0,
      "date": "2026-12-09",
@@ -7279,7 +7279,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-005690",
-    "excess_pp": 7.36,
+    "excess_pp": 5.28,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -7287,19 +7287,19 @@
     "statement": "005690.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "005690.KS",
-    "ticker_pct": 5.85,
+    "ticker_pct": 4.64,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 186900.0,
      "date": "2026-12-10",
      "source_id": "src-a5968d92e3e8e383",
      "ticker": "005930.KS"
     },
-    "bench_pct": -3.48,
+    "bench_pct": -2.63,
     "benchmark": {
      "close": 83695.0,
      "date": "2026-12-10",
@@ -7308,7 +7308,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-005930-b1210",
-    "excess_pp": 0.21,
+    "excess_pp": 0.92,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -7316,19 +7316,19 @@
     "statement": "005930.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "005930.KS",
-    "ticker_pct": -3.26,
+    "ticker_pct": -1.71,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 182400.0,
      "date": "2026-12-09",
      "source_id": "src-3dce0854329ac783",
      "ticker": "005930.KS"
     },
-    "bench_pct": -1.51,
+    "bench_pct": -0.65,
     "benchmark": {
      "close": 82025.0,
      "date": "2026-12-09",
@@ -7337,7 +7337,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-005930",
-    "excess_pp": 0.63,
+    "excess_pp": 1.36,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -7345,19 +7345,19 @@
     "statement": "005930.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "005930.KS",
-    "ticker_pct": -0.88,
+    "ticker_pct": 0.71,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 171500.0,
      "date": "2026-12-09",
      "source_id": "src-bae3f43a17c42d23",
      "ticker": "042700.KS"
     },
-    "bench_pct": -1.51,
+    "bench_pct": -0.65,
     "benchmark": {
      "close": 82025.0,
      "date": "2026-12-09",
@@ -7366,7 +7366,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-042700.KS",
-    "excess_pp": -0.41,
+    "excess_pp": -3.09,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -7374,19 +7374,19 @@
     "statement": "042700.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "042700.KS",
-    "ticker_pct": -1.92,
+    "ticker_pct": -3.73,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 137800.0,
      "date": "2026-12-10",
      "source_id": "src-f74a85ee58ccfefc",
      "ticker": "062040.KS"
     },
-    "bench_pct": -3.48,
+    "bench_pct": -2.63,
     "benchmark": {
      "close": 83695.0,
      "date": "2026-12-10",
@@ -7395,7 +7395,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-062040-c1210",
-    "excess_pp": 3.48,
+    "excess_pp": 1.9,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -7403,19 +7403,19 @@
     "statement": "062040.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "062040.KS",
-    "ticker_pct": 0.0,
+    "ticker_pct": -0.73,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 131800.0,
      "date": "2026-12-09",
      "source_id": "src-8247ae06c9ab7aa8",
      "ticker": "062040.KS"
     },
-    "bench_pct": -1.51,
+    "bench_pct": -0.65,
     "benchmark": {
      "close": 82025.0,
      "date": "2026-12-09",
@@ -7424,7 +7424,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-062040",
-    "excess_pp": 6.06,
+    "excess_pp": 4.44,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -7432,19 +7432,19 @@
     "statement": "062040.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "062040.KS",
-    "ticker_pct": 4.55,
-    "verdict": "missed"
+    "ticker_pct": 3.79,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 82025.0,
      "date": "2026-12-09",
      "source_id": "src-cf055f440adf9dc4",
      "ticker": "069500.KS"
     },
-    "bench_pct": 1.4,
+    "bench_pct": 2.19,
     "benchmark": {
      "close": 666.0800170898438,
      "date": "2026-12-09",
@@ -7453,7 +7453,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-069500",
-    "excess_pp": -2.91,
+    "excess_pp": -2.84,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -7461,19 +7461,19 @@
     "statement": "069500.KS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "069500.KS",
-    "ticker_pct": -1.51,
+    "ticker_pct": -0.65,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 88300.0,
      "date": "2026-12-09",
      "source_id": "src-002306f872bb2aa2",
      "ticker": "095610.KQ"
     },
-    "bench_pct": -1.51,
+    "bench_pct": -0.65,
     "benchmark": {
      "close": 82025.0,
      "date": "2026-12-09",
@@ -7482,7 +7482,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-095610",
-    "excess_pp": 19.75,
+    "excess_pp": 25.56,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -7490,19 +7490,19 @@
     "statement": "095610.KQ를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "095610.KQ",
-    "ticker_pct": 18.23,
+    "ticker_pct": 24.92,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 9000.0,
      "date": "2026-12-09",
      "source_id": "src-c0235ce0da8c4306",
      "ticker": "206650.KQ"
     },
-    "bench_pct": 0.34,
+    "bench_pct": -0.21,
     "benchmark": {
      "close": 11715.0,
      "date": "2026-12-09",
@@ -7511,7 +7511,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-206650",
-    "excess_pp": -3.45,
+    "excess_pp": -5.23,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -7519,19 +7519,19 @@
     "statement": "206650.KQ를 안 산 판단이 이후 229200.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "206650.KQ",
-    "ticker_pct": -3.11,
-    "verdict": "neutral"
+    "ticker_pct": -5.44,
+    "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 11835.0,
      "date": "2026-12-10",
      "source_id": "src-f48c0cc9ef518994",
      "ticker": "229200.KS"
     },
-    "bench_pct": -3.48,
+    "bench_pct": -2.63,
     "benchmark": {
      "close": 83695.0,
      "date": "2026-12-10",
@@ -7540,7 +7540,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-229200",
-    "excess_pp": 2.8,
+    "excess_pp": 1.4,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -7548,19 +7548,19 @@
     "statement": "229200.KS를 안 산 판단이 이후 KODEX 200 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "229200.KS",
-    "ticker_pct": -0.68,
+    "ticker_pct": -1.23,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 243.6999969482422,
      "date": "2026-12-09",
      "source_id": "src-d1b00bdcb48542ee",
      "ticker": "ACN"
     },
-    "bench_pct": 1.4,
+    "bench_pct": 2.19,
     "benchmark": {
      "close": 666.0800170898438,
      "date": "2026-12-09",
@@ -7569,7 +7569,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-acn",
-    "excess_pp": -9.53,
+    "excess_pp": -9.55,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -7577,19 +7577,19 @@
     "statement": "ACN를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "ACN",
-    "ticker_pct": -8.13,
+    "ticker_pct": -7.36,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 27.170000076293945,
      "date": "2026-12-09",
      "source_id": "src-ca5d2c64bc7a1593",
      "ticker": "CMCSA"
     },
-    "bench_pct": 1.4,
+    "bench_pct": 2.19,
     "benchmark": {
      "close": 666.0800170898438,
      "date": "2026-12-09",
@@ -7598,7 +7598,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-cmcsa-b1209",
-    "excess_pp": -1.66,
+    "excess_pp": -1.49,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -7606,19 +7606,19 @@
     "statement": "CMCSA를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CMCSA",
-    "ticker_pct": -0.26,
+    "ticker_pct": 0.7,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 174.77000427246094,
      "date": "2026-12-09",
      "source_id": "src-c8b07f781b864964",
      "ticker": "CRM"
     },
-    "bench_pct": 1.4,
+    "bench_pct": 2.19,
     "benchmark": {
      "close": 666.0800170898438,
      "date": "2026-12-09",
@@ -7627,7 +7627,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-crm",
-    "excess_pp": -13.4,
+    "excess_pp": -12.55,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -7635,19 +7635,19 @@
     "statement": "CRM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CRM",
-    "ticker_pct": -12.0,
+    "ticker_pct": -10.36,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 120.56999969482422,
      "date": "2026-12-09",
      "source_id": "src-cd725d8e19620317",
      "ticker": "CSCO"
     },
-    "bench_pct": 1.4,
+    "bench_pct": 2.19,
     "benchmark": {
      "close": 666.0800170898438,
      "date": "2026-12-09",
@@ -7656,7 +7656,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-csco",
-    "excess_pp": 7.33,
+    "excess_pp": 8.31,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -7664,19 +7664,19 @@
     "statement": "CSCO를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CSCO",
-    "ticker_pct": 8.73,
+    "ticker_pct": 10.5,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 83.30999755859375,
      "date": "2026-12-08",
      "source_id": "src-b7904632aba8ca26",
      "ticker": "CVS"
     },
-    "bench_pct": 1.43,
+    "bench_pct": 2.22,
     "benchmark": {
      "close": 665.8800048828125,
      "date": "2026-12-08",
@@ -7685,7 +7685,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-cvs",
-    "excess_pp": -6.19,
+    "excess_pp": -5.68,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -7693,19 +7693,19 @@
     "statement": "CVS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CVS",
-    "ticker_pct": -4.77,
+    "ticker_pct": -3.46,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 171.57000732421875,
      "date": "2026-12-09",
      "source_id": "src-0e286236319a3012",
      "ticker": "GILD"
     },
-    "bench_pct": 1.4,
+    "bench_pct": 2.19,
     "benchmark": {
      "close": 666.0800170898438,
      "date": "2026-12-09",
@@ -7722,19 +7722,19 @@
     "statement": "GILD를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "GILD",
-    "ticker_pct": -5.6,
+    "ticker_pct": -4.8,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 31.110000610351562,
      "date": "2026-12-09",
      "source_id": "src-9416177667e99907",
      "ticker": "HPQ"
     },
-    "bench_pct": 1.4,
+    "bench_pct": 2.19,
     "benchmark": {
      "close": 666.0800170898438,
      "date": "2026-12-09",
@@ -7743,7 +7743,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-hpq",
-    "excess_pp": 1.53,
+    "excess_pp": 3.69,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -7751,19 +7751,19 @@
     "statement": "HPQ를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "HPQ",
-    "ticker_pct": 2.93,
+    "ticker_pct": 5.88,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 266.5799865722656,
      "date": "2026-12-09",
      "source_id": "src-f469d1fe621547cf",
      "ticker": "JNJ"
     },
-    "bench_pct": 1.4,
+    "bench_pct": 2.19,
     "benchmark": {
      "close": 666.0800170898438,
      "date": "2026-12-09",
@@ -7772,7 +7772,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-jnj",
-    "excess_pp": -5.3,
+    "excess_pp": -5.5,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -7780,19 +7780,19 @@
     "statement": "JNJ를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "JNJ",
-    "ticker_pct": -3.91,
+    "ticker_pct": -3.31,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 24.6299991607666,
      "date": "2026-12-09",
      "source_id": "src-85782e8f7c515ad8",
      "ticker": "KHC"
     },
-    "bench_pct": 1.4,
+    "bench_pct": 2.19,
     "benchmark": {
      "close": 666.0800170898438,
      "date": "2026-12-09",
@@ -7801,7 +7801,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-khc",
-    "excess_pp": -4.36,
+    "excess_pp": -2.44,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -7809,19 +7809,19 @@
     "statement": "KHC를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "KHC",
-    "ticker_pct": -2.96,
+    "ticker_pct": -0.24,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 192.72999572753906,
      "date": "2026-12-09",
      "source_id": "src-ee545fd75c5cf2c0",
      "ticker": "MMM"
     },
-    "bench_pct": 1.4,
+    "bench_pct": 2.19,
     "benchmark": {
      "close": 666.0800170898438,
      "date": "2026-12-09",
@@ -7830,7 +7830,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-mmm",
-    "excess_pp": -5.16,
+    "excess_pp": -5.17,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -7838,19 +7838,19 @@
     "statement": "MMM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "MMM",
-    "ticker_pct": -3.76,
+    "ticker_pct": -2.98,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 141.91000366210938,
      "date": "2026-12-09",
      "source_id": "src-0e733225e5f1d8be",
      "ticker": "MRK"
     },
-    "bench_pct": 1.4,
+    "bench_pct": 2.19,
     "benchmark": {
      "close": 666.0800170898438,
      "date": "2026-12-09",
@@ -7859,7 +7859,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-mrk",
-    "excess_pp": -4.24,
+    "excess_pp": -4.34,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -7867,19 +7867,19 @@
     "statement": "MRK를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "MRK",
-    "ticker_pct": -2.84,
+    "ticker_pct": -2.15,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 35.25,
      "date": "2026-12-09",
      "source_id": "src-1d6cdec8e17a020e",
      "ticker": "NKE"
     },
-    "bench_pct": 1.4,
+    "bench_pct": 2.19,
     "benchmark": {
      "close": 666.0800170898438,
      "date": "2026-12-09",
@@ -7896,19 +7896,19 @@
     "statement": "NKE를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "NKE",
-    "ticker_pct": -6.35,
+    "ticker_pct": -5.56,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 132.82000732421875,
      "date": "2026-12-09",
      "source_id": "src-247fb24d01e960a1",
      "ticker": "NVDA"
     },
-    "bench_pct": 1.4,
+    "bench_pct": 2.19,
     "benchmark": {
      "close": 666.0800170898438,
      "date": "2026-12-09",
@@ -7917,7 +7917,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-nvda",
-    "excess_pp": 4.62,
+    "excess_pp": 4.59,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -7925,19 +7925,19 @@
     "statement": "NVDA를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "NVDA",
-    "ticker_pct": 6.02,
+    "ticker_pct": 6.78,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 160.97,
      "date": "2026-12-09",
      "source_id": "src-5fffb1c15eafac71",
      "ticker": "QCOM"
     },
-    "bench_pct": 1.4,
+    "bench_pct": 2.19,
     "benchmark": {
      "close": 666.08,
      "date": "2026-12-09",
@@ -7946,7 +7946,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-qcom",
-    "excess_pp": 0.6,
+    "excess_pp": 0.22,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -7954,19 +7954,19 @@
     "statement": "QCOM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "QCOM",
-    "ticker_pct": 2.0,
+    "ticker_pct": 2.42,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 35.18000030517578,
      "date": "2026-12-09",
      "source_id": "src-682b138f1ba609dd",
      "ticker": "SCHD"
     },
-    "bench_pct": 1.4,
+    "bench_pct": 2.19,
     "benchmark": {
      "close": 666.0800170898438,
      "date": "2026-12-09",
@@ -7975,7 +7975,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-schd",
-    "excess_pp": -3.3,
+    "excess_pp": -3.22,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -7983,19 +7983,19 @@
     "statement": "SCHD를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "SCHD",
-    "ticker_pct": -1.9,
+    "ticker_pct": -1.02,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 171.77000427246094,
      "date": "2026-12-09",
      "source_id": "src-fb9a2f033cf20607",
      "ticker": "TGT"
     },
-    "bench_pct": 1.4,
+    "bench_pct": 2.19,
     "benchmark": {
      "close": 666.0800170898438,
      "date": "2026-12-09",
@@ -8004,7 +8004,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-tgt",
-    "excess_pp": -8.02,
+    "excess_pp": -10.24,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -8012,19 +8012,19 @@
     "statement": "TGT를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "TGT",
-    "ticker_pct": -6.63,
+    "ticker_pct": -8.05,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 284.5199890136719,
      "date": "2026-12-09",
      "source_id": "src-ef2211b3d9c4b02c",
      "ticker": "TXN"
     },
-    "bench_pct": 1.4,
+    "bench_pct": 2.19,
     "benchmark": {
      "close": 666.0800170898438,
      "date": "2026-12-09",
@@ -8033,7 +8033,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261210-txn",
-    "excess_pp": 1.83,
+    "excess_pp": 1.03,
     "kind": "passed",
     "made_at": "2026-12-10",
     "rationale": null,
@@ -8041,19 +8041,19 @@
     "statement": "TXN를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "TXN",
-    "ticker_pct": 3.23,
+    "ticker_pct": 3.22,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 1268000.0,
      "date": "2026-12-10",
      "source_id": "src-31bbcbf0cddd792a",
      "ticker": "000660.KS"
     },
-    "bench_pct": -3.48,
+    "bench_pct": -2.63,
     "benchmark": {
      "close": 83695.0,
      "date": "2026-12-10",
@@ -8062,7 +8062,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-000660",
-    "excess_pp": -3.7,
+    "excess_pp": -4.47,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8070,19 +8070,19 @@
     "statement": "000660.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "000660.KS",
-    "ticker_pct": -7.18,
+    "ticker_pct": -7.1,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 278000.0,
      "date": "2026-12-10",
      "source_id": "src-7020512b8afe516f",
      "ticker": "005380.KS"
     },
-    "bench_pct": -3.48,
+    "bench_pct": -2.63,
     "benchmark": {
      "close": 83695.0,
      "date": "2026-12-10",
@@ -8091,7 +8091,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-005380",
-    "excess_pp": 17.33,
+    "excess_pp": 20.07,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8099,19 +8099,19 @@
     "statement": "005380.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "005380.KS",
-    "ticker_pct": 13.85,
+    "ticker_pct": 17.45,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 8930.0,
      "date": "2026-12-11",
      "source_id": "src-b10d85ae354258b2",
      "ticker": "005690.KS"
     },
-    "bench_pct": 2.41,
+    "bench_pct": 3.31,
     "benchmark": {
      "close": 78885.0,
      "date": "2026-12-11",
@@ -8120,7 +8120,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-005690-b2243",
-    "excess_pp": 4.98,
+    "excess_pp": 2.85,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8128,19 +8128,19 @@
     "statement": "005690.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "005690.KS",
-    "ticker_pct": 7.39,
+    "ticker_pct": 6.16,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 9220.0,
      "date": "2026-12-10",
      "source_id": "src-9aa58c2e558c3104",
      "ticker": "005690.KS"
     },
-    "bench_pct": -3.48,
+    "bench_pct": -2.63,
     "benchmark": {
      "close": 83695.0,
      "date": "2026-12-10",
@@ -8149,7 +8149,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-005690",
-    "excess_pp": 7.49,
+    "excess_pp": 5.45,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8157,19 +8157,19 @@
     "statement": "005690.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "005690.KS",
-    "ticker_pct": 4.01,
+    "ticker_pct": 2.82,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 175900.0,
      "date": "2026-12-11",
      "source_id": "src-95c6727b4533f7d7",
      "ticker": "005930.KS"
     },
-    "bench_pct": 2.41,
+    "bench_pct": 3.31,
     "benchmark": {
      "close": 78885.0,
      "date": "2026-12-11",
@@ -8178,7 +8178,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-005930",
-    "excess_pp": 0.38,
+    "excess_pp": 1.13,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8186,19 +8186,19 @@
     "statement": "005930.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "005930.KS",
-    "ticker_pct": 2.79,
+    "ticker_pct": 4.43,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 158900.0,
      "date": "2026-12-11",
      "source_id": "src-2973f951082a6894",
      "ticker": "042700.KS"
     },
-    "bench_pct": 2.41,
+    "bench_pct": 3.31,
     "benchmark": {
      "close": 78885.0,
      "date": "2026-12-11",
@@ -8207,7 +8207,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-042700-b2043",
-    "excess_pp": 3.44,
+    "excess_pp": 0.59,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8215,19 +8215,19 @@
     "statement": "042700.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "042700.KS",
-    "ticker_pct": 5.85,
+    "ticker_pct": 3.9,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 170400.0,
      "date": "2026-12-10",
      "source_id": "src-0ce716ac21b9138c",
      "ticker": "042700.KS"
     },
-    "bench_pct": -3.48,
+    "bench_pct": -2.63,
     "benchmark": {
      "close": 83695.0,
      "date": "2026-12-10",
@@ -8236,7 +8236,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-042700",
-    "excess_pp": 2.19,
+    "excess_pp": -0.48,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8244,19 +8244,19 @@
     "statement": "042700.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "042700.KS",
-    "ticker_pct": -1.29,
+    "ticker_pct": -3.11,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 129500.0,
      "date": "2026-12-11",
      "source_id": "src-e297bef659f25802",
      "ticker": "062040.KS"
     },
-    "bench_pct": 2.41,
+    "bench_pct": 3.31,
     "benchmark": {
      "close": 78885.0,
      "date": "2026-12-11",
@@ -8265,7 +8265,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-062040",
-    "excess_pp": 4.0,
+    "excess_pp": 2.33,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8273,19 +8273,19 @@
     "statement": "062040.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "062040.KS",
-    "ticker_pct": 6.41,
+    "ticker_pct": 5.64,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 90300.0,
      "date": "2026-12-10",
      "source_id": "src-598fb3d7afc2c9f5",
      "ticker": "095610.KQ"
     },
-    "bench_pct": -3.48,
+    "bench_pct": -2.63,
     "benchmark": {
      "close": 83695.0,
      "date": "2026-12-10",
@@ -8294,7 +8294,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-095610",
-    "excess_pp": 19.09,
+    "excess_pp": 24.78,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8302,19 +8302,19 @@
     "statement": "095610.KQ를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "095610.KQ",
-    "ticker_pct": 15.61,
+    "ticker_pct": 22.15,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 6460.0,
      "date": "2026-12-10",
      "source_id": "src-b31287217de9a6d2",
      "ticker": "204620.KQ"
     },
-    "bench_pct": -3.48,
+    "bench_pct": -2.63,
     "benchmark": {
      "close": 83695.0,
      "date": "2026-12-10",
@@ -8323,7 +8323,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-204620",
-    "excess_pp": -1.94,
+    "excess_pp": -0.62,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8331,19 +8331,19 @@
     "statement": "204620.KQ를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "204620.KQ",
-    "ticker_pct": -5.42,
+    "ticker_pct": -3.25,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 8970.0,
      "date": "2026-12-10",
      "source_id": "src-e2f9fcbc3f408991",
      "ticker": "206650.KQ"
     },
-    "bench_pct": -3.48,
+    "bench_pct": -2.63,
     "benchmark": {
      "close": 83695.0,
      "date": "2026-12-10",
@@ -8352,7 +8352,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-206650-b0943",
-    "excess_pp": 0.69,
+    "excess_pp": -2.5,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8360,19 +8360,19 @@
     "statement": "206650.KQ를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "206650.KQ",
-    "ticker_pct": -2.79,
+    "ticker_pct": -5.13,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 8970.0,
      "date": "2026-12-10",
      "source_id": "src-e2f9fcbc3f408991",
      "ticker": "206650.KQ"
     },
-    "bench_pct": -3.48,
+    "bench_pct": -2.63,
     "benchmark": {
      "close": 83695.0,
      "date": "2026-12-10",
@@ -8381,7 +8381,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-206650",
-    "excess_pp": 0.69,
+    "excess_pp": -2.5,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8389,19 +8389,19 @@
     "statement": "206650.KQ를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "206650.KQ",
-    "ticker_pct": -2.79,
+    "ticker_pct": -5.13,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 240000.0,
      "date": "2026-12-11",
      "source_id": "src-64d5187e4958a3a0",
      "ticker": "214450.KQ"
     },
-    "bench_pct": 2.41,
+    "bench_pct": 3.31,
     "benchmark": {
      "close": 78885.0,
      "date": "2026-12-11",
@@ -8410,7 +8410,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-214450",
-    "excess_pp": -6.78,
+    "excess_pp": -10.39,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8418,19 +8418,19 @@
     "statement": "214450 추가 매수를 안 한 판단이 이후 KODEX 200 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "214450.KQ",
-    "ticker_pct": -4.37,
+    "ticker_pct": -7.08,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 511000.0,
      "date": "2026-12-11",
      "source_id": "src-e5bc01009e3dedd4",
      "ticker": "267260.KS"
     },
-    "bench_pct": 2.41,
+    "bench_pct": 3.31,
     "benchmark": {
      "close": 78885.0,
      "date": "2026-12-11",
@@ -8439,7 +8439,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-267260",
-    "excess_pp": 5.22,
+    "excess_pp": 4.71,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8447,19 +8447,19 @@
     "statement": "267260.KS를 안 산 판단이 이후 069500.KS 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "267260.KS",
-    "ticker_pct": 7.63,
-    "verdict": "missed"
+    "ticker_pct": 8.02,
+    "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 38600.0,
      "date": "2026-12-11",
      "source_id": "src-76f4267776d4e619",
      "ticker": "439260.KS"
     },
-    "bench_pct": 2.41,
+    "bench_pct": 3.31,
     "benchmark": {
      "close": 78885.0,
      "date": "2026-12-11",
@@ -8468,7 +8468,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-439260",
-    "excess_pp": 2.9,
+    "excess_pp": 0.71,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8476,19 +8476,19 @@
     "statement": "439260 추가 매수를 안 한 판단이 이후 KODEX 200 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "439260.KS",
-    "ticker_pct": 5.31,
+    "ticker_pct": 4.02,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 240.0500030517578,
      "date": "2026-12-10",
      "source_id": "src-c86bfeb07fa89372",
      "ticker": "ACN"
     },
-    "bench_pct": 4.43,
+    "bench_pct": 5.25,
     "benchmark": {
      "close": 646.73,
      "date": "2026-12-10",
@@ -8497,7 +8497,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-acn",
-    "excess_pp": -11.16,
+    "excess_pp": -11.2,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8505,19 +8505,19 @@
     "statement": "ACN를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "ACN",
-    "ticker_pct": -6.73,
+    "ticker_pct": -5.95,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 204.02000427246094,
      "date": "2026-12-10",
      "source_id": "src-f1dc1a85c5580442",
      "ticker": "ADBE"
     },
-    "bench_pct": 4.43,
+    "bench_pct": 5.25,
     "benchmark": {
      "close": 646.72998046875,
      "date": "2026-12-10",
@@ -8526,7 +8526,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-adbe",
-    "excess_pp": -3.92,
+    "excess_pp": -2.66,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8534,19 +8534,19 @@
     "statement": "ADBE 추가 매수를 안 한 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "ADBE",
-    "ticker_pct": 0.51,
+    "ticker_pct": 2.59,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 61.0,
      "date": "2026-12-10",
      "source_id": "src-50da2bacfd16fe49",
      "ticker": "BMY"
     },
-    "bench_pct": 4.43,
+    "bench_pct": 5.25,
     "benchmark": {
      "close": 646.72998046875,
      "date": "2026-12-10",
@@ -8555,7 +8555,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-bmy",
-    "excess_pp": -12.46,
+    "excess_pp": -12.58,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8563,19 +8563,19 @@
     "statement": "BMY를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "BMY",
-    "ticker_pct": -8.03,
+    "ticker_pct": -7.33,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 26.280000686645508,
      "date": "2026-12-10",
      "source_id": "src-9637d54b52103761",
      "ticker": "CMCSA"
     },
-    "bench_pct": 4.43,
+    "bench_pct": 5.25,
     "benchmark": {
      "close": 646.73,
      "date": "2026-12-10",
@@ -8584,7 +8584,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-cmcsa",
-    "excess_pp": -1.31,
+    "excess_pp": -1.14,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8592,19 +8592,19 @@
     "statement": "CMCSA를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CMCSA",
-    "ticker_pct": 3.12,
+    "ticker_pct": 4.11,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 169.4199981689453,
      "date": "2026-12-10",
      "source_id": "src-23cd349d79af6bd8",
      "ticker": "CRM"
     },
-    "bench_pct": 4.43,
+    "bench_pct": 5.25,
     "benchmark": {
      "close": 646.72998046875,
      "date": "2026-12-10",
@@ -8613,7 +8613,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-crm",
-    "excess_pp": -13.65,
+    "excess_pp": -12.78,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8621,19 +8621,19 @@
     "statement": "CRM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CRM",
-    "ticker_pct": -9.22,
+    "ticker_pct": -7.53,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 116.08000183105469,
      "date": "2026-12-10",
      "source_id": "src-a83f2b4fecf6f7e3",
      "ticker": "CSCO"
     },
-    "bench_pct": 4.43,
+    "bench_pct": 5.25,
     "benchmark": {
      "close": 646.72998046875,
      "date": "2026-12-10",
@@ -8642,7 +8642,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-csco",
-    "excess_pp": 8.5,
+    "excess_pp": 9.52,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8650,19 +8650,19 @@
     "statement": "CSCO를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CSCO",
-    "ticker_pct": 12.93,
+    "ticker_pct": 14.77,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 62.66999816894531,
      "date": "2026-12-10",
      "source_id": "src-dfdf3040af91d522",
      "ticker": "CTSH"
     },
-    "bench_pct": 4.43,
+    "bench_pct": 5.25,
     "benchmark": {
      "close": 646.72998046875,
      "date": "2026-12-10",
@@ -8671,7 +8671,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-ctsh",
-    "excess_pp": -9.14,
+    "excess_pp": -8.49,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8679,19 +8679,19 @@
     "statement": "CTSH를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CTSH",
-    "ticker_pct": -4.71,
+    "ticker_pct": -3.24,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 83.76000213623047,
      "date": "2026-12-09",
      "source_id": "src-bb0268dd100daab3",
      "ticker": "CVS"
     },
-    "bench_pct": 1.4,
+    "bench_pct": 2.19,
     "benchmark": {
      "close": 666.0800170898438,
      "date": "2026-12-09",
@@ -8700,7 +8700,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-cvs",
-    "excess_pp": -6.67,
+    "excess_pp": -6.17,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8708,19 +8708,19 @@
     "statement": "CVS를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "CVS",
-    "ticker_pct": -5.28,
+    "ticker_pct": -3.98,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 45.58000183105469,
      "date": "2026-12-09",
      "source_id": "src-22b0cd410d8c8651",
      "ticker": "DIVO"
     },
-    "bench_pct": 1.4,
+    "bench_pct": 2.19,
     "benchmark": {
      "close": 666.0800170898438,
      "date": "2026-12-09",
@@ -8729,7 +8729,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-divo",
-    "excess_pp": -2.45,
+    "excess_pp": -2.37,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8737,19 +8737,19 @@
     "statement": "DIVO를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "DIVO",
-    "ticker_pct": -1.05,
+    "ticker_pct": -0.18,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 169.38999938964844,
      "date": "2026-12-10",
      "source_id": "src-18587fdea3b84114",
      "ticker": "GILD"
     },
-    "bench_pct": 4.43,
+    "bench_pct": 5.25,
     "benchmark": {
      "close": 646.72998046875,
      "date": "2026-12-10",
@@ -8758,7 +8758,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-gild",
-    "excess_pp": -8.81,
+    "excess_pp": -8.83,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8766,19 +8766,19 @@
     "statement": "GILD를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "GILD",
-    "ticker_pct": -4.38,
+    "ticker_pct": -3.58,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 52.41999816894531,
      "date": "2026-12-09",
      "source_id": "src-e7935d4dcf9c43f9",
      "ticker": "GPIX"
     },
-    "bench_pct": 1.4,
+    "bench_pct": 2.19,
     "benchmark": {
      "close": 666.0800170898438,
      "date": "2026-12-09",
@@ -8787,7 +8787,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-gpix",
-    "excess_pp": 0.26,
+    "excess_pp": 0.15,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8795,19 +8795,19 @@
     "statement": "GPIX를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "GPIX",
-    "ticker_pct": 1.66,
+    "ticker_pct": 2.35,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 29.350000381469727,
      "date": "2026-12-10",
      "source_id": "src-fa3575f2bec42aaa",
      "ticker": "HPQ"
     },
-    "bench_pct": 4.43,
+    "bench_pct": 5.25,
     "benchmark": {
      "close": 646.72998046875,
      "date": "2026-12-10",
@@ -8816,7 +8816,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-hpq",
-    "excess_pp": 4.67,
+    "excess_pp": 6.98,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8824,19 +8824,19 @@
     "statement": "HPQ를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "HPQ",
-    "ticker_pct": 9.1,
-    "verdict": "neutral"
+    "ticker_pct": 12.23,
+    "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 56.47999954223633,
      "date": "2026-12-09",
      "source_id": "src-9415c0c65403b2c0",
      "ticker": "JEPI"
     },
-    "bench_pct": 1.4,
+    "bench_pct": 2.19,
     "benchmark": {
      "close": 666.0800170898438,
      "date": "2026-12-09",
@@ -8845,7 +8845,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-jepi",
-    "excess_pp": -0.88,
+    "excess_pp": -1.17,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8853,19 +8853,19 @@
     "statement": "JEPI를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "JEPI",
-    "ticker_pct": 0.51,
+    "ticker_pct": 1.03,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 257.19000244140625,
      "date": "2026-12-10",
      "source_id": "src-a2064ab006e9ebfb",
      "ticker": "JNJ"
     },
-    "bench_pct": 4.43,
+    "bench_pct": 5.25,
     "benchmark": {
      "close": 646.72998046875,
      "date": "2026-12-10",
@@ -8874,7 +8874,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-jnj",
-    "excess_pp": -4.83,
+    "excess_pp": -5.03,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8882,19 +8882,19 @@
     "statement": "JNJ를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "JNJ",
-    "ticker_pct": -0.4,
-    "verdict": "neutral"
+    "ticker_pct": 0.22,
+    "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 25.0,
      "date": "2026-12-10",
      "source_id": "src-15ef1a99ddffa509",
      "ticker": "KHC"
     },
-    "bench_pct": 4.43,
+    "bench_pct": 5.25,
     "benchmark": {
      "close": 646.72998046875,
      "date": "2026-12-10",
@@ -8903,7 +8903,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-khc",
-    "excess_pp": -8.83,
+    "excess_pp": -6.97,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8911,19 +8911,19 @@
     "statement": "KHC를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "KHC",
-    "ticker_pct": -4.4,
+    "ticker_pct": -1.72,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 184.4600067138672,
      "date": "2026-12-10",
      "source_id": "src-7515705080ffa8e6",
      "ticker": "MMM"
     },
-    "bench_pct": 4.43,
+    "bench_pct": 5.25,
     "benchmark": {
      "close": 646.72998046875,
      "date": "2026-12-10",
@@ -8940,19 +8940,19 @@
     "statement": "MMM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "MMM",
-    "ticker_pct": 0.55,
+    "ticker_pct": 1.37,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 139.47999572753906,
      "date": "2026-12-10",
      "source_id": "src-be0453c7911b2494",
      "ticker": "MRK"
     },
-    "bench_pct": 4.43,
+    "bench_pct": 5.25,
     "benchmark": {
      "close": 646.72998046875,
      "date": "2026-12-10",
@@ -8961,7 +8961,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-mrk",
-    "excess_pp": -5.58,
+    "excess_pp": -5.69,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -8969,19 +8969,19 @@
     "statement": "MRK를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "MRK",
-    "ticker_pct": -1.15,
+    "ticker_pct": -0.44,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 34.09000015258789,
      "date": "2026-12-10",
      "source_id": "src-8d48b8970ed2c68f",
      "ticker": "NKE"
     },
-    "bench_pct": 4.43,
+    "bench_pct": 5.25,
     "benchmark": {
      "close": 646.72998046875,
      "date": "2026-12-10",
@@ -8998,19 +8998,19 @@
     "statement": "NKE를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "NKE",
-    "ticker_pct": -3.17,
+    "ticker_pct": -2.35,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 125.56999969482422,
      "date": "2026-12-10",
      "source_id": "src-0dca5d749bfadf38",
      "ticker": "NVDA"
     },
-    "bench_pct": 4.43,
+    "bench_pct": 5.25,
     "benchmark": {
      "close": 646.72998046875,
      "date": "2026-12-10",
@@ -9019,7 +9019,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-nvda-b2043",
-    "excess_pp": 7.71,
+    "excess_pp": 7.7,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -9027,19 +9027,19 @@
     "statement": "NVDA를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "NVDA",
-    "ticker_pct": 12.14,
+    "ticker_pct": 12.95,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 125.56999969482422,
      "date": "2026-12-10",
      "source_id": "src-e7c672f9b67d7269",
      "ticker": "NVDA"
     },
-    "bench_pct": 4.43,
+    "bench_pct": 5.25,
     "benchmark": {
      "close": 646.73,
      "date": "2026-12-10",
@@ -9048,7 +9048,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-nvda",
-    "excess_pp": 7.71,
+    "excess_pp": 7.7,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -9056,19 +9056,19 @@
     "statement": "NVDA를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "NVDA",
-    "ticker_pct": 12.14,
+    "ticker_pct": 12.95,
     "verdict": "missed"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 54.560001373291016,
      "date": "2026-12-10",
      "source_id": "src-98a1dfce567d0c85",
      "ticker": "PYPL"
     },
-    "bench_pct": 4.43,
+    "bench_pct": 5.25,
     "benchmark": {
      "close": 646.72998046875,
      "date": "2026-12-10",
@@ -9077,7 +9077,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-pypl",
-    "excess_pp": -1.02,
+    "excess_pp": -0.47,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -9085,19 +9085,19 @@
     "statement": "PYPL을 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "PYPL",
-    "ticker_pct": 3.41,
+    "ticker_pct": 4.78,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 151.96,
      "date": "2026-12-10",
      "source_id": "src-0e36f9c7577662cb",
      "ticker": "QCOM"
     },
-    "bench_pct": 4.43,
+    "bench_pct": 5.25,
     "benchmark": {
      "close": 646.73,
      "date": "2026-12-10",
@@ -9106,7 +9106,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-qcom",
-    "excess_pp": 3.62,
+    "excess_pp": 3.24,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -9114,19 +9114,19 @@
     "statement": "QCOM를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "QCOM",
-    "ticker_pct": 8.05,
+    "ticker_pct": 8.49,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 34.349998474121094,
      "date": "2026-12-10",
      "source_id": "src-50617d908b9d5e5c",
      "ticker": "SCHD"
     },
-    "bench_pct": 4.43,
+    "bench_pct": 5.25,
     "benchmark": {
      "close": 646.72998046875,
      "date": "2026-12-10",
@@ -9135,7 +9135,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-schd",
-    "excess_pp": -3.97,
+    "excess_pp": -3.88,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -9143,19 +9143,19 @@
     "statement": "SCHD를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "SCHD",
-    "ticker_pct": 0.47,
+    "ticker_pct": 1.37,
     "verdict": "neutral"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 164.99000549316406,
      "date": "2026-12-10",
      "source_id": "src-ad33623e4025e5b9",
      "ticker": "TGT"
     },
-    "bench_pct": 4.43,
+    "bench_pct": 5.25,
     "benchmark": {
      "close": 646.72998046875,
      "date": "2026-12-10",
@@ -9164,7 +9164,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-tgt",
-    "excess_pp": -7.22,
+    "excess_pp": -9.52,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -9172,19 +9172,19 @@
     "statement": "TGT를 안 산 판단이 이후 VOO 대비 흐름으로 맞았는지 채점한다(제외).",
     "status": "open",
     "ticker": "TGT",
-    "ticker_pct": -2.79,
+    "ticker_pct": -4.27,
     "verdict": "avoided"
    },
    {
     "account_id": "claude",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 269.7900085449219,
      "date": "2026-12-10",
      "source_id": "src-37847b418cab84bd",
      "ticker": "TXN"
     },
-    "bench_pct": 4.43,
+    "bench_pct": 5.25,
     "benchmark": {
      "close": 646.72998046875,
      "date": "2026-12-10",
@@ -9193,7 +9193,7 @@
     },
     "due_date": null,
     "entry_id": "pass-20261211-txn",
-    "excess_pp": 4.43,
+    "excess_pp": 3.61,
     "kind": "passed",
     "made_at": "2026-12-11",
     "rationale": null,
@@ -9206,14 +9206,14 @@
    },
    {
     "account_id": "gpt",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 240.49000549316406,
      "date": "2026-11-25",
      "source_id": "src-31aabdbce9d3af33",
      "ticker": "ACN"
     },
-    "bench_pct": 2.51,
+    "bench_pct": 3.31,
     "benchmark": {
      "close": 658.8699951171875,
      "date": "2026-11-25",
@@ -9222,7 +9222,7 @@
     },
     "due_date": null,
     "entry_id": "gpt-20261127-pass-acn",
-    "excess_pp": -9.41,
+    "excess_pp": -9.44,
     "kind": "passed",
     "made_at": "2026-11-27T02:37:38.912289+00:00",
     "rationale": null,
@@ -9230,19 +9230,19 @@
     "statement": "고객 수주 증가에도 현재 가치 안전마진 미확인으로 매수 보류. 이후 VOO 대비 흐름으로 놓친 기회인지 평가함.",
     "status": "open",
     "ticker": "ACN",
-    "ticker_pct": -6.9,
+    "ticker_pct": -6.12,
     "verdict": "avoided"
    },
    {
     "account_id": "gpt",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 176.74000549316406,
      "date": "2026-11-25",
      "source_id": "src-32bf1f17f88f0d74",
      "ticker": "GILD"
     },
-    "bench_pct": 2.51,
+    "bench_pct": 3.31,
     "benchmark": {
      "close": 658.8699951171875,
      "date": "2026-11-25",
@@ -9251,7 +9251,7 @@
     },
     "due_date": null,
     "entry_id": "gpt-20261127-pass-gild",
-    "excess_pp": -10.86,
+    "excess_pp": -10.9,
     "kind": "passed",
     "made_at": "2026-11-27T01:54:07.976923+00:00",
     "rationale": null,
@@ -9259,19 +9259,19 @@
     "statement": "현재 정상화 현금흐름 가정의 안전마진 미확인으로 매수 보류. 향후 VOO 대비 비용차감 기회비용으로 놓친 기회인지 판정함.",
     "status": "open",
     "ticker": "GILD",
-    "ticker_pct": -8.36,
+    "ticker_pct": -7.59,
     "verdict": "avoided"
    },
    {
     "account_id": "gpt",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "baseline": {
      "close": 168.66000366210938,
      "date": "2026-11-25",
      "source_id": "src-99af1aec9e1300c8",
      "ticker": "QCOM"
     },
-    "bench_pct": 2.51,
+    "bench_pct": 3.31,
     "benchmark": {
      "close": 658.8699951171875,
      "date": "2026-11-25",
@@ -9280,7 +9280,7 @@
     },
     "due_date": null,
     "entry_id": "gpt-20261127-pass-qcom",
-    "excess_pp": -5.16,
+    "excess_pp": -5.56,
     "kind": "passed",
     "made_at": "2026-11-27T01:54:07.976923+00:00",
     "rationale": null,
@@ -9288,7 +9288,7 @@
     "statement": "현재 정상화 현금흐름 가정의 안전마진 미확인으로 매수 보류. 향후 VOO 대비 비용차감 기회비용으로 놓친 기회인지 판정함.",
     "status": "open",
     "ticker": "QCOM",
-    "ticker_pct": -2.65,
+    "ticker_pct": -2.25,
     "verdict": "avoided"
    }
   ],
