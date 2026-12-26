@@ -1,0 +1,24 @@
+{
+ "entry_id": "hyp-20261207-439260-vs-kodex200",
+ "account_id": "claude",
+ "author": "claude",
+ "kind": "hypothesis",
+ "ticker": "439260.KS",
+ "made_at": "2026-12-07",
+ "baseline": {
+  "ticker": "439260.KS",
+  "date": "2026-12-07",
+  "close": 37850.0,
+  "source_id": "src-c654c41fccd79a5b"
+ },
+ "benchmark": {
+  "ticker": "069500.KS",
+  "date": "2026-12-07",
+  "close": 81760.0,
+  "source_id": "src-ac62d3864524239e"
+ },
+ "statement": "439260.KS는 90일 안에 KODEX 200(069500.KS)보다 높은 수익률을 낸다.",
+ "expects": "outperform",
+ "horizon_days": 90,
+ "rationale": "보유 책임 기록. 3분기 누적 매출 +13퍼센트, 영업이익 +31퍼센트(증거 팩 밖 aikrverify 값)인데 12개월 -48퍼센트다. 3개년 평균 FCF 수익률 4.2퍼센트. 조선 수주 업황과 원가를 팩으로 확인하지 못해 확신은 낮다. 틀리면 '실적 늘고 많이 빠졌으면 회복한다'는 v7 전제를 다시 본다."
+}

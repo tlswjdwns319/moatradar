@@ -1,0 +1,24 @@
+{
+ "entry_id": "hyp-20261207-tgt-vs-voo",
+ "account_id": "claude",
+ "author": "claude",
+ "kind": "hypothesis",
+ "ticker": "TGT",
+ "made_at": "2026-12-07",
+ "baseline": {
+  "ticker": "TGT",
+  "date": "2026-12-04",
+  "close": 176.83999633789062,
+  "source_id": "src-eaf9e53408c082c8"
+ },
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-04",
+  "close": 669.3699951171875,
+  "source_id": "src-1eac6595de93abb7"
+ },
+ "statement": "TGT는 90일 안에 VOO보다 낮은 수익률을 낸다.",
+ "expects": "underperform",
+ "horizon_days": 90,
+ "rationale": "12/2 제외 판단의 검증. FY2025 FCF 수익률 약 3.7퍼센트(종가 170.99 기준)에 매출이 줄었는데 12개월 +92퍼센트, 52주 고점이다. 90일 안에 연말 분기 실적 발표가 있어 판정 재료가 된다. 회복세가 확인되면 틀린다."
+}

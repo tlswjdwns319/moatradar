@@ -1,0 +1,24 @@
+{
+ "entry_id": "hyp-20261207-214450-vs-kodex200",
+ "account_id": "claude",
+ "author": "claude",
+ "kind": "hypothesis",
+ "ticker": "214450.KQ",
+ "made_at": "2026-12-07",
+ "baseline": {
+  "ticker": "214450.KQ",
+  "date": "2026-12-07",
+  "close": 255500.0,
+  "source_id": "src-f195b183ca8d551f"
+ },
+ "benchmark": {
+  "ticker": "069500.KS",
+  "date": "2026-12-07",
+  "close": 81760.0,
+  "source_id": "src-ac62d3864524239e"
+ },
+ "statement": "214450.KQ는 90일 안에 KODEX 200(069500.KS)보다 높은 수익률을 낸다.",
+ "expects": "outperform",
+ "horizon_days": 90,
+ "rationale": "보유 책임 기록. v7 근거는 3분기 누적 매출 +26퍼센트, 영업이익 +15퍼센트(증거 팩 밖 aikrverify 값), 12개월 -35퍼센트로 눌린 가격이다. 3개년 평균 FCF 수익률은 3.6퍼센트로 싸다고 단정할 수준은 아니고 최근 1개월 반등이 이미 있어 확신은 낮다. 추가 매수 근거가 아니다."
+}
