@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-22T16:47:14Z",
+ "updated": "2026-12-26T08:44:41Z",
  "models": [
   "gemini-3.5-flash"
  ],
@@ -32,14 +32,34 @@
     "buffett": {
      "signal": "neutral",
      "confidence": 85,
-     "reason": "사업은 아주 훌륭하지만 주가가 너무 비싸서 지금 사기에는 망설여져"
+     "reason": "사업 바탕은 아주 뛰어난 편이나 가격이 비싸서 부담스럽다"
+    },
+    "munger": {
+     "signal": "neutral",
+     "confidence": 75,
+     "reason": "돈을 잘 벌지만 주식 가격이 너무 비싸다"
+    },
+    "graham": {
+     "signal": "neutral",
+     "confidence": 85,
+     "reason": "실적은 튼튼하지만 가격이 너무 비싸서 안전마진이 부족하다"
+    },
+    "lynch": {
+     "signal": "neutral",
+     "confidence": 85,
+     "reason": "벌어들이는 성장에 비해 주식 가격이 너무 비싸게 매겨져 있다"
+    },
+    "druckenmiller": {
+     "signal": "bullish",
+     "confidence": 80,
+     "reason": "매출과 이익 성장이 다시 빨라지며 강하게 반등하는 흐름이다"
     }
    },
    "tally": {
-    "bullish": 0,
-    "neutral": 1,
+    "bullish": 1,
+    "neutral": 4,
     "bearish": 0,
-    "abstain": 4,
+    "abstain": 0,
     "split": false
    }
   },
@@ -48,14 +68,34 @@
     "buffett": {
      "signal": "bullish",
      "confidence": 90,
-     "reason": "자본수익률이 높고 벌어들이는 돈에 비해 주가가 싼 편이야"
+     "reason": "자본 수익성이 뛰어나고 현금흐름도 좋으며 주가도 저렴하다"
+    },
+    "munger": {
+     "signal": "bullish",
+     "confidence": 85,
+     "reason": "부채가 적고 매출과 이익이 꾸준히 늘어 좋은 상태다"
+    },
+    "graham": {
+     "signal": "bullish",
+     "confidence": 90,
+     "reason": "이익에 비해 가격이 싼 편이고 재무 구조도 안정적이다"
+    },
+    "lynch": {
+     "signal": "bullish",
+     "confidence": 90,
+     "reason": "벌어들이는 성장에 비해 가격이 저렴하고 현금도 잘 번다"
+    },
+    "druckenmiller": {
+     "signal": "bullish",
+     "confidence": 85,
+     "reason": "저평가 상태에서 영업이익 성장이 크게 가속화되는 모습이다"
     }
    },
    "tally": {
-    "bullish": 1,
+    "bullish": 5,
     "neutral": 0,
     "bearish": 0,
-    "abstain": 4,
+    "abstain": 0,
     "split": false
    }
   },
@@ -64,14 +104,34 @@
     "buffett": {
      "signal": "neutral",
      "confidence": 80,
-     "reason": "빚이 없고 훌륭한 사업이지만 주가가 조금 부담스러운 수준이야"
+     "reason": "빚이 전혀 없고 사업도 양호하나 주가 부담이 다소 있다"
+    },
+    "munger": {
+     "signal": "neutral",
+     "confidence": 75,
+     "reason": "이익 창출 능력은 훌륭하나 가격 부담이 크다"
+    },
+    "graham": {
+     "signal": "neutral",
+     "confidence": 80,
+     "reason": "사업은 튼튼하고 안정적이지만 몸값이 비싸서 신중해야 한다"
+    },
+    "lynch": {
+     "signal": "neutral",
+     "confidence": 80,
+     "reason": "매출과 이익은 잘 늘어나지만 성장에 비해 가격이 다소 비싸다"
+    },
+    "druckenmiller": {
+     "signal": "bearish",
+     "confidence": 80,
+     "reason": "높은 가격에 비해 이익 성장이 거의 멈추며 둔화하는 양상이다"
     }
    },
    "tally": {
     "bullish": 0,
-    "neutral": 1,
-    "bearish": 0,
-    "abstain": 4,
+    "neutral": 4,
+    "bearish": 1,
+    "abstain": 0,
     "split": false
    }
   },
@@ -80,14 +140,34 @@
     "buffett": {
      "signal": "neutral",
      "confidence": 85,
-     "reason": "꾸준히 잘 벌고 안정적이지만 주가가 너무 높아서 부담스러워"
+     "reason": "기업 성장은 꾸준하고 안정적이지만 주가가 상당히 비싸다"
+    },
+    "munger": {
+     "signal": "neutral",
+     "confidence": 75,
+     "reason": "사업은 잘되고 있으나 주가가 지나치게 높다"
+    },
+    "graham": {
+     "signal": "bearish",
+     "confidence": 85,
+     "reason": "실적은 꾸준히 오르지만 가격이 지나치게 비싸서 위험하다"
+    },
+    "lynch": {
+     "signal": "neutral",
+     "confidence": 85,
+     "reason": "꾸준히 성장은 하지만 벌이에 비해 매겨진 가격이 지나치게 높다"
+    },
+    "druckenmiller": {
+     "signal": "neutral",
+     "confidence": 75,
+     "reason": "꾸준히 성장하지만 가격이 너무 비싸고 뚜렷한 가속이 없다"
     }
    },
    "tally": {
     "bullish": 0,
-    "neutral": 1,
-    "bearish": 0,
-    "abstain": 4,
+    "neutral": 4,
+    "bearish": 1,
+    "abstain": 0,
     "split": false
    }
   },
@@ -95,16 +175,36 @@
    "views": {
     "buffett": {
      "signal": "bearish",
+     "confidence": 80,
+     "reason": "부채 비율이 지나치게 높고 과거 수익성 변화가 불안하다"
+    },
+    "munger": {
+     "signal": "bearish",
      "confidence": 85,
-     "reason": "현금은 잘 벌지만 빚이 너무 많아서 오랫동안 들고 가기 위험해"
+     "reason": "부채 비중이 지나치게 높고 과거 실적 기복이 심하다"
+    },
+    "graham": {
+     "signal": "bearish",
+     "confidence": 85,
+     "reason": "빚이 너무 많아서 재무 상태가 불안정하고 가격 매력도 부족하다"
+    },
+    "lynch": {
+     "signal": "neutral",
+     "confidence": 75,
+     "reason": "현금은 잘 벌어오지만 빚이 많고 성장에 비해 가격이 비싸다"
+    },
+    "druckenmiller": {
+     "signal": "bullish",
+     "confidence": 80,
+     "reason": "현금흐름이 양호하고 최근 영업이익 증가세가 크게 빨라졌다"
     }
    },
    "tally": {
-    "bullish": 0,
-    "neutral": 0,
-    "bearish": 1,
-    "abstain": 4,
-    "split": false
+    "bullish": 1,
+    "neutral": 1,
+    "bearish": 3,
+    "abstain": 0,
+    "split": true
    }
   },
   "FIX": {
@@ -112,15 +212,35 @@
     "buffett": {
      "signal": "neutral",
      "confidence": 80,
-     "reason": "이익 성장이 빠르고 빚도 적지만 지금 가격은 너무 비싸 보여"
+     "reason": "성장이 빠르고 빚이 적으나 현재 주가가 너무 높은 편이다"
+    },
+    "munger": {
+     "signal": "neutral",
+     "confidence": 75,
+     "reason": "매출과 이익 성장은 가파르지만 현재 주가가 비싸다"
+    },
+    "graham": {
+     "signal": "bearish",
+     "confidence": 80,
+     "reason": "성장은 빨라도 가격에 거품이 끼어 있어 안전하지 않다"
+    },
+    "lynch": {
+     "signal": "bullish",
+     "confidence": 90,
+     "reason": "매출이 폭발적으로 늘면서 이익도 크게 증가하는 빠른 성장주다"
+    },
+    "druckenmiller": {
+     "signal": "bullish",
+     "confidence": 85,
+     "reason": "가격은 높지만 매출과 이익이 엄청난 속도로 가속하고 있다"
     }
    },
    "tally": {
-    "bullish": 0,
-    "neutral": 1,
-    "bearish": 0,
-    "abstain": 4,
-    "split": false
+    "bullish": 2,
+    "neutral": 2,
+    "bearish": 1,
+    "abstain": 0,
+    "split": true
    }
   },
   "IDXX": {
@@ -128,14 +248,34 @@
     "buffett": {
      "signal": "neutral",
      "confidence": 85,
-     "reason": "사업은 꾸준하고 훌륭하지만 너무 비싼 가격이 발목을 잡아"
+     "reason": "훌륭한 수익률을 보여주지만 주가 평가가 매우 비싼 상태다"
+    },
+    "munger": {
+     "signal": "neutral",
+     "confidence": 80,
+     "reason": "자본 수익률은 높지만 주식 가격이 너무 비싸다"
+    },
+    "graham": {
+     "signal": "bearish",
+     "confidence": 90,
+     "reason": "이익 대비 값이 너무 비싸서 가치 투자 관점에서 부정적이다"
+    },
+    "lynch": {
+     "signal": "neutral",
+     "confidence": 85,
+     "reason": "이익은 꾸준히 증가하지만 성장에 비해 주가가 지나치게 비싸다"
+    },
+    "druckenmiller": {
+     "signal": "neutral",
+     "confidence": 75,
+     "reason": "가격이 매우 높은 수준이지만 성장의 가속 흐름은 미미하다"
     }
    },
    "tally": {
     "bullish": 0,
-    "neutral": 1,
-    "bearish": 0,
-    "abstain": 4,
+    "neutral": 4,
+    "bearish": 1,
+    "abstain": 0,
     "split": false
    }
   },
@@ -143,15 +283,35 @@
    "views": {
     "buffett": {
      "signal": "neutral",
-     "confidence": 90,
-     "reason": "진짜 현금흐름 자료가 없어서 사업을 제대로 평가하기 어려워"
+     "confidence": 75,
+     "reason": "현금흐름에 대한 자료가 부족해서 제대로 판단하기 어렵다"
+    },
+    "munger": {
+     "signal": "neutral",
+     "confidence": 70,
+     "reason": "현금 흐름에 대한 자료가 부족하여 확실히 판단하기 어렵다"
+    },
+    "graham": {
+     "signal": "neutral",
+     "confidence": 70,
+     "reason": "이익 대비 가격은 싸지만 현금흐름 자료가 없어서 판단을 보류한다"
+    },
+    "lynch": {
+     "signal": "neutral",
+     "confidence": 70,
+     "reason": "이익은 잘 늘고 가격은 낮지만 현금흐름 자료가 부족하다"
+    },
+    "druckenmiller": {
+     "signal": "bullish",
+     "confidence": 80,
+     "reason": "낮은 가격에서 꺾이던 영업이익이 큰 폭으로 반등하고 있다"
     }
    },
    "tally": {
-    "bullish": 0,
-    "neutral": 1,
+    "bullish": 1,
+    "neutral": 4,
     "bearish": 0,
-    "abstain": 4,
+    "abstain": 0,
     "split": false
    }
   },
@@ -159,15 +319,35 @@
    "views": {
     "buffett": {
      "signal": "neutral",
-     "confidence": 90,
-     "reason": "현금흐름 자료가 빠져 있어서 제대로 된 심사를 할 수 없어"
+     "confidence": 75,
+     "reason": "폭발적으로 성장하고 있으나 현금흐름 자료가 빠져 있다"
+    },
+    "munger": {
+     "signal": "neutral",
+     "confidence": 70,
+     "reason": "현금 흐름 자료가 없어 사업 상태를 파악하기 어렵다"
+    },
+    "graham": {
+     "signal": "neutral",
+     "confidence": 75,
+     "reason": "성장세는 가파르지만 현금흐름 자료가 없고 가격도 비싸다"
+    },
+    "lynch": {
+     "signal": "bullish",
+     "confidence": 95,
+     "reason": "매출과 이익이 폭발적으로 자라는데 성장에 비해 가격도 적당하다"
+    },
+    "druckenmiller": {
+     "signal": "bullish",
+     "confidence": 95,
+     "reason": "매출과 이익이 폭발적으로 늘어나며 압도적 가속을 보인다"
     }
    },
    "tally": {
-    "bullish": 0,
-    "neutral": 1,
+    "bullish": 2,
+    "neutral": 3,
     "bearish": 0,
-    "abstain": 4,
+    "abstain": 0,
     "split": false
    }
   },
@@ -176,14 +356,34 @@
     "buffett": {
      "signal": "bullish",
      "confidence": 85,
-     "reason": "빚이 적고 현금을 잘 버는데 가격까지 매력적인 수준이야"
+     "reason": "적정한 수익성과 낮은 부채를 지녔으며 가격이 매우 저렴하다"
+    },
+    "munger": {
+     "signal": "bullish",
+     "confidence": 85,
+     "reason": "가격이 저평가되어 있고 벌어들이는 현금 흐름도 훌륭하다"
+    },
+    "graham": {
+     "signal": "bullish",
+     "confidence": 90,
+     "reason": "벌어들이는 돈에 비해 가격이 매우 싸고 재무도 튼튼하다"
+    },
+    "lynch": {
+     "signal": "bullish",
+     "confidence": 85,
+     "reason": "이익과 현금이 튼튼하게 늘어나는데 주식 가격이 아주 저렴하다"
+    },
+    "druckenmiller": {
+     "signal": "neutral",
+     "confidence": 70,
+     "reason": "가격은 싼 편이나 매출 성장세가 점차 둔화되는 모습이다"
     }
    },
    "tally": {
-    "bullish": 1,
-    "neutral": 0,
+    "bullish": 4,
+    "neutral": 1,
     "bearish": 0,
-    "abstain": 4,
+    "abstain": 0,
     "split": false
    }
   },
@@ -191,15 +391,35 @@
    "views": {
     "buffett": {
      "signal": "neutral",
+     "confidence": 70,
+     "reason": "자본 수익률은 높으나 일부 정보가 부족하고 주가도 높다"
+    },
+    "munger": {
+     "signal": "neutral",
+     "confidence": 65,
+     "reason": "일부 주요 자료가 빠져 있고 주가도 저렴하지 않다"
+    },
+    "graham": {
+     "signal": "neutral",
+     "confidence": 75,
+     "reason": "재무는 무난하지만 가격이 비싸고 일부 자료가 부족하다"
+    },
+    "lynch": {
+     "signal": "neutral",
      "confidence": 80,
-     "reason": "일부 과거 자료가 부족하고 주가도 싼 편이 아니라 중립이야"
+     "reason": "매출 성장은 느린 편인데 성장에 비해 주가가 다소 높다"
+    },
+    "druckenmiller": {
+     "signal": "neutral",
+     "confidence": 70,
+     "reason": "이익 성장이 점차 둔화되는데 가격 부담은 남아있다"
     }
    },
    "tally": {
     "bullish": 0,
-    "neutral": 1,
+    "neutral": 5,
     "bearish": 0,
-    "abstain": 4,
+    "abstain": 0,
     "split": false
    }
   },
@@ -207,15 +427,35 @@
    "views": {
     "buffett": {
      "signal": "neutral",
-     "confidence": 95,
-     "reason": "매출과 영업이익 자료가 없어서 사업 성과를 확인하기 힘들어"
+     "confidence": 75,
+     "reason": "매출 성장이 정체되어 있고 주요 재무 정보가 부족하다"
+    },
+    "munger": {
+     "signal": "neutral",
+     "confidence": 65,
+     "reason": "매출과 영업이익 자료가 누락되어 판단을 내릴 수 없다"
+    },
+    "graham": {
+     "signal": "neutral",
+     "confidence": 80,
+     "reason": "중요한 실적 자료가 빠져 있고 가격 매력도 떨어진다"
+    },
+    "lynch": {
+     "signal": "neutral",
+     "confidence": 70,
+     "reason": "핵심 재무 자료가 부족하고 매출 성장도 멈추어 판단이 어렵다"
+    },
+    "druckenmiller": {
+     "signal": "neutral",
+     "confidence": 85,
+     "reason": "매출과 영업이익 주요 자료가 부족하여 방향 판단이 어렵다"
     }
    },
    "tally": {
     "bullish": 0,
-    "neutral": 1,
+    "neutral": 5,
     "bearish": 0,
-    "abstain": 4,
+    "abstain": 0,
     "split": false
    }
   },
@@ -223,32 +463,72 @@
    "views": {
     "buffett": {
      "signal": "bearish",
+     "confidence": 80,
+     "reason": "자본 수익률은 높지만 부채 비율이 너무 커서 위험하다"
+    },
+    "munger": {
+     "signal": "bearish",
      "confidence": 85,
-     "reason": "자본수익률은 높지만 빚이 너무 많아서 사업의 안정성이 떨어져"
+     "reason": "빚이 너무 많고 최근 영업이익과 순이익이 급격히 줄었다"
+    },
+    "graham": {
+     "signal": "neutral",
+     "confidence": 80,
+     "reason": "부채 비율이 높고 연도별 이익 변동이 심해서 불안하다"
+    },
+    "lynch": {
+     "signal": "neutral",
+     "confidence": 75,
+     "reason": "이익 변동이 심하고 빚이 많아서 사업의 안정성이 떨어진다"
+    },
+    "druckenmiller": {
+     "signal": "bullish",
+     "confidence": 85,
+     "reason": "급감했던 실적이 크게 반등하며 강한 변곡점을 만들어낸다"
     }
    },
    "tally": {
-    "bullish": 0,
-    "neutral": 0,
-    "bearish": 1,
-    "abstain": 4,
-    "split": false
+    "bullish": 1,
+    "neutral": 2,
+    "bearish": 2,
+    "abstain": 0,
+    "split": true
    }
   },
   "TSCO": {
    "views": {
     "buffett": {
+     "signal": "neutral",
+     "confidence": 75,
+     "reason": "빚은 적고 수익성은 양호하나 성장세가 둔화하고 있다"
+    },
+    "munger": {
+     "signal": "bearish",
+     "confidence": 75,
+     "reason": "이익률이 낮아지고 있고 성장이 정체되어 우려스럽다"
+    },
+    "graham": {
      "signal": "bullish",
+     "confidence": 85,
+     "reason": "빚이 거의 없고 실적이 꾸준하며 가격 부담도 적은 편이다"
+    },
+    "lynch": {
+     "signal": "neutral",
      "confidence": 80,
-     "reason": "빚이 거의 없고 수익성이 안정적이며 가격도 적당한 편이야"
+     "reason": "이익 성장이 거의 멈춘 느린 성장주인데 가격이 전혀 싼 편이 아니다"
+    },
+    "druckenmiller": {
+     "signal": "bearish",
+     "confidence": 80,
+     "reason": "매출과 이익 성장이 거의 정체되어 개선 여지가 보이지 않는다"
     }
    },
    "tally": {
     "bullish": 1,
-    "neutral": 0,
-    "bearish": 0,
-    "abstain": 4,
-    "split": false
+    "neutral": 2,
+    "bearish": 2,
+    "abstain": 0,
+    "split": true
    }
   }
  },
@@ -264,22 +544,22 @@
   "munger": {
    "graded": 0,
    "hits": 0,
-   "pending": 0
+   "pending": 14
   },
   "graham": {
    "graded": 0,
    "hits": 0,
-   "pending": 0
+   "pending": 14
   },
   "lynch": {
    "graded": 0,
    "hits": 0,
-   "pending": 0
+   "pending": 14
   },
   "druckenmiller": {
    "graded": 0,
    "hits": 0,
-   "pending": 0
+   "pending": 14
   }
  },
  "log": [
@@ -392,6 +672,454 @@
    "who": "buffett",
    "ticker": "TSCO",
    "signal": "bullish",
+   "confidence": 80,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "munger",
+   "ticker": "AAPL",
+   "signal": "neutral",
+   "confidence": 75,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "graham",
+   "ticker": "AAPL",
+   "signal": "neutral",
+   "confidence": 85,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "lynch",
+   "ticker": "AAPL",
+   "signal": "neutral",
+   "confidence": 85,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "druckenmiller",
+   "ticker": "AAPL",
+   "signal": "bullish",
+   "confidence": 80,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "munger",
+   "ticker": "ADBE",
+   "signal": "bullish",
+   "confidence": 85,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "graham",
+   "ticker": "ADBE",
+   "signal": "bullish",
+   "confidence": 90,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "lynch",
+   "ticker": "ADBE",
+   "signal": "bullish",
+   "confidence": 90,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "druckenmiller",
+   "ticker": "ADBE",
+   "signal": "bullish",
+   "confidence": 85,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "munger",
+   "ticker": "CMG",
+   "signal": "neutral",
+   "confidence": 75,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "graham",
+   "ticker": "CMG",
+   "signal": "neutral",
+   "confidence": 80,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "lynch",
+   "ticker": "CMG",
+   "signal": "neutral",
+   "confidence": 80,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "druckenmiller",
+   "ticker": "CMG",
+   "signal": "bearish",
+   "confidence": 80,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "munger",
+   "ticker": "CTAS",
+   "signal": "neutral",
+   "confidence": 75,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "graham",
+   "ticker": "CTAS",
+   "signal": "bearish",
+   "confidence": 85,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "lynch",
+   "ticker": "CTAS",
+   "signal": "neutral",
+   "confidence": 85,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "druckenmiller",
+   "ticker": "CTAS",
+   "signal": "neutral",
+   "confidence": 75,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "munger",
+   "ticker": "EXPE",
+   "signal": "bearish",
+   "confidence": 85,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "graham",
+   "ticker": "EXPE",
+   "signal": "bearish",
+   "confidence": 85,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "lynch",
+   "ticker": "EXPE",
+   "signal": "neutral",
+   "confidence": 75,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "druckenmiller",
+   "ticker": "EXPE",
+   "signal": "bullish",
+   "confidence": 80,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "munger",
+   "ticker": "FIX",
+   "signal": "neutral",
+   "confidence": 75,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "graham",
+   "ticker": "FIX",
+   "signal": "bearish",
+   "confidence": 80,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "lynch",
+   "ticker": "FIX",
+   "signal": "bullish",
+   "confidence": 90,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "druckenmiller",
+   "ticker": "FIX",
+   "signal": "bullish",
+   "confidence": 85,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "munger",
+   "ticker": "IDXX",
+   "signal": "neutral",
+   "confidence": 80,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "graham",
+   "ticker": "IDXX",
+   "signal": "bearish",
+   "confidence": 90,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "lynch",
+   "ticker": "IDXX",
+   "signal": "neutral",
+   "confidence": 85,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "druckenmiller",
+   "ticker": "IDXX",
+   "signal": "neutral",
+   "confidence": 75,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "munger",
+   "ticker": "LDOS",
+   "signal": "neutral",
+   "confidence": 70,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "graham",
+   "ticker": "LDOS",
+   "signal": "neutral",
+   "confidence": 70,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "lynch",
+   "ticker": "LDOS",
+   "signal": "neutral",
+   "confidence": 70,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "druckenmiller",
+   "ticker": "LDOS",
+   "signal": "bullish",
+   "confidence": 80,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "munger",
+   "ticker": "NVDA",
+   "signal": "neutral",
+   "confidence": 70,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "graham",
+   "ticker": "NVDA",
+   "signal": "neutral",
+   "confidence": 75,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "lynch",
+   "ticker": "NVDA",
+   "signal": "bullish",
+   "confidence": 95,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "druckenmiller",
+   "ticker": "NVDA",
+   "signal": "bullish",
+   "confidence": 95,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "munger",
+   "ticker": "PYPL",
+   "signal": "bullish",
+   "confidence": 85,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "graham",
+   "ticker": "PYPL",
+   "signal": "bullish",
+   "confidence": 90,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "lynch",
+   "ticker": "PYPL",
+   "signal": "bullish",
+   "confidence": 85,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "druckenmiller",
+   "ticker": "PYPL",
+   "signal": "neutral",
+   "confidence": 70,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "munger",
+   "ticker": "ROST",
+   "signal": "neutral",
+   "confidence": 65,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "graham",
+   "ticker": "ROST",
+   "signal": "neutral",
+   "confidence": 75,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "lynch",
+   "ticker": "ROST",
+   "signal": "neutral",
+   "confidence": 80,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "druckenmiller",
+   "ticker": "ROST",
+   "signal": "neutral",
+   "confidence": 70,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "munger",
+   "ticker": "TJX",
+   "signal": "neutral",
+   "confidence": 65,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "graham",
+   "ticker": "TJX",
+   "signal": "neutral",
+   "confidence": 80,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "lynch",
+   "ticker": "TJX",
+   "signal": "neutral",
+   "confidence": 70,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "druckenmiller",
+   "ticker": "TJX",
+   "signal": "neutral",
+   "confidence": 85,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "munger",
+   "ticker": "TPR",
+   "signal": "bearish",
+   "confidence": 85,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "graham",
+   "ticker": "TPR",
+   "signal": "neutral",
+   "confidence": 80,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "lynch",
+   "ticker": "TPR",
+   "signal": "neutral",
+   "confidence": 75,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "druckenmiller",
+   "ticker": "TPR",
+   "signal": "bullish",
+   "confidence": 85,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "munger",
+   "ticker": "TSCO",
+   "signal": "bearish",
+   "confidence": 75,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "graham",
+   "ticker": "TSCO",
+   "signal": "bullish",
+   "confidence": 85,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "lynch",
+   "ticker": "TSCO",
+   "signal": "neutral",
+   "confidence": 80,
+   "excess": null
+  },
+  {
+   "date": "2026-12-26",
+   "who": "druckenmiller",
+   "ticker": "TSCO",
+   "signal": "bearish",
    "confidence": 80,
    "excess": null
   }
