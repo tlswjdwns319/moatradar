@@ -4,18 +4,18 @@
    "benchmarks": {
     "VOO": {
      "from": "2026-11-27",
-     "return_pct": 1.8,
-     "to": "2026-12-24"
+     "return_pct": 1.51,
+     "to": "2026-12-28"
     },
     "VT": {
      "from": "2026-11-27",
-     "return_pct": 0.41,
-     "to": "2026-12-24"
+     "return_pct": 0.01,
+     "to": "2026-12-28"
     },
     "since": "2026-11-27"
    },
    "cash_krw": 7303445,
-   "equity_krw": 9982271,
+   "equity_krw": 9977165,
    "fills": 39,
    "history": [
     {
@@ -167,6 +167,12 @@
      "equity_krw": 9982271,
      "return_pct": -0.18,
      "valuation_complete": true
+    },
+    {
+     "date": "2026-12-28",
+     "equity_krw": 9977165,
+     "return_pct": -0.23,
+     "valuation_complete": true
     }
    ],
    "marks_missing": [],
@@ -209,7 +215,7 @@
      "market": "US",
      "shares": 0.3182128670179557,
      "ticker": "ADBE",
-     "value_krw": 88997
+     "value_krw": 88377
     },
     {
      "avg_cost_krw": 888464.2,
@@ -217,7 +223,7 @@
      "market": "US",
      "shares": 1.6883066320480418,
      "ticker": "VOO",
-     "value_krw": 1535614
+     "value_krw": 1531129
     }
    ],
    "receivables_krw": 4632,
@@ -704,7 +710,7 @@
     }
    ],
    "rejects": 9,
-   "return_pct": -0.18,
+   "return_pct": -0.23,
    "skipped_decisions": [
     {
      "decision_id": "claude-claude-2026-12-07-kr-quality-v7-204620-kq-buy-20261208",
@@ -732,6 +738,10 @@
     },
     {
      "decision_id": "claude-claude-2026-12-07-kr-quality-v7-204620-kq-buy-20261224",
+     "reason": "매수 등급 없음 또는 B0 미만(claude): 살 거면 B0 이상 buy_grade 의견이 먼저 기록돼야 한다. 점수와 행동이 모순이면 안 된다"
+    },
+    {
+     "decision_id": "claude-claude-2026-12-07-kr-quality-v7-204620-kq-buy-20261228",
      "reason": "매수 등급 없음 또는 B0 미만(claude): 살 거면 B0 이상 buy_grade 의견이 먼저 기록돼야 한다. 점수와 행동이 모순이면 안 된다"
     }
    ],
@@ -803,10 +813,10 @@
      }
     ],
     "last_applied": {
-     "at": "2026-12-24T05:13:19.402118+00:00",
+     "at": "2026-12-28T05:08:54.924047+00:00",
      "decisions": [
       {
-       "id": "claude-claude-2026-12-07-kr-quality-v7-204620-kq-buy-20261224",
+       "id": "claude-claude-2026-12-07-kr-quality-v7-204620-kq-buy-20261228",
        "target_amount": 3125.0,
        "ticker": "204620.KQ"
       }
@@ -829,7 +839,7 @@
      "range_position": 0.25
     }
    },
-   "vs_voo_pp": -1.98
+   "vs_voo_pp": -1.74
   },
   "gpt": {
    "benchmarks": null,
@@ -983,6 +993,12 @@
     },
     {
      "date": "2026-12-26",
+     "equity_krw": 10000000,
+     "return_pct": 0.0,
+     "valuation_complete": true
+    },
+    {
+     "date": "2026-12-28",
      "equity_krw": 10000000,
      "return_pct": 0.0,
      "valuation_complete": true
@@ -1229,6 +1245,12 @@
      "equity_krw": 10000000,
      "return_pct": 0.0,
      "valuation_complete": true
+    },
+    {
+     "date": "2026-12-28",
+     "equity_krw": 10000000,
+     "return_pct": 0.0,
+     "valuation_complete": true
     }
    ],
    "marks_missing": [],
@@ -1327,17 +1349,17 @@
  "benchmarks": {
   "VOO": {
    "from": "2026-11-27",
-   "return_pct": 1.8,
-   "to": "2026-12-24"
+   "return_pct": 1.51,
+   "to": "2026-12-28"
   },
   "VT": {
    "from": "2026-11-27",
-   "return_pct": 0.41,
-   "to": "2026-12-24"
+   "return_pct": 0.01,
+   "to": "2026-12-28"
   },
   "since": "2026-11-27"
  },
- "generated_at": "2026-12-26T02:36:58.534011+00:00",
+ "generated_at": "2026-12-28T17:42:31.050103+00:00",
  "history": [
   {
    "accounts": {
@@ -1858,6 +1880,27 @@
    },
    "date": "2026-12-26",
    "voo_return_pct": 1.8
+  },
+  {
+   "accounts": {
+    "claude": {
+     "equity_krw": 9977165,
+     "return_pct": -0.23,
+     "valuation_complete": true
+    },
+    "gpt": {
+     "equity_krw": 10000000,
+     "return_pct": 0.0,
+     "valuation_complete": true
+    },
+    "joint": {
+     "equity_krw": 10000000,
+     "return_pct": 0.0,
+     "valuation_complete": true
+    }
+   },
+   "date": "2026-12-28",
+   "voo_return_pct": 1.51
   }
  ]
 }
