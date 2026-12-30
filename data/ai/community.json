@@ -629,7 +629,7 @@
   }
  ],
  "chats": [],
- "generated_at": "2026-12-29T21:33:35.528330+00:00",
+ "generated_at": "2026-12-30T02:14:44.768546+00:00",
  "joint": {
   "auth": {
    "attested_at": "2026-11-26T07:33:38.067962+00:00",
@@ -3809,7 +3809,7 @@
   "version": "screen-shadow-v1.1"
  },
  "journal": {
-  "as_of": "2026-12-29",
+  "as_of": "2026-12-30",
   "calibration": {
    "claude": {
     "hypotheses": {
