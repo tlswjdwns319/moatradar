@@ -1,0 +1,1519 @@
+{
+ "built_at": "2026-12-31T15:37:04.635394+00:00",
+ "items": [
+  {
+   "data": {},
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "news",
+   "published_at": "2026-12-31T12:22:00+00:00",
+   "source_id": "src-e7201bac4f3abfc8",
+   "ticker": "BMY",
+   "title": "Can Merck's New Drugs Offer a Growth Cushion Ahead of Keytruda LOE?",
+   "url": "https://finance.yahoo.com/healthcare/articles/mercks-drugs-offer-growth-cushion-122200627.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "news",
+   "published_at": "2026-12-31T00:05:01+00:00",
+   "source_id": "src-b1926602a3c9e1c3",
+   "ticker": "BMY",
+   "title": "AbbVie vs. Bristol Myers Squibb: Which Pharma Giant's Stock Is a Better Buy for 2027?",
+   "url": "https://www.fool.com/coverage/better-buy/2026/12/30/abbvie-vs-bristol-myers-squibb-which-pharma-giant-s-stock-is-a-better-buy-for-2027/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "news",
+   "published_at": "2026-12-30T13:18:24+00:00",
+   "source_id": "src-15f7d79e9f3cbf65",
+   "ticker": "BMY",
+   "title": "Bristol Myers Pays an 80% Bigger Dividend Yield but AbbVie Just Raised Its Payout 6 Times as Fast",
+   "url": "https://247wallst.com/investing/2026/12/30/bristol-myers-pays-an-80-bigger-dividend-yield-but-abbvie-just-raised-its-payout-6-times-as-fast/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "news",
+   "published_at": "2026-12-30T13:00:04+00:00",
+   "source_id": "src-02c431906214bc0c",
+   "ticker": "BMY",
+   "title": "Bristol Myers Squibb Company (BMY) is Attracting Investor Attention: Here is What You Should Know",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/bristol-myers-squibb-company-bmy-130004154.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "news",
+   "published_at": "2026-12-30T12:45:11+00:00",
+   "source_id": "src-0feae679b7f333d7",
+   "ticker": "BMY",
+   "title": "Your BMY Shares Lean On One Drug",
+   "url": "https://www.trefis.com/stock/bmy/articles/640237/your-bmy-shares-lean-on-one-drug/2026-12-30?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "avg_dollar_vol20": 858951616.0800552,
+    "avg_vol20": 14972220.0,
+    "bars": 251,
+    "currency": "USD",
+    "high52": 68.08999633789062,
+    "last_close": 56.040000915527344,
+    "last_date": "2026-12-30",
+    "low52": 53.060001373291016,
+    "partial_bar_dropped": true,
+    "ret_12m": 0.038932190253681664,
+    "ret_1m": -0.09831054642544768,
+    "type": "EQUITY",
+    "zero_vol20": 0
+   },
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "market",
+   "published_at": "2026-12-30",
+   "source_id": "src-9b12f59db13c9141",
+   "ticker": "BMY",
+   "title": "시세 요약 2026-12-30",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "news",
+   "published_at": "2026-12-29T21:32:12+00:00",
+   "source_id": "src-64575e1ae675d334",
+   "ticker": "BMY",
+   "title": "Pharma’s “Major Patent Cliff” Puts $500 Billion of Revenue at Risk by 2032. Expect J&J to Go Shopping",
+   "url": "https://www.tikr.com/blog/pharmas-major-patent-cliff-puts-500-billion-of-revenue-at-risk-by-2032-expect-jj-to-go-shopping?ref=yahoofinance&tlnk=yf-261229-cf36xmjc&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "news",
+   "published_at": "2026-12-29T20:27:40+00:00",
+   "source_id": "src-ef12d04ee14f2d8b",
+   "ticker": "BMY",
+   "title": "What Are Eli Lilly Stock Holders Overlooking?",
+   "url": "https://www.trefis.com/stock/lly/articles/639772/what-are-eli-lilly-stock-holders-overlooking/2026-12-29?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "news",
+   "published_at": "2026-12-29T15:10:03+00:00",
+   "source_id": "src-56f22c59220fcdac",
+   "ticker": "BMY",
+   "title": "Bristol-Myers Stock: The Dividend Cushion Has Thinned",
+   "url": "https://www.trefis.com/stock/bmy/articles/639801/bristol-myers-stock-the-dividend-cushion-has-thinned/2026-12-29?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "news",
+   "published_at": "2026-12-27T13:07:08+00:00",
+   "source_id": "src-18c28f21d2520786",
+   "ticker": "BMY",
+   "title": "Merck Just Raised Its Dividend but the Drug Behind Nearly Half Its Revenue Faces a 2028 Patent Cliff",
+   "url": "https://247wallst.com/investing/2026/12/27/merck-just-raised-its-dividend-but-the-drug-behind-nearly-half-its-revenue-faces-a-2028-patent-cliff/?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "news",
+   "published_at": "2026-12-25T11:11:44+00:00",
+   "source_id": "src-387515d1be1b6580",
+   "ticker": "BMY",
+   "title": "The FDA Gives Moderna’s Cancer Vaccine Priority Review. After the S&P 500’s Best Run of 2026, Is It Priced In?",
+   "url": "https://www.tikr.com/blog/the-fda-gives-modernas-cancer-vaccine-priority-review-after-the-sp-500s-best-run-of-2026-is-it-priced-in?ref=yahoofinance&tlnk=yf-261225-m847qfmj&.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "news",
+   "published_at": "2026-12-24T00:30:02+00:00",
+   "source_id": "src-2d8d1827e18c8c5c",
+   "ticker": "BMY",
+   "title": "Bristol-Myers Squibb Stock Plunged on Stroke Drug Results. A High Dividend Yield Means You Should Look at BMY Anyways.",
+   "url": "https://www.barchart.com/story/news/9420917/bristol-myers-squibb-stock-plunged-on-stroke-drug-results-a-high-dividend-yield-means-you-should-look-at-bmy-anyways?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "news",
+   "published_at": "2026-12-23T18:10:32+00:00",
+   "source_id": "src-6b9e7e739fb4d738",
+   "ticker": "BMY",
+   "title": "Bristol Myers Squibb (BMY) Wins FDA Approval For First Augtyro Companion Diagnostic",
+   "url": "https://finance.yahoo.com/healthcare/articles/bristol-myers-squibb-bmy-wins-181032979.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "news",
+   "published_at": "2026-12-23T15:12:00+00:00",
+   "source_id": "src-3e660bfcee9e61b8",
+   "ticker": "BMY",
+   "title": "Taxane-Based Oncology Drug Class Market Forecast to Grow from $6.76 Billion (2026) to $8.11 Billion by 2030, Profiling Pfizer, Sanofi, Bristol Myers Squibb & 21 Other Key Players",
+   "url": "https://finance.yahoo.com/healthcare/articles/taxane-based-oncology-drug-class-151200054.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "news",
+   "published_at": "2026-12-23T14:38:00+00:00",
+   "source_id": "src-c9a2fc2ca5c3c82a",
+   "ticker": "BMY",
+   "title": "BMY versus AZN: Which Pharma/Biotech Stock Is the Better Buy Now?",
+   "url": "https://finance.yahoo.com/healthcare/articles/bmy-versus-azn-pharma-biotech-143800927.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {},
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "news",
+   "published_at": "2026-12-23T13:50:00+00:00",
+   "source_id": "src-b904bdb5f4b0a600",
+   "ticker": "BMY",
+   "title": "3 Under-$10 Drug Stocks Wall Street Analysts Recommend Buying for 2027",
+   "url": "https://finance.yahoo.com/healthcare/articles/3-under-10-drug-stocks-135000501.html?.tsrc=rss",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "filing",
+   "published_at": "2026-12-04",
+   "source_id": "src-16e9ff9958808379",
+   "ticker": "BMY",
+   "title": "8-K 2026-12-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/14272/000114036126047053/ef20087088_8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "filing",
+   "published_at": "2026-11-23",
+   "source_id": "src-364147f3e9b7f273",
+   "ticker": "BMY",
+   "title": "8-K 2026-11-23",
+   "url": "https://www.sec.gov/Archives/edgar/data/14272/000114036126045300/ef20086209_8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "provenance": {
+     "capex": {
+      "accn": "0000014272-26-000024",
+      "end": "2026-09-30",
+      "filed": "2026-10-29",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000014272-26-000024",
+      "end": "2026-09-30",
+      "filed": "2026-10-29",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "net_income": {
+      "accn": "0000014272-26-000024",
+      "end": "2026-09-30",
+      "filed": "2026-10-29",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000014272-26-000024",
+      "end": "2026-09-30",
+      "filed": "2026-10-29",
+      "form": "10-Q",
+      "start": "2026-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "shares_as_of": "2026-10-21",
+    "shares_outstanding": 2044085831,
+    "shares_provenance": {
+     "accn": "0000014272-26-000024",
+     "end": "2026-10-21",
+     "filed": "2026-10-29",
+     "form": "10-Q",
+     "start": null,
+     "tag": null
+    },
+    "ytd": {
+     "capex": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 996000000
+     },
+     "cfo": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 8678000000
+     },
+     "net_income": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 8156000000
+     },
+     "revenue": {
+      "end": "2026-09-30",
+      "start": "2026-01-01",
+      "val": 37532000000
+     }
+    },
+    "ytd_quarter_end": "2026-09-30"
+   },
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "financial",
+   "published_at": "2026-10-29",
+   "source_id": "src-2eab4a8600a5e801",
+   "ticker": "BMY",
+   "title": "주식수와 최근 10-Q 누계 2026-09-30 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000024/",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-29",
+   "source_id": "src-6a63eaa82568a3cb",
+   "ticker": "BMY",
+   "title": "10-Q 2026-10-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000024/bmy-20260930.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "filing",
+   "published_at": "2026-10-29",
+   "source_id": "src-c3719543bbaa867c",
+   "ticker": "BMY",
+   "title": "8-K 2026-10-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000022/bmy-20261029.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-30",
+   "source_id": "src-1402a97e8187c96d",
+   "ticker": "BMY",
+   "title": "10-Q 2026-07-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000020/bmy-20260630.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "filing",
+   "published_at": "2026-07-30",
+   "source_id": "src-36b2040747d7f8dd",
+   "ticker": "BMY",
+   "title": "8-K 2026-07-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000018/bmy-20260730.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "filing",
+   "published_at": "2026-05-08",
+   "source_id": "src-0a7edeae8655e842",
+   "ticker": "BMY",
+   "title": "8-K 2026-05-08",
+   "url": "https://www.sec.gov/Archives/edgar/data/14272/000114036126020036/ef20072750_8k.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-Q"
+   },
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "filing",
+   "published_at": "2026-04-30",
+   "source_id": "src-beeb4fa5e98087ef",
+   "ticker": "BMY",
+   "title": "10-Q 2026-04-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000010/bmy-20260331.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "8-K"
+   },
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "filing",
+   "published_at": "2026-04-30",
+   "source_id": "src-4ec200d2e05553bc",
+   "ticker": "BMY",
+   "title": "8-K 2026-04-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000008/bmy-20260430.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 90038000000,
+    "capex": 1311000000,
+    "cfo": 14156000000,
+    "equity": 18473000000,
+    "liabilities": 71533000000,
+    "missing_fields": [
+     "operating_income"
+    ],
+    "mixed_periods": false,
+    "net_income": 7054000000,
+    "operating_income": null,
+    "period_end": "2025-12-31",
+    "period_start": "2025-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000014272-26-000004",
+      "end": "2025-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000014272-26-000004",
+      "end": "2025-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000014272-26-000004",
+      "end": "2025-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000014272-26-000004",
+      "end": "2025-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000014272-26-000004",
+      "end": "2025-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000014272-26-000004",
+      "end": "2025-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000014272-26-000004",
+      "end": "2025-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": "2025-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 48194000000
+   },
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-11",
+   "source_id": "src-29e807652b04a2a9",
+   "ticker": "BMY",
+   "title": "연간 재무 2025-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 92603000000,
+    "capex": 1248000000,
+    "cfo": 15190000000,
+    "equity": 16335000000,
+    "liabilities": 76215000000,
+    "missing_fields": [
+     "operating_income"
+    ],
+    "mixed_periods": false,
+    "net_income": -8948000000,
+    "operating_income": null,
+    "period_end": "2024-12-31",
+    "period_start": "2024-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000014272-26-000004",
+      "end": "2024-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000014272-26-000004",
+      "end": "2024-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000014272-26-000004",
+      "end": "2024-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000014272-26-000004",
+      "end": "2024-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000014272-26-000004",
+      "end": "2024-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000014272-26-000004",
+      "end": "2024-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000014272-26-000004",
+      "end": "2024-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": "2024-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 48300000000
+   },
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-11",
+   "source_id": "src-1f171ce975360502",
+   "ticker": "BMY",
+   "title": "연간 재무 2024-12-31 (SEC 10-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 95159000000,
+    "capex": 1209000000,
+    "cfo": 13860000000,
+    "equity": 29430000000,
+    "liabilities": 65674000000,
+    "missing_fields": [
+     "operating_income"
+    ],
+    "mixed_periods": false,
+    "net_income": 8025000000,
+    "operating_income": null,
+    "period_end": "2023-12-31",
+    "period_start": "2023-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000014272-25-000039",
+      "end": "2023-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000014272-26-000004",
+      "end": "2023-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000014272-26-000004",
+      "end": "2023-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000014272-25-000039",
+      "end": "2023-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000014272-25-000039",
+      "end": "2023-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000014272-26-000004",
+      "end": "2023-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000014272-26-000004",
+      "end": "2023-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "start": "2023-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 45006000000
+   },
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-11",
+   "source_id": "src-b69abf0a1a0cbafb",
+   "ticker": "BMY",
+   "title": "연간 재무 2023-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000014272-26-000004",
+      "end": "2025-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 10209000000
+     },
+     "current_debt": {
+      "accn": "0000014272-26-000004",
+      "end": "2025-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "LongTermDebtCurrent",
+      "val": 1977000000
+     },
+     "da": {
+      "accn": "0000014272-26-000004",
+      "end": "2025-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 4011000000
+     },
+     "diluted_eps": {
+      "accn": "0000014272-26-000004",
+      "end": "2025-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 3.46
+     },
+     "diluted_shares": {
+      "accn": "0000014272-26-000004",
+      "end": "2025-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 2039000000
+     },
+     "equity": {
+      "accn": "0000014272-26-000004",
+      "end": "2025-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 18473000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000014272-26-000004",
+      "end": "2025-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 42850000000
+     },
+     "repurchase": {
+      "accn": "0000014272-26-000004",
+      "end": "2025-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 0
+     },
+     "sbc": {
+      "accn": "0000014272-26-000004",
+      "end": "2025-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2025",
+      "fy": 2025,
+      "start": "2025-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 553000000
+     },
+     "short_borrowings": {
+      "accn": "0000014272-26-000004",
+      "end": "2025-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "fy": 2025,
+      "tag": "ShortTermBorrowings",
+      "val": 2261000000
+     }
+    },
+    "v2_period_end": "2025-12-31"
+   },
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-11",
+   "source_id": "src-10f6419d0e642a51",
+   "ticker": "BMY",
+   "title": "SEC supplemental annual facts 2025-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000014272.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000014272-26-000004",
+      "end": "2024-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 10346000000
+     },
+     "current_debt": {
+      "accn": "0000014272-26-000004",
+      "end": "2024-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "LongTermDebtCurrent",
+      "val": 1828000000
+     },
+     "da": {
+      "accn": "0000014272-26-000004",
+      "end": "2024-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 9600000000
+     },
+     "diluted_eps": {
+      "accn": "0000014272-26-000004",
+      "end": "2024-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": -4.41
+     },
+     "diluted_shares": {
+      "accn": "0000014272-26-000004",
+      "end": "2024-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 2027000000
+     },
+     "equity": {
+      "accn": "0000014272-26-000004",
+      "end": "2024-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "StockholdersEquity",
+      "val": 16335000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000014272-26-000004",
+      "end": "2024-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 47603000000
+     },
+     "repurchase": {
+      "accn": "0000014272-26-000004",
+      "end": "2024-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 0
+     },
+     "sbc": {
+      "accn": "0000014272-26-000004",
+      "end": "2024-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024",
+      "fy": 2025,
+      "start": "2024-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 507000000
+     },
+     "short_borrowings": {
+      "accn": "0000014272-26-000004",
+      "end": "2024-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2024Q4I",
+      "fy": 2025,
+      "tag": "ShortTermBorrowings",
+      "val": 2046000000
+     }
+    },
+    "v2_period_end": "2024-12-31"
+   },
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-11",
+   "source_id": "src-a78bab5eecc1e449",
+   "ticker": "BMY",
+   "title": "SEC supplemental annual facts 2024-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000014272.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000014272-25-000039",
+      "end": "2023-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 11464000000
+     },
+     "current_debt": {
+      "accn": "0000014272-25-000039",
+      "end": "2023-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "LongTermDebtCurrent",
+      "val": 2873000000
+     },
+     "da": {
+      "accn": "0000014272-26-000004",
+      "end": "2023-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 9760000000
+     },
+     "diluted_eps": {
+      "accn": "0000014272-26-000004",
+      "end": "2023-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 3.86
+     },
+     "diluted_shares": {
+      "accn": "0000014272-26-000004",
+      "end": "2023-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 2078000000
+     },
+     "equity": {
+      "accn": "0000014272-25-000039",
+      "end": "2023-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "StockholdersEquity",
+      "val": 29430000000
+     },
+     "interest": {
+      "accn": "0000014272-24-000044",
+      "end": "2023-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2023,
+      "start": "2023-01-01",
+      "tag": "InterestExpense",
+      "val": 1166000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000014272-25-000039",
+      "end": "2023-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 36653000000
+     },
+     "repurchase": {
+      "accn": "0000014272-26-000004",
+      "end": "2023-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 5155000000
+     },
+     "sbc": {
+      "accn": "0000014272-26-000004",
+      "end": "2023-12-31",
+      "filed": "2026-02-11",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023",
+      "fy": 2025,
+      "start": "2023-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 518000000
+     },
+     "short_borrowings": {
+      "accn": "0000014272-25-000039",
+      "end": "2023-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2023Q4I",
+      "fy": 2024,
+      "tag": "ShortTermBorrowings",
+      "val": 3119000000
+     }
+    },
+    "v2_period_end": "2023-12-31"
+   },
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "financial",
+   "published_at": "2026-02-11",
+   "source_id": "src-c9cf391ba8444229",
+   "ticker": "BMY",
+   "title": "SEC supplemental annual facts 2023-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000014272.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "form": "10-K"
+   },
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "filing",
+   "published_at": "2026-02-11",
+   "source_id": "src-4eb3af1a21f1843a",
+   "ticker": "BMY",
+   "title": "10-K 2026-02-11",
+   "url": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000004/bmy-20251231.htm",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 96820000000,
+    "capex": 1118000000,
+    "cfo": 13066000000,
+    "equity": 31061000000,
+    "liabilities": 65702000000,
+    "missing_fields": [
+     "operating_income"
+    ],
+    "mixed_periods": false,
+    "net_income": 6327000000,
+    "operating_income": null,
+    "period_end": "2022-12-31",
+    "period_start": "2022-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000014272-24-000044",
+      "end": "2022-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000014272-25-000039",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000014272-25-000039",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000014272-24-000044",
+      "end": "2022-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000014272-24-000044",
+      "end": "2022-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000014272-25-000039",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000014272-25-000039",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "start": "2022-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 46159000000
+   },
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "financial",
+   "published_at": "2025-02-12",
+   "source_id": "src-998f7020c09d922b",
+   "ticker": "BMY",
+   "title": "연간 재무 2022-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000014272-24-000044",
+      "end": "2022-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 9123000000
+     },
+     "current_debt": {
+      "accn": "0000014272-24-000044",
+      "end": "2022-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "LongTermDebtCurrent",
+      "val": 3897000000
+     },
+     "da": {
+      "accn": "0000014272-25-000039",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 10276000000
+     },
+     "diluted_eps": {
+      "accn": "0000014272-25-000039",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 2.95
+     },
+     "diluted_shares": {
+      "accn": "0000014272-25-000039",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 2146000000
+     },
+     "equity": {
+      "accn": "0000014272-24-000044",
+      "end": "2022-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "StockholdersEquity",
+      "val": 31061000000
+     },
+     "interest": {
+      "accn": "0000014272-24-000044",
+      "end": "2022-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2023,
+      "start": "2022-01-01",
+      "tag": "InterestExpense",
+      "val": 1232000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000014272-24-000044",
+      "end": "2022-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 35056000000
+     },
+     "repurchase": {
+      "accn": "0000014272-25-000039",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 8001000000
+     },
+     "sbc": {
+      "accn": "0000014272-25-000039",
+      "end": "2022-12-31",
+      "filed": "2025-02-12",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022",
+      "fy": 2024,
+      "start": "2022-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 457000000
+     },
+     "short_borrowings": {
+      "accn": "0000014272-24-000044",
+      "end": "2022-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2022Q4I",
+      "fy": 2023,
+      "tag": "ShortTermBorrowings",
+      "val": 4264000000
+     }
+    },
+    "v2_period_end": "2022-12-31"
+   },
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "financial",
+   "published_at": "2025-02-12",
+   "source_id": "src-3fef16137b2117f6",
+   "ticker": "BMY",
+   "title": "SEC supplemental annual facts 2022-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000014272.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "assets": 109314000000,
+    "capex": 973000000,
+    "cfo": 16207000000,
+    "equity": 35946000000,
+    "liabilities": 73308000000,
+    "missing_fields": [
+     "operating_income"
+    ],
+    "mixed_periods": false,
+    "net_income": 6994000000,
+    "operating_income": null,
+    "period_end": "2021-12-31",
+    "period_start": "2021-01-01",
+    "provenance": {
+     "assets": {
+      "accn": "0000014272-23-000046",
+      "end": "2021-12-31",
+      "filed": "2023-02-14",
+      "form": "10-K",
+      "start": null,
+      "tag": "Assets"
+     },
+     "capex": {
+      "accn": "0000014272-24-000044",
+      "end": "2021-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment"
+     },
+     "cfo": {
+      "accn": "0000014272-24-000044",
+      "end": "2021-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "NetCashProvidedByUsedInOperatingActivities"
+     },
+     "equity": {
+      "accn": "0000014272-23-000046",
+      "end": "2021-12-31",
+      "filed": "2023-02-14",
+      "form": "10-K",
+      "start": null,
+      "tag": "StockholdersEquity"
+     },
+     "liabilities": {
+      "accn": "0000014272-23-000046",
+      "end": "2021-12-31",
+      "filed": "2023-02-14",
+      "form": "10-K",
+      "start": null,
+      "tag": "Liabilities"
+     },
+     "net_income": {
+      "accn": "0000014272-24-000044",
+      "end": "2021-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "NetIncomeLoss"
+     },
+     "revenue": {
+      "accn": "0000014272-24-000044",
+      "end": "2021-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "start": "2021-01-01",
+      "tag": "Revenues"
+     }
+    },
+    "revenue": 46385000000
+   },
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "financial",
+   "published_at": "2024-02-13",
+   "source_id": "src-3b8ea182f6e8a1c7",
+   "ticker": "BMY",
+   "title": "연간 재무 2021-12-31 (SEC 10-K)",
+   "url": null,
+   "verified": false
+  },
+  {
+   "data": {
+    "v2_facts": {
+     "cash": {
+      "accn": "0000014272-23-000046",
+      "end": "2021-12-31",
+      "filed": "2023-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "val": 13979000000
+     },
+     "current_debt": {
+      "accn": "0000014272-23-000046",
+      "end": "2021-12-31",
+      "filed": "2023-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "LongTermDebtCurrent",
+      "val": 4764000000
+     },
+     "da": {
+      "accn": "0000014272-24-000044",
+      "end": "2021-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "DepreciationDepletionAndAmortization",
+      "val": 10686000000
+     },
+     "diluted_eps": {
+      "accn": "0000014272-24-000044",
+      "end": "2021-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "EarningsPerShareDiluted",
+      "val": 3.12
+     },
+     "diluted_shares": {
+      "accn": "0000014272-24-000044",
+      "end": "2021-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "val": 2245000000
+     },
+     "equity": {
+      "accn": "0000014272-23-000046",
+      "end": "2021-12-31",
+      "filed": "2023-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "StockholdersEquity",
+      "val": 35946000000
+     },
+     "interest": {
+      "accn": "0000014272-24-000044",
+      "end": "2021-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "InterestExpense",
+      "val": 1334000000
+     },
+     "noncurrent_debt": {
+      "accn": "0000014272-23-000046",
+      "end": "2021-12-31",
+      "filed": "2023-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "LongTermDebtNoncurrent",
+      "val": 39605000000
+     },
+     "repurchase": {
+      "accn": "0000014272-24-000044",
+      "end": "2021-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "val": 6287000000
+     },
+     "sbc": {
+      "accn": "0000014272-24-000044",
+      "end": "2021-12-31",
+      "filed": "2024-02-13",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021",
+      "fy": 2023,
+      "start": "2021-01-01",
+      "tag": "ShareBasedCompensation",
+      "val": 583000000
+     },
+     "short_borrowings": {
+      "accn": "0000014272-23-000046",
+      "end": "2021-12-31",
+      "filed": "2023-02-14",
+      "form": "10-K",
+      "fp": "FY",
+      "frame": "CY2021Q4I",
+      "fy": 2022,
+      "tag": "ShortTermBorrowings",
+      "val": 4948000000
+     }
+    },
+    "v2_period_end": "2021-12-31"
+   },
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "financial",
+   "published_at": "2024-02-13",
+   "source_id": "src-01d13a434bc7957e",
+   "ticker": "BMY",
+   "title": "SEC supplemental annual facts 2021-12-31",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000014272.json",
+   "verified": false
+  },
+  {
+   "data": {
+    "sec_sic": 2834
+   },
+   "fetched_at": "2026-12-31T15:37:04.635394+00:00",
+   "kind": "financial",
+   "published_at": null,
+   "source_id": "src-6515f0bf14d3f98f",
+   "ticker": "BMY",
+   "title": "SEC industry classification",
+   "url": "https://data.sec.gov/submissions/CIK0000014272.json",
+   "verified": false
+  }
+ ],
+ "ticker": "BMY"
+}
