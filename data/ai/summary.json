@@ -4,18 +4,18 @@
    "benchmarks": {
     "VOO": {
      "from": "2026-11-27",
-     "return_pct": -0.11,
-     "to": "2026-12-30"
+     "return_pct": -0.78,
+     "to": "2026-12-31"
     },
     "VT": {
      "from": "2026-11-27",
-     "return_pct": -1.32,
-     "to": "2026-12-30"
+     "return_pct": -1.85,
+     "to": "2026-12-31"
     },
     "since": "2026-11-27"
    },
    "cash_krw": 7303445,
-   "equity_krw": 9981795,
+   "equity_krw": 9971172,
    "fills": 39,
    "history": [
     {
@@ -188,8 +188,8 @@
     },
     {
      "date": "2026-12-31",
-     "equity_krw": 9981795,
-     "return_pct": -0.18,
+     "equity_krw": 9971172,
+     "return_pct": -0.29,
      "valuation_complete": true
     }
    ],
@@ -233,7 +233,7 @@
      "market": "US",
      "shares": 0.3182128670179557,
      "ticker": "ADBE",
-     "value_krw": 85425
+     "value_krw": 85129
     },
     {
      "avg_cost_krw": 888464.2,
@@ -241,7 +241,7 @@
      "market": "US",
      "shares": 1.6883066320480418,
      "ticker": "VOO",
-     "value_krw": 1506789
+     "value_krw": 1496462
     }
    ],
    "receivables_krw": 4632,
@@ -728,7 +728,7 @@
     }
    ],
    "rejects": 9,
-   "return_pct": -0.18,
+   "return_pct": -0.29,
    "skipped_decisions": [
     {
      "decision_id": "claude-claude-2026-12-07-kr-quality-v7-204620-kq-buy-20261208",
@@ -760,6 +760,10 @@
     },
     {
      "decision_id": "claude-claude-2026-12-07-kr-quality-v7-204620-kq-buy-20261228",
+     "reason": "매수 등급 없음 또는 B0 미만(claude): 살 거면 B0 이상 buy_grade 의견이 먼저 기록돼야 한다. 점수와 행동이 모순이면 안 된다"
+    },
+    {
+     "decision_id": "claude-claude-2026-12-07-kr-quality-v7-204620-kq-buy-20261231",
      "reason": "매수 등급 없음 또는 B0 미만(claude): 살 거면 B0 이상 buy_grade 의견이 먼저 기록돼야 한다. 점수와 행동이 모순이면 안 된다"
     }
    ],
@@ -831,10 +835,10 @@
      }
     ],
     "last_applied": {
-     "at": "2026-12-28T05:08:54.924047+00:00",
+     "at": "2026-12-31T05:24:03.378761+00:00",
      "decisions": [
       {
-       "id": "claude-claude-2026-12-07-kr-quality-v7-204620-kq-buy-20261228",
+       "id": "claude-claude-2026-12-07-kr-quality-v7-204620-kq-buy-20261231",
        "target_amount": 3125.0,
        "ticker": "204620.KQ"
       }
@@ -857,7 +861,7 @@
      "range_position": 0.25
     }
    },
-   "vs_voo_pp": -0.07
+   "vs_voo_pp": 0.49
   },
   "gpt": {
    "benchmarks": null,
@@ -1403,17 +1407,17 @@
  "benchmarks": {
   "VOO": {
    "from": "2026-11-27",
-   "return_pct": -0.11,
-   "to": "2026-12-30"
+   "return_pct": -0.79,
+   "to": "2026-12-31"
   },
   "VT": {
    "from": "2026-11-27",
-   "return_pct": -1.32,
-   "to": "2026-12-30"
+   "return_pct": -1.85,
+   "to": "2026-12-31"
   },
   "since": "2026-11-27"
  },
- "generated_at": "2026-12-31T03:00:17.926733+00:00",
+ "generated_at": "2026-12-31T15:15:02.120976+00:00",
  "history": [
   {
    "accounts": {
@@ -2001,8 +2005,8 @@
   {
    "accounts": {
     "claude": {
-     "equity_krw": 9981795,
-     "return_pct": -0.18,
+     "equity_krw": 9971172,
+     "return_pct": -0.29,
      "valuation_complete": true
     },
     "gpt": {
@@ -2017,7 +2021,7 @@
     }
    },
    "date": "2026-12-31",
-   "voo_return_pct": -0.11
+   "voo_return_pct": -0.79
   }
  ]
 }
