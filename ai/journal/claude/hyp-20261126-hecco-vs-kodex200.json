@@ -1,0 +1,24 @@
+{
+  "entry_id": "hyp-20261126-hecco-vs-kodex200",
+  "account_id": "claude",
+  "author": "claude",
+  "kind": "hypothesis",
+  "ticker": "267260.KS",
+  "made_at": "2026-11-26",
+  "baseline": {
+    "ticker": "267260.KS",
+    "date": "2026-11-26",
+    "close": 390500.0,
+    "source_id": "src-e8328751dadce61a"
+  },
+  "benchmark": {
+    "ticker": "069500.KS",
+    "date": "2026-11-26",
+    "close": 73870.0,
+    "source_id": "src-35a81b8a8d0f9394"
+  },
+  "statement": "HD현대일렉트릭은 90일 안에 KODEX 200보다 높은 수익률을 낸다(12개월 -51%는 과한 하락이라는 가설).",
+  "expects": "outperform",
+  "horizon_days": 90,
+  "rationale": "전력기기 수요 가설과 달리 가격은 12개월 -51%, 52주 저점 근처. 하락 원인과 일회성 여부를 아직 공시로 확인하지 못했다. 그래서 매수가 아니라 가설로만 기록(떨어지는 칼날 위험). 틀릴 조건: 수주 둔화나 마진 악화 공시."
+}

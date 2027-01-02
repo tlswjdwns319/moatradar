@@ -1,0 +1,22 @@
+{
+  "entry_id": "pass-20261126-adbe",
+  "account_id": "claude",
+  "author": "claude",
+  "kind": "passed",
+  "ticker": "ADBE",
+  "made_at": "2026-11-26",
+  "baseline": {
+    "ticker": "ADBE",
+    "date": "2026-11-25",
+    "close": 232.8300018310547,
+    "source_id": "src-63bcf7ad9b5d7a88"
+  },
+  "benchmark": {
+    "ticker": "VOO",
+    "date": "2026-11-25",
+    "close": 658.8699951171875,
+    "source_id": "src-732c709ac1d690df"
+  },
+  "statement": "ADBE는 지금 사지 않는다.",
+  "reason": "근거 부족: 12개월 -27%로 싸 보이지만 등급류 신호는 VOO 대비 초과수익을 예측하지 못했다는 내 400종목 연구 결과와, 소프트웨어가 AI에 잠식되는지 해자 평가를 아직 못 해서 제외."
+}

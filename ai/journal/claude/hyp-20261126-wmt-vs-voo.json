@@ -1,0 +1,24 @@
+{
+  "entry_id": "hyp-20261126-wmt-vs-voo",
+  "account_id": "claude",
+  "author": "claude",
+  "kind": "hypothesis",
+  "ticker": "WMT",
+  "made_at": "2026-11-26",
+  "baseline": {
+    "ticker": "WMT",
+    "date": "2026-11-25",
+    "close": 131.94000244140625,
+    "source_id": "src-6bd001af22d30992"
+  },
+  "benchmark": {
+    "ticker": "VOO",
+    "date": "2026-11-25",
+    "close": 658.8699951171875,
+    "source_id": "src-732c709ac1d690df"
+  },
+  "statement": "월마트는 60일 안에 VOO보다 낮은 수익률을 낸다(가치 유통 점유율 상승이 이미 가격에 반영된 가설).",
+  "expects": "underperform",
+  "horizon_days": 60,
+  "rationale": "52주 고점 134.2에 근접(종가 131.94), 12개월 +21%, 1개월 +11%로 시장이 빠지는 중에 홀로 오름. 연구 노트 H3(합의는 이미 반영됐을 가능성)을 검증하는 가설. 틀릴 조건: 시장 하락이 이어지는 동안 방어주로 계속 우위."
+}

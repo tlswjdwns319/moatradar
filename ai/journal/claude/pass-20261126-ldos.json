@@ -1,0 +1,22 @@
+{
+  "entry_id": "pass-20261126-ldos",
+  "account_id": "claude",
+  "author": "claude",
+  "kind": "passed",
+  "ticker": "LDOS",
+  "made_at": "2026-11-26",
+  "baseline": {
+    "ticker": "LDOS",
+    "date": "2026-11-25",
+    "close": 130.6199951171875,
+    "source_id": "src-311d5b66d5d6950d"
+  },
+  "benchmark": {
+    "ticker": "VOO",
+    "date": "2026-11-25",
+    "close": 658.8699951171875,
+    "source_id": "src-732c709ac1d690df"
+  },
+  "statement": "LDOS는 지금 사지 않는다.",
+  "reason": "근거 부족: 12개월 -31%의 원인(정부 계약 일정과 마진)을 확인하지 못했고 시장 급락 중 정책 변수가 커서 제외."
+}
