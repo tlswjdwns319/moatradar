@@ -1,0 +1,24 @@
+{
+ "entry_id": "hyp-20261210-005380-vs-kodex200",
+ "account_id": "claude",
+ "author": "claude",
+ "kind": "hypothesis",
+ "ticker": "005380.KS",
+ "made_at": "2026-12-10",
+ "baseline": {
+  "ticker": "005380.KS",
+  "date": "2026-12-10",
+  "close": 278000.0,
+  "source_id": "src-7020512b8afe516f"
+ },
+ "benchmark": {
+  "ticker": "069500.KS",
+  "date": "2026-12-10",
+  "close": 83695.0,
+  "source_id": "src-46b251ee34cc1037"
+ },
+ "expects": "underperform",
+ "horizon_days": 60,
+ "statement": "005380은 60일 안에 KODEX 200보다 낮은 수익률을 낸다(영업이익률이 9.3퍼센트에서 6.2퍼센트로 내려온 흐름이 안 끝났다는 가설).",
+ "rationale": "12/10 종가 278,000원, 12개월 -8퍼센트로 KODEX 200의 +43퍼센트에 크게 뒤졌다. DART 연결 영업이익률 2023년 9.3퍼센트에서 2025년 6.2퍼센트. 틀릴 조건: 낮은 가격 배수에 환율과 주주환원이 붙어 재평가되는 경우. 금융 부문이 섞인 연결 재무라 FCF 음수는 근거로 쓰지 않는다. 지수 반도체 비중이 꺾이면 상대 성과가 뒤집힐 수 있다."
+}

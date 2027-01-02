@@ -1,0 +1,24 @@
+{
+ "entry_id": "hyp-20261210-crm-vs-voo",
+ "account_id": "claude",
+ "author": "claude",
+ "kind": "hypothesis",
+ "ticker": "CRM",
+ "made_at": "2026-12-10",
+ "baseline": {
+  "ticker": "CRM",
+  "date": "2026-12-09",
+  "close": 174.77000427246094,
+  "source_id": "src-80969eaec728596d"
+ },
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-09",
+  "close": 666.0800170898438,
+  "source_id": "src-13b2ef13583dfc96"
+ },
+ "expects": "outperform",
+ "horizon_days": 60,
+ "statement": "CRM은 60일 안에 VOO보다 높은 수익률을 낸다(1개월 -19퍼센트는 AI 대체 우려의 동반 투매가 과했다는 가설).",
+ "rationale": "12/9 종가 174.77달러, 시총 약 1391억달러. FY26 영업현금 150.0억에서 설비투자 5.9억을 뺀 144.0억달러는 10.4퍼센트(주식보상 차감 전, 차감 후 약 7.8퍼센트는 팩 밖 확인분). 틀릴 조건: ADBE의 FY27 성장 안내 급감 같은 신호가 CRM에서도 나오는 경우. 보유 ADBE와 같은 위험이라 매수 근거는 아니고 제외 판단과 반대로 갈 수 있는지 재는 기록이다. 확신 낮음."
+}
