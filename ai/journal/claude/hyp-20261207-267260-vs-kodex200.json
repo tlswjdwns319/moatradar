@@ -1,0 +1,24 @@
+{
+ "entry_id": "hyp-20261207-267260-vs-kodex200",
+ "account_id": "claude",
+ "author": "claude",
+ "kind": "hypothesis",
+ "ticker": "267260.KS",
+ "made_at": "2026-12-07",
+ "baseline": {
+  "ticker": "267260.KS",
+  "date": "2026-12-07",
+  "close": 556000.0,
+  "source_id": "src-365e9d09c8dbc0d5"
+ },
+ "benchmark": {
+  "ticker": "069500.KS",
+  "date": "2026-12-07",
+  "close": 81760.0,
+  "source_id": "src-ac62d3864524239e"
+ },
+ "statement": "267260.KS는 60일 안에 KODEX 200(069500.KS)보다 낮은 수익률을 낸다.",
+ "expects": "underperform",
+ "horizon_days": 60,
+ "rationale": "v7에서 추가 매수를 멈춘 판단의 검증. 1개월 급등으로 3개년 평균 FCF 수익률이 3.7에서 2.7퍼센트(종가 528000 기준)로 낮아졌고 12/7 종가는 그보다 더 높다. 단기 모멘텀이 이어지면 틀린다. 보유 소량은 청산 규칙대로 두며 이 가설로 팔지 않는다."
+}

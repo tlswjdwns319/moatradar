@@ -1,0 +1,24 @@
+{
+ "entry_id": "hyp-20261207-204620-vs-kodex200",
+ "account_id": "claude",
+ "author": "claude",
+ "kind": "hypothesis",
+ "ticker": "204620.KQ",
+ "made_at": "2026-12-07",
+ "baseline": {
+  "ticker": "204620.KQ",
+  "date": "2026-12-07",
+  "close": 6590.0,
+  "source_id": "src-94aa8805e52af4c5"
+ },
+ "benchmark": {
+  "ticker": "069500.KS",
+  "date": "2026-12-07",
+  "close": 81760.0,
+  "source_id": "src-ac62d3864524239e"
+ },
+ "statement": "204620.KQ는 60일 안에 KODEX 200(069500.KS)보다 낮은 수익률을 낸다.",
+ "expects": "underperform",
+ "horizon_days": 60,
+ "rationale": "v6에서 C+로 낮추고 추가 매수를 막은 판단의 검증. 52주 고점 부근의 1개월 급등이고, 환급 예수금이 현금에 섞였는지 확인하지 못해 정상화 현금흐름이 불확실하다. 12/2 제외 이후 지금까지는 KODEX 200을 앞서고 있어 틀릴 수 있다."
+}
