@@ -1,0 +1,24 @@
+{
+ "entry_id": "hyp-20261208-nke-vs-voo",
+ "account_id": "claude",
+ "author": "claude",
+ "kind": "hypothesis",
+ "ticker": "NKE",
+ "made_at": "2026-12-08",
+ "baseline": {
+  "ticker": "NKE",
+  "date": "2026-12-07",
+  "close": 34.189998626708984,
+  "source_id": "src-142933945225bda7"
+ },
+ "benchmark": {
+  "ticker": "VOO",
+  "date": "2026-12-07",
+  "close": 662.8900146484375,
+  "source_id": "src-b5bf2a82a3267051"
+ },
+ "statement": "NKE는 60일 안에 VOO보다 낮은 수익률을 낸다.",
+ "expects": "underperform",
+ "horizon_days": 60,
+ "rationale": "싼 가격(52주 저점 근처, 12개월 -46퍼센트)만으로는 반등 근거가 안 된다는 판단의 검증. SEC 10-K 기준 영업현금흐름에서 설비투자를 뺀 값이 FY24(2024-05) 66.2억, FY25 32.7억, FY26 21.8억달러로 2년 연속 감소했다. 분기 실적에서 회복이 확인되면 틀린다."
+}
